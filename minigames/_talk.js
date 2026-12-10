@@ -1,0 +1,271 @@
+/* ===== 직업 게임 시작 전 대화 장면 (공용) =====
+ * 게임이 시작되기 전에 직업에 맞는 방에서 NPC와 내 캐릭터가 말풍선으로 대화한다.
+ * MINIGAMES._talk.play(root, id, ctx) → Promise (대화가 끝나면 풀린다)
+ * 이미 자기만의 대화 장면이 있는 게임(치과·한의사·정신과·수의사·약사·장교)은 건너뛴다. */
+window.MINIGAMES=window.MINIGAMES||{};
+(function(){
+const OWN={t2_dent:1,t2_hanmed:1,t2_psy:1,t2_vet:1,t2_pharm:1,t2_officer:1};
+/* 테마: o=실외 · w 벽 · f 바닥 · c 카운터 윗판 · cb 카운터 몸통 · sh 선반 물건 색 · sign/sub 간판 · sc 간판 글자색
+   p 카운터 위 소품 · n NPC(이름·성별·옷) · me 내 직업 이름 · L 대화([0=NPC|1=나, 말]) */
+const T={
+t2_acrobat:{o:0,w:0x7a2a3a,f:0xc8a070,c:0xe8c050,cb:0xa02a3a,sh:[0xffd447,0xe84a4a,0x4a8ae8,0xffffff],sign:'별빛 서커스',sub:'오늘 밤 공중그네 피날레',sc:'#b0203a',p:['trophy','ball','flag'],n:{nm:'단장',male:1,top:0xffffff,jacket:0xb0203a,bottom:0x2a2a2a},me:'곡예사',
+ L:[[0,'오늘 피날레야. 천막 꼭대기 왕관까지 그네만 갈아타며 올라가야 해.'],[1,'그네 타이밍만 잘 맞추면 돼요. 떨어져도 다시 올라갈게요!'],[0,'관객들이 숨 죽이고 보고 있어. 멋지게 날아 봐!']]},
+t2_actor:{o:0,w:0x3a3048,f:0x5a4a3a,c:0xd8c8a8,cb:0x4a3a5a,sh:[0xe8d8a8,0xc84a6a,0x8a6ac8],sign:'촬영장 B동',sub:'거울 방 세트',sc:'#6a3a8a',p:['mirror','book','cup'],n:{nm:'감독',male:1,top:0x2a2a2a,bottom:0x3a3a4a,cap:0x2a2a2a},me:'배우',
+ L:[[0,'이번 컷은 거울 방이야. 2.5초 전의 너랑 마주 서야 해.'],[1,'데칼코마니처럼 딱 맞게 서 볼게요.'],[0,'좋아, 카메라 돈다. 레디… 액션!']]},
+t2_agent:{o:0,w:0xd8e4ec,f:0xb8c4cc,c:0xf4f4f4,cb:0x4a6a8a,sh:[0x4a8ae8,0x8ab4e8,0xffffff],sign:'고객 상담 센터',sub:'친절 · 신속 · 정확',sc:'#2a5a8a',p:['headset','screen','cup'],n:{nm:'팀장',male:0,top:0xffffff,jacket:0x2a4a7a,bottom:0x2a3a5a},me:'상담원',
+ L:[[0,'3자 통화가 들어왔어. 양쪽 다 많이 화가 나 있어.'],[1,'거친 말은 쿠션어로 바꿔서 전해 드릴게요.'],[0,'좋아, 둘 다 진정시키고 통화를 마무리해 줘.']]},
+t2_arch:{o:1,w:0xe8c890,f:0xd8b070,c:0xa08050,cb:0x7a5a3a,sh:null,sign:'피라미드 발굴 캠프',sub:'제7 탐사대',sc:'#7a4a1a',p:['map','lamp','shovel'],n:{nm:'탐사대장',male:1,top:0xd8c8a0,bottom:0x8a7a5a,cap:0xc8b080},me:'고고학자',
+ L:[[0,'피라미드 가장 깊은 방에 전설의 보석이 있다더군.'],[1,'제가 들어가서 가져올게요. 입구까지 무사히요!'],[0,'조심해. 보석을 들면 미라들이 깨어난다는 기록이 있어.']]},
+t2_barista:{o:0,w:0x6a4a34,f:0x8a6a4a,c:0xd8c0a0,cb:0x4a3020,sh:[0x8a5a3a,0xc8a070,0x5a3a20,0xe8d8b8],sign:'로스터리 카페',sub:'오늘의 원두 · 스페셜티',sc:'#5a3a20',p:['cup','bag','grinder'],n:{nm:'로스팅 실장',male:1,top:0xf0e8d8,jacket:0x5a3a20,bottom:0x3a3a3a},me:'바리스타',
+ L:[[0,'생두 10바구니가 들어왔어. 바구니마다 원하는 배전도가 달라.'],[1,'목표 색에 맞춰 볶아서 냉각 트레이로 옮길게요.'],[0,'너무 타면 안 돼. 향을 살려 줘!']]},
+t2_baseball:{o:1,w:0x2a6a3a,f:0x4a9a4a,c:0xd8c0a0,cb:0x2a4a8a,sh:null,sign:'인생 마을 야구장',sub:'홈 · 외야 수비 훈련',sc:'#1a3a7a',p:['ball','glove','bat'],n:{nm:'코치',male:1,top:0xffffff,jacket:0x1a3a7a,bottom:0xe8e8e8,cap:0x1a3a7a},me:'야구선수',
+ L:[[0,'오늘은 외야 수비다. 높이 뜬 공을 끝까지 따라가!'],[1,'낙하지점 먼저 보고 달려갈게요.'],[0,'좋아, 5아웃 잡으면 오늘 훈련 끝이다!']]},
+t2_basketball:{o:0,w:0x8a5a3a,f:0xd8a060,c:0xe87a2a,cb:0x2a2a4a,sh:[0xe87a2a,0xffffff,0x2a2a4a],sign:'실내 농구장',sub:'1:1 매치',sc:'#c85a1a',p:['ball','trophy','cup'],n:{nm:'감독',male:1,top:0xffffff,jacket:0x2a2a4a,bottom:0x2a2a4a},me:'농구선수',
+ L:[[0,'상대 에이스가 1:1을 신청했다. 먼저 7점이야.'],[1,'공격은 돌파, 수비는 스틸이랑 블록으로 갈게요.'],[0,'좋아, 코트에 올라가서 실력을 보여 줘!']]},
+t2_cabin:{o:0,w:0x1a2a4a,f:0x2a3a5a,c:0xc8d0e0,cb:0x3a4a6a,sh:[0x6a8ad8,0xe8e8f8,0x4a5a8a],sign:'야간 비행 KE-777',sub:'객실 조명 · 무드등',sc:'#3a5a9a',p:['cup','tray','lamp'],n:{nm:'사무장',male:0,top:0xffffff,jacket:0x2a3a6a,bottom:0x2a3a6a},me:'승무원',
+ L:[[0,'승객분들이 다 주무시는 시간이에요. 조명도 낮췄어요.'],[1,'아무도 깨우지 않고 조용히 처리할게요.'],[0,'돌발 상황이 생기면 부탁해요. 발소리도 조심!']]},
+t2_cook:{o:0,w:0xe8e4dc,f:0x8a8a8a,c:0xd8d8d8,cb:0x9a9aa0,sh:[0xc84a2a,0xe8c050,0x4a8a3a,0xe8e8e8],sign:'주방',sub:'저녁 러시 · 화구 7개',sc:'#a03a1a',p:['pot','pan','knife'],n:{nm:'총주방장',male:1,top:0xffffff,bottom:0x2a2a2a,cap:0xffffff},me:'요리사',
+ L:[[0,'저녁 손님 몰려온다! 그런데 화구가 하나씩 꺼지고 있어.'],[1,'꺼져 가는 화구부터 제가 살릴게요.'],[0,'7개 전부 살려야 해. 불 앞에서 서두르지는 말고!']]},
+t2_creator:{o:0,w:0x3a2a5a,f:0x4a3a6a,c:0x2a2a3a,cb:0x5a3a8a,sh:[0xe84a8a,0x4ae8e8,0xffd447],sign:'편집실',sub:'구독 · 좋아요 · 알림 설정',sc:'#e84a8a',p:['screen','mic','cup'],n:{nm:'PD',male:0,top:0x2a2a2a,bottom:0x4a4a5a},me:'크리에이터',
+ L:[[0,'촬영본이 산더미야. 조회수 1,000만 찍어야 해.'],[1,'명장면은 살리고 지루한 부분은 싹둑 자를게요.'],[0,'좋아, 편집 시작! 썸네일감 놓치지 마.']]},
+t2_cult:{o:0,w:0x2a1a2a,f:0x3a2a2a,c:0x5a2a3a,cb:0x2a1a20,sh:[0xffb050,0xc8a050,0x8a2a3a],sign:'지하 예배당',sub:'의식 직전',sc:'#c8a050',p:['candle','candle','book'],n:{nm:'측근',male:1,top:0x3a1a2a,bottom:0x2a1a20,cap:0x3a1a2a},me:'교주',
+ L:[[0,'교주님, 신도들 사이에 잠입한 기자가 섞여 있다는 소문입니다.'],[1,'수상한 사람은 내가 직접 가려내겠어요.'],[0,'세 번 찾아내셔야 합니다. 의식이 곧 시작돼요.']]},
+t2_daycare:{o:0,w:0xfff0d8,f:0xf8d8a8,c:0xffe8a0,cb:0x8ad0a0,sh:[0xff8a8a,0x8ad0ff,0xffd447,0xa8e88a],sign:'해님 어린이집',sub:'아기반 · 놀이 시간',sc:'#e0703a',p:['rattle','toy','ball'],n:{nm:'원장 선생님',male:0,top:0xffe0e8,bottom:0x6a8ac8},me:'어린이집 교사',
+ L:[[0,'선생님, 아기들이 엉금엉금 사방으로 기어 다녀요!'],[1,'딸랑이로 하나씩 안전 매트까지 데려갈게요.'],[0,'부딪히지 않게 앞을 막아 주세요. 부탁해요!']]},
+t2_designer:{o:0,w:0xf4f4f8,f:0xd8d8e0,c:0xffffff,cb:0x2a2a3a,sh:[0xe83aa8,0x3a8ae8,0xffd447,0x2a2a2a],sign:'디자인 스튜디오',sub:'픽셀 퍼펙트',sc:'#e03aa0',p:['screen','pen','plant'],n:{nm:'아트 디렉터',male:0,top:0x2a2a2a,bottom:0x2a2a2a},me:'디자이너',
+ L:[[0,'런칭 전날인데 화면 블록들이 전부 비뚤어졌어.'],[1,'마젠타 가이드에 칼각으로 맞춰 둘게요.'],[0,'1픽셀도 어긋나면 안 돼. 믿을게!']]},
+t2_dev:{o:0,w:0x1a2230,f:0x2a3240,c:0x3a4250,cb:0x1a2a3a,sh:[0x4ae87a,0x3a8ae8,0xe8e8e8],sign:'서버실',sub:'코어 4기 · 정전',sc:'#3ae07a',p:['screen','screen','cup'],n:{nm:'CTO',male:1,top:0x3a3a4a,bottom:0x2a2a3a},me:'개발자',
+ L:[[0,'서버 코어 4개가 전부 꺼졌어. 서비스가 멈췄다고!'],[1,'논리 게이트로 신호를 흘려서 하나씩 부팅할게요.'],[0,'좋아, 빨리 살려 줘. 전국이 기다리고 있어.']]},
+t2_diplomat:{o:0,w:0xe8dcc8,f:0x8a6a4a,c:0x6a4a3a,cb:0x4a2a20,sh:[0xc8302a,0x2a4a9a,0xffffff],sign:'대한민국 대사관',sub:'영사과 · 긴급',sc:'#2a4a9a',p:['flag','book','stamp'],n:{nm:'대사',male:1,top:0xffffff,jacket:0x2a2a3a,bottom:0x2a2a3a,tie:0xc8302a},me:'외교관',
+ L:[[0,'현지 상황이 급해졌네. 교민들이 도시 곳곳에 흩어져 있어.'],[1,'여권을 발급해서 전세기 게이트까지 모시고 갈게요.'],[0,'한 명도 빠짐없이 부탁하네. 전세기는 곧 뜬다.']]},
+t2_eng:{o:0,w:0x5a6070,f:0x4a4e58,c:0x8a8e98,cb:0xe8b030,sh:[0xe8b030,0x8a8e98,0x3a3e48],sign:'발전 설비동',sub:'진동 경보 단계 3',sc:'#e8a020',p:['wrench','screen','gauge'],n:{nm:'공장장',male:1,top:0x3a5a8a,bottom:0x2a3a5a,helmet:0xffd447},me:'엔지니어',
+ L:[[0,'기계가 공진으로 폭주하고 있어! 이대로면 부서진다.'],[1,'역위상 펄스로 흔들림을 잠재워 볼게요.'],[0,'좋아, 타이밍이 생명이다. 맡길게!']]},
+t2_farm:{o:1,w:0x8ab858,f:0x7aa848,c:0xa08050,cb:0x7a5a3a,sh:null,sign:'인생 마을 논',sub:'가뭄 · 장마 대비',sc:'#4a7a2a',p:['basket','shovel','plant'],n:{nm:'이장님',male:1,top:0xe8e0c8,bottom:0x5a5a4a,cap:0xd8c890},me:'농부',
+ L:[[0,'윗논은 바짝 말랐는데 아랫논은 물이 넘치려고 하네.'],[1,'물꼬를 열고 닫아서 물을 골고루 나눌게요.'],[0,'홍수만 막아 주면 올해 농사는 풍년이야!']]},
+t2_film:{o:0,w:0x2a2a30,f:0x3a3a40,c:0x4a4a50,cb:0x2a2a2a,sh:[0xffd447,0xe8e8e8,0xc83a3a],sign:'블록버스터 세트장',sub:'씬 42 · 원테이크',sc:'#ffd447',p:['clap','camera','cup'],n:{nm:'조감독',male:0,top:0x2a2a2a,bottom:0x3a3a4a,cap:0xc83a3a},me:'영화감독',
+ L:[[0,'감독님, 원테이크 씬 준비 끝났습니다. 카메라 3대 대기 중!'],[1,'맞는 카메라가 잡는 순간 큐 사인을 줄게요.'],[0,'NG 없이 한 번에 가시죠. 슬레이트 칩니다!']]},
+t2_fin:{o:0,w:0x1a2a3a,f:0x2a3440,c:0x3a4a5a,cb:0x1a2430,sh:[0x3ae87a,0xe83a4a,0xe8e8e8],sign:'트레이딩 룸',sub:'장 마감 1시간 전',sc:'#3ae07a',p:['screen','screen','cup'],n:{nm:'본부장',male:1,top:0xffffff,jacket:0x2a2a3a,bottom:0x2a2a3a,tie:0x2a4a9a},me:'금융인',
+ L:[[0,'쌍둥이 자산 가격이 크게 벌어졌어. 기회야.'],[1,'괴리가 가장 클 때 엮어서 차익을 낚을게요.'],[0,'타이밍이 전부다. 황금 순간을 놓치지 마.']]},
+t2_fire:{o:0,w:0xc8483a,f:0x6a6a6a,c:0xd8d8d8,cb:0xc8302a,sh:[0xffd447,0xc8302a,0xe8e8e8],sign:'인생 마을 소방서',sub:'119 출동 대기',sc:'#c8302a',p:['helmet','radio','axe'],n:{nm:'소방서장',male:1,top:0x2a2a3a,bottom:0x2a2a3a,cap:0xc8302a},me:'소방관',
+ L:[[0,'아파트 화재 신고! 위층에 불길이 번지고 있다.'],[1,'바로 진입해서 화점 뿌리까지 꺼 버릴게요.'],[0,'고압 방수 준비 끝. 무조건 무사히 돌아와라!']]},
+t2_guide:{o:1,w:0x8ac8e8,f:0xd8c8a8,c:0xe8d8b8,cb:0x3a8a6a,sh:null,sign:'시티 투어',sub:'랜드마크 4곳 · 단체',sc:'#2a7a5a',p:['flag','map','camera'],n:{nm:'여행사 실장',male:0,top:0xfff0d0,jacket:0x3a8a6a,bottom:0x3a3a4a},me:'여행 가이드',
+ L:[[0,'오늘 단체 손님은 8분이에요. 다들 구경하다 잘 흩어지세요.'],[1,'깃발 들고 한 분도 안 잃어버리고 모실게요.'],[0,'랜드마크 4곳 돌고 투어 버스까지! 잘 부탁해요.']]},
+t2_hair:{o:0,w:0xf8e8ec,f:0xe8d8dc,c:0xffffff,cb:0xd8a8b8,sh:[0xe88aa8,0xffffff,0xc8a8e8,0x8ad0e8],sign:'헤어 살롱',sub:'커트 · 펌 · 염색',sc:'#c85a8a',p:['scissors','mirror','bottle'],n:{nm:'원장님',male:0,top:0x2a2a2a,bottom:0x2a2a2a},me:'미용사',
+ L:[[0,'오늘 예약 손님 4분이에요. 원하는 길이가 다 달라요.'],[1,'점선 길이에 딱 맞춰서 자를게요.'],[0,'너무 많이 자르면 되돌릴 수 없어요. 조심!']]},
+t2_heavy:{o:1,w:0xc8b090,f:0xa89070,c:0xe8b030,cb:0x5a5a5a,sh:null,sign:'도로 공사 현장',sub:'안전 제일',sc:'#c88a10',p:['cone','helmet','wrench'],n:{nm:'현장 소장',male:1,top:0xe87a2a,bottom:0x3a4a5a,helmet:0xffffff},me:'건축·정비 기사',
+ L:[[0,'비 때문에 도로에 웅덩이가 잔뜩 패였어.'],[1,'굴삭기로 메우고 진동 다짐으로 단단히 굳힐게요.'],[0,'차가 다녀도 꺼지지 않게 확실히 부탁해!']]},
+t2_idol:{o:0,w:0x2a1a3a,f:0x3a2a4a,c:0xe84aa8,cb:0x2a1a3a,sh:[0xe84aa8,0x4ae8e8,0xffd447,0xffffff],sign:'가요대전 대기실',sub:'생방송 D-0',sc:'#e84aa8',p:['mic','mirror','cup'],n:{nm:'매니저',male:1,top:0x2a2a2a,bottom:0x2a2a2a,cap:0x2a2a2a},me:'아이돌',
+ L:[[0,'생방송 들어간다! 그런데 무대 장비가 여기저기 흩어졌어.'],[1,'카메라 밖에선 장비를 줍고, 카메라 안에선 완벽하게 할게요.'],[0,'그래, 실수하면 전국에 다 나가. 파이팅!']]},
+t2_king:{o:1,w:0x5a5a6a,f:0x6a6a70,c:0x8a7a6a,cb:0x4a3a3a,sh:null,sign:'우리 구역 입구',sub:'황소파 구역 → 이쪽',sc:'#c83a2a',p:['crown','bat','box'],n:{nm:'오른팔',male:1,top:0x2a2a2a,jacket:0x4a4a4a,bottom:0x2a2a2a},me:'지역의 왕',
+ L:[[0,'형님, 황소파 놈들이 우리 구역을 넘보고 있습니다.'],[1,'그럼 이번엔 우리가 쳐들어가지.'],[0,'골목 끝에 구역 짱이 있습니다. 조심하십쇼!']]},
+t2_lawyer:{o:0,w:0x6a4a34,f:0x5a3a2a,c:0x8a6a4a,cb:0x4a2a1a,sh:[0x8a2a2a,0x2a4a2a,0x2a2a5a,0xc8a050],sign:'법무법인 정의',sub:'형사 · 민사 · 증거 분석',sc:'#c8a050',p:['book','scale','paper'],n:{nm:'의뢰인',male:1,top:0xe8e8e8,jacket:0x5a5a6a,bottom:0x3a3a4a},me:'변호사',
+ L:[[0,'변호사님, 저는 정말 억울합니다. 증언들이 다 엉터리예요.'],[1,'같은 장소, 같은 시각인데 말이 다른 증언을 찾아볼게요.'],[0,'모순만 찾으면 이길 수 있겠죠? 부탁드립니다.']]},
+t2_magic:{o:0,w:0x2a1a4a,f:0x3a2a5a,c:0x6a3a8a,cb:0x2a1a3a,sh:[0xc8a0ff,0xffd447,0xe84a8a],sign:'마법 극장',sub:'오늘의 공연 · 거울 마술',sc:'#c8a0ff',p:['hat','card','candle'],n:{nm:'조수',male:0,top:0xc83a5a,bottom:0x2a2a2a},me:'마술사',
+ L:[[0,'선생님, 거울 속 분신이 반대로 움직여요!'],[1,'반전된 동선을 읽어서 둘 다 마법진에 올릴게요.'],[0,'동시에 올라서야 마술이 완성돼요. 관객들이 기다려요!']]},
+t2_missk:{o:0,w:0x3a1a3a,f:0x4a2a4a,c:0xf0d8e8,cb:0xc8a050,sh:[0xffd447,0xffffff,0xe88ab8],sign:'미스코리아 파이널',sub:'본선 무대 · 생중계',sc:'#ffd447',p:['crown','mirror','flower'],n:{nm:'코디',male:0,top:0x2a2a2a,bottom:0x2a2a2a},me:'참가자',
+ L:[[0,'파이널 무대예요. 황금 스포트라이트를 먼저 차지해야 해요.'],[1,'빛 안에서 포즈를 터뜨려 호감도를 채울게요.'],[0,'100% 먼저 채우면 왕관은 당신 거예요!']]},
+t2_monk:{o:1,w:0x6a8a5a,f:0x5a7a4a,c:0x8a6a4a,cb:0x5a3a2a,sh:null,sign:'산중 암자',sub:'감로수 공양',sc:'#7a4a1a',p:['bowl','candle','flower'],n:{nm:'큰스님',male:1,top:0x8a8070,bottom:0x8a8070,bald:true},me:'스님',
+ L:[[0,'계곡 물이 불었구나. 감로수를 들고 절까지 가야 한다.'],[1,'한 방울도 쏟지 않고 징검다리를 건너겠습니다.'],[0,'마음을 고요히 하거라. 서두르면 쏟는 법이니.']]},
+t2_nasa:{o:0,w:0x1a1a30,f:0x2a2a40,c:0xe8e8f0,cb:0x3a3a5a,sh:[0x8ab4ff,0xe8e8f0,0xffd447],sign:'NASA 관측 통제실',sub:'중력 렌즈 관측',sc:'#8ab4ff',p:['screen','telescope','cup'],n:{nm:'수석 연구원',male:0,top:0xffffff,bottom:0x3a3a5a},me:'연구원',
+ L:[[0,'130억 광년 떨어진 은하의 빛이 들어오고 있어요.'],[1,'중력 렌즈로 빛을 굽혀서 센서에 모아 볼게요.'],[0,'성공하면 인류가 본 가장 오래된 빛이에요!']]},
+t2_nco:{o:1,w:0x6a6a4a,f:0x6a5a3a,c:0x6a6a4a,cb:0x4a4a2a,sh:null,sign:'제1 보급소',sub:'최전선 → 참호',sc:'#3a4a1a',p:['ammo','medkit','radio'],n:{nm:'중대장',male:1,top:0x4a5a3a,bottom:0x4a5a3a,cap:0x4a5a3a},me:'부사관',
+ L:[[0,'최전선 참호에 탄약이랑 구급함이 바닥났다.'],[1,'제가 직접 탄약과 포탄, 구급함을 나르겠습니다.'],[0,'진지가 무너지면 끝이다. 서둘러!']]},
+t2_ocean:{o:0,w:0x1a3a5a,f:0x2a4a6a,c:0xc8d8e0,cb:0xe8b030,sh:[0xe8b030,0x4ae8e8,0xffffff],sign:'심해 탐사선',sub:'잠수정 격납고',sc:'#4ad8e8',p:['lamp','sample','screen'],n:{nm:'선장',male:1,top:0xffffff,bottom:0x2a3a5a,cap:0x2a3a5a},me:'해양 탐사원',
+ L:[[0,'열수 분출공 근처는 칠흑같이 어둡다. 샘플 4개가 필요해.'],[1,'조명을 켜고 내려가서 다 채취해 올게요.'],[0,'산소 잘 보고 모선으로 꼭 돌아와라.']]},
+t2_painter:{o:0,w:0xd8d4cc,f:0xa8a098,c:0xe8e0d0,cb:0x6a5a4a,sh:[0xe84a4a,0x4a8ae8,0xffd447,0x4ac87a],sign:'아틀리에',sub:'개인전 준비 중',sc:'#8a4a2a',p:['palette','brush','easel'],n:{nm:'갤러리 관장',male:0,top:0x2a2a2a,bottom:0x8a2a3a},me:'화가',
+ L:[[0,'아틀리에 그림 속 색이 다 사라지고 흑백이 됐어요!'],[1,'붓길로 괴물을 가둬서 색을 되찾아 올게요.'],[0,'명화가 돌아와야 전시를 열 수 있어요. 부탁해요.']]},
+t2_pastor:{o:0,w:0x3a3040,f:0x4a3a30,c:0x8a6a4a,cb:0x4a3020,sh:[0xffd447,0xffb050,0xe8e8e8],sign:'작은 교회',sub:'저녁 예배',sc:'#ffd447',p:['candle','book','candle'],n:{nm:'장로님',male:1,top:0xe8e8e8,jacket:0x3a3a4a,bottom:0x3a3a4a},me:'목사',
+ L:[[0,'목사님, 정전이 됐어요. 아이들이 어둠 속에 있어요.'],[1,'일곱 등불을 지키면서 아이들을 데려올게요.'],[0,'어둠이 등불을 노려요. 십자가 빛으로 지켜 주세요!']]},
+t2_piano:{o:0,w:0x2a2430,f:0x5a3a2a,c:0x1a1a1a,cb:0x1a1a1a,sh:[0xe8e8e8,0x1a1a1a,0xc8a050],sign:'콘서트홀 무대 뒤',sub:'리사이틀 · 앙코르',sc:'#c8a050',p:['note','flower','cup'],n:{nm:'지휘자',male:1,top:0xffffff,jacket:0x1a1a1a,bottom:0x1a1a1a,tie:0x1a1a1a},me:'피아니스트',
+ L:[[0,'오늘 악보가 살아 움직인다는 소문이 있어요.'],[1,'오선지 위를 달려서 마지막 마디까지 갈게요.'],[0,'멈추지 말고 끝까지 연주해 주세요!']]},
+t2_pilot:{o:0,w:0x4a5a6a,f:0x5a6470,c:0x8a949e,cb:0x3a4a5a,sh:[0xe8e8e8,0x4a8ae8,0xffd447],sign:'작전 브리핑실',sub:'편대 요격 임무',sc:'#ffd447',p:['helmet','map','radio'],n:{nm:'편대장',male:1,top:0x5a6a4a,bottom:0x5a6a4a},me:'조종사',
+ L:[[0,'적 편대가 구름 바다 위로 도망치고 있다.'],[1,'바로 이륙해서 락온 후 격추하겠습니다.'],[0,'좋아, 콜사인 확인. 출격하라!']]},
+t2_polar:{o:1,w:0xd8e8f4,f:0xe8f0f8,c:0xc8d8e8,cb:0xe84a2a,sh:null,sign:'남극 기지',sub:'빙붕 시추 구역',sc:'#c8302a',p:['drill','sample','radio'],n:{nm:'기지 대장',male:1,top:0xe84a2a,bottom:0x3a3a4a,cap:0x3a3a4a},me:'극지 연구원',
+ L:[[0,'블리자드가 오기 전에 빙붕 코어 샘플 5개를 확보해야 해.'],[1,'시추해서 드론으로 바로바로 보낼게요.'],[0,'얼음이 갈라진 곳은 조심해라!']]},
+t2_police:{o:0,w:0x3a4a6a,f:0x4a4e58,c:0xd8d8e0,cb:0x2a3a6a,sh:[0x2a3a6a,0xe8e8e8,0xffd447],sign:'인생 마을 경찰서',sub:'강력계',sc:'#2a3a8a',p:['radio','paper','cup'],n:{nm:'반장님',male:1,top:0xe8e8f0,jacket:0x2a3a6a,bottom:0x2a3a5a,cap:0x2a3a6a},me:'경찰관',
+ L:[[0,'수배범이 골목으로 달아났다. 비까지 오는군.'],[1,'끝까지 쫓아가서 호송차에 태우겠습니다.'],[0,'놓치면 안 된다. 출동!']]},
+t2_politician:{o:0,w:0xe8e4dc,f:0x8a2a2a,c:0x6a4a3a,cb:0x3a2a20,sh:[0x2a4a9a,0xc8302a,0xffffff],sign:'선거 캠프',sub:'D-1 · 마지막 유세',sc:'#2a4a9a',p:['mic','flag','paper'],n:{nm:'선거 참모',male:0,top:0xffffff,jacket:0x2a4a9a,bottom:0x2a2a3a},me:'후보',
+ L:[[0,'내일이 투표일이에요. 아직 마음 못 정한 유권자가 많아요.'],[1,'한 명이라도 더 만나서 마음을 얻을게요.'],[0,'과반만 넘기면 당선이에요. 힘내세요!']]},
+t2_progamer:{o:0,w:0x1a1a2a,f:0x2a2a3a,c:0x2a2a3a,cb:0x4a2a8a,sh:[0x8a4ae8,0x4ae8e8,0xe84a8a],sign:'결승 무대 부스',sub:'최종 세트',sc:'#8a4ae8',p:['screen','headset','cup'],n:{nm:'코치',male:1,top:0x4a2a8a,bottom:0x2a2a2a},me:'프로게이머',
+ L:[[0,'최종 세트다. 라이벌 3명이 전부 너만 노릴 거야.'],[1,'룬 콤보로 하나씩 잡고 넥서스까지 밀게요.'],[0,'우승컵이 바로 눈앞이다. 가자!']]},
+t2_rapper:{o:0,w:0x3a3a40,f:0x4a4a50,c:0x8a8a90,cb:0x2a2a30,sh:[0xffd447,0xe84a4a,0x4ae8a8],sign:'막차 · 2호선',sub:'언더그라운드 사이퍼',sc:'#ffd447',p:['mic','speaker','cup'],n:{nm:'크루 형',male:1,top:0x2a2a2a,bottom:0x3a4a6a,cap:0xc83a3a},me:'래퍼',
+ L:[[0,'막차 안에서 사이퍼가 열렸다. 마이크 잡는 놈이 주인공이야.'],[1,'마이크 낚아채서 칸 전체를 내 팬으로 만들게요.'],[0,'좋아, 비트 들어간다. 보여 줘!']]},
+t2_reporter:{o:0,w:0xe0dcd4,f:0x8a8a8a,c:0xe8e4dc,cb:0x3a3a4a,sh:[0xe8e8e8,0xc8302a,0x2a2a2a],sign:'인생일보 편집국',sub:'단독 · 특종',sc:'#c8302a',p:['camera','paper','cup'],n:{nm:'편집장',male:1,top:0xffffff,bottom:0x3a3a4a,tie:0xc8302a},me:'기자',
+ L:[[0,'제보가 들어왔어. 그런데 누군가 계속 방해하고 있어.'],[1,'방해를 뚫고 진실을 사진으로 남길게요.'],[0,'내일 1면이다. 셔터 타이밍 놓치지 마!']]},
+t2_sf:{o:0,w:0x3a3e34,f:0x4a4a40,c:0x5a5a4a,cb:0x2a2e24,sh:[0x4a5a3a,0x2a2a2a,0x8a8a6a],sign:'작전 대기실',sub:'건물 진입 작전',sc:'#8a9a5a',p:['map','radio','ammo'],n:{nm:'팀장',male:1,top:0x3a3e34,bottom:0x3a3e34,cap:0x2a2a2a},me:'특수부대원',
+ L:[[0,'낡은 아파트에 무장 세력이 숨어 있다.'],[1,'방마다 진입해서 깔끔하게 소탕하겠습니다.'],[0,'레이저 한 줄로 정확하게. 진입 준비!']]},
+t2_singer:{o:0,w:0x3a2030,f:0x5a3a2a,c:0x8a2a3a,cb:0x3a1a20,sh:[0xffd447,0xe8e8e8,0x8a2a3a],sign:'오래된 극장',sub:'오늘 밤 단 하루 공연',sc:'#ffd447',p:['mic','note','flower'],n:{nm:'극장 관리인',male:1,top:0x5a4a3a,bottom:0x3a3a3a},me:'가수',
+ L:[[0,'이 극장엔 유령 오케스트라가 산다오. 악보도 다 흩어졌지.'],[1,'악보 10장을 다 모아서 마이크 앞에서 노래할게요.'],[0,'유령들한테 잡히지 않게 조심하시오.']]},
+t2_soccer:{o:1,w:0x2a7a3a,f:0x3a9a4a,c:0xe8e8e8,cb:0x2a4a8a,sh:null,sign:'인생 마을 스타디움',sub:'후반 추가 시간',sc:'#1a3a8a',p:['ball','cone','trophy'],n:{nm:'감독',male:1,top:0x2a2a3a,bottom:0x2a2a3a},me:'축구선수',
+ L:[[0,'하프라인부터 혼자 뚫어야 한다. 수비가 두꺼워.'],[1,'돌파해서 골키퍼랑 1:1로 3골 넣을게요.'],[0,'좋아, 관중들이 네 이름을 부르고 있다!']]},
+t2_spy:{o:0,w:0x1a1e24,f:0x2a2e34,c:0x3a3e44,cb:0x1a1e24,sh:[0x4ae87a,0x2a2a2a,0x8a8a8a],sign:'안전 가옥',sub:'작전명: 그림자',sc:'#4ae87a',p:['screen','paper','radio'],n:{nm:'요원 K',male:0,top:0x2a2a2a,jacket:0x1a1a1a,bottom:0x1a1a1a},me:'정보요원',
+ L:[[0,'적 시설 안에 도청 단말기 4대가 숨겨져 있어.'],[1,'그림자를 타고 들어가서 전부 털고 빠져나올게요.'],[0,'경비 시야에 들어가면 끝이야. 조용히.']]},
+t2_swim:{o:1,w:0x4a9ad8,f:0xd8c8a0,c:0xe8e8e8,cb:0x2a6aa8,sh:null,sign:'오픈워터 마라톤',sub:'출발선',sc:'#1a5aa0',p:['cup','trophy','flag'],n:{nm:'코치',male:0,top:0x2a6aa8,bottom:0x2a2a3a,cap:0xffffff},me:'수영선수',
+ L:[[0,'오늘 바다는 역조가 세다. 장애물도 떠다니고.'],[1,'역조는 뚫고, 장애물은 잠영으로 피할게요.'],[0,'1위로 골인하면 국가대표다. 출발 준비!']]},
+t2_tax:{o:0,w:0xe8e4d8,f:0x9a8a7a,c:0xf4f0e8,cb:0x5a6a7a,sh:[0xe8e0c8,0x2a4a7a,0xc8a050],sign:'세무 회계 사무소',sub:'종합소득세 신고',sc:'#2a4a7a',p:['paper','calc','cup'],n:{nm:'사장님 고객',male:1,top:0xe8e8e8,jacket:0x6a5a4a,bottom:0x3a3a3a},me:'세무사',
+ L:[[0,'세금이 너무 많이 나왔어요. 방법이 없을까요?'],[1,'공제 항목을 다 찾아서 환급으로 바꿔 드릴게요.'],[0,'정말요? 잘 부탁드립니다, 세무사님!']]},
+t2_teacher:{o:0,w:0xf0e8d8,f:0xc8a070,c:0xc89a60,cb:0x8a6a4a,sh:[0xe84a4a,0xffd447,0x4a8ae8,0x4ac87a],sign:'3학년 2반',sub:'4교시 · 수업 중',sc:'#2a6a3a',p:['book','apple','chalk'],n:{nm:'교감 선생님',male:1,top:0xffffff,jacket:0x5a5a6a,bottom:0x3a3a4a},me:'교사',
+ L:[[0,'선생님, 2반 교실이 또 난리입니다.'],[1,'떠드는 아이들을 정리하고 판서를 끝내 볼게요.'],[0,'4교시 안에 수업을 마쳐 주세요. 부탁합니다.']]},
+t2_wine:{o:0,w:0x4a2028,f:0x5a3a2a,c:0x6a3a2a,cb:0x3a1a1a,sh:[0x6a1a2a,0x8a2a3a,0xc8a050,0x3a5a2a],sign:'와인 셀러',sub:'블라인드 테이스팅',sc:'#c8a050',p:['bottle','glass','glass'],n:{nm:'셀러 마스터',male:1,top:0xffffff,jacket:0x3a1a1a,bottom:0x2a2a2a},me:'소믈리에',
+ L:[[0,'라벨을 가린 와인이야. 향 다섯 가지를 찾아내 봐.'],[1,'눈을 감고 향기의 흐름을 따라가 볼게요.'],[0,'정답이면 오늘의 수석 소믈리에는 자네야.']]}
+};
+
+const CSS=`#mgTalk{position:fixed;inset:0;z-index:9;background:#000;font-family:'Noto Sans KR','Malgun Gothic',sans-serif}
+#mgTalk canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#mgTalk .bub{position:absolute;left:50%;top:24%;transform:translateX(-50%);width:max-content;max-width:min(560px,86vw);background:#fffaf2;color:#2a2a2a;border-radius:18px;padding:12px 24px 14px;font:800 clamp(16px,2.6vw,21px)/1.45 'Noto Sans KR',sans-serif;box-shadow:0 8px 30px #0006;opacity:0;transition:opacity .35s;text-align:center;word-break:keep-all;pointer-events:none}
+#mgTalk .bub.on{opacity:1}#mgTalk .bub small{display:block;font:700 13px 'Noto Sans KR',sans-serif;color:var(--tc,#2a8a5a);margin-bottom:4px}
+#mgTalk .nx{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:10px;align-items:center}
+#mgTalk .nx span{font:700 13px 'Noto Sans KR',sans-serif;color:#fff;background:#0008;border-radius:999px;padding:7px 14px}
+#mgTalk .nx button{font:800 18px 'Noto Sans KR',sans-serif;padding:12px 26px;border-radius:14px;border:0;background:#ffd447;color:#2a1a08;cursor:pointer;box-shadow:0 6px 20px #0006;display:none}
+#mgTalk .skip{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));font:700 13px 'Noto Sans KR',sans-serif;color:#fff;background:#0007;border:1px solid #fff4;border-radius:999px;padding:7px 14px;cursor:pointer}`;
+
+function play(root,id,ctx){
+  const D=T[id];if(!D||OWN[id]||!window.THREE)return Promise.resolve();
+  return new Promise(resolve=>{
+  ctx=ctx||{};
+  if(!document.getElementById('mgTalkCss')){const s=document.createElement('style');s.id='mgTalkCss';s.textContent=CSS;document.head.appendChild(s)}
+  const W3=window.W3D||{};const SS=(typeof S!=='undefined'&&S)||{};
+  const male=ctx.male!==false,look=ctx.look;
+  const wrap=document.createElement('div');wrap.id='mgTalk';wrap.style.setProperty('--tc',D.sc||'#2a8a5a');root.appendChild(wrap);
+  let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true})}catch(e){wrap.remove();resolve();return}
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));wrap.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(52,1,.1,120);
+  const M=c=>new THREE.MeshLambertMaterial({color:c}),MB=c=>new THREE.MeshBasicMaterial({color:c});
+  const UB=new THREE.BoxGeometry(1,1,1);
+  const BX=(w,h,d,mt,x,y,z,par)=>{const m=new THREE.Mesh(UB,typeof mt==='number'?M(mt):mt);m.scale.set(w,h,d);m.position.set(x,y,z);(par||scene).add(m);return m};
+  const CY=(rt,rb,h,mt,x,y,z,par,seg)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||16),typeof mt==='number'?M(mt):mt);m.position.set(x,y,z);(par||scene).add(m);return m};
+  const SP=(r,mt,x,y,z,par)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),typeof mt==='number'?M(mt):mt);m.position.set(x,y,z);(par||scene).add(m);return m};
+  const shade=(c,k)=>{const o=new THREE.Color(c);o.multiplyScalar(k);return o.getHex()};
+  const out=!!D.o;
+  scene.background=new THREE.Color(out?shade(D.w,1.15):shade(D.w,.6));
+  scene.fog=new THREE.Fog(scene.background.getHex(),14,out?40:28);
+  scene.add(new THREE.HemisphereLight(0xfff8f0,out?0x6a7a5a:0x5a5060,.85));
+  const sun=new THREE.DirectionalLight(0xfff2dc,.55);sun.position.set(-4,9,6);scene.add(sun);
+  const key=new THREE.PointLight(0xfff0d8,.5,14);key.position.set(0,3.6,1.5);scene.add(key);
+
+  /* 방 / 바깥 */
+  BX(16,.1,16,D.f,0,-.05,0);
+  if(!out){
+    BX(12,6,.2,D.w,0,3,-4.2);
+    const sw=BX(.2,6,10,shade(D.w,.8),-5.2,3,0.6);sw.rotation.y=.18;const sw2=BX(.2,6,10,shade(D.w,.8),5.2,3,0.6);sw2.rotation.y=-.18;
+    BX(12,.3,.3,shade(D.w,.7),0,.15,-4.05);   // 걸레받이
+    if(D.sh){[1.9,3.0].forEach((y,r)=>{BX(6.6,.08,.5,0x9a7a5a,0,y,-3.85);let x=-3.1;while(x<3.1){const w=.24+Math.random()*.22,h=.42+Math.random()*.32;BX(w,h,.34,D.sh[(Math.random()*D.sh.length)|0],x+w/2,y+.04+h/2,-3.8);x+=w+.04+Math.random()*.06}})}
+  }else{
+    /* 바깥: 하늘·먼 언덕·울타리 */
+    const sky=BX(60,20,.2,MB(shade(D.w,1.25)),0,8,-18);
+    for(let i=0;i<7;i++){const h=SP(3+Math.random()*3,shade(D.f,.85+Math.random()*.15),-18+i*6,-1,-14-Math.random()*3);h.scale.y=.5}
+    for(let x=-6;x<=6;x+=1.2){BX(.12,1,.12,0xe8e0d0,x,.5,-4.2)}BX(13,.1,.06,0xe8e0d0,0,.75,-4.2);BX(13,.1,.06,0xe8e0d0,0,.4,-4.2);
+    for(let i=0;i<5;i++){const x=(i<2?-1:1)*(3.6+Math.random()*2),z=-2.5-Math.random()*3;CY(.12,.16,1.4,0x6a4a2a,x,.7,z);SP(.9,shade(D.f,.8),x,1.9,z)}
+  }
+  /* 간판 */
+  if(D.sign){const cv=document.createElement('canvas');cv.width=512;cv.height=200;const g=cv.getContext('2d');g.fillStyle='#fbf8f2';g.fillRect(0,0,512,200);g.fillStyle=D.sc||'#2a6a4a';g.fillRect(0,0,512,14);g.textAlign='center';g.font="900 64px 'Noto Sans KR','Malgun Gothic',sans-serif";g.fillText(D.sign,256,104,480);g.fillStyle='#6a6a6a';g.font="700 34px 'Noto Sans KR','Malgun Gothic',sans-serif";g.fillText(D.sub||'',256,160,480);
+    const tx=new THREE.CanvasTexture(cv);const pl=new THREE.Mesh(new THREE.PlaneGeometry(3.2,1.25),new THREE.MeshBasicMaterial({map:tx}));pl.position.set(-2.6,out?2.5:4.4,out?-3.9:-4.08);if(out){BX(.12,2,.12,0x6a4a2a,-3.6,1,-4);BX(.12,2,.12,0x6a4a2a,-1,1,-4);pl.position.z=-3.92}scene.add(pl);
+    const bd=BX(3.3,1.35,.06,shade(D.cb,1),pl.position.x,pl.position.y,pl.position.z-.04)}
+  /* 카운터 */
+  const CZ=.1;BX(5.6,1.0,1.0,D.cb,0,.5,CZ);BX(5.9,.1,1.2,D.c,0,1.05,CZ);
+  /* 소품 */
+  const props=D.p||[];const px=[-1.9,-1.05,1.05,1.9];
+  props.forEach((k,i)=>{const g=new THREE.Group();g.position.set(px[i%4]+(i>=4?.4:0),1.1,CZ-.05);scene.add(g);prop(k,g,D)});
+  function prop(k,g,D){const a=D.sc?new THREE.Color(D.sc).getHex():0xc83a3a;
+    switch(k){
+    case 'cup':CY(.13,.11,.26,0xffffff,0,.13,0,g);CY(.11,.11,.02,0x5a3a20,0,.255,0,g);break;
+    case 'screen':BX(.9,.56,.05,0x1a1a1a,0,.42,0,g);BX(.82,.48,.02,MB(0x3a6a9a),0,.42,.03,g);BX(.08,.16,.08,0x2a2a2a,0,.08,0,g);BX(.3,.02,.2,0x2a2a2a,0,.01,0,g);g.rotation.y=(g.position.x<0?.25:-.25);break;
+    case 'book':for(let j=0;j<3;j++){BX(.5,.08,.36,[0x8a2a2a,0x2a4a7a,0x3a6a3a][j],0,.04+j*.085,0,g).rotation.y=j*.2-.2}break;
+    case 'paper':for(let j=0;j<4;j++)BX(.42,.015,.56,0xfafaf4,0,.01+j*.018,0,g).rotation.y=j*.15;break;
+    case 'trophy':CY(.16,.1,.08,0x5a3a20,0,.04,0,g);CY(.04,.04,.2,0xe8c040,0,.18,0,g);CY(.2,.08,.26,0xe8c040,0,.41,0,g);break;
+    case 'ball':SP(.2,a,0,.2,0,g);break;
+    case 'flag':CY(.02,.02,.9,0x8a8a8a,0,.45,0,g);BX(.5,.32,.02,a,.25,.72,0,g);CY(.12,.12,.04,0x4a4a4a,0,.02,0,g);break;
+    case 'mic':CY(.1,.12,.04,0x2a2a2a,0,.02,0,g);CY(.015,.015,.6,0x6a6a6a,0,.32,0,g);SP(.07,0x8a8a8a,0,.66,0,g);break;
+    case 'headset':{const t=new THREE.Mesh(new THREE.TorusGeometry(.16,.025,8,20,Math.PI),M(0x2a2a2a));t.position.y=.2;g.add(t);BX(.08,.14,.12,0x2a2a2a,-.16,.18,0,g);BX(.08,.14,.12,0x2a2a2a,.16,.18,0,g)}break;
+    case 'lamp':CY(.12,.14,.06,0x4a4a4a,0,.03,0,g);CY(.02,.02,.4,0x4a4a4a,0,.23,0,g);CY(.08,.18,.18,0xe8c050,0,.48,0,g);SP(.06,MB(0xfff0b0),0,.42,0,g);break;
+    case 'candle':for(let j=0;j<3;j++){CY(.05,.05,.25+j*.07,0xf4ecd8,(j-1)*.16,.13+j*.035,0,g);SP(.035,MB(0xffb040),(j-1)*.16,.3+j*.07,0,g)}break;
+    case 'plant':CY(.13,.1,.22,0xc8784a,0,.11,0,g);SP(.2,0x4a8a3a,0,.36,0,g);SP(.14,0x5a9a4a,.1,.48,.04,g);break;
+    case 'flower':CY(.07,.09,.24,0xe8e8f0,0,.12,0,g);for(let j=0;j<5;j++)SP(.06,[0xe84a6a,0xffd447,0xff8ab0][j%3],Math.cos(j*1.3)*.08,.32+Math.sin(j)*.04,Math.sin(j*1.3)*.08,g);break;
+    case 'bottle':CY(.08,.08,.4,0x3a1a20,0,.2,0,g);CY(.03,.05,.14,0x3a1a20,0,.47,0,g);BX(.1,.12,.01,0xf4ecd8,0,.2,.08,g);break;
+    case 'glass':CY(.07,.03,.12,new THREE.MeshLambertMaterial({color:0xe8e8f8,transparent:true,opacity:.6}),0,.24,0,g);CY(.01,.01,.14,0xe8e8f8,0,.09,0,g);CY(.06,.06,.01,0xe8e8f8,0,.01,0,g);CY(.06,.05,.05,0x8a1a2a,0,.22,0,g);break;
+    case 'map':BX(.8,.01,.56,0xe8d8a8,0,.01,0,g);BX(.3,.012,.04,a,.05,.02,.05,g);SP(.03,a,.2,.02,-.1,g);break;
+    case 'radio':BX(.4,.24,.18,0x3a4a2a,0,.12,0,g);CY(.01,.01,.4,0x2a2a2a,.14,.44,0,g);BX(.08,.08,.02,MB(0x7aff7a),-.1,.15,.1,g);break;
+    case 'ammo':BX(.5,.26,.26,0x4a5a2a,0,.13,0,g);BX(.52,.04,.28,0x3a4a1a,0,.27,0,g);break;
+    case 'medkit':BX(.42,.26,.24,0xf4f4f4,0,.13,0,g);BX(.16,.04,.25,0xd83a3a,0,.13,0,g);BX(.04,.16,.25,0xd83a3a,0,.13,0,g);break;
+    case 'helmet':{const h=SP(.2,a,0,.08,0,g);h.scale.y=.75;BX(.42,.03,.3,a,0,.04,.02,g)}break;
+    case 'wrench':BX(.5,.04,.08,0x9a9aa0,0,.03,0,g).rotation.y=.4;break;
+    case 'gauge':CY(.18,.18,.06,0xe8e8e8,0,.25,0,g).rotation.x=Math.PI/2;BX(.02,.12,.02,0xd83a3a,0,.28,.04,g).rotation.z=.6;BX(.06,.16,.06,0x5a5a5a,0,.08,0,g);break;
+    case 'shovel':BX(.04,.7,.04,0x7a5a3a,0,.35,0,g).rotation.z=.5;BX(.18,.22,.03,0x8a8a90,.18,.05,0,g).rotation.z=.5;break;
+    case 'basket':CY(.24,.18,.22,0xb08a4a,0,.11,0,g);for(let j=0;j<5;j++)SP(.07,0xe8c040,Math.cos(j)*.1,.24,Math.sin(j)*.1,g);break;
+    case 'bag':CY(.18,.22,.36,0xc8a878,0,.18,0,g);for(let j=0;j<4;j++)SP(.05,0x5a3a1a,Math.cos(j*1.7)*.08,.37,Math.sin(j*1.7)*.08,g);break;
+    case 'grinder':BX(.24,.3,.24,0x2a2a2a,0,.15,0,g);CY(.1,.06,.2,new THREE.MeshLambertMaterial({color:0xd8d8e0,transparent:true,opacity:.7}),0,.4,0,g);break;
+    case 'glove':{const s=SP(.16,0x8a5a2a,0,.12,0,g);s.scale.set(1.2,.7,1)}break;
+    case 'bat':BX(.07,.07,.9,0xc99a5a,0,.04,0,g).rotation.y=.9;break;
+    case 'tray':BX(.6,.03,.4,0x9a9aa0,0,.02,0,g);CY(.06,.05,.12,0xffffff,-.12,.09,0,g);CY(.06,.05,.12,0xffffff,.12,.09,0,g);break;
+    case 'pot':CY(.24,.22,.3,0x9a9aa0,0,.15,0,g);CY(.25,.25,.03,0x7a7a80,0,.31,0,g);break;
+    case 'pan':CY(.22,.2,.06,0x2a2a2a,0,.03,0,g);BX(.4,.03,.05,0x2a2a2a,.38,.05,0,g);break;
+    case 'knife':BX(.34,.012,.06,0xd8d8e0,0,.01,0,g);BX(.14,.03,.05,0x2a2a2a,-.24,.015,0,g);break;
+    case 'pen':BX(.02,.02,.3,0x2a2a2a,0,.02,0,g).rotation.y=.6;BX(.4,.01,.3,0xffffff,.1,.005,0,g);break;
+    case 'rattle':CY(.02,.02,.3,0xffd447,0,.15,0,g);SP(.1,0xff8a8a,0,.34,0,g);break;
+    case 'toy':BX(.18,.18,.18,0x8ad0ff,-.1,.09,0,g);BX(.18,.18,.18,0xffd447,.1,.09,0,g);BX(.18,.18,.18,0xa8e88a,0,.27,0,g);break;
+    case 'clap':BX(.4,.3,.03,0x1a1a1a,0,.15,0,g);BX(.42,.07,.035,0xe8e8e8,0,.33,0,g).rotation.z=-.2;break;
+    case 'camera':BX(.32,.22,.2,0x2a2a2a,0,.11,0,g);CY(.07,.07,.14,0x1a1a1a,0,.12,.14,g).rotation.x=Math.PI/2;break;
+    case 'stamp':CY(.07,.09,.12,0x8a2a2a,0,.06,0,g);SP(.05,0x5a3a2a,0,.16,0,g);BX(.36,.01,.26,0xfafaf4,.26,.005,0,g);break;
+    case 'scale':CY(.02,.02,.5,0xc8a040,0,.25,0,g);BX(.5,.02,.02,0xc8a040,0,.5,0,g);CY(.09,.07,.03,0xc8a040,-.24,.38,0,g);CY(.09,.07,.03,0xc8a040,.24,.38,0,g);break;
+    case 'mirror':{const fr=CY(.24,.24,.04,0xc8a050,0,.34,0,g);fr.rotation.x=Math.PI/2;const gl=CY(.2,.2,.045,0xd8e8f4,0,.34,0,g);gl.rotation.x=Math.PI/2;BX(.06,.12,.06,0xc8a050,0,.06,0,g)}break;
+    case 'scissors':BX(.3,.015,.04,0xd8d8e0,0,.01,0,g).rotation.y=.3;BX(.3,.015,.04,0xd8d8e0,0,.02,0,g).rotation.y=-.3;break;
+    case 'cone':CY(.02,.16,.4,0xf07a2a,0,.2,0,g);CY(.11,.11,.06,0xffffff,0,.22,0,g);break;
+    case 'crown':CY(.16,.16,.12,0xe8c040,0,.06,0,g);for(let j=0;j<5;j++)SP(.035,0xe8c040,Math.cos(j*1.26)*.15,.15,Math.sin(j*1.26)*.15,g);break;
+    case 'box':BX(.4,.3,.3,0xb08a5a,0,.15,0,g);break;
+    case 'bowl':CY(.2,.12,.12,0x6a4a2a,0,.06,0,g);CY(.17,.17,.01,0xd8f0ff,0,.11,0,g);break;
+    case 'card':for(let j=0;j<3;j++)BX(.16,.01,.24,j===1?0xd83a3a:0xfafaf4,(j-1)*.12,.01+j*.005,0,g).rotation.y=(j-1)*.3;break;
+    case 'hat':CY(.2,.2,.02,0x1a1a1a,0,.01,0,g);CY(.13,.13,.3,0x1a1a1a,0,.16,0,g);CY(.135,.135,.05,0xc83a5a,0,.06,0,g);break;
+    case 'telescope':CY(.06,.09,.6,0xe8e8f0,0,.4,0,g).rotation.z=.8;CY(.02,.02,.3,0x4a4a4a,0,.15,0,g);break;
+    case 'sample':for(let j=0;j<3;j++)CY(.04,.04,.24,new THREE.MeshLambertMaterial({color:[0x4ae8e8,0xe8b030,0x8ae84a][j],transparent:true,opacity:.75}),(j-1)*.11,.12,0,g);break;
+    case 'drill':CY(.05,.05,.7,0x9a9aa0,0,.35,0,g);BX(.2,.2,.2,0xe84a2a,0,.7,0,g);break;
+    case 'note':for(let j=0;j<3;j++)BX(.3,.01,.42,0xfafaf4,(j-1)*.05,.01+j*.012,0,g).rotation.y=(j-1)*.15;break;
+    case 'speaker':BX(.32,.44,.28,0x1a1a1a,0,.22,0,g);CY(.1,.1,.02,0x3a3a3a,0,.28,.15,g).rotation.x=Math.PI/2;CY(.05,.05,.02,0x3a3a3a,0,.1,.15,g).rotation.x=Math.PI/2;break;
+    case 'apple':SP(.12,0xd83a3a,0,.12,0,g);BX(.02,.06,.02,0x5a3a1a,0,.26,0,g);break;
+    case 'chalk':BX(.4,.04,.12,0x7a5a3a,0,.02,0,g);for(let j=0;j<3;j++)CY(.015,.015,.14,[0xffffff,0xffd447,0xff8ab0][j],(j-1)*.08,.055,0,g).rotation.z=Math.PI/2;break;
+    case 'calc':BX(.24,.03,.32,0x2a2a2a,0,.015,0,g);BX(.2,.01,.08,MB(0xa8d8a8),0,.035,-.1,g);break;
+    case 'axe':BX(.05,.7,.05,0x8a5a2a,0,.35,0,g).rotation.z=.4;BX(.22,.16,.03,0xc83a2a,.16,.66,0,g);break;
+    case 'palette':{const p=CY(.26,.26,.02,0xd8b888,0,.01,0,g);p.scale.z=.7;[0xe84a4a,0x4a8ae8,0xffd447,0x4ac87a].forEach((c,j)=>SP(.04,c,Math.cos(j*1.2)*.15,.03,Math.sin(j*1.2)*.1,g))}break;
+    case 'brush':for(let j=0;j<3;j++)CY(.012,.012,.42,0x8a5a2a,(j-1)*.04,.2,0,g).rotation.z=(j-1)*.15;CY(.12,.1,.18,0xe8e8f0,0,.09,0,g);break;
+    case 'easel':BX(.04,.8,.04,0x8a6a4a,-.15,.4,0,g).rotation.z=-.15;BX(.04,.8,.04,0x8a6a4a,.15,.4,0,g).rotation.z=.15;BX(.4,.32,.02,0xfafaf4,0,.55,.03,g);break;
+    default:BX(.3,.3,.3,0xb08a5a,0,.15,0,g)}}
+  /* 인물 */
+  function person(o){if(!W3.person)return null;try{return W3.person(o)}catch(e){return null}}
+  const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};
+  function fitPer(p,h){const hb=new THREE.Box3().setFromObject(p.g),H=Math.max(1.2,hb.max.y-hb.min.y);p.g.scale.multiplyScalar(h/H)}
+  function fb(top){const g=new THREE.Group();BX(.5,.9,.34,top,0,.9,0,g);BX(.36,.36,.36,0xffdcc0,0,1.55,0,g);return{g}}
+  let me=person({male,age:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  if(!me)me=fb(0x2a3a5a);else fitPer(me,1.85);me.g.position.set(.62,0,2.3);me.g.rotation.y=Math.PI;scene.add(me.g);
+  const N=D.n||{};const nOut={top:N.top||0xffffff,bottom:N.bottom||0x3a3a4a};if(N.jacket)nOut.jacket=N.jacket;if(N.tie)nOut.tie=N.tie;if(N.cap)nOut.cap=N.cap;if(N.helmet)nOut.helmet=N.helmet;if(N.bald)nOut.bald=true;
+  let npc=person({male:!!N.male,age:N.bald?60:42,skin:0xf6d2b4,outfit:nOut});
+  if(!npc)npc=fb(N.top||0xffffff);else fitPer(npc,1.85);npc.g.position.set(0,0,-.95);scene.add(npc.g);
+  /* 대화 */
+  const bub=document.createElement('div');bub.className='bub';wrap.appendChild(bub);
+  const nx=document.createElement('div');nx.className='nx';nx.innerHTML='<span>K · 클릭 · 스페이스로 넘기기</span><button>▶ 시작하기 (K)</button>';wrap.appendChild(nx);
+  const hint=nx.querySelector('span'),go=nx.querySelector('button');
+  const sk=document.createElement('button');sk.className='skip';sk.textContent='건너뛰기 ⏭';wrap.appendChild(sk);
+  const L=D.L||[];let li=-1,lt=0,done=false,raf=0,t0=performance.now(),last=t0;
+  const myName='나 ('+(D.me||'나')+')';
+  function show(i){li=i;lt=0;bub.classList.remove('on');setTimeout(()=>{if(done||li!==i)return;const l=L[i];bub.innerHTML='<small>'+(l[0]?myName:(N.nm||''))+'</small>'+l[1];bub.classList.add('on')},120);
+    if(i>=L.length-1){go.style.display='inline-block';hint.textContent='K로 게임 시작'}}
+  function next(){if(done)return;if(li<L.length-1)show(li+1);else finish()}
+  function finish(){if(done)return;done=true;cancelAnimationFrame(raf);removeEventListener('keydown',kd,true);removeEventListener('resize',rs);
+    wrap.style.transition='opacity .3s';wrap.style.opacity='0';
+    setTimeout(()=>{try{renderer.dispose();renderer.forceContextLoss&&renderer.forceContextLoss()}catch(e){}wrap.remove();resolve()},300)}
+  const kd=e=>{const k=(e.key||'').toLowerCase();if(k==='k'||k===' '||k==='enter'||k==='ㅏ'){e.preventDefault();e.stopPropagation();next()}};
+  addEventListener('keydown',kd,true);
+  wrap.addEventListener('pointerdown',e=>{if(e.target===sk)return;if(e.target===go){finish();return}next()});
+  sk.onclick=e=>{e.stopPropagation();finish()};
+  function rs(){const w=wrap.clientWidth||innerWidth,h=wrap.clientHeight||innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?66:52;cam.updateProjectionMatrix()}
+  addEventListener('resize',rs);rs();
+  function loop(now){if(done)return;raf=requestAnimationFrame(loop);const dt=Math.min(.1,(now-last)/1000);last=now;const t=(now-t0)/1000;
+    lt+=dt;if(li<0&&t>.5)show(0);else if(li>=0&&li<L.length-1&&lt>3.6)next();
+    const sp=li>=0&&L[li]?L[li][0]:-1;
+    pose(npc,sp===0&&lt<1.2?'wave':'idle',t);pose(me,sp===1&&lt<1.2?'wave':'idle',t+1.3);
+    npc.g.rotation.y=Math.sin(t*.7)*.08;me.g.rotation.y=Math.PI+Math.sin(t*.6+1)*.05;
+    const k=Math.min(1,t/2.2),e=1-Math.pow(1-k,3);
+    cam.position.set(-.35+Math.sin(t*.25)*.12,3.35-e*.25,6.9-e*1.0);cam.lookAt(.1,1.35,-1.2);
+    renderer.render(scene,cam)}
+  raf=requestAnimationFrame(loop);
+  })}
+MINIGAMES._talk={title:'대화',play,has:id=>!!T[id]&&!OWN[id]};
+})();

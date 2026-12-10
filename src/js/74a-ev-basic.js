@@ -1,0 +1,69 @@
+/* 🎬 이벤트 전용 장면 1: 미용사 · 의사 · 간호사 · 교사 · 크리에이터 */
+/* 💇 미용사 */
+EVS('미용사','손님의 요청','work_salon||chat+plant|상담 중');
+EVS('미용사','아무렇게나 해 주세요','beauty_salon||lamp+chatbub|"아무렇게나"');
+EVS('미용사','10분만 더요','work_salon||clock+crowd|예약 만석');
+EVS('미용사','연예인 지명 예약','red_carpet||camera+flash+spot|비밀 유지');
+EVS('미용사','웨딩 시즌 대목','photo_wedding||balloon+confetti|웨딩 시즌');
+EVS('미용사','내 이름의 헤어 제품','work_corp||docs+boss+money|제품 개발');
+EVS('미용사','헤어 강의 채널','work_creator||camera+screen|강의 촬영');
+EVS('미용사','거울 앞의 눈물','beauty_salon|dim|lamp+sparkle|거울 앞');
+EVS('미용사','레인보우 염색','work_salon||neon+sparkle|레인보우');
+EVS('미용사','헤어 콘테스트','hair_show||spot+clap+trophy|콘테스트');
+EVS('미용사','첫 후배 인턴','work_salon||team+books|첫 후배');
+EVS('미용사','투자 제안','work_corp||docs+boss+money|투자 제안');
+EVS('미용사','첫 커트 시험','work_salon||lamp+clock+chat|커트 시험');
+EVS('미용사','첫 단골 손님','work_salon||heart+chat|첫 단골');
+EVS('미용사','염색 사고','work_salon|dim|alarm+smoke|염색 사고');
+EVS('미용사','헤어쇼 무대','hair_show||spot+flash+carpet|헤어쇼');
+/* 🩺 의사 */
+/* 💉 간호사 */
+EVS('간호사','야간 병동의 부탁','hospital_ward|night|lamp+bed|야간 병동');
+EVS('간호사','투약 실수','hospital|dim|alarm+clock|투약 확인');
+EVS('간호사','환자의 보물 상자','hospital_ward||bed+lamp+heart|보물 상자');
+EVS('간호사','간호사님이 제일 좋아요','hospital_ward||heart+balloon+chat|감사');
+EVS('간호사','해외 간호사 면허','library||books+suitcase+desk|면허 시험');
+EVS('간호사','병동 아이디어 상','work_corp||clap+trophy+star|아이디어 상');
+EVS('간호사','새벽 세 시의 대화','hospital_ward|night|bed+moon+lamp|새벽 3시');
+EVS('간호사','방문간호 센터 제안','work_corp||docs+boss+plant|방문간호');
+EVS('간호사','병동 화재 대피 훈련','hospital_ward||smoke+alarm+cone|대피 훈련');
+EVS('간호사','간호 유튜브','work_creator||camera+screen+lamp|간호 강의');
+EVS('간호사','가족이 된 환자','familymeal||food+heart+lantern|가족이 된 환자');
+EVS('간호사','프리셉터와 첫 달','hospital||team+board|프리셉터');
+EVS('간호사','3교대의 밤','hospital_ward|night|clock+lamp+dust|3교대');
+EVS('간호사','전문 간호사 과정','school_high||books+board+docs|전문 과정');
+EVS('간호사','수간호사의 첫 회의','work_corp||team+board+docs|첫 회의');
+/* 📚 교사 */
+EVS('교사','학부모 항의','school_high||boss+chatbub|학부모 상담');
+EVS('교사','수학여행 인솔','trip_stage||crowd+suitcase+balloon|수학여행');
+EVS('교사','반 전체가 같은 질문','school_high||chatbub+crowd|질문 폭탄');
+EVS('교사','전체가 졸고 있다','school_high|dim|dust+clock|졸음 주의');
+EVS('교사','졸업식 날의 편지','graduation||balloon+confetti+heart|졸업식');
+EVS('교사','EBS 스타 강사','tv_studio||camera+spot|강사 섭외');
+EVS('교사','교재 집필 제안','library||books+desk+docs|집필');
+EVS('교사','교육 혁신 공모전','school_stage||clap+trophy+flag|공모전');
+EVS('교사','첫 발표','school_stage||clap+spot|첫 발표');
+EVS('교사','비 오는 날의 하교','school_high|dim|rain+lamp|비 오는 날');
+EVS('교사','입시 컨설팅 창업','work_corp||docs+boss+money|창업 제안');
+EVS('교사','현장체험학습 대소동','work_zoo||crowd+balloon+suitcase|현장학습');
+EVS('교사','퇴임 교장 선생님','school_hall||boss+rays+plant|교장 선생님');
+EVS('교사','첫 공개수업','school_high||crowd+board+clock|공개수업');
+EVS('교사','우리 반 이야기','school_high||heart+team+rays|우리 반');
+EVS('교사','학교의 위기','school_hall|dim|alarm+crowd|학교의 위기');
+EVS('교사','스타 교사의 기회','tv_studio||flash+camera+star|스타 교사');
+/* 📹 크리에이터 */
+EVS('크리에이터','방송 사고','work_creator||alarm+camera+chatbub|방송 사고');
+EVS('크리에이터','조회수 100만','work_creator||screen+confetti+star|100만 뷰');
+EVS('크리에이터','알고리즘이 갑자기','work_creator||screen+heart+sparkle|알고리즘');
+EVS('크리에이터','대형 브랜드 협찬','work_corp||docs+boss+money|협찬 제안');
+EVS('크리에이터','라이브 방송 사고','work_creator|dim|alarm+chatbub+camera|라이브 사고');
+EVS('크리에이터','굿즈 대박','mall||crate+money+balloon|굿즈');
+EVS('크리에이터','악플 폭풍','work_creator|dim|phone+chatbub+alarm|악플');
+EVS('크리에이터','해외 팬 미팅','concert_hall||flag+crowd+heart|해외 팬 미팅');
+EVS('크리에이터','책 출간 제안','work_writer||books+desk+docs|책 출간');
+EVS('크리에이터','편집 마감 지옥','work_creator|night|clock+stack+screen|마감 D-1');
+EVS('크리에이터','AI 편집 툴','work_creator||server+screen|AI 편집');
+EVS('크리에이터','첫 영상 업로드','work_creator||camera+lamp|첫 업로드');
+EVS('크리에이터','터진 영상','work_creator||screen+confetti+flash|터진 영상');
+EVS('크리에이터','실버 버튼','work_creator||trophy+sparkle|실버 버튼');
+EVS('크리에이터','골드 버튼','red_carpet||trophy+flash+confetti|골드 버튼');

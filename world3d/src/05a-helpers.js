@@ -1,0 +1,69 @@
+/* ===== 새 장면을 쉽게 만드는 도구 + 장면 등록부 =====
+ * 장면 하나 = 한 덩어리(root)를 멀리 떨어진 곳(cx)에 놓은 작은 무대.
+ * 등록: SCENES[key] = {root, cx, spots:{stand,sit,bed}, cam:{pos,look}, env:{hemi,sun}, bg, path, tick, sky}
+ *   sky:true 면 계절에 맞는 하늘색을 쓰고, bg 가 있으면 그 배경색을 쓴다. path 는 걷기·달리기 경로(닫힌 고리). */
+/* ⚡ 장면은 필요할 때 만든다: SCENES 에서 아직 없는 장면을 찾으면 그 장면을 만드는 묶음을 그 자리에서 실행한다(build.py DEFER_TAIL 의 W3DNEED).
+ *   SCENES_RAW 는 만들기를 일으키지 않고 '이미 있는지'만 볼 때 쓴다. */
+const SCENES_RAW={};
+let W3DNEED=null,W3DREC=null,W3DTOUCH=null;
+const W3AUGQ={on:false,q:{}};   /* 아직 없는 장면에 기다리는 꾸미기 (05o-places-extra.js aug) */
+const SCENES=new Proxy(SCENES_RAW,{
+  get(t,k){if(typeof k==='string'){if(W3DREC)W3DREC(k,0);if(W3DNEED&&!(k in t))W3DNEED(k);else if(W3DTOUCH)W3DTOUCH(k)}return t[k]},   // W3DTOUCH: 있는 장면이라도 아직 안 한 '꾸미기' 묶음이 있으면 먼저 한다
+  /* 같은 장면을 여러 파일이 만들면 원래처럼 '뒤 파일'의 것이 남는다(미뤄 만들어 순서가 바뀌어도). 장면을 비울 때는 delete 로 지운다. */
+  set(t,k,v){if(typeof k==='string'){if(W3POSOF[k]>W3POS)return true;W3POSOF[k]=W3POS}t[k]=v;if(W3DREC&&typeof k==='string')W3DREC(k,1);return true}});
+const W3POSOF={};
+const WALKERS2=[];      // 장면 안에서 걸어 다니는 배경 인물 {p,o,path,d,sp,lane}
+let NEXT_CX=600;
+function newRoot(){const cx=NEXT_CX;NEXT_CX+=100;const root=new THREE.Group();root.position.x=cx;scene.add(root);root.visible=false;return {root,cx}}
+function regScene(key,o){SCENES[key]=o;return o}
+const Bx=(root)=>(w,h,d,c,x,y,z,opt)=>box(w,h,d,c,x,y,z,root,opt);
+const GROUND_KIND={0xa8b890:'grass',0xc9c3b4:'stone',0xbab2a2:'stone',0xe8c878:'sand',0x5a5a62:'asphalt',0xf4f8ff:'snow',0xf2d9a0:'sand',0x6ab85a:'grass',0x8a8a92:'asphalt',0x9aa88a:'grass'};
+function ground(root,w,d,c,y,kind){const k=kind||(typeof c==='number'?GROUND_KIND[c]:null);const m=new THREE.Mesh(geo(w,1,d),typeof c==='number'?(k?surf(k,c,w,d,7):mat(c)):c);m.position.set(0,(y||0)-.5,0);m.receiveShadow=true;root.add(m);return m}
+function meshIn(root,g,m,x,y,z,sh){const o=new THREE.Mesh(g,typeof m==='number'?mat(m):m);o.position.set(x,y,z);if(sh!==false){o.castShadow=true;o.receiveShadow=true}root.add(o);return o}
+const coneG={},cylG={},sphG={};
+const coneOf=(r,h,n)=>{const k=r+'_'+h+'_'+n;return coneG[k]||(coneG[k]=new THREE.ConeGeometry(r,h,n||4))};
+const cylOf=(rt,rb,h,n)=>{const k=rt+'_'+rb+'_'+h+'_'+n;return cylG[k]||(cylG[k]=new THREE.CylinderGeometry(rt,rb,h,n||12))};
+const sphOf=(r)=>sphG[r]||(sphG[r]=new THREE.SphereGeometry(r,14,10));
+function treeIn(root,x,z,s,top,top2){s=s||1;const g=new THREE.Group();g.position.set(x,0,z);root.add(g);box(.5*s,2.2*s,.5*s,0x7a5230,0,1.1*s,0,g);box(2.4*s,1.6*s,2.4*s,top||topMat,0,2.6*s,0,g);box(1.6*s,1.2*s,1.6*s,top2||top2Mat,0,3.8*s,0,g);return g}
+function palmIn(root,x,z,s){s=s||1;const g=new THREE.Group();g.position.set(x,0,z);root.add(g);box(.4*s,3.6*s,.4*s,0x8a6a3a,0,1.8*s,0,g);for(let i=0;i<4;i++){const a=i*Math.PI/2,l=box(.35*s,.12*s,2.2*s,0x3f9a4a,Math.sin(a)*1.0*s,3.7*s,Math.cos(a)*1.0*s,g);l.rotation.y=a;l.rotation.x=.25}return g}
+function pineIn(root,x,z,s,c,snow){s=s||1;const g=new THREE.Group();g.position.set(x,0,z);root.add(g);box(.4*s,1.2*s,.4*s,0x6a4a2a,0,.6*s,0,g);for(let i=0;i<3;i++)meshIn(g,coneOf(1.6*s-i*.4*s,1.8*s,6),c||0x2f6f3a,0,1.6*s+i*1.1*s,0);if(snow)meshIn(g,coneOf(.8*s,.9*s,6),0xffffff,0,4.4*s,0);return g}
+function lampIn(root,x,z){box(.18,3.4,.18,0x4a4a56,x,1.7,z,root);box(.5,.22,.22,0x4a4a56,x+.2,3.4,z,root);glow(.36,.14,.2,0xfff2b0,x+.3,3.28,z,root)}
+function benchIn(root,x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;root.add(g);box(2,.14,.7,0x8a5a2b,0,.6,0,g);box(2,.5,.1,0x8a5a2b,0,.95,-.3,g);box(.12,.6,.6,0x333,-.8,.3,0,g);box(.12,.6,.6,0x333,.8,.3,0,g)}
+/* 건물: 앞면이 +z, 기준점 = 앞면 가운데 바닥 */
+function hutIn(root,x,z,w,h,d,wall,roof,o){
+  o=o||{};const g=new THREE.Group();g.position.set(x,0,z);if(o.ry)g.rotation.y=o.ry;root.add(g);
+  box(w,h,d,wall,0,h/2,-d/2,g);box(w+.6,.4,d+.6,roof,0,h+.2,-d/2,g);
+  const cols=Math.max(1,Math.floor((w-1)/2.4));for(let i=0;i<cols;i++){const wx=(i-(cols-1)/2)*2.4;box(1,1,.1,o.win||0x9fd3f2,wx,h*.6,.04,g,{ns:true})}
+  if(!o.noDoor)box(1.2,2,.12,o.door||0x6a4a2a,0,1,.05,g);return g}
+/* 걷는 길: 닫힌 고리 위의 위치 */
+function pathPos(path,d){
+  let L=0;const segs=[];for(let i=0;i<path.length;i++){const a=path[i],b=path[(i+1)%path.length],len=Math.hypot(b[0]-a[0],b[1]-a[1]);segs.push({a,b,len});L+=len}
+  d=((d%L)+L)%L;for(const s of segs){if(d<=s.len){const t=d/s.len;return{x:lerp(s.a[0],s.b[0],t),z:lerp(s.a[1],s.b[1],t),yaw:Math.atan2(s.b[0]-s.a[0],s.b[1]-s.a[1])}}d-=s.len}
+  return{x:path[0][0],z:path[0][1],yaw:0};
+}
+/* 배경 인물: 장면에 서 있거나(pose) 길을 걷는다 */
+const NPC_SKIN=[0xffdcc0,0xf6cfa8,0xeab88f,0xc99a6e],NPC_HAIR=[0x2b1d14,0x3a2418,0x151517,0x6a3d1e,0x8a5a2b,0x2c3856];
+const pick1=a=>a[Math.floor(Math.random()*a.length)];
+/* ⚡ 성능: 장면 인물은 '처음 움직일 때(그 장면이 처음 보일 때)' 몸을 만든다.
+ *  장면 수백 개의 인물 수천 명을 시작할 때 다 만들면 로딩이 수 초 걸리고 메모리도 크게 든다.
+ *  위치·회전·크기는 바깥 그룹(p.g)에만 걸리므로, 몸을 나중에 그룹 안에 붙여도 똑같이 보인다. */
+function lazyPerson(spec,kid){
+  const g=new THREE.Group();g.rotation.order='YXZ';const p={g,lazy:true};
+  p.build=()=>{if(!p.lazy)return p;p.lazy=false;const r=buildPerson(spec);const sc=p.g.scale;if(sc.x===1&&sc.y===1&&sc.z===1)sc.copy(r.g.scale);   /* 누가 크기를 정해 두었으면(아이 등) 그 크기를 그대로 쓴다 — 예전과 같은 규칙 */
+    while(r.g.children.length)p.g.add(r.g.children[0]);
+    p.body=r.body;p.legs=r.legs;p.arms=r.arms;p.head=r.head;p.male=r.male;p.age=r.age;p.mask=r.mask;if(kid)kidify(p);return p};
+  return p}
+function addNpc(o,x,z,yaw,opt){
+  opt=opt||{};const spec={male:opt.male!==undefined?opt.male:Math.random()<.5,age:opt.age||Math.round(rand(14,26)),look:opt.look||faceTraits(),body:opt.body||(()=>{const r=Math.random();return r<.16?'fat':r<.4?'fit':'normal'})(),grade:opt.grade||(()=>{const r=Math.random();return r<.22?'A':r<.78?'B':'C'})(),skin:pick1(NPC_SKIN),hair:opt.hair!==undefined?opt.hair:pick1(NPC_HAIR),outfit:opt.outfit||{top:pick1([0xe0a050,0x6a9a6a,0x8a6ad0,0xd06a6a,0x5a8de0,0xf0a8c0]),bottom:pick1([0x3a4256,0x5a6a98,0x4a4a56]),jacket:null,tie:null,skirt:false,ribbon:null}};
+  const p=lazyPerson(spec,!!(opt.scale&&opt.scale<.7));
+  if(opt.scale)p.g.scale.setScalar(opt.scale);scene.add(p.g);p.g.visible=false;
+  if(opt.path){WALKERS2.push({p,o,path:opt.path,d:opt.d||rand(0,40),sp:opt.sp||1.6,lane:opt.lane||0,swim:!!opt.swim,y:opt.y,fr:opt.follow})}
+  else{const pose=opt.pose||'idle',sit=['sit','study','game','cheers'].includes(pose),y=opt.y!==undefined?opt.y:(sit?.54-P_HIP*p.g.scale.x:0);
+    placePerson(p,o.cx+x,y,z,yaw||0,pose==='sleep');(o.npcs=o.npcs||[]).push({p,pose,off:Math.random()*9,fixed:true})}
+  return p}
+
+/* glow()/bas() 재질은 같은 색끼리 공유되므로, 색을 바꿔야 하는 메시는 처음 한 번 재질을 복제해서 쓴다 */
+function setC(m,hex){if(!m.userData.own){m.material=m.material.clone();m.userData.own=1}m.material.color.setHex(hex)}
+
+/* 06-stage 에서 학교·집이 만들어진 뒤에 실행해야 하는 보강 작업들 */
+const LATE=[];

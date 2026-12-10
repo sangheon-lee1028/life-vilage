@@ -1,0 +1,90 @@
+/* ===== ⏳ 갈림길 앞뒤 장면 정리 (인생 마을 전용) =====
+ * 한 판의 장면 수를 줄이고(약 290 → 150) 겹치는 장면을 없앤다.
+ *  ① 갈림길(선택 이벤트)이 생긴 달은 그 달의 활동 장면을 건너뛰고 곧바로 이벤트 장면을 보여 준다.
+ *     (예전에는 활동 장면이 0.5초 번쩍였다가 사라졌고, 그 뒤에는 4초씩 붙잡아 두어서 한 달에 장면이 두 개였다)
+ *  ② 고른 뒤 결과 장면이 이벤트 장면과 똑같으면 따로 기다리지 않고 다음으로 넘어간다.
+ *     결과 장면이 다르면 4초 보여 준 다음 넘어간다(90-init.js autoPlay · __afterChoiceMs). */
+window.__afterChoiceMs=4000;
+(function(){
+  /* 학교 행사·명절은 고르기 전부터 그 행사 장면을 보여 주고, 고른 뒤에도 장면은 그대로 두고 주인공 동작만 바꾼다 */
+  const EV_ACT={cl_sports:'sportsday',cl_sports_u:'sportsday',cl_trip:'ev:trip',cl_festival:'festival',cl_chuseok:'chuseok',cl_gradMid:'gradalone',cl_gradHigh:'gradalone'};
+  try{W3_MAP['ev:trip']={scene:'trip_stage',pose:'idle'}}catch(e){}
+  /* 모든 갈림길: 고르기 전에 보여 줄 장면을 찾는다 — 정해 둔 장면 → 이벤트 장면표(EVK·LSCENE·EVSC) → 첫 선택지가 여는 장면 */
+  const PARSED={};
+  const fromApply=k=>{if(k in PARSED)return PARSED[k];let r=null;try{const a=APPLY[k];const fs=typeof a==='function'?[a]:a?Object.values(a):[];for(const f of fs){if(typeof f!=='function')continue;const m=/playD\('([^']+)'\)/.exec(f.toString());if(m){r=m[1];break}}}catch(e){}return PARSED[k]=r};
+  const evScene=k=>{try{return EV_ACT[k]||(typeof EVK!=='undefined'&&EVK[k]&&EVK[k][3])||(typeof LSCENE!=='undefined'&&LSCENE[k])||(window.EVSC&&EVSC[k]&&EVSC[k][0])||fromApply(k)||null}catch(e){return null}};
+  window.__evScene=evScene;
+  const CHAIN=/_(w|l|end)$/;
+  function showEvScene(){const sc=evScene(S.pending);if(sc){V.act=sc;V.start=performance.now();V.until=V.start+120000;S.evSet=String(S.pending)}}
+  /* 맡아 둔 이벤트를 꺼낸다: 이벤트 장면으로 바꾸고 선택창을 띄운다 */
+  /* 두 단계로 꺼낸다: ① 이벤트 장면만 먼저 보여 주고(선택창 없이) ② __evPreviewMs 뒤에 선택창을 띄운다.
+   * now=true 면(멈춤·한 달 버튼) 바로 선택창까지 */
+  window.__evPreviewMs=5000;   // 이벤트 장면을 5초 보여 준 뒤에 선택창
+  window.__releaseHeld=function(now){
+    if(!S||!S.heldEv||S.over)return false;
+    const k=S.heldEv;
+    if(!now&&!S.heldAt){S.heldAt=performance.now();const sc=evScene(k);if(sc){V.act=sc;V.start=performance.now();V.until=V.start+120000;V.queue=[]}return true}
+    if(!now&&performance.now()-S.heldAt<window.__evPreviewMs)return true;
+    S.pending=k;S.heldEv=null;S.heldAt=0;showEvScene();
+    try{render()}catch(e){}
+    return true};
+  /* ① 이벤트가 생기면 같은 순간에 이벤트 장면으로 바꾼다(화면이 그리기 전이라 활동 장면이 보이지 않는다) */
+  /* ③ 선택적인 작은 갈림길(생활·일상·10대 순간)은 하나를 고른 뒤 몇 달 쉰다 — 매달 카드를 고르므로 선택이 너무 잦지 않게.
+   *    졸업·진학·취업·승진 같은 필수 갈림길은 막지 않는다 */
+  const OPTIONAL=/^(lt_|dm_|tm_)/;
+  window.__EV_QUIET=window.__EV_QUIET||6;   // 개월
+  const ESSENTIAL=/^(hs$|sl_|after$|admit$|major$|cl_grad|ath_|gg_|lt_newkid_|cult)/;
+  const SCHOOL_EV={middle:{opt:9,gap:3},high:{opt:5,gap:5}};   // opt=필수 말고 나올 수 있는 횟수, gap=그 사이 최소 개월
+  const JOB_EV={opt:2,gap:4};
+  const JOB_ESSENTIAL=/^(rt|jd_|jgd_|j3_|jc_|fm\d|company|travelCareer|gg_|police|trial|army|cheat|tempt|hd_|parenting)/;   // 승진·이직·사업·사건 줄거리는 막지 않는다
+  /* 승진 단계 열쇠: 승진 길이 없는 직업은 1년 반마다 한 단계로 친다 */
+  const jobLvKey=inc=>{try{if(S.job&&typeof ROUTES!=='undefined'&&ROUTES[S.job.title])return rtOf(S.job.title).lv}catch(e){}if(inc)S.jobMc=(S.jobMc||0)+1;return 'y'+Math.floor((S.jobMc||0)/18)};
+  window.__jobLvKey=()=>jobLvKey(false);
+  const _tk=hookIn('tick');_tk.wrap=function(){
+    if(S&&S.heldEv){window.__releaseHeld(true);return}   // 맡아 둔 이벤트가 있으면 다음 달로 가기 전에 먼저 꺼낸다
+    const pre=S&&S.pending;const sv=S?{a:V.act,s:V.start,u:V.until}:null;
+    const cmd=!!(S&&S.nextDetail);   /* 아래 메뉴 버튼(교단 운영·정치·성형 등)으로 직접 시킨 일: 그 결과 선택창은 장면 개수 제한으로 막지 않는다 */
+    window.__qLog0=(S&&S.log&&S.log[0])||null;window.__qLogN=window.__qLog0&&window.__qLog0.l?window.__qLog0.l.length:0;
+    const r=_tk.apply(this,arguments);
+    try{
+      if(S&&!S.over){
+        if(S.evQuiet>0)S.evQuiet--;
+        /* 기다리던 이어지는 이야기가 때가 되면 이번 달 이벤트로 찾아온다 */
+        if(S.chainQs&&S.chainQs.length){for(const q of S.chainQs)q.m--;
+          if(!S.pending){const i=S.chainQs.findIndex(q=>q.m<=0);if(i>=0){const q=S.chainQs.splice(i,1)[0];if(CH[q.id]){S.pending=q.id;try{addLog('📖 '+(CH[q.id].title||'그 뒤 이야기'),'big')}catch(e){}}}}}
+        /* ⑥ 장면 개수를 정해 둔 단계(중·고·대학·군대·직장)는 89e-scene-quota.js 가 이벤트를 거른다 */
+        const qOn=window.__qOn&&__qOn();
+        if(qOn){if(S.stage==='job')jobLvKey(true);if(S.pending&&!pre)__qFilter(cmd)}   // 승진 길이 없는 직업은 1년 반마다 한 단계로 센다
+        else{
+        if(S.pending&&!pre&&!cmd&&S.evQuiet>0&&OPTIONAL.test(String(S.pending))){S.pending=null;try{const l=S.log&&S.log[0]&&S.log[0].l;if(l&&l.length&&/^✨/.test(l[l.length-1].t))l.pop()}catch(e){}}   // 쉬는 중이면 이번 작은 갈림길은 건너뛴다
+        /* ④ 중·고등학교는 선택 이벤트를 10번 정도로: 졸업·진학·입시 같은 필수 갈림길은 그대로,
+         *    나머지(학교 행사·생활 이벤트)는 횟수 한도 안에서 고르게 띄엄띄엄 */
+        /* ⑤ 직장: 승진 단계마다 장면 8개 정도 — 선택 이벤트는 단계마다 필수 + 작은 것 2개까지, 4개월 이상 띄워서 */
+        const L=SCHOOL_EV[S.stage]||(S.stage==='job'?JOB_EV:null);
+        const bk=S.stage==='job'?'job'+jobLvKey(true):S.stage;
+        if(L){S.mc=(S.mc||0)+1;if(S.pending&&!pre&&!cmd){const k=String(S.pending);
+          if(!(S.stage==='job'?JOB_ESSENTIAL:ESSENTIAL).test(k)){const o=S.schOpt=S.schOpt||{};const c=o[bk]||{n:0,last:-99};
+            if(c.n>=L.opt||S.mc-c.last<L.gap){S.pending=null;try{const l=S.log&&S.log[0]&&S.log[0].l;if(l&&l.length&&/^✨/.test(l[l.length-1].t))l.pop()}catch(e){}}
+            else{c.n++;c.last=S.mc;o[bk]=c}}}}
+        }
+        /* ⑦ 자동 진행 중에는 새 이벤트를 잠깐 맡아 둔다: 이번 달 장면(고른 카드)을 먼저 끝까지 보여 주고,
+         *    그 뒤에 이벤트를 꺼낸다(90-init.js autoPlay → __releaseHeld) */
+        if(S.pending&&!pre&&window.__auto&&!S.heldEv){S.heldEv=String(S.pending);S.pending=null}
+        else if(S.pending)showEvScene();
+      }
+    }catch(e){}
+    return r};
+  /* ② 결과 장면이 이벤트 장면과 같으면 결과를 위해 따로 기다리지 않는다 */
+  const sc3=a=>{try{return slSceneOf(a)}catch(e){return null}};
+  const _co=hookIn('chooseOption');_co.wrap=function(){
+    const ev=S&&String(S.pending),act0=V.act,before=sc3(V.act);const r=_co.apply(this,arguments);
+    /* ⑧ 이어지는 이야기(2편·엔딩)는 바로 붙이지 않고 3~5달 뒤에 찾아오게 한다 */
+    try{if(S.pending&&String(S.pending)!==ev&&CHAIN.test(String(S.pending))){(S.chainQs=S.chainQs||[]).push({id:String(S.pending),m:3+Math.floor(Math.random()*3)});S.pending=null}}catch(e){}
+    try{if(S.pending&&String(S.pending)!==ev&&window.__qOn&&__qOn())__qFilter(true)}catch(e){}   // 이어지는 이벤트도 장면 개수에 센다
+    /* ⑨ 고른 뒤에는 늘 결과를 보여 줄 시간을 둔다(__afterChoiceMs). 고른 선택에서 바로 이어지는 선택지(신혼여행·회사 고르기 등)도
+     *    곧바로 띄우지 않고 맡아 두었다가, 결과를 본 뒤 → 그 장면 3초 → 선택창 순서로 꺼낸다 */
+    try{window.__choiceDoneAt=performance.now();
+      if(S.pending&&String(S.pending)!==ev&&window.__auto&&!S.heldEv){S.heldEv=String(S.pending);S.heldAt=0;S.pending=null}
+      S.evQuiet=window.__EV_QUIET}catch(e){}
+    return r};
+})();

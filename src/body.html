@@ -1,0 +1,71 @@
+<div id="app">
+  <header>
+    <div><div class="date" id="date"></div><div class="stage" id="stage"></div></div>
+    <div class="power"><span>신력</span><span id="orbs" style="display:flex;gap:5px"></span></div>
+  </header>
+
+  <div class="layout">
+    <aside class="left">
+      <section class="card" id="card">
+        <div class="who">
+          <div class="avatar" id="avatar"></div>
+          <div><h2 id="name"></h2><p id="meta"></p></div>
+        </div>
+        <p class="trait" id="trait"></p>
+        <div class="stats" id="stats"></div>
+      </section>
+      <section class="card">
+        <h3>🗓️ 인생 연표</h3>
+        <ul class="tl" id="hist"></ul>
+      </section>
+      <section class="card help">
+        <h3>🎮 이렇게 하세요</h3>
+        <ol>
+          <li><b>속삭이기</b>로 주인공에게 행동을 시켜요. (신력 1)</li>
+          <li><b>🍀⚡💭💌</b> 클릭으로 인생에 개입해요.</li>
+          <li><b>한 달 지켜보기</b>로 시간을 한 달 흘려요. 세 번이 모이면 한 계절이 지나고, 학교·군대·월급 같은 큰 변화는 계절이 끝날 때 일어나요.</li>
+          <li>26세가 되면 엔딩이 나와요.</li>
+        </ol>
+      </section>
+    </aside>
+
+    <main class="mid">
+      <div class="stagewrap"><canvas id="scene"></canvas><img id="sceneImgA" class="simg" alt=""><img id="sceneImgB" class="simg" alt=""><div id="stage3d"></div><div id="cap"></div></div>
+      <div class="bubble" id="bubble"></div>
+      <div id="choice" hidden></div>
+      <section class="card">
+        <div class="chat">
+          <input id="msg" maxlength="60" placeholder="주인공에게 속삭이기 (예: 공부해, 운동해, 여행 가)" autocomplete="off">
+          <button class="primary" id="send">속삭이기 (신력 1)</button>
+        </div>
+        <div class="quick" id="quick"></div>
+        <div id="pick" hidden></div>
+        <div class="clicks">
+          <button data-c="luck">🍀<br>행운</button>
+          <button data-c="trial">⚡<br>시련</button>
+          <button data-c="inspire">💭<br>영감</button>
+          <button data-c="cheer">💌<br>응원</button>
+        </div>
+        <p class="hint" id="hint"></p>
+        <button class="primary" id="next">⏭ 한 달 지켜보기</button>
+        <button class="primary" id="next3" title="세 달을 빠르게 넘겨요">⏩ 세 달 지켜보기</button>
+      </section>
+    </main>
+
+    <aside class="right">
+      <section class="card">
+        <h3>📌 지금 상황</h3>
+        <div id="situ"></div>
+      </section>
+      <section class="card">
+        <h3>📜 지켜본 기록</h3>
+        <div id="log"></div>
+      </section>
+      <p class="badge" id="mode"></p>
+      <p class="badge"><button id="restart" style="padding:4px 10px;font-size:12px">🔄 새 인생 뽑기</button></p>
+    </aside>
+  </div>
+</div>
+<div id="end" hidden></div>
+<div id="ask" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
