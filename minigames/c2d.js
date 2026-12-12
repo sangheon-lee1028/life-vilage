@@ -155,12 +155,12 @@ function run(root,ctx){return new Promise(resolve=>{
     else if(sub==='settle'){
       if(subT<.05){const left=people.filter(p=>!p.out);for(const p of left){missedP++;rideMiss++;const c=p.boss?100:40;score=Math.max(0,score-c);p.mood=-1;pop(`${p.f}층 못 내림 -${c}`,p.x,120,P.red,1)}
         if(left.length){SFX.bad();shake=4;flash=.3;flashCol='255,80,100'}
-        else if(!rideMiss){perfects++;SFX.perfect()}   // PERFECT 보너스 없음}
+        else if(!rideMiss){perfects++;SFX.perfect()}   /* PERFECT 보너스 없음 */}
       if(subT>=1.1){sub='back';subT=0}}
     else if(sub==='back'){if(subT>=.08&&floor>1){floor--;subT=0}if(floor<=1&&subT>=.3){people=[];newRide()}}}
   function arrive(f){const out=people.filter(p=>!p.out&&p.f===f);
     if(!out.length){wrongStops++;rideMiss++;score=Math.max(0,score-20);SFX.bad();shake=3;pop(`${f}층 엉뚱한 층 -20`,VW/2,110,P.red);for(const p of people)if(!p.out)p.mood=-1}
-    else for(const p of out){p.out=true;delivered++;const c=30;score+=c;   // 한 명 내릴 때마다 30점(부장님도 같음)SFX.ok();pop(`+${c}`,p.x,110,P.gold,p.boss);burst(p.x,150,P.gold,10,70);for(const q of people)if(!q.out&&q.mood>=0)q.mood=1}}
+    else for(const p of out){p.out=true;delivered++;const c=30;score+=c;   /* 한 명 내릴 때마다 30점(부장님도 같음) */SFX.ok();pop(`+${c}`,p.x,110,P.gold,p.boss);burst(p.x,150,P.gold,10,70);for(const q of people)if(!q.out&&q.mood>=0)q.mood=1}}
   function depart(){if(sub!=='press')return;stops=[...lit].sort((a,b)=>a-b);stopI=0;stops.handled=false;sub='ride';subT=0;doors=0;SFX.door()}
   function press(f){if(phase!=='play'||sub!=='press'&&sub!=='board')return;if(lit.has(f))return;lit.add(f);SFX.btn()}
   function finishRun(){if(phase==='end')return;phase='end';endT=0;score=Math.max(0,Math.round(score));isBest=score>best;if(isBest){best=score;try{localStorage.setItem('c2d_best',score)}catch(e){}}SFX.win()}
