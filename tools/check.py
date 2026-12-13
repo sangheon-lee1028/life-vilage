@@ -16,7 +16,7 @@ import http.server, json, os, random, shutil, subprocess, sys, tempfile, threadi
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 BROWSERS = [p for p in [r"C:\Program Files\Google\Chrome\Application\chrome.exe", r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
                         r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"] if os.path.exists(p)]
-LIMIT = 900   # 초
+LIMIT = 1500   # 초 (메모리 8GB 컴퓨터에서 10분 안팎 걸린다)
 
 # 게임보다 먼저 실행: 경고·오류를 모으고, 난수를 번호(seed)로 고정한다
 HEAD = r"""<script>
@@ -58,6 +58,9 @@ TAIL = r"""
   await step('3D 장면 화면에 올리기',async()=>{
     const names=Object.keys(W3D.scenes()),dummy=W3D.person({male:true,age:25});let n=0;
     /* 게임이 스스로 장면을 바꾸던 중이면 끝날 때까지 기다린다(바쁜 동안 부탁한 장면은 뒤로 밀린다) */
+    /* 화면 그리기를 멈춘다: 소프트웨어 GL 로 계속 그리면 장면 4천여 개를 올리다 제한 시간을 넘긴다. 장면을 놓고 움직이는 코드(sync·tick)는 그대로 돈다.
+     * 다음 단계(인생 돌리기)는 게임이 함수를 직접 불러서 돌리므로 그리기가 없어도 된다 */
+    window.requestAnimationFrame=()=>0;
     const idle=async()=>{await wait(0);for(let i=0;i<100&&W3D.busy();i++)await wait(50);if(W3D.busy())P.add('장면 전환이 5초 넘게 끝나지 않음')};
     await idle();
     for(const k of names){
@@ -65,7 +68,7 @@ TAIL = r"""
         if(W3D.S.scene!==k){P.add('장면이 화면에 안 올라감: '+k);continue}
         const o=W3D.scenes()[k];if(o&&o.tick){o.tick(1,'idle',dummy);o.tick(7.3,'idle',dummy)}n++;
       }catch(e){P.add('장면 오류: '+k+' '+(e.message||e))}
-      if(n%100===0){await phase('3D 장면 화면에 올리기');await idle()}
+      if(n%100===0){await phase('3D 장면 화면에 올리기: '+n+'/'+names.length);await idle()}
     }
     stat['화면에 올린 장면']=n+'/'+names.length;W3D.sync(null)});
   await step('인생 돌리기',async()=>{

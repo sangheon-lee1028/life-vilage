@@ -9,3 +9,6 @@ __pycache__/
 
 # 이 컴퓨터에서만 쓰는 설정
 .claude/settings.local.json
+
+# tools/make_job_game.py 가 만드는 미니게임 시험 페이지
+publish-*-game.html
