@@ -1,5 +1,5 @@
 /* ===== 일진·조직 장면: 아지트(당구대·소파·네온) · 나와바리(밤거리 네온) =====
- * 싸움 장면은 05zy-fight.js (fight_hit · fight_stab). 이 파일은 모여 있는 모습과 거리 모습만 담는다. */
+ * 싸움 장면은 05-0530-fight.js (fight_hit · fight_stab). 이 파일은 모여 있는 모습과 거리 모습만 담는다. */
 (function(){
   const OUT=(t,b,j)=>({top:t,bottom:b||0x2a2a32,jacket:j||null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null});
   /* 🎱 아지트 */

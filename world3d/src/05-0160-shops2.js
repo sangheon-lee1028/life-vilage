@@ -1,5 +1,5 @@
 /* ===== 가게 7곳을 저마다 전혀 다른 구조로: 치킨호프 · 화덕 피자 · 숯불 고깃집 · 다이너 버거 · 감성 카페 · 분식 포장마차식 · 편의점 =====
- * (05e 의 공통 틀 shopRoom 대신, 각 가게가 자기만의 방 크기·주방·좌석·소품을 가진다) */
+ * (05-0080-shops 의 공통 틀 shopRoom 대신, 각 가게가 자기만의 방 크기·주방·좌석·소품을 가진다) */
 function shopBase(key,W,D,H,floor,wall,trim,fk,wk,stand,cam,o2){
   const {root,cx}=newRoot(),B=Bx(root);
   roomShell(root,W,D,H,floor,wall,trim,fk||'tile',wk);

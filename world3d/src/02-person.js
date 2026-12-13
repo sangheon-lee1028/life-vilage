@@ -550,7 +550,7 @@ function blobShadow(p){
   const b=new THREE.Mesh(window.__BLOB.g,window.__BLOB.m);b.position.y=.025;b.userData.extra=1;p.g.add(b);p.blob=b;return p}
 function disposePerson(p){if(p&&p.g.parent)p.g.parent.remove(p.g)}
 function poseTick(p,pose,t){
-  if(p.lazy)p.build();   // 장면 인물은 처음 움직일 때 몸을 만든다(05a-helpers.js lazyPerson)
+  if(p.lazy)p.build();   // 장면 인물은 처음 움직일 때 몸을 만든다(05-0020-helpers.js lazyPerson)
   if(p.blob)p.blob.visible=!p.g.rotation.x&&!['sit','study','game','cheers','read','nap','sleep','swim'].includes(pose);
   if(p.mask){const sc=(typeof S!=='undefined'&&S&&S.scene)||'';p.mask.visible=!!window.__maskOn&&!(sc==='home'||sc.startsWith('home_')||['covid_news','olympic_home','kidsroom','nursery','bedroom'].includes(sc))}   // 2020년: 집 밖에서는 모두 마스크
   const {body,head,legs,arms}=p;

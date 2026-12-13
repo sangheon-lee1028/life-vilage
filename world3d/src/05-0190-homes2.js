@@ -119,7 +119,7 @@ const winAt=(B,x,y,z,w,h,c)=>{B(w,h,.2,0xffffff,x,y,z);B(w-.4,h-.4,.1,c||0x9fd3f
   const l=new THREE.PointLight(0xf4fff4,.6,24);l.position.set(0,4,0);root.add(l);
   addNpc(o,2.4,-.4,Math.PI,{pose:'idle',age:42,male:false});addNpc(o,-3,1.4,.4,{pose:'idle',age:30});
 })();
-/* ================= 교회·성당·산사 강화 (aug 는 05o 에 있음) ================= */
+/* ================= 교회·성당·산사 강화 (aug 는 05-0180-places-extra 에 있음) ================= */
 aug('church',(root,B,o,tick)=>{   // 개신교: 찬양팀 무대 · 대형 스크린 · 헌금함
   B(7,.7,2.4,0x4a3a2a,3.8,.35,-4.6);B(1.5,1,1,0x1a1a22,5.4,.9,-4.6);glow(1.3,.5,.1,0x7bdcff,5.4,1.2,-4.1,root);   // 드럼/키보드 느낌
   for(const [x,c] of[[2.4,0x333],[3.8,0x444]]){B(.08,1.8,.08,0x222,x,1.6,-3.7,{ns:true});B(.14,.3,.14,c,x,2.5,-3.7,{ns:true})}

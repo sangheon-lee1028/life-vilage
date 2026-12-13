@@ -1,5 +1,5 @@
 /* ===== 여행지 9곳 주변을 훨씬 더 채운다: 환영 간판 · 노점 · 캐리어 든 관광객 · 현지 탈것과 동물 =====
- * (05c 의 기본 장면 + 05o 의 상징물 위에 덧붙인다.) 여행을 온 것처럼 사람·가게·소품이 곳곳에 있다. */
+ * (05-0060-travel 의 기본 장면 + 05-0180-places-extra 의 상징물 위에 덧붙인다.) 여행을 온 것처럼 사람·가게·소품이 곳곳에 있다. */
 const TOUR=(top,bottom,jacket)=>({top,bottom,jacket:jacket||null,tie:null,skirt:false,ribbon:null,shoe:0xf0f0f0,cap:null});
 function welcomeSign(root,x,z,title,sub,bg,ry){canvasPlane(6,1.7,600,170,(c,w,h)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle='rgba(255,255,255,.18)';c.fillRect(0,h-26,w,26);c.fillStyle='#fff';c.font="bold 62px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText(title,w/2,66);c.font="28px 'Malgun Gothic',sans-serif";c.fillText(sub,w/2,134)},root,x,3.4,z,ry||0);box(.2,3.4,.2,0x6a5a4a,x-2.8,1.7,z-.1,root);box(.2,3.4,.2,0x6a5a4a,x+2.8,1.7,z-.1,root)}
 function stall2(root,x,z,awn,good,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;root.add(g);

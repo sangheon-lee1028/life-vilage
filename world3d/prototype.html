@@ -381,7 +381,7 @@ function buildPerson(o){
 function kidify(p){if(!p||p.kidded)return;p.kidded=1;p.head.scale.multiplyScalar(1.75);p.arms.forEach(a=>{a.scale.set(.85,.8,.85)});p.legs.forEach(l=>{l.scale.set(.9,.9,.9)})}
 function disposePerson(p){if(p&&p.g.parent)p.g.parent.remove(p.g)}
 function poseTick(p,pose,t){
-  if(p.lazy)p.build();   // 장면 인물은 처음 움직일 때 몸을 만든다(05a-helpers.js lazyPerson)
+  if(p.lazy)p.build();   // 장면 인물은 처음 움직일 때 몸을 만든다(05-0020-helpers.js lazyPerson)
   if(p.mask){const sc=(typeof S!=='undefined'&&S&&S.scene)||'';p.mask.visible=!!window.__maskOn&&!(sc==='home'||sc.startsWith('home_')||['covid_news','olympic_home','kidsroom','nursery','bedroom'].includes(sc))}   // 2020년: 집 밖에서는 모두 마스크
   const {body,head,legs,arms}=p;
   if(!p.bat){p.bat=box(.14,1.5,.14,0xc99a5a,0,-.9,.35,arms[0],{ns:true});p.bat.rotation.x=-.6;p.bat.visible=false}
@@ -885,7 +885,7 @@ function buildHome(tier,cx){
   return {root,spots,cam,env,lights,tier,cx};
 }
 
-/* ---- 05-school-pc.js ---- */
+/* ---- 05-0010-school-pc.js ---- */
 /* ===== 교실 · PC방 =====
  * 같은 단면도 방식. 반 친구와 다른 손님은 가만히 앉아 각자 할 일을 한다(가벼운 배경 인물). */
 function buildSchool(cx){
@@ -965,7 +965,7 @@ function buildPcbang(cx){
   return {root,seats,mons,spots:{sit:{x:me.x,y:0,z:me.z,yaw:Math.PI},stand:{x:2,y:0,z:4.2,yaw:Math.PI+.4}},cam:{pos:[13.5,8.2,8.4],look:[0,1.6,-.8]},env:{hemi:.42,sun:.2},lights,cx,me};
 }
 
-/* ---- 05a-helpers.js ---- */
+/* ---- 05-0020-helpers.js ---- */
 /* ===== 새 장면을 쉽게 만드는 도구 + 장면 등록부 =====
  * 장면 하나 = 한 덩어리(root)를 멀리 떨어진 곳(cx)에 놓은 작은 무대.
  * 등록: SCENES[key] = {root, cx, spots:{stand,sit,bed}, cam:{pos,look}, env:{hemi,sun}, bg, path, tick, sky}
@@ -974,7 +974,7 @@ function buildPcbang(cx){
  *   SCENES_RAW 는 만들기를 일으키지 않고 '이미 있는지'만 볼 때 쓴다. */
 const SCENES_RAW={};
 let W3DNEED=null,W3DREC=null,W3DTOUCH=null;
-const W3AUGQ={on:false,q:{}};   /* 아직 없는 장면에 기다리는 꾸미기 (05o-places-extra.js aug) */
+const W3AUGQ={on:false,q:{}};   /* 아직 없는 장면에 기다리는 꾸미기 (05-0180-places-extra.js aug) */
 const SCENES=new Proxy(SCENES_RAW,{
   get(t,k){if(typeof k==='string'){if(W3DREC)W3DREC(k,0);if(W3DNEED&&!(k in t))W3DNEED(k);else if(W3DTOUCH)W3DTOUCH(k)}return t[k]},   // W3DTOUCH: 있는 장면이라도 아직 안 한 '꾸미기' 묶음이 있으면 먼저 한다
   /* 같은 장면을 여러 파일이 만들면 원래처럼 '뒤 파일'의 것이 남는다(미뤄 만들어 순서가 바뀌어도). 장면을 비울 때는 delete 로 지운다. */
@@ -1036,7 +1036,7 @@ function setC(m,hex){if(!m.userData.own){m.material=m.material.clone();m.userDat
 /* 06-stage 에서 학교·집이 만들어진 뒤에 실행해야 하는 보강 작업들 */
 const LATE=[];
 
-/* ---- 05aa-animals.js ---- */
+/* ---- 05-0030-animals.js ---- */
 /* ===== 진짜 동물처럼 보이는 반려동물: 강아지 · 고양이 · 햄스터 (몸통·목·머리·귀·꼬리·다리 관절 + 걷기/앉기/자기/놀기) =====
  * makeAnimal(kind,ci) → {g, tick(T,mode)}  앞쪽은 +z. mode: walk | idle | sit | sleep | play */
 const PET_PAL={
@@ -1137,7 +1137,7 @@ function makeAnimal(kind,ci){
   };
   return A}
 
-/* ---- 05ab-vehicles.js ---- */
+/* ---- 05-0040-vehicles.js ---- */
 /* ===== 긴급차량 모델: 소방차 · 경찰차 · 구급차 =====
  * makeFireTruck() / makePoliceCar() / makeAmbulance() → THREE.Group (앞쪽이 +x, 바닥이 y=0). group.userData.flash(T) 로 경광등을 깜빡인다. */
 (function(){
@@ -1210,7 +1210,7 @@ function makeAnimal(kind,ci){
     return g};
 })();
 
-/* ---- 05b-work-army.js ---- */
+/* ---- 05-0050-work-army.js ---- */
 /* ===== 회사 · 대학교 · 군대 ===== */
 const FATIGUE={top:0x4f5f3a,bottom:0x3f4d2e,shoe:0x222222,jacket:null,tie:null,skirt:false,ribbon:null,cap:0x3d4a2c};
 
@@ -1302,7 +1302,7 @@ const FATIGUE={top:0x4f5f3a,bottom:0x3f4d2e,shoe:0x222222,jacket:null,tie:null,s
   for(let i=0;i<4;i++)addNpc(o,0,0,0,{path:[[-12,7.5-i*.01],[12,7.5],[12,-3.5],[-12,-3.5]],sp:1.9,d:i*1.6,lane:i*.0,outfit:FATIGUE,male:true,age:21});
 })();
 
-/* ---- 05c-travel.js ---- */
+/* ---- 05-0060-travel.js ---- */
 /* ===== 여행 구역 9곳: 작은 무대 하나씩(국내·일본·중국·유럽·이집트·미국·러시아·브라질·호주) =====
  * 키는 travel_xx. 주인공은 걷거나 서서 구경한다. 계절은 국내에서만 반영된다. */
 const TRAVEL_CAM={pos:[15,11.5,17],look:[0,1.4,0]};
@@ -1415,7 +1415,7 @@ travelZone('travel_au',0x6ab85a,0xbfe4ff,(root,B,o)=>{
   addNpc(o,0,0,0,{path:[[-9,5],[9,5],[9,-1],[-9,-1]],sp:1.3,d:2});addNpc(o,-3,3,.6,{male:false});
 },[[-9,5],[9,5],[9,-1],[-9,-1]]);
 
-/* ---- 05d-sports.js ---- */
+/* ---- 05-0070-sports.js ---- */
 /* ===== 운동 구역 6곳: 헬스장 · 축구 · 야구 · 농구 · 수영 · 달리기 =====
  * 키는 sport_gym / sport_soccer / sport_baseball / sport_basketball / sport_swim / sport_run.
  * o.tick(T,pose,me) 로 공·소품을 움직인다. */
@@ -1503,7 +1503,7 @@ sportZone('sport_run',grassMat,null,64,44,{pos:[16,12,16],look:[0,1,0]},(root,B,
   addNpc(o,0,0,0,{path:[[-12,4.4],[12,4.4],[12,-3.4],[-12,-3.4]],sp:3,d:6,outfit:{top:0xe0a050,bottom:0x222222,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xffffff}});addNpc(o,0,0,0,{path:[[12,5.6],[-12,5.6],[-12,-4.6],[12,-4.6]],sp:2.2,d:14,male:false,outfit:{top:0xf0a8c0,bottom:0x222222,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xffffff}});
 },[[-12,5],[12,5],[12,-4],[-12,-4]]);
 
-/* ---- 05e-shops.js ---- */
+/* ---- 05-0080-shops.js ---- */
 /* ===== 가게 8곳 + 편의점: 치킨 · 피자 · 고기 · 햄버거 · 카페 · 분식 · 온라인 · (PC방은 기존) · 편의점 =====
  * 사장(주인공)은 카운터 뒤에 서서 손님을 맞는다(앞을 보고 서 있어서 얼굴이 보인다). 온라인 쇼핑몰은 책상에서 포장하고 주문을 본다. */
 const STAFF_OUT={top:0xffffff,bottom:0x3a3f52,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x2a2a2a};
@@ -1541,7 +1541,7 @@ function shopRoom(key,o){
   const l=new THREE.PointLight(0xfff4e0,.6,24);l.position.set(0,4,0);root.add(l);
 })();
 
-/* ---- 05f-hospital-religion.js ---- */
+/* ---- 05-0090-hospital-religion.js ---- */
 /* ===== 병원 3곳(대기실 · 진료실 · 동물병원) + 종교 5곳(교회 · 성당 · 산사 · 선방 · 사이비 강당) ===== */
 const DOC_OUT={top:0xffffff,jacket:0xffffff,bottom:0x3a4a6a,tie:null,skirt:false,ribbon:null,shoe:0xf4f4f4};
 const ROBE_DARK={top:0x1e1e24,jacket:null,bottom:0x1e1e24,tie:null,skirt:false,ribbon:null,shoe:0x15151c};
@@ -1652,7 +1652,7 @@ churchRoom('church',false);churchRoom('cathedral',true);
   o.preacher=addNpc(o,0,-D/2+2.2,0,{pose:'preach',y:.7,outfit:Object.assign({},ROBE_WHITE,{jacket:0xe8d8ff}),age:46});
 })();
 
-/* ---- 05g-justice.js ---- */
+/* ---- 05-0100-justice.js ---- */
 /* ===== 경찰서 · 법정 · 교도소(독방 · 운동장) =====
  * 직접적인 폭력 장면은 없다. 분위기·조명·소품으로만 무게를 전한다. */
 const POLICE_OUT={top:0x3a5a9a,jacket:0x2a3a6a,bottom:0x2a3a6a,tie:0x15151c,skirt:false,ribbon:null,shoe:0x15151c,cap:0x2a3a6a};
@@ -1737,7 +1737,7 @@ const PRISONER_OUT={top:0x9a8a5a,jacket:null,bottom:0x8a7a4a,tie:null,skirt:fals
   addNpc(o,15,-9,0,{pose:'idle',y:0,outfit:POLICE_OUT,male:true,age:40});
 })();
 
-/* ---- 05h-leisure.js ---- */
+/* ---- 05-0110-leisure.js ---- */
 /* ===== 놀기·데이트 장소: 볼링장 · 노래방 · 한강 · 인생네컷 · 놀이공원 · 보드게임 카페 · 영화관 · 레스토랑 · 쇼핑몰 · 클럽 · 포장마차 ===== */
 const CASUAL=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xf0f0f0});
 
@@ -1892,7 +1892,7 @@ const CASUAL=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:
   for(const [x,z,m] of[[-6.6,-3,true],[-1.4,-1.3,false],[6.6,-2.4,true],[1.4,-1.3,true],[9.4,-1,false]])addNpc(o,x,z,Math.PI,{pose:'sit',male:m,age:Math.round(rand(21,30))});
 })();
 
-/* ---- 05i-life.js ---- */
+/* ---- 05-0120-life.js ---- */
 /* ===== 생활 장소: 물류센터 · 예식장 · 공원 · 놀이터 · 의회 · 공항 · 도서관 ===== */
 const CASUAL2=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xf0f0f0});
 
@@ -1990,7 +1990,7 @@ const CASUAL2=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon
   for(const s of seats){if(s===me||Math.random()<.3)continue;addNpc(o,s.x,s.z,Math.PI,{pose:'study',age:Math.round(rand(15,26)),male:Math.random()<.5})}
 })();
 
-/* ---- 05j-prison2.js ---- */
+/* ---- 05-0130-prison2.js ---- */
 /* ===== 교도소 2: 독서실(공부) · 작업장 · 탈옥 시도(한밤 운동장) ===== */
 /* ---- 수감자의 공부: 책상 · 스탠드 · 책더미 · 책을 든 모습 ---- */
 (function(){
@@ -2052,7 +2052,7 @@ const CASUAL2=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon
   o.tick=(T)=>{sw.rotation.y=Math.sin(T*.5)*1.2-1.3;const f=Math.sin(T*9)>0;alarm.intensity=f?2.2:0;setC(alarmBox,f?0xff2a2a:0x551111)};
 })();
 
-/* ---- 05k-misc.js ---- */
+/* ---- 05-0140-misc.js ---- */
 /* ===== 기타 장소: 지하철 · 타로 · 헌혈 · 드라이브 · 카지노(가상) · 개표 방송 ===== */
 /* ---- 지하철 ---- */
 (function(){
@@ -2124,7 +2124,7 @@ const CASUAL2=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon
   for(const [x,z,p] of[[-4.5,2.4,'wave'],[1.5,2.4,'idle'],[4.5,4.4,'wave'],[-4.5,5,'idle']])addNpc(o,x,z,Math.PI,{pose:p,age:Math.round(rand(24,50))});
 })();
 
-/* ---- 05l-workplaces.js ---- */
+/* ---- 05-0150-workplaces.js ---- */
 /* ===== 직업별 일터: 같은 '회사'가 아니라 하는 일마다 전혀 다른 공간 =====
  * work_corp(대기업·외국계) · work_dev(개발·스타트업) · work_law(변호사·법무) · work_gov(공무원·공기업)
  * work_news(기자·콘텐츠) · work_studio(아티스트·디자이너) · work_lab(연구·엔지니어) · work_fin(금융·회계) */
@@ -2251,9 +2251,9 @@ function shellAdd(root,W,D,H,a,b,c,k,wk){roomShell(root,W,D,H,a,b,c,k,wk)}
   o.tick=(T)=>{tick.forEach((m,i)=>setC(m,Math.floor(T*3+i)%3===0?0xff5a5a:0x4ad08a))};
 })();
 
-/* ---- 05m-shops2.js ---- */
+/* ---- 05-0160-shops2.js ---- */
 /* ===== 가게 7곳을 저마다 전혀 다른 구조로: 치킨호프 · 화덕 피자 · 숯불 고깃집 · 다이너 버거 · 감성 카페 · 분식 포장마차식 · 편의점 =====
- * (05e 의 공통 틀 shopRoom 대신, 각 가게가 자기만의 방 크기·주방·좌석·소품을 가진다) */
+ * (05-0080-shops 의 공통 틀 shopRoom 대신, 각 가게가 자기만의 방 크기·주방·좌석·소품을 가진다) */
 function shopBase(key,W,D,H,floor,wall,trim,fk,wk,stand,cam,o2){
   const {root,cx}=newRoot(),B=Bx(root);
   roomShell(root,W,D,H,floor,wall,trim,fk||'tile',wk);
@@ -2388,7 +2388,7 @@ const stool=(B,x,z,c)=>{B(.5,.12,.5,c,x,.7,z);B(.1,.65,.1,0x777,x,.34,z,{ns:true
   addNpc(sc,-2,6.9,Math.PI,{pose:'sit',y:.15,age:21,male:false});addNpc(sc,3.4,1.6,1.2,{pose:'idle',age:30});addNpc(sc,-5.4,1,Math.PI,{pose:'idle',age:25,male:false});
 })();
 
-/* ---- 05n-school2.js ---- */
+/* ---- 05-0170-school2.js ---- */
 /* ===== 학교 2: 고등학교 야간자율학습실 · 대학 강의실 (중학교 교실과 다르게) ===== */
 (function(){   // 고등학교: 칸막이 책상, 수능 카운트다운, 형광등
   const {root,cx}=newRoot(),B=Bx(root),W=16,D=12,H=5;
@@ -2424,9 +2424,9 @@ const stool=(B,x,z,c)=>{B(.5,.12,.5,c,x,.7,z);B(.1,.65,.1,0x777,x,.34,z,{ns:true
   for(const s of seats){if(s===me||Math.random()<.45)continue;addNpc(o,s.x,s.z,Math.PI,{pose:Math.random()<.3?'game':'study',y:s.y+.28,age:Math.round(rand(19,25)),male:Math.random()<.5})}
 })();
 
-/* ---- 05o-places-extra.js ---- */
+/* ---- 05-0180-places-extra.js ---- */
 /* ===== 여행지 9곳·운동장 6곳을 더 독특하게: 상징 건물 · 날씨 · 움직이는 소품 =====
- * 이미 있는 장면(05c, 05d)에 덧붙인다. 장면마다 분위기가 완전히 다르게 보이도록 배경·움직임을 얹는다. */
+ * 이미 있는 장면(05-0060-travel, 05-0070-sports)에 덧붙인다. 장면마다 분위기가 완전히 다르게 보이도록 배경·움직임을 얹는다. */
 /* aug(장면, 꾸미기): 이미 있는 장면에 소품·조명을 덧붙인다.
  * ⚡ 아직 안 만든 장면이면(나중 단계 장면) 지금 만들지 않고 꾸미기만 기억해 두었다가, 그 장면이 만들어진 직후에 붙인다(build.py w3dRun).
  *    예전에는 꾸미려고 장면을 바로 만들어서, 중학생 때 우주센터·병원장실 같은 장면까지 미리 만들어졌다. */
@@ -2532,7 +2532,7 @@ aug('sport_run',(root,B,o,tick)=>{   // 달리기: 결승 게이트 · 급수대
   for(let i=0;i<16;i++)box(2+(i%3),6+(i*7%9),2,[0x8a98a8,0xa8b4c0,0x7a8a9a][i%3],-30+i*4,(6+(i*7%9))/2,-26,root);
 });
 
-/* ---- 05p-homes2.js ---- */
+/* ---- 05-0190-homes2.js ---- */
 /* ===== 집 5종 · 병원 3종 · 교회/성당 강화 =====
  * 집: 고시원 · 쉐어하우스 · 원룸 · 전셋집 · 신혼집 (본가 3단계와 별개로, 독립·결혼하면 이 공간들로)
  * 병원: 입원 병실 · 상담실 · 약국 */
@@ -2654,7 +2654,7 @@ const winAt=(B,x,y,z,w,h,c)=>{B(w,h,.2,0xffffff,x,y,z);B(w-.4,h-.4,.1,c||0x9fd3f
   const l=new THREE.PointLight(0xf4fff4,.6,24);l.position.set(0,4,0);root.add(l);
   addNpc(o,2.4,-.4,Math.PI,{pose:'idle',age:42,male:false});addNpc(o,-3,1.4,.4,{pose:'idle',age:30});
 })();
-/* ================= 교회·성당·산사 강화 (aug 는 05o 에 있음) ================= */
+/* ================= 교회·성당·산사 강화 (aug 는 05-0180-places-extra 에 있음) ================= */
 aug('church',(root,B,o,tick)=>{   // 개신교: 찬양팀 무대 · 대형 스크린 · 헌금함
   B(7,.7,2.4,0x4a3a2a,3.8,.35,-4.6);B(1.5,1,1,0x1a1a22,5.4,.9,-4.6);glow(1.3,.5,.1,0x7bdcff,5.4,1.2,-4.1,root);   // 드럼/키보드 느낌
   for(const [x,c] of[[2.4,0x333],[3.8,0x444]]){B(.08,1.8,.08,0x222,x,1.6,-3.7,{ns:true});B(.14,.3,.14,c,x,2.5,-3.7,{ns:true})}
@@ -2677,7 +2677,7 @@ aug('temple',(root,B,o,tick)=>{   // 산사: 범종각 · 향 연기 · 흔들�
   tick(T=>{smoke.forEach((s,i)=>{const k=((T*.5+i*.1)%1);s.position.set(4+Math.sin(T+i)*.25*k,.7+k*3,6+Math.cos(T*.8+i)*.2*k);s.scale.setScalar(.6+k*1.4);s.material=s.material});});
 });
 
-/* ---- 05q-kids.js ---- */
+/* ---- 05-0200-kids.js ---- */
 /* ===== 아이 전용 장면 6곳: 아기방 · 놀이방 · 어린이집 · 가족 식사 · 생일 파티 · 운동회 ===== */
 const KID=(top,bottom,skirt)=>({top,bottom,jacket:null,tie:null,skirt:!!skirt,ribbon:skirt?0xcc4a6a:null,shoe:0xf0f0f0});
 const kidNpc=(o,x,z,yaw,pose,top,bottom,skirt,y)=>addNpc(o,x,z,yaw,{pose,scale:.5,age:13,male:!skirt,y:y,outfit:KID(top,bottom,skirt)});
@@ -2785,9 +2785,9 @@ const PARENT=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:
   addNpc(o,-9,-9.6,0,{pose:'wave',age:30,male:false});addNpc(o,9,-9.6,0,{pose:'wave',age:34});
 })();
 
-/* ---- 05r-travel-more.js ---- */
+/* ---- 05-0210-travel-more.js ---- */
 /* ===== 여행지 9곳 주변을 훨씬 더 채운다: 환영 간판 · 노점 · 캐리어 든 관광객 · 현지 탈것과 동물 =====
- * (05c 의 기본 장면 + 05o 의 상징물 위에 덧붙인다.) 여행을 온 것처럼 사람·가게·소품이 곳곳에 있다. */
+ * (05-0060-travel 의 기본 장면 + 05-0180-places-extra 의 상징물 위에 덧붙인다.) 여행을 온 것처럼 사람·가게·소품이 곳곳에 있다. */
 const TOUR=(top,bottom,jacket)=>({top,bottom,jacket:jacket||null,tie:null,skirt:false,ribbon:null,shoe:0xf0f0f0,cap:null});
 function welcomeSign(root,x,z,title,sub,bg,ry){canvasPlane(6,1.7,600,170,(c,w,h)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle='rgba(255,255,255,.18)';c.fillRect(0,h-26,w,26);c.fillStyle='#fff';c.font="bold 62px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText(title,w/2,66);c.font="28px 'Malgun Gothic',sans-serif";c.fillText(sub,w/2,134)},root,x,3.4,z,ry||0);box(.2,3.4,.2,0x6a5a4a,x-2.8,1.7,z-.1,root);box(.2,3.4,.2,0x6a5a4a,x+2.8,1.7,z-.1,root)}
 function stall2(root,x,z,awn,good,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;root.add(g);
@@ -2895,7 +2895,7 @@ aug('travel_au',(root,B,o,tick)=>{
 /* 주변이 더 보이도록 여행지 카메라를 조금 뒤로 뺀다 */
 for(const k of Object.keys(SCENES)){if(!k.startsWith('travel_'))continue;const c=SCENES[k].cam,l=c.look;SCENES[k].cam={pos:c.pos.map((v,i)=>l[i]+(v-l[i])*1.28),look:l}}
 
-/* ---- 05s-school3.js ---- */
+/* ---- 05-0220-school3.js ---- */
 /* ===== 학교 생활 장소: 급식실 · 강당(입학·졸업식) · 옥상 · 교무실 · 시험장 · 과학실 + 기존 교실 디테일 ===== */
 const UNI=(male,top)=>({top:top||0xf6f6f6,jacket:0x2a3358,bottom:male?0x4a4a56:0x2a3358,tie:male?0xcc3a3a:null,skirt:!male,ribbon:male?null:0xcc3a3a,shoe:0x222});
 const stuNpc=(o,x,z,yaw,pose,y)=>addNpc(o,x,z,yaw,{pose,y,age:Math.round(rand(14,18)),male:Math.random()<.5,outfit:null}) && 0;
@@ -3005,7 +3005,7 @@ aug('school_high',(root,B,o,tick)=>{
   B(1.6,2,.6,0xe8e8f0,-7.4,1,4.4);for(let i=0;i<4;i++)B(.4,.3,.4,[0xcc4a4a,0xffd23f,0x4a7acc,0x3add8a][i],-7.4+(i%2)*.4-.2,2.2+Math.floor(i/2)*.3,4.4,{ns:true});   // 간식 선반
 });
 
-/* ---- 05t-detail2.js ---- */
+/* ---- 05-0230-detail2.js ---- */
 /* ===== 직장 · 가게 · 집 · 병원 디테일 2차 보강: 움직이는 소품(김·연기·깜빡이는 화면)과 생활 소품 ===== */
 /* 위로 피어오르는 김·연기: 입자 n 개 */
 function steam(root,x,y,z,n,col,h,spread,size){
@@ -3161,7 +3161,7 @@ aug('pharmacy',(root,B,o,tick)=>{   // 조제 알약 · 번호표 · 대기 손�
   addNpc(o,-4.8,-1.9,Math.PI/2,{pose:'sit',age:62,y:.0});
 });
 
-/* ---- 05u-grief.js ---- */
+/* ---- 05-0240-grief.js ---- */
 /* ===== 슬픔의 장면 3곳: 장례식장 · 사고 현장 · 추모 공간 (직접적인 묘사 없이 분위기와 소품으로) ===== */
 const MOURN_M={top:0xf4f4f4,jacket:0x15151c,bottom:0x15151c,tie:0x15151c,skirt:false,ribbon:null,shoe:0x0a0a0e};
 const MOURN_F={top:0xf4f4f4,jacket:0x15151c,bottom:0x15151c,tie:null,skirt:true,ribbon:null,shoe:0x0a0a0e};
@@ -3236,7 +3236,7 @@ const MOURN_NPC=(m)=>m?MOURN_M:MOURN_F;
   o.tick=(T)=>{};
 })();
 
-/* ---- 05v-waterpark.js ---- */
+/* ---- 05-0250-waterpark.js ---- */
 /* ===== 워터파크(친구와) + 앞으로 나아가는 수영 + 친구들이 곁에 함께하는 놀이 장면 ===== */
 const SWIM_M={top:0x2a8ae8,bottom:0xe85a3a,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x8ad0f0};
 const SWIM_F={top:0xff7aa8,bottom:0xff7aa8,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x8ad0f0};
@@ -3292,7 +3292,7 @@ aug('photobooth',(root,B,o,tick)=>{
   addNpc(o,-1.4,-1.2,0,{pose:'peace',age:21,male:false});addNpc(o,-2,-.4,0,{pose:'peace',age:22});
 });
 
-/* ---- 05w-actprops.js ---- */
+/* ---- 05-0260-actprops.js ---- */
 /* ===== 활동 소품: 같은 '집'이어도 공부 과목·게임·취미에 따라 주인공 앞에 전혀 다른 물건이 놓인다 =====
  * 게임이 알려 주는 act(예: studycode, hobbyart, gameconsole)에 맞는 소품 묶음을 주인공 앞에 보여 준다.
  * mode: 'desk' = 책상 위(앉은 자세), 'stand' = 바닥에 놓인 큰 가구·도구(선 자세) */
@@ -3358,7 +3358,7 @@ function updateActProps(){
   if(G.tick)G.tick(T);
 }
 
-/* ---- 05x-more-scenes.js ---- */
+/* ---- 05-0270-more-scenes.js ---- */
 /* ===== 더 많은 장소: 골목(싸움 뒤) · 이삿날 · 펫숍 · 무료급식 봉사 ===== */
 (function(){   // 어두운 골목: 직접적인 장면 없이 분위기만
   const {root,cx}=newRoot(),B=Bx(root);
@@ -3419,7 +3419,7 @@ function updateActProps(){
   for(const [x,z,a,m] of[[-5,1.6,72,false],[-1,1.6,68,true],[3,1.6,75,false],[-5,3.8,65,true],[3,3.8,70,true]])addNpc(o,x,z,Math.PI,{pose:'sit',age:a,male:m});
 })();
 
-/* ---- 05y-esports.js ---- */
+/* ---- 05-0280-esports.js ---- */
 /* ===== e스포츠 경기장: 거대한 LED 화면, 팀 부스, 관중석, 조명 ===== */
 (function(){
   const {root,cx}=newRoot(),B=Bx(root),W=24,D=18,H=9;
@@ -3444,7 +3444,7 @@ function updateActProps(){
   o.tick=(T)=>{setC(screen,[0x2a4aff,0x8a2aff,0xff2a8a][Math.floor(T*.7)%3]);beams.forEach((b,i)=>{b.rotation.z=Math.sin(T*.8+i)*.5;b.rotation.x=Math.cos(T*.6+i)*.25});l.intensity=.8+Math.abs(Math.sin(T*3))*.6};
 })();
 
-/* ---- 05z-stadiums.js ---- */
+/* ---- 05-0290-stadiums.js ---- */
 /* ===== 프로 경기장 4곳: 축구 경기장 · 야구 경기장 · 농구 아레나 · 수영 대회장 (종목마다 경기 방식이 다르다) ===== */
 const KIT=(c,b)=>({top:c,bottom:b||0xf6f6f6,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222});
 const REF={top:0xffd23f,bottom:0x15151c,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x111};
@@ -3546,7 +3546,7 @@ const crowd=(B,x0,z0,n,rows,dx,dz,dy,cols,rot)=>{for(let r=0;r<rows;r++)for(let 
   o.tick=(T)=>{pool.position.y=.3+Math.sin(T*2)*.02};
 })();
 
-/* ---- 05zb-prison3.js ---- */
+/* ---- 05-0300-prison3.js ---- */
 /* ===== 수감자와 어울리기: 세 가지 선택이 전혀 다른 하루가 된다 =====
  * 노인과 지낸다 → 교도소 도서 코너(체스와 낡은 책) · 목소리 큰 무리 → 운동장 구석 역기 구역 · 혼자 지낸다 → 철조망 옆 외딴 벤치 */
 const GRAY=0xd8d8dc;
@@ -3610,7 +3610,7 @@ const INM=(c,b)=>({top:c||0x9a8a5a,jacket:null,bottom:b||0x8a7a4a,tie:null,skirt
   o.tick=(T)=>{};
 })();
 
-/* ---- 05zc-homeparty.js ---- */
+/* ---- 05-0310-homeparty.js ---- */
 /* ===== 친구를 집에 초대: 거실 파티 (피자 · 보드게임 · TV) ===== */
 (function(){
   const {root,B,o}=homeScene('home_party',14,11,4.6,0xc8a878,0xf8eedc,0xb89a68,'wood',null,{sit:{x:-1.2,y:0,z:1.6,yaw:Math.PI},stand:{x:0,y:0,z:2.4,yaw:Math.PI},bed:{x:-5,y:.96,z:-2}},{pos:[10.5,7.5,9.5],look:[0,1,0]},{hemi:.85,sun:.5});
@@ -3640,7 +3640,7 @@ const INM=(c,b)=>({top:c||0x9a8a5a,jacket:null,bottom:b||0x8a7a4a,tie:null,skirt
   addNpc(o,-2.6,-3,.4,{pose:'dance',age:24,outfit:CASUAL(0x8a9aff,0x2a2a38)});
 })();
 
-/* ---- 05zd-prison4.js ---- */
+/* ---- 05-0320-prison4.js ---- */
 /* ===== 수감: 편지 쓰기 · 면회 ===== */
 (function(){   // 독방 책상에서 편지를 쓴다
   const {root,cx}=newRoot(),B=Bx(root),W=9,D=8,H=3.6;
@@ -3676,7 +3676,7 @@ const INM=(c,b)=>({top:c||0x9a8a5a,jacket:null,bottom:b||0x8a7a4a,tie:null,skirt
   addNpc(o,-4.2,-2.2,Math.PI/2,{pose:'idle',age:40,male:true,outfit:{top:0x2a3a5a,jacket:null,bottom:0x2a3a5a,tie:null,skirt:false,ribbon:null,shoe:0x222}});   // 교도관
 })();
 
-/* ---- 05ze-illness.js ---- */
+/* ---- 05-0330-illness.js ---- */
 /* ===== 갑작스러운 병 11종: 각자 전혀 다른 장면 ===== */
 const SCRUB=c=>({top:c,bottom:c,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xeeeeee});
 const COATW=(b)=>({top:0xf6f6f6,bottom:b||0x4a5a7a,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xdddddd});
@@ -3794,7 +3794,7 @@ const dots=(root,pts,c)=>pts.forEach(([x,y,z])=>{const m=new THREE.Mesh(geo(.06,
   addNpc(o,3.4,-2.2,Math.PI,{pose:'idle',age:38,male:false,outfit:COATW(0x4a5a7a)});
 })();
 
-/* ---- 05zf-dates.js ---- */
+/* ---- 05-0340-dates.js ---- */
 /* ===== 데이트 코스 5종 + 강변 산책 + 헌팅포차 + 스터디 · 직업 박람회 · MBTI · 절친 ===== */
 const TXTP=(w,h,pw,ph,fn,root,x,y,z,ry)=>canvasPlane(w,h,pw,ph,fn,root,x,y,z,ry);
 const signT=(root,txt,x,y,z,w,bg,fg,ry)=>TXTP(w,.8,w*100,80,(c,pw,ph)=>{c.fillStyle=bg;c.fillRect(0,0,pw,ph);c.fillStyle=fg;c.font="bold 44px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText(txt,pw/2,ph/2)},root,x,y,z,ry);
@@ -3954,7 +3954,7 @@ function tableFor2(key,W,D,H,fl,wl,tr,cam,env,bg,decor){
   addNpc(o,-6,2,.5,{pose:'wave',age:21,male:true});
 })();
 
-/* ---- 05zg-discipline.js ---- */
+/* ---- 05-0350-discipline.js ---- */
 /* ===== 폭력 뒤의 처분과 교육: 학폭위 · 분노 조절 교육 ===== */
 (function(){   // ⚖️ 학교폭력대책심의위원회: 긴 책상 앞에 서서 이야기를 듣는다
   const {root,B,o}=homeScene('school_committee',13,9,4.2,0xb8a88a,0xe8e2d4,0x6a5a42,'wood',null,{stand:{x:-1.2,y:0,z:1.6,yaw:Math.PI},sit:{x:-1.2,y:0,z:1.6,yaw:Math.PI}},{pos:[7.6,4.6,5.6],look:[0,1.4,-.4]},{hemi:.7,sun:.35},0xd8d0bc);
@@ -3980,7 +3980,7 @@ function tableFor2(key,W,D,H,fl,wl,tr,cam,env,bg,decor){
   [[1,24,true],[2,19,true],[4,31,false],[5,22,true]].forEach(([k,a,m])=>addNpc(o,pos[k][0],pos[k][1],pos[k][2]+Math.PI,{pose:'sit',age:a,male:m}));
 })();
 
-/* ---- 05zh-schoolservice.js ---- */
+/* ---- 05-0360-schoolservice.js ---- */
 /* ===== 학폭 처분: 교내 봉사 · 출석 정지(반성문) ===== */
 (function(){   // 🧹 교내 봉사: 복도와 운동장을 쓸고 쓰레기를 줍는다
   const {root,cx}=newRoot(),B=Bx(root);
@@ -4012,7 +4012,7 @@ function tableFor2(key,W,D,H,fl,wl,tr,cam,env,bg,decor){
   
 })();
 
-/* ---- 05zi-delivery.js ---- */
+/* ---- 05-0370-delivery.js ---- */
 /* ===== 배달 알바: 비 오는 골목을 배달 가방 메고 달린다 ===== */
 (function(){
   const {root,cx}=newRoot(),B=Bx(root);
@@ -4048,7 +4048,7 @@ function tableFor2(key,W,D,H,fl,wl,tr,cam,env,bg,decor){
   addNpc(o,8,-3.2,Math.PI,{pose:'wave',age:48,male:false,outfit:CASUAL(0xffffff,0x3a3f52)});   // 가게 사장님
 })();
 
-/* ---- 05zj-calendar.js ---- */
+/* ---- 05-0380-calendar.js ---- */
 /* ===== 학교 행사(수학여행 · 축제 · 졸업식) · 추석 · 운전 연수 · 자동차 장면 ===== */
 const SCHU=(c,b)=>({top:0xf4f4f4,jacket:c||0x2a3a5a,bottom:b||0x2a3a5a,tie:0xcc4a4a,skirt:false,ribbon:null,shoe:0x222});
 const HANBOK=(top,bot,sk)=>({top,bottom:bot,jacket:null,tie:null,skirt:!!sk,ribbon:null,shoe:0xf4f0e0});
@@ -4191,7 +4191,7 @@ function openSeats(g,x,z){const bx=(w,h,d,c,px,py,pz)=>box(w,h,d,c,x+px,py,z+pz,
   addNpc(o,-1.2,2.6,Math.PI,{pose:'idle',age:42,male:true,outfit:{top:0x3a5a8a,bottom:0x3a5a8a,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222}});
 })();
 
-/* ---- 05zk-specialforces.js ---- */
+/* ---- 05-0390-specialforces.js ---- */
 /* ===== 특수부대 루트: 사격장 · 유격 · 공수 강하 · 생존 · 작전 브리핑 · 야간 침투 · 교전 · 훈장 수여 ===== */
 const CAMO=(t,b)=>({top:t||0x4f5f3a,bottom:b||0x3f4d2e,shoe:0x222222,jacket:null,tie:null,skirt:false,ribbon:null,cap:0x3d4a2c});
 const DARKOPS=()=>({top:0x2a2f2a,bottom:0x22262a,shoe:0x111111,jacket:null,tie:null,skirt:false,ribbon:null,cap:0x1a1f1a});
@@ -4296,7 +4296,7 @@ const targetPanel=(root,x,z)=>{box(1.3,1.9,.1,0xeeeeee,x,1.5,z,root,{ns:true});c
   for(let r=0;r<3;r++)for(let c=0;c<7;c++)addNpc(o,-9+c*3,-1+r*2.4,0,{pose:'idle',age:22,male:true,outfit:DRESS()});
 })();
 
-/* ---- 05zl-stock.js ---- */
+/* ---- 05-0400-stock.js ---- */
 /* ===== 주식 장면: 모니터에 차트가 떠 있는 방 (상승=빨강 · 하락=파랑, 한국식) ===== */
 function candleCanvas(up,seed){
   return (c,w,h)=>{c.fillStyle='#0c1118';c.fillRect(0,0,w,h);c.strokeStyle='#1e2a38';c.lineWidth=1;for(let i=1;i<6;i++){c.beginPath();c.moveTo(0,i*h/6);c.lineTo(w,i*h/6);c.stroke()}
@@ -4321,7 +4321,7 @@ function stockRoom(key,up,pose){
 stockRoom('stock_up',true);
 stockRoom('stock_down',false);
 
-/* ---- 05zm-campus.js ---- */
+/* ---- 05-0410-campus.js ---- */
 /* ===== 학교 · 대학교 야외 장면 품질 업그레이드 =====
  * 학교 건물(창문 4층 · 현관 기둥 · 시계 · 교명) 앞에 운동장·트랙·스탠드·천막이 놓이고, 체육대회·축제·졸업식이 모두 "학교 안"에서 열린다. */
 const GYM=(c,b)=>({top:c,bottom:b||0x24305a,shoe:0xf0f0f0,jacket:null,tie:null,skirt:false,ribbon:null});
@@ -4502,7 +4502,7 @@ function univCrowd(o,n){for(let i=0;i<n;i++)addNpc(o,-22+(i*7.3)%44,2+(i*5.1)%16
   addNpc(o,-2.8,-8.2,0,{pose:'dance',y:1.3,age:22,male:false});addNpc(o,2.8,-8.2,0,{pose:'dance',y:1.3,age:23,male:true});
 })();
 
-/* ---- 05zn-artists.js ---- */
+/* ---- 05-0420-artists.js ---- */
 /* ===== 예술가·재벌 루트 일터: 화실 · 서재 · 사진 스튜디오 · 녹음실 · 힙합 스튜디오 · 회장실 ===== */
 const artCanvas=(seed)=>(c,w,h)=>{c.fillStyle=['#f4e8d0','#d8e8f4','#f4d8e0','#e0f0d8'][seed%4];c.fillRect(0,0,w,h);for(let i=0;i<14;i++){c.fillStyle=['#e0503a','#3a7ae0','#f0c030','#3aa870','#8a4ac0','#222'][(i+seed)%6];c.globalAlpha=.75;c.beginPath();c.arc((i*53+seed*31)%w,(i*37+seed*17)%h,14+(i*7)%40,0,7);c.fill()}c.globalAlpha=1};
 (function(){   // 🎨 화실
@@ -4569,7 +4569,7 @@ const artCanvas=(seed)=>(c,w,h)=>{c.fillStyle=['#f4e8d0','#d8e8f4','#f4d8e0','#e
   addNpc(o,-4.8,1.8,.6,{pose:'idle',age:35,male:false,outfit:SEC(0x2a2a38)});addNpc(o,4.8,1.8,-.6,{pose:'idle',age:42,male:true,outfit:SEC(0x1a2a3a)});
 })();
 
-/* ---- 05zo-jobs2.js ---- */
+/* ---- 05-0430-jobs2.js ---- */
 /* ===== 직업 루트 추가분 일터: 소방서 · 주방 · 미용실 · 농장 · 촬영장 · 1인 방송실 ===== */
 const WHITEC=(c)=>({top:c||0xf6f6f6,bottom:0x2a2a38,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xf0f0f0});
 (function(){   // 🚒 소방서
@@ -4633,7 +4633,7 @@ const WHITEC=(c)=>({top:c||0xf6f6f6,bottom:0x2a2a38,jacket:null,tie:null,skirt:f
   const lt=new THREE.PointLight(0xff8ae8,.8,10);lt.position.set(0,2.6,-.5);root.add(lt);
 })();
 
-/* ---- 05zp-jobscenes.js ---- */
+/* ---- 05-0440-jobscenes.js ---- */
 /* ===== 직업 이벤트 장면: 화재 현장 · 야간 순찰 · 사극 세트 · 공포 영화 세트 · 액션 영화 세트 ===== */
 const FIREGEAR={top:0xe8b020,bottom:0x3a3a42,shoe:0x222,jacket:null,tie:null,skirt:false,ribbon:null,cap:0xe8b020};
 const POLICEU={top:0x3a4a6a,bottom:0x2a3248,shoe:0x111,jacket:null,tie:0x1a1a22,skirt:false,ribbon:null,cap:0x2a3248};
@@ -4705,7 +4705,7 @@ function hanokBuild(root,B,x,z,w,d,ry){const g=new THREE.Group();g.position.set(
   addNpc(o,3,2,Math.PI+.5,{pose:'aim',age:30,male:true,outfit:{top:0x15151c,bottom:0x15151c,shoe:0x111,jacket:0x2a2a30,tie:null,skirt:false,ribbon:null}});addNpc(o,-5,6.4,Math.PI,{pose:'idle',age:44,male:true,outfit:CASUAL(0x2a2a38,0x15151c)});addNpc(o,6,6,Math.PI,{pose:'wave',age:29,male:false,outfit:CASUAL(0xf0f0f0,0x2a2a38)});
 })();
 
-/* ---- 05zq-officeromance.js ---- */
+/* ---- 05-0450-officeromance.js ---- */
 /* ===== 사내 연애: 옆자리 동료가 나를 계속 쳐다본다 (눈에 하트, 머리 위로 떠오르는 하트) ===== */
 (function(){
   const {root,B,o}=homeScene('office_crush',15,10,4.4,0xc8c4b8,0xeeece6,0x9a9aa2,'carpet',null,{sit:{x:-1.2,y:0,z:-.1,yaw:Math.PI},stand:{x:-1.2,y:0,z:.8,yaw:Math.PI}},{pos:[8.4,5.2,7.2],look:[0,1.4,-.6]},{hemi:.85,sun:.5},0xe0e0e6);
@@ -4733,7 +4733,7 @@ function hanokBuild(root,B,x,z,w,d,ry){const g=new THREE.Group();g.position.set(
   };
 })();
 
-/* ---- 05zr-jobscenes2.js ---- */
+/* ---- 05-0460-jobscenes2.js ---- */
 /* ===== 새 직업 전용 일터 장면 8곳: 베이커리 · 바 · 꽃집 · 타투 스튜디오 · 동물원 · 정비소 · 목공방 · 인테리어 쇼룸 ===== */
 (function(){   // 🥐 베이커리
   const {root,B,o}=homeScene('work_bakery',13,9,4.2,0xe8d8b8,0xf8ecd8,0x8a6a4a,'tile',null,{stand:{x:0,y:0,z:.6,yaw:Math.PI},sit:{x:0,y:0,z:.6,yaw:Math.PI}},{pos:[7.6,5.4,7.4],look:[0,1.3,-.8]},{hemi:.9,sun:.45},0xf0e2c8);
@@ -4836,7 +4836,7 @@ function hanokBuild(root,B,x,z,w,d,ry){const g=new THREE.Group();g.position.set(
   addNpc(o,2.8,.4,Math.PI,{pose:'idle',age:31,male:false,outfit:{top:0xf6f2ea,bottom:0x4a4a52,jacket:0xc8a878,tie:null,skirt:false,ribbon:null,shoe:0x222}});addNpc(o,-1,.6,.5,{pose:'wave',age:36,male:true,outfit:CASUAL(0x8a9ab8,0x4a4a52)});
 })();
 
-/* ---- 05zs-clubrooms.js ---- */
+/* ---- 05-0470-clubrooms.js ---- */
 /* ===== 동아리방 12곳: 밴드 · 과학 · 봉사 · 독서 · 요리 · 촬영 · 연극 · 체육 · 미술 · 코딩 · 토론 · 동물원예 ===== */
 (function(){
   const ST=(t,b,s)=>({top:t,bottom:b||0x2a3550,jacket:s||null,tie:null,skirt:false,ribbon:null,shoe:0xf0f0f0});
@@ -5021,7 +5021,7 @@ function hanokBuild(root,B,x,z,w,d,ry){const g=new THREE.Group();g.position.set(
   })();
 })();
 
-/* ---- 05zt-clubrooms2.js ---- */
+/* ---- 05-0480-clubrooms2.js ---- */
 /* ===== 동아리방 2차 다듬기: 창문 · 햇빛 · 벽 장식 · 움직이는 소품(음표, 기포, 불꽃, 깜빡이는 LED …) ===== */
 (function(){
   const ext=(key,fn)=>{const o=SCENES[key];if(!o)return;const root=o.root,B=Bx(root),prev=o.tick,ticks=[];
@@ -5157,7 +5157,7 @@ function hanokBuild(root,B,x,z,w,d,ry){const g=new THREE.Group();g.position.set(
   });
 })();
 
-/* ---- 05zu-workplaces2.js ---- */
+/* ---- 05-0490-workplaces2.js ---- */
 /* ===== 직장 공간 2차 다듬기: 사무실 · 대기업 · 개발사 · 법률사무소 · 관공서 · 방송국 · 스튜디오 · 연구실 · 증권사 =====
  * 천장 조명 · 시계 · 탕비실 · 복합기 · 휴게 공간 · 오가는 직원 · 직종별 소품과 움직임 */
 (function(){
@@ -5282,7 +5282,7 @@ function hanokBuild(root,B,x,z,w,d,ry){const g=new THREE.Group();g.position.set(
   });
 })();
 
-/* ---- 05zv-fieldwork2.js ---- */
+/* ---- 05-0500-fieldwork2.js ---- */
 /* ===== 현장 직장 2차 다듬기: 병원(대기실·진료실·병실·동물병원) · 경찰서 · 소방서 =====
  * 소품 · 안내선 · 모니터 · 경광등 · 오가는 의료진/경찰/소방관 · 환자와 피의자 */
 (function(){
@@ -5386,7 +5386,7 @@ function hanokBuild(root,B,x,z,w,d,ry){const g=new THREE.Group();g.position.set(
   });
 })();
 
-/* ---- 05zw-emergency.js ---- */
+/* ---- 05-0510-emergency.js ---- */
 /* ===== 마을 길을 달리는 긴급차량: 소방차 · 경찰차 · 구급차가 경광등을 켜고 한 바퀴 이상 출동한다 =====
  * 마을 장면에서만 보이고(village 그룹 안), 이따금 한 대 또는 두 대가 줄지어 지나간다. */
 const EMG={veh:null,cur:[],t:5,i:0};
@@ -5416,7 +5416,7 @@ function emergencyTick(T,dt){
   if(EMG.cur.every(c=>c.tr>=c.go)){for(const c of EMG.cur)c.g.visible=false;EMG.cur=[];EMG.t=14+Math.random()*16}
 }
 
-/* ---- 05zx-travel3.js ---- */
+/* ---- 05-0520-travel3.js ---- */
 /* ===== 여행 3차: 진짜 여행하는 것처럼 =====
  * · 카메라가 주인공을 따라가고, 길이 3배로 길어진다(가운데 대표 명소 → 서쪽 · 동쪽 새 구역을 한 바퀴)
  * · 나라마다 구역 2곳이 새로 생긴다(랜드마크 · 현지 탈것 · 동물 · 공연하는 사람 · 사진 찍는 관광객)
@@ -5630,7 +5630,7 @@ function emergencyTick(T,dt){
   for(const k of Object.keys(SCENES)){if(!k.startsWith('travel_'))continue;const o=SCENES[k],p=makePlane();p.scale.setScalar(1.3);o.root.add(p);const prev=o.tick;o.tick=(T,a,b)=>{if(prev)prev(T,a,b);const x=((T*9)%260)-130;p.position.set(x,38+Math.sin(T*.2)*2,-30)}}
 })();
 
-/* ---- 05zy-fight.js ---- */
+/* ---- 05-0530-fight.js ---- */
 /* ===== 싸움 장면(흉내): 주먹을 휘두르는 척 · 칼로 찌르는 척. 피·상처·쓰러진 몸은 나오지 않는다 =====
  * 'fight_hit'  : 주먹을 뻗고 상대가 비틀거리며 뒤로 물러난다 (별 모양 충격 표시와 "퍽!")
  * 'fight_stab' : 어두운 골목, 짧은 칼(연극 소품처럼 보이는 흉내)을 내밀고 상대가 움찔하며 물러난다 (흰 섬광과 "!")
@@ -5667,7 +5667,7 @@ function emergencyTick(T,dt){
   build('fight_stab',true,false);
 })();
 
-/* ---- 05zz-beauty.js ---- */
+/* ---- 05-0540-beauty.js ---- */
 /* ===== 성형외과·미용 상담실 =====
  * 파스텔 톤의 깔끔한 클리닉: 링 라이트 거울, 상담 데스크의 의사, 전후 비교 패널(얼굴 일러스트), 화분과 소파.
  * 수술 장면은 보여 주지 않고 상담과 거울 앞 모습으로만 표현한다. */
@@ -5723,7 +5723,7 @@ function emergencyTick(T,dt){
   addNpc(o,4.6,-2.6,0,{pose:'idle',age:27,male:true,outfit:OUT(0x222,0x222)});addNpc(o,-4.6,-1.6,Math.PI,{pose:'sit',y:.5,age:34,male:false,outfit:OUT(0xe8a0b8)});
 })();
 
-/* ---- 05zz-brawl.js ---- */
+/* ---- 05-0550-brawl.js ---- */
 /* ===== 무리 싸움(흉내): 두 무리가 뒤엉켜 다 같이 몸싸움 =====
  * 주인공 쪽과 상대 무리가 여러 쌍으로 맞붙어 주먹을 휘두르고 비틀거린다. 구경하는 아이들이 뒤에서 소리친다.
  * 몸짓과 충격 표시만 보여 주고 피·상처·쓰러진 몸은 나오지 않는다. 결과는 글로만 전한다. */
@@ -5753,7 +5753,7 @@ function emergencyTick(T,dt){
     const f=Math.sin(T*13)>-.85;setC(lamp,f?0xfff2b0:0x6a5a30);L1.intensity=f?1:.4};
 })();
 
-/* ---- 05zz-concert.js ---- */
+/* ---- 05-0560-concert.js ---- */
 /* ===== 콘서트 관람 4곳: 래퍼 공연 · 아이돌 콘서트 · 가수(발라드) 콘서트 · 야외 페스티벌 =====
  * 관객 속에서 무대를 바라본다. 트러스 조명이 번쩍이고, 앞줄 관객들은 응원봉·휴대폰 불빛을 흔든다.
  * 장면 이름: cc_rap · cc_idol · cc_singer · cc_fest (콘서트 행동의 세부 선택에서 호출된다) */
@@ -5875,7 +5875,7 @@ function emergencyTick(T,dt){
     }});
 })();
 
-/* ---- 05zz-dates2.js ---- */
+/* ---- 05-0570-dates2.js ---- */
 /* ===== 데이트 장면 다시 만들기: 🎨 미술관 · 🌃 야경 전망대 =====
  * 미술관: 다섯 점의 그림 앞에 번갈아 서서 고개를 갸웃하며 감상하고, 다음 그림으로 걸어간다 (로프·조각 작품·관람객·경비원).
  * 전망대: 유리 벽 너머 겹겹의 도시 불빛과 강·다리·탑, 망원경, 나란히 서서 야경을 바라본다. */
@@ -5958,7 +5958,7 @@ function emergencyTick(T,dt){
     cars.forEach((m,i)=>{const dir=i%2?1:-1;m.position.x=((T*(3+i*.4)*dir+i*7)%44+44)%44-22})};
 })();
 
-/* ---- 05zz-drink.js ---- */
+/* ---- 05-0580-drink.js ---- */
 /* ===== 술 마시기 장면 · 밤의 포장마차 =====
  * 천막 아래 테이블마다 의자가 양쪽에 마주 놓이고, 앉은 사람들은 서로를 바라보며 술잔을 들었다 내린다.
  * 주인공도 한 자리에 앉아 술잔을 든다. 주방 쪽에는 국물을 끓이는 주인이 서 있다. */
@@ -5996,7 +5996,7 @@ function emergencyTick(T,dt){
   o.tick=T=>{steamF(T);pl.intensity=1.2+Math.sin(T*2)*.1};
 })();
 
-/* ---- 05zz-dui.js ---- */
+/* ---- 05-0590-dui.js ---- */
 /* ===== 음주운전 장면 · 밤의 포차 골목 =====
  * 포차 앞 야외 테이블(소주병·안주·술잔)에 일행이 의자에 제대로 앉아 있고, 주인공은 차 문 앞에서 열쇠를 쥔 채 비틀거린다.
  * 길 건너로 "대리" 표시등을 단 차가 지나가 — 맨정신의 선택지를 눈에 보여 준다. */
@@ -6050,7 +6050,7 @@ function emergencyTick(T,dt){
   };
 })();
 
-/* ---- 05zz-eras.js ---- */
+/* ---- 05-0600-eras.js ---- */
 /* ===== 시대 이벤트 장면: 🏟️ 평창 올림픽 경기장 · 📺 올림픽 응원 거실 · 🍓 탕후루 가게 · 🍫 두바이 초콜릿 가게 · 🍪 두쫀쿠 가게 =====
  * 2018 평창 동계올림픽 / 2022 탕후루 열풍 / 2023 두바이 초콜릿 열풍 / 2025 두쫀쿠 열풍을 다루는 장면들. */
 (function(){
@@ -6195,7 +6195,7 @@ function emergencyTick(T,dt){
   })();
 })();
 
-/* ---- 05zz-fame.js ---- */
+/* ---- 05-0610-fame.js ---- */
 /* ===== 고수입 루트 장면 4곳 =====
  * chef_contest : 요리경연대회 (조리대 여섯 개, 심사위원석, 객석)
  * chef_tv      : 방송 스튜디오 주방 (카메라, ON AIR, 진행자)
@@ -6271,9 +6271,9 @@ function emergencyTick(T,dt){
   })();
 })();
 
-/* ---- 05zz-gangscenes.js ---- */
+/* ---- 05-0620-gangscenes.js ---- */
 /* ===== 일진·조직 장면: 아지트(당구대·소파·네온) · 나와바리(밤거리 네온) =====
- * 싸움 장면은 05zy-fight.js (fight_hit · fight_stab). 이 파일은 모여 있는 모습과 거리 모습만 담는다. */
+ * 싸움 장면은 05-0530-fight.js (fight_hit · fight_stab). 이 파일은 모여 있는 모습과 거리 모습만 담는다. */
 (function(){
   const OUT=(t,b,j)=>({top:t,bottom:b||0x2a2a32,jacket:j||null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null});
   /* 🎱 아지트 */
@@ -6321,7 +6321,7 @@ function emergencyTick(T,dt){
   })();
 })();
 
-/* ---- 05zz-military.js ---- */
+/* ---- 05-0630-military.js ---- */
 /* ===== 장교 루트 장면 3곳: 🗺️ 작전실 · 🌃 야간 수도(군 병력 배치, 충돌 없음) · 🏛️ 국방부 장관 집무실 =====
  * 모든 장면은 지도·병력 배치·서류·깃발만 보여 주고, 폭력이나 피해는 표현하지 않는다. */
 (function(){
@@ -6407,7 +6407,7 @@ function emergencyTick(T,dt){
   })();
 })();
 
-/* ---- 05zz-newjobs.js ---- */
+/* ---- 05-0640-newjobs.js ---- */
 /* ===== 새 직업 장면 8곳: 🕶️ 정보요원(본부·비 오는 밤 골목) · ❄️ 극지 연구원(기지·연구동) · 🌊 해양 탐사원(잠수정·해저) · 🎩 마술사(무대·바) =====
  * 모든 장면은 분위기와 소품 중심이고, 위험·갈등은 몸짓과 연출로만 표현한다. */
 (function(){
@@ -6601,7 +6601,7 @@ function emergencyTick(T,dt){
   })();
 })();
 
-/* ---- 05zz-newjobs2.js ---- */
+/* ---- 05-0650-newjobs2.js ---- */
 /* ===== 새 장면 3곳: 🎬 영화 촬영장 · 📺 방송 스튜디오 · 🚢 해양 탐사선 갑판 ===== */
 (function(){
   const CL=(c,j)=>({top:c,bottom:0x2a2a38,jacket:j||null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null});
@@ -6656,7 +6656,7 @@ function emergencyTick(T,dt){
   })();
 })();
 
-/* ---- 05zz-newjobs3.js ---- */
+/* ---- 05-0660-newjobs3.js ---- */
 /* ===== 🏆 영화제 레드카펫: 붉은 카펫 · 포토월 · 카메라 플래시 · 궁전 계단 · 환호하는 팬들 · 서치라이트 ===== */
 (function(){
   const {root,cx}=newRoot(),B=Bx(root);
@@ -6696,7 +6696,7 @@ function emergencyTick(T,dt){
     L.intensity=.9+Math.abs(Math.sin(T*9))*.4};
 })();
 
-/* ---- 05zz-newjobs4.js ---- */
+/* ---- 05-0670-newjobs4.js ---- */
 /* ===== 새 장면 4곳: 🏔️ 에베레스트 베이스캠프 · 🗻 에베레스트 능선 · 🏺 발굴 현장 · 🔬 유물 연구실 ===== */
 (function(){
   const GEAR=(c,cap)=>({top:c,bottom:0x2a3a5a,jacket:c,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:cap||0xcc3a3a,pack:true});
@@ -6789,7 +6789,7 @@ function emergencyTick(T,dt){
   })();
 })();
 
-/* ---- 05zz-newjobs5.js ---- */
+/* ---- 05-0680-newjobs5.js ---- */
 /* ===== 새 장면 5곳: 🍷 와인 셀러 · 🍇 포도밭 · ☕ 바리스타 챔피언십 무대 · 🌱 커피 농장 · 🎪 서커스 빅탑 ===== */
 (function(){
   const CL=(c,j,sk)=>({top:c,bottom:0x2a2a38,jacket:j||null,tie:null,skirt:!!sk,ribbon:null,shoe:0x222,cap:null});
@@ -6877,7 +6877,7 @@ function emergencyTick(T,dt){
   })();
 })();
 
-/* ---- 05zz-newjobs6.js ---- */
+/* ---- 05-0690-newjobs6.js ---- */
 /* ===== 🎶 음악방송 무대(뮤직 라이브): LED 벽 · 계단 무대 · 크레인 카메라 · 응원봉 팬석 · 군무 ===== */
 (function(){
   const {root,B,o}=homeScene('music_show',28,18,9.5,0x1a1430,0x201a3a,0x0e0a1e,'carpet',null,{stand:{x:0,y:.7,z:-3.4,yaw:Math.PI},sit:{x:0,y:.7,z:-3.4,yaw:Math.PI}},{pos:[0,4.6,13.5],look:[0,2.4,-4.5]},{hemi:.85,sun:.15},0x0a0618);
@@ -6908,7 +6908,7 @@ function emergencyTick(T,dt){
   o.tick=T=>{spots.forEach((l,i)=>{l.intensity=1.1+Math.abs(Math.sin(T*1.8+i*2))*.9;l.position.x=Math.sin(T*.8+i*2)*6});beams.forEach((m,i)=>{m.rotation.z=Math.sin(T*.9+i)*.5;m.rotation.x=Math.cos(T*.7+i*1.3)*.25});bulbs.forEach((m,i)=>setC(m,Math.sin(T*5-i*.5)>0?[0xff4a9a,0x4ab8ff,0xffd23f][i%3]:0x3a2a58));sticks.forEach((m,i)=>{m.position.y+=Math.sin(T*6+i)*.012;setC(m,Math.sin(T*4+i*1.3)>-.5?FC[i%5]:0x3a2a58)});tl.forEach(m=>setC(m,Math.sin(T*3)>0?0xff3a3a:0x5a1a1a));jets.forEach(f=>f(T));jib.rotation.y=Math.sin(T*.5)*.4};
 })();
 
-/* ---- 05zz-newjobs7.js ---- */
+/* ---- 05-0700-newjobs7.js ---- */
 /* ===== 💞 스타 커플 장면 2곳: 🌃 옥상 비밀 데이트 · 💒 스타 웨딩(플래시 세례) ===== */
 (function(){
   const SUIT={top:0xf4f0e8,bottom:0x15151a,jacket:0x1a1a2a,tie:0x8a1a2a,skirt:false,ribbon:null,shoe:0x222,cap:null};
@@ -6961,7 +6961,7 @@ function emergencyTick(T,dt){
   })();
 })();
 
-/* ---- 05zz-newjobs8.js ---- */
+/* ---- 05-0710-newjobs8.js ---- */
 /* ===== 🛰️ 선외 활동 장면 2곳: 우주정거장 바깥 — ① 블랙홀의 위협 ② 정체불명의 비행체(UFO)가 나타나 도와준다 ===== */
 (function(){
   const SU=(c)=>({top:c,bottom:c,jacket:0xf4f4f6,tie:null,skirt:false,ribbon:null,shoe:0xdddddd,cap:null,helmet:true,pack:true});
@@ -7064,7 +7064,7 @@ function emergencyTick(T,dt){
   build('space_ufo',true);
 })();
 
-/* ---- 05zz-newjobs9.js ---- */
+/* ---- 05-0720-newjobs9.js ---- */
 /* ===== 새 장면 6곳: ✈️ 전투기 격납고 · ☁️ 콕핏 · 🎆 에어쇼 · 🏅 시상대 · 🎹 콘서트홀 · 🎼 피아노 연습실 ===== */
 /* ===== 전투기 모델(각지고 날카로운 쌍발 전투기): +x 가 기수, +y 위, ±z 가 날개. 기체 색(col)만 바꿔 쓴다 ===== */
 function sharpJet(parent,col,x,y,z){
@@ -7205,7 +7205,7 @@ function sharpJet(parent,col,x,y,z){
   })();
 })();
 
-/* ---- 05zz-pro.js ---- */
+/* ---- 05-0730-pro.js ---- */
 /* ===== 전문직 장면 6곳: ⚖️ 대법정 · 🏢 로펌 · 🚔 경찰청 상황실 · 🚒 소방서 · 🦷 치과 · 🌿 한의원 ===== */
 (function(){
   const CL=(c,j,sk)=>({top:c,bottom:0x2a2a38,jacket:j||null,tie:null,skirt:!!sk,ribbon:null,shoe:0x222,cap:null});
@@ -7294,7 +7294,7 @@ function sharpJet(parent,col,x,y,z){
   })();
 })();
 
-/* ---- 05zz-pro2.js ---- */
+/* ---- 05-0740-pro2.js ---- */
 /* ===== 장면 3곳: 🤝 외교 회담장 · 🎤 기자회견장 · 🚀 스타트업 데모데이 ===== */
 (function(){
   const CL=(c,j,sk)=>({top:c,bottom:0x2a2a38,jacket:j||null,tie:null,skirt:!!sk,ribbon:null,shoe:0x222,cap:null});
@@ -7347,7 +7347,7 @@ function sharpJet(parent,col,x,y,z){
   })();
 })();
 
-/* ---- 05zz-routes.js ---- */
+/* ---- 05-0750-routes.js ---- */
 /* ===== 직업 루트 장면: 🏥 수술실 · 🚑 응급실 · 💇 헤어쇼 =====
  * 수술실은 몸이 드러나지 않는다: 녹색 수술포가 덮인 수술대, 무영등, 모니터, 마스크와 수술복의 의료진만 보여 준다.
  * 응급실은 구급차가 닿는 입구와 커튼 베드, 헤어쇼는 런웨이와 객석, 스포트라이트. */
@@ -7403,7 +7403,7 @@ function sharpJet(parent,col,x,y,z){
   })();
 })();
 
-/* ---- 05zz-smoke.js ---- */
+/* ---- 05-0760-smoke.js ---- */
 /* ===== 흡연 장면 · 건물 뒤 골목 =====
  * 혼자 벽에 기대어 선 채 담배를 입으로 가져갔다 내리고, 고개를 젖히며 연기를 내뱉는다. 쓸쓸한 분위기(연기와 몸짓으로만 표현).
  * 담배는 손에 든 작은 소품이고 끝이 붉게 타며, 연기는 입 위치에서 피어올라 흩어진다. */
@@ -7433,7 +7433,7 @@ function sharpJet(parent,col,x,y,z){
     L1.intensity=1.1+Math.sin(T*9)*.08;vent(T)};
 })();
 
-/* ---- 05zz-space.js ---- */
+/* ---- 05-0770-space.js ---- */
 /* ===== 우주 루트 장면 3곳: 🛰️ 관제센터 · 🚀 발사대 · 🌍 우주정거장 ===== */
 (function(){
   const OUT=(t,b,j,cap)=>({top:t,bottom:b||0x2a2a38,jacket:j||null,tie:null,skirt:false,ribbon:null,shoe:0xeee,cap:cap||null});
@@ -7509,7 +7509,7 @@ function sharpJet(parent,col,x,y,z){
   })();
 })();
 
-/* ---- 05zz-teen.js ---- */
+/* ---- 05-0780-teen.js ---- */
 /* ===== 청소년 장면 5곳: 🏟️ 체육 스카우트 현장 · 🎓 장학금 수여식 · 🏙️ 길거리 캐스팅 · 📸 모델 촬영 스튜디오 · 👗 청소년 패션쇼 ===== */
 (function(){
   const CL=(c,j,sk)=>({top:c,bottom:0x2a2a38,jacket:j||null,tie:null,skirt:!!sk,ribbon:null,shoe:0x222,cap:null});
@@ -7597,7 +7597,7 @@ function sharpJet(parent,col,x,y,z){
   })();
 })();
 
-/* ---- 05zzy-rooms1.js ---- */
+/* ---- 05-0790-rooms1.js ---- */
 /* ===== 새 방 1: 사무·법·언론 12곳 =====
  * server_room 서버실 · meeting_room 회의실 · home_study 서재 · lounge 휴게실 · corridor 복도 · lobby 로비
  * interview_room 조사실 · seminar_hall 세미나홀 · press_room 기자실 · tv_control 주조정실 · archive_room 기록보관소 · banquet_hall 연회장 */
@@ -7654,7 +7654,7 @@ const rmSP=(D)=>({stand:{x:0,y:0,z:D*.1,yaw:.6},sit:{x:0,y:0,z:D*.1,yaw:.6}});
     for(const s of[-1,1]){box(.1,4.4,.1,0xdddddd,s*3.3,2.2,-6.7,root,{ns:true});box(2,1.3,.05,s<0?0xcc3a3a:0x3a8ae8,s*3.3-s*1.1,4,-6.7,root,{ns:true})}})();
 
 
-/* ---- 05zzy-rooms2.js ---- */
+/* ---- 05-0800-rooms2.js ---- */
 /* ===== 새 방 2: 무대·영상·음악·와인 8곳 =====
  * dressing_room 분장실 · backstage 무대 뒤 · screening_room 시사실 · location_street 촬영 거리 · dance_studio 안무실 · piano_studio 피아노실 · wine_tasting 시음실 · tea_room 다실 */
 /* 💄 분장실 */
@@ -7693,7 +7693,7 @@ const rmSP=(D)=>({stand:{x:0,y:0,z:D*.1,yaw:.6},sit:{x:0,y:0,z:D*.1,yaw:.6}});
   B(2.6,.4,1.6,0x6a4a2a,-.4,.2,-.6);B(1.6,.05,1.6,0x4a6a4a,-.4,.42,.4,{ns:true});for(const [x,z] of[[-1.8,-.6],[1,-.6],[-.4,1.1]])B(.9,.12,.9,0xb04a3a,x,.1,z,{ns:true});B(.3,.2,.3,0x2a2a2a,-.2,.5,-.5,{ns:true});B(.2,.16,.2,0xf4f0e8,-.8,.48,-.4,{ns:true});
   for(let i=0;i<4;i++){box(.02,.8,.02,0x333,-5+i*3,3.1,0,root,{ns:true});glow(.5,.6,.5,0xffb868,-5+i*3,2.5,0,root)}for(const x of[4.6]){B(.7,.7,.7,0x8a6a4a,x,.35,2.4);B(.9,1.2,.9,0x3f9a4a,x,1.2,2.4)}})();
 
-/* ---- 05zzy-rooms3.js ---- */
+/* ---- 05-0810-rooms3.js ---- */
 /* ===== 새 방 3: 야외·특수·의료 14곳 =====
  * sky_terrace 옥상 테라스 · cabin 통나무집 · ice_cave 빙하 동굴 · aurora_field 오로라 들판 · harbor 항구 · ocean_lab 해양 실험실 · tarmac 활주로
  * briefing_room 브리핑룸 · locker_room 라커룸 · physio_room 재활실 · kennel 보호소 · herb_garden 약초밭 · dispensary 조제실 · waiting_room 대기실 */
@@ -7747,7 +7747,7 @@ const rmOut=(key,bg,env,cam,sp)=>{const {root,cx}=newRoot();return {root,cx,B:Bx
 (function(){const {root,B}=rmR('waiting_room',14,10,3.5,0xc8d4d0,0xeef2ee,0xd0dcd4,'tile');for(let r=0;r<2;r++)for(let i=0;i<4;i++){B(.9,.5,.8,0x4a8aaa,-4.4+i*1.1,.25,.6+r*2.2,{ns:true})}B(1.8,.12,.9,0xe8e0d0,-6,.55,1.6);for(let i=0;i<2;i++)B(2.6,.7,1.2,0x5a8a9a,3+i*3,.35,1.8);B(4.4,1.1,1.2,0xe8e8e0,0,.55,-3.7);B(4.5,.1,1.3,0xb8b8b0,0,1.15,-3.7,{ns:true});B(1.8,1,.1,0x15151c,5,2.4,-4.6,{ns:true});glow(1.6,.8,.04,0x3a7aff,5,2.4,-4.54,root);
   for(const x of[-6,6]){B(.8,.7,.8,0xb06a3a,x,.35,-3);B(1,1.3,1,0x3f9a4a,x,1.4,-3)}canvasPlane(2.4,.8,240,80,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#c33';c.font='bold 34px sans-serif';c.textAlign='center';c.fillText('접수 · 수납',w/2,52)},root,-2.5,2.6,-4.5)})();
 
-/* ---- 05zzy-rooms4.js ---- */
+/* ---- 05-0820-rooms4.js ---- */
 /* ===== 새 방 4: 겹치던 직업을 위한 신박한 방 14곳 =====
  * 판사: deliberation_room 합의실 · justice_plaza 법원 앞 광장   전투기: flight_simulator 시뮬레이터실 · g_centrifuge 원심분리기 훈련실
  * 극지: polar_garage 설상차 정비고 · iceberg_bay 빙산 해안   영화감독: storyboard_room 스토리보드 룸 · greenscreen_stage 그린스크린 세트
@@ -7804,7 +7804,7 @@ const rmOut=(key,bg,env,cam,sp)=>{const {root,cx}=newRoot();return {root,cx,B:Bx
 (function(){const {root,B}=rmR('champagne_caves',14,12,4.6,0xc8c0a8,0xe0d8c0,0xb8b090,'stone',{hemi:.55,sun:.15},0x3a3628);for(let i=0;i<3;i++){const z=-3.4+i*2.2;B(.6,3.6,.6,0xd8d0b8,-5.6,1.8,z);B(.6,3.6,.6,0xd8d0b8,5.6,1.8,z);B(12.2,.5,.5,0xd0c8b0,0,3.7,z,{ns:true})}B(11,3,.3,0xcfc7ac,0,1.5,-4.6);for(let r=0;r<5;r++)for(let i=0;i<14;i++)B(.3,.3,.9,[0x2a3a1a,0x1a2a14,0x3a4a22][(i+r)%3],-3.2+i*.5,.35+r*.45,-3.55,{ns:true});for(let i=0;i<4;i++)meshIn(root,cylOf(.7,.7,1.3,14),0x6a4a2a,4.8,.65,-3.4+i*1.6);
   for(let i=0;i<5;i++){B(.05,.7,.05,0x333,-5+i*2.4,3.8,0,{ns:true});glow(.4,.5,.4,0xffc868,-5+i*2.4,3.2,0,root)}const l=new THREE.PointLight(0xffc878,1.1,16);l.position.set(0,3,0);root.add(l)})();
 
-/* ---- 05zzy-rooms5-apt.js ---- */
+/* ---- 05-0830-rooms5-apt.js ---- */
 /* ===== 🏢 아파트 복도 (apt_corridor) + 이웃 할머니 결과 장면 3개 =====
  * 복도식 아파트 12층 복도. 생활 사건 '👵 이웃 할머니의 짐'(src/js/54-life-stories.js · 74i-ev-life.js)의 무대.
  *  · apt_corridor : 처음 만나는 장면. 1202호 앞에 폐지 박스 더미와 손수레, 그 곁에 할머니
@@ -7881,7 +7881,7 @@ const rmOut=(key,bg,env,cam,sp)=>{const {root,cx}=newRoot();return {root,cx,B:Bx
     npc(o,-2.8,-.9,.6,GRANDMA,'idle')}
 })();
 
-/* ---- 05zzz-variants.js ---- */
+/* ---- 05-0840-variants.js ---- */
 /* ===== 🎬 이벤트 장면 변형 엔진 =====
  * 기존 장면(base) 위에 "소품·사람·조명·카메라"를 얹은 변형 장면을 만든다.
  * 변형 하나 = {base, mood, kits[], sign, cam, pose} (게임 쪽 EVV 목록에서 읽는다). 처음 들어갈 때 만들고, 오래 안 쓰면 치운다.
@@ -8012,7 +8012,7 @@ function vxRegister(){
 }
 vxRegister();
 
-/* ---- 05zzzz-details.js ---- */
+/* ---- 05-0850-details.js ---- */
 /* ===== 행동 디테일: 하는 일이 눈에 보이게 =====
  * 볼링: 공을 들고 던지면 레인을 굴러가 핀이 쓰러진다 · 노래방: 마이크를 들고 노래하며 가사 막대와 음표가 흐른다
  * 보드게임 카페: 카드를 들고 주사위를 굴리고 말이 한 칸씩 움직인다 */
@@ -8064,7 +8064,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   })
 });
 
-/* ---- 05zzzz-guide-tours.js ---- */
+/* ---- 05-0860-guide-tours.js ---- */
 /* ===== 여행 가이드 1·2·3단계 전용 장면: 신혼여행 맵 9곳 위에서 '내가 깃발 들고 관광객을 이끈다' =====
  * 기존 여행 맵(travel_xx)을 그대로 바탕으로 쓰고, 변형 장면 엔진 위에 가이드 소품과 따라 걷는 관광객을 얹는다.
  *  1단계(신입): 작은 깃발, 관광객 4명 — 한옥마을 · 일본 · 중국
@@ -8118,7 +8118,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   }
 })();
 
-/* ---- 05zzzzz-intro.js ---- */
+/* ---- 05-0870-intro.js ---- */
 /* ===== 🎬 자기소개 무대: 새 인생을 뽑을 때 왼쪽에 주인공의 모습을 보여 주는 작은 스튜디오 ===== */
 (function(){
   const {root,cx}=newRoot(),B=Bx(root);
@@ -8132,10 +8132,10 @@ aug('boardcafe',(root,B,o,tick)=>{
   regScene('intro_stage',{root,cx,spots:{stand:{x:0,y:0,z:0,yaw:.35},sit:{x:0,y:0,z:0,yaw:.35}},cam:{pos:[1.75,1.15,2.55],look:[1.1,.92,0]},env:{hemi:.9,sun:.5},bg:0x120c24,tick:T=>sp.forEach((m,i)=>{m.position.y+=Math.sin(T+i)*.002;m.visible=Math.sin(T*2+i*1.7)>-.5})});
 })();
 
-/* ---- 05zzzzzz-dessert-icons.js ---- */
-/* (큰 모형은 없앴다: 가게 안 장식은 05zz-eras.js 의 dessertShop 이 맡는다) */
+/* ---- 05-0880-dessert-icons.js ---- */
+/* (큰 모형은 없앴다: 가게 안 장식은 05-0600-eras.js 의 dessertShop 이 맡는다) */
 
-/* ---- 05zzzzzzz-study-places.js ---- */
+/* ---- 05-0890-study-places.js ---- */
 /* ===== 공부·게임 장소 5곳: 독서실 · 스터디카페 · 학원 · 방송 부스 · 거실 게임방 =====
  * 공부(도서관·독서실·학원·스터디카페) / 게임(PC방·거실·방송 부스) 장면이 모두 '집'이던 것을 서로 다른 곳으로 나눈다.
  * 창문·햇빛·시계·게시판·문·에어컨·화분·책·컵(김)·노트북 같은 작은 물건들을 넉넉히 놓아 실제 그 장소처럼 보이게 한다. */
@@ -8310,7 +8310,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   })();
 })();
 
-/* ---- 05zzzzzzzz-place-polish.js ---- */
+/* ---- 05-0900-place-polish.js ---- */
 /* ===== 기존 장소 다듬기: 자주 나오는 장소 11곳에 작은 물건·조명·간판·게시물을 더해 밀도를 높인다 =====
  * 도서관 · PC방 · 보드게임 카페 · 노래방 · 볼링장 · 인생네컷 · 홈파티 · 식당 · 클럽 · 지하철 · 신혼집 식탁(가족 식사)
  * 이미 있는 장면 위에 aug()로 물건을 더한다. 카메라는 뒷벽과 왼쪽 벽 쪽을 보므로, 그 벽과 바닥 위주로 놓는다. */
@@ -8457,7 +8457,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   });
 })();
 
-/* ---- 05zzzzzzzzz-outdoor-polish.js ---- */
+/* ---- 05-0910-outdoor-polish.js ---- */
 /* ===== 야외 장소 다듬기: 공원 · 한강 · 놀이공원 =====
  * 잔디와 광장만 휑하던 곳에 꽃밭·분수·오리·정자·텐트·자전거·노점·롤러코스터·깃발·간판 같은 것을 더한다.
  * (카메라가 보는 쪽 — 뒤쪽과 왼쪽 — 위주로 놓는다) */
@@ -8563,7 +8563,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   });
 })();
 
-/* ---- 05zzzzzzzzzz-workplace-polish.js ---- */
+/* ---- 05-0920-workplace-polish.js ---- */
 /* ===== 직업 일터·병원 다듬기 =====
  * 일터 장면 약 40곳에 공통으로 (1) 벽 게시물·시계·간판 (2) 천장 조명 (3) 모서리 화분 (4) 장소에 맞는 소품(정수기·소독제·휴지통 등)을 더하고,
  * 응급실·수술실처럼 휑한 곳에는 장비를 따로 놓는다. 방 크기는 장면 상자(bounding box)를 재서 맞춘다. */
@@ -8633,7 +8633,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   });
 })();
 
-/* ---- 05zzzzzzzzzzz-eng-counsel-rooms.js ---- */
+/* ---- 05-0930-eng-counsel-rooms.js ---- */
 /* ===== 엔지니어·상담원 전용 장면 4곳 =====
  * factory_line 공장 생산 라인 · proto_lab 시제품 시험장 (엔지니어)
  * counsel_school 학교 상담실 · calm_room 마음 쉼터 (상담원) */
@@ -8809,7 +8809,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzz-trading-floor.js ---- */
+/* ---- 05-0940-trading-floor.js ---- */
 /* ===== 증권사 트레이딩 룸 (금융인 전용 장면) =====
  * 큰 전광판의 지수 차트가 계속 움직이고, 20초마다 폭락(서킷브레이커 경보)이 한 번 지나간다.
  * 책상마다 모니터가 여러 대, 서서 전화를 받는 트레이더, 도시별 시계, 흐르는 시세 띠가 있다. */
@@ -8867,7 +8867,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   o.tick=(T)=>{draw(T);const ph=T%22,crash=ph>15&&ph<21;alarm.visible=crash&&Math.sin(T*10)>0};
 })();
 
-/* ---- 05zzzzzzzzzzzzz-acct-bank-rooms.js ---- */
+/* ---- 05-0950-acct-bank-rooms.js ---- */
 /* ===== 회계·세무사 · 금융인 전용 장면 3곳 =====
  * audit_site 감사 현장(서류 상자 · 계산기 · 대차대조표) · tax_office 세무서 창구(번호표 · 호출 전광판) · bank_branch 은행 영업점(창구 · ATM · 금고 · VIP 상담실) */
 (function(){
@@ -8985,7 +8985,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzz-army-rooms.js ---- */
+/* ---- 05-0960-army-rooms.js ---- */
 /* ===== 부사관·장교 전용 장면 3곳 =====
  * training_ground 분대 전투 훈련장(부사관) · command_post 대대 지휘소(장교) · army_bbq 부대 고기 파티(병사 복무·부사관·장교 공통) */
 (function(){
@@ -9104,7 +9104,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzz-aircraft-cabin.js ---- */
+/* ---- 05-0970-aircraft-cabin.js ---- */
 /* ===== 승무원 전용 장면 2곳: 기내 객실 · 기내 갤리(주방) ===== */
 (function(){
   const PI=Math.PI;
@@ -9178,7 +9178,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzz-painter-photo.js ---- */
+/* ---- 05-0980-painter-photo.js ---- */
 /* ===== 화가·사진작가 갈래 전용 장면: 회화 전시장 · 사진 암실 ===== */
 (function(){
   const PI=Math.PI;
@@ -9225,7 +9225,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzz-nurse-rooms.js ---- */
+/* ---- 05-0990-nurse-rooms.js ---- */
 /* ===== 간호사 전용 장면: 병동 회진(환자 상태·수액) · 간호사 스테이션 ===== */
 (function(){
   const PI=Math.PI;
@@ -9282,7 +9282,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzz-film-sets.js ---- */
+/* ---- 05-1000-film-sets.js ---- */
 /* ===== 영화감독 장르 촬영 세트: 전쟁 영화 세트 · 로맨스 영화 세트 ===== */
 (function(){
   const PI=Math.PI;
@@ -9343,7 +9343,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzz-music-stages.js ---- */
+/* ---- 05-1010-music-stages.js ---- */
 /* ===== 가수·래퍼·아이돌 전용 장면: 음악방송 1위 무대 · 버스킹 거리 · 지하 랩 배틀 클럽 · 팬미팅 홀 · 예능 스튜디오 ===== */
 (function(){
   const PI=Math.PI;
@@ -9430,7 +9430,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzz-farm-scenes.js ---- */
+/* ---- 05-1020-farm-scenes.js ---- */
 /* ===== 농부 전용 장면: 비닐하우스 · 과수원 ===== */
 (function(){
   const PI=Math.PI;
@@ -9467,7 +9467,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzz-gov-kit.js ---- */
+/* ---- 05-1030-gov-kit.js ---- */
 /* ===== 법·행정 장면 공통 도구: GK(방 만들기) · 간판 · 책상 · 모니터 · 서가 · 깃발 · 인물 ===== */
 const GKPI=Math.PI;
 const GKOUT=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
@@ -9496,7 +9496,7 @@ function GK(key,W,D,H,fl,wl,tr,fk,cam,env,bg,spot){
   k.win=(x,y,z,w,h,c)=>{B(w+.2,h+.2,.12,0xe8e8ee,x,y,z,{ns:true});B(w,h,.08,c||0xa8d8f8,x,y,z+.05,{ns:true})};
   return k}
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzz-law-gov-scenes.js ---- */
+/* ---- 05-1040-law-gov-scenes.js ---- */
 /* ===== 법조인 전용 3곳 + 외교관 전용 6곳 ===== */
 (function(){
   const PI=Math.PI;
@@ -9603,7 +9603,7 @@ function GK(key,W,D,H,fl,wl,tr,fk,cam,env,bg,spot){
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzz-people-kit.js ---- */
+/* ---- 05-1050-people-kit.js ---- */
 /* ===== 군중 도구: 상자 대신 '사람 모양' 관중을 한꺼번에 그린다 =====
  * 한 사람 = 다리 2 · 몸통 · 팔 2 · 머리 · 머리카락 · 눈 2 (+모자). 인스턴스로 그려서 수백 명이어도 가볍다.
  * PEOPLE(k, list, {anim}) : list 원소 {x,y,z,yaw,top,bottom,hair,skin,cap,ph}
@@ -9632,7 +9632,7 @@ function PEOPLE(k,list,o){
 /* 대열: 가로 cols × 세로 rows, 같은 제복 */
 function PFORM(k,x0,z0,cols,rows,gx,gz,top,bottom,cap,yaw){const l=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)l.push({x:x0+c*gx,z:z0+r*gz,yaw:yaw!==undefined?yaw:Math.PI,top,bottom,cap});return PEOPLE(k,l,{anim:'still'})}
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzz-spy-scenes.js ---- */
+/* ---- 05-1060-spy-scenes.js ---- */
 /* ===== 정보요원 전용 6곳: 안가 · 잠복 차량 · 사이버 상황실 · 암호 해독실 · 국경 검문소 · 비밀 접선 ===== */
 (function(){
   const PI=Math.PI;
@@ -9707,7 +9707,7 @@ function PFORM(k,x0,z0,cols,rows,gx,gz,top,bottom,cap,yaw){const l=[];for(let r=
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzz-police-fire-scenes.js ---- */
+/* ---- 05-1070-police-fire-scenes.js ---- */
 /* ===== 경찰·소방 공동 훈련 3곳 + 경찰 전용 5곳 + 소방 전용 5곳 ===== */
 (function(){
   const PI=Math.PI;
@@ -9867,7 +9867,7 @@ function PFORM(k,x0,z0,cols,rows,gx,gz,top,bottom,cap,yaw){const l=[];for(let r=
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzz-grand-sports.js ---- */
+/* ---- 05-1080-grand-sports.js ---- */
 /* ===== 운동선수 전용 대형 장면 8곳: 월드컵 결승·우승 · 월드시리즈·명예의 전당 · NBA 파이널·영구결번식 · 올림픽 수영장·시상식 =====
  * 세계적인 대회처럼 보이도록 크게: 수백 명의 관중(파도타기), 조명탑, 전광판, 불꽃놀이, 꽃가루. */
 (function(){
@@ -10031,7 +10031,7 @@ function PFORM(k,x0,z0,cols,rows,gx,gz,top,bottom,cap,yaw){const l=[];for(let r=
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzz-show-kit.js ---- */
+/* ---- 05-1090-show-kit.js ---- */
 /* ===== 공연·무대 장면 공통 도구: 객석 · 커튼 · 조명 빔 · 분장 거울 · 의상 걸이 · 꽃가루 ===== */
 const GSPAL=[0xe8403a,0x3a6ae8,0xf4f4f6,0xf4d83a,0x3aa86a,0x8a3ac8,0xe88a3a,0x2a2a3a];
 function GCROWD(k,o){   /* 객석: 사람 모양 관객(PEOPLE). 무대를 향해 서서 환호한다 */
@@ -10049,7 +10049,7 @@ function GFIN(k){k.o.tick=(T)=>{for(const f of (k.ticks||[]))f(T)}}
 const GSDRESS=(c)=>GKOUT(c,c,{skirt:true,jacket:null});
 const GSTUX=(c)=>GKOUT(0xf4f4f6,0x14141a,{jacket:c||0x14141a,tie:0xc83a3a});
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzz-pageant-magic.js ---- */
+/* ---- 05-1100-pageant-magic.js ---- */
 /* ===== 미스코리아 전용 6곳 + 마술사 전용 6곳 ===== */
 (function(){
   const PI=Math.PI;
@@ -10216,7 +10216,7 @@ const GSTUX=(c)=>GKOUT(0xf4f4f6,0x14141a,{jacket:c||0x14141a,tie:0xc83a3a});
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzz-actor-acrobat.js ---- */
+/* ---- 05-1110-actor-acrobat.js ---- */
 /* ===== 배우 전용 6곳 + 곡예사 전용 6곳 ===== */
 (function(){
   const PI=Math.PI;
@@ -10385,7 +10385,7 @@ const GSTUX=(c)=>GKOUT(0xf4f4f6,0x14141a,{jacket:c||0x14141a,tie:0xc83a3a});
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzz-doctor-consult.js ---- */
+/* ---- 05-1120-doctor-consult.js ---- */
 /* ===== 의사 상담실 3곳: 치과 · 한의원 · 동물병원 (병원마다 상담하는 모습이 다르다) ===== */
 (function(){
   const PI=Math.PI;
@@ -10433,7 +10433,7 @@ const GSTUX=(c)=>GKOUT(0xf4f4f6,0x14141a,{jacket:c||0x14141a,tie:0xc83a3a});
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-farm-stages.js ---- */
+/* ---- 05-1130-farm-stages.js ---- */
 /* ===== 농부: 승진 단계마다 땅이 커진다 — 텃밭 → 밭 → 경운기 → 트랙터 농장 → 끝없는 대농장 ===== */
 (function(){
   const PI=Math.PI;
@@ -10523,7 +10523,7 @@ const GSTUX=(c)=>GKOUT(0xf4f4f6,0x14141a,{jacket:c||0x14141a,tie:0xc83a3a});
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-science-study.js ---- */
+/* ---- 05-1140-science-study.js ---- */
 /* ===== 과학 연구원 공통 1단계: 연구실에서 전문가답게 공부하는 장면 ===== */
 (function(){
   const PI=Math.PI;
@@ -10548,7 +10548,7 @@ const GSTUX=(c)=>GKOUT(0xf4f4f6,0x14141a,{jacket:c||0x14141a,tie:0xc83a3a});
   k.lamp(0,3.8,0,0xf4f8ff,1,16);
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-director-top.js ---- */
+/* ---- 05-1150-director-top.js ---- */
 /* ===== 영화감독 전용: 4단계 영화제 수상 · 5단계 거장을 찾아온 사람들 ===== */
 (function(){
   const PI=Math.PI;
@@ -10605,7 +10605,7 @@ const GSTUX=(c)=>GKOUT(0xf4f4f6,0x14141a,{jacket:c||0x14141a,tie:0xc83a3a});
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-archaeo-top.js ---- */
+/* ---- 05-1160-archaeo-top.js ---- */
 /* ===== 고고학자 전용: 4단계 세미나 발표 · 5단계 내 이름의 박물관 ===== */
 (function(){
   const PI=Math.PI;
@@ -10658,7 +10658,7 @@ const GSTUX=(c)=>GKOUT(0xf4f4f6,0x14141a,{jacket:c||0x14141a,tie:0xc83a3a});
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-med-a.js ---- */
+/* ---- 05-1170-med-a.js ---- */
 /* ===== 의료 개인 장면 A: 정신과 의사 · 치과의사 (3단계 개원 · 4단계 · 5단계) ===== */
 const MDOC=(c)=>GKOUT(0xf4f4f6,0x3a3a4a,{jacket:0xf4f4f6,tie:c||null});
 const MPAT=(c)=>GKOUT(c,0x4a4a5a);
@@ -10735,7 +10735,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-med-b.js ---- */
+/* ---- 05-1180-med-b.js ---- */
 /* ===== 의료 개인 장면 B: 한의사 · 수의사 (3단계 개원 · 4단계 · 5단계) ===== */
 (function(){
   const PI=Math.PI;
@@ -10806,7 +10806,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-med-c.js ---- */
+/* ---- 05-1190-med-c.js ---- */
 /* ===== 의료 개인 장면 C: 약사 · 간호사 (3단계 · 4단계 · 5단계) ===== */
 (function(){
   const PI=Math.PI;
@@ -10884,7 +10884,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-politics-chiefs.js ---- */
+/* ---- 05-1200-politics-chiefs.js ---- */
 /* ===== 정치인 4·5단계 + 경찰청장·소방청장 5단계 (장면마다 구조가 다르다) ===== */
 (function(){
   const PI=Math.PI;
@@ -10980,7 +10980,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-finance-top.js ---- */
+/* ---- 05-1210-finance-top.js ---- */
 /* ===== 금융인 · 회계·세무사 3/4/5단계 전용 장면 (장면마다 구조가 다르다) ===== */
 (function(){
   const PI=Math.PI;
@@ -11121,7 +11121,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-it-eng-top.js ---- */
+/* ---- 05-1220-it-eng-top.js ---- */
 /* ===== IT·공학 3/4/5단계 전용 장면 9개 — 장면마다 공간 구조와 움직이는 장치가 다르다 ===== */
 (function(){
   const PI=Math.PI;
@@ -11326,7 +11326,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-hima.js ---- */
+/* ---- 05-1230-hima.js ---- */
 /* ===== 여행 가이드 4·5단계 (히말라야 가이드 · 에베레스트 대장) 전용 장면 6개 =====
  *  4단계 — 설산에 오르기 전 '준비 과정': 장비 점검 / 등반 루트 브리핑 / 고소 적응 훈련 걷기
  *  5단계 — 설산 정상에서 태극기: 태극기 꽂기 / 태극기 펼치고 단체 만세 사진 / 일출 세리머니 */
@@ -11411,7 +11411,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   try{for(const k in NM)PLACE_N[k]=NM[k]}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-hima-summit.js ---- */
+/* ---- 05-1240-hima-summit.js ---- */
 /* ===== 여행 가이드 5단계: 정상 3장면 — 하늘·지형·구도·움직이는 장치가 전부 다르다 =====
  *  ① 정상 도착 · 태극기 꽂기  — 한낮, 짙은 남색 하늘, 거친 바위 봉우리를 올려다보는 구도, 눈보라 속에서 깃대를 박는다
  *  ② 태극기 단체 사진         — 맑은 오후, 넓은 눈 능선, 3단으로 선 단체, 드론과 사진사가 촬영
@@ -11520,7 +11520,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   try{PLACE_N.hima_summit_flag='정상 태극기 꽂기';PLACE_N.hima_summit_photo='정상 태극기 단체 사진';PLACE_N.hima_summit_sunrise='정상 일출 세리머니'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-magic-extra.js ---- */
+/* ---- 05-1250-magic-extra.js ---- */
 /* ===== 마술사 1~2단계 · 2~3단계 장면: 어린이 생일파티 마술 / 유람선 선상 마술쇼 ===== */
 (function(){
   const PI=Math.PI;
@@ -11579,7 +11579,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-counsel-vip.js ---- */
+/* ---- 05-1260-counsel-vip.js ---- */
 /* ===== 상담원 4~5단계 · 5단계: 아무나 못 하는 상담 — 아이돌 · 국가대표 · 대통령 · 우주비행사 ===== */
 (function(){
   const PI=Math.PI;
@@ -11668,7 +11668,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-crew-events.js ---- */
+/* ---- 05-1270-crew-events.js ---- */
 /* ===== 승무원 이벤트 장면 =====
  *  1~2단계 = 소형기(3-3 좌석, 복도 1개): 우는 아이 · 응급환자 · 난기류 · 생일 · 안전 시연 · 신입 비상탈출 훈련
  *  3~5단계 = 대형기(3-4-3 좌석, 복도 2개, 더 긴 동체): 같은 이벤트의 대형기 버전 + 대형기 기내 서비스 + 5단계 본부장 취임 축하
@@ -11870,7 +11870,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-film-shoots.js ---- */
+/* ---- 05-1280-film-shoots.js ---- */
 /* ===== 영화감독 촬영 장면 4개: 1~2단계(소박한 촬영) 2개 · 4~5단계(초대형 촬영) 2개 ===== */
 (function(){
   const PI=Math.PI;
@@ -11974,7 +11974,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-art-top.js ---- */
+/* ---- 05-1290-art-top.js ---- */
 /* ===== 화가·사진작가 4~5단계 장면 5개: 대형 작업실 · 개인전 · 경매 · 대표 작가 축하(4) · 거장 헌정식(5) ===== */
 (function(){
   const PI=Math.PI;
@@ -12093,7 +12093,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-politics-more.js ---- */
+/* ---- 05-1300-politics-more.js ---- */
 /* ===== 정치인 장면 추가 4개 =====
  *  1단계 : 출근길 인사(지하철 출구 앞 거리 홍보)
  *  4단계 : 국회 본회의장 표결 (좌석 불빛이 찬성·반대로 채워지며 가결)
@@ -12201,7 +12201,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-principal.js ---- */
+/* ---- 05-1310-principal.js ---- */
 /* ===== 교사 4~5단계(교감·교장) 장면 3개: 운동장 아침 조회 · 졸업장 수여식 · 급식실 검식 ===== */
 (function(){
   const PI=Math.PI;
@@ -12272,7 +12272,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-archaeo-finds.js ---- */
+/* ---- 05-1320-archaeo-finds.js ---- */
 /* ===== 고고학자 '세기의 발견' 장면 3개: 황금 왕릉 개봉(4~5) · 정글 속 잃어버린 도시(4~5) · 사막의 거대 석상(5) ===== */
 (function(){
   const PI=Math.PI;
@@ -12349,7 +12349,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-cook-scenes.js ---- */
+/* ---- 05-1330-cook-scenes.js ---- */
 /* ===== 요리 장면 5개: 1~2단계(작게) 분식 노점 · 뒷주방 재료 손질 / 4~5단계(크게) 국빈 만찬 · 미슐랭 오픈 키친 · 세계 요리 대회 ===== */
 (function(){
   const PI=Math.PI;
@@ -12446,7 +12446,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-news-top.js ---- */
+/* ---- 05-1340-news-top.js ---- */
 /* ===== 기자 4~5단계 장면 4개: 대선 개표방송 스튜디오(4~5) · 윤전기 인쇄 공장(4~5) · 편집국장 취임 축하(4) · 언론사 대표 취임 옥상 축하(5) ===== */
 (function(){
   const PI=Math.PI;
@@ -12526,7 +12526,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-design-top.js ---- */
+/* ---- 05-1350-design-top.js ---- */
 /* ===== 디자이너 4~5단계 장면 3개(파리 패션위크 · 미디어 파사드 · 디자인 엑스포) + 5단계 전용 대표 축하 ===== */
 (function(){
   const PI=Math.PI;
@@ -12602,7 +12602,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-creator-top.js ---- */
+/* ---- 05-1360-creator-top.js ---- */
 /* ===== 크리에이터 장면 4개: 대형 스튜디오(4~5) · 실버 버튼(3) · 골드 버튼 팬미팅(4) · 1,000만 채널 CEO 감사 라이브(5) =====
  * 3·4·5단계 전용 장면에는 시청자 칭찬 댓글 말풍선이 떠오른다. */
 (function(){
@@ -12686,7 +12686,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-piano-top.js ---- */
+/* ---- 05-1370-piano-top.js ---- */
 /* ===== 피아니스트 장면 5개: 음대 연습실 복도(1~2) · 호텔 라운지 연주(1~2) · 호숫가 야외 클래식 축제(4~5) · 세계 오케스트라 협연(4~5) · 세계적 피아니스트 시상(5) ===== */
 (function(){
   const PI=Math.PI;
@@ -12784,7 +12784,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-singer-top.js ---- */
+/* ---- 05-1380-singer-top.js ---- */
 /* ===== 가수 장면 4개: 오디션 예선(1~2) · 주경기장 월드투어(4~5) · 연말 가요대상(4~5) · 명예의 거리 별 제막(5) ===== */
 (function(){
   const PI=Math.PI;
@@ -12863,7 +12863,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-singer-olympic.js ---- */
+/* ---- 05-1390-singer-olympic.js ---- */
 /* ===== 가수 5단계 전용: 올림픽 개막식 단독 공연 — 전 세계 생중계, 드론 1천 대가 하늘에 그림을 그린다 ===== */
 (function(){
   const PI=Math.PI;
@@ -12906,7 +12906,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   GFIN(k);
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-sport-talk.js ---- */
+/* ---- 05-1400-sport-talk.js ---- */
 /* ===== 운동 4단계 전용: 같은 종목 선수 4명이 함께 나가는 예능 토크쇼 (축구·야구·농구·수영 4편) ===== */
 (function(){
   const PI=Math.PI;
@@ -12978,7 +12978,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   try{PLACE_N.sport_talk_soccer='축구 스타 예능 토크쇼';PLACE_N.sport_talk_baseball='야구 스타 예능 토크쇼';PLACE_N.sport_talk_basketball='농구 스타 예능 토크쇼';PLACE_N.sport_talk_swim='수영 스타 예능 토크쇼'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-barista-top.js ---- */
+/* ---- 05-1410-barista-top.js ---- */
 /* ===== 바리스타 장면 6개: 출근길 러시(1~2) · 로스터리(1~2) · 대회 입상(3) · 커피 엑스포 라떼아트 쇼(3~4) · 월드 챔피언십 결승(4~5) · 글로벌 1000호점(5) ===== */
 (function(){
   const PI=Math.PI;
@@ -13085,7 +13085,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-gamer-top.js ---- */
+/* ---- 05-1420-gamer-top.js ---- */
 /* ===== 프로게이머 장면 4개: 감독 코칭(1~2) · 게임 예능 촬영(4~5) · 시즌 MVP(4) · 월드 챔피언십 우승(5) =====
  * 프로게이머답게: RGB 게이밍 데스크 · 듀얼 모니터의 게임 화면(미니맵·체력바·KDA) · 팀 유니폼 · 헤드셋 · 레이싱 의자 */
 (function(){
@@ -13177,7 +13177,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-military-more.js ---- */
+/* ---- 05-1430-military-more.js ---- */
 /* ===== 군 장면 추가: 1단계 공용 단체 뜀걸음(연병장) · 전투기 조종사 하늘 비행 훈련 ===== */
 (function(){
   const PI=Math.PI;
@@ -13232,7 +13232,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   try{PLACE_N.army_run='연병장 단체 뜀걸음';PLACE_N.jet_flight_training='비행 훈련(하늘)'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-rapper-top.js ---- */
+/* ---- 05-1440-rapper-top.js ---- */
 /* ===== 래퍼 장면 5개: 골목 사이퍼(1~3) · 힙합 페스티벌(4~5) · 레이블 런칭 파티(4) · 도심 벽화 블록 파티(5) · 헬기 등장 루프탑 공연(5) ===== */
 (function(){
   const PI=Math.PI;
@@ -13328,7 +13328,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-idol-top.js ---- */
+/* ---- 05-1450-idol-top.js ---- */
 /* ===== 아이돌 장면 5개: 연습생 월말 평가(1~2) · 뮤직비디오 촬영(3~4) · 월드투어 돔 공연(4~5) · 유엔 총회 연설(5) · 데뷔 10주년 콘서트(5) ===== */
 (function(){
   const PI=Math.PI;
@@ -13424,7 +13424,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-sommelier-top.js ---- */
+/* ---- 05-1460-sommelier-top.js ---- */
 /* ===== 소믈리에 장면 6개: 와인 공부(1) · 레스토랑 서빙(1~2) · 세계 대회 결승(4~5) · 지하 대형 저장고(4~5) · 포도 수확 축제(4~5) · 내 와이너리 오픈(5) ===== */
 (function(){
   const PI=Math.PI;
@@ -13529,7 +13529,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-hair-top.js ---- */
+/* ---- 05-1470-hair-top.js ---- */
 /* ===== 미용사 장면 5개: 샴푸대·뒷정리(1~2) · 마감 후 마네킹 연습(1~2) · 웨딩 헤어(3~5) · 패션쇼 백스테이지 헤어팀(3~5) · 내 뷰티 브랜드 런칭(5) ===== */
 (function(){
   const PI=Math.PI;
@@ -13623,7 +13623,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-farm-more.js ---- */
+/* ---- 05-1480-farm-more.js ---- */
 /* ===== 농부 단계별 장면 하나씩 더 (같은 단계의 기존 장면과 같은 크기) =====
  *  1단계 16×11 잡초 뽑기·물 주기 · 2단계 24×16 모내기 · 3단계 32×22 배추·감자 수확 · 4단계 48×30 목장과 축사 · 5단계 76×48 스마트팜 */
 (function(){
@@ -13708,7 +13708,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-kinder-top.js ---- */
+/* ---- 05-1490-kinder-top.js ---- */
 /* ===== 어린이집 교사 4~5단계(원감·원장) 전용 장면 2개: 가족 운동회 · 졸업식 ===== */
 (function(){
   const PI=Math.PI;
@@ -13756,7 +13756,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   })();
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-military-air.js ---- */
+/* ---- 05-1500-military-air.js ---- */
 /* ===== 전투기 조종사 4·5단계 장면 =====
  *  4단계: 교관이 되어 후배 조종사를 가르친다
  *  4~5단계: 미사일로 적 전투기를 격추한다
@@ -13897,7 +13897,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   try{PLACE_N.jet_dogfight_kill='적 전투기 격추';PLACE_N.jet_base_strike='적 기지 폭격';PLACE_N.jet_wing_cmd='비행단장 취임식';PLACE_N.jet_instructor='교관 강의'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-military-escape.js ---- */
+/* ---- 05-1510-military-escape.js ---- */
 /* ===== 전투기 조종사 5단계: 수많은 적 전투기의 미사일을 피해 도망치는 탈출 비행 =====
  * 정면에서 내 전투기를 바라보는 구도 — 뒤에서 적기 11대가 추격하며 미사일·기관포를 쏘고, 나는 플레어를 뿌리고 배럴롤로 피한다. */
 (function(){
@@ -13953,7 +13953,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   try{PLACE_N.jet_escape='적 편대 추격 회피 비행'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-moon-more.js ---- */
+/* ---- 05-1520-moon-more.js ---- */
 /* ===== NASA 연구원 5단계(달 탐사 사령관) 전용: 달에서 하는 활동 2개 =====
  *  ① 월면 탐사 — 월면차를 타고 돌며 샘플 채취·깃발·지진계 설치, 지구가 뜬 검은 하늘
  *  ② 달 기지 건설 — 돔 거주 모듈·태양광 패널·레골리스 3D 프린터가 벽을 쌓고 시추 장비가 땅을 판다 */
@@ -14029,7 +14029,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   try{PLACE_N.moon_explore='월면 탐사';PLACE_N.moon_base='달 기지 건설'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-nasa-more.js ---- */
+/* ---- 05-1530-nasa-more.js ---- */
 /* ===== NASA 연구원 추가 장면 3개 =====
  *  4~5단계: 우주정거장 안에서 무중력 식사
  *  1~2단계: 중성부력 수조 훈련 / 로켓 엔진 연소 시험 */
@@ -14122,7 +14122,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   try{PLACE_N.space_meal='우주정거장 식사';PLACE_N.nasa_neutral_buoyancy='중성부력 수조 훈련';PLACE_N.nasa_engine_test='로켓 엔진 연소 시험'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-astro-celebrate.js ---- */
+/* ---- 05-1540-astro-celebrate.js ---- */
 /* ===== NASA 연구원 4단계(우주비행사) 전용: 임명 축하 — 아스트로넛 워크아웃 =====
  * 환호하는 가족·동료 사이 레드카펫을 오렌지 우주복 대원들이 손 흔들며 걸어 우주 버스로 향한다. 멀리 발사대의 로켓, 머리 위로 T-38 축하 비행. */
 (function(){
@@ -14170,7 +14170,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   try{PLACE_N.astro_celebrate='우주비행사 임명 축하'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-iss-upgrade.js ---- */
+/* ---- 05-1550-iss-upgrade.js ---- */
 /* ===== 우주정거장 품질 업그레이드: 외부(트러스·태양광 날개·방열판·모듈·큐폴라·로봇팔·소유즈) + 내부(랙·해치·큐폴라·핸드레일·식물·노트북) ===== */
 function issExterior(root,B){
   const PI=Math.PI,anim=[];
@@ -14266,7 +14266,7 @@ function issDetail(k,opt){
   GFIN(k);const base=k.o.tick;k.o.tick=(T,pose,me)=>{base(T);if(me){placePerson(me,k.o.cx+1.6,4.4+Math.sin(T*.8+9)*.35,2.2,PI*.85);me.g.rotation.z=PI*.28+Math.sin(T*.5+3)*.12}};
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-spaceship.js ---- */
+/* ---- 05-1560-spaceship.js ---- */
 /* ===== 우주선 장면 3개 =====
  *  spaceship_ascent  (4단계 전용): 우주선을 타고 발사 → 1단 분리 → 궤도 진입 → 정거장 도킹  (우주에 올라가는 순간)
  *  spaceship_return  (4~5단계)   : 궤도 이탈 → 대기권 재진입(플라스마) → 낙하산 → 착수              (지구로 돌아오는 순간)
@@ -14380,7 +14380,7 @@ function issDetail(k,opt){
   try{PLACE_N.spaceship_ascent='우주선 발사·도킹';PLACE_N.spaceship_return='우주선 귀환(재진입·착수)';PLACE_N.space_welcome='귀환 환영'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-space-events.js ---- */
+/* ---- 05-1570-space-events.js ---- */
 /* ===== 우주 체류 중 이벤트 장면 2개 =====
  *  space_aurora : 정거장 큐폴라 창밖으로 보이는 오로라(궤도에서 본 지구의 밤)
  *  space_call   : 지구의 가족과 하는 영상통화 */
@@ -14430,7 +14430,7 @@ function issDetail(k,opt){
   try{PLACE_N.space_aurora='우주에서 본 오로라';PLACE_N.space_call='가족과 영상통화'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-polar-ocean.js ---- */
+/* ---- 05-1580-polar-ocean.js ---- */
 /* ===== 극지 연구원 · 해양 탐사원 3·4·5단계 전용 장면 6개 =====
  *  극지 3 선임 연구원 : polar_ice_core  — 빙하 코어 시추 현장
  *  극지 4 기지 대장   : polar_blizzard  — 블리자드 속 기지 비상 대응
@@ -14597,7 +14597,7 @@ function issDetail(k,opt){
   try{PLACE_N.polar_ice_core='빙하 코어 시추';PLACE_N.polar_blizzard='블리자드 기지 비상 대응';PLACE_N.polar_pole='남극점 세리머니';PLACE_N.ocean_cockpit='잠수정 조종석';PLACE_N.ocean_wreck='침몰선 정밀 조사';PLACE_N.ocean_trench='챌린저 딥 신종 생물 발견'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-polar-ocean2.js ---- */
+/* ---- 05-1590-polar-ocean2.js ---- */
 /* ===== 극지 연구원 · 해양 탐사원 4~5단계 전용 장면 2개 =====
  *  polar_icebreaker : 쇄빙연구선 극지 항해 — 얼음을 깨며 나아가고, 크레인으로 관측 장비를 내린다
  *  ocean_whale      : 혹등고래와 함께 헤엄치기 — 제대로 갖춘 잠수복 차림의 탐사대 */
@@ -14684,7 +14684,7 @@ function issDetail(k,opt){
   try{PLACE_N.polar_icebreaker='쇄빙연구선 극지 항해';PLACE_N.ocean_whale='혹등고래와 함께 헤엄치기'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-polar-ocean3.js ---- */
+/* ---- 05-1600-polar-ocean3.js ---- */
 /* ===== 극지 연구원 · 해양 탐사원 4~5단계 / 5단계 전용 장면 4개 =====
  *  polar_aurora     (극지 4~5) : 오로라 관측
  *  polar_subglacial (극지 5)   : 빙저호 시추 성공
@@ -14806,7 +14806,7 @@ function issDetail(k,opt){
   try{PLACE_N.polar_aurora='오로라 관측';PLACE_N.polar_subglacial='빙저호 시추 성공';PLACE_N.ocean_vent='열수분출공 탐사';PLACE_N.ocean_squid='대왕오징어 조우'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-celebrate-po.js ---- */
+/* ---- 05-1610-celebrate-po.js ---- */
 /* ===== 임명 축하 장면 2개 =====
  *  polar_chief_party   (극지 연구원 4단계 전용): 월동기지 식당에서 기지 대장 취임 축하 파티
  *  ocean_pilot_party   (해양 탐사원 3단계 전용): 부두에서 잠수정 조종사 임명 · 잠수정 명명식 */
@@ -14895,7 +14895,7 @@ function issDetail(k,opt){
   try{PLACE_N.polar_chief_party='기지 대장 취임 축하 파티';PLACE_N.ocean_pilot_party='잠수정 조종사 임명·명명식'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-law-more.js ---- */
+/* ---- 05-1620-law-more.js ---- */
 /* ===== 법조인 4·5단계 전용 권위 장면 2개 =====
  *  law_judge_appoint (4단계 전용): 판사 임관식 — 대리석 대강당, 붉은 카펫, 법복·임명장 수여
  *  law_en_banc       (5단계 전용): 대법원 전원합의체 선고 — 법복 대법관 9인, 황금 저울 문장, 의사봉 */
@@ -14979,7 +14979,7 @@ function issDetail(k,opt){
   try{PLACE_N.law_judge_appoint='판사 임관식';PLACE_N.law_en_banc='대법원 전원합의체 선고'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-top-parties-cult.js ---- */
+/* ---- 05-1630-top-parties-cult.js ---- */
 /* ===== 🕯️ 교주 길 장면을 음지 분위기로 다시 =====
  *  cult (덮어씀)          : 교단 설교 집회장 — 붉은 조명, 거대한 교주 초상, "의심은 죄" 구호, 손 든 흰 옷 신도들, 헌금 바구니, 지켜보는 검은 옷 감시자
  *  cult_street_recruit    : 밤 지하철 출구 포교 — "무료 마음 상담" 천막, 웃는 포교원들, 외로운 사람에게 다가가는 손길, 어둠 속 검은 승합차
@@ -15112,7 +15112,7 @@ function issDetail(k,opt){
   try{Object.assign(PLACE_N,{cult:'교단 설교 집회장',cult_street_recruit:'밤거리 포교',cult_camp:'지하 합숙소',cult_stream:'설교 생방송 스튜디오',cult_boardroom:'재단 이사장실'})}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-top-parties-med.js ---- */
+/* ---- 05-1640-top-parties-med.js ---- */
 /* ===== 5단계 전용 취임 축하: 🏥 의료 (med_chief_party) =====
  * 병원 로비 2층 높이 홀. 흰 가운의 의사들과 간호사들이 박수 치고, 단상 위에서 취임 축하를 받는다.
  * 현수막 글자는 직업에 맞게 바뀐다: 병원장 · 치과병원장 · 한방병원장 · 동물병원 그룹 대표 · 제약회사 임원 · 간호부장 */
@@ -15164,7 +15164,7 @@ function issDetail(k,opt){
   try{PLACE_N.med_chief_party='취임 축하 (의료)'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-top-parties-med2.js ---- */
+/* ---- 05-1650-top-parties-med2.js ---- */
 /* ===== 🏥 의료 직업 3·4·5단계 전용 장면 (직업마다 다르게) =====
  *            3단계                       4단계 (거창)                       5단계 (거창)
  * 정신과   psy_group 집단 상담          psy_keynote 세계 학회 기조강연       psy_center_open 국립 마음건강센터 개관
@@ -15522,7 +15522,7 @@ function issDetail(k,opt){
   try{Object.assign(PLACE_N,{psy_group:'집단 상담',psy_keynote:'학회 기조강연',psy_center_open:'마음건강센터 개관식',dent_ribbon:'치과 개원 첫날',dent_network:'치과 네트워크 출범식',hanb_acupuncture:'침 치료실',hanb_decoction:'한방병원 탕전실',hanb_signboard:'한방병원 현판식',vet_farmcall:'농장 왕진',vet_wildrelease:'독수리 방사',vet_rescue_open:'동물 메디컬 그룹 개관',pharm_night:'심야 약국',pharm_100th:'약국 100호점 오픈',pharm_launch:'신약 발표회',nurse_nicu:'신생아 집중치료실',nurse_field:'재난 현장 야전 병원',nurse_pinning:'나이팅게일 선서식'})}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-top-parties-mix.js ---- */
+/* ---- 05-1660-top-parties-mix.js ---- */
 /* ===== 새 일터 장면 14개 =====
  * 래퍼 3~4      : rap_mv_garage 네온 차고 뮤직비디오 촬영 · rap_club_show 꽉 찬 힙합 클럽 공연
  * 피아니스트 3~4 : piano_competition 국제 콩쿠르 결선 · piano_cathedral 유럽 대성당 독주회
@@ -15774,7 +15774,7 @@ function issDetail(k,opt){
   try{Object.assign(PLACE_N,{rap_mv_garage:'뮤직비디오 촬영',rap_club_show:'힙합 클럽 공연',piano_competition:'국제 콩쿠르 결선',piano_cathedral:'대성당 독주회',teacher_field_trip:'수학여행 인솔',teacher_festival:'학교 축제 반 부스',counsel_crisis_line:'24시간 위기 상담 전화',counsel_forest:'숲 치유 캠프',cook_service_rush:'파인다이닝 저녁 서비스',cook_omakase:'오마카세 카운터',cult_drug_deal:'폐항구 비밀 거래',cult_dark_rite:'지하 광신 의식',cult_compound:'산속 교단 요새',cult_vault:'지하 금고와 옥좌'})}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-top-parties-safety.js ---- */
+/* ---- 05-1670-top-parties-safety.js ---- */
 /* ===== 🚓 경찰관 · 🚒 소방관 5단계 전용 장면 =====
  *  police_chief_party : 경찰청장 취임식 — 경찰청 앞 광장, 제복 행렬의 경례, 경찰 악대, 꽃가루
  *  police_raid        : 범죄 조직 일망타진 — 밤 항구 창고, 순찰차 경광등, 특공대 포위, 손을 든 조직원들, 헬기 탐조등 (폭력 없이 체포 장면만)
@@ -15915,7 +15915,7 @@ function issDetail(k,opt){
   try{Object.assign(PLACE_N,{police_chief_party:'경찰청장 취임식',police_raid:'범죄 조직 일망타진',fire_chief_party:'소방청장 취임식 (물 아치)',fire_inferno:'초고층 대형 화재 진압'})}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-top-parties-sf.js ---- */
+/* ---- 05-1680-top-parties-sf.js ---- */
 /* ===== 🪖 특수부대 3·4·5단계 전용 전투 장면 =====
  *  sf_firefight  (3 팀 선임)    : 무너진 도시 거리, 바리케이드 뒤에서 수많은 적과 총격전 — 예광탄이 오가고 연기가 피어오른다
  *  sf_bazooka    (4 팀장)       : 해외 파병 사막 작전, 바주카(로켓포)로 적 전차를 쏘아 폭발시킨다
@@ -16042,7 +16042,7 @@ function issDetail(k,opt){
   try{Object.assign(PLACE_N,{sf_firefight:'도시 시가전',sf_bazooka:'사막 작전 · 전차 격파',sf_northraid:'기밀 임무 · 적 기지 침투'})}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-top-parties-stars.js ---- */
+/* ---- 05-1690-top-parties-stars.js ---- */
 /* ===== 🎬 배우 5 · 🤸 곡예사 5 · 🎤 가수 4 전용 장면 (기존 레드카펫·시상식·서커스 갈라·스타디움과 다르게) =====
  *  actor_hollywood_set  배우 5 : 할리우드 블록버스터 촬영장 — 거대 로봇 모형, 크레인 카메라, 폭파 특수효과, 뒤집혀 나는 스턴트 차
  *  actor_open_cinema    배우 5 : 국민 배우 특별전 · 한강 야외 상영회 — 밤 강가, 대형 스크린, 빈백에 앉은 관객의 응원봉, 불꽃놀이
@@ -16223,7 +16223,7 @@ function issDetail(k,opt){
   try{Object.assign(PLACE_N,{actor_hollywood_set:'할리우드 블록버스터 촬영장',actor_open_cinema:'한강 야외 상영회 (특별전)',acro_water_circus:'수상 서커스',acro_skywalk:'초고층 줄타기 생중계',singer_rooftop_live:'옥상 게릴라 라이브',singer_beachfest:'해변 페스티벌'})}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-top-parties.js ---- */
+/* ---- 05-1700-top-parties.js ---- */
 /* ===== 5단계 전용 취임 축하 장면 3개 =====
  *  law_chief_party    (법조인 5 · 법원장)     : 법원 청사 대리석 계단 위 취임 축하
  *  diplo_minister_party (외교관 5 · 외교부 장관): 외교부 청사 리셉션 — 세계지도·만국기·샴페인 타워
@@ -16334,7 +16334,7 @@ function issDetail(k,opt){
   try{PLACE_N.law_chief_party='법원장 취임 축하';PLACE_N.diplo_minister_party='외교부 장관 취임 축하';PLACE_N.spy_director_party='정보기관 국장 취임 축하'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-sport-legend.js ---- */
+/* ---- 05-1710-sport-legend.js ---- */
 /* ===== 운동 5단계 전용: 전설이 되어 하는 인터뷰 (축구·야구·농구·수영 4편) =====
  * 수백 개의 시선: 기자석 4열 + 포토 라인 플래시 + 방송 카메라 + 양옆 방청객, 중앙에서 마이크 앞에 앉은 전설 */
 (function(){
@@ -16416,7 +16416,7 @@ function issDetail(k,opt){
   try{PLACE_N.sport_legend_soccer='축구 전설 마지막 인터뷰';PLACE_N.sport_legend_baseball='야구 전설 마지막 인터뷰';PLACE_N.sport_legend_basketball='농구 전설 마지막 인터뷰';PLACE_N.sport_legend_swim='수영 전설 마지막 인터뷰'}catch(e){}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-art-small.js ---- */
+/* ---- 05-1720-art-small.js ---- */
 /* ===== 🖌️ 화가·사진작가 1~3단계 작은 장면 (크지 않게, 예쁘게) =====
  * art_rooftop  (1·2) 노을 지는 옥탑 화실 — 이젤 위 노을 그림, 반짝이는 줄전구, 화분·빨랫줄, 졸고 있는 고양이, 도시 실루엣
  * art_cafe_show (3)  동네 갤러리 카페 첫 개인전 — 핀 조명 아래 액자들, 오프닝 케이크·꽃다발, 커피 든 관람객
@@ -16509,7 +16509,7 @@ function issDetail(k,opt){
     k.ticks.push(T=>{flowers.forEach(f=>f.g.rotation.z=Math.sin(T*1.4+f.ph)*.08);bfs.forEach(b=>{const a=T*.8+b.ph;b.g.position.set(b.cx+Math.cos(a)*b.r,1.3+Math.sin(T*2+b.ph)*.4,-1+Math.sin(a)*b.r*.6);b.g.rotation.y=-a;b.wl.rotation.z=Math.sin(T*14+b.ph)*.9;b.wr.rotation.z=-Math.sin(T*14+b.ph)*.9})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-creator-more.js ---- */
+/* ---- 05-1730-creator-more.js ---- */
 /* ===== 📹 크리에이터 활동 장면 4개 =====
  * cr_room_live  (1·2) 파스텔 방 라이브 방송 — 링 라이트·삼각대 폰, 분홍 네온 ON AIR, 인형·줄전구, 위로 떠오르는 하트와 댓글 말풍선
  * cr_camping    (2·3) 호숫가 캠핑 브이로그 — 해 질 녘 호수, 줄전구 텐트, 타닥이는 모닥불, 하나둘 뜨는 별, 삼각대 카메라
@@ -16629,7 +16629,7 @@ function issDetail(k,opt){
       dia.rotation.y=T*.8;dia.position.y=2.3+Math.sin(T*1.5)*.1;lit.forEach((l,i)=>l.visible=Math.floor(T*4+i)%6!==0);city.forEach((c,i)=>c.visible=Math.sin(T*.2+i*3.1)>-.9)});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-design-mid.js ---- */
+/* ---- 05-1740-design-mid.js ---- */
 /* ===== 🎨 디자이너 2·3단계 장면 =====
  * design_moodboard : 무드보드 프레젠테이션 룸 — 벽 한 면을 채운 색 카드·로고 시안, 로고가 바뀌어 가는 프로젝션, 컬러칩 부채, 클라이언트 회의
  * design_popup     : 팝업 스토어 오픈 — 원색 패널로 지은 팝업 매장, 거대한 입체 도형, 네온 간판, 줄 선 손님들, 포토존과 풍선
@@ -16701,7 +16701,7 @@ function issDetail(k,opt){
       bl.forEach(b=>{b.m.position.y=b.y+Math.sin(T*1.2+b.i)*.15})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-faith-top.js ---- */
+/* ---- 05-1750-faith-top.js ---- */
 /* ===== ✝️ 목사 · 🪷 스님 4·5단계 전용 장면 (웅장하게 · 새로운 느낌) =====
  * 목사 4 담임 목사   : pastor_dawn      새벽 기도회 — 동이 트며 밝아지는 거대한 스테인드글라스, 촛불 수백 개, 엎드려 기도하는 성도들
  *                     pastor_cantata   성탄 칸타타 — 흰 가운 성가대 3단, 반짝이는 대형 트리와 별, 창밖에 내리는 눈
@@ -16915,7 +16915,7 @@ function issDetail(k,opt){
       motes.forEach(o=>{o.m.position.y+=Math.sin(T*.7+o.ph)*.003;o.m.position.x+=Math.cos(T*.5+o.ph)*.002})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-army-common.js ---- */
+/* ---- 05-1760-army-common.js ---- */
 /* ===== 🪖 장교·부사관 공용 장면 3개 =====
  * mil_range  (1단계) 실탄 사격장 — 사로 7칸, 모래주머니, 쓰러졌다 일어나는 표적, 총구 불꽃·연기, 통제탑 방송 자막
  * mil_trench (2단계) 진지 공사 — 지그재그 참호를 다 같이 삽으로 판다, 날아가는 흙덩이, 커지는 흙더미, 모래주머니 쌓기, 위장망
@@ -17006,7 +17006,7 @@ function issDetail(k,opt){
     k.ticks.push(T=>{tick(T);rope.rotation.z=Math.sin(T*1.6)*.05;smoke.forEach(s=>{const q=(T*.2+s.ph)%1;s.m.position.set(19-q*3,1+q*5,24+Math.sin(q*6+s.ph*9));s.m.scale.setScalar(1+q*3);s.m.material.opacity=.5*(1-q)})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-miss-global.js ---- */
+/* ---- 05-1770-miss-global.js ---- */
 /* ===== 👑 미스코리아 5단계(글로벌 대표) 전용 장면 2개 =====
  * ms_world_assembly 세계 평화 총회 친선대사 연설 — 반원형 계단식 총회장, 각국 대표 수백 명의 기립박수,
  *                   뒤편 황금 지구 휘장 · 깃발 24개 · 양쪽 대형 화면 생중계 · 기자석 플래시 · 연단 위 한 줄기 빛
@@ -17118,7 +17118,7 @@ function issDetail(k,opt){
       bub.forEach((b,i)=>{const p=(T*.4+i/10)%1;b.position.set(-7.6+Math.sin(i*3)*.5,1.2+p*1.6,-3.6+Math.cos(i*5)*.5);b.visible=p<.9})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-army-promo.js ---- */
+/* ---- 05-1780-army-promo.js ---- */
 /* ===== 🎖️ 군 진급·취임 축하 장면 4개 =====
  * mil_general   (장교 4)   장군 진급 축하식 — 별이 새겨진 붉은 장군기, 삼정검 수여대, 의장대 두 줄, 박수 치는 장병, 꽃다발, 금빛 꽃가루
  * mil_minister  (장교 5)   국방부 장관 취임식 — 연병장 대규모 사열 대형, 군악대, 전차 행렬, 하늘의 축하 비행(색 연기), 예포 연기
@@ -17228,7 +17228,7 @@ function issDetail(k,opt){
     k.ticks.push(T=>{bal(T);fall.forEach(o=>{const q=(T*.12+o.ph)%1;o.m.position.set(o.x+Math.sin(T+o.ph*20)*.6,6-q*6,-9+Math.cos(o.ph*30)*3+q*5);o.m.rotation.set(T*2+o.ph,T,0)})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-fin-grand.js ---- */
+/* ---- 05-1790-fin-grand.js ---- */
 /* ===== 💼 회계·세무사 / 금융인 4·5단계 일하는 장면 (웅장하게) =====
  * acc_warroom   초고층 결산 감사 상황실 — 밤 도시가 보이는 통유리, 재무제표가 흐르는 대형 화면 벽, 공중의 빛나는 막대그래프,
  *               긴 탁자 두 줄의 감사팀 40명, 서류 상자 벽, '공시 마감 D-1' 시계 — 주인공은 가운데서 팀을 지휘
@@ -17315,7 +17315,7 @@ function issDetail(k,opt){
       mons.forEach((m,i)=>{if((i*7+Math.floor(T*2))%23===0)setC(m,[0x4aff8a,0xff4a5a,0x6ad0ff,0xffd23f][(i+Math.floor(T))%4])})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-early-art-design.js ---- */
+/* ---- 05-1830-early-art-design.js ---- */
 /* ===== 🎨 화가·사진작가 2단계 · 디자이너 1·2단계 장면 =====
  * art_mural          : 골목 벽화 프로젝트 (화가 신진) — 비계 위에서 큰 벽에 고래 벽화를 칠한다. 칠한 부분이 조금씩 늘어난다
  * design_night_desk  : 주니어 디자이너의 야근 자리 (디자이너 1) — 불 꺼진 사무실에 내 자리만 켜져 있고 창밖은 야경
@@ -17449,7 +17449,7 @@ function issDetail(k,opt){
       const h=.1+((T*.02)%.6);stack.scale.y=h/.1;stack.position.y=.5+h/2;hung.forEach((m,i)=>{m.rotation.y=Math.sin(T*.8+i)*.08})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-fin-top.js ---- */
+/* ---- 05-1840-fin-top.js ---- */
 /* ===== 👑 회계·세무사 / 금융인 5단계 전용 (아주 웅장하게) =====
  * acc_nation 국가 결산 검증 본부 — 지름 40m 원형 아트리움, 4층 원형 발코니마다 분석가들, 위로 흐르는 데이터 기둥,
  *            공중에서 도는 거대한 국가 예산 원그래프 홀로그램, 유리 단상에서 주인공이 최종 검증을 지휘, 금빛 '검증 완료' 도장
@@ -17541,7 +17541,7 @@ function issDetail(k,opt){
       beams.forEach((b,i)=>b.rotation.z=Math.sin(T*.7+i)*.35)});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-spy-top.js ---- */
+/* ---- 05-1880-spy-top.js ---- */
 /* ===== 🕶️ 정보요원 5단계(정보기관 국장) 전용 장면 2개 =====
  * spy_globe_ops    세계 정보 연합 합동 작전 본부 — 방 한가운데 떠 있는 거대한 홀로그램 지구, 궤도를 도는 위성과 감시 빛줄기,
  *                  대륙을 잇는 붉은 추적 경로, 반원형 계단석의 각국 분석관, 위성 영상 벽 8면, '작전 개시' 카운트다운
@@ -17646,7 +17646,7 @@ function issDetail(k,opt){
       pl.forEach((p,i)=>p.visible=Math.floor(T*4+i)%5!==0);lights.forEach((l,i)=>l.visible=Math.sin(T*.3+i*2.7)>-.88);clouds.forEach((c,i)=>c.position.x=-30+i*12+Math.sin(T*.05+i)*4)});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-dev-top.js ---- */
+/* ---- 05-1900-dev-top.js ---- */
 /* ===== 💻 개발자 4·5단계 웅장한 장면 3개 =====
  * dev_ai_dc     (4·5) AI 데이터센터 「아틀라스」 가동 — 끝없는 서버 랙 숲, 깜빡이는 불빛, 냉각 안개, 유리 다리, 공중의 신경망 홀로그램
  * dev_keynote   (5)   세계 개발자 대회 기조연설 — 거대 LED 무대에 새 AI 「NOVA」 공개, 휴대폰 불빛 든 관객 수백 명, 레이저
@@ -17741,7 +17741,7 @@ function issDetail(k,opt){
       bal.forEach((b,i)=>b.position.y=(done?6+Math.sin(T+i)*.3:10.6));});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-eng-top.js ---- */
+/* ---- 05-1910-eng-top.js ---- */
 /* ===== ⚙️ 엔지니어 4·5단계 웅장한 장면 3개 =====
  * eng_rocket    (4·5) 로켓 엔진 연소 시험 — 노을 진 해안 시험대, 아래로 뿜는 불기둥과 충격파 고리, 사방으로 퍼지는 수증기 구름, 관측대의 연구진
  * eng_hyperloop (5)   초고속 자기부상 열차 첫 시운전 — 기둥 위 투명 튜브를 빛의 꼬리를 끌며 지나가는 캡슐, 역 플랫폼의 환호, 시속 1,200km
@@ -17833,7 +17833,7 @@ function issDetail(k,opt){
       sparks.forEach(o=>{const a=T*(1.6+o.ph)+o.ph*20;o.m.position.set(C.x+Math.cos(a)*o.r,C.y+2.7+Math.sin(a*3)*.4,C.z+Math.sin(a)*o.r)})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-build-top.js ---- */
+/* ---- 05-1920-build-top.js ---- */
 /* ===== 🏗️ 건축·정비 4·5단계 웅장한 장면 3개 =====
  * build_sky555   (4·5) 높이 555m 초고층 꼭대기 철골 공사 — 노을과 발아래 구름바다, 타워크레인이 철골보를 들어 올리고, 용접 불꽃이 튄다
  * build_seabridge(5)   해상 대교 마지막 상판 연결 — 바다 위 거대한 주탑 두 개와 부채꼴 케이블, 해상 크레인이 마지막 상판을 들어 올려 잇는다
@@ -17926,7 +17926,7 @@ function issDetail(k,opt){
       fw.forEach(o=>{const p=((T*.45+o.ph)%1);o.g.forEach((m,i)=>{const a=i/30*PI*2;m.position.set(o.x+Math.cos(a)*p*7,o.y+Math.sin(a)*p*7-p*p*3,o.z);m.visible=done&&p<.85;m.scale.setScalar(1-p*.6)})})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-reporter-fun.js ---- */
+/* ---- 05-1930-reporter-fun.js ---- */
 /* ===== 📰 기자: 소소하고 재밌는 사건 취재 3개 =====
  * rep_cat_tree   (1·2) 은행나무 고양이 3시간째 농성 — 나무 꼭대기에서 버티는 고양이, 사다리 든 소방관, 참치캔 흔드는 할머니, 구경하는 동네 사람들
  * rep_pumpkin    (2·3) 왕호박 선발대회 — 저울 위 거대한 호박, 올라가는 무게, 박수 치는 농부들, 돌아다니는 염소, 트랙터
@@ -18034,7 +18034,7 @@ function issDetail(k,opt){
       const q=(T*.12)%1;fly.position.set(-10+q*16,2.6+Math.sin(q*PI)*4,-2-q*4);fly.rotation.z=T*2;fly.rotation.x=Math.sin(T*3)*.6});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-film-more.js ---- */
+/* ---- 05-1940-film-more.js ---- */
 /* ===== 🎬 영화감독: 액션·공포·SF·괴수 영화 촬영 4개 =====
  * film_action_car (2·3) 액션영화 자동차 점프 — 경사대를 날아오르는 차, 뒤에서 터지는 불덩이, 와이어 매단 스턴트맨, 크레인 카메라, "액션!"
  * film_horror     (3)   공포영화 흉가 촬영 — 안개 낀 밤 흉가, 번쩍이는 가짜 번개, 긴 머리 흰옷 귀신 배우, 붐 마이크, 겁먹은 스태프
@@ -18196,7 +18196,7 @@ function issDetail(k,opt){
       const ha=T*.25;heli.position.set(Math.cos(ha)*24,22,-8+Math.sin(ha)*10);heli.rotation.y=-ha;rot.rotation.y=T*20;j1.rotation.z=Math.sin(T*.4)*.3;j2.rotation.z=Math.cos(T*.4)*.3;sla.top.rotation.z=q<.04?.5:0});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-polar-top.js ---- */
+/* ---- 05-1950-polar-top.js ---- */
 /* ===== 🧊 극지 연구원 3단계·5단계 전용 =====
  * polar_penguins (3) 황제펭귄 대군락 조사 — 노을빛 빙원에 펭귄 수백 마리, 아장아장 걷는 새끼들, 빙벽이 무너져 바다로 떨어지는 순간, 떠다니는 빙산, 관측 드론
  * polar_meteor   (5) 남극 빙원 거대 운석 발굴 — 밤하늘 은하수와 오로라 아래 얼음 구덩이, 푸른 혈관처럼 빛나는 운석, 투광등, 착륙하는 헬기, 세계 언론
@@ -18277,7 +18277,7 @@ function issDetail(k,opt){
       const q=(T*.08)%1,land=Math.min(1,q/.6);heli.position.set(-20+land*12,16-land*15.2+(land>=1?0:Math.sin(T*2)*.2),-20+land*6);rot.rotation.y=T*(land>=1&&q>.85?6:20);hl.visible=Math.floor(T*2)%2===0;dish.rotation.z=Math.sin(T*.4)*.3});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-arch-digs.js ---- */
+/* ---- 05-1960-arch-digs.js ---- */
 /* ===== ⛏️ 고고학자 발굴 장면 3개 =====
  * arch_dino      (2·3) 공룡 화석 발굴 — 붉은 협곡 바위에서 반쯤 드러난 18m 공룡 뼈, 격자 줄, 붓질하며 날리는 흙먼지, 체로 거르는 조사원
  * arch_shipwreck (3)   바닷속 옛 무역선 발굴 — 햇살 줄기가 내려오는 바닷속, 부서진 배와 도자기 더미, 잠수부들, 떠오르는 인양 풍선, 물고기 떼, 거품
@@ -18383,7 +18383,7 @@ function issDetail(k,opt){
       fl.forEach((f,i)=>f.visible=up>.9&&Math.sin(T*7+i*9)>.9);cap.visible=up>.95});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-som-new.js ---- */
+/* ---- 05-1980-som-new.js ---- */
 /* ===== 🍷 소믈리에 3단계 전용: 새로운 장소 2개 =====
  * som_icewine  한밤 아이스와인 수확 — 영하 10도 눈 덮인 포도밭, 보랏빛으로 얼어 반짝이는 포도송이, 헤드랜턴 줄, 김 나는 핫초코, 별과 눈송이
  * som_balloon  열기구 와인 페어링 — 해 뜨는 하늘, 줄무늬 열기구 바구니 안에서 손님에게 와인을 따르고, 발아래 포도밭 물결, 주위로 떠오르는 열기구들
@@ -18459,7 +18459,7 @@ function issDetail(k,opt){
       birds.forEach((b,i)=>{const a=T*.3+i*.3;b.position.set(-20+((T*2+i*1.3)%40),14+Math.sin(T*2+i)*.6+(i%3)*.6,-12+(i%4)*.8);b.scale.x=.6+.4*Math.abs(Math.sin(T*8+i))})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-cook-top.js ---- */
+/* ---- 05-1990-cook-top.js ---- */
 /* ===== 👨‍🍳 요리 4단계·5단계 전용: 새로운 장소 =====
  * cook_palace  (4) 천년 궁궐 수라간 국빈 만찬 — 달밤 전각과 청사초롱, 김 오르는 가마솥, 12첩 반상을 든 요리사 행렬, 신선로, 12개국 정상
  * cook_desert  (5) 사막 별빛 만찬 — 모래언덕 위 100m 긴 식탁, 거대한 장작 화로의 통구이, 등불 수백 개, 은하수, 낙타 행렬, 드론이 그리는 셰프 모자
@@ -18547,7 +18547,7 @@ function issDetail(k,opt){
       const cyc=(T*.08)%1,m=cyc<.45?0:cyc<.55?(cyc-.45)/.1:cyc<.9?1:1-(cyc-.9)/.1;for(let i=0;i<N;i++){const a=hat[i],b=star[i];d.position.set(a[0]+(b[0]-a[0])*m-4,a[1]+(b[1]-a[1])*m+Math.sin(T*2+i)*.05,-20);d.updateMatrix();im.setMatrixAt(i,d.matrix)}im.instanceMatrix.needsUpdate=true});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-barista-top.js ---- */
+/* ---- 05-2000-barista-top.js ---- */
 /* ===== ☕ 바리스타(브랜드 대표) 4·5단계 전용 =====
  * bar_flagship (4) 세계 최대 리저브 로스터리 개점 — 3층 높이 구리 로스팅 탑, 천장 유리관 속을 흐르는 원두, 황동 샹들리에, 긴 바의 바리스타들, 줄 선 손님
  * bar_plaza    (5) 세계 광장 신제품 런칭 쇼 — 밤 광장을 둘러싼 거대 전광판의 브랜드 광고, 20m 풍선 컵, 조명 빔, 수백 명 인파, 불꽃
@@ -18657,7 +18657,7 @@ function issDetail(k,opt){
       fw.forEach(o=>{const p=((T*.35+o.ph)%1);o.g.forEach((m,i)=>{const a=i/28*PI*2;m.position.set(o.x+Math.cos(a)*p*6,o.y+Math.sin(a)*p*6-p*p*3,o.z);m.visible=p<.85;m.scale.setScalar(1-p*.6)})})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-som-more.js ---- */
+/* ---- 05-2010-som-more.js ---- */
 /* ===== 🍷 소믈리에 1단계·5단계 전용 장면 =====
  * som_nose     (1단계) 향 맞히기 훈련 — 향 샘플병이 가득한 선반, 둥근 테이블 위에 향 병 12개, 견습 소믈리에가 잔을 돌려 코를 대고 선배가 평가표를 든다. 잔에서 피어오르는 향 입자
  * som_seacellar (5단계) 해저 와인 저장고 개봉식 — 바다 밑 유리 돔 저장고, 따개비·산호가 붙은 병이 가득한 선반, 잠수부가 건져 올린 병을 마스터 소믈리에가 높이 들고, 정장 손님들이 박수. 물고기 떼·해파리·기포·빛줄기
@@ -18739,7 +18739,7 @@ function issDetail(k,opt){
       sp.forEach((s,i)=>{const a=T*1.2+i*.4,q=(T*.7+i*.17)%1;s.position.set(.4+Math.cos(a)*(.3+q*.8),3.2+q*.9,1.8+Math.sin(a)*(.3+q*.8));s.scale.setScalar(Math.max(.2,1-q))})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-pastor-more.js ---- */
+/* ---- 05-2020-pastor-more.js ---- */
 /* ===== ⛪ 목사 장면 4개 =====
  * pastor_crystal  (4·5) 성탄 전야 수정 교회 연합 예배 — 유리 첨탑 대성당, 거대한 파이프 오르간, 흰 성가대 200명, 촛불 수천, 빛의 십자가, 창밖 눈
  * pastor_campfire (1·2) 호숫가 여름 수련회 캠프파이어 찬양 — 별빛 아래 모닥불, 기타 치며 찬양하는 청년들, 반딧불, 텐트, 호수에 비친 달
@@ -18855,7 +18855,7 @@ function issDetail(k,opt){
       gulls.forEach((g,i)=>{const a=T*.4+i;g.position.set(-4+Math.cos(a)*(8+i),8+Math.sin(T*2+i)*.6,-8+Math.sin(a)*6);g.rotation.y=-a;g.scale.x=.6+.4*Math.abs(Math.sin(T*7+i))})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-cult-eerie.js ---- */
+/* ---- 05-2030-cult-eerie.js ---- */
 /* ===== 🕯️ 교주: 음지의 쎄한 장면 3개 =====
  * cult_basement (1) 반지하 '공부 모임' — 깜빡이는 전구 하나, 둥글게 놓인 접이식 의자, 걷어 모은 휴대폰 바구니, 이상한 도형의 칠판, 문가에 가지런한 신발, 웃는 얼굴로 쳐다보는 사람들
  * cult_funpark  (3) 버려진 놀이공원 밤 집회 — 녹슨 대관람차의 붉은 불빛, 촛불 든 흰옷 신도 줄, 무대 위 거대한 눈 휘장, 안개, 멈춘 회전목마
@@ -18955,7 +18955,7 @@ function issDetail(k,opt){
       const g=(T*.03)%1;piles.forEach((p,i)=>p.visible=i<6+Math.floor(g*18))});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-gang-war.js ---- */
+/* ---- 05-2050-gang-war.js ---- */
 /* ===== 👑 지역의 왕 5단계 전용: 다른 지역의 왕과 정면 대결 =====
  * gang_bridge_war 비 내리는 밤 대교 위 대치 — 다리 양쪽을 메운 검은 양복과 흰 양복 수백 명, 헤드라이트 줄, 빗줄기, 가운데서 마주 선 두 왕, 번개
  * gang_port_clash 항구 컨테이너 부두 최후의 결전 — 쌓인 컨테이너와 크레인, 드럼통 불길, 한가운데서 뒤엉킨 두 조직, 튀는 불티, 다가오는 경찰 헬기 탐조등
@@ -19031,7 +19031,7 @@ function issDetail(k,opt){
       sparks.forEach(o=>{const q=(T*1.6+o.ph)%1;o.m.position.set(Math.cos(o.ph*30)*q*2,1.2+q*1.5-q*q*2,-2+Math.sin(o.ph*30)*q*2);o.m.visible=q<.7&&Math.sin(T*2+o.ph*9)>0})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-cult-more2.js ---- */
+/* ---- 05-2060-cult-more2.js ---- */
 /* ===== 🕯️ 교주 1단계 · 4·5단계 =====
  * cult_lasttrain (1)   자정 지하철 막차 '마음 건강 설문' — 깜빡이는 형광등, 졸고 있는 승객들, 터널 불빛이 스쳐 가고, 웃는 얼굴로 설문지를 내미는 사람들, 창에 비친 눈 문양
  * cult_pyramid   (4·5) 교단의 섬 · 유리 피라미드 성전 봉헌식 — 밤바다 위 섬, 꼭대기에서 하늘로 쏘는 빛기둥, 흰옷 신도 수천이 '눈' 모양으로 늘어서고, 탐조등과 헬기가 돈다
@@ -19100,7 +19100,7 @@ function issDetail(k,opt){
       boats.forEach(o=>{const q=(T*.03+o.ph)%1,x=-70+q*40,z=30-q*12;o.b.position.set(x,-1.7+Math.sin(T+o.ph*9)*.1,z);o.l.position.set(x,-1.2,z)});gl.forEach((g,i)=>g.visible=Math.sin(T*1.2+i*1.3)>0)});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-design-senior.js ---- */
+/* ---- 05-2070-design-senior.js ---- */
 /* ===== 🎨 디자이너 3단계(시니어) 전용 2개 =====
  * design_clay   콘셉트카 클레이 모델 작업실 — 실물 크기 점토 자동차, 표면에 흐르는 줄조명 반사, 깎아 내는 디자이너들, 벽 가득한 스케치, 테이프 라인 보드
  * design_vrui   VR 인터페이스 디자인 리뷰 — 어두운 방, 공중에 떠 있는 빛나는 화면 조각들을 손짓으로 옮기는 디자이너, 색상 팔레트 큐브, 헤드셋 쓴 팀원들
@@ -19167,7 +19167,7 @@ function issDetail(k,opt){
       ray.rotation.y=Math.sin(T*.6)*.8;ray.visible=Math.sin(T*1.3)>-.4});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-design-king.js ---- */
+/* ---- 05-2080-design-king.js ---- */
 /* ===== 👑 디자이너 5단계 전용: 패션 위크 피날레 · 브랜드 대표 인사 =====
  * design_finale  유리 돔 지붕의 대전시궁 · 거울처럼 빛나는 긴 런웨이 · 피날레 모델 행렬 · 끝에서 꽃다발 들고 인사하는 대표
  *                기립박수 맨 앞줄 · 파파라치 플래시 · 공중의 거대한 금빛 모노그램 · 흩날리는 꽃잎과 금빛 조명
@@ -19210,7 +19210,7 @@ function issDetail(k,opt){
       mono.scale.setScalar(1+.02*Math.sin(T*1.2));flowers.forEach((f,i)=>f.scale.setScalar(1+.08*Math.sin(T*2+i)))});GFIN(k)}catch(e){console.warn('design-king scene',e)}
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-art-grand.js ---- */
+/* ---- 05-2100-art-grand.js ---- */
 /* ===== 🖼️ 화가·사진작가 3단계 · 5단계 전용 (거창하게) =====
  * art_glacier  (3) 빙하 호수 오로라 촬영 원정 — 밤하늘을 가르는 거대한 오로라, 물에 비친 빛, 떠다니는 푸른 빙산, 삼각대 카메라 줄, 별 궤적, 원정대
  * art_immerse  (5) 거장 회고전 · 360도 몰입형 미술관 — 사방 벽과 바닥에 붓질이 소용돌이치며 흐르고, 공중에 매달린 대형 원화, 관객 수백 명, 개막 리본
@@ -19276,7 +19276,7 @@ function issDetail(k,opt){
       phones.forEach((p,i)=>p.visible=Math.sin(T*1.7+i)>-.3);rib.visible=Math.floor(T/5)%2===0});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-bar-early.js ---- */
+/* ---- 05-2110-bar-early.js ---- */
 /* ===== ☕ 바리스타 1단계·2단계 전용 장면 =====
  * bar_latte   (1단계) 라떼아트 연습 — 이른 아침 연습 바, 우유 피처로 하트를 붓는 신입, 망친 연습 잔이 쭉 늘어서 있고 선배가 팔짱 끼고 코칭. 증기·떠오르는 하트
  * bar_cupping (2단계) 커핑 시음 수업 — 둥근 커핑 테이블에 컵 10개가 원형으로, 스푼으로 소리 내어 시음, 점수표·향 휠 포스터·모래시계, 수석 바리스타가 평가
@@ -19352,7 +19352,7 @@ function issDetail(k,opt){
     k.ticks.push(T=>{lazy.rotation.y=T*.12;steam.forEach(o=>{const q=(T*.45+o.ph)%1,x=Math.cos(o.a+T*.12)*2.1,z=-.4+Math.sin(o.a+T*.12)*2.1;o.m.position.set(x+Math.sin(q*7+o.ph*9)*.1,1.5+q*1.2,z);o.m.scale.setScalar(.6+q*1.7);o.m.material.opacity=.32*(1-q)})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-gamer-more.js ---- */
+/* ---- 05-2120-gamer-more.js ---- */
 /* ===== 🎮 프로게이머 장면 3개 =====
  * gamer_pcbang  (1·2) 새벽 4시 PC방 랭크 올리기 — 끝없는 모니터 불빛, 컵라면·에너지 음료, 꾸벅 조는 친구, 비 오는 창, '마스터 승급!' 화면
  * gamer_house   (2·3) 팀 숙소 스크림 — 거실에 나란히 놓인 5개 자리, 전술 화이트보드 앞 코치, 스크림 점수판, 벽의 팀 깃발과 트로피 자리
@@ -19440,7 +19440,7 @@ function issDetail(k,opt){
       sticks.forEach((s,i)=>{s.rotation.z=Math.sin(T*3+i*.2)*.5});beams.forEach((b,i)=>b.rotation.z=Math.sin(T*.6+i)*.4)});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-piano-pretty.js ---- */
+/* ---- 05-2130-piano-pretty.js ---- */
 /* ===== 🎹 피아니스트 2 · 3 · 5단계 전용 (예쁘게) =====
  * piano_blossom (2) 벚꽃길 거리 피아노 — 꽃을 그려 넣은 업라이트 피아노, 흩날리는 꽃잎, 걸음을 멈춘 사람들, 노을빛, 떠오르는 음표
  * piano_lake    (3) 새벽 물안개 호수 위 피아노 — 물 위에 뜬 나무 무대의 그랜드 피아노, 분홍 해돋이, 백조, 연꽃, 뮤직비디오 촬영 보트
@@ -19524,7 +19524,7 @@ function issDetail(k,opt){
       if(Math.floor(T*4)!==k._l){k._l=Math.floor(T*4);for(let i=0;i<cn;i++){col.setHSL(.12,.4,.75+.25*Math.max(0,Math.sin(T*3+i*1.7)));im.setColorAt(i,col)}im.instanceColor.needsUpdate=true}});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-rap-more.js ---- */
+/* ---- 05-2140-rap-more.js ---- */
 /* ===== 🎤 래퍼 1 · 2 · 5단계 전용 =====
  * rap_underpass (1) 지하도 버스킹 — 그라피티 벽, 깜빡이는 형광등, 붐박스, 동전 모자, 멈춰 선 사람들, 지나가는 발걸음
  * rap_laundry   (2) 새벽 3시 빨래방 녹음 — 돌아가는 세탁기들이 비트, 'OPEN 24H' 네온, 휴대폰으로 찍는 친구, 가사 노트, 거품
@@ -19601,7 +19601,7 @@ function issDetail(k,opt){
       lz.forEach((l,i)=>{l.rotation.y=(i<6?1:-1)*(.4+Math.sin(T*.8+i)*.6);l.rotation.x=-.25+Math.sin(T*.5+i*2)*.15})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-singer-hit.js ---- */
+/* ---- 05-2150-singer-hit.js ---- */
 /* ===== 🎤 가수 3단계(히트) 전용 2개 =====
  * singer_fansign 첫 팬사인회 — 긴 테이블, 앨범 들고 줄 선 팬들, 선물 더미와 인형, 하트 풍선, 현수막, 사진 찍는 휴대폰 불빛
  * singer_radio   보이는 라디오 공개방송 — 유리 부스 안 마이크 앞 노래, 'ON AIR' 불, 창밖에서 응원 문구를 든 팬들, 카메라, 음표
@@ -19657,7 +19657,7 @@ function issDetail(k,opt){
       notes.forEach(o=>{const q=(T*.3+o.ph)%1;o.m.position.set(-.4+Math.sin(q*6+o.ph*9)*1,1.7+q*2.4,-.6);o.m.material.opacity=1-q})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-acro-new.js ---- */
+/* ---- 05-2160-acro-new.js ---- */
 /* ===== 🤸 곡예사 2 · 3단계 전용 (신박하게) =====
  * acro_firemarket (2) 야시장 불 저글링 — 등불 걸린 노점 사이, 공중에 원을 그리며 도는 불 방망이, 입으로 뿜는 불꽃, 둘러선 구경꾼, 김 나는 꼬치
  * acro_gears      (3) 시계탑 톱니바퀴 무대 — 거대한 톱니바퀴들이 맞물려 돌고, 그 사이 그네를 타는 곡예사들, 흔들리는 추, 금빛 증기와 전구
@@ -19723,7 +19723,7 @@ function issDetail(k,opt){
       steam.forEach(o=>{const q=(T*.2+o.ph)%1;o.m.position.set(o.x+Math.sin(q*5)*.6,1+q*10,-8);o.m.scale.setScalar(1+q*2);o.m.material.opacity=.35*(1-q)});bulbs.forEach((b,i)=>b.visible=Math.sin(T*2+i)>-.6)});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-magic-more.js ---- */
+/* ---- 05-2170-magic-more.js ---- */
 /* ===== 🎩 마술사 1 · 3 · 5단계 전용 =====
  * magic_cvs     (1) 새벽 편의점 앞 카드 마술 — 형광 간판 아래 파라솔 테이블, 공중으로 부채꼴처럼 날아오르는 카드, 놀란 야간 알바 친구들, 컵라면
  * magic_mirror  (3) 거울 미로 무대 '분신술' — 끝없이 비치는 거울 기둥 사이 여러 명의 마술사, 공중에 뜬 장미, 보라 연기, 놀란 관객
@@ -19812,7 +19812,7 @@ function issDetail(k,opt){
       cap.visible=Math.floor(T/3)%2===0});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-nco-top.js ---- */
+/* ---- 05-2180-nco-top.js ---- */
 /* ===== 🎖️ 부사관(원사) 4·5단계 장면 3개 =====
  * nco_gop     (4·5) 새벽 최전방 철책 순찰 — 안개 낀 능선 철책, 경계 초소 탐조등, 줄지어 걷는 순찰조, 동트는 하늘, 철새
  * nco_flood   (4·5) 수해 마을 대민 지원 — 빗속 물에 잠긴 마을, 모래주머니 둑 쌓기, 고무보트 구조, 헬기, 주민들의 박수
@@ -19893,7 +19893,7 @@ function issDetail(k,opt){
       lan.forEach(o=>{const p=(T*.05+o.ph)%1;o.m.position.set(o.x+Math.sin(T*.4+o.ph*9)*.6,1+p*20,-10+o.ph*6);o.m.visible=p<.95});pet.forEach(o=>{const p=(T*.1+o.ph)%1;o.m.position.set(o.x+Math.sin(T+o.ph*20)*.6,5-p*5,o.z);o.m.rotation.set(T*2,T,0)})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-officer-top.js ---- */
+/* ---- 05-2190-officer-top.js ---- */
 /* ===== ⭐ 장교(장군 · 국방부 장관) 4·5단계 장면 3개 =====
  * off_carrier (4·5) 항공모함 갑판 사열 — 끝없는 바다 위 거대한 갑판, 줄지은 전투기, 증기를 뿜으며 이륙하는 한 대, 색색 조끼 갑판병, 호위함 대열
  * off_parade  (5)   국군의 날 시가행진 — 대로를 가득 메운 전차 · 미사일 차량 · 행진 부대, 빌딩 숲의 시민 10만, 색 연기 축하 비행, 꽃가루
@@ -19977,7 +19977,7 @@ function issDetail(k,opt){
       mons.forEach((m,i)=>{if((i+Math.floor(T*2))%11===0)setC(m,alert?0xff4a5a:0x4aff8a)})});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-spec-top.js ---- */
+/* ---- 05-2200-spec-top.js ---- */
 /* ===== 🪖 특수부대(특수전 사령관) 4·5단계 장면 3개 =====
  * spec_halo     (4·5) 고도 9,000m 야간 고공 강하 — 수송기 뒤 문이 열리고, 산소마스크 쓴 대원들이 차례로 구름바다 아래로 뛰어내린다, 붉은 조명 · 별 · 둥근 지평선
  * spec_tanker   (5)   한밤 해상 인질 구출 — 거대한 유조선 갑판으로 헬기 줄타기 강하, 고속정 침투, 탐조등과 조명탄, 구출된 선원들
@@ -20056,7 +20056,7 @@ function issDetail(k,opt){
       mist.forEach(m=>{const p=(T*.1+m.ph)%1;m.m.position.set(-8+m.ph*16,1+p*2,-20+p*2);m.m.material.opacity=.3*(1-p)});h1.rot.rotation.y=o>.9?T*12:0});GFIN(k)});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-sport-top.js ---- */
+/* ---- 05-2210-sport-top.js ---- */
 /* ===== ⚽⚾🏀🏊 운동선수 4종 새 장면 20개 (축구·야구·농구 각 5 · 수영 5) =====
  * 축구  soc_youth_pitch(1-2) soc_tactics_board(2-3) soc_derby_tunnel(3-4) soc_rainy_match(3-4) soc_wc_parade(4 · 웅장)
  * 야구  bb_batting_cage(1-2)  bb_dugout(2-3)        bb_clutch_bat(3-4)    bb_postgame_water(3-4) bb_mlb_opening(4 · 웅장)
@@ -20473,7 +20473,7 @@ function issDetail(k,opt){
   if(typeof PLACE_N!=='undefined')Object.assign(PLACE_N,{soc_youth_pitch:'새벽 유소년 훈련장',soc_tactics_board:'전술 분석실',soc_derby_tunnel:'더비 입장 터널',soc_rainy_match:'폭우 속 야간 경기',soc_wc_parade:'월드컵 귀국 카퍼레이드',bb_batting_cage:'야간 배팅 케이지',bb_dugout:'더그아웃',bb_clutch_bat:'9회말 만루 타석',bb_postgame_water:'끝내기 홈런 물세례',bb_mlb_opening:'메이저리그 개막전',bk_streetcourt:'노을 야외 코트',bk_freethrow:'한밤 자유투 연습',bk_timeout:'작전 타임',bk_buzzer_beater:'버저비터',bk_allstar_dunk:'올스타 덩크 콘테스트',sw_dawn_lane:'새벽 레인',sw_altitude_camp:'해외 전지훈련 리조트',sw_start_block:'출발대',sw_open_water:'오픈워터 대회',sw_world_record:'세계신기록 돔'});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-army-top2.js ---- */
+/* ---- 05-2220-army-top2.js ---- */
 /* ===== 🎖️ 군 직업 새 장면 9개 =====
  * 특수부대 sf_rappel(2)
  * 전투기 조종사 jet_centrifuge(1) jet_night_land(3-4) jet_air_refuel(3-4)
@@ -20631,7 +20631,7 @@ function issDetail(k,opt){
   if(typeof PLACE_N!=='undefined')Object.assign(PLACE_N,{sf_rappel:'헬기 레펠 강하 훈련',jet_centrifuge:'G 내성 원심분리기',jet_night_land:'야간 항모 착함',jet_air_refuel:'공중 급유',off_cadet_drill:'사관학교 분열 훈련',off_sandtable:'모래판 전술 토의',off_joint_landing:'합동 상륙 훈련 사열',nco_rifle_clean:'총기 분해 수입',nco_night_guard:'야간 경계 근무'});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-star-top.js ---- */
+/* ---- 05-2230-star-top.js ---- */
 /* ===== ✨ 스타·공연 직업 새 장면 9개 =====
  * 미스코리아 ms_profile_shoot(1) ms_global_parade(4-5 · 웅장) ms_crown_pass(5 · 웅장)
  * 아이돌 idol_dorm(1) idol_rooftop(1) idol_no1_trophy(3) idol_airport(4 · 웅장)
@@ -20789,7 +20789,7 @@ function issDetail(k,opt){
   if(typeof PLACE_N!=='undefined')Object.assign(PLACE_N,{ms_profile_shoot:'프로필 촬영·예선 접수',ms_global_parade:'세계 대회 국가 의상 퍼레이드',ms_crown_pass:'왕관 전달식',idol_dorm:'연습생 합숙소',idol_rooftop:'옥상 야간 안무 연습',idol_no1_trophy:'음악방송 1위 앵콜',idol_airport:'공항 팬 환영 인파',actor_extras_tent:'단역 대기 천막',actor_cannes_stairs:'국제영화제 레드카펫 계단'});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-monk-top.js ---- */
+/* ---- 05-2240-monk-top.js ---- */
 /* ===== ☸️ 스님 새 장면 4개 =====
  * mk_dawn_chant(1) 새벽 도량석 · mk_sagyeong(1-2) 사경(경전 필사) · mk_balwoo(2) 발우공양 · mk_snow_hermitage(3) 설경 산사 수행
  * 주의: 줄 끝 주석은 꼭 블록 주석으로 쓴다. */
@@ -20879,7 +20879,7 @@ function issDetail(k,opt){
   if(typeof PLACE_N!=='undefined')Object.assign(PLACE_N,{mk_dawn_chant:'새벽 도량석',mk_sagyeong:'사경(경전 필사)',mk_balwoo:'발우공양',mk_snow_hermitage:'설경 산사 안거'});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-media-top.js ---- */
+/* ---- 05-2250-media-top.js ---- */
 /* ===== 📺 미디어 직업 신박한 새 장면 6개 =====
  * 크리에이터 cr_blanket_fort(1-2) 이불 요새 방송실 · cr_domino_arena(3-4) 초대형 도미노 챌린지 · cr_africa_charity(5) 아프리카 우물 · 학교 기부
  * 기자 rp_stakeout(1) 비 오는 밤 차량 잠복 · rp_typhoon_live(3) 태풍 현장 생중계 · rp_giant_press(5) 창간 100주년 초대형 윤전기
@@ -21040,7 +21040,7 @@ function issDetail(k,opt){
   if(typeof PLACE_N!=='undefined')Object.assign(PLACE_N,{cr_blanket_fort:'이불 요새 방송실',cr_domino_arena:'초대형 도미노 챌린지',cr_africa_charity:'아프리카 우물·학교 기부',rp_stakeout:'비 오는 밤 차량 잠복',rp_typhoon_live:'태풍 현장 생중계',rp_giant_press:'창간 100주년 윤전기'});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-expedition-top.js ---- */
+/* ---- 05-2260-expedition-top.js ---- */
 /* ===== 🌊🏺 해양 탐사원·고고학자 새 장면 4개 =====
  * oc_tidepool(해양1) 새벽 갯벌 생물 조사 · oc_coral_nursery(해양2) 수중 산호 이식장 · ar_star_survey(고고1) 별빛 아래 측량 · ar_rock_rubbing(고고2) 암각화 탁본
  * 주의: 줄 끝 주석은 꼭 블록 주석으로 쓴다. */
@@ -21158,7 +21158,7 @@ function issDetail(k,opt){
   if(typeof PLACE_N!=='undefined')Object.assign(PLACE_N,{oc_tidepool:'새벽 갯벌 생물 조사',oc_coral_nursery:'수중 산호 이식장',ar_star_survey:'별빛 아래 유적 측량',ar_rock_rubbing:'암각화 탁본 작업'});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-spyfire-top.js ---- */
+/* ---- 05-2270-spyfire-top.js ---- */
 /* ===== 🕵️🚒 정보요원·소방관 새 장면 2개 =====
  * sp_tail_drill(정보요원 1-2) 시장통 미행 감지 훈련 · fr_tunnel_inferno(소방관 4) 터널 연쇄추돌 대형 화재 진압
  * 주의: 줄 끝 주석은 꼭 블록 주석으로 쓴다. */
@@ -21244,7 +21244,7 @@ function issDetail(k,opt){
   if(typeof PLACE_N!=='undefined')Object.assign(PLACE_N,{sp_tail_drill:'시장통 미행 감지 훈련',fr_tunnel_inferno:'터널 연쇄추돌 화재 진압'});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-devengi-top.js ---- */
+/* ---- 05-2280-devengi-top.js ---- */
 /* ===== 💻⚙️ 개발자·엔지니어 새 장면 8개 (고퀄 버전) =====
  * 개발자(소프트웨어) dv_hackathon(1) 24시간 해커톤 · dv_bug_zoo(2-3) 국립 버그 박물관 · dv_commit_garden(3-4) 커밋 잔디밭
  * 엔지니어(하드웨어·구조) en_wind_tunnel(1) 풍동 실험 · en_bridge_contest(1-2) 막대 다리 대회 · en_crash_test(2) 충돌 시험장 · en_turbine_hall(3) 수력 터빈홀 · en_shake_table(3-4) 초고층 내진 진동대 실험
@@ -21479,7 +21479,7 @@ function issDetail(k,opt){
   if(typeof PLACE_N!=='undefined')Object.assign(PLACE_N,{dv_hackathon:'24시간 해커톤',dv_bug_zoo:'국립 버그 박물관',dv_commit_garden:'커밋 잔디밭',en_wind_tunnel:'풍동 실험실',en_bridge_contest:'막대 다리 하중 대회',en_crash_test:'충돌 시험장',en_turbine_hall:'수력발전 터빈홀',en_shake_table:'초고층 내진 진동대 실험'});
 })();
 
-/* ---- 05zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-politics-top.js ---- */
+/* ---- 05-2290-politics-top.js ---- */
 /* ===== 🏛️ 정치인(대통령 루트) 재미 + 어울림 새 장면 4개 =====
  * pl_dongne_meeting(2) 경로당 윷놀이·떡 간담회 · pl_campaign_truck(2-3) 로고송 유세차 율동 · pl_debate_stage(3-4) TV 토론회 · pl_liberation_day(4-5) 경축식 에어쇼·의장대
  * 주의: 줄 끝 주석은 꼭 블록 주석으로 쓴다. */

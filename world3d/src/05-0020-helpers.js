@@ -6,7 +6,7 @@
  *   SCENES_RAW 는 만들기를 일으키지 않고 '이미 있는지'만 볼 때 쓴다. */
 const SCENES_RAW={};
 let W3DNEED=null,W3DREC=null,W3DTOUCH=null;
-const W3AUGQ={on:false,q:{}};   /* 아직 없는 장면에 기다리는 꾸미기 (05o-places-extra.js aug) */
+const W3AUGQ={on:false,q:{}};   /* 아직 없는 장면에 기다리는 꾸미기 (05-0180-places-extra.js aug) */
 const SCENES=new Proxy(SCENES_RAW,{
   get(t,k){if(typeof k==='string'){if(W3DREC)W3DREC(k,0);if(W3DNEED&&!(k in t))W3DNEED(k);else if(W3DTOUCH)W3DTOUCH(k)}return t[k]},   // W3DTOUCH: 있는 장면이라도 아직 안 한 '꾸미기' 묶음이 있으면 먼저 한다
   /* 같은 장면을 여러 파일이 만들면 원래처럼 '뒤 파일'의 것이 남는다(미뤄 만들어 순서가 바뀌어도). 장면을 비울 때는 delete 로 지운다. */

@@ -1,5 +1,5 @@
 /* ===== 🎤 콘서트 관람 (놀기·여행 칸): 래퍼 공연 · 아이돌 콘서트 · 가수 콘서트 · 야외 페스티벌 =====
- * 장면은 world3d/src/05zz-concert.js (cc_rap · cc_idol · cc_singer · cc_fest).
+ * 장면은 world3d/src/05-0560-concert.js (cc_rap · cc_idol · cc_singer · cc_fest).
  * 표를 구하는 운(피켓팅), 연인과 함께 가면 더 즐겁고, 가수·래퍼 직업이라면 영감을 얻는다. */
 Object.assign(ACT,{concert:{n:'콘서트',i:'🎤',fx:{happy:3}}});
 Object.assign(SAY_OK,{concert:['콘서트 가고 싶었어!','응원봉 챙겨서 가야지.','공연장 열기가 그리웠어!']});
