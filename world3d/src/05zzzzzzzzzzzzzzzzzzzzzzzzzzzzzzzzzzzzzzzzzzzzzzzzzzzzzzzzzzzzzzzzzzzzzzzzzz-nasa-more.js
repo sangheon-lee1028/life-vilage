@@ -29,7 +29,7 @@
     const crumb=[];for(let i=0;i<26;i++)crumb.push(G(.06,.06,.06,0xe8c890,-5+(i*37%100)/10,1.6+(i*13%40)/10,-3+(i*17%60)/10,k.root));
     const strawL=B(.05,.05,1.6,0xff6a6a,.4,2.7,-1.1,{ns:true});
     const fl=[];const crew=[[-3.6,-2.0,PI/2,'idle',0x2a4a9a,2.3,-.9,.1],[3.6,-1.6,-PI/2,'wave',0xd83a3a,3.5,1.2,0],[-.6,-4.3,0,'carry',0x3aa86a,1.8,PI,0],[1.2,.3,PI,'idle',0xe8a838,3.9,.3,.2]];
-    crew.forEach(([x,z,yw,po,c,y,rz,rx],i)=>{addNpc(k.o,x,z,yw,{pose:po,y:y,age:34+i*3,male:i%2===0,outfit:POLO(c)});fl.push([k.o.npcs[k.o.npcs.length-1].p,y,rz,i,rx||0])});
+    crew.forEach(([x,z,yw,po,c,y,rz,rx],i)=>{addNpc(k.o,x,z,yw,{job:'NASA 연구원',pose:po,y:y,age:34+i*3,male:i%2===0,outfit:POLO(c)});fl.push([k.o.npcs[k.o.npcs.length-1].p,y,rz,i,rx||0])});
     k.sign('우주 식사 시간 · 무중력',0,7.3,zb+.2,9,.8,'#fff','#14234a',28);
     k.ticks.push((T)=>{foods.forEach(f=>{f.m.position.set(f.x+Math.sin(T*.7+f.ph)*.18,f.y+Math.sin(T*.9+f.ph*2)*.25,f.z+Math.cos(T*.6+f.ph)*.15);f.m.rotation.set(T*.4+f.ph,T*.3,T*.5)});bubbles.forEach(b=>{b.m.position.set(b.x+Math.sin(T*.6+b.ph)*.4,b.y+Math.cos(T*.8+b.ph)*.3,b.z);b.m.scale.set(1+Math.sin(T*3+b.ph)*.1,1-Math.sin(T*3+b.ph)*.1,1)});crumb.forEach((c,i)=>{c.position.x+=Math.sin(T+i)*.002;c.position.y+=Math.cos(T*.8+i)*.002});cl.forEach((c,i)=>{c.position.x+=.01;if(c.position.x>5)c.position.x=-5});
       fl.forEach(([p,y,rz,i,rx])=>{p.g.position.y=y+Math.sin(T*.8+i*2)*.35;p.g.rotation.z=rz+Math.sin(T*.5+i)*.12;p.g.rotation.x=rx+Math.cos(T*.4+i)*.08});strawL.rotation.y=Math.sin(T*.5)*.3});
@@ -79,7 +79,7 @@
     const sg=phases.map(t=>{const s=canvasPlane(7,.9,700,90,(c,w,h)=>{c.fillStyle='#0a1218';c.fillRect(0,0,w,h);c.fillStyle='#ff6a4a';c.font="bold 48px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText(t,w/2,h/2+3)},root,3,19,-8);s.visible=false;return s});
     const sir=G(.5,.4,.5,0xff2a2a,-25,5.2,6.1,root);
     const o=regScene('nasa_engine_test',{root,cx,spots:{stand:{x:-12,y:0,z:11,yaw:PI},sit:{x:-12,y:0,z:11,yaw:PI}},cam:{pos:[-2,8.5,27],look:[4,7.5,-14]},env:{hemi:1,sun:1},bg:0x7ab4e8});
-    [[-22,9.8,.2],[-17,10.2,-.2],[-12,10.4,.4],[-20,12,PI]].forEach(([x,z,yw],i)=>addNpc(o,x,z,yw,{pose:i%2?'idle':'wave',age:32+i*4,male:i%2===0,outfit:{top:0xf4f4f6,bottom:0x3a3a4a,jacket:0xf4f4f6,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:0xe8c82a}}));
+    [[-22,9.8,.2],[-17,10.2,-.2],[-12,10.4,.4],[-20,12,PI]].forEach(([x,z,yw],i)=>addNpc(o,x,z,yw,{job:'NASA 연구원',pose:i%2?'idle':'wave',age:32+i*4,male:i%2===0,outfit:{top:0xf4f4f6,bottom:0x3a3a4a,jacket:0xf4f4f6,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:0xe8c82a}}));
     ticks.push((T)=>{const p=T%12;const ph=p<1.2?0:p<2.4?1:p<3.2?2:p<9.5?3:p<11?4:5;sg.forEach((s,i)=>s.visible=i===ph);
       const burn=p>=3.2&&p<9.5;flame.visible=burn;glowP.intensity=burn?2.6+Math.sin(T*30)*.7:0;sir.visible=(p<9.8)&&Math.sin(T*8)>0;
       if(burn){const k2=Math.min(1,(p-3.2)/.6);flame.scale.set(k2*(.95+Math.sin(T*33)*.07),.9+Math.sin(T*28)*.08,.9+Math.sin(T*25)*.08);fcs.forEach((m,i)=>m.rotation.x=T*5+i)}

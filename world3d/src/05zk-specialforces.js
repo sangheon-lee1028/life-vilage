@@ -13,8 +13,8 @@ const targetPanel=(root,x,z)=>{box(1.3,1.9,.1,0xeeeeee,x,1.5,z,root,{ns:true});c
   B(7,3,3,0x8a7a52,-12,1.5,8);B(7.4,.3,3.4,0x4a3a22,-12,3.1,8);signT(root,'사 격 장',-12,3.7,8.2,4,'#4a5a3a','#fff',0);
   const o=regScene('sf_range',{root,cx,big:true,spots:{stand:{x:0,y:0,z:3.4,yaw:Math.PI}},cam:{pos:[5.2,3.4,9.6],look:[0,1.3,-5]},env:{hemi:.88,sun:.85},bg:0xcfe4f4});
   const flash=glow(.3,.3,.3,0xffd060,0,1.3,2.4,root);o.tick=T=>{flash.visible=Math.sin(T*9)>.82;flash.position.set(0,1.45,2.2)};
-  [[-2.7,0],[2.7,0],[-5.4,1],[5.4,1]].forEach(([x,k])=>addNpc(o,x,3.4,Math.PI,{pose:'aim',age:21,male:true,outfit:CAMO()}));
-  addNpc(o,2,6,Math.PI,{pose:'idle',age:38,male:true,outfit:{top:0x3d4a2c,bottom:0x3f4d2e,shoe:0x111,jacket:null,tie:null,skirt:false,ribbon:null,cap:0x222}});
+  [[-2.7,0],[2.7,0],[-5.4,1],[5.4,1]].forEach(([x,k])=>addNpc(o,x,3.4,Math.PI,{job:'특수부대',pose:'aim',age:21,male:true,outfit:CAMO()}));
+  addNpc(o,2,6,Math.PI,{job:'특수부대',pose:'idle',age:38,male:true,outfit:{top:0x3d4a2c,bottom:0x3f4d2e,shoe:0x111,jacket:null,tie:null,skirt:false,ribbon:null,cap:0x222}});
 })();
 (function(){   // 🧗 유격 · 극기 훈련장
   const {root,cx}=newRoot(),B=Bx(root);
@@ -28,8 +28,8 @@ const targetPanel=(root,x,z)=>{box(1.3,1.9,.1,0xeeeeee,x,1.5,z,root,{ns:true});c
   signT(root,'극 기 훈 련',0,4.6,-9,6,'#4a5a3a','#ffd23f',0);
   const path=[[-10,3.4],[10,3.4],[10,.4],[-10,.4]];
   const o=regScene('sf_yugyuk',{root,cx,big:true,spots:{stand:{x:-6,y:0,z:3.4,yaw:Math.PI/2}},cam:{pos:[4,9.4,17.5],look:[0,1,-1]},env:{hemi:.88,sun:.85},bg:0xcfe4f4,path});
-  addNpc(o,0,0,0,{path:[[-10,5.6],[10,5.6]],sp:2.6,d:2,age:21,male:true,outfit:CAMO()});addNpc(o,0,0,0,{path:[[10,6.8],[-10,6.8]],sp:2.2,d:6,age:22,male:true,outfit:CAMO()});
-  addNpc(o,5,7.8,Math.PI,{pose:'idle',age:40,male:true,outfit:{top:0x3d4a2c,bottom:0x3f4d2e,shoe:0x111,jacket:null,tie:null,skirt:false,ribbon:null,cap:0x222}});
+  addNpc(o,0,0,0,{job:'특수부대',path:[[-10,5.6],[10,5.6]],sp:2.6,d:2,age:21,male:true,outfit:CAMO()});addNpc(o,0,0,0,{job:'특수부대',path:[[10,6.8],[-10,6.8]],sp:2.2,d:6,age:22,male:true,outfit:CAMO()});
+  addNpc(o,5,7.8,Math.PI,{job:'특수부대',pose:'idle',age:40,male:true,outfit:{top:0x3d4a2c,bottom:0x3f4d2e,shoe:0x111,jacket:null,tie:null,skirt:false,ribbon:null,cap:0x222}});
 })();
 (function(){   // 🪂 공수 강하
   const {root,cx}=newRoot(),B=Bx(root);
@@ -55,7 +55,7 @@ const targetPanel=(root,x,z)=>{box(1.3,1.9,.1,0xeeeeee,x,1.5,z,root,{ns:true});c
   for(let i=0;i<40;i++)glow(.08,.08,.04,0xffffff,rand(-14,14),rand(6,12),-18,root);
   const o=regScene('sf_survive',{root,cx,big:true,spots:{sit:{x:-.4,y:0,z:1,yaw:Math.PI,h:.54},stand:{x:-.4,y:0,z:2.4,yaw:Math.PI}},cam:{pos:[5.4,3.8,7],look:[0,1.1,-.6]},env:{hemi:.3,sun:.1},bg:0x0c1424});
   o.tick=T=>{setC(fire,Math.sin(T*11)>0?0xff8a2a:0xffc040);fl.intensity=1.1+Math.sin(T*13)*.4;st(T)};
-  addNpc(o,1.6,.4,Math.PI,{pose:'sit',age:22,male:true,outfit:CAMO()});addNpc(o,-2.8,-2.4,.5,{pose:'idle',age:23,male:false,outfit:CAMO()});
+  addNpc(o,1.6,.4,Math.PI,{job:'특수부대',pose:'sit',age:22,male:true,outfit:CAMO()});addNpc(o,-2.8,-2.4,.5,{job:'특수부대',pose:'idle',age:23,male:false,outfit:CAMO()});
 })();
 (function(){   // 🗺️ 작전 브리핑
   const {root,B,o}=homeScene('sf_brief',13,10,4.4,0x4a4e48,0x6a6e66,0x2a2e28,'concrete',null,{stand:{x:-1.6,y:0,z:1.8,yaw:Math.PI},sit:{x:-1.6,y:0,z:1.8,yaw:Math.PI}},{pos:[8,6.4,7.4],look:[0,1.1,-.4]},{hemi:.5,sun:.15},0x2a2e28);
@@ -64,7 +64,7 @@ const targetPanel=(root,x,z)=>{box(1.3,1.9,.1,0xeeeeee,x,1.5,z,root,{ns:true});c
   B(5,2.4,.2,0x15151c,0,2.6,-4.8);canvasPlane(4.6,2.1,460,210,(c,w,h)=>{c.fillStyle='#0c1a14';c.fillRect(0,0,w,h);c.fillStyle='#4aff8a';c.font="bold 34px 'Malgun Gothic',sans-serif";c.fillText('작전 브리핑',20,50);c.font="22px 'Malgun Gothic',sans-serif";['● 목표: 적 지역 핵심 시설 확보','● 침투: 야간 · 소수 정예','● 철수: 06:00 집결지','● 암호명: 새벽'].forEach((t,i)=>c.fillText(t,24,100+i*34))},root,0,2.6,-4.68);
   const l=new THREE.PointLight(0xcfe8ff,.8,20);l.position.set(0,3.6,0);root.add(l);
   const OFF=()=>({top:0xf4f4f4,jacket:0x2a3a2a,bottom:0x2a3a2a,tie:0x222,skirt:false,ribbon:null,shoe:0x111});
-  addNpc(o,-2.8,-1.6,Math.PI/2,{pose:'idle',age:46,male:true,outfit:OFF()});addNpc(o,2.8,-1.6,-Math.PI/2,{pose:'idle',age:41,male:true,outfit:OFF()});addNpc(o,1.4,1.8,Math.PI,{pose:'aim',age:23,male:true,outfit:CAMO()});addNpc(o,3.2,1.6,Math.PI,{pose:'idle',age:24,male:true,outfit:CAMO()});
+  addNpc(o,-2.8,-1.6,Math.PI/2,{job:'장교',pose:'idle',age:46,male:true,outfit:OFF()});addNpc(o,2.8,-1.6,-Math.PI/2,{job:'장교',pose:'idle',age:41,male:true,outfit:OFF()});addNpc(o,1.4,1.8,Math.PI,{job:'특수부대',pose:'aim',age:23,male:true,outfit:CAMO()});addNpc(o,3.2,1.6,Math.PI,{job:'특수부대',pose:'idle',age:24,male:true,outfit:CAMO()});
 })();
 (function(){   // 🌑 야간 침투: 철책선
   const {root,cx}=newRoot(),B=Bx(root);
@@ -77,7 +77,7 @@ const targetPanel=(root,x,z)=>{box(1.3,1.9,.1,0xeeeeee,x,1.5,z,root,{ns:true});c
   const moon=glow(2,2,.2,0xdfe8ff,-14,16,-24,root);const ml=new THREE.PointLight(0x8aaae0,1.1,60);ml.position.set(-4,10,4);root.add(ml);
   const o=regScene('sf_infiltrate',{root,cx,big:true,spots:{stand:{x:-4,y:0,z:1,yaw:Math.PI}},cam:{pos:[2.6,3.4,6.6],look:[-3.4,1.2,-2]},env:{hemi:.42,sun:.12},bg:0x0b1226});
   o.tick=T=>{const a=Math.sin(T*.5)*1.1;sl.target.position.set(18+Math.sin(T*.5)*-16,0,-4+Math.cos(T*.5)*4);beam.lookAt(sl.target.position);beam.rotateX(Math.PI/2)};
-  [[-6.4,.4],[-2,2]].forEach(([x,z])=>addNpc(o,x,z,Math.PI,{pose:'aim',age:23,male:true,outfit:DARKOPS()}));addNpc(o,-8.4,-1.6,Math.PI/2,{pose:'aim',age:24,male:true,outfit:DARKOPS()});
+  [[-6.4,.4],[-2,2]].forEach(([x,z])=>addNpc(o,x,z,Math.PI,{job:'특수부대',pose:'aim',age:23,male:true,outfit:DARKOPS()}));addNpc(o,-8.4,-1.6,Math.PI/2,{job:'특수부대',pose:'aim',age:24,male:true,outfit:DARKOPS()});
 })();
 (function(){   // 💥 교전 (연기와 섬광, 실루엣만)
   const {root,cx}=newRoot(),B=Bx(root);
@@ -90,7 +90,7 @@ const targetPanel=(root,x,z)=>{box(1.3,1.9,.1,0xeeeeee,x,1.5,z,root,{ns:true});c
   const o=regScene('sf_battle',{root,cx,big:true,spots:{stand:{x:0,y:0,z:1.4,yaw:Math.PI}},cam:{pos:[5,3.8,7.4],look:[0,1.2,-3]},env:{hemi:.45,sun:.35},bg:0x8a6a48});
   const mf=glow(.3,.3,.3,0xffe080,0,1.4,.6,root);
   o.tick=T=>{smoke.forEach((m,i)=>{m.position.y=1+((T*.3+i*.4)%1)*2.2;m.material.opacity=.4-((T*.3+i*.4)%1)*.3});sil.forEach((f,i)=>{f.visible=Math.sin(T*(8+i)+i*2)>.78});mf.visible=Math.sin(T*12)>.7;mf.position.set(0,1.42,.5);exp.intensity=Math.max(0,Math.sin(T*1.7)*Math.sin(T*1.7)*Math.sin(T*1.7)>.9?3:0)};
-  [[-2.8,1.6],[2.8,1.2],[-5.4,.6]].forEach(([x,z])=>addNpc(o,x,z,Math.PI,{pose:'aim',age:23,male:true,outfit:DARKOPS()}));
+  [[-2.8,1.6],[2.8,1.2],[-5.4,.6]].forEach(([x,z])=>addNpc(o,x,z,Math.PI,{job:'특수부대',pose:'aim',age:23,male:true,outfit:DARKOPS()}));
 })();
 (function(){   // 🎖️ 훈장 수여식
   const {root,cx}=newRoot(),B=Bx(root);

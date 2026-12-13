@@ -10,8 +10,8 @@
     canvasPlane(8,3.4,800,340,(c,w,h)=>{c.fillStyle='#04101a';c.fillRect(0,0,w,h);c.fillStyle='#2a8a5a';c.fillRect(60,70,260,160);c.fillRect(380,100,300,140);c.strokeStyle='#ffd23f';c.lineWidth=3;c.beginPath();c.moveTo(80,200);c.bezierCurveTo(250,60,450,250,720,90);c.stroke();c.fillStyle='#7bdcff';c.font="bold 30px 'Malgun Gothic',sans-serif";c.fillText('JOINT OPERATIONS CENTER',40,50)},root,0,3.4,-5.88);
     for(const x of[-5,5]){B(2,.9,1,0x2a3042,x,.45,-3.2);glow(1.4,.5,.02,0x4aff8a,x,1.5,-3.6,root);B(1.6,.7,.08,0x0a0e18,x,1.5,-3.7,{ns:true})}
     const L=new THREE.PointLight(0xffe8c0,.9,26);L.position.set(0,4.6,-1);root.add(L);
-    for(const [x,z,r,a] of[[-3.2,-1.6,Math.PI/2,52],[3.2,-1.6,-Math.PI/2,48],[0,-3.6,0,45],[-1.6,.4,Math.PI,41]])addNpc(o,x,z,r,{pose:'idle',age:a,male:true,outfit:UNI(0x4a5a3a)});
-    addNpc(o,2,-3,0,{pose:'typing',age:30,male:false,outfit:UNI(0x4a5a3a)});
+    for(const [x,z,r,a] of[[-3.2,-1.6,Math.PI/2,52],[3.2,-1.6,-Math.PI/2,48],[0,-3.6,0,45],[-1.6,.4,Math.PI,41]])addNpc(o,x,z,r,{job:'장교',pose:'idle',age:a,male:true,outfit:UNI(0x4a5a3a)});
+    addNpc(o,2,-3,0,{job:'장교',pose:'typing',age:30,male:false,outfit:UNI(0x4a5a3a)});
   })();
   /* 🌃 쿠데타 진격: 넓은 대로를 따라 전차 5대와 보병 수십 명이 청사를 향해 전진한다.
    * 멀리서 내려다보는 시점. 섬광·연기·탐조등·헬기만 보이고, 다친 사람은 표현하지 않는다. */
@@ -79,6 +79,6 @@
     B(5,1.8,.4,0x6a4a2a,-5.2,.9,-4.6);for(let i=0;i<5;i++)for(let k=0;k<3;k++)B(.2,.34,.5,[0x8a3a3a,0x3a5a8a,0xc8a050,0x3a7a5a][(i+k)%4],-6.9+i*.7,.4+k*.55,-4.4,{ns:true});
     B(2.4,.5,.9,0x5a2a2a,4.6,.25,-1.4);B(2.4,.8,.2,0x5a2a2a,4.6,.7,-1.0,{ns:true});   // 소파
     const L=new THREE.PointLight(0xfff0d0,.8,22);L.position.set(0,4,0);root.add(L);
-    addNpc(o,-3,1.4,.4,{pose:'idle',age:42,male:true,outfit:UNI(0x4a5a3a)});
+    addNpc(o,-3,1.4,.4,{job:'장교',pose:'idle',age:42,male:true,outfit:UNI(0x4a5a3a)});
   })();
 })();

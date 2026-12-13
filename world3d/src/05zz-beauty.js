@@ -49,6 +49,6 @@
   B(1.6,.9,1.2,0xffffff,-6.4,.45,2.2);B(.5,.3,.5,0xdfeaf2,-6.4,1,2.2,{ns:true});
   B(.9,.12,.9,0xd8d0d0,6.2,.46,1.4);meshIn(root,sphOf(.7),0xf0d8e0,6.2,1.7,1.0,false);   // 드라이 후드
   const L=new THREE.PointLight(0xfff4ea,.9,22);L.position.set(0,3.6,0);root.add(L);
-  addNpc(o,0,-1.2,0,{pose:'idle',age:30,male:false,outfit:OUT(0x2a2a38,0x2a2a38,0xf4f0ea)});   // 스타일리스트(주인공 뒤에서 머리를 만져 준다)
-  addNpc(o,4.6,-2.6,0,{pose:'idle',age:27,male:true,outfit:OUT(0x222,0x222)});addNpc(o,-4.6,-1.6,Math.PI,{pose:'sit',y:.5,age:34,male:false,outfit:OUT(0xe8a0b8)});
+  addNpc(o,0,-1.2,0,{job:'미용사',pose:'idle',age:30,male:false,outfit:OUT(0x2a2a38,0x2a2a38,0xf4f0ea)});   // 스타일리스트(주인공 뒤에서 머리를 만져 준다)
+  addNpc(o,4.6,-2.6,0,{job:'미용사',pose:'idle',age:27,male:true,outfit:OUT(0x222,0x222)});addNpc(o,-4.6,-1.6,Math.PI,{pose:'sit',y:.5,age:34,male:false,outfit:OUT(0xe8a0b8)});
 })();

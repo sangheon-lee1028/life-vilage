@@ -4,7 +4,7 @@ import io, os, sys
 GID, TITLE, EMO, INTRO, OUT = sys.argv[1:6]
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 rd = lambda p: io.open(os.path.join(R, p), encoding='utf-8').read()
-person = rd('world3d/src/02-person.js')
+person = rd('world3d/src/02-person.js') + '\n' + rd('world3d/src/02b-costumes.js')
 game = rd('minigames/%s.js' % GID)
 talk = rd('minigames/_talk.js') if os.path.exists(os.path.join(R,'minigames/_talk.js')) else ''
 shim = """

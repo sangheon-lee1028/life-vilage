@@ -104,7 +104,7 @@ const winAt=(B,x,y,z,w,h,c)=>{B(w,h,.2,0xffffff,x,y,z);B(w-.4,h-.4,.1,c||0x9fd3f
   B(2,2.8,.5,0x6a4a2a,-4.2,1.4,.6);for(let r=0;r<4;r++)for(let i=0;i<8;i++)B(.1,.55,.3,[0xcc4a4a,0x4a7acc,0xe0b04a,0x6aaa7a][(r+i)%4],-3.92,.5+r*.62,-.1+i*.3,{ns:true}).rotation.y=0;
   const o=regScene('counsel_room',{root,cx,spots:{sit:{x:-2,y:0,z:.6,yaw:Math.PI},stand:{x:0,y:0,z:2,yaw:.5}},cam:{pos:[7.6,5.2,6.4],look:[0,1.2,-1]},env:{hemi:.7,sun:.35},bg:0xe8dcc4});
   const l=new THREE.PointLight(0xffd8a0,.8,16);l.position.set(0,3.4,0);root.add(l);
-  addNpc(o,2,-2.2,0,{pose:'sit',age:44,male:false,y:.3,outfit:{top:0xf4f0e8,jacket:0x8a7a9a,bottom:0x4a4a56,skirt:false,tie:null,ribbon:null,shoe:0x222}});
+  addNpc(o,2,-2.2,0,{job:'정신과 의사',pose:'sit',age:44,male:false,y:.3,outfit:{top:0xf4f0e8,jacket:0x8a7a9a,bottom:0x4a4a56,skirt:false,tie:null,ribbon:null,shoe:0x222}});
 })();
 (function(){   // 약국: 약 진열장, 계산대, 녹색 십자
   const {root,cx}=newRoot(),B=Bx(root),W=12,D=8.5,H=4.4;

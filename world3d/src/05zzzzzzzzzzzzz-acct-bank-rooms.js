@@ -35,7 +35,7 @@
     for(const x of[-2.1,.4,2.0]){B(.36,.5,.04,0x2a2a32,x,1.3,-.9,{ns:true});B(.36,.04,.28,0x2a2a32,x,1.03,-.75,{ns:true});glow(.32,.4,.02,0x7ad8ff,x,1.3,-.88,root);B(.2,.05,.26,0x2a2a30,x+.5,1.04,-.4,{ns:true});glow(.14,.03,.06,0x7aff9a,x+.5,1.09,-.5,root)}
     for(let k=0;k<4;k++)M(cyl(.055,.1,8),[0xf4ecdc,0xe8c0c8][k%2],-1.2+k*1.1,1.06,-.2);
     const seat=(x,z,ry)=>chair(x,z,0x4a5a6a,ry);for(const x of[-2,-.4,1.2,2.6])seat(x,.55,0);for(const x of[-1.4,1.0])seat(x,-1.75,PI);
-    addNpc(o,-2,.55,PI,{pose:'study',age:29,male:false,outfit:OUT(0xf4f4f6,0x1a1a28,0x2a3a5a)});addNpc(o,1.2,.55,PI,{pose:'study',age:34,male:true,outfit:OUT(0xcfe0f0,0x1a1a28,0x3a3a4a,0x2a3a6a)});
+    addNpc(o,-2,.55,PI,{job:'회계·세무사',pose:'study',age:29,male:false,outfit:OUT(0xf4f4f6,0x1a1a28,0x2a3a5a)});addNpc(o,1.2,.55,PI,{job:'회계·세무사',pose:'study',age:34,male:true,outfit:OUT(0xcfe0f0,0x1a1a28,0x3a3a4a,0x2a3a6a)});
     addNpc(o,3.2,-1.4,-PI*.7,{pose:'idle',age:48,male:true,outfit:OUT(0xe8e8ec,0x1a1a28,0x4a4a58,0x7a1f2b)});
     /* 복합기(종이가 나오는) + 정수기 */
     B(1.2,.9,.8,0xe8eef4,-3.6,.45,-3.7);B(1.0,.08,.7,0x2a2a32,-3.6,.95,-3.7,{ns:true});const paper=B(.5,.02,.36,0xffffff,-3.6,1.0,-3.4,{ns:true});glow(.5,.04,.04,0x7aff9a,-3.1,.8,-3.3,root);
@@ -63,7 +63,7 @@
     for(let k=0;k<4;k++){const x=-.2+k*2.0-1.0;B(1.8,1.0,.8,0xf4f4f0,x,.5,-3.0);B(1.9,.06,.9,0xb8c0d0,x,1.03,-3.0,{ns:true});B(1.7,.8,.04,0x9fd8ff,x,1.5,-2.62,{ns:true}).material=new THREE.MeshLambertMaterial({color:0x9fd8ff,transparent:true,opacity:.25});
       canvasPlane(.5,.4,80,64,(c,w,h)=>{c.fillStyle='#1a3a6a';c.fillRect(0,0,w,h);c.fillStyle='#ffd23f';c.font="bold 40px sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText(String(k+1),w/2,h/2)},root,x,2.1,-3.5);
       B(.5,.3,.04,0x2a2a32,x+.4,1.2,-3.2,{ns:true});glow(.44,.24,.02,0x9acfff,x+.4,1.22,-3.17,root);B(.2,.03,.3,0xfafaf8,x-.4,1.08,-2.8,{ns:true});
-      addNpc(o,x,-3.7,0,{pose:'idle',age:30+k*3,male:k%2===0,outfit:OUT([0xcfe0f0,0xf4f4f6,0xe8e8ec,0xcfe0f0][k],0x1a1a28,0x4a6aa8)})}
+      addNpc(o,x,-3.7,0,{job:'회계·세무사',pose:'idle',age:30+k*3,male:k%2===0,outfit:OUT([0xcfe0f0,0xf4f4f6,0xe8e8ec,0xcfe0f0][k],0x1a1a28,0x4a6aa8)})}
     B(.7,1.4,.7,0xd83a3a,-5.6,.7,-2.4);B(.5,.4,.04,0x05070c,-5.6,1.5,-2.04,{ns:true});glow(.44,.3,.02,0xff6a4a,-5.6,1.5,-2.01,root);M(cyl(.1,.04,10),0xffffff,-5.6,1.05,-2.0);
     /* 대기 의자 + 민원인 + 신고서 작성대 */
     for(let r=0;r<2;r++)for(let k=0;k<4;k++)chair(-5+k*.9,1.2+r*1.4,0x4a6a9a,0);
@@ -93,7 +93,7 @@
     for(let k=0;k<5;k++){const x=-3.4+k*2.0;B(.05,.9,.04,0x9fd8ff,x+1.0,1.5,-2.58,{ns:true}).material=new THREE.MeshLambertMaterial({color:0x9fd8ff,transparent:true,opacity:.25});
       canvasPlane(.4,.3,64,48,(c,w,h)=>{c.fillStyle='#1f5a3a';c.fillRect(0,0,w,h);c.fillStyle='#ffe8a8';c.font="bold 32px sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText(String(k+1),w/2,h/2)},root,x,2.2,-3.45);
       B(.44,.3,.04,0x2a2a32,x+.4,1.2,-3.2,{ns:true});glow(.4,.24,.02,0x9acfff,x+.4,1.22,-3.17,root);B(.3,.12,.22,0xf8f8f4,x-.4,1.1,-2.7,{ns:true});
-      if(k!==2)addNpc(o,x,-3.75,0,{pose:'idle',age:28+k*3,male:k%2===1,outfit:OUT([0xf4f4f6,0xe8f4ee,0xf4f4f6,0xe8f4ee,0xf4f4f6][k],0x1a2a22,0x1f5a3a,0xe8c060)})}
+      if(k!==2)addNpc(o,x,-3.75,0,{job:'금융인',pose:'idle',age:28+k*3,male:k%2===1,outfit:OUT([0xf4f4f6,0xe8f4ee,0xf4f4f6,0xe8f4ee,0xf4f4f6][k],0x1a2a22,0x1f5a3a,0xe8c060)})}
     /* ATM 코너 */
     for(let k=0;k<3;k++){B(.9,1.8,.8,0x2a6a4a,5.4,.9,-.2+k*1.5-1.5);B(.7,.5,.05,0x05070c,5.0,1.4,-.2+k*1.5-1.5,{ns:true});glow(.62,.42,.03,0x7ad8ff,4.96,1.4,-.2+k*1.5-1.5,root);B(.5,.1,.3,0xd8d8dc,4.9,.9,-.2+k*1.5-1.5,{ns:true})}
     sign(6.9,3.0,-1.5,1.8,.5,'ATM 24시간','#1f5a3a','#ffe8a8',-PI/2);
@@ -105,7 +105,7 @@
     M(cyl(.07,.12,10),0xf4ecdc,-4.3,.62,1.8);
     /* 대기 의자·안내 데스크·팸플릿 */
     for(let k=0;k<4;k++)chair(-1.4+k*.9,2.6,0x2a6a4a,0);addNpc(o,-1.4,2.6,PI,{pose:'sit',age:62,male:false,outfit:OUT(0xd8b0c0,0x3a3a44)});addNpc(o,.4,2.6,PI,{pose:'sit',age:40,male:true,outfit:OUT(0xdfe8ee,0x2a2a38,0x4a4a58)});
-    B(1.4,1.0,.6,0x6a4a3a,4.4,.5,3.6);B(1.5,.06,.7,0xe8d8a8,4.4,1.03,3.6,{ns:true});addNpc(o,4.4,4.1,0,{pose:'idle',age:26,male:false,outfit:OUT(0xf4f4f6,0x1a2a22,0x1f5a3a,0xe8c060)});
+    B(1.4,1.0,.6,0x6a4a3a,4.4,.5,3.6);B(1.5,.06,.7,0xe8d8a8,4.4,1.03,3.6,{ns:true});addNpc(o,4.4,4.1,0,{job:'금융인',pose:'idle',age:26,male:false,outfit:OUT(0xf4f4f6,0x1a2a22,0x1f5a3a,0xe8c060)});
     B(.5,1.4,.3,0xe8d8a8,6.4,.7,2.4);for(let r=0;r<3;r++)for(let k=0;k<3;k++)B(.12,.3,.1,[0x2a6a4a,0xe8c060,0xcfe0f0][(r+k)%3],6.28,.5+r*.35,2.28+k*.14,{ns:true});
     for(const [x,z] of[[-1.6,.8],[2.4,.8]]){B(.06,.9,.06,0xe8c060,x,.45,z,{ns:true});M(sph(.07),0xe8c060,x,.92,z)}B(4.0,.03,.03,0xb02a2a,.4,.8,.8,{ns:true});
     plant(6.3,-3.9,1.3);plant(-6.4,-3.9,1.2);plant(6.3,4.2,1.1);

@@ -28,7 +28,7 @@
     canvasPlane(12,3.4,960,272,(c,w,h)=>{const g=c.createLinearGradient(0,0,w,0);g.addColorStop(0,'#14234a');g.addColorStop(.5,'#2a4a9a');g.addColorStop(1,'#14234a');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='#fff';c.shadowColor='#fff';c.shadowBlur=14;c.font="bold 70px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('기 자 회 견',w/2,h/2)},root,0,5,-7.4);
     for(let r=0;r<4;r++)for(let i=0;i<9;i++)B(.9,.5,.8,0x3a3e4a,-8+i*2,.25+r*.3,1+r*1.6,{ns:true});
     const fl=[];const RC=[0xe8a0b8,0x6a8aa8,0xc8b080,0x8a6aaa,0x3a4a6a,0xcc3a3a];
-    for(let r=0;r<3;r++)for(let i=0;i<8;i++){const x=-7+i*2;addNpc(o,x,1+r*1.6,0,{pose:(i+r)%3===0?'film':'typing',y:.5+r*.3,age:26+((i*5+r*3)%24),male:(i+r)%2===0,outfit:CL(RC[(i+r)%6])});if((i+r)%3===0){fl.push(glow(.5,.5,.5,0xffffff,x,2+r*.3,1.4+r*1.6,root));fl[fl.length-1].visible=false}}
+    for(let r=0;r<3;r++)for(let i=0;i<8;i++){const x=-7+i*2;addNpc(o,x,1+r*1.6,0,{job:'기자',tint:true,pose:(i+r)%3===0?'film':'typing',y:.5+r*.3,age:26+((i*5+r*3)%24),male:(i+r)%2===0,outfit:CL(RC[(i+r)%6])});if((i+r)%3===0){fl.push(glow(.5,.5,.5,0xffffff,x,2+r*.3,1.4+r*1.6,root));fl[fl.length-1].visible=false}}
     for(let i=0;i<4;i++){B(.5,.4,.3,0x15151a,-6+i*4,2.4,3.4,{ns:true});B(.2,.2,.3,0x555,-6+i*4,2.4,3.6,{ns:true})}
     const L=[0xfff0c0,0x8ab8ff].map((c,i)=>{const l=new THREE.PointLight(c,1.1,24);l.position.set(-4+i*8,6.4,-3);root.add(l);return l});
     o.tick=T=>{fl.forEach((f,i)=>f.visible=Math.sin(T*8+i*2.7)>.9);L.forEach((l,i)=>l.intensity=1+Math.abs(Math.sin(T*1.2+i))*.4)};
@@ -42,7 +42,7 @@
     const IV=[0x2a2a32,0x3a4a6a,0xe8a0b8,0x6a8aa8,0xc8b080];
     for(let r=0;r<3;r++)for(let i=0;i<8;i++)addNpc(o,-7+i*2,1+r*1.6,0,{pose:(i+r)%3?'clap':'idle',y:.5+r*.3,age:30+((i*7+r*3)%25),male:(i+r)%2===0,outfit:SUIT(IV[(i+r)%5],0x3a8ae8)});
     const DV=(c)=>({top:c,bottom:0x2a2a38,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null});
-    [[-4,-4],[-2.4,-6.2],[3.6,-4.4],[5,-6.2]].forEach(([x,z],i)=>addNpc(o,x,z,0,{pose:i%2?'wave':'idle',y:.43,age:26+i*2,male:i%2===0,outfit:DV([0x3a8ae8,0xff6a9a,0x3aaa6a,0xffd23f][i])}));
+    [[-4,-4],[-2.4,-6.2],[3.6,-4.4],[5,-6.2]].forEach(([x,z],i)=>addNpc(o,x,z,0,{job:'개발자',tint:true,pose:i%2?'wave':'idle',y:.43,age:26+i*2,male:i%2===0,outfit:DV([0x3a8ae8,0xff6a9a,0x3aaa6a,0xffd23f][i])}));
     const bars=[];for(let i=0;i<20;i++)bars.push(glow(.2,.2,.2,[0x4aff8a,0x4ab8ff,0xffd23f,0xff6a9a][i%4],-9.5+i,7.6,-7.2,root));
     const spots=[0x6ab8ff,0xff6aa8,0xfff0c0].map((c,i)=>{const l=new THREE.PointLight(c,1.2,26);l.position.set(-4+i*4,7,-3);root.add(l);return l});
     const conf=[];for(let i=0;i<50;i++)conf.push(glow(.12,.12,.02,[0x4ab8ff,0xff6a9a,0xffd23f,0xffffff][i%4],rand(-6,6),rand(1,8),rand(-8,4),root));

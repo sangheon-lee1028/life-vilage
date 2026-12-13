@@ -172,15 +172,15 @@ function run(root,ctx){return new Promise(resolve=>{
   const look=ctx.look||SS.look||null;
   const male=ctx.male!==undefined?ctx.male:(SS.male!==undefined?SS.male:true);
   function person(o){if(!W3.person)return null;try{return W3.person(o)}catch(e){return null}}
-  let me=person({male,age:Math.max(24,Math.min(36,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  let me=person({male,age:Math.max(24,Math.min(36,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'소방관',noProp:true,outfit:Object.assign({},SS.outfit||{})});
   if(!me){const g=new THREE.Group();BX(.7,1.1,.4,M(0x3a4a2a),0,1.3,0,g);BX(.55,.55,.55,M(0xffdcc0),0,2.1,0,g);me={g,body:new THREE.Group(),head:new THREE.Group(),legs:[],arms:[]};g.add(me.body)}
   const meRoot=new THREE.Group();scene.add(meRoot);meRoot.add(me.g);
   const hb=new THREE.Box3().setFromObject(me.g),PH=Math.max(1.6,hb.max.y-hb.min.y);
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};
   /* 방화 헬멧 · 산소통 · 호스 노즐 */
-  const helm=new THREE.Group();helm.position.set(0,PH*.93,0);me.g.add(helm);
+  const helm=new THREE.Group();helm.position.set(0,PH*.93,0);me.g.add(helm);helm.visible=!me.costume;
   {const hm=new THREE.Mesh(new THREE.SphereGeometry(PH*.17,10,6,0,6.283,0,1.7),M(0xe8c020));helm.add(hm);BX(PH*.38,.05,PH*.4,M(0xe8c020),0,-.02,PH*.04,helm);BX(PH*.12,.1,PH*.3,M(0xc02a20),0,PH*.14,0,helm)}
-  const tank=new THREE.Group();tank.position.set(0,PH*.6,-PH*.2);me.g.add(tank);
+  const tank=new THREE.Group();tank.position.set(0,PH*.6,-PH*.2);me.g.add(tank);tank.visible=!me.costume;
   {const t=new THREE.Mesh(new THREE.CylinderGeometry(PH*.09,PH*.09,PH*.4,10),M(0xd0d4d8));tank.add(t);BX(PH*.2,PH*.06,PH*.1,M(0x444),0,PH*.2,0,tank)}
   const nozzle=new THREE.Group();nozzle.position.set(.18,PH*.58,.35);me.g.add(nozzle);
   {const n=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,.8,8),M(0xc02a20));n.rotation.x=Math.PI/2;n.position.z=.35;nozzle.add(n);BX(.16,.16,.2,M(0x222),0,0,-.1,nozzle)}

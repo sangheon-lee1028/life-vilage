@@ -181,20 +181,23 @@ function run(root,ctx){return new Promise(resolve=>{
   const look=ctx.look||SS.look||null;
   const male=ctx.male!==undefined?ctx.male:(SS.male!==undefined?SS.male:true);
   function person(o){if(!W3.person)return null;try{return W3.person(o)}catch(e){return null}}
-  let me=person({male,age:Math.max(22,Math.min(34,SS.age||26)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  let me=person({male,age:Math.max(22,Math.min(34,SS.age||26)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'야구선수',noProp:true,outfit:Object.assign({},SS.outfit||{})});
   if(!me){const g=new THREE.Group();BX(.7,1.1,.4,M(0xf0f0f0),0,1.3,0,g);BX(.55,.55,.55,M(0xffdcc0),0,2.1,0,g);me={g,body:new THREE.Group(),head:new THREE.Group(),legs:[],arms:[]};g.add(me.body)}
   const meRoot=new THREE.Group();scene.add(meRoot);meRoot.add(me.g);
   const hb=new THREE.Box3().setFromObject(me.g),PH=Math.max(1.6,hb.max.y-hb.min.y),SC=PH/1.8;
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};
   {BX(PH*.36,PH*.31,PH*.22,M(0xf4f4f4),0,PH*.58,0,me.g);BX(PH*.37,PH*.08,PH*.23,M(0x1a2a6a),0,PH*.72,0,me.g);BX(PH*.37,PH*.14,PH*.23,M(0xf4f4f4),0,PH*.37,0,me.g);BX(PH*.14,PH*.1,.03,MB(0x1a2a6a),0,PH*.62,-PH*.115,me.g)
-   const cap=new THREE.Group();cap.position.set(0,PH*.93,0);me.g.add(cap);BX(PH*.3,PH*.1,PH*.3,M(0x1a2a6a),0,PH*.03,0,cap);BX(PH*.3,.04,PH*.2,M(0x1a2a6a),0,PH*.0,PH*.2,cap);BX(PH*.08,PH*.06,.03,MB(0xffd447),0,PH*.04,PH*.16,cap)}
+   const cap=new THREE.Group();cap.position.set(0,PH*.93,0);me.g.add(cap);cap.visible=!me.costume;BX(PH*.3,PH*.1,PH*.3,M(0x1a2a6a),0,PH*.03,0,cap);BX(PH*.3,.04,PH*.2,M(0x1a2a6a),0,PH*.0,PH*.2,cap);BX(PH*.08,PH*.06,.03,MB(0xffd447),0,PH*.04,PH*.16,cap)}
   const glove=new THREE.Group();{BX(.36,.4,.18,M(0x8a4a1a),0,0,0,glove);BX(.12,.34,.14,M(0x6a3410),-.06,.05,.12,glove);BX(.3,.08,.2,M(0xc8883a),0,.12,0,glove)}
-  if(me.arms&&me.arms[0]){glove.position.set(0,-PH*.5,PH*.07);me.arms[0].add(glove)}else{glove.position.set(.4,1.1,.2);me.g.add(glove)}
+  glove.visible=true;if(me.arms&&me.arms[0]){glove.position.set(0,-PH*.5,PH*.07);me.arms[0].add(glove)}else{glove.position.set(.4,1.1,.2);me.g.add(glove)}
   const shadow=(r)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(r,16),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.35,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.05;scene.add(m);return m};
   const meSh=shadow(.7);
   const meMark=new THREE.Mesh(new THREE.ConeGeometry(.45,.9,4),new THREE.MeshBasicMaterial({color:0xffe27a}));meMark.rotation.x=Math.PI;scene.add(meMark);
   const meRing=new THREE.Mesh(new THREE.RingGeometry(.95,1.15,32),new THREE.MeshBasicMaterial({color:0xffe27a,transparent:true,opacity:.9,side:THREE.DoubleSide,depthWrite:false}));meRing.rotation.x=-Math.PI/2;meRing.position.y=.1;scene.add(meRing);
-  function kitMan(shirt,pants,skin,hair,capc){const g=new THREE.Group(),legs=[],arms=[];
+  /* 🧥 다른 선수들도 같은 직업 옷 (색만 팀 색). 3D 캐릭터를 못 만들면 아래 네모 인형을 쓴다. */
+  function kitC(job,opt,skin,hair,sc){if(!W3.person)return null;let p=null;try{p=W3.person(Object.assign({male,age:26,skin,hair,costume:job,noProp:true},opt))}catch(e){p=null}if(!p||!p.costume)return null;
+    const hb=new THREE.Box3().setFromObject(p.g);p.g.scale.multiplyScalar(2.1/Math.max(1.2,hb.max.y-hb.min.y));const g=new THREE.Group();g.add(p.g);g.scale.setScalar((sc||1)*SC);return{g,legs:p.legs,arms:p.arms,body:p.body}}
+  function kitMan(shirt,pants,skin,hair,capc){if(capc!==0x111111){const c=kitC('야구선수',shirt===pants?{}:{swap:{[0x1c2c58]:capc},over:{top:shirt}},skin,hair);if(c)return c}const g=new THREE.Group(),legs=[],arms=[];
     for(const x of[-.15,.15]){const l=new THREE.Group();l.position.set(x,.92,0);g.add(l);BX(.2,.9,.24,M(pants),0,-.45,0,l);BX(.22,.14,.3,M(0x15151a),0,-.88,.03,l);legs.push(l)}
     const body=new THREE.Group();g.add(body);BX(.58,.64,.34,M(shirt),0,1.28,0,body);
     for(const x of[-.37,.37]){const a=new THREE.Group();a.position.set(x,1.52,0);g.add(a);BX(.15,.34,.17,M(shirt),0,-.14,0,a);BX(.13,.3,.15,M(skin),0,-.46,0,a);arms.push(a)}

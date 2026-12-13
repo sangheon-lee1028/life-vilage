@@ -15,7 +15,7 @@ function uniNpc(o,x,z,yaw,pose,opt){const m=Math.random()<.5;return addNpc(o,x,z
   const o=regScene('school_cafeteria',{root,cx,spots:{sit:{x:-1.4,y:0,z:2.8,yaw:Math.PI,h:.54},stand:{x:-4.8,y:0,z:-2.5,yaw:0}},cam:{pos:[13,8.4,10.4],look:[0,1.3,.4]},env:{hemi:.85,sun:.4},bg:0xf0ece0});
   const l=new THREE.PointLight(0xfff8e8,.7,32);l.position.set(0,4.4,1);root.add(l);
   addNpc(o,4,-4.9,0,{pose:'idle',age:48,male:false,outfit:{top:0xf6f6f6,bottom:0x4a4a56,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:0xf6f6f6}});
-  for(const [x,z,p] of[[-4.2,-.4,'sit'],[-2,-.4,'sit'],[2,-.4,'sit'],[4.4,1.9,'sit'],[-3.6,1.9,'sit'],[1,4.2,'sit'],[-3,4.2,'sit'],[3.8,4.2,'sit']])uniNpc(o,x,z,Math.PI,p,{y:.0});
+  for(const [x,z,p] of[[-4.2,.5,'sit'],[-2,.5,'sit'],[2,.5,'sit'],[4.4,2.8,'sit'],[-3.6,2.8,'sit'],[1,5.1,'sit'],[-3,5.1,'sit'],[3.8,5.1,'sit']])uniNpc(o,x,z,Math.PI,p,{y:-.08});
   uniNpc(o,-2.2,-2.6,0,'idle');uniNpc(o,.4,-2.6,0,'idle');
 })();
 /* ---- 강당: 입학식·졸업식 ---- */
@@ -31,7 +31,7 @@ function uniNpc(o,x,z,yaw,pose,opt){const m=Math.random()<.5;return addNpc(o,x,z
   const me=seats.find(s=>s.r===2&&s.c===-1);
   const o=regScene('school_hall',{root,cx,seats,spots:{sit:{x:me.x,y:0,z:me.z,yaw:Math.PI},stand:{x:me.x,y:0,z:me.z+1.4,yaw:Math.PI}},cam:{pos:[14,9,12.5],look:[0,1.8,-1]},env:{hemi:.8,sun:.4},bg:0xd8d0bc});
   const l=new THREE.PointLight(0xfff4e0,.7,40);l.position.set(0,6,0);root.add(l);o.me=me;
-  addNpc(o,0,-D/2+2.4+.35,0,{pose:'preach',y:.7,age:55,male:true,outfit:{top:0xf0f0f0,jacket:0x3a3a46,bottom:0x3a3a46,tie:0x2a5fa8,skirt:false,ribbon:null,shoe:0x222}});
+  addNpc(o,0,-D/2+2.4+.35,0,{job:'교사',pose:'preach',y:.7,age:55,male:true,outfit:{top:0xf0f0f0,jacket:0x3a3a46,bottom:0x3a3a46,tie:0x2a5fa8,skirt:false,ribbon:null,shoe:0x222}});
   for(const s of seats){if(s===me||Math.random()<.2)continue;uniNpc(o,s.x,s.z,Math.PI,'sit',{y:0})}
 })();
 /* ---- 옥상: 땡땡이 · 고백 · 노을 ---- */
@@ -61,8 +61,8 @@ function uniNpc(o,x,z,yaw,pose,opt){const m=Math.random()<.5;return addNpc(o,x,z
   const me=seats[4];
   const o=regScene('teacher_office',{root,cx,spots:{stand:{x:me.x,y:0,z:me.z-1.9,yaw:0},sit:null},cam:{pos:[11,7,9.2],look:[0,1.3,-.4]},env:{hemi:.85,sun:.4},bg:0xe8e4d6});
   const l=new THREE.PointLight(0xfff8f0,.7,28);l.position.set(0,4,0);root.add(l);
-  for(const [i,s] of seats.entries()){if(i===4)continue;addNpc(o,s.x,s.z,Math.PI,{pose:i%2?'game':'idle',age:40+i*3,male:i%2===0,outfit:{top:0xf6f6f6,jacket:i%2?0x4a5a7a:0x5a4a3a,bottom:0x3a3a46,tie:i%2?null:0x7a1f2b,skirt:false,ribbon:null,shoe:0x222}})}
-  addNpc(o,me.x,me.z,Math.PI,{pose:'game',age:42,male:false,outfit:{top:0xffffff,jacket:0x8a5a7a,bottom:0x3a3a46,tie:null,skirt:true,ribbon:null,shoe:0x222}});
+  for(const [i,s] of seats.entries()){if(i===4)continue;addNpc(o,s.x,s.z,Math.PI,{job:'교사',pose:i%2?'game':'idle',age:40+i*3,male:i%2===0,outfit:{top:0xf6f6f6,jacket:i%2?0x4a5a7a:0x5a4a3a,bottom:0x3a3a46,tie:i%2?null:0x7a1f2b,skirt:false,ribbon:null,shoe:0x222}})}
+  addNpc(o,me.x,me.z,Math.PI,{job:'교사',pose:'game',age:42,male:false,outfit:{top:0xffffff,jacket:0x8a5a7a,bottom:0x3a3a46,tie:null,skirt:true,ribbon:null,shoe:0x222}});
 })();
 /* ---- 시험장: 수능·모의고사·기말 ---- */
 (function(){
@@ -76,7 +76,7 @@ function uniNpc(o,x,z,yaw,pose,opt){const m=Math.random()<.5;return addNpc(o,x,z
   const o=regScene('school_exam',{root,cx,seats,spots:{sit:{x:me.x,y:0,z:me.z,yaw:Math.PI},stand:{x:0,y:0,z:4.5,yaw:Math.PI}},cam:{near:[10.5,6.6,7.4],pos:[12.5,8.4,10],look:[0,1.5,-.6]},env:{hemi:.8,sun:.3},bg:0xdfe4e6});o.me=me;
   const l=new THREE.PointLight(0xf4f8ff,.8,32);l.position.set(0,4.4,.5);root.add(l);
   for(const s of seats){if(s===me)continue;uniNpc(o,s.x,s.z,Math.PI,'study',{y:0})}
-  addNpc(o,-2.8,-4.6,0,{pose:'idle',age:45,male:true,outfit:{top:0xf6f6f6,jacket:0x4a4a56,bottom:0x3a3a46,tie:0x2a5fa8,skirt:false,ribbon:null,shoe:0x222}});
+  addNpc(o,-2.8,-4.6,0,{job:'교사',pose:'idle',age:45,male:true,outfit:{top:0xf6f6f6,jacket:0x4a4a56,bottom:0x3a3a46,tie:0x2a5fa8,skirt:false,ribbon:null,shoe:0x222}});
 })();
 /* ---- 과학실 ---- */
 (function(){

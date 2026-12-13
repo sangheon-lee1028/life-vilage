@@ -193,16 +193,16 @@ function run(root,ctx){return new Promise(resolve=>{
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};
   function fitPer(p,h){const hb=new THREE.Box3().setFromObject(p.g),H=Math.max(1.2,hb.max.y-hb.min.y);p.g.scale.multiplyScalar(h/H)}
   const mk=o=>{const p=person(o);if(p){fitPer(p,1.85);return p}return null};
-  let meP=person({male,age:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  let meP=person({male,age:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'엔지니어',noProp:true,outfit:Object.assign({},SS.outfit||{})});
   if(!meP){const g=new THREE.Group();BX(.5,.9,.34,M(0x2a3a5a),0,.9,0,g);BX(.36,.36,.36,M(0xffdcc0),0,1.55,0,g);meP={g}}else fitPer(meP,1.85);
   scene.add(meP.g);
-  function helmet(p,col){if(!p||!p.head)return;const m=M(col||0xffd21a);const d=new THREE.Mesh(new THREE.SphereGeometry(.44,16,10,0,TAU,0,1.6),m);d.position.y=.55;d.scale.y=.85;p.head.add(d);CY(.5,.5,.05,m,0,.55,.06,p.head,18);BX(.09,.1,.7,m,0,.93,0,p.head)}
+  function helmet(p,col){if(!p||!p.head||p.costume)return;const m=M(col||0xffd21a);const d=new THREE.Mesh(new THREE.SphereGeometry(.44,16,10,0,TAU,0,1.6),m);d.position.y=.55;d.scale.y=.85;p.head.add(d);CY(.5,.5,.05,m,0,.55,.06,p.head,18);BX(.09,.1,.7,m,0,.93,0,p.head)}
   helmet(meP,0xffffff);
   const shTex=canvasTex(64,64,(g,w,h)=>{const gr=g.createRadialGradient(32,32,2,32,32,30);gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
   const pShadow=new THREE.Mesh(new THREE.PlaneGeometry(1.3,1.3),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));pShadow.rotation.x=-Math.PI/2;scene.add(pShadow);
   const softT=canvasTex(64,64,(g,w,h)=>{const gr=g.createRadialGradient(32,32,1,32,32,31);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,255,255,.45)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
   const glow=(col,sc)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:softT,color:col,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.set(sc,sc,1);return s};
-  const WK=[];[[-9,-9.6,0xffd21a],[9.5,-9.6,0xffffff],[-13.6,9.8,0xffd21a]].forEach(([x,z,hc],i)=>{const p=mk({male:i!==1,age:30+i*8});if(!p)return;p.g.position.set(x,0,z);scene.add(p.g);helmet(p,hc);WK.push({p,ph:i})});
+  const WK=[];[[-9,-9.6,0xffd21a],[9.5,-9.6,0xffffff],[-13.6,9.8,0xffd21a]].forEach(([x,z,hc],i)=>{const p=mk({male:i!==1,age:30+i*8,costume:'엔지니어',noProp:true});if(!p)return;p.g.position.set(x,0,z);scene.add(p.g);helmet(p,hc);WK.push({p,ph:i})});
   const fx=[];const spk=(x,y,z,n,col,sp,g)=>{for(let i=0;i<n;i++){const m=new THREE.Mesh(UB,new THREE.MeshBasicMaterial({color:Array.isArray(col)?col[i%col.length]:col||0xffffff,transparent:true}));m.scale.setScalar(rnd(.08,.16));m.position.set(x,y,z);scene.add(m);fx.push({m,vx:rnd(-1,1)*(sp||3),vy:rnd(1,5),vz:rnd(-1,1)*(sp||3),life:rnd(.5,1.3),g:g==null?9:g})}};
   const fl=[];
   function floatT(txt,col,x,y,z,sz){sz=sz||2.4;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:canvasTex(256,64,(g,w,h)=>{g.font='900 40px "Do Hyeon","Noto Sans KR",sans-serif';g.textAlign='center';g.lineWidth=7;g.strokeStyle='#000';g.strokeText(txt,w/2,46);g.fillStyle=col;g.fillText(txt,w/2,46)}),transparent:true,depthTest:false}));s.scale.set(sz,.25*sz,1);s.position.set(x,y,z);s.renderOrder=11;scene.add(s);fl.push({s,life:1.1})}

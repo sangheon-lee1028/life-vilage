@@ -30,7 +30,7 @@
     B(4,2.2,3.2,0xe8603a,12,1.1,-1);B(4.1,.2,3.3,0xffffff,12,2.3,-1,{ns:true});G(.9,1.4,.05,0xffd88a,12,1,.64,root);const tl=new THREE.PointLight(0xffb86a,.9,9);tl.position.set(12,1.8,1.4);root.add(tl);
     const sm=grp(root,17,0,4),smb=Bx(sm);smb(2.6,.8,1.1,0xc82a2a,0,.6,0);smb(1,.5,1,0x14141a,-.5,1.1,0);smb(.2,.2,1.4,0x2a2a30,.9,1,0);smb(2.4,.12,.5,0x2a2a30,0,.18,.7,{ns:true});smb(2.4,.12,.5,0x2a2a30,0,.18,-.7,{ns:true});
     const o=regScene('polar_aurora',{root,cx,spots:{stand:{x:2.4,y:0,z:5.4,yaw:PI*.95}},cam:{pos:[3,2.4,15],look:[0,11,-30]},env:{hemi:.85,sun:.15},bg:0x02040c});
-    [[-2.4,6.4,PI*.95,'wave',0xe8403a],[6,6,PI*1.05,'idle',0xe8a82a],[9,4.4,PI*1.1,'wave',0x3a8ae8],[-5.4,3.4,PI*.9,'idle',0xe8403a],[0,8,PI,'wave',0x3aa86a]].forEach(([x,z,yw,po,c],i)=>addNpc(o,x,z,yw,{pose:po,y:0,age:30+i*5,male:i%2===0,outfit:PARKA(c)}));
+    [[-2.4,6.4,PI*.95,'wave',0xe8403a],[6,6,PI*1.05,'idle',0xe8a82a],[9,4.4,PI*1.1,'wave',0x3a8ae8],[-5.4,3.4,PI*.9,'idle',0xe8403a],[0,8,PI,'wave',0x3aa86a]].forEach(([x,z,yw,po,c],i)=>addNpc(o,x,z,yw,{job:'극지 연구원',tint:true,pose:po,y:0,age:30+i*5,male:i%2===0,outfit:PARKA(c)}));
     const sn=[];for(let i=0;i<70;i++)sn.push(G(.07,.07,.07,0xdfeaff,-16+Math.random()*34,Math.random()*12,-6+Math.random()*20,root));
     let nr=0;
     ticks.push((T,pose,me)=>{st.t=T;if(T>=nr){ait.run();nr=T+.07}tel.rotation.y=Math.sin(T*.2)*.4;beam.material.opacity=.5+Math.sin(T*6)*.2;lg.intensity=.9+Math.sin(T*6)*.3;tl.intensity=.7+Math.sin(T*9)*.15;
@@ -56,7 +56,7 @@
     B(5,2.6,3.6,0xe8a82a,-12,1.3,-4);B(5.1,.2,3.7,0xffffff,-12,2.7,-4,{ns:true});B(4,2.2,3,0xe86a3a,13,1.1,-5);B(4.1,.2,3.1,0xffffff,13,2.3,-5,{ns:true});
     for(let i=0;i<4;i++){B(.1,3.2,.1,0xcfcfd8,-15+i*10,1.6,8,{ns:true});B(1,.7,.05,[0xc82a2a,0x2a4a9a,0xf4f4f6,0x2a8a4a][i],-14.5+i*10,2.9,8,{ns:true})}
     const o=regScene('polar_subglacial',{root,cx,spots:{stand:{x:4.4,y:0,z:4.6,yaw:PI*1.05}},cam:{pos:[9,5.6,18],look:[0,5.6,-2]},env:{hemi:1.1,sun:1},bg:0xa8d0f0});
-    [[-3.4,4.2,-.3,'wave',0xe86a1a],[-6,5.6,.2,'wave',0xe8403a],[7.4,5,PI*1.1,'wave',0xe8a82a],[9.6,3.2,PI*1.2,'idle',0x3a8ae8],[1,7,0,'wave',0x3aa86a],[-1.4,3.6,.1,'idle',0xe86a1a]].forEach(([x,z,yw,po,c],i)=>addNpc(o,x,z,yw,{pose:po,y:0,age:30+i*5,male:i%2===0,outfit:PARKA(c)}));
+    [[-3.4,4.2,-.3,'wave',0xe86a1a],[-6,5.6,.2,'wave',0xe8403a],[7.4,5,PI*1.1,'wave',0xe8a82a],[9.6,3.2,PI*1.2,'idle',0x3a8ae8],[1,7,0,'wave',0x3aa86a],[-1.4,3.6,.1,'idle',0xe86a1a]].forEach(([x,z,yw,po,c],i)=>addNpc(o,x,z,yw,{job:'극지 연구원',tint:true,pose:po,y:0,age:30+i*5,male:i%2===0,outfit:PARKA(c)}));
     const cf=[];for(let i=0;i<50;i++)cf.push(G(.14,.14,.02,[0xffd23f,0xe8403a,0x3a6ae8,0xffffff,0x6aff8a][i%5],0,0,0,root));
     ticks.push((T,pose,me)=>{pipe.position.y=6.6+Math.sin(T*.8)*.3;const pu=.75+Math.sin(T*3)*.2;gey.scale.set(1+Math.sin(T*5)*.12,pu,1+Math.sin(T*5)*.12);gl.intensity=1.6+Math.sin(T*6)*.6;
       drops.forEach((d,i)=>{const u=(T*.7+i*.043)%1,a=i*2.4;d.position.set(Math.cos(a)*u*3.2,1+Math.sin(u*PI)*8+u*2,Math.sin(a)*u*3.2);d.scale.setScalar(1-u*.5)});
@@ -75,7 +75,7 @@
     const rov=grp(root,5,3.4,3),rb=Bx(rov);rb(2.4,1,1.6,0xf4c02a,0,0,0);rb(2.6,.2,1.8,0x14141a,0,.6,0);rb(.5,.5,.5,0xe8403a,-.8,.9,0);G(.5,.5,.5,0xfff4c0,1.3,-.1,.5,rov);G(.5,.5,.5,0xfff4c0,1.3,-.1,-.5,rov);const rcone=new THREE.Mesh(new THREE.ConeGeometry(1.8,8,16,1,true),MB(0xe8f4ff,.16));rcone.material.side=THREE.DoubleSide;rcone.rotation.z=-PI/2;rcone.position.set(5.4,-.1,0);rov.add(rcone);
     const ra=grp(rov,1.2,-.6,0),rab=Bx(ra);rab(1.2,.15,.15,0x8a929e,.6,0,0);G(.06,16,.06,0xcfcfd8,-1,8.6,0,rov);
     const o=regScene('ocean_vent',{root,cx,spots:{stand:{x:1.2,y:2.8,z:5.6,yaw:PI*1.05}},cam:{pos:[9,5.6,21],look:[0,3.2,-4]},env:{hemi:.6,sun:.1},bg:0x010610});
-    [[-3,2.4,2,.6,'film',0xf4c02a],[3,3.4,.8,-.7,'idle',0xe8403a],[-6.4,2,1,.4,'wave',0x3a8ae8]].forEach(([x,y,z,yw,po,c],i)=>addNpc(o,x,z,yw,{pose:po,y:y,age:32+i*5,male:i%2===0,outfit:DIVE(c)}));
+    [[-3,2.4,2,.6,'film',0xf4c02a],[3,3.4,.8,-.7,'idle',0xe8403a],[-6.4,2,1,.4,'wave',0x3a8ae8]].forEach(([x,y,z,yw,po,c],i)=>addNpc(o,x,z,yw,{job:'해양 탐사원',tint:true,pose:po,y:y,age:32+i*5,male:i%2===0,outfit:DIVE(c)}));
     const dvp=o.npcs.slice(-3).map((n,i)=>[n.p,[2.4,3.4,2][i],i]);
     canvasPlane(8,.9,800,90,(c,w,h)=>{c.fillStyle='rgba(8,20,40,.85)';c.fillRect(0,0,w,h);c.strokeStyle='#ff9a4a';c.lineWidth=3;c.strokeRect(3,3,w-6,h-6);c.fillStyle='#fff0e0';c.font="bold 34px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('수심 2,600 m · 분출수 350℃',w/2,h/2+2)},root,0,9.6,-6);
     const plk=[];for(let i=0;i<120;i++)plk.push(G(.06,.06,.06,[0xff9a4a,0xffffff,0x6ab0ff][i%3],-14+(i*37)%28,(i*13)%10,-12+(i*7)%22,root));
@@ -100,7 +100,7 @@
     for(const z of[-.7,.7]){G(.4,.4,.4,0xffffff,-1.3,-.5,z,sub);const c=new THREE.Mesh(new THREE.ConeGeometry(2.4,11,18,1,true),MB(0xe8f4ff,.17));c.material.side=THREE.DoubleSide;c.rotation.z=PI/2;c.position.set(-6.8,-.4,z);sub.add(c)}
     const slt=new THREE.PointLight(0xe8f4ff,1.6,28);slt.position.set(-2,6.4,2);root.add(slt);const slt2=new THREE.PointLight(0xff5a4a,.9,20);slt2.position.set(-4,8,-10);root.add(slt2);
     const o=regScene('ocean_squid',{root,cx,spots:{stand:{x:6,y:6.4,z:4,yaw:-PI*.5}},cam:{pos:[17,9.5,25],look:[-3,7.6,-8]},env:{hemi:.45,sun:.08},bg:0x01050e});
-    [[10,8.4,.4,-PI*.55,'film',0xf4c02a],[-6,10,6,-PI*.4,'idle',0xe8403a],[2,4.6,8,-PI*.5,'wave',0x3a8ae8]].forEach(([x,y,z,yw,po,c],i)=>addNpc(o,x,z,yw,{pose:po,y:y,age:32+i*5,male:i%2===0,outfit:DIVE(c)}));
+    [[10,8.4,.4,-PI*.55,'film',0xf4c02a],[-6,10,6,-PI*.4,'idle',0xe8403a],[2,4.6,8,-PI*.5,'wave',0x3a8ae8]].forEach(([x,y,z,yw,po,c],i)=>addNpc(o,x,z,yw,{job:'해양 탐사원',tint:true,pose:po,y:y,age:32+i*5,male:i%2===0,outfit:DIVE(c)}));
     const dvp=o.npcs.slice(-3).map((n,i)=>[n.p,[8.4,10,4.6][i],i]);
     canvasPlane(8,.9,800,90,(c,w,h)=>{c.fillStyle='rgba(8,20,40,.85)';c.fillRect(0,0,w,h);c.strokeStyle='#ff6a5a';c.lineWidth=3;c.strokeRect(3,3,w-6,h-6);c.fillStyle='#ffeeee';c.font="bold 32px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('수심 980 m · 대왕오징어 촬영 성공',w/2,h/2+2)},root,-3,15,-8);
     const flash=new THREE.PointLight(0xffffff,0,34);flash.position.set(8,8,2);root.add(flash);

@@ -50,7 +50,7 @@
     const pend=new THREE.Group();pend.position.set(0,5.4,-8.4);k.root.add(pend);Bx(pend)(.12,4,.12,0xc8a050,0,-2,0,{ns:true});const bob=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,.2,24),new THREE.MeshLambertMaterial({color:0xd8b048,emissive:0x4a3000}));bob.rotation.x=PI/2;bob.position.y=-4.2;pend.add(bob);
     /* 톱니 사이 그네 (공중그네) 3개 + 곡예사 */
     const sw=[];for(let i=0;i<3;i++){const g=new THREE.Group();g.position.set(-6+i*6,16,-4);k.root.add(g);for(const dx of[-.5,.5])Bx(g)(.03,6,.03,0xd8c8a0,dx,-3,0,{ns:true});Bx(g)(1.2,.1,.2,0xc8283a,0,-6,0);
-      const p=addNpc(k.o,0,0,0,{pose:'wave',age:24+i*3,male:i!==1,outfit:ACRO([0xc8283a,0xd8b048,0x3a6ae8][i])});sw.push({g,p,ph:i*1.3})}
+      const p=addNpc(k.o,0,0,0,{job:'곡예사',tint:true,pose:'wave',age:24+i*3,male:i!==1,outfit:ACRO([0xc8283a,0xd8b048,0x3a6ae8][i])});sw.push({g,p,ph:i*1.3})}
     /* 바닥 무대 · 증기 · 전구 줄 · 관객 */
     B(18,1.2,6,0x3a2a1a,0,.6,-2);G(k,18,.06,.1,0xffd88a,0,1.22,1);
     const steam=[];for(let i=0;i<14;i++)steam.push({m:SPH(k,.6,0xf4e8c8,0,0,0,0x4a3a20,.35),ph:i/14,x:[-9,9][i%2]});

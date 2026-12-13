@@ -64,7 +64,7 @@
     /* 천장 돔 조명, 경광등 */
     for(const x of[-5,0,5])for(const z of[-3,1]){B(.03,1.0,.03,0x2a2a30,x,4.6,z,{ns:true});M(new THREE.ConeGeometry(.6,.4,18),0xdfe6ec,x,3.9,z);M(sph(.14),0xfff4d0,x,3.72,z,0xfff0b0)}
     const lamp=glow(.3,.3,.3,0xff3a2a,7.4,3.2,-5.0,root);
-    addNpc(o,2.2,-.8,PI,{pose:'idle',age:30,male:true,outfit:OUT(0x3a6ab0,0x2a2a38,0xffd228,0xffd228)});addNpc(o,-1.5,1.0,PI*.7,{pose:'idle',age:27,male:false,outfit:OUT(0xe8e8ec,0x2a2a38,0xffd228,0xffd228)});
+    addNpc(o,2.2,-.8,PI,{job:'엔지니어',pose:'idle',age:30,male:true,outfit:OUT(0x3a6ab0,0x2a2a38,0xffd228,0xffd228)});addNpc(o,-1.5,1.0,PI*.7,{job:'엔지니어',pose:'idle',age:27,male:false,outfit:OUT(0xe8e8ec,0x2a2a38,0xffd228,0xffd228)});
     plant(7.4,4.7,.8);
     o.tick=(T)=>{bodies.forEach(b=>{b.g.position.x=((T*.8+b.i*3+b.off)%15)-7.5});arms.forEach((a,i)=>{a.up.rotation.y=Math.sin(T*.9+i*1.3)*.8;a.fo.rotation.x=.4+Math.sin(T*1.6+i)*.4;a.g.rotation.y=Math.sin(T*.5+i)*.3});sparks.forEach((s,i)=>{const on=Math.sin(T*18+i*3)>-.1;s.m.visible=on;const p=new THREE.Vector3(0,-.3,1.5);s.fo.localToWorld(p);root.worldToLocal(p);s.m.position.copy(p).add(new THREE.Vector3((Math.random()-.5)*.25,(Math.random()-.5)*.2,(Math.random()-.5)*.25))});crane.position.x=Math.sin(T*.3)*5;lamp.visible=Math.sin(T*5)>-.2};
   })();
@@ -116,7 +116,7 @@
     for(const x of[-3,2.6])for(const z of[-1,2])glow(2.6,.08,.5,0xfafcff,x,4.45,z,root);
     const lamp=glow(.28,.28,.28,0xffa02a,3.4,3.6,-.4,root);
     plant(-6.5,-3.9,1.0);
-    addNpc(o,2.8,-.2,PI*.6,{pose:'idle',age:30,male:true,outfit:OUT(0xffffff,0x2a2a38,0xffffff)});addNpc(o,-3.2,-.4,PI*1.2,{pose:'idle',age:26,male:false,outfit:OUT(0xe8eef4,0x2a2a38,0x3a8ae8)});
+    addNpc(o,2.8,-.2,PI*.6,{job:'엔지니어',pose:'idle',age:30,male:true,outfit:OUT(0xffffff,0x2a2a38,0xffffff)});addNpc(o,-3.2,-.4,PI*1.2,{job:'엔지니어',pose:'idle',age:26,male:false,outfit:OUT(0xe8eef4,0x2a2a38,0x3a8ae8)});
     o.tick=(T)=>{wheel.rotation.x=T*5;ru.rotation.y=Math.sin(T*.8)*1.0;rf.rotation.x=.5+Math.sin(T*1.4)*.5;ph.position.x=-2.9+Math.sin(T*1.8)*.3;ph.position.z=-3.3+Math.cos(T*1.3)*.25;lamp.visible=Math.sin(T*4)>-.1};
   })();
 

@@ -12,7 +12,7 @@
     const mons=[];
     for(let r=0;r<3;r++)for(let i=0;i<5;i++){const x=-6+i*3,z=-3+r*2.6;B(2.4,.9,1,0x2a3042,x,.45,z);B(2.2,.06,.9,0x3a4258,x,.92,z,{ns:true});B(1.2,.7,.08,0x0a0e18,x,1.5,z-.3,{ns:true});mons.push(glow(1.05,.55,.02,[0x4aff8a,0x4ab8ff,0xffd23f][(i+r)%3],x,1.52,z-.25,root))}
     const L=new THREE.PointLight(0x7bdcff,.8,26);L.position.set(0,5,-1);root.add(L);
-    for(let r=0;r<3;r++)for(let i=0;i<5;i++){if(r===2&&i===2)continue;addNpc(o,-6+i*3,-2.1+r*2.6,Math.PI,{pose:'typing',y:undefined,age:28+i*3,male:(i+r)%2===0,outfit:OUT([0xf4f4f6,0x6ab8e8,0xe8e0d0][(i+r)%3],0x2a2a38)})}
+    for(let r=0;r<3;r++)for(let i=0;i<5;i++){if(r===2&&i===2)continue;addNpc(o,-6+i*3,-2.1+r*2.6,Math.PI,{job:'NASA 연구원',tint:true,pose:'typing',y:undefined,age:28+i*3,male:(i+r)%2===0,outfit:OUT([0xf4f4f6,0x6ab8e8,0xe8e0d0][(i+r)%3],0x2a2a38)})}
     o.tick=T=>{mons.forEach((m,i)=>setC(m,Math.sin(T*2+i*1.7)>-.5?[0x4aff8a,0x4ab8ff,0xffd23f][i%3]:0x1a3a4a))};
   })();
   /* 🚀 발사대 */
@@ -33,7 +33,7 @@
     const clock=canvasPlane(2.4,.9,240,90,(c,w,h)=>{c.fillStyle='#050a10';c.fillRect(0,0,w,h);c.fillStyle='#ff4a4a';c.font="bold 54px monospace";c.textAlign='center';c.textBaseline='middle';c.fillText('T-00:10',w/2,h/2)},root,-5,2.4,3);
     B(.2,2,.2,0x888,-5,1,3,{ns:true});
     const o=regScene('launch_pad',{root,cx,spots:{stand:{x:-2.4,y:0,z:5,yaw:Math.PI},sit:{x:-2.4,y:0,z:5,yaw:Math.PI}},cam:{pos:[8,4.6,14],look:[0,4,-2]},env:{hemi:.75,sun:.5},bg:0xf0a870});
-    for(const [x,z] of[[2,5.4],[-5,5],[5.4,3.6],[-6,6.4]])addNpc(o,x,z,Math.PI+.3,{pose:'wave',age:30,male:(x>0),outfit:OUT(0xffffff,0x2a2a38,0xffffff)});
+    for(const [x,z] of[[2,5.4],[-5,5],[5.4,3.6],[-6,6.4]])addNpc(o,x,z,Math.PI+.3,{job:'NASA 연구원',pose:'wave',age:30,male:(x>0),outfit:OUT(0xffffff,0x2a2a38,0xffffff)});
     addNpc(o,-1.2,5.4,Math.PI,{pose:'idle',age:42,male:true,outfit:SUIT(0xff8a3a)});
     o.tick=T=>{const k=(T%6);fl.visible=k>3.2;if(fl.visible){const q=(k-3.2)/2.8;fl.scale.set(1+q*.6,1+q*2,1+q*.6);fl.position.y=.4-q*.2}steamF(T);rk.position.y=k>3.2?(k-3.2)*.08:0};
   })();

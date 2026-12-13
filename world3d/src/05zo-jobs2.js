@@ -6,7 +6,7 @@ const WHITEC=(c)=>({top:c||0xf6f6f6,bottom:0x2a2a38,jacket:null,tie:null,skirt:f
   B(.3,2.6,.3,0xcfcfd4,7.2,1.3,-.4,{ns:true});for(let i=0;i<4;i++)B(.5,.6,.2,0xe8b020,-7,1.2+i*.7,-4.6+i*.0,{ns:true});   // 방화복 걸이
   B(5,3.4,.3,0x9a9aa2,-5,1.7,-4.8);signT(root,'119 안전센터',-5,4,-4.7,5.4,'#d8362a','#fff',0);
   o.tick=T=>truck.userData.flash(T);
-  addNpc(o,-1.8,2,-.5,{pose:'idle',age:36,male:true,outfit:{top:0xe8b020,bottom:0x3a3a42,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:0xe8b020}});
+  addNpc(o,-1.8,2,-.5,{job:'소방관',pose:'idle',age:36,male:true,outfit:{top:0xe8b020,bottom:0x3a3a42,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:0xe8b020}});
 })();
 (function(){   // 👨‍🍳 주방
   const {root,B,o}=homeScene('work_kitchen',13,9,4.4,0xd8d8dc,0xf4f4f6,0x8a8a92,'tile',null,{stand:{x:0,y:0,z:1.2,yaw:Math.PI},sit:{x:0,y:0,z:1.2,yaw:Math.PI}},{pos:[8,6.2,7.6],look:[0,1.3,-.8]},{hemi:.85,sun:.4},0xe0e0e4);
@@ -17,14 +17,14 @@ const WHITEC=(c)=>({top:c||0xf6f6f6,bottom:0x2a2a38,jacket:null,tie:null,skirt:f
   B(.7,.3,.7,0xe8e0c8,0,1.2,-.6,{ns:true});B(.5,.1,.5,0xcc4a4a,0,1.4,-.6,{ns:true});
   o.tick=T=>st.forEach(f=>f(T));
   const CH_=(c)=>({top:0xffffff,bottom:0x2a2a32,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:0xffffff});
-  addNpc(o,-2.4,-.4,Math.PI,{pose:'idle',age:40,male:true,outfit:CH_()});addNpc(o,2.8,-.6,Math.PI,{pose:'wave',age:28,male:false,outfit:CH_()});
+  addNpc(o,-2.4,-.4,Math.PI,{job:'요리',pose:'idle',age:40,male:true,outfit:CH_()});addNpc(o,2.8,-.6,Math.PI,{job:'요리',pose:'wave',age:28,male:false,outfit:CH_()});
 })();
 (function(){   // 💇 미용실
   const {root,B,o}=homeScene('work_salon',13,9,4,0xe8dcd0,0xf8f0ec,0xd0b8a8,'wood',null,{stand:{x:1,y:0,z:.2,yaw:Math.PI},sit:{x:1,y:0,z:.2,yaw:Math.PI}},{pos:[8,5.4,7],look:[0,1.3,-.8]},{hemi:.9,sun:.5},0xf0e4dc);
   for(const x of[-3.4,-.4,2.6]){B(2,2.2,.12,0x7ab0cc,x,2.4,-4.4,{ns:true});glow(1.8,2,.04,0xe8f4ff,x,2.4,-4.34,root);B(1.2,.7,.5,0xf4f0e8,x,.6,-3.6);B(.8,.8,.8,0x2a2a30,x,.4,-2.4);B(.8,.7,.12,0x2a2a30,x,1.1,-2.0);B(.14,.14,.14,0xe8e8e8,x+.5,1.3,-3.6,{ns:true})}
   B(2.4,.5,.9,0xcfc0b0,-5.2,.25,1.6);B(.8,.8,.8,0xd4c4b4,-5.2,.9,1.6,{ns:true});
   for(let i=0;i<4;i++)B(.2,.6,.2,[0xff6a8a,0x4aa8ff,0xffd23f,0x9be07a][i],4.8+i*.3,1.4,-1.4,{ns:true});B(1.2,1,.6,0xe8e0d8,5.2,.5,-1.4);
-  addNpc(o,-.4,-1.2,0,{pose:'sit',age:44,male:false,outfit:CASUAL(0xf0a8c0,0x6a5a7a)});addNpc(o,-.4,-.4,Math.PI,{pose:'idle',age:30,male:true,outfit:{top:0x15151c,bottom:0x15151c,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x111}});
+  addNpc(o,-.4,-1.2,0,{pose:'sit',age:44,male:false,outfit:CASUAL(0xf0a8c0,0x6a5a7a)});addNpc(o,-.4,-.4,Math.PI,{job:'미용사',pose:'idle',age:30,male:true,outfit:{top:0x15151c,bottom:0x15151c,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x111}});
 })();
 (function(){   // 🌾 농장 · 비닐하우스
   const {root,cx}=newRoot(),B=Bx(root);

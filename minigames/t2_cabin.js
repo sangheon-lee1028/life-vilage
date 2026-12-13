@@ -199,7 +199,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};
   function fitPer(p,h){const hb=new THREE.Box3().setFromObject(p.g),H=Math.max(1.2,hb.max.y-hb.min.y);p.g.scale.multiplyScalar(h/H)}
   const unif={top:0xffffff,jacket:0x1f3a6a,bottom:0x1f3a6a,shoe:0x1a1a22,tie:0xd84a4a};
-  let meP=person({male,age:Math.max(24,Math.min(44,SS.age||28)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{},unif)});
+  let meP=person({male,age:Math.max(24,Math.min(44,SS.age||28)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'승무원',noProp:true,outfit:Object.assign({},SS.outfit||{},unif)});
   if(!meP){const g=new THREE.Group();BX(.5,.9,.34,M(0x1f3a6a),0,.9,0,g);BX(.36,.36,.36,M(0xffdcc0),0,1.55,0,g);meP={g}}else fitPer(meP,1.78);
   const tG=new THREE.Group();scene.add(tG);tG.add(meP.g);const tShadow=mkShadow(.6);
   const POOL=[];for(let i=0;i<5;i++){const p=person({male:i%2===0,age:30+i*7,skin:[0xf2c9a8,0xe6b48c,0xc99a72][i%3],hair:[0x1a1410,0x3a2414,0x8a8a90][i%3],outfit:{top:[0xd84a4a,0x4a8ad8,0xe0c040,0x6ab07a,0xb06ad8][i],jacket:null,bottom:0x3a3a4a,shoe:0x222222,skirt:i%2===1}});if(p){fitPer(p,1.75);p.g.visible=false;scene.add(p.g);POOL.push({p,busy:false})}}

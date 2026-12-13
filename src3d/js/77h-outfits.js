@@ -127,10 +127,11 @@ function outfitKeyFor(scene,sc){
     const key=OUTFIT_OF_TITLE[title]||(J.tier&&/기업|공기업|공공|은행|사무|정규|계약/.test(J.tier)?'suit':null);
     const ev=outfitEvOf(sc);
     const work=outfitWorkSet(title).has(scene)||sc==='work'||/^(rt\d|case_|jx_|job_)/.test(sc||'')||(ev&&((JSTORY[title]||[]).some(q=>q.id===ev)||/^(rt\d|case_)/.test(ev)));
+    if(work&&typeof costumeName==='function'&&costumeName(title))return 'c:'+costumeName(title);   // 직업 전용 옷
     if(work)return key?'j:'+key:'suit';
     return 'casual';                                                              // 쉬는 장면은 평상복
   }catch(e){return S&&S.stage==='job'?'suit':''}
 }
 /* 3D 쪽(06-stage outfitOf)이 쓰는 옷 꺼내기 */
-function outfitByKey(k,male){const o=OUTFIT_SET[k];if(!o)return null;const {f,...base}=o;return male||!f?base:Object.assign({},base,f)}
+function outfitByKey(k,male){if(k.slice(0,2)==='c:')return window.costumeOutfit?costumeOutfit(k.slice(2),male):null;const o=OUTFIT_SET[k];if(!o)return null;const {f,...base}=o;return male||!f?base:Object.assign({},base,f)}
 window.outfitKeyFor=outfitKeyFor;window.outfitByKey=outfitByKey;

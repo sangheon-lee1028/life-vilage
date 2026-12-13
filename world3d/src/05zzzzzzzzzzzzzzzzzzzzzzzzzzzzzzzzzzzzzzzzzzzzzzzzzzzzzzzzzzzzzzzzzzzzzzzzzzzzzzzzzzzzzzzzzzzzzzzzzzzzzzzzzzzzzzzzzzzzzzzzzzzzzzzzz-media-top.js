@@ -109,7 +109,7 @@
     const win=G(k,2.6,2.2,.1,0xffd070,10,12,-8.9);const sil=bx(k.root,.5,1.6,.1,0x14141a,10,12,-8.8);const sil2=bx(k.root,.5,1.5,.1,0x14141a,11,11.9,-8.8);
     /* 잠복 차량 : 문을 연 승합차 + 안쪽 기자와 장비 */
     const van=new THREE.Group();van.position.set(-6,0,6);k.root.add(van);bx(van,5,2.2,2.4,0x3a3e48,0,1.5,0);bx(van,1.8,1.2,2.2,0x8aa0c8,2.2,1.9,0);for(const x of[-1.6,1.6])for(const z of[-1.2,1.2])bx(van,.8,.8,.3,0x14141a,x,.4,z);G(k,.4,.4,.1,0xffe8a0,2.6,1.1,1.25);G(k,.4,.4,.1,0xffe8a0,2.6,1.1,-1.25);
-    const rep=addNpc(k.o,-6.5,6.3,PI*.2,{pose:'sit',y:.7,age:29,male:true,outfit:GKOUT(0x3a4a2a,0x2a2a32,{jacket:0x3a4a2a,cap:0x14141a})});
+    const rep=addNpc(k.o,-6.5,6.3,PI*.2,{job:'기자',pose:'sit',y:.7,age:29,male:true,outfit:GKOUT(0x3a4a2a,0x2a2a32,{jacket:0x3a4a2a,cap:0x14141a})});
     k.B(.1,1.2,.1,0x2a2a32,-4,.9,7.8,{ns:true});const lens=bx(k.root,.5,.5,1.8,0x14141a,-4,1.7,7.2);lens.rotation.y=-.5;const bm=GBEAM(k,2,2,0,0xff3030,12,.08);bm.material.opacity=.35;bm.rotation.z=PI/2;
     k.B(.5,.5,.5,0xf4f0e8,-7.4,.9,6.2,{ns:true});const steam=[];for(let i=0;i<8;i++)steam.push(SPH(k,.16,0xffffff,0,0,0,0xcccccc,.4));k.B(.8,.6,.6,0xe8803a,-7,.4,5.4,{ns:true});
     /* 수상한 인물 · 고양이 */

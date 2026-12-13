@@ -48,7 +48,7 @@
     const sl=[new THREE.PointLight(0xff4fa8,1.2,14),new THREE.PointLight(0x4fffd8,1,14)];sl[0].position.set(-3,4,-1);sl[1].position.set(3,4,1);sl.forEach(l=>root.add(l));
     B(.08,.4,.08,0x222,0,1.55,-.3,{ns:true});B(.2,.2,.2,0x888,0,1.8,-.3,{ns:true});
     /* 관객 원: 상대 래퍼 + 환호 */
-    addNpc(o,0,-2.0,0,{pose:'idle',age:25,male:true,outfit:OUT(0x2a2a2a,0x1a1a22)});
+    addNpc(o,0,-2.0,0,{job:'래퍼',tint:true,pose:'idle',age:25,male:true,outfit:OUT(0x2a2a2a,0x1a1a22)});
     crowd(o,18,-5.4,5.4,1.2,4.6,PI,9);
     o.tick=(T)=>{sl[0].intensity=.8+Math.abs(Math.sin(T*8))*1.6;sl[1].intensity=.6+Math.abs(Math.cos(T*8))*1.4};
   })();

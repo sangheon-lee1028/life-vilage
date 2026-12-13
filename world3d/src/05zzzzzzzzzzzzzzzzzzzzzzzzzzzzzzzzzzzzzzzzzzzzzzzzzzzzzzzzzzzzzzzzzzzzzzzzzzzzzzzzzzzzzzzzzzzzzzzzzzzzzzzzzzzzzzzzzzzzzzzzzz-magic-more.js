@@ -41,7 +41,7 @@
     B(14,.6,8,0x1e182a,0,.3,-3);G(k,14,.04,.1,0xb86aff,0,.62,1);
     const mirrors=[];for(let i=0;i<8;i++){const a=i/8*PI*2;const x=Math.cos(a)*4.6,z=-3+Math.sin(a)*2.6;const m=k.M(new THREE.BoxGeometry(1.4,4.6,.1),0xd8e0f0,x,2.9,z,0x3a3a5a);m.rotation.y=-a+PI/2;const s=G(k,.08,4.4,.12,0xffffff,x,2.9,z);s.rotation.y=-a+PI/2;mirrors.push({m,s,ph:i})}
     /* 분신들 (같은 옷의 마술사가 거울마다 비친다) */
-    const clones=[];for(let i=0;i<6;i++){const a=i/6*PI*2+PI/6;const p=addNpc(k.o,Math.cos(a)*3.2,-3+Math.sin(a)*1.8,-a+PI/2,{pose:'wave',y:.6,age:30,male:true,outfit:TUX()});clones.push({p,a})}
+    const clones=[];for(let i=0;i<6;i++){const a=i/6*PI*2+PI/6;const p=addNpc(k.o,Math.cos(a)*3.2,-3+Math.sin(a)*1.8,-a+PI/2,{job:'마술사',pose:'wave',y:.6,age:30,male:true,outfit:TUX()});clones.push({p,a})}
     /* 공중에 뜬 장미 · 보라 연기 · 비둘기 */
     const rose=new THREE.Group();k.root.add(rose);const bud=new THREE.Mesh(new THREE.SphereGeometry(.18,10,8),new THREE.MeshLambertMaterial({color:0xd8102a,emissive:0x400008}));bud.scale.y=1.3;rose.add(bud);const stem=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,.7,6),new THREE.MeshLambertMaterial({color:0x2a8a3a}));stem.position.y=-.4;rose.add(stem);
     const smoke=[];for(let i=0;i<16;i++)smoke.push({m:SPH(k,.8,0x8a5ad8,0,0,0,0x2a0a4a,.35),ph:i/16});

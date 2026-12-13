@@ -13,7 +13,7 @@
     B(1.6,.1,.8,0xe8eaee,-3.2,1.1,1.2);for(let i=0;i<6;i++)B(.5,.04,.06,0xc8ccd2,-3.7+i*.18,1.17,1.1,{ns:true});   // 기구 트레이
     B(3,2,.12,0xf0f4f4,0,2.6,-4.95);canvasPlane(2.6,.5,260,50,(c,w,h)=>{c.fillStyle='#f0f4f4';c.fillRect(0,0,w,h);c.fillStyle='#3a9a7a';c.font="bold 26px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('수술실 3',w/2,h/2)},root,0,3.4,-4.88);
     const L=new THREE.PointLight(0xfff8f0,1.1,22);L.position.set(0,4,-.6);root.add(L);
-    addNpc(o,-1.6,-.6,Math.PI/2,{pose:'stir',age:44,male:true,outfit:SCRUB()});addNpc(o,1.6,-.6,-Math.PI/2,{pose:'idle',age:38,male:false,outfit:SCRUB(0x3a6aa8)});addNpc(o,0,-2.8,0,{pose:'idle',age:31,male:false,outfit:SCRUB(0x4a9a8a)});addNpc(o,-3.2,.4,.6,{pose:'idle',age:28,male:false,outfit:SCRUB(0x8a6aaa)});
+    addNpc(o,-1.6,-.6,Math.PI/2,{job:'의사',pose:'stir',age:44,male:true,outfit:SCRUB()});addNpc(o,1.6,-.6,-Math.PI/2,{pose:'idle',age:38,male:false,outfit:SCRUB(0x3a6aa8)});addNpc(o,0,-2.8,0,{pose:'idle',age:31,male:false,outfit:SCRUB(0x4a9a8a)});addNpc(o,-3.2,.4,.6,{pose:'idle',age:28,male:false,outfit:SCRUB(0x8a6aaa)});
     o.tick=T=>{L.intensity=1.05+Math.sin(T*2)*.04};
   })();
   /* 🚑 응급실 */
@@ -28,10 +28,10 @@
     const r1=glow(.6,.16,.45,0xff2b2b,1.2,2.8,0,amb),b1=glow(.6,.16,.45,0x2b6aff,2.4,2.8,0,amb);
     const o=regScene('er_ward',{root,cx,spots:{stand:{x:-.2,y:0,z:-.4,yaw:Math.PI},sit:{x:-.2,y:0,z:-.4,yaw:Math.PI}},cam:{pos:[6.2,4.6,6.8],look:[0,1.2,-2.4]},env:{hemi:.9,sun:.3},bg:0xdde8f0});
     const L=new THREE.PointLight(0xfff8f0,1,24);L.position.set(0,3.8,-1);root.add(L);
-    addNpc(o,0,0,0,{path:[[-6,1.4],[6,1.4],[6,2.4],[-6,2.4]],sp:2.4,d:3,age:27,male:false,outfit:OUT(0xf4a8c0,0xf4a8c0)});
-    addNpc(o,2.4,-1.4,-.5,{pose:'idle',age:41,male:true,outfit:OUT(0xffffff,0x2a2a38,0xffffff)});addNpc(o,-3.8,-2.2,.4,{pose:'idle',age:30,male:false,outfit:OUT(0x6aaad8,0x6aaad8)});
+    addNpc(o,0,0,0,{job:'간호사',path:[[-6,1.4],[6,1.4],[6,2.4],[-6,2.4]],sp:2.4,d:3,age:27,male:false,outfit:OUT(0xf4a8c0,0xf4a8c0)});
+    addNpc(o,2.4,-1.4,-.5,{job:'의사',pose:'idle',age:41,male:true,outfit:OUT(0xffffff,0x2a2a38,0xffffff)});addNpc(o,-3.8,-2.2,.4,{job:'간호사',tint:true,pose:'idle',age:30,male:false,outfit:OUT(0x6aaad8,0x6aaad8)});
     addNpc(o,-5.4,-3.6,Math.PI/2,{pose:'sleep',y:1.0,age:60,male:true});
-    addNpc(o,5.4,-2.2,Math.PI,{pose:'typing',age:34,male:false,outfit:OUT(0xf4a8c0,0xf4a8c0)});
+    addNpc(o,5.4,-2.2,Math.PI,{job:'간호사',tint:true,pose:'typing',age:34,male:false,outfit:OUT(0xf4a8c0,0xf4a8c0)});
     o.tick=T=>{setC(r1,Math.sin(T*8)>0?0xff2b2b:0x551111);setC(b1,Math.sin(T*8)>0?0x112255:0x2b6aff)};
   })();
   /* 💇 헤어쇼 */

@@ -67,7 +67,7 @@
     for(let i=0;i<6;i++){B(.5,.3,.04,0xf4f4f4,-6+i*2.2,.3,-1+(i%3)*1.2,{ns:true});meshIn(root,cylOf(.22,.28,.4,10),0xc8784a,-5.6+i*2.2,.25,-.8+(i%3)*1.2,false)}
     const o=regScene('dig_site',{root,cx,spots:{stand:{x:1,y:0,z:6,yaw:Math.PI},sit:{x:1,y:0,z:6,yaw:Math.PI}},cam:{pos:[8,4.6,13],look:[0,2,-6]},env:{hemi:1.05,sun:1},bg:0xb0d8f0});
     const DG=(c)=>({top:c,bottom:0x6a5a3a,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x4a3a2a,cap:0xe8d8a8});
-    addNpc(o,-5,-1.6,Math.PI*.2,{pose:'paint',age:32,male:false,outfit:DG(0x6a8aa8)});addNpc(o,-1.4,.4,-Math.PI*.1,{pose:'paint',age:28,male:true,outfit:DG(0xc8b080)});addNpc(o,2.4,-2,Math.PI*.8,{pose:'read',age:45,male:true,outfit:DG(0xf4f0e8)});addNpc(o,9,3.4,Math.PI,{pose:'stir',age:24,male:true,outfit:DG(0x8a6aaa)});addNpc(o,4,5,Math.PI,{pose:'wave',age:36,male:false,outfit:DG(0xe8a0b8)});
+    addNpc(o,-5,-1.6,Math.PI*.2,{job:'고고학자',pose:'paint',age:32,male:false,outfit:DG(0x6a8aa8)});addNpc(o,-1.4,.4,-Math.PI*.1,{job:'고고학자',pose:'paint',age:28,male:true,outfit:DG(0xc8b080)});addNpc(o,2.4,-2,Math.PI*.8,{job:'고고학자',pose:'read',age:45,male:true,outfit:DG(0xf4f0e8)});addNpc(o,9,3.4,Math.PI,{job:'고고학자',pose:'stir',age:24,male:true,outfit:DG(0x8a6aaa)});addNpc(o,4,5,Math.PI,{job:'고고학자',pose:'wave',age:36,male:false,outfit:DG(0xe8a0b8)});
     const dust=steam(root,-1,.2,-1,6,0xe0c898,3,2.4,1.2);
     o.tick=T=>{dust(T)};
   })();
@@ -85,7 +85,7 @@
     B(2.4,1.2,.1,0x20242c,-6,2,-4.9,{ns:true});canvasPlane(2.2,1,220,100,(c,w,h)=>{c.fillStyle='#04101a';c.fillRect(0,0,w,h);c.strokeStyle='#e8c870';c.lineWidth=2;for(let i=0;i<5;i++)c.strokeRect(20+i*24,20+i*10,60,40);c.fillStyle='#7bdcff';c.font="13px monospace";c.fillText('RADIOCARBON 3,420 BP',10,92)},root,-6,2,-4.82);
     const L=new THREE.PointLight(0xfff0d0,.9,16);L.position.set(0,4,-1);root.add(L);
     const W=(c)=>({top:c,bottom:0x4a4a52,jacket:0xf4f4f4,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null});
-    addNpc(o,-2.8,-1.4,0,{pose:'paint',age:34,male:false,outfit:W(0xe8a0b8)});addNpc(o,0,-1.4,0,{pose:'typing',age:48,male:true,outfit:W(0x6a8aa8)});addNpc(o,4.3,1.4,Math.PI,{pose:'read',age:29,male:true,outfit:W(0xc8b080)});
+    addNpc(o,-2.8,-1.4,0,{job:'고고학자',pose:'paint',age:34,male:false,outfit:W(0xe8a0b8)});addNpc(o,0,-1.4,0,{job:'고고학자',pose:'typing',age:48,male:true,outfit:W(0x6a8aa8)});addNpc(o,4.3,1.4,Math.PI,{job:'고고학자',pose:'read',age:29,male:true,outfit:W(0xc8b080)});
     o.tick=T=>{L.intensity=.85+Math.sin(T*.7)*.05};
   })();
 })();

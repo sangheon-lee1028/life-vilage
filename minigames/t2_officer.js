@@ -267,11 +267,11 @@ function run(root,ctx){return new Promise(resolve=>{
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};
   function fitPer(p,h){const hb=new THREE.Box3().setFromObject(p.g),H=Math.max(1.2,hb.max.y-hb.min.y);p.g.scale.multiplyScalar(h/H)}
   const mk=o=>{const p=person(o);if(p){fitPer(p,1.85);return p}return null};
-  let meP=person({male,age:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  let meP=person({male,age:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'장교',noProp:true,outfit:Object.assign({},SS.outfit||{})});
   if(!meP){const g=new THREE.Group();BX(.5,.9,.34,M(0x2a3a5a),0,.9,0,g);BX(.36,.36,.36,M(0xffdcc0),0,1.55,0,g);meP={g}}else fitPer(meP,1.85);
   scene.add(meP.g);
-  {const cap=new THREE.Group();const c=new THREE.Mesh(new THREE.CylinderGeometry(.24,.22,.13,18),M(0x3a4a2e));cap.add(c);const br=BX(.34,.02,.14,M(0x15150f),0,-.06,.2,cap);br.rotation.x=.15;BX(.07,.07,.02,M(0xf0c040),0,.02,.23,cap);cap.position.set(0,1.62,0);meP.g.add(cap);meP.cap=cap}
-  const aide=(()=>{const p=mk({male:true,age:26});const g=new THREE.Group();if(p)g.add(p.g);g.position.set(2.2,0,.2);g.rotation.y=-Math.PI/2;room.add(g);return{p,g}})();
+  {const cap=new THREE.Group();const c=new THREE.Mesh(new THREE.CylinderGeometry(.24,.22,.13,18),M(0x3a4a2e));cap.add(c);const br=BX(.34,.02,.14,M(0x15150f),0,-.06,.2,cap);br.rotation.x=.15;BX(.07,.07,.02,M(0xf0c040),0,.02,.23,cap);cap.position.set(0,1.62,0);meP.g.add(cap);meP.cap=cap;cap.visible=!meP.costume}
+  const aide=(()=>{const p=mk({male:true,age:26,costume:'장교',noProp:true});const g=new THREE.Group();if(p)g.add(p.g);g.position.set(2.2,0,.2);g.rotation.y=-Math.PI/2;room.add(g);return{p,g}})();
   const shTex=canvasTex(64,64,(g,w,h)=>{const gr=g.createRadialGradient(32,32,2,32,32,30);gr.addColorStop(0,'rgba(0,0,0,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
   const pShadow=new THREE.Mesh(new THREE.PlaneGeometry(1.3,1.3),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));pShadow.rotation.x=-Math.PI/2;scene.add(pShadow);
   const carryMis=new THREE.Group();{const b=CY(.13,.13,1.4,M(0xd8d8c8),0,0,0,carryMis,10);b.rotation.z=Math.PI/2;const n=new THREE.Mesh(new THREE.ConeGeometry(.13,.36,10),M(0xc83a2a));n.rotation.z=-Math.PI/2;n.position.x=.88;carryMis.add(n)}carryMis.visible=false;scene.add(carryMis);

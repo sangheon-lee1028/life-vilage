@@ -106,7 +106,7 @@
     /* 헬기에서 밧줄 타고 내려오는 대원 2명 */
     const hg=grp(k.root,-9,10.5,-1),hb=Bx(hg);hb(4,1.6,1.8,0x1a1e22,0,0,0);hb(3.4,.4,.4,0x1a1e22,-3.4,.3,0);const rot=grp(hg,0,1,0);Bx(rot)(8,.06,.35,0x0a0a0a,0,0,0);Bx(rot)(.35,.06,8,0x0a0a0a,0,0,0);
     for(const dx of[-.6,.6])B(.04,10.5,.04,0x2a2a2a,-9+dx,5.25,-1,{ns:true});
-    const rope=[addNpc(k.o,-9.6,-1,PI,{pose:'idle',age:30,male:true,outfit:SNOW(),y:8}),addNpc(k.o,-8.4,-1,PI,{pose:'idle',age:27,male:true,outfit:SNOW(),y:4})];
+    const rope=[addNpc(k.o,-9.6,-1,PI,{job:'특수부대',pose:'idle',age:30,male:true,outfit:SNOW(),y:8}),addNpc(k.o,-8.4,-1,PI,{job:'특수부대',pose:'idle',age:27,male:true,outfit:SNOW(),y:4})];
     /* 정문 폭파 */
     BOOM(k,0,2,-9.6,5,0,1.6);SMOKE(k,[[0,3,-10],[-12,4.5,-18]],0x3a3e44,5);
     /* 눈 */

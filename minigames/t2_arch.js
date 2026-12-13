@@ -175,7 +175,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const look=ctx.look||SS.look||null;
   const male=ctx.male!==undefined?ctx.male:(SS.male!==undefined?SS.male:true);
   function mkMe(){
-    if(W3.person)return W3.person({male,age:Math.max(22,Math.min(26,SS.age||26)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+    if(W3.person)return W3.person({male,age:Math.max(22,Math.min(26,SS.age||26)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'고고학자',noProp:true,outfit:Object.assign({},SS.outfit||{})});
     return null}
   let me=mkMe();
   if(!me){ // 인생 마을 3D가 없을 때를 위한 아주 단순한 대역

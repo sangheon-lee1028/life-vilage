@@ -43,7 +43,7 @@
     k.npc(3.6,3,-PI*.6,'wave',false,26,GKOUT(0xf4f4f6,0x2a2a32,{}));k.B(1.4,1.8,.06,0xf4f4f6,3.2,1.2,3.4,{ns:true});
     k.B(9,1,1.6,0xf4e8e0,-9,.5,-6);k.B(9.2,.12,1.8,0xc8286a,-9,1.06,-6,{ns:true});k.sign('미스코리아 지역 예선 접수',-9,5,zb+.25,10,1.2,'#fff','#c8286a',34);
     for(let i=0;i<2;i++)addNpc(k.o,-11+i*4,-4.6,0,{pose:'typing',age:30+i,male:false,outfit:GKOUT(0xf4f4f6,0x2a2a38,{jacket:0xc8286a})});
-    const col=[0xe8c8d8,0xd8e8f4,0xf4e8c8,0xe8d8f4];for(let i=0;i<4;i++){k.B(.5,.5,.5,0x8a6a5a,9,.25,-6+i*1.6,{ns:true});addNpc(k.o,10.2,-6+i*1.6,-PI/2,{pose:'sit',age:20+i,male:false,outfit:GKOUT(col[i],0xf4f4f6,{skirt:true})});canvasPlane(.5,.3,50,30,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#c8286a';c.font='bold 22px sans-serif';c.textAlign='center';c.fillText(String(7+i*3),w/2,24)},k.root,10.15,1.2,-6+i*1.6,-PI/2)}
+    const col=[0xe8c8d8,0xd8e8f4,0xf4e8c8,0xe8d8f4];for(let i=0;i<4;i++){k.B(.5,.5,.5,0x8a6a5a,9,.25,-6+i*1.6,{ns:true});addNpc(k.o,10.2,-6+i*1.6,-PI/2,{job:'미스코리아',tint:true,pose:'sit',age:20+i,male:false,outfit:GKOUT(col[i],0xf4f4f6,{skirt:true})});canvasPlane(.5,.3,50,30,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#c8286a';c.font='bold 22px sans-serif';c.textAlign='center';c.fillText(String(7+i*3),w/2,24)},k.root,10.15,1.2,-6+i*1.6,-PI/2)}
     k.plant(-14,8,1.4);k.plant(14,8,1.4);const flash=G(k,6,6,.1,0xffffff,0,3,zb+1.5);flash.visible=false;
     k.ticks.push(T=>{const q=(T%3)/3;model.aL.rotation.z=.15;model.aR.rotation.z=-.15-Math.max(0,Math.sin(T*.8))*.1;model.g.rotation.y=Math.sin(T*.8)*.25;flash.visible=q>.5&&q<.54});GFIN(k)});
 

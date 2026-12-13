@@ -58,7 +58,7 @@
     /* 스폰서 배너 + 안내 사인 */
     for(let i=0;i<4;i++)k.sign(['CLOUD','AI LAB','DEV CORP','OPEN SRC'][i],-27+i*18,7,-21,5.4,2.6,'#fff',['#2a4aaa','#6a2aaa','#aa2a4a','#2a8a5a'][i],32);k.sign('🍕 피자·커피 무제한 존',-24,5.6,8,10,1.1,'#fff','#8a3a2a',26);
     /* 휴게 구역 : 빈백 + 잠든 개발자 + 커피바 + 화이트보드(포스트잇) */
-    for(let i=0;i<5;i++){const b=SPH(k,1.2,[0xe8403a,0x3a9ae8,0xf4d23a,0x8a3ac8,0x3aa86a][i],-26+i*2.6,.7,12+(i%2)*1.6,0x201010);b.scale.set(1,.65,1)}addNpc(k.o,-26,12,PI*.5,{pose:'sleep',y:.9,age:24,male:true,outfit:GKOUT(0x3a3a4a,0x2a2a34,{})});k.sign('zzz...',-26,3.2,12,2,.8,'#fff','#2a3a5a',30);
+    for(let i=0;i<5;i++){const b=SPH(k,1.2,[0xe8403a,0x3a9ae8,0xf4d23a,0x8a3ac8,0x3aa86a][i],-26+i*2.6,.7,12+(i%2)*1.6,0x201010);b.scale.set(1,.65,1)}addNpc(k.o,-26,12,PI*.5,{job:'개발자',tint:true,pose:'sleep',y:.9,age:24,male:true,outfit:GKOUT(0x3a3a4a,0x2a2a34,{})});k.sign('zzz...',-26,3.2,12,2,.8,'#fff','#2a3a5a',30);
     k.B(7,1,2,0x6a4a2a,24,.5,10);for(let i=0;i<10;i++)bx(k.root,.4,.5,.4,0xf4f0e8,20.5+i*.7,1.25,10);k.sign('☕ 커피바',24,2.8,10.6,5,.8,'#fff','#4a2a1a',28);
     const wb=canvasPlane(7,4,256,150,(c,w,h)=>{c.fillStyle='#f8f8f4';c.fillRect(0,0,w,h);for(let i=0;i<24;i++){c.fillStyle=['#ffd23f','#ff9ad0','#9ad8ff','#9affc8'][i%4];c.fillRect(8+(i%6)*40,10+Math.floor(i/6)*34,32,26)}c.fillStyle='#2a2a38';c.font='bold 16px sans-serif';c.fillText('IDEA BOARD',70,h-8)},k.root,26,5.5,-18,-PI/2*.2);
     /* 심사위원석 + 트로피 + 멘토 + 로봇 청소기 + 드론 */

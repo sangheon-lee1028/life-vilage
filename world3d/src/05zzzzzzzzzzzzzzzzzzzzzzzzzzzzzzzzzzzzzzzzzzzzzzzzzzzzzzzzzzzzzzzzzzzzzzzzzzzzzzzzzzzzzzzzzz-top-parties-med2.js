@@ -347,7 +347,7 @@
     const lamp=grp(k.root,0,3.4,zb+2.2),lb=Bx(lamp);lb(1.2,.2,.6,0xd8b84a,0,0,0);lb(.9,.6,.5,0xd8b84a,0,.4,0);lb(.4,.2,.3,0xd8b84a,.7,.4,0);const big=glow(.3,.5,.3,0xffd27a,0,.9,0,lamp);const bigL=new THREE.PointLight(0xffc870,1.6,18);bigL.position.set(0,4.6,zb+2.4);k.root.add(bigL);
     /* 흰 옷의 간호사들이 줄지어 촛불을 든다 */
     const fl=[];for(let r=0;r<4;r++)for(let i=0;i<8;i++){const x=-10.5+i*3,z=1+r*2.4;k.npc(x,z,PI,'idle',(i+r)%5===0,22+((i*3+r*7)%30),WHITE());const f=glow(.08,.18,.08,0xffc84a,x+.25,1.25,z-.35,k.root);B(.06,.3,.06,0xf4f4f0,x+.25,1,z-.35,{ns:true});fl.push(f)}
-    for(let i=0;i<4;i++){const x=-6+i*4+(i>1?1:-1);addNpc(k.o,x,zb+3.4,0,{pose:'idle',age:48+i*4,male:false,outfit:NURSE(),y:1.03});fl.push(glow(.08,.18,.08,0xffc84a,x+.25,2.25,zb+3.75,k.root))}
+    for(let i=0;i<4;i++){const x=-6+i*4+(i>1?1:-1);addNpc(k.o,x,zb+3.4,0,{job:'간호사',pose:'idle',age:48+i*4,male:false,outfit:NURSE(),y:1.03});fl.push(glow(.08,.18,.08,0xffc84a,x+.25,2.25,zb+3.75,k.root))}
     const can=[];for(const s of[-1,1])for(let i=0;i<4;i++){const l=new THREE.PointLight(0xffb85a,.5,8);l.position.set(s*(6+i*1.5),2,2+i*2);k.root.add(l);can.push(l)}
     k.ticks.push(T=>{fl.forEach((f,i)=>{const s=.85+.3*Math.abs(Math.sin(T*7+i*1.3));f.scale.set(1,s,1)});big.scale.y=.9+.2*Math.sin(T*5);bigL.intensity=1.4+.3*Math.sin(T*4);can.forEach((l,i)=>l.intensity=.4+.15*Math.sin(T*6+i));lamp.rotation.y=Math.sin(T*.5)*.15});GFIN(k);
   })()}catch(e){console.warn('med2 scene',e)}

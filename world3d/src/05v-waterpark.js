@@ -35,7 +35,7 @@ const swimOut=m=>m?SWIM_M:SWIM_F;
 /* ---- 수영장(운동): 레인을 앞으로 헤엄친다 ---- */
 aug('sport_swim',(root,B,o,tick)=>{
   o.swimPath=[[-10,-2.4],[10,-2.4]];o.swimY=.62;o.swimSp=2.4;
-  addNpc(o,0,0,0,{path:[[-10,-4.8],[10,-4.8]],follow:0,swim:true,age:23,male:false,outfit:SWIM_F});addNpc(o,0,0,0,{path:[[-10,0],[10,0]],follow:1.4,swim:true,age:25,outfit:SWIM_M});
+  addNpc(o,0,0,0,{job:'수영선수·경기',path:[[-10,-4.8],[10,-4.8]],follow:0,swim:true,age:23,male:false,outfit:SWIM_F});addNpc(o,0,0,0,{job:'수영선수·경기',path:[[-10,0],[10,0]],follow:1.4,swim:true,age:25,outfit:SWIM_M});
 });
 /* ---- 친구들과 함께하는 장면: 주인공 곁에 친구가 같이 있다 ---- */
 aug('amuse',(root,B,o,tick)=>{

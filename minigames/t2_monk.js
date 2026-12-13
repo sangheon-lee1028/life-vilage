@@ -188,7 +188,7 @@ function run(root,ctx){return new Promise(resolve=>{
   /* ---- 캐릭터 + 물병 ---- */
   const look=ctx.look||SS.look||null;
   const male=ctx.male!==undefined?ctx.male:(SS.male!==undefined?SS.male:true);
-  function mkMe(){if(W3.person)return W3.person({male,age:Math.max(24,Math.min(40,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});return null}
+  function mkMe(){if(W3.person)return W3.person({male,age:Math.max(24,Math.min(40,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'스님',noProp:true,outfit:Object.assign({},SS.outfit||{})});return null}
   let me=mkMe();
   if(!me){const g=new THREE.Group();BX(.7,1.1,.4,M(0x8a6a4a),0,1.3,0,g);BX(.55,.55,.55,M(0xffdcc0),0,2.1,0,g);me={g,body:new THREE.Group(),head:new THREE.Group(),legs:[],arms:[]};g.add(me.body)}
   scene.add(me.g);me.g.traverse(o=>{if(o.isMesh)o.castShadow=true});

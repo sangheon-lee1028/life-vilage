@@ -79,7 +79,7 @@ const CASUAL2=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon
   B(2,1,.8,0x2a5fa8,6,.5,-1);B(2.4,1.2,.4,0xcfd8e8,6,1.6,-1.6);B(.9,.9,.5,0xcc2f3f,3,.45,3);B(.7,.7,.45,0x2a8a5a,3.6,.35,3.2);B(1,.8,.5,0x7a5a3a,4.6,.4,3.5,{ns:true});
   const o=regScene('airport',{root,cx,spots:{stand:{x:1,y:0,z:4,yaw:.6}},cam:{pos:[14,9.4,11],look:[0,2,-.4]},env:{hemi:.9,sun:.55},bg:0xdfeaf4,path:[[-6,5],[7,5],[7,.4],[-6,.4]]});
   const l=new THREE.PointLight(0xfff8f0,.6,40);l.position.set(0,6,1);root.add(l);
-  addNpc(o,0,0,0,{path:[[-6,5.6],[7,5.6],[7,1],[-6,1]],sp:1.4,d:4});addNpc(o,-4,2.6,Math.PI,{pose:'sit',male:false,age:30});addNpc(o,6,-.1,Math.PI,{pose:'idle',age:30,male:false,outfit:{top:0xf6f6f6,jacket:0x1a3a6a,bottom:0x1a3a6a,skirt:true,tie:null,ribbon:0xcc2f3f,shoe:0x222}});
+  addNpc(o,0,0,0,{path:[[-6,5.6],[7,5.6],[7,1],[-6,1]],sp:1.4,d:4});addNpc(o,-4,2.6,Math.PI,{pose:'sit',male:false,age:30});addNpc(o,6,-.1,Math.PI,{job:'승무원',pose:'idle',age:30,male:false,outfit:{top:0xf6f6f6,jacket:0x1a3a6a,bottom:0x1a3a6a,skirt:true,tie:null,ribbon:0xcc2f3f,shoe:0x222}});
   o.tick=(T)=>{plane.position.x=1+Math.sin(T*.1)*.5};
 })();
 /* ---- 도서관·서점 ---- */

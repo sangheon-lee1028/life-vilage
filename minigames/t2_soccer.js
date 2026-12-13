@@ -184,7 +184,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const look=ctx.look||SS.look||null;
   const male=ctx.male!==undefined?ctx.male:(SS.male!==undefined?SS.male:true);
   function person(o){if(!W3.person)return null;try{return W3.person(o)}catch(e){return null}}
-  let me=person({male,age:Math.max(22,Math.min(34,SS.age||26)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  let me=person({male,age:Math.max(22,Math.min(34,SS.age||26)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'축구선수',noProp:true,outfit:Object.assign({},SS.outfit||{})});
   if(!me){const g=new THREE.Group();BX(.7,1.1,.4,M(0xd8282e),0,1.3,0,g);BX(.55,.55,.55,M(0xffdcc0),0,2.1,0,g);me={g,body:new THREE.Group(),head:new THREE.Group(),legs:[],arms:[]};g.add(me.body)}
   const meRoot=new THREE.Group();scene.add(meRoot);meRoot.add(me.g);
   const hb=new THREE.Box3().setFromObject(me.g),PH=Math.max(1.6,hb.max.y-hb.min.y),SC=PH/1.8;
@@ -192,7 +192,10 @@ function run(root,ctx){return new Promise(resolve=>{
   {const sh=BX(PH*.36,PH*.31,PH*.22,M(0xd8282e),0,PH*.58,0,me.g);BX(PH*.37,PH*.16,PH*.23,M(0xffffff),0,PH*.36,0,me.g);BX(PH*.16,PH*.1,.03,MB(0xffffff),0,PH*.62,-PH*.115,me.g);BX(PH*.37,.05,PH*.23,MB(0xffffff),0,PH*.735,0,me.g)}
   const shadow=(r)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(r,16),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.35,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.04;scene.add(m);return m};
   const meSh=shadow(.7);
-  function kitMan(shirt,shorts,skin,hair,gl){const g=new THREE.Group(),legs=[],arms=[];
+  /* 🧥 다른 선수들도 같은 직업 옷 (색만 팀 색). 3D 캐릭터를 못 만들면 아래 네모 인형을 쓴다. */
+  function kitC(job,opt,skin,hair,sc){if(!W3.person)return null;let p=null;try{p=W3.person(Object.assign({male,age:26,skin,hair,costume:job,noProp:true},opt))}catch(e){p=null}if(!p||!p.costume)return null;
+    const hb=new THREE.Box3().setFromObject(p.g);p.g.scale.multiplyScalar(2.1/Math.max(1.2,hb.max.y-hb.min.y));const g=new THREE.Group();g.add(p.g);g.scale.setScalar((sc||1)*SC);return{g,legs:p.legs,arms:p.arms,body:p.body}}
+  function kitMan(shirt,shorts,skin,hair,gl){const c=kitC('축구선수',{swap:{[0xd8202a]:shirt},over:Object.assign({captain:null},gl?{armF:gl}:{})},skin,hair);if(c)return c;const g=new THREE.Group(),legs=[],arms=[];
     for(const x of[-.15,.15]){const l=new THREE.Group();l.position.set(x,.92,0);g.add(l);BX(.19,.5,.22,M(skin),0,-.66,0,l);BX(.22,.44,.25,M(shorts),0,-.2,0,l);BX(.22,.16,.3,M(0x15151a),0,-.9,.03,l);legs.push(l)}
     const body=new THREE.Group();g.add(body);BX(.58,.64,.34,M(shirt),0,1.28,0,body);
     for(const x of[-.37,.37]){const a=new THREE.Group();a.position.set(x,1.52,0);g.add(a);BX(.15,.34,.17,M(shirt),0,-.14,0,a);BX(.13,.3,.15,M(gl||skin),0,-.46,0,a);arms.push(a)}
@@ -214,11 +217,11 @@ function run(root,ctx){return new Promise(resolve=>{
 
   /* ---- 수비수 ---- */
   const DEF=[];let FRONT_Z=[-13,-22,-30.5];
-  function mkDef(kind,i){const m=kitMan(0x2a5cd6,0xf0f0f0,SKINS[i%4],HAIRS[(i+1)%4]);scene.add(m.g);const sh=shadow(.7);
+  function mkDef(kind,i){const m=kitMan(i===3?0xe07020:0x2a5cd6,0xf0f0f0,SKINS[i%4],HAIRS[(i+1)%4]);scene.add(m.g);const sh=shadow(.7);
     const tel=new THREE.Group();const tb=new THREE.Mesh(new THREE.BoxGeometry(1.7,.04,1),new THREE.MeshBasicMaterial({color:0xff2a2a,transparent:true,opacity:.4,depthWrite:false}));tb.position.z=.5;tel.add(tb);
     const tip=new THREE.Mesh(new THREE.ConeGeometry(.85,1.1,3),new THREE.MeshBasicMaterial({color:0xff4a3a,transparent:true,opacity:.6,depthWrite:false}));tip.rotation.x=Math.PI/2;tip.position.set(0,.04,1.1);tel.add(tip);tel.position.y=.07;tel.visible=false;scene.add(tel);
     return{kind,m,sh,tel,tb,tip,x:0,z:0,hx:0,hz:0,st:'hold',t:0,dur:.85,dx:0,dz:1,cd:1,face:0,hit:false,dodged:false,spd:5.3,Lt:6.6,ph:rnd(0,6)}}
-  for(let i=0;i<3;i++)DEF.push(mkDef('front',i));DEF.push(mkDef('press',3));DEF[3].spd=6.7;DEF[3].m.body.children[0].material=M(0xe07020);
+  for(let i=0;i<3;i++)DEF.push(mkDef('front',i));DEF.push(mkDef('press',3));DEF[3].spd=6.7;
   /* ---- 골키퍼 ---- */
   const gkm=kitMan(0xffd23f,0x15151a,0xe8b890,0x2a1a0a,0xffffff);scene.add(gkm.g);const gkSh=shadow(.8);
   const GK={x:0,z:ZG+.7,vx:0,st:'guard',t:0,tgt:0,react:.28,lean:0,leap:0,dive:0};

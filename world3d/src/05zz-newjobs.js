@@ -13,8 +13,8 @@
     const L=new THREE.PointLight(0x7bdcff,.8,26);L.position.set(0,4.6,-2);root.add(L);
     const gl=meshIn(root,sphOf(.7),0x4ab8ff,-1,2.1,-1.2,false);gl.material=gl.material.clone();gl.material.transparent=true;gl.material.opacity=.55;gl.material.wireframe=true;   // 홀로그램 지구본
     for(let i=0;i<5;i++)glow(2.4,.06,1.2,0xdff4ff,-7+i*3.6,5.5,-2,root);for(const x of[-5.5,5.5])glow(.12,.04,10,0x4ab8ff,x,.06,0,root);
-    for(const [x,z,a,y] of[[-3,-.2,Math.PI/2,48],[1.8,-2.2,-Math.PI/2,41]])addNpc(o,x,z,a,{pose:'typing',age:y,male:true,outfit:OUT(0x2a2a32,0x2a2a32,0x2a2a32)});
-    addNpc(o,4,0,-.6,{pose:'idle',age:36,male:false,outfit:OUT(0xe8e0d0,0x2a2a32,0x2a2a32)});
+    for(const [x,z,a,y] of[[-3,-.2,Math.PI/2,48],[1.8,-2.2,-Math.PI/2,41]])addNpc(o,x,z,a,{job:'정보요원',pose:'typing',age:y,male:true,outfit:OUT(0x2a2a32,0x2a2a32,0x2a2a32)});
+    addNpc(o,4,0,-.6,{job:'정보요원',pose:'idle',age:36,male:false,outfit:OUT(0xe8e0d0,0x2a2a32,0x2a2a32)});
     o.tick=T=>{gl.rotation.y=T*.8;mons.forEach((m,i)=>setC(m,Math.sin(T*1.7+i*1.3)>-.4?[0x4aff8a,0x4ab8ff,0xffd23f,0xff4a4a][i%4]:0x16303a))};
   })();
   /* ===== 🌧️ 비 오는 밤의 골목: 가로등 · 네온 · 검은 세단 · 우산 쓴 사람들 (미행·접선) ===== */
@@ -30,7 +30,7 @@
     const o=regScene('spy_night',{root,cx,spots:{stand:{x:-3,y:0,z:3,yaw:Math.PI/2},sit:{x:-3,y:0,z:3,yaw:Math.PI/2}},cam:{pos:[2,3.4,12],look:[0,1.8,0]},env:{hemi:.4,sun:.05},bg:0x07080f});
     const L1=new THREE.PointLight(0xff4a9a,.9,24);L1.position.set(-8,3.4,-3);root.add(L1);const L2=new THREE.PointLight(0x4a8aff,.9,24);L2.position.set(8,3.4,-3);root.add(L2);
     const TC=(c)=>({top:c,bottom:0x1a1a22,jacket:c,tie:null,skirt:false,ribbon:null,shoe:0x15151a,cap:null});
-    addNpc(o,-3,3,Math.PI/2,{pose:'idle',age:34,male:true,outfit:TC(0x3a3a42)});addNpc(o,4.4,1.4,-Math.PI/2,{pose:'idle',age:40,male:true,outfit:TC(0x2a2a30)});addNpc(o,-9,3,0,{pose:'idle',age:28,male:false,outfit:TC(0x6a3a3a)});
+    addNpc(o,-3,3,Math.PI/2,{job:'정보요원',tint:true,pose:'idle',age:34,male:true,outfit:TC(0x3a3a42)});addNpc(o,4.4,1.4,-Math.PI/2,{job:'정보요원',tint:true,pose:'idle',age:40,male:true,outfit:TC(0x2a2a30)});addNpc(o,-9,3,0,{job:'정보요원',tint:true,pose:'idle',age:28,male:false,outfit:TC(0x6a3a3a)});
     o.tick=T=>{rain.forEach((m,i)=>{m.position.y-=.34;if(m.position.y<.2)m.position.y=9});L1.intensity=.7+Math.abs(Math.sin(T*2))*.5;L2.intensity=.7+Math.abs(Math.cos(T*2.3))*.5;sg.forEach((m,i)=>setC(m,Math.sin(T*3+i)>-.7?0xfff2b0:0x7a6a30))};
   })();
   /* ===== ❄️ 극지 기지: 붉은 컨테이너 기지 · 눈 덮인 벌판 · 오로라 · 펭귄 ===== */
@@ -53,7 +53,7 @@
     glow(2.4,2.4,.2,0xfff0c0,-20,9,-40,root);
     const o=regScene('polar_base',{root,cx,spots:{stand:{x:2,y:0,z:3.4,yaw:Math.PI},sit:{x:2,y:0,z:3.4,yaw:Math.PI}},cam:{pos:[7,3.6,11],look:[0,2.2,-3]},env:{hemi:.7,sun:.4},bg:0x0a1230});
     const FUR=(c)=>({top:c,bottom:0x3a3a4a,jacket:c,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:0xcc3a2a});
-    addNpc(o,-1,3.8,Math.PI,{pose:'idle',age:42,male:true,outfit:FUR(0xe8a838)});addNpc(o,5,2.6,Math.PI*1.2,{pose:'wave',age:33,male:false,outfit:FUR(0x3a8ae8)});addNpc(o,-5,2.8,Math.PI*.8,{pose:'idle',age:27,male:true,outfit:FUR(0xcc3a2a)});
+    addNpc(o,-1,3.8,Math.PI,{job:'극지 연구원',tint:true,pose:'idle',age:42,male:true,outfit:FUR(0xe8a838)});addNpc(o,5,2.6,Math.PI*1.2,{job:'극지 연구원',tint:true,pose:'wave',age:33,male:false,outfit:FUR(0x3a8ae8)});addNpc(o,-5,2.8,Math.PI*.8,{job:'극지 연구원',tint:true,pose:'idle',age:27,male:true,outfit:FUR(0xcc3a2a)});
     const snow=[];for(let i=0;i<120;i++)snow.push(glow(.08,.08,.04,0xffffff,rand(-14,14),rand(0,9),rand(-6,9),root));
     const L=new THREE.PointLight(0x9ad8ff,.6,40);L.position.set(0,8,2);root.add(L);
     o.tick=T=>{au.forEach((m,i)=>{m.material.opacity=.16+Math.abs(Math.sin(T*.6+i))*.14;m.position.x=-24+i*12+Math.sin(T*.3+i)*2.4});peng.forEach((g,i)=>{g.rotation.z=Math.sin(T*3+i)*.08;g.position.y=Math.abs(Math.sin(T*2.4+i*1.3))*.04});snow.forEach((m,i)=>{m.position.y-=.03+(i%3)*.01;m.position.x+=Math.sin(T+i)*.004;if(m.position.y<0)m.position.y=9})};
@@ -69,7 +69,7 @@
     B(2.4,1.4,.1,0x20242c,4.4,2.6,-4.4);canvasPlane(2.2,1.2,220,120,(c,w,h)=>{c.fillStyle='#04101a';c.fillRect(0,0,w,h);c.strokeStyle='#4aff8a';c.lineWidth=2;c.beginPath();for(let i=0;i<w;i+=3){const y=h*.6-Math.sin(i*.06)*20-i*.1;i?c.lineTo(i,y):c.moveTo(i,y)}c.stroke();c.fillStyle='#7bdcff';c.font="14px monospace";c.fillText('ICE CORE · CO2 ppm',10,20)},root,4.4,2.6,-4.33);
     const L=new THREE.PointLight(0xe8f4ff,.8,22);L.position.set(0,3.6,-1);root.add(L);
     const FUR=(c)=>({top:c,bottom:0x3a3a4a,jacket:c,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null});
-    addNpc(o,-1,-1.2,0,{pose:'idle',age:45,male:true,outfit:FUR(0xe8e0d0)});addNpc(o,2.4,-1.2,0,{pose:'typing',age:32,male:false,outfit:FUR(0x3a8ae8)});
+    addNpc(o,-1,-1.2,0,{job:'극지 연구원',tint:true,pose:'idle',age:45,male:true,outfit:FUR(0xe8e0d0)});addNpc(o,2.4,-1.2,0,{job:'극지 연구원',tint:true,pose:'typing',age:32,male:false,outfit:FUR(0x3a8ae8)});
     o.tick=T=>flakes.forEach((m,i)=>{m.position.y-=.03+(i%3)*.012;m.position.x+=.03+Math.sin(T+i)*.012;if(m.position.y<1.4||m.position.x>-1.6){m.position.y=3.6;m.position.x=-6.4+Math.random()*4}});
   })();
   /* ===== 🌊 잠수정 내부: 둥근 창으로 보이는 심해 ===== */
@@ -87,7 +87,7 @@
     const o=regScene('ocean_sub',{root,cx,spots:{sit:{x:1.2,y:0,z:-.6,yaw:Math.PI},stand:{x:1.2,y:0,z:-.6,yaw:Math.PI}},cam:{pos:[4.2,3.2,3.4],look:[0,2.2,-3.2]},env:{hemi:.5,sun:.08},bg:0x010610});
     const L=new THREE.PointLight(0xffe8c0,.9,14);L.position.set(0,4.4,0);root.add(L);const L2=new THREE.PointLight(0x4aa8ff,.8,14);L2.position.set(0,2.6,-3.6);root.add(L2);
     const DS=(c)=>({top:c,bottom:0x2a3a5a,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null});
-    addNpc(o,-1.4,-.8,Math.PI,{pose:'idle',age:38,male:true,outfit:DS(0xe8a838)});addNpc(o,-3.2,-.6,Math.PI,{pose:'typing',age:29,male:false,outfit:DS(0x3a8ae8)});
+    addNpc(o,-1.4,-.8,Math.PI,{job:'해양 탐사원',tint:true,pose:'idle',age:38,male:true,outfit:DS(0xe8a838)});addNpc(o,-3.2,-.6,Math.PI,{job:'해양 탐사원',tint:true,pose:'typing',age:29,male:false,outfit:DS(0x3a8ae8)});
     o.tick=T=>{fish.forEach(f=>{f.g.position.x+=f.sp*.02;if(f.g.position.x>3.6)f.g.position.x=-3.6;f.g.position.y=f.y+Math.sin(T*1.4+f.ph)*.12});jel.forEach((j,i)=>{j.position.y=2+((i*3)%4)*.6+Math.sin(T*.8+i)*.3;j.scale.y=.7+Math.sin(T*2+i)*.12});L2.intensity=.7+Math.sin(T*1.2)*.2};
   })();
   /* ===== 🌌 해저: 난파선 · 산호 · 발광 해파리 · 잠수정과 잠수사 ===== */
@@ -110,7 +110,7 @@
     const o=regScene('ocean_floor',{root,cx,spots:{stand:{x:1,y:.2,z:3,yaw:Math.PI},sit:{x:1,y:.2,z:3,yaw:Math.PI}},cam:{pos:[8,5,13],look:[-1,3,-4]},env:{hemi:.55,sun:.12},bg:0x02101c});
     const L=new THREE.PointLight(0x8ad8ff,1,40);L.position.set(0,9,0);root.add(L);const L2=new THREE.PointLight(0xffe8b0,1,24);L2.position.set(5,2.6,2);root.add(L2);
     const SUITD={top:0x2a3a5a,bottom:0x2a3a5a,jacket:0xe8a838,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:0xe8a838,helmet:true,pack:true};
-    addNpc(o,-2,3,Math.PI,{pose:'idle',age:36,male:true,outfit:SUITD,y:.4});addNpc(o,3,4,Math.PI,{pose:'idle',age:30,male:false,outfit:SUITD,y:.6});
+    addNpc(o,-2,3,Math.PI,{job:'해양 탐사원',pose:'idle',age:36,male:true,outfit:SUITD,y:.4});addNpc(o,3,4,Math.PI,{job:'해양 탐사원',pose:'idle',age:30,male:false,outfit:SUITD,y:.6});
     const swimmers=o.npcs.map(n=>n.p);
     o.tick=T=>{wav.forEach((g,i)=>{g.rotation.z=Math.sin(T*1.2+i)*.12});bubbles.forEach((b,i)=>{b.position.y+=.03+(i%4)*.01;if(b.position.y>10)b.position.y=0});jf.forEach((j,i)=>{j.position.y=4+((i*3)%5)*.8+Math.sin(T*.7+i)*.5;j.scale.y=.7+Math.sin(T*2+i)*.1});sub.position.y=3.4+Math.sin(T*.7)*.2;swimmers.forEach((p,i)=>{p.g.position.y=.5+Math.sin(T*.8+i*2)*.25});L2.intensity=.9+Math.sin(T*3)*.1};
   })();
@@ -165,7 +165,7 @@
     for(let r=0;r<3;r++)for(let i=0;i<8;i++)addNpc(o,-11+i*1.2,3+r*1.8,Math.PI*.5,{pose:(i+r)%3?'clap':'wave',y:.2+r*.3,age:20+((i*5+r*3)%35),male:(i+r)%2===0,outfit:D([0xe8a0b8,0x6a8aa8,0xc8b080,0x8a6aaa,0x3a4a6a][(i+r)%5])});
     /* 드레스 입은 참가자들 */
     const GOWN=[0xff6a9a,0x6ab8ff,0xffd23f,0xb06aff,0x3aff9a,0xff8a3a];
-    for(let i=0;i<6;i++)addNpc(o,-6+i*2.4,-6.4,0,{pose:i%2?'wave':'idle',y:.62,age:21+i,male:false,outfit:{top:GOWN[i],bottom:GOWN[i],jacket:null,tie:null,skirt:true,ribbon:0xffd23f,shoe:0xeee,cap:null}});
+    for(let i=0;i<6;i++)addNpc(o,-6+i*2.4,-6.4,0,{job:'미스코리아',tint:true,pose:i%2?'wave':'idle',y:.62,age:21+i,male:false,outfit:{top:GOWN[i],bottom:GOWN[i],jacket:null,tie:null,skirt:true,ribbon:0xffd23f,shoe:0xeee,cap:null}});
     const spots=[0xfff0c0,0xff8ac8,0x8ad8ff].map((c,i)=>{const l=new THREE.PointLight(c,1.3,26);l.position.set(-4+i*4,7,-2);root.add(l);return l});
     const beams=[0,1,2,3].map(i=>{const m=new THREE.Mesh(new THREE.ConeGeometry(1.8,9,14,1,true),new THREE.MeshBasicMaterial({color:[0xfff0c0,0xff8ac8,0x8ad8ff,0xffe08a][i],transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false}));m.position.set(-6+i*4,4.6,-4);root.add(m);return m});
     const conf=[];for(let i=0;i<70;i++)conf.push(glow(.12,.12,.02,[0xffd23f,0xff6a9a,0x6ad8ff,0xffffff][i%4],rand(-8,8),rand(1,9),rand(-8,6),root));
@@ -183,8 +183,8 @@
     for(let i=0;i<12;i++)B(.08,.01,1.6,0xffe27a,-5.5+i,.02,.4,{ns:true});   // 바닥 테이프
     const W=(c)=>({top:c,bottom:0x15151a,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xeeeeee,cap:null});
     const CL=[0xffffff,0xff6a9a,0x6ab8ff,0xffd23f,0xb06aff];
-    for(let i=0;i<5;i++)addNpc(o,-4+i*1.8,-2.6,0,{pose:'dance',age:17+i,male:i%2===1,outfit:W(CL[i])});
-    addNpc(o,-1,-.2,Math.PI*.2,{pose:'sing',age:19,male:false,outfit:W(0xff6a9a)});
+    for(let i=0;i<5;i++)addNpc(o,-4+i*1.8,-2.6,0,{job:'아이돌',tint:true,pose:'dance',age:17+i,male:i%2===1,outfit:W(CL[i])});
+    addNpc(o,-1,-.2,Math.PI*.2,{job:'아이돌',tint:true,pose:'sing',age:19,male:false,outfit:W(0xff6a9a)});
     addNpc(o,4.6,0,-Math.PI*.7,{pose:'clap',age:34,male:true,outfit:{...W(0x2a2a32),jacket:0x2a2a32}});
     const lights=[0xff6a9a,0x6ab8ff,0xffd23f].map((c,i)=>{const l=new THREE.PointLight(c,.7,12);l.position.set(-5+i*5,3.4,-2);root.add(l);return l});
     o.tick=T=>lights.forEach((l,i)=>{l.intensity=.5+Math.abs(Math.sin(T*2+i*2))*.7});

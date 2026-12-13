@@ -155,7 +155,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const look=ctx.look||SS.look||null;
   const male=ctx.male!==undefined?ctx.male:(SS.male!==undefined?SS.male:true);
   function person(o){if(!W3.person)return null;try{return W3.person(o)}catch(e){return null}}
-  let me=person({male,age:Math.max(24,Math.min(34,SS.age||28)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  let me=person({male,age:Math.max(24,Math.min(34,SS.age||28)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'특수부대',noProp:true,outfit:Object.assign({},SS.outfit||{})});
   if(!me){const g=new THREE.Group();BX(.7,1.1,.4,M(0x2a3a2a),0,1.3,0,g);BX(.55,.55,.55,M(0xffdcc0),0,2.1,0,g);me={g,body:new THREE.Group(),head:new THREE.Group(),legs:[],arms:[]};g.add(me.body)}
   scene.add(me.g);
   const hb=new THREE.Box3().setFromObject(me.g),PH=Math.max(1.6,hb.max.y-hb.min.y);

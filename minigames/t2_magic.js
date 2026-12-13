@@ -153,10 +153,10 @@ function run(root,ctx){return new Promise(resolve=>{
   const person=(o)=>{try{return W3.person?W3.person(o):null}catch(e){return null}};
   const stub=(c)=>{const g=new THREE.Group();BX(.7,1.1,.4,M(c||0x2a1a3a),0,1.3,0,g);BX(.55,.55,.55,M(0xffdcc0),0,2.1,0,g);return{g,body:new THREE.Group(),head:new THREE.Group(),legs:[],arms:[]}};
   const age=Math.max(22,Math.min(26,SS.age||26));
-  const me=person({male,age,skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{},{top:0x1a1428,jacket:0x1a1428,bottom:0x14101e,tie:0xc02a3a,shoe:0x0a0a0a})})||stub(0x1a1428);
-  const clone=person({male,age,skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{},{top:0xf4f0ff,jacket:0xf4f0ff,bottom:0xd8e0f4,tie:0x3a6ad8,shoe:0xdfe6f6})})||stub(0xf4f0ff);
+  const me=person({male,age,skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'마술사',noProp:true,outfit:Object.assign({},SS.outfit||{},{top:0x1a1428,jacket:0x1a1428,bottom:0x14101e,tie:0xc02a3a,shoe:0x0a0a0a})})||stub(0x1a1428);
+  const clone=person({male,age,skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'마술사',noProp:true,swap:{[0x3a1a44]:0xf4f0ff,[0x17171d]:0xd8e0f4},outfit:Object.assign({},SS.outfit||{},{top:0xf4f0ff,jacket:0xf4f0ff,bottom:0xd8e0f4,tie:0x3a6ad8,shoe:0xdfe6f6})})||stub(0xf4f0ff);
   const hat=(p,col)=>{const g=new THREE.Group();const brim=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.06,14),M(col));brim.position.y=0;g.add(brim);const top=new THREE.Mesh(new THREE.CylinderGeometry(.32,.34,.5,14),M(col));top.position.y=.28;g.add(top);const band=new THREE.Mesh(new THREE.CylinderGeometry(.345,.35,.08,14),M(col===0x14101e?0xc02a3a:0x3a6ad8));band.position.y=.12;g.add(band);g.position.set(0,2.62,0);p.g.add(g)};
-  hat(me,0x14101e);hat(clone,0xf4f0ff);
+  if(!me.costume)hat(me,0x14101e);if(!clone.costume)hat(clone,0xf4f0ff);
   scene.add(me.g);scene.add(clone.g);[me,clone].forEach(p=>p.g.traverse(o=>{if(o.isMesh)o.castShadow=true}));
   const cloneHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0xa0d8ff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.55}));cloneHalo.scale.set(3.2,3.2,1);cloneHalo.position.y=1.4;clone.g.add(cloneHalo);
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};

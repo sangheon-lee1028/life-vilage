@@ -10,7 +10,7 @@
   B(2.6,.3,.06,0xffffff,0,3.9,-4.9,{ns:true});canvasPlane(2.6,.7,260,70,(c,w,h)=>{c.fillStyle='#8a4a2a';c.fillRect(0,0,w,h);c.fillStyle='#ffe6b8';c.font="bold 38px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('🥐 갓 구운 빵',w/2,h/2)},root,0,3.9,-4.84);
   o.tick=T=>st.forEach(f=>f(T));
   const AP=(c)=>({top:0xffffff,bottom:0x3a3a42,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:c||0xffffff});
-  addNpc(o,2.6,-1.2,Math.PI,{pose:'idle',age:42,male:true,outfit:AP()});addNpc(o,-1.6,1.8,.4,{pose:'wave',age:30,male:false,outfit:{top:0xe86a8a,bottom:0x3a3a52,jacket:null,tie:null,skirt:true,ribbon:null,shoe:0x222}});
+  addNpc(o,2.6,-1.2,Math.PI,{job:'요리',pose:'idle',age:42,male:true,outfit:AP()});addNpc(o,-1.6,1.8,.4,{pose:'wave',age:30,male:false,outfit:{top:0xe86a8a,bottom:0x3a3a52,jacket:null,tie:null,skirt:true,ribbon:null,shoe:0x222}});
 })();
 (function(){   // 🍸 바
   const {root,B,o}=homeScene('work_bar',13,9,4,0x3a2a22,0x5a3a2a,0x2a1a14,'wood',null,{stand:{x:0,y:0,z:-1.1,yaw:0},sit:{x:0,y:0,z:-1.1,yaw:0}},{pos:[7.2,5.2,9.4],look:[0,1.5,-1.8]},{hemi:.62,sun:.18},0x1a1210);
@@ -72,7 +72,7 @@
   B(.7,1.1,.7,0x3a3a82,6.2,.55,2.2);meshIn(root,cylOf(.4,.4,1,14),0x2a2a2a,5.3,.5,3,false);   // 공구함 · 드럼통
   const sp=[steam(root,2.7,2,-1.6,2,0xdddddd,.6,.15,.1)];o.tick=T=>sp.forEach(f=>f(T));
   const OV={top:0x2a4a8a,bottom:0x2a4a8a,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:0xe8c83a};
-  addNpc(o,-1,-.4,Math.PI,{pose:'idle',age:45,male:true,outfit:OV});
+  addNpc(o,-1,-.4,Math.PI,{job:'건축·정비',pose:'idle',age:45,male:true,outfit:OV});
 })();
 (function(){   // 🔨 목공방
   const {root,B,o}=homeScene('work_carpentry',14,10,4.4,0xc8a878,0xd8c298,0x8a6a42,'wood',null,{stand:{x:0,y:0,z:1,yaw:Math.PI},sit:{x:0,y:0,z:1,yaw:Math.PI}},{pos:[7.8,5.2,7.6],look:[0,1.2,-1]},{hemi:.85,sun:.5},0xe8d8b8);
@@ -85,7 +85,7 @@
   B(1.5,1.6,.5,0xa87848,-5,.8,1.6);B(1.5,.2,.9,0xa87848,-5,1.7,1.6);   // 만들던 의자
   const dust=[];for(let i=0;i<10;i++){const m=glow(.05,.05,.05,0xf0d898,0,0,0,root);dust.push(m)}
   o.tick=T=>dust.forEach((m,i)=>{const k=(T*.2+i/10)%1;m.position.set(-.6+Math.sin(i*2.1+T)*.8,1.2+k*2,-1.4+Math.cos(i*1.7)*.5);m.material.opacity=1-k;m.material.transparent=true});
-  addNpc(o,-.4,-.4,Math.PI,{pose:'idle',age:48,male:true,outfit:{top:0xc8a878,bottom:0x6a5a42,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x3a2a1a,cap:0xe8e0d0}});
+  addNpc(o,-.4,-.4,Math.PI,{job:'건축·정비',pose:'idle',age:48,male:true,outfit:{top:0xc8a878,bottom:0x6a5a42,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x3a2a1a,cap:0xe8e0d0}});
 })();
 (function(){   // 🛋️ 인테리어 쇼룸
   const {root,B,o}=homeScene('work_interior',15,10,4.4,0xe8e0d0,0xf6f2ea,0x9a8a72,'wood',null,{stand:{x:0,y:0,z:1,yaw:Math.PI},sit:{x:2.6,y:0,z:1.8,yaw:Math.PI}},{pos:[8.6,5.4,7.8],look:[0,1.3,-1.2]},{hemi:.95,sun:.55},0xf2ece0);
@@ -97,5 +97,5 @@
   canvasPlane(3.2,2,320,200,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.strokeStyle='#2a6ad8';c.lineWidth=3;c.strokeRect(20,20,w-40,h-40);c.beginPath();c.moveTo(20,100);c.lineTo(w-20,100);c.moveTo(150,20);c.lineTo(150,h-20);c.stroke();c.fillStyle='#2a6ad8';c.font="bold 18px 'Malgun Gothic',sans-serif";c.fillText('거실 평면도 A안',30,16+20);c.font="14px 'Malgun Gothic',sans-serif";c.fillText('소파 · TV · 서재',30,h-30)},root,5,2.4,-4.86);
   B(.7,1,.7,0xd8c298,2,.5,2.6,{ns:true});
   for(let i=0;i<5;i++)B(.5,.12,.34,[0xe8a8a0,0xa8c8b8,0xe8d08a,0xa8b8d8,0xd8b0e8][i],1.6+i*.2,1.06+i*.05,2.6,{ns:true});   // 색상 샘플
-  addNpc(o,2.8,.4,Math.PI,{pose:'idle',age:31,male:false,outfit:{top:0xf6f2ea,bottom:0x4a4a52,jacket:0xc8a878,tie:null,skirt:false,ribbon:null,shoe:0x222}});addNpc(o,-1,.6,.5,{pose:'wave',age:36,male:true,outfit:CASUAL(0x8a9ab8,0x4a4a52)});
+  addNpc(o,2.8,.4,Math.PI,{job:'건축·정비',pose:'idle',age:31,male:false,outfit:{top:0xf6f2ea,bottom:0x4a4a52,jacket:0xc8a878,tie:null,skirt:false,ribbon:null,shoe:0x222}});addNpc(o,-1,.6,.5,{pose:'wave',age:36,male:true,outfit:CASUAL(0x8a9ab8,0x4a4a52)});
 })();

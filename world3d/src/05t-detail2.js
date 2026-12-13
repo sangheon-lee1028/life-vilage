@@ -41,7 +41,7 @@ aug('work_gov',(root,B,o,tick)=>{   // 대기줄 · 서류 작성대 · 번호 �
 aug('work_news',(root,B,o,tick)=>{   // 뉴스 앵커석 세트
   B(4.6,1.1,1.4,0x2a3a5a,-6,.55,3.6);B(4.8,.1,1.5,0xcfd2d8,-6,1.15,3.6);B(5,2.8,.14,0x1a5fb8,-6,2.6,2.8);canvasPlane(4.6,2.2,460,220,(c,w,h)=>{c.fillStyle='#1a5fb8';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font="bold 54px 'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('NEWS 9',w/2,90);c.font="28px 'Malgun Gothic',sans-serif";c.fillText('오늘의 주요 뉴스',w/2,150)},root,-6,2.6,2.9);
   B(.12,2.4,.12,0x333,-8.6,1.2,6,{ns:true});B(1,.7,.7,0x15151c,-8.6,2.6,6,{ns:true});const rec=glow(.12,.12,.12,0xff2a2a,-8.2,2.8,5.7,root);tick(T=>setC(rec,Math.floor(T*1.5)%2?0xff2a2a:0x551111));
-  addNpc(o,-6,2.4,Math.PI,{pose:'sit',y:.0,age:34,male:false,outfit:{top:0xffffff,jacket:0xcc2f3f,bottom:0x3a3f52,tie:null,skirt:true,ribbon:null,shoe:0x222}});
+  addNpc(o,-6,2.4,Math.PI,{job:'아나운서',pose:'sit',y:.0,age:34,male:false,outfit:{top:0xffffff,jacket:0xcc2f3f,bottom:0x3a3f52,tie:null,skirt:true,ribbon:null,shoe:0x222}});
 });
 aug('work_studio',(root,B,o,tick)=>{   // 도자기 물레 · 마네킹 · 물감 튄 바닥
   const wheel=meshIn(root,cylOf(.7,.7,.16,16),0xd8c8a8,5.6,.95,-3);B(1.6,.9,1.4,0x8a6a4a,5.6,.45,-3);const pot=meshIn(root,cylOf(.28,.38,.7,12),0xc8784a,5.6,1.4,-3);
@@ -125,7 +125,7 @@ aug('hospital',(root,B,o,tick)=>{   // 대기 번호 전광판 · 휠체어 · �
   canvasPlane(3,.8,300,80,(c,w,h)=>{c.fillStyle='#10203a';c.fillRect(0,0,w,h);c.fillStyle='#ffd23f';c.font="bold 36px 'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('대기 12번 → 3번 진료실',w/2,52)},root,2,3.8,-5.4+.1);
   B(.7,.14,.7,0x4a4a52,6.4,.55,3.4);B(.1,.6,.7,0x4a4a52,6.1,.9,3.4,{ns:true});for(const dz of[-.35,.35])meshIn(root,cylOf(.4,.4,.06,12),0x222,6.4,.4,3.4+dz).rotation.x=Math.PI/2;
   B(.08,2.6,.08,0x888,-7,1.3,-1);B(1.2,.06,.06,0x888,-7,2.6,-1,{ns:true});B(.3,.5,.1,0xbfe8ff,-6.5,2.3,-1,{ns:true});
-  addNpc(o,0,0,0,{path:[[-5,2],[6,2],[6,-2],[-5,-2]],sp:1.2,d:3,age:26,male:false,outfit:{top:0xffffff,jacket:0xf4a8c0,bottom:0xf4a8c0,skirt:true,tie:null,ribbon:null,shoe:0xf4f4f4}});   // 간호사 순회
+  addNpc(o,0,0,0,{job:'간호사',path:[[-5,2],[6,2],[6,-2],[-5,-2]],sp:1.2,d:3,age:26,male:false,outfit:{top:0xffffff,jacket:0xf4a8c0,bottom:0xf4a8c0,skirt:true,tie:null,ribbon:null,shoe:0xf4f4f4}});   // 간호사 순회
 });
 aug('clinic',(root,B,o,tick)=>{   // 해골 모형 · 시력표 · 혈압계
   B(.1,2,.1,0x888,6,1,-4,{ns:true});meshIn(root,sphOf(.3),0xf4f0e0,6,2.2,-4);B(.5,1,.3,0xf4f0e0,6,1.4,-4,{ns:true});

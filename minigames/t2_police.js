@@ -206,12 +206,12 @@ function run(root,ctx){return new Promise(resolve=>{
   const look=ctx.look||SS.look||null;
   const male=ctx.male!==undefined?ctx.male:(SS.male!==undefined?SS.male:true);
   function person(o){if(!W3.person)return null;try{return W3.person(o)}catch(e){return null}}
-  let me=person({male,age:Math.max(24,Math.min(36,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  let me=person({male,age:Math.max(24,Math.min(36,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'경찰관',noProp:true,outfit:Object.assign({},SS.outfit||{})});
   if(!me){const g=new THREE.Group();BX(.7,1.1,.4,M(0x1a2a5a),0,1.3,0,g);BX(.55,.55,.55,M(0xffdcc0),0,2.1,0,g);me={g,body:new THREE.Group(),head:new THREE.Group(),legs:[],arms:[]};g.add(me.body)}
   const meRoot=new THREE.Group();scene.add(meRoot);meRoot.add(me.g);
   const hb=new THREE.Box3().setFromObject(me.g),PH=Math.max(1.6,hb.max.y-hb.min.y),SC=PH/1.8;
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};
-  const cap=new THREE.Group();cap.position.set(0,PH*.93,0);me.g.add(cap);
+  const cap=new THREE.Group();cap.position.set(0,PH*.93,0);me.g.add(cap);cap.visible=!me.costume;
   {const cm=new THREE.Mesh(new THREE.CylinderGeometry(PH*.16,PH*.18,PH*.1,12),M(0x14224a));cm.position.y=PH*.03;cap.add(cm);BX(PH*.34,.04,PH*.22,M(0x0a0a10),0,PH*.0,PH*.15,cap);BX(PH*.1,PH*.07,.03,MB(0xe8c040),0,PH*.03,PH*.17,cap)}
   {BX(PH*.34,PH*.3,PH*.2,M(0x1a2a5a),0,PH*.58,0,me.g).material.transparent=true;const bd=BX(PH*.08,PH*.08,.03,MB(0xe8c040),PH*.07,PH*.64,PH*.11,me.g)}
   const flash=new THREE.Group();flash.position.set(-.2,PH*.55,.35);me.g.add(flash);{BX(.08,.08,.35,M(0x222),0,0,.1,flash);BX(.1,.1,.06,MB(0xfff8d0),0,0,.3,flash)}

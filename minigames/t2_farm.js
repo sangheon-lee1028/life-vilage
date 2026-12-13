@@ -214,7 +214,7 @@ function run(root,ctx){return new Promise(resolve=>{
   function person(o){if(!W3.person)return null;try{return W3.person(o)}catch(e){return null}}
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};
   function fitPer(p,h){const hb=new THREE.Box3().setFromObject(p.g),H=Math.max(1.2,hb.max.y-hb.min.y);p.g.scale.multiplyScalar(h/H)}
-  let meP=person({male,age:Math.max(26,Math.min(55,SS.age||38)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  let meP=person({male,age:Math.max(26,Math.min(55,SS.age||38)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'농부',noProp:true,outfit:Object.assign({},SS.outfit||{})});
   if(!meP){const g=new THREE.Group();BX(.5,.9,.34,M(0x4a6a3a),0,.9,0,g);BX(.36,.36,.36,M(0xffdcc0),0,1.55,0,g);meP={g}}else fitPer(meP,1.85);
   const tG=new THREE.Group();scene.add(tG);tG.add(meP.g);const meShadow=mkShadow(.6);
   CY(.62,.62,.05,M(0xe8c868),0,1.9,0,tG,16);CY(.3,.34,.2,M(0xe8c868),0,2.0,0,tG,12);

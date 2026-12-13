@@ -36,7 +36,7 @@
     const lp=new THREE.PointLight(0xfff0d0,1.4,30);lp.position.set(0,5,0);root.add(lp);
     addNpc(o,2.6,-4.4,0,{pose:'wave',age:34,male:false,outfit:OUT(0xe8408a,0x2a2a38,0xe8408a)});   // 진행자
     for(const [x,z] of[[-5.4,3.8],[0,5.8],[5.8,3.2]])addNpc(o,x,z,Math.PI,{pose:'film',age:30,male:true,outfit:OUT(0x222,0x15151c)});
-    addNpc(o,-1.8,-4.2,0,{pose:'stir',age:28,male:true,outfit:OUT(WHITE,0x2a2a32,WHITE,false,0xf4f4f0)});
+    addNpc(o,-1.8,-4.2,0,{job:'요리',pose:'stir',age:28,male:true,outfit:OUT(WHITE,0x2a2a32,WHITE,false,0xf4f4f0)});
     o.tick=T=>{setC(onair,Math.sin(T*2)>-.3?0xff2a2a:0x6a1a1a);tallies.forEach((m,i)=>setC(m,Math.sin(T*2+i)>0?0xff2a2a:0x551111))};
   })();
   /* 💒 결혼식장 촬영 */

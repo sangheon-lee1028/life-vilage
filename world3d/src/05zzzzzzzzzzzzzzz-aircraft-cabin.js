@@ -43,7 +43,7 @@
     /* 서비스 카트와 승무원들 */
     B(.7,1.0,.55,0xc8ccd4,1.2,.5,-.25);B(.74,.06,.6,0x8a8e96,1.2,1.02,-.25,{ns:true});for(let k=0;k<3;k++)B(.62,.12,.46,[0xe8a838,0x3a8a4a,0xd83a3a][k],1.2,.2+k*.28,-.25+0,{ns:true});for(let k=0;k<4;k++)M(cyl(.04,.14,8),[0xf4ecdc,0xc8a070,0x9fd8ff,0xf4ecdc][k],.98+k*.14,1.12,-.25);
     for(const dz of[-.2,.2])M(cyl(.06,.05,10),0x2a2a30,1.2,.06,-.25+dz).rotation.x=PI/2;
-    addNpc(o,2.2,-.25,PI/2,{pose:'idle',age:28,male:false,outfit:CREW()});addNpc(o,-3.6,-.25,PI*1.5,{pose:'idle',age:34,male:true,outfit:CREW()});
+    addNpc(o,2.2,-.25,PI/2,{job:'승무원',pose:'idle',age:28,male:false,outfit:CREW()});addNpc(o,-3.6,-.25,PI*1.5,{job:'승무원',pose:'idle',age:34,male:true,outfit:CREW()});
     /* 천장 조명 띠 */
     for(const x of[-5,0,5])glow(3.0,.05,.3,0xfff8e8,x,3.2,-.25,root);
     const L=new THREE.PointLight(0xffe8d0,.8,14);L.position.set(0,2.8,-.25);root.add(L);
@@ -66,7 +66,7 @@
     for(let k=0;k<6;k++)B(.14,2.6,.1,k%2?0x2a5aa8:0x3a6ab8,-4.2+0,1.3,-1.4+k*.4,{ns:true});B(.1,.08,2.6,0x8a9ab0,-4.2,2.7,.0,{ns:true});
     B(.6,.1,.5,0x1a2a4a,-3.2,.9,2.0);B(.5,.6,.06,0x1a2a4a,-3.2,1.2,2.28,{ns:true});
     canvasPlane(1.4,.5,200,70,(c,w,h)=>{c.fillStyle='#1a2a4a';c.fillRect(0,0,w,h);c.fillStyle='#ffd23f';c.font="bold 26px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('GALLEY 후방',w/2,h/2)},root,0,2.7,-2.4);
-    addNpc(o,-1.2,-1.6,0,{pose:'idle',age:29,male:false,outfit:CREW()});addNpc(o,1.4,-1.5,0,{pose:'idle',age:33,male:true,outfit:CREW()});
+    addNpc(o,-1.2,-1.6,0,{job:'승무원',pose:'idle',age:29,male:false,outfit:CREW()});addNpc(o,1.4,-1.5,0,{job:'승무원',pose:'idle',age:33,male:true,outfit:CREW()});
     for(const x of[-2,2])glow(2.2,.05,.4,0xfff8e8,x,3.1,-.6,root);
   })();
 })();

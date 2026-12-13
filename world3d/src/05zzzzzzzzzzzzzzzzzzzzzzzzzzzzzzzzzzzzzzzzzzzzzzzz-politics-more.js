@@ -42,7 +42,7 @@
     canvasPlane(7,1,700,100,(c,w,h)=>{c.fillStyle='#14234a';c.fillRect(0,0,w,h);c.fillStyle='#ffe27a';c.font="bold 50px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('대한민국 국회 본회의',w/2,h/2+2)},k.root,0,10,zb+.45);
     B(13,4.6,.3,0x0a0a14,0,6.8,zb+.5);const lights=[];for(let r=0;r<8;r++)for(let c=0;c<24;c++)lights.push(G(.38,.3,.04,0x3a3a44,-5.75+c*.5,8.6-r*.42,zb+.68,k.root));
     const res=k.sign('가 결',0,5.0,zb+.68,3.4,.5,'#fff','#2a8a3a',26);const tally=k.sign('재석 192 · 찬성 130 · 반대 62',0,4.5,zb+.68,8,.34,'#ffe27a','#0a0a14',20);
-    addNpc(k.o,0,-9.2,0,{pose:'wave',age:62,male:true,outfit:GKOUT(0xf4f4f6,0x14141a,{jacket:0x14141a,tie:0x2a4a9a}),y:1.6});
+    addNpc(k.o,0,-9.2,0,{job:'정치인',pose:'wave',age:62,male:true,outfit:GKOUT(0xf4f4f6,0x14141a,{jacket:0x14141a,tie:0x2a4a9a}),y:1.6});
     k.npc(-3.6,-9.2,0,'idle',false,50,DRESS(0x3a3a4a));k.npc(3.6,-9.2,0,'idle',true,48,SUIT(0x2a2a3a));
     const gav=grp(k,1.4,2.0,-8.4);const gb=Bx(gav);gb(.5,.16,.16,0x6a4a2a,0,0,0,{ns:true});gb(.1,.5,.1,0x4a2e18,.35,-.1,0,{ns:true});B(.6,.12,.6,0x4a2e18,1.4,1.82,-8.4,{ns:true});
     GCROWD(k,{x0:-15,x1:15,z0:-5,rows:7,gx:1.1,gz:1.5,y:0,rise:.35,pal:[0x3a4a8a,0x8a8a9a,0x8a2a2a,0x2a5a8a,0xc8c8d0,0x4a4a5a,0x3a6a4a,0xe8e0d0]});
@@ -63,7 +63,7 @@
     for(let i=0;i<9;i++)B(30-i*.4,.24,2.2,0xd8d0c4,0,.12+i*.0,-6.4+i*.15-.0,{ns:true});
     k.sign('국 회 의 사 당',0,7,-8.6,10,.9,'#fff','#2a2a3a',34);
     B(18,.9,7,0x6a1a2a,0,.45,-2);B(18.2,.14,7.2,0xd8b84a,0,.95,-2,{ns:true});B(1.7,1.5,1,0x5a3a22,0,1.65,-3.4);k.sign('宣誓',0,1.7,-2.88,1.2,.6,'#ffe27a','#5a3a22',24);
-    k.npc(0,-4.2,0,'wave',true,58,GKOUT(0xf4f4f6,0x14142a,{jacket:0x14142a,tie:0x2a4a9a}));addNpc(k.o,-2.6,-3.6,.4,{pose:'idle',age:64,male:true,outfit:GKOUT(0x14141a,0x14141a,{jacket:0x14141a}),y:.9});addNpc(k.o,2.8,-3.6,-.3,{pose:'cheers',age:56,male:false,outfit:DRESS(0xe8608a),y:.9});
+    k.npc(0,-4.2,0,'wave',true,58,GKOUT(0xf4f4f6,0x14142a,{jacket:0x14142a,tie:0x2a4a9a}));addNpc(k.o,-2.6,-3.6,.4,{job:'정치인',pose:'idle',age:64,male:true,outfit:GKOUT(0x14141a,0x14141a,{jacket:0x14141a}),y:.9});addNpc(k.o,2.8,-3.6,-.3,{pose:'cheers',age:56,male:false,outfit:DRESS(0xe8608a),y:.9});
     tgk(k,-6,5.6,-6.6,3.6,2.4);tgk(k,6,5.6,-6.6,3.6,2.4);B(.14,6,.14,0xd8d8e0,-7.9,3.3,-6.6,{ns:true});B(.14,6,.14,0xd8d8e0,4.1,3.3,-6.6,{ns:true});
     B(.14,6,.14,0xd8d8e0,-7.9,3.3,-6.6,{ns:true});
     B(4,.06,24,0x8a1a2a,0,.04,10,{ns:true});

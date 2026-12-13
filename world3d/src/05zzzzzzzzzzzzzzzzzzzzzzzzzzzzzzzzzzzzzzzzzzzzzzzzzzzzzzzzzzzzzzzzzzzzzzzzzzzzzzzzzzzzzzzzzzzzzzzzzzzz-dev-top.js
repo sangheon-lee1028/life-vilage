@@ -31,7 +31,7 @@
     /* 간판 · 연산 계기판 */
     const st={t:0};k.sign('AI 데이터센터 「아틀라스」 가동',0,14.2,zb+.2,16,1.1,'#6ad0ff','#020308',46);
     canvasPlane(10,2.4,500,120,(c,w,h)=>{c.fillStyle='rgba(2,3,8,.9)';c.fillRect(0,0,w,h);c.fillStyle='#ffd23f';c.font="bold 24px 'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('실시간 연산 성능',w/2,34);c.fillStyle='#fff';c.font="bold 46px 'Malgun Gothic',sans-serif";c.fillText((1.18+Math.abs(Math.sin(st.t*.4))*.09).toFixed(3)+' 엑사플롭스',w/2,92)},k.root,0,6.4,zb+.25);const gauge=CPS[CPS.length-1];
-    for(const [x,z,y,f] of[[1.2,0,-.4,0],[-1,1.2,2.6,1]])addNpc(k.o,x,z,y,{pose:f?'typing':'readst',y:4,age:30+x*4,male:!f,outfit:DEV(f?3:1)});
+    for(const [x,z,y,f] of[[1.2,0,-.4,0],[-1,1.2,2.6,1]])addNpc(k.o,x,z,y,{job:'개발자',pose:f?'typing':'readst',y:4,age:30+x*4,male:!f,outfit:DEV(f?3:1)});
     k.lamp(0,10,-8,0x8a6aff,1.2,22);k.lamp(0,6,4,0x4ad8ff,.8,16);
     k.ticks.push(T=>{st.t=T;if(Math.floor(T*2)!==st.l){st.l=Math.floor(T*2);gauge.run&&gauge.run();
         for(let i=0;i<LN;i++){const r=(i*7919+st.l*104729)%100;col.setHex(r<55?0x4ad8ff:r<80?0x4aff8a:r<92?0x0a1a2a:0xffb42a);lm.setColorAt(i,col)}lm.instanceColor.needsUpdate=true}

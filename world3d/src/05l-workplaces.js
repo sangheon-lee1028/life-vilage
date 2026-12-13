@@ -35,8 +35,8 @@ function shellAdd(root,W,D,H,a,b,c,k,wk){roomShell(root,W,D,H,a,b,c,k,wk)}
   const seats=[wdesk(root,.6,-1.6,{two:true,scr:0x9be07a,chair:0xcc4a4a,top:0xf0e4c8}),wdesk(root,4,1.4,{scr:0xffd23f,chair:0x3a8a5a,top:0xf0e4c8}),wdesk(root,-3,1.2,{scr:0x7ad8ff,chair:0xe0a030,top:0xf0e4c8})];
   const o=regScene('work_dev',{root,cx,spots:{sit:{x:seats[0].x,y:0,z:seats[0].z,yaw:Math.PI},stand:{x:0,y:0,z:4.5,yaw:Math.PI}},cam:{near:[10.5,6.6,7.4],pos:[12,8,10],look:[0,1.6,-.4]},env:{hemi:.85,sun:.5},bg:0xf2ece0});
   const l=new THREE.PointLight(0xfff0d8,.6,30);l.position.set(0,4.4,1);root.add(l);
-  for(const s of seats.slice(1))addNpc(o,s.x,s.z,Math.PI,{pose:'game',age:27,male:Math.random()<.5,outfit:{top:pick1([0xff8f6a,0x6ad0ff,0xffd23f]),bottom:0x3a4256,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xeee}});
-  addNpc(o,6,-1.9,Math.PI,{pose:'idle',age:30,outfit:{top:0x8a5acc,bottom:0x3a4256,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xeee}});
+  for(const s of seats.slice(1))addNpc(o,s.x,s.z,Math.PI,{job:'개발자',tint:true,pose:'game',age:27,male:Math.random()<.5,outfit:{top:pick1([0xff8f6a,0x6ad0ff,0xffd23f]),bottom:0x3a4256,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xeee}});
+  addNpc(o,6,-1.9,Math.PI,{job:'개발자',tint:true,pose:'idle',age:30,outfit:{top:0x8a5acc,bottom:0x3a4256,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xeee}});
 })();
 /* ---- 법률 사무소 ---- */
 (function(){
@@ -51,7 +51,7 @@ function shellAdd(root,W,D,H,a,b,c,k,wk){roomShell(root,W,D,H,a,b,c,k,wk)}
   chair(root,.5,.1,0x3a2a22,0x3a2a22);chair(root,-.6,-3.9,0x7a1f2b,0x7a1f2b);chair(root,1.7,-3.9,0x7a1f2b,0x7a1f2b);
   const o=regScene('work_law',{root,cx,spots:{sit:{x:.5,y:0,z:.15,yaw:Math.PI},stand:{x:0,y:0,z:3,yaw:Math.PI}},cam:{near:[10.5,6.6,7.4],pos:[9.5,6,7.5],look:[.5,1.4,-1.5]},env:{hemi:.55,sun:.3},bg:0xd8c8b0});
   const l=new THREE.PointLight(0xffe9c0,.8,24);l.position.set(.5,3.6,-1);root.add(l);
-  addNpc(o,-.6,-3.85,0,{pose:'sit',age:38,y:.0,outfit:{top:0xf0f0f0,jacket:0x4a3a5a,bottom:0x4a3a5a,tie:null,skirt:false,ribbon:null,shoe:0x222}});
+  addNpc(o,-.6,-3.85,0,{job:'법조인',pose:'sit',age:38,y:.0,outfit:{top:0xf0f0f0,jacket:0x4a3a5a,bottom:0x4a3a5a,tie:null,skirt:false,ribbon:null,shoe:0x222}});
 })();
 /* ---- 관공서 민원 창구 ---- */
 (function(){
@@ -65,7 +65,7 @@ function shellAdd(root,W,D,H,a,b,c,k,wk){roomShell(root,W,D,H,a,b,c,k,wk)}
   B(.1,3.2,.1,0xaaa,7.5,1.6,-D/2+.7,{ns:true});B(1.2,.8,.05,0xf6f6f6,7.5,3.4,-D/2+.7,{ns:true});B(.1,3.2,.1,0xaaa,8.2,1.6,-D/2+.7,{ns:true});B(1.2,.8,.05,0x2a5fa8,8.2,3.4,-D/2+.7,{ns:true});
   const o=regScene('work_gov',{root,cx,spots:{sit:{x:-1.8,y:0,z:-2.9,yaw:0,h:.54},stand:{x:-1.8,y:0,z:-2.9,yaw:0}},cam:{near:[10.5,6.6,7.4],pos:[8,5.6,5.6],look:[-1,1.4,-2.6]},env:{hemi:.85,sun:.5},bg:0xe4ecf4});
   const l=new THREE.PointLight(0xffffff,.6,32);l.position.set(0,4.6,1);root.add(l);
-  for(const x of[1.8,5.4])addNpc(o,x,-2.9,0,{pose:'game',y:0,age:35,outfit:{top:0xf6f6f6,jacket:0x4a5a7a,bottom:0x3a4256,tie:null,skirt:false,ribbon:null,shoe:0x222}});
+  for(const x of[1.8,5.4])addNpc(o,x,-2.9,0,{job:'외교관',tint:true,pose:'game',y:0,age:35,outfit:{top:0xf6f6f6,jacket:0x4a5a7a,bottom:0x3a4256,tie:null,skirt:false,ribbon:null,shoe:0x222}});
   for(const [x,z,m] of[[-1.8,-.4,true],[1.8,-.4,false],[3,2.2,true]])addNpc(o,x,z,Math.PI,{pose:'idle',male:m,age:Math.round(rand(25,70))});
 })();
 /* ---- 방송국·편집국 ---- */
@@ -79,7 +79,7 @@ function shellAdd(root,W,D,H,a,b,c,k,wk){roomShell(root,W,D,H,a,b,c,k,wk)}
   B(.1,1.5,.1,0x222,-6.5,.75,4,{ns:true});B(.6,.4,.5,0x15151c,-6.5,1.7,4,{ns:true});B(.3,.2,.3,0x333,-6.5,1.7,3.7,{ns:true});
   const o=regScene('work_news',{root,cx,spots:{sit:{x:seats[0].x,y:0,z:seats[0].z,yaw:Math.PI},stand:{x:0,y:0,z:4.5,yaw:Math.PI}},cam:{near:[10.5,6.6,7.4],pos:[11.5,7.2,10.5],look:[0,1.6,-.4]},env:{hemi:.55,sun:.2},bg:0x2a3442});
   const l=new THREE.PointLight(0xdfe8ff,.7,28);l.position.set(0,4.4,1);root.add(l);
-  for(const s of seats.slice(1))addNpc(o,s.x,s.z,Math.PI,{pose:'game',age:32,outfit:{top:0xf6f6f6,jacket:null,bottom:0x3a4256,tie:null,skirt:false,ribbon:null,shoe:0x222}});
+  for(const s of seats.slice(1))addNpc(o,s.x,s.z,Math.PI,{job:'기자',pose:'game',age:32,outfit:{top:0xf6f6f6,jacket:null,bottom:0x3a4256,tie:null,skirt:false,ribbon:null,shoe:0x222}});
   o.tick=(T)=>{tvs.forEach((m,i)=>{setC(m,Math.floor(T*.7+i)%2?[0x2a5fa8,0xcc3a4a,0x2f8a5a,0x8a5acc,0xe0a030][i]:0x3a4a6a)})};
 })();
 /* ---- 아틀리에: 이젤·캔버스·물감 ---- */
@@ -95,7 +95,7 @@ function shellAdd(root,W,D,H,a,b,c,k,wk){roomShell(root,W,D,H,a,b,c,k,wk)}
   B(.8,.05,.5,0x15151c,s.x,1.04,s.z-1.3,{ns:true});   // 그림 태블릿
   const o=regScene('work_studio',{root,cx,spots:{sit:{x:s.x,y:0,z:s.z,yaw:Math.PI},stand:{x:-2,y:0,z:1.2,yaw:Math.PI}},cam:{near:[10.5,6.6,7.4],pos:[10.5,6.6,8.4],look:[-.2,1.4,-.8]},env:{hemi:.95,sun:.7},bg:0xf6f0e4});
   const l=new THREE.PointLight(0xfff0d8,.5,24);l.position.set(0,4,0);root.add(l);
-  addNpc(o,-4,0,Math.PI+.4,{pose:'idle',age:29,male:false,outfit:{top:0xffffff,jacket:null,bottom:0x4a4a56,tie:null,skirt:false,ribbon:0xff8fb8,shoe:0xeee}});
+  addNpc(o,-4,0,Math.PI+.4,{job:'디자이너',pose:'idle',age:29,male:false,outfit:{top:0xffffff,jacket:null,bottom:0x4a4a56,tie:null,skirt:false,ribbon:0xff8fb8,shoe:0xeee}});
 })();
 /* ---- 연구실 ---- */
 (function(){
@@ -109,7 +109,7 @@ function shellAdd(root,W,D,H,a,b,c,k,wk){roomShell(root,W,D,H,a,b,c,k,wk)}
   const o=regScene('work_lab',{root,cx,spots:{sit:{x:s.x,y:0,z:s.z,yaw:Math.PI},stand:{x:0,y:0,z:2.6,yaw:Math.PI}},cam:{near:[10.5,6.6,7.4],pos:[10,6.4,8.2],look:[.4,1.4,-1.2]},env:{hemi:.9,sun:.6},bg:0xeaf0f6});
   const l=new THREE.PointLight(0xffffff,.6,24);l.position.set(0,4,0);root.add(l);
   const COAT={top:0xffffff,jacket:0xffffff,bottom:0x3a4256,tie:null,skirt:false,ribbon:null,shoe:0x222};
-  addNpc(o,-2,-.6,Math.PI,{pose:'idle',age:30,outfit:COAT});addNpc(o,-4,-.5,Math.PI,{pose:'game',y:.0,age:28,male:false,outfit:COAT});
+  addNpc(o,-2,-.6,Math.PI,{job:'엔지니어',pose:'idle',age:30,outfit:COAT});addNpc(o,-4,-.5,Math.PI,{job:'엔지니어',pose:'game',y:.0,age:28,male:false,outfit:COAT});
 })();
 /* ---- 금융·증권 트레이딩 룸 ---- */
 (function(){
@@ -120,6 +120,6 @@ function shellAdd(root,W,D,H,a,b,c,k,wk){roomShell(root,W,D,H,a,b,c,k,wk)}
   const seats=[wdesk(root,.6,-.4,{two:true,scr:0x4ad08a,top:0x3a3f4a,chair:0x2a2f3c}),wdesk(root,-3.6,1.2,{two:true,scr:0xff6a6a,top:0x3a3f4a,chair:0x2a2f3c}),wdesk(root,4.8,1.2,{two:true,scr:0x4ad08a,top:0x3a3f4a,chair:0x2a2f3c})];
   const o=regScene('work_fin',{root,cx,spots:{sit:{x:seats[0].x,y:0,z:seats[0].z,yaw:Math.PI},stand:{x:0,y:0,z:4.5,yaw:Math.PI}},cam:{near:[10.5,6.6,7.4],pos:[12,7.4,10.5],look:[0,1.6,-.4]},env:{hemi:.45,sun:.15},bg:0x161a2a});
   const l=new THREE.PointLight(0xb8d0ff,.7,28);l.position.set(0,4.4,1);root.add(l);
-  for(const s of seats.slice(1))addNpc(o,s.x,s.z,Math.PI,{pose:'game',age:33,outfit:{top:0xffffff,jacket:0x1f2433,bottom:0x1f2433,tie:0x2a5fa8,skirt:false,ribbon:null,shoe:0x222}});
+  for(const s of seats.slice(1))addNpc(o,s.x,s.z,Math.PI,{job:'금융인',pose:'game',age:33,outfit:{top:0xffffff,jacket:0x1f2433,bottom:0x1f2433,tie:0x2a5fa8,skirt:false,ribbon:null,shoe:0x222}});
   o.tick=(T)=>{tick.forEach((m,i)=>setC(m,Math.floor(T*3+i)%3===0?0xff5a5a:0x4ad08a))};
 })();

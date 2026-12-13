@@ -85,7 +85,7 @@ function issDetail(k,opt){
   M(new THREE.TorusGeometry(3.6,.16,8,40),0x8a92a2,cx0,3.7,zb+.6).scale.set(1,.88,1);
   /* 승무원들: 떠서 일하고 먹고 읽는다 */
   const fl=[];const crew=[[-9.2,-1.0,-PI/2,'typing',0x2a4a9a,3.3,0,-.25],[-2.4,-2.6,0,'idle',0xd83a3a,6.2,PI,0],[3.6,-1.2,.7,'carry',0x3aa86a,3.0,PI/2,0],[8.4,.6,-.3,'wave',0xe8a838,2.0,-.5,.25],[-5.4,-4.2,PI*.9,'idle',0x8a3ac8,2.4,-PI/2,.1]];
-  crew.forEach(([x,z,yw,po,c,y,rz,rx],i)=>{addNpc(k.o,x,z,yw,{pose:po,y:y,age:34+i*3,male:i%2===0,outfit:POLO(c)});fl.push([k.o.npcs[k.o.npcs.length-1].p,y,rz,i,rx||0])});
+  crew.forEach(([x,z,yw,po,c,y,rz,rx],i)=>{addNpc(k.o,x,z,yw,{job:'NASA 연구원',pose:po,y:y,age:34+i*3,male:i%2===0,outfit:POLO(c)});fl.push([k.o.npcs[k.o.npcs.length-1].p,y,rz,i,rx||0])});
   const items=[];for(let i=0;i<12;i++){const m=B(.3+(i%3)*.12,.2,.24,[0xe8a838,0x6ac85a,0xe86a4a,0xf4f4f0,0x3a8ad8][i%5],-8+i*1.5,1.6+(i*7%30)/10,-1+(i%4)*.9,{ns:true});items.push([m,m.position.x,m.position.y,m.position.z,i])}
   const bub=new THREE.Mesh(new THREE.SphereGeometry(.34,12,10),new THREE.MeshBasicMaterial({color:0x9ad8ff,transparent:true,opacity:.55}));bub.position.set(3.4,3.2,-1);k.root.add(bub);
   k.sign('국제 우주정거장 · 거주 모듈',5.6,7.0,zb+.4,8,.7,'#fff','#14234a',26);

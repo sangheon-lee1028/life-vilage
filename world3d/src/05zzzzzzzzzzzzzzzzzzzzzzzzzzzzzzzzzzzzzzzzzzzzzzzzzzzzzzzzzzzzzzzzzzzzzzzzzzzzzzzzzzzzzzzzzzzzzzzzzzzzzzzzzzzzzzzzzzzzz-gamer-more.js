@@ -39,7 +39,7 @@
   W(()=>{const k=init(GK('gamer_house',16,12,4,0xc8b8a0,0xe8e4dc,0xa89878,'wood',{pos:[5.6,3,5.6],look:[-1,1.3,-1.6]},{hemi:.7,sun:.3},0xe8e4dc,{x:-.8,y:0,z:-1.6,yaw:PI}));const{B,M,zb}=k;
     /* 나란히 놓인 5자리 (게이밍 의자 · 듀얼 모니터) */
     const mons=[];B(10,.08,1,0x14141a,-1,.8,-3.2);for(let i=0;i<5;i++){const x=-5+i*2;mons.push(MON(k,x-.35,1.35,-3.5,0,.7));mons.push(MON(k,x+.35,1.35,-3.5,0,.7));G(k,.6,.02,.2,0xff4ad8,x,.86,-3)}
-    [-5,-3,-1,1,3].forEach((x,i)=>{if(i===2)return;addNpc(k.o,x,-2.1,PI,{pose:'game',age:19+i,male:true,outfit:JERSEY(0xc8283a)})});
+    [-5,-3,-1,1,3].forEach((x,i)=>{if(i===2)return;addNpc(k.o,x,-2.1,PI,{job:'프로게이머',tint:true,pose:'game',age:19+i,male:true,outfit:JERSEY(0xc8283a)})});
     /* 코치 + 전술 화이트보드 (지도 위 화살표가 그려짐) */
     k.npc(5.2,-1.6,-1.2,'preach',true,34,GKOUT(0x14141a,0x2a2a32,{jacket:0x14141a}));
     const st={t:0};B(3.4,2.2,.08,0xf4f4f0,5.6,2,-4.6);canvasPlane(3.2,2,240,150,(c,w,h)=>{c.fillStyle='#f4f4f0';c.fillRect(0,0,w,h);c.strokeStyle='#8a8a92';c.lineWidth=2;c.strokeRect(20,10,200,130);c.beginPath();c.moveTo(20,140);c.lineTo(220,10);c.stroke();
@@ -59,7 +59,7 @@
     /* 중앙 무대 + 두 팀 유리 부스 (빨강 · 파랑) */
     B(30,2,10,0x14141a,0,1,-6);G(k,30.2,.08,.1,0x4ad8ff,0,2.04,-1);
     for(const [x,c] of[[-7,0xff4a6a],[7,0x4ad8ff]]){const gb=k.M(new THREE.BoxGeometry(9,3.4,3.2),0xa8d8f8,x,3.9,-5,0,.18);G(k,9,.06,.06,c,x,5.6,-3.4);G(k,9,.06,.06,c,x,2.2,-3.4);
-      for(let i=0;i<5;i++){B(.6,.06,.4,0x14141a,x-3.4+i*1.7,2.9,-4.6);G(k,.6,.36,.02,c,x-3.4+i*1.7,3.3,-5.2);if(!(c===0xff4a6a&&i===2))addNpc(k.o,x-3.4+i*1.7,-3.9,PI,{pose:'game',y:2.2,age:21+i,male:true,outfit:JERSEY(c===0xff4a6a?0xc8283a:0x2a4ad8)})}}
+      for(let i=0;i<5;i++){B(.6,.06,.4,0x14141a,x-3.4+i*1.7,2.9,-4.6);G(k,.6,.36,.02,c,x-3.4+i*1.7,3.3,-5.2);if(!(c===0xff4a6a&&i===2))addNpc(k.o,x-3.4+i*1.7,-3.9,PI,{job:'프로게이머',tint:true,pose:'game',y:2.2,age:21+i,male:true,outfit:JERSEY(c===0xff4a6a?0xc8283a:0x2a4ad8)})}}
     /* 거대 화면 3장 (경기 화면 · 점수) */
     const st={t:0};const scr=[];[[0,14,-27,40,14],[-30,12,-10,20,10],[30,12,-10,20,10]].forEach(([x,y,z,w,h],i)=>{const ry=i===0?0:(i===1?PI/3:-PI/3);B(w+1,h+1,.4,0x0a0a0e,x,y,z,{ns:true}).rotation.y=ry;
       const p=canvasPlane(w,h,Math.round(w*14),Math.round(h*14),(c,cw,ch)=>{const g=c.createLinearGradient(0,0,cw,ch);g.addColorStop(0,'#1a0a2a');g.addColorStop(1,'#0a1a3a');c.fillStyle=g;c.fillRect(0,0,cw,ch);

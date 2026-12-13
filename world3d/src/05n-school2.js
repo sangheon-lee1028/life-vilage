@@ -29,6 +29,6 @@
   const me=seats.find(s=>s.r===2&&s.c===3);
   const o=regScene('lecture',{root,cx,seats,spots:{sit:{x:me.x,y:0,z:me.z,yaw:Math.PI,h:me.y+.78},stand:{x:0,y:0,z:6,yaw:Math.PI}},cam:{near:[9,5.5,-8],pos:[15,9,-5.5],look:[0,1.8,2]},env:{hemi:.8,sun:.4},bg:0xe4e0d6});o.me=me;
   const l=new THREE.PointLight(0xfff4e0,.7,40);l.position.set(0,6,1);root.add(l);
-  addNpc(o,4.4,-5.5,0,{pose:'preach',age:48,male:true,outfit:{top:0xf0f0f0,jacket:0x5a4a3a,bottom:0x3a3a46,tie:0x2a5fa8,skirt:false,ribbon:null,shoe:0x222}});
+  addNpc(o,4.4,-5.5,0,{job:'교사',pose:'preach',age:48,male:true,outfit:{top:0xf0f0f0,jacket:0x5a4a3a,bottom:0x3a3a46,tie:0x2a5fa8,skirt:false,ribbon:null,shoe:0x222}});
   for(const s of seats){if(s===me||Math.random()<.45)continue;addNpc(o,s.x,s.z,Math.PI,{pose:Math.random()<.3?'game':'study',y:s.y+.28,age:Math.round(rand(19,25)),male:Math.random()<.5})}
 })();

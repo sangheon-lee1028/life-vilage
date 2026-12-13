@@ -151,7 +151,7 @@
     for(let i=0;i<6;i++){const x=-6+i*1.1;k.npc(x,2.2,face(x,2.2,-5,-5),i%2?'idle':'wave',i%2===0,23+i,CREW(i%3===0))}
     k.npc(0,4.4,PI,'wave',true,45,GKOUT(0xe8e8ee,0x1a2a4a,{jacket:0x1a2a4a,tie:0xd8b84a}));
     for(const x of[4,5.4]){k.npc(x,2.6,PI*.9,'idle',x>5,24,CREW(x>5));B(.5,.6,.1,0xffa83a,x,1.5,2.4,{ns:true})}
-    const sl=addNpc(k.o,-5,-5,PI/2,{pose:'idle',age:24,male:false,outfit:CREW(true),y:3});
+    const sl=addNpc(k.o,-5,-5,PI/2,{job:'승무원',pose:'idle',age:24,male:false,outfit:CREW(true),y:3});
     k.ticks.push((T)=>{const u=((T*.22)%1),x=-5+u*8,y=3.1-u*2.5;placePerson(sl,k.o.cx+x,Math.max(.4,y),-5,PI/2);raft.position.y=.5+Math.sin(T*1.5)*.05});
     k.plant(13,4,2);k.lamp(0,7,0,0xfff8e8,1.1,30);
     GFIN(k);

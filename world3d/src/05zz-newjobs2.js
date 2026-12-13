@@ -47,7 +47,7 @@
     const gulls=[];for(let i=0;i<7;i++){const g=new THREE.Group();root.add(g);box(.5,.18,.2,0xf4f4f6,0,0,0,g,{ns:true});box(.9,.04,.3,0xf4f4f6,0,.08,0,g,{ns:true});gulls.push(g)}
     const o=regScene('ocean_deck',{root,cx,spots:{stand:{x:3,y:1.4,z:2.8,yaw:Math.PI},sit:{x:3,y:1.4,z:2.8,yaw:Math.PI}},cam:{pos:[9,5,13],look:[0,2.4,-1]},env:{hemi:1,sun:.9},bg:0x9ad8ff});
     const DS=(c)=>({top:c,bottom:0x2a3a5a,jacket:c,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:0xe8a838});
-    addNpc(o,-1,2.4,Math.PI,{pose:'idle',age:44,male:true,outfit:DS(0xff8a2a),y:1.4});addNpc(o,5.4,1,Math.PI*1.3,{pose:'wave',age:31,male:false,outfit:DS(0x3a8ae8),y:1.4});addNpc(o,.6,-1.6,Math.PI*.2,{pose:'idle',age:27,male:true,outfit:DS(0xf4f4f6),y:1.4});
+    addNpc(o,-1,2.4,Math.PI,{job:'해양 탐사원',tint:true,pose:'idle',age:44,male:true,outfit:DS(0xff8a2a),y:1.4});addNpc(o,5.4,1,Math.PI*1.3,{job:'해양 탐사원',tint:true,pose:'wave',age:31,male:false,outfit:DS(0x3a8ae8),y:1.4});addNpc(o,.6,-1.6,Math.PI*.2,{job:'해양 탐사원',tint:true,pose:'idle',age:27,male:true,outfit:DS(0xf4f4f6),y:1.4});
     o.tick=T=>{wv.forEach((m,i)=>{m.position.x+=.01;if(m.position.x>40)m.position.x=-40;m.position.y=.03+Math.abs(Math.sin(T+i))*.05});root.position.y=Math.sin(T*.8)*.06;hook.position.y=4.8+Math.sin(T*.9)*.3;gulls.forEach((g,i)=>{const a=T*.5+i*.9;g.position.set(Math.cos(a)*14,9+Math.sin(a*2)*.6+i%3,Math.sin(a)*8-6);g.rotation.y=-a;g.rotation.z=Math.sin(T*6+i)*.3})};
   })();
 })();

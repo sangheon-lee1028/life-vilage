@@ -70,7 +70,7 @@
     k.B(14.4,7.4,.2,0x0a0a0e,0,5,zb+.1,{ns:true});
     k.sign('NEXT MATCH  vs  라이벌 FC',-10,8,zb+.2,7,.9,'#ffd23f','#0a0a0e',34);
     /* 선수 의자 3줄 + 감독 */
-    for(let r=0;r<3;r++)for(let c=0;c<6;c++){const x=-7.5+c*3,z=1+r*2.6;k.B(1.6,.08,.9,0x5a3a22,x,.78,z+.7,{ns:true});k.B(.5,.5,.5,0x2a2a34,x,.25,z,{ns:true});addNpc(k.o,x,z,PI,{pose:'sit',age:22+c+r,male:true,outfit:jersey([0xe8403a,0x3a6ae8,0xf4d83a][r],0x14141a,{})})}
+    for(let r=0;r<3;r++)for(let c=0;c<6;c++){const x=-7.5+c*3,z=1+r*2.6;k.B(1.6,.08,.9,0x5a3a22,x,.78,z+.7,{ns:true});k.B(.5,.5,.5,0x2a2a34,x,.25,z,{ns:true});addNpc(k.o,x,z,PI,{job:'축구선수',tint:true,pose:'sit',age:22+c+r,male:true,outfit:jersey([0xe8403a,0x3a6ae8,0xf4d83a][r],0x14141a,{})})}
     k.npc(5,-4,PI*.4,'preach',true,48,jersey(0x2a2a3a,0x14141a,{jacket:0x2a2a3a,tie:0x8a2a3a}));
     k.B(6,.06,.5,0xe8e8f0,-9,2.2,zb+.4,{ns:true});for(let i=0;i<5;i++)k.B(.8,1.2,.04,0xf4f4f0,-11+i*1.4,3.2,zb+.4,{ns:true});
     k.lamp(0,7.5,0,0x9ac8ff,1,28);const rows=G(k,14,.04,.04,0x4ac8ff,0,8.6,zb+.3);
@@ -154,7 +154,7 @@
     STAND(k,0,-52,100,0,-1,6,1,1.2,0,PAL1);k.B(100,7,1,0x2a2a3a,0,3.5,-64);
     /* 벤치 + 선수 · 방망이 거치대 · 물통 · 해바라기씨 */
     k.B(14,.18,1.2,0x7a5a3a,-2,.7,5,{ns:true});k.B(14,1.4,.2,0x5a3a22,-2,1.4,5.8,{ns:true});
-    const cols=[0xf4f4f6,0xe8e8f0];const bn=[];for(let i=0;i<7;i++)bn.push(addNpc(k.o,-7.5+i*2,4.7,0,{pose:'sit',age:24+i,male:true,outfit:jersey(cols[i%2],0x1a2a5a,{cap:0x1a2a5a})}));
+    const cols=[0xf4f4f6,0xe8e8f0];const bn=[];for(let i=0;i<7;i++)bn.push(addNpc(k.o,-7.5+i*2,4.7,0,{job:'야구선수',tint:true,pose:'sit',age:24+i,male:true,outfit:jersey(cols[i%2],0x1a2a5a,{cap:0x1a2a5a})}));
     for(let i=0;i<6;i++){const b=bx(k.root,.1,1.9,.1,0xc8a060,8+i*.35,1,6.5);b.rotation.z=.12}k.B(2.2,.2,.5,0x5a4a3a,8.9,.5,6.8,{ns:true});
     k.B(.9,.9,.9,0xe8803a,10.8,.5,6.2);k.B(.12,.3,.12,0xf4f4f0,10.8,1.1,5.7,{ns:true});for(let i=0;i<8;i++)k.B(.2,.06,.14,0xf4f4f0,-4.6+(i*3%9)*.8,.1,3.3+(i%3)*.5,{ns:true});
     k.npc(-1,-1.4,0,'preach',true,50,jersey(0xf4f4f6,0x1a2a5a,{cap:0x1a2a5a}));k.npc(3,-1.2,0,'wave',true,28,jersey(0xf4f4f6,0x1a2a5a,{cap:0x1a2a5a}));
@@ -265,7 +265,7 @@
     STAND(k,0,-22,52,0,-1,8,.6,1.1,0,PAL1,'jack');STAND(k,-27,0,36,1,0,5,.6,1.1,PI/2,PAL1,'jack');STAND(k,27,0,36,-1,0,5,.6,1.1,-PI/2,PAL1,'jack');
     k.B(14,5,1.2,0x0a0a0e,0,17,-30);canvasPlane(13,4,260,80,(c,w,h)=>{c.fillStyle='#0a0a0e';c.fillRect(0,0,w,h);c.fillStyle='#ffd23f';c.font='bold 34px sans-serif';c.textAlign='center';c.fillText('4쿼터  00:41',w/2,34);c.fillStyle='#ff4a4a';c.fillText('HOME 88 : 90 AWAY   TIMEOUT',w/2,68)},k.root,0,17,-29.3);
     /* 벤치 + 벤치 선수 + 가운데 모인 선수 원 + 감독 */
-    k.B(12,.2,1.2,0x2a2a3a,-12,.7,9,{ns:true});for(let i=0;i<6;i++)addNpc(k.o,-16+i*2,8.8,PI,{pose:'sit',age:23+i,male:true,outfit:jersey(0x6a2a8a,0xf4d83a,{})});
+    k.B(12,.2,1.2,0x2a2a3a,-12,.7,9,{ns:true});for(let i=0;i<6;i++)addNpc(k.o,-16+i*2,8.8,PI,{job:'농구선수',tint:true,pose:'sit',age:23+i,male:true,outfit:jersey(0x6a2a8a,0xf4d83a,{})});
     const ring=[];for(let i=0;i<5;i++){const a=i/5*PI*2+.3;const m=MAN(k,0x6a2a8a,0xf4d83a,{hair:[0x151517,0x2b1d14][i%2]});m.g.position.set(Math.cos(a)*2.2,0,Math.sin(a)*2.2);m.g.rotation.y=-a-PI/2;ring.push(m)}
     const coach=MAN(k,0x2a2a3a,0x14141a,{hair:0x8a8a92});coach.g.position.set(0,0,0);coach.g.rotation.y=PI*.2;const board=bx(coach.g,.9,.6,.06,0xf4f4f0,0,1.4,.4);
     k.B(.3,.4,.3,0x6a4a2a,6,.5,2);for(let i=0;i<5;i++)k.B(.5,.3,.5,[0xf4f4f0,0xf4d83a][i%2],-2.5+i*1.4,.2,4,{ns:true});
@@ -284,7 +284,7 @@
     /* 공중에 뜬 공 · 점프 슛 · 수비수 · 얼어붙은 선수 */
     const sh=MAN(k,0xf4f4f6,0x14143a,{hair:0x151517});const df=MAN(k,0x3a6ae8,0xf4f4f6);const ball=SPH(k,.24,0xe87a2a,0,2,-8,0x602000);
     const fr=[];for(let i=0;i<8;i++){const m=MAN(k,i%2?0xf4f4f6:0x3a6ae8,i%2?0x14143a:0xf4f4f6);m.g.position.set(-8+i*2.4,0,-12+(i%3)*3);m.g.rotation.y=PI;m.aL.rotation.z=2.6;m.aR.rotation.z=-2.6;fr.push(m)}
-    for(let i=0;i<6;i++)addNpc(k.o,-14+i*2.4,2,PI,{pose:'wave',age:30,male:true,outfit:jersey(0xf4f4f6,0x14143a,{})});k.B(16,.2,1,0x2a2a3a,0,.7,3,{ns:true});
+    for(let i=0;i<6;i++)addNpc(k.o,-14+i*2.4,2,PI,{job:'농구선수',tint:true,pose:'wave',age:30,male:true,outfit:jersey(0xf4f4f6,0x14143a,{})});k.B(16,.2,1,0x2a2a3a,0,.7,3,{ns:true});
     const flash=[];for(let i=0;i<50;i++)flash.push(G(k,.12,.12,.04,0xffffff,-26+(i*11)%52,2+(i%7)*1.4,-24));const rot=[];for(let i=0;i<4;i++){const b=GBEAM(k,-18+i*12,16,-6,0xff4a4a,14,1.8);rot.push(b)}
     k.ticks.push(T=>{const per=4,t=(T%per)/per;const u=Math.min(1,t/.7),left=Math.round(30*(1-u)*(1-u*.0));dr(Math.max(0,Math.ceil(30*(1-u))-1<0?0:Math.ceil(30*(1-u))-1));
       sh.g.position.set(0,Math.sin(Math.min(1,t/.35)*PI)*.8,-3);sh.aL.rotation.x=sh.aR.rotation.x=-2.6;df.g.position.set(.6,Math.sin(Math.min(1,t/.35)*PI)*.7,-4.4);df.g.rotation.y=PI;df.aL.rotation.z=2.9;

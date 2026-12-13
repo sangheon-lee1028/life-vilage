@@ -175,7 +175,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};
   function fitPer(p,h){const hb=new THREE.Box3().setFromObject(p.g),H=Math.max(1.2,hb.max.y-hb.min.y);p.g.scale.multiplyScalar(h/H)}
   function tint(g,emi,mix,col,op){g.traverse(o=>{if(!o.material)return;const arr=Array.isArray(o.material)?o.material:[o.material];const nn=arr.map(m=>{const c=m.clone();if(op!=null){c.transparent=true;c.opacity=op;c.depthWrite=false}if(c.emissive)c.emissive.setHex(emi);if(c.color&&col!=null)c.color.lerp(new THREE.Color(col),mix);return c});o.material=Array.isArray(o.material)?nn:nn[0]})}
-  const pOpt={male,age:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})};
+  const pOpt={male,age:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'배우',noProp:true,outfit:Object.assign({},SS.outfit||{})};
   let meP=person(pOpt),gP=person(pOpt);
   const fallback=()=>{const g=new THREE.Group();BX(.5,.9,.34,M(0x2a2a3a),0,.9,0,g);BX(.36,.36,.36,M(0xffdcc0),0,1.55,0,g);return{g}};
   if(!meP)meP=fallback();else fitPer(meP,1.85);if(!gP)gP=fallback();else fitPer(gP,1.85);

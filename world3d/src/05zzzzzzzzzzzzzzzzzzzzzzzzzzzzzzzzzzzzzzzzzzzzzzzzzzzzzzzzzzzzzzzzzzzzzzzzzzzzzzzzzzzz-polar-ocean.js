@@ -38,7 +38,7 @@
     const sm=grp(root,0,0,0),sb=Bx(sm);sb(1.6,.6,.7,0xe8a82a,0,.7,0);sb(.8,.4,.5,0x2a2a30,-.3,1.1,0);sb(1.8,.1,.4,0x2a2a30,0,.3,.3);sb(1.8,.1,.4,0x2a2a30,0,.3,-.3);G(.2,.2,.3,0xfff4c0,.85,.8,0,sm);
     /* 사람들 */
     const o=regScene('polar_ice_core',{root,cx,spots:{stand:{x:2.4,y:0,z:3.2,yaw:PI*.9}},cam:{pos:[11,5.6,14],look:[0,2.8,-3]},env:{hemi:1.1,sun:1},bg:0xb0d4f4});
-    [[-4,2.2,.5,'carry',0xe8403a],[-6.2,1.8,-.3,'idle',0xe8a82a],[4.4,-.4,PI*.8,'carry',0x3a8ae8],[1.4,-2.6,PI,'wave',0xe8403a],[7.4,1.4,PI*1.1,'idle',0xe8a82a]].forEach(([x,z,yw,po,c],i)=>addNpc(o,x,z,yw,{pose:po,age:34+i*4,male:i%2===0,outfit:PARKA(c)}));
+    [[-4,2.2,.5,'carry',0xe8403a],[-6.2,1.8,-.3,'idle',0xe8a82a],[4.4,-.4,PI*.8,'carry',0x3a8ae8],[1.4,-2.6,PI,'wave',0xe8403a],[7.4,1.4,PI*1.1,'idle',0xe8a82a]].forEach(([x,z,yw,po,c],i)=>addNpc(o,x,z,yw,{job:'극지 연구원',tint:true,pose:po,age:34+i*4,male:i%2===0,outfit:PARKA(c)}));
     const sn=snow(root,120,18,12,10,.02);
     ticks.push((T)=>{rod.position.y=Math.sin(T*.5)*1.4;rod.rotation.y=T*9;const u=((T*.18)%1);core.position.set(0,.2+u*3.4,-6);core.visible=u>.15;steam.forEach((m,i)=>{const k=(T*.5+i*.17)%1;m.position.set(10+k*1.4,2.2+k*3,-5);m.scale.setScalar(.5+k*1.4)});const a=T*.3;sm.position.set(Math.cos(a)*9,0,5+Math.sin(a)*3);sm.rotation.y=-a-PI/2;sn(T,1)});
     o.tick=(T)=>ticks.forEach(f=>f(T));
@@ -59,8 +59,8 @@
     const cat=grp(root,0,0,6.4),cb=Bx(cat);cb(3.6,1.4,1.8,0xe8803a,0,1,0);cb(1.6,1,1.7,0x2a3a4a,.9,1.9,0);cb(3.8,.5,.6,0x2a2a30,0,.35,.9);cb(3.8,.5,.6,0x2a2a30,0,.35,-.9);const hl1=G(.3,.3,.3,0xfff4c0,1.85,1.1,.5,cat),hl2=G(.3,.3,.3,0xfff4c0,1.85,1.1,-.5,cat);
     for(const z of[-.5,.5]){const c=new THREE.Mesh(new THREE.ConeGeometry(1.6,7,16,1,true),MB(0xfff4c0,.14));c.rotation.z=-PI/2;c.position.set(5.3,1.1,z);c.material.side=THREE.DoubleSide;cat.add(c)}
     const o=regScene('polar_blizzard',{root,cx,spots:{stand:{x:-2.6,y:0,z:-2.6,yaw:PI*.2}},cam:{pos:[9,4.6,14],look:[0,2.2,-2]},env:{hemi:.75,sun:.2},bg:0x8a96a6,path:null});
-    addNpc(o,-1.8,-2.4,PI*.9,{pose:'wave',age:50,male:true,outfit:PARKA(0xe8403a)});
-    for(let i=0;i<3;i++)addNpc(o,0,0,0,{path:[[-4,3.4],[12,3.4],[12,3.5],[-4,3.5]],sp:.75,d:i*7,age:30+i*5,male:i%2===0,outfit:PARKA([0xe8a82a,0x3a8ae8,0xe8403a][i])});
+    addNpc(o,-1.8,-2.4,PI*.9,{job:'극지 연구원',tint:true,pose:'wave',age:50,male:true,outfit:PARKA(0xe8403a)});
+    for(let i=0;i<3;i++)addNpc(o,0,0,0,{job:'극지 연구원',tint:true,path:[[-4,3.4],[12,3.4],[12,3.5],[-4,3.5]],sp:.75,d:i*7,age:30+i*5,male:i%2===0,outfit:PARKA([0xe8a82a,0x3a8ae8,0xe8403a][i])});
     const sn=snow(root,260,20,10,12,.22);const wind=[];for(let i=0;i<14;i++)wind.push(G(2.4+(i%3),.05,.05,0xffffff,-18+i*3,1+(i*5)%7,-4+(i%5)*2,root));
     const lt=new THREE.PointLight(0xffd88a,1,16);lt.position.set(-1,2.6,-3);root.add(lt);
     ticks.push((T)=>{sn(T,1);wind.forEach((w,i)=>{w.position.x+=.5+(i%3)*.1;if(w.position.x>20)w.position.x=-20});fl.forEach((f,i)=>{f.rotation.y=Math.sin(T*9+i)*.9;f.scale.x=1+Math.sin(T*11+i)*.2});beacon.visible=Math.sin(T*4)>0;blades.rotation.y=T*6;cat.position.x=14-((T*2.4)%34);hl1.visible=hl2.visible=true;lt.intensity=.8+Math.sin(T*3)*.2;sg.visible=Math.sin(T*3)>-.4});
@@ -78,7 +78,7 @@
     const flags=[];const FC=[0xe8283a,0x1a3a8a,0xffffff,0xf4d83a,0x3aa84a,0xe8a838];for(let i=0;i<12;i++){const a=i/12*PI*2,x=Math.cos(a)*5.8,z=-3+Math.sin(a)*3.2;B(.07,3,.07,0xd8d8e0,x,1.5,z,{ns:true});flags.push(G(.9,.55,.04,FC[i%6],x+.5,2.7,z,root))}
     B(8,.02,8,0xa8c4e8,0,.02,-3,{ns:true});
     const o=regScene('polar_pole',{root,cx,spots:{stand:{x:0,y:0,z:2.4,yaw:0}},cam:{pos:[8,3.8,14],look:[0,3,-2]},env:{hemi:.9,sun:.5},bg:0x2a2a6a});
-    for(let i=0;i<9;i++){const a=(i/8)*PI*.9+PI*.05,x=-Math.cos(a)*4.4,z=1+Math.sin(a)*2.2;addNpc(o,x,z,0,{pose:i%3===1?'wave':(i%3===0?'wave':'idle'),age:30+i*3,male:i%2===0,outfit:PARKA([0xe8403a,0xe8a82a,0x3a8ae8][i%3])})}
+    for(let i=0;i<9;i++){const a=(i/8)*PI*.9+PI*.05,x=-Math.cos(a)*4.4,z=1+Math.sin(a)*2.2;addNpc(o,x,z,0,{job:'극지 연구원',tint:true,pose:i%3===1?'wave':(i%3===0?'wave':'idle'),age:30+i*3,male:i%2===0,outfit:PARKA([0xe8403a,0xe8a82a,0x3a8ae8][i%3])})}
     const pg=[];for(let i=0;i<8;i++){const g=grp(root,0,0,0),b=Bx(g);b(.5,.9,.4,0x14141a,0,.45,0);b(.3,.6,.05,0xf4f4f6,0,.45,.22);b(.14,.14,.3,0xe8a82a,0,.8,.28);b(.18,.5,.12,0x14141a,-.3,.5,0);b(.18,.5,.12,0x14141a,.3,.5,0);pg.push({g,ph:i*1.3,r:2+(i%3)*.9,cx0:-8+(i%4)*3.2,cz0:-5-(i>>2)*2.4})}
     const sp=[];for(let i=0;i<60;i++)sp.push(G(.07,.07,.07,0xe8f4ff,-10+(i*7)%20,.3+(i*3)%5,-8+(i%9),root));
     const sgn=canvasPlane(9,.9,900,90,(c,w,h)=>{c.fillStyle='rgba(10,20,50,.82)';c.fillRect(0,0,w,h);c.fillStyle='#ffe27a';c.font="bold 40px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('남극점 도달 · 극지연구소 탐사대',w/2,h/2+2)},root,0,8.6,-4);
@@ -104,7 +104,7 @@
     const gl=[];for(let i=0;i<14;i++)gl.push(G(.16,.12,.06,[0x4aff8a,0xffd23f,0x4ab8ff,0xff5a4a][i%4],-4.8+i*.72,.45,zb+.35,k.root));
     B(10,.5,.8,0x2a3040,0,.4,zb+.7);B(.08,.6,.08,0x8a92a2,-1.2,1.0,1.2,{ns:true});
     for(const x of[-1.2,1.4]){B(1.1,.5,1.1,0x3a4a6a,x,.25,1.5);B(1.0,1.2,.25,0x3a4a6a,x,1.1,2.2)}
-    addNpc(k.o,1.4,1.5,PI,{pose:'sit',age:38,male:false,outfit:{top:0x2a4a9a,bottom:0x2a3a5a,jacket:0x2a4a9a,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null}});
+    addNpc(k.o,1.4,1.5,PI,{job:'해양 탐사원',pose:'sit',age:38,male:false,outfit:{top:0x2a4a9a,bottom:0x2a3a5a,jacket:0x2a4a9a,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null}});
     const alarm=k.lamp(0,3.6,0,0x6aa8ff,.5,12);let t0=-99,last=-99,nr=0;
     k.ticks.push((T)=>{if(T-last>.4)t0=T;last=T;st.t=T-t0;if(T>=nr){vit.run();nr=T+.06}gl.forEach((g,i)=>g.visible=Math.sin(T*3+i*1.3)>-.3);alarm.intensity=.35+Math.sin(T*2)*.15});
     GFIN(k);
@@ -126,7 +126,7 @@
     B(.05,20,.05,0x1a1a1a,5.2,13.5,2.4,{ns:true});
     for(let i=0;i<6;i++){const sh=new THREE.Mesh(new THREE.ConeGeometry(2.2,26,12,1,true),MB(0xcfe8ff,.08));sh.material.side=THREE.DoubleSide;sh.position.set(-16+i*6.4,12,-8);root.add(sh)}
     const o=regScene('ocean_wreck',{root,cx,spots:{stand:{x:2.2,y:2.6,z:3.4,yaw:PI*.9}},cam:{pos:[10,4.8,14],look:[0,3,-4]},env:{hemi:.9,sun:.4},bg:0x0a3a6a});
-    [[-3.4,3.2,2.4,.4],[1.4,4.4,-1.6,-.4],[7.6,2.4,-2.4,PI*1.2]].forEach(([x,y,z,yw],i)=>addNpc(o,x,z,yw,{pose:i%2?'wave':'idle',y:y,age:32+i*5,male:i%2===0,outfit:DIVE([0xf4c02a,0xe8403a,0x3a8ae8][i])}));
+    [[-3.4,3.2,2.4,.4],[1.4,4.4,-1.6,-.4],[7.6,2.4,-2.4,PI*1.2]].forEach(([x,y,z,yw],i)=>addNpc(o,x,z,yw,{job:'해양 탐사원',tint:true,pose:i%2?'wave':'idle',y:y,age:32+i*5,male:i%2===0,outfit:DIVE([0xf4c02a,0xe8403a,0x3a8ae8][i])}));
     const dv=o.npcs.slice(-3).map((n,i)=>[n.p,[3.2,4.4,2.4][i],i]);
     const sg=canvasPlane(6,.8,600,80,(c,w,h)=>{c.fillStyle='rgba(8,20,40,.82)';c.fillRect(0,0,w,h);c.fillStyle='#8fe8ff';c.font="bold 32px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('침몰선 정밀 조사 · 수심 62 m',w/2,h/2+2)},root,-4,10,-3);
     const bub=[];for(let i=0;i<70;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.1+(i%4)*.05,8,6),MB(0xe8f8ff,.5));m.position.set(-14+(i*37)%28,(i*13)%16,-14+(i*7)%20);root.add(m);bub.push(m)}

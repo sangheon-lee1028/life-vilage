@@ -33,7 +33,7 @@
     const cr=CRANE(k,-14,-14,20,26,0xf4c020);const beam=new THREE.Mesh(new THREE.BoxGeometry(6,.4,.4),new THREE.MeshLambertMaterial({color:COL}));cr.load.add(beam);
     /* 용접 불꽃 + 작업자들 */
     const sp=[];const welders=[[-3,8.2,-11],[3,8.2,-5],[9,4.2,-11]];welders.forEach(([x,y,z])=>{for(let i=0;i<10;i++)sp.push({m:G(k,.06,.06,.06,[0xffe080,0xffffff,0xff9a2a][i%3],x,y,z),x,y,z,ph:i/10})});
-    const wk=[[-3,7.4,-10.4],[3,7.4,-4.4],[9,3.4,-10.4]];wk.forEach(([x,y,z],i)=>addNpc(k.o,x,z,PI,{pose:'aim',y:y-3.4+.2,age:30+i*6,male:true,outfit:WORK(i)}));
+    const wk=[[-3,7.4,-10.4],[3,7.4,-4.4],[9,3.4,-10.4]];wk.forEach(([x,y,z],i)=>addNpc(k.o,x,z,PI,{job:'건축·정비',tint:true,pose:'aim',y:y-3.4+.2,age:30+i*6,male:true,outfit:WORK(i)}));
     for(const [x,z,y] of[[-2.6,3.4,-2.8],[3.6,1.6,-2]])k.npc(x,z,y,'idle',true,40,WORK(x>0?1:0));
     const sun=k.M(new THREE.SphereGeometry(5,24,16),0xffd08a,30,8,-80,0xffa040);
     k.ticks.push(T=>{cr.top.rotation.y=Math.sin(T*.15)*.6;const q=(T*.1)%1,lift=q<.8?q/.8:1;const ry=-1-(1-lift)*14;cr.rope.position.set(10,ry/2,0);cr.rope.scale.y=Math.abs(ry);cr.load.position.set(10,ry-.2,0);cr.load.rotation.y=Math.sin(T*.8)*.4;
@@ -55,7 +55,7 @@
     B(16,2,10,0x3a3a42,0,.9,DZ+12);B(16,.2,10,0xc83a1a,0,1.95,DZ+12,{ns:true});const arm=B(1,26,1,0xf4c020,0,13,DZ+9);arm.rotation.x=-.35;B(3,2,3,0xf4c020,0,25,DZ+4.4);
     const seg=B(8.6,1,6,0xf4c020,0,0,DZ);const ropes=[];for(const dx of[-3,3]){const r=new THREE.Mesh(new THREE.BoxGeometry(.06,1,.06),new THREE.MeshBasicMaterial({color:0x1a1a1a}));k.root.add(r);ropes.push([r,dx])}
     /* 상판 위 작업자들 + 배 + 갈매기 */
-    for(let i=0;i<6;i++)addNpc(k.o,5.6+i*1.2,DZ+(i%2?1.6:-1.6),-PI/2,{pose:i%2?'idle':'wave',y:DY+.5,age:28+i*4,male:i!==3,outfit:WORK(i)});
+    for(let i=0;i<6;i++)addNpc(k.o,5.6+i*1.2,DZ+(i%2?1.6:-1.6),-PI/2,{job:'건축·정비',tint:true,pose:i%2?'idle':'wave',y:DY+.5,age:28+i*4,male:i!==3,outfit:WORK(i)});
     const ships=[];for(let i=0;i<3;i++){const g=new THREE.Group();g.position.set(-50+i*40,0,-30-i*12);k.root.add(g);const SB=Bx(g);SB(8,1.6,2.6,[0xf4f4f6,0xc83a1a,0x2a4a7a][i],0,.6,0);SB(3,1.6,2,0xe8e8ec,-1.6,2,0);ships.push(g)}
     const gulls=[];for(let i=0;i<6;i++){const g=G(k,.6,.06,.16,0xffffff,0,0,0);gulls.push(g)}
     const st={t:0};const capIt=k.sign('해상 대교 마지막 상판 연결 · 총길이 21km',0,30,DZ-10,18,1.4,'#fff','#1a3a8a',52);

@@ -94,10 +94,10 @@
     /* 분수 (원을 따라 8개) */
     const fs=[];for(let i=0;i<8;i++){const a=i/8*PI*2;for(let j=0;j<10;j++)fs.push([SPH(k,.14,0xbfe8ff,0,0,0,0x3a6a8a,.8),Math.cos(a)*7,Math.sin(a)*7-1,j/10])}
     /* 12m 다이빙대 + 떨어지는 다이버 */
-    B(1.2,14,1.2,0xc8c8d0,-12,7,-9);B(4,.3,1.2,0xe8e8ee,-10.4,14,-9);const diver=addNpc(k.o,-8.8,-9,PI/2,{pose:'idle',age:26,male:true,outfit:GKOUT(0xe8403a,0xe8403a,{}),y:14.2});
+    B(1.2,14,1.2,0xc8c8d0,-12,7,-9);B(4,.3,1.2,0xe8e8ee,-10.4,14,-9);const diver=addNpc(k.o,-8.8,-9,PI/2,{job:'곡예사',tint:true,pose:'idle',age:26,male:true,outfit:GKOUT(0xe8403a,0xe8403a,{}),y:14.2});
     /* 공중 링 + 곡예사 */
     const hoop=grp(k.root,6,11,-4);const ring=new THREE.Mesh(new THREE.TorusGeometry(1.4,.08,8,30),new THREE.MeshLambertMaterial({color:0xe8c25a,emissive:0x5a4a10}));hoop.add(ring);B(.04,12,.04,0xcfcfd8,6,17,-4,{ns:true});
-    const aer=addNpc(k.o,6,-4,0,{pose:'swing',age:24,male:false,outfit:GKOUT(0xe8608a,0xe8608a,{skirt:true}),y:9.6});
+    const aer=addNpc(k.o,6,-4,0,{job:'곡예사',tint:true,pose:'swing',age:24,male:false,outfit:GKOUT(0xe8608a,0xe8608a,{skirt:true}),y:9.6});
     /* 색 조명 */
     const beams=[];[[-8,0xff4a9a],[0,0x6ac8ff],[8,0xf4d83a],[-4,0x8a6aff],[4,0x6aff9a]].forEach(([x,c])=>beams.push(SPOT(k,x,20,-1,c,.12,2.4)));
     const pl=[];[[0xff4a9a,-6],[0x6ac8ff,6]].forEach(([c,x])=>{const l=new THREE.PointLight(c,1.4,30);l.position.set(x,10,-1);k.root.add(l);pl.push(l)});

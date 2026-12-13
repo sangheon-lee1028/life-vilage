@@ -17,15 +17,15 @@ t2_agent:{o:0,w:0xd8e4ec,f:0xb8c4cc,c:0xf4f4f4,cb:0x4a6a8a,sh:[0x4a8ae8,0x8ab4e8
 t2_arch:{o:1,w:0xe8c890,f:0xd8b070,c:0xa08050,cb:0x7a5a3a,sh:null,sign:'피라미드 발굴 캠프',sub:'제7 탐사대',sc:'#7a4a1a',p:['map','lamp','shovel'],n:{nm:'탐사대장',male:1,top:0xd8c8a0,bottom:0x8a7a5a,cap:0xc8b080},me:'고고학자',
  L:[[0,'피라미드 가장 깊은 방에 전설의 보석이 있다더군.'],[1,'제가 들어가서 가져올게요. 입구까지 무사히요!'],[0,'조심해. 보석을 들면 미라들이 깨어난다는 기록이 있어.']]},
 t2_barista:{o:0,w:0x6a4a34,f:0x8a6a4a,c:0xd8c0a0,cb:0x4a3020,sh:[0x8a5a3a,0xc8a070,0x5a3a20,0xe8d8b8],sign:'로스터리 카페',sub:'오늘의 원두 · 스페셜티',sc:'#5a3a20',p:['cup','bag','grinder'],n:{nm:'로스팅 실장',male:1,top:0xf0e8d8,jacket:0x5a3a20,bottom:0x3a3a3a},me:'바리스타',
- L:[[0,'생두 10바구니가 들어왔어. 바구니마다 원하는 배전도가 달라.'],[1,'목표 색에 맞춰 볶아서 냉각 트레이로 옮길게요.'],[0,'너무 타면 안 돼. 향을 살려 줘!']]},
+ L:[[0,'오늘이 카페 오픈 첫날이야! 원두부터 손님 응대까지 부탁해.'],[1,'로스팅하고, 내리고, 라떼아트까지 해낼게요.'],[0,'좋아, 첫 손님이 반할 커피를 만들어 줘!']]},
 t2_baseball:{o:1,w:0x2a6a3a,f:0x4a9a4a,c:0xd8c0a0,cb:0x2a4a8a,sh:null,sign:'인생 마을 야구장',sub:'홈 · 외야 수비 훈련',sc:'#1a3a7a',p:['ball','glove','bat'],n:{nm:'코치',male:1,top:0xffffff,jacket:0x1a3a7a,bottom:0xe8e8e8,cap:0x1a3a7a},me:'야구선수',
  L:[[0,'오늘은 외야 수비다. 높이 뜬 공을 끝까지 따라가!'],[1,'낙하지점 먼저 보고 달려갈게요.'],[0,'좋아, 5아웃 잡으면 오늘 훈련 끝이다!']]},
 t2_basketball:{o:0,w:0x8a5a3a,f:0xd8a060,c:0xe87a2a,cb:0x2a2a4a,sh:[0xe87a2a,0xffffff,0x2a2a4a],sign:'실내 농구장',sub:'1:1 매치',sc:'#c85a1a',p:['ball','trophy','cup'],n:{nm:'감독',male:1,top:0xffffff,jacket:0x2a2a4a,bottom:0x2a2a4a},me:'농구선수',
  L:[[0,'상대 에이스가 1:1을 신청했다. 먼저 7점이야.'],[1,'공격은 돌파, 수비는 스틸이랑 블록으로 갈게요.'],[0,'좋아, 코트에 올라가서 실력을 보여 줘!']]},
 t2_cabin:{o:0,w:0x1a2a4a,f:0x2a3a5a,c:0xc8d0e0,cb:0x3a4a6a,sh:[0x6a8ad8,0xe8e8f8,0x4a5a8a],sign:'야간 비행 KE-777',sub:'객실 조명 · 무드등',sc:'#3a5a9a',p:['cup','tray','lamp'],n:{nm:'사무장',male:0,top:0xffffff,jacket:0x2a3a6a,bottom:0x2a3a6a},me:'승무원',
  L:[[0,'승객분들이 다 주무시는 시간이에요. 조명도 낮췄어요.'],[1,'아무도 깨우지 않고 조용히 처리할게요.'],[0,'돌발 상황이 생기면 부탁해요. 발소리도 조심!']]},
-t2_cook:{o:0,w:0xe8e4dc,f:0x8a8a8a,c:0xd8d8d8,cb:0x9a9aa0,sh:[0xc84a2a,0xe8c050,0x4a8a3a,0xe8e8e8],sign:'주방',sub:'저녁 러시 · 화구 7개',sc:'#a03a1a',p:['pot','pan','knife'],n:{nm:'총주방장',male:1,top:0xffffff,bottom:0x2a2a2a,cap:0xffffff},me:'요리사',
- L:[[0,'저녁 손님 몰려온다! 그런데 화구가 하나씩 꺼지고 있어.'],[1,'꺼져 가는 화구부터 제가 살릴게요.'],[0,'7개 전부 살려야 해. 불 앞에서 서두르지는 말고!']]},
+t2_cook:{o:0,w:0xe8e4dc,f:0x8a8a8a,c:0xd8d8d8,cb:0x9a9aa0,sh:[0xc84a2a,0xe8c050,0x4a8a3a,0xe8e8e8],sign:'주방',sub:'저녁 러시 · 손님 세 팀',sc:'#a03a1a',p:['pot','pan','knife'],n:{nm:'총주방장',male:1,top:0xffffff,bottom:0x2a2a2a,cap:0xffffff},me:'요리사',
+ L:[[0,'저녁 손님 몰려온다! 볶음밥, 스테이크, 팬케이크야.'],[1,'썰기부터 플레이팅까지 제가 다 할게요.'],[0,'태우지만 마. 불 앞에서 서두르지는 말고!']]},
 t2_creator:{o:0,w:0x3a2a5a,f:0x4a3a6a,c:0x2a2a3a,cb:0x5a3a8a,sh:[0xe84a8a,0x4ae8e8,0xffd447],sign:'편집실',sub:'구독 · 좋아요 · 알림 설정',sc:'#e84a8a',p:['screen','mic','cup'],n:{nm:'PD',male:0,top:0x2a2a2a,bottom:0x4a4a5a},me:'크리에이터',
  L:[[0,'촬영본이 산더미야. 조회수 1,000만 찍어야 해.'],[1,'명장면은 살리고 지루한 부분은 싹둑 자를게요.'],[0,'좋아, 편집 시작! 썸네일감 놓치지 마.']]},
 t2_cult:{o:0,w:0x2a1a2a,f:0x3a2a2a,c:0x5a2a3a,cb:0x2a1a20,sh:[0xffb050,0xc8a050,0x8a2a3a],sign:'지하 예배당',sub:'의식 직전',sc:'#c8a050',p:['candle','candle','book'],n:{nm:'측근',male:1,top:0x3a1a2a,bottom:0x2a1a20,cap:0x3a1a2a},me:'교주',
@@ -37,7 +37,7 @@ t2_designer:{o:0,w:0xf4f4f8,f:0xd8d8e0,c:0xffffff,cb:0x2a2a3a,sh:[0xe83aa8,0x3a8
 t2_dev:{o:0,w:0x1a2230,f:0x2a3240,c:0x3a4250,cb:0x1a2a3a,sh:[0x4ae87a,0x3a8ae8,0xe8e8e8],sign:'서버실',sub:'코어 4기 · 정전',sc:'#3ae07a',p:['screen','screen','cup'],n:{nm:'CTO',male:1,top:0x3a3a4a,bottom:0x2a2a3a},me:'개발자',
  L:[[0,'서버 코어 4개가 전부 꺼졌어. 서비스가 멈췄다고!'],[1,'논리 게이트로 신호를 흘려서 하나씩 부팅할게요.'],[0,'좋아, 빨리 살려 줘. 전국이 기다리고 있어.']]},
 t2_diplomat:{o:0,w:0xe8dcc8,f:0x8a6a4a,c:0x6a4a3a,cb:0x4a2a20,sh:[0xc8302a,0x2a4a9a,0xffffff],sign:'대한민국 대사관',sub:'영사과 · 긴급',sc:'#2a4a9a',p:['flag','book','stamp'],n:{nm:'대사',male:1,top:0xffffff,jacket:0x2a2a3a,bottom:0x2a2a3a,tie:0xc8302a},me:'외교관',
- L:[[0,'현지 상황이 급해졌네. 교민들이 도시 곳곳에 흩어져 있어.'],[1,'여권을 발급해서 전세기 게이트까지 모시고 갈게요.'],[0,'한 명도 빠짐없이 부탁하네. 전세기는 곧 뜬다.']]},
+ L:[[0,'현지 상황이 급해졌네. 교민 아홉 명이 네 구역에 흩어져 있어.'],[1,'시내와 운하를 건너 전세기까지 모시고 갈게요.'],[0,'한 명도 빠짐없이 부탁하네. 전세기는 곧 뜬다.']]},
 t2_eng:{o:0,w:0x5a6070,f:0x4a4e58,c:0x8a8e98,cb:0xe8b030,sh:[0xe8b030,0x8a8e98,0x3a3e48],sign:'발전 설비동',sub:'진동 경보 단계 3',sc:'#e8a020',p:['wrench','screen','gauge'],n:{nm:'공장장',male:1,top:0x3a5a8a,bottom:0x2a3a5a,helmet:0xffd447},me:'엔지니어',
  L:[[0,'기계가 공진으로 폭주하고 있어! 이대로면 부서진다.'],[1,'역위상 펄스로 흔들림을 잠재워 볼게요.'],[0,'좋아, 타이밍이 생명이다. 맡길게!']]},
 t2_farm:{o:1,w:0x8ab858,f:0x7aa848,c:0xa08050,cb:0x7a5a3a,sh:null,sign:'인생 마을 논',sub:'가뭄 · 장마 대비',sc:'#4a7a2a',p:['basket','shovel','plant'],n:{nm:'이장님',male:1,top:0xe8e0c8,bottom:0x5a5a4a,cap:0xd8c890},me:'농부',
@@ -51,11 +51,27 @@ t2_fire:{o:0,w:0xc8483a,f:0x6a6a6a,c:0xd8d8d8,cb:0xc8302a,sh:[0xffd447,0xc8302a,
 t2_guide:{o:1,w:0x8ac8e8,f:0xd8c8a8,c:0xe8d8b8,cb:0x3a8a6a,sh:null,sign:'시티 투어',sub:'랜드마크 4곳 · 단체',sc:'#2a7a5a',p:['flag','map','camera'],n:{nm:'여행사 실장',male:0,top:0xfff0d0,jacket:0x3a8a6a,bottom:0x3a3a4a},me:'여행 가이드',
  L:[[0,'오늘 단체 손님은 8분이에요. 다들 구경하다 잘 흩어지세요.'],[1,'깃발 들고 한 분도 안 잃어버리고 모실게요.'],[0,'랜드마크 4곳 돌고 투어 버스까지! 잘 부탁해요.']]},
 t2_hair:{o:0,w:0xf8e8ec,f:0xe8d8dc,c:0xffffff,cb:0xd8a8b8,sh:[0xe88aa8,0xffffff,0xc8a8e8,0x8ad0e8],sign:'헤어 살롱',sub:'커트 · 펌 · 염색',sc:'#c85a8a',p:['scissors','mirror','bottle'],n:{nm:'원장님',male:0,top:0x2a2a2a,bottom:0x2a2a2a},me:'미용사',
- L:[[0,'오늘 예약 손님 4분이에요. 원하는 길이가 다 달라요.'],[1,'점선 길이에 딱 맞춰서 자를게요.'],[0,'너무 많이 자르면 되돌릴 수 없어요. 조심!']]},
+ L:[[0,'오늘 예약 손님 4분이에요. 원하는 길이가 다 달라요.'],[1,'커트에 염색에 웨이브까지, 마음에 쏙 들게 해 드릴게요.'],[0,'너무 짧게 자르면 되돌릴 수 없어. 조심!']]},
 t2_heavy:{o:1,w:0xc8b090,f:0xa89070,c:0xe8b030,cb:0x5a5a5a,sh:null,sign:'도로 공사 현장',sub:'안전 제일',sc:'#c88a10',p:['cone','helmet','wrench'],n:{nm:'현장 소장',male:1,top:0xe87a2a,bottom:0x3a4a5a,helmet:0xffffff},me:'건축·정비 기사',
- L:[[0,'비 때문에 도로에 웅덩이가 잔뜩 패였어.'],[1,'굴삭기로 메우고 진동 다짐으로 단단히 굳힐게요.'],[0,'차가 다녀도 꺼지지 않게 확실히 부탁해!']]},
+ L:[[0,'비 때문에 도로에 웅덩이가 잔뜩 패였어.'],[1,'굴삭기로 메우고, 크레인에 타설에 롤러까지 제가 다 할게요.'],[0,'차가 다녀도 꺼지지 않게 확실히 부탁해!']]},
 t2_idol:{o:0,w:0x2a1a3a,f:0x3a2a4a,c:0xe84aa8,cb:0x2a1a3a,sh:[0xe84aa8,0x4ae8e8,0xffd447,0xffffff],sign:'가요대전 대기실',sub:'생방송 D-0',sc:'#e84aa8',p:['mic','mirror','cup'],n:{nm:'매니저',male:1,top:0x2a2a2a,bottom:0x2a2a2a,cap:0x2a2a2a},me:'아이돌',
  L:[[0,'생방송 들어간다! 그런데 무대 장비가 여기저기 흩어졌어.'],[1,'카메라 밖에선 장비를 줍고, 카메라 안에선 완벽하게 할게요.'],[0,'그래, 실수하면 전국에 다 나가. 파이팅!']]},
+t2_organ:{o:0,w:0x2a2e3a,f:0x34343c,c:0x5a5a66,cb:0x23262f,sh:[0x8a8a96,0x3a6ac8,0xc8ccd8],sign:'뒷골목 사무실',sub:'불 꺼진 3층',sc:'#3a7ac8',p:['lamp','box','map'],n:{nm:'모집책',male:1,top:0x1a1a20,jacket:0x3a3a44,bottom:0x1a1a20,cap:0x14141a},me:'브로커',
+ L:[[0,'이 박스, 해 뜨기 전에 은신처까지야. 안은 열어 보지 마.'],[1,'…냉각기 소리가 꽤 크네요.'],[0,'끄면 조용하지. 대신 식은 물건은 값이 없어. 알아서 해.']]},
+t2_scam:{o:0,w:0x2c2846,f:0x3a2e3e,c:0x6a4a34,cb:0x2a2238,sh:[0xe05aa0,0x5ac8e0,0xc8c0ea],sign:'원룸 모니터방',sub:'커튼 친 4층',sc:'#c84a98',p:['screen','screen','cup'],n:{nm:'윗선',male:1,top:0x1a1a20,jacket:0x2a2a34,bottom:0x1a1a20},me:'사기꾼',
+ L:[[0,'이번 대상은 가수야. 열하루 안에 이천오백만 원.'],[1,'…어떤 사람인 척하면 됩니까?'],[0,'그건 네가 정해. 대신 한 번 한 말은 바꾸지 마. 걸리면 너 혼자야.']]},
+t2_odds:{o:1,w:0x2a3a4a,f:0x4a4a52,c:0x5a5a66,cb:0x1a2a22,sh:null,sign:'경기장 지하 주차장',sub:'킥오프 2시간 전',sc:'#2a8a5a',p:['ball','box','screen'],n:{nm:'전주',male:1,top:0xffffff,jacket:0x1a2a22,bottom:0x1a1a20,cap:0x14141a},me:'브로커',
+ L:[[0,'오늘 각본은 셋이야. 둘만 맞으면 돼.'],[1,'선수가 흔들리면요?'],[0,'붙들어. 다만 너무 티 나면 배당판이 먼저 알아채지.']]},
+t2_merc:{o:0,w:0x1e2a24,f:0x2e3430,c:0x4a5a50,cb:0x1a241e,sh:[0x8a3a2a,0x2a5a7a,0x8a6a2a],sign:'암시장 연락소',sub:'항구 뒤 창고',sc:'#3a9a6a',p:['box','map','radio'],n:{nm:'중개인',male:1,top:0x2a2a2a,jacket:0x4a3a2a,bottom:0x222228,cap:0x2a2a2a},me:'해결사',
+ L:[[0,'밀수꾼 놈들 야적장에 장부가 하나 있어. 그걸 가져와.'],[1,'총소리가 나도 됩니까?'],[0,'시끄러울수록 네 몫이 줄어. 흔적을 남기면 네가 지워지고.']]},
+t2_voice:{o:0,w:0x12201e,f:0x1c2826,c:0x3a2e26,cb:0x14201e,sh:[0x3affc0,0x1a5a48,0x2a3634],sign:'070 콜 룸',sub:'창문 없는 지하',sc:'#1a9a78',p:['screen','radio','cup'],n:{nm:'본부장',male:1,top:0x1a1a20,jacket:0x22302e,bottom:0x1a1a20},me:'총책',
+ L:[[0,'오늘은 세 통이야. 두 통만 건져도 돼.'],[1,'…상대가 눈치채면요?'],[0,'그러면 네가 제일 먼저 잡히지. 말보다 숨소리를 들어.']]},
+t2_tomb:{o:1,w:0x0e1428,f:0x2a2418,c:0x5a4a30,cb:0x241c10,sh:null,sign:'야산 중턱 가마터',sub:'새벽 1시',sc:'#c8a050',p:['box','map','lamp'],n:{nm:'감정꾼',male:1,top:0x2a2a22,jacket:0x4a4434,bottom:0x22201a,cap:0x2a2618},me:'도굴꾼',
+ L:[[0,'여섯 점 나왔어. 해 뜨기 전에 트럭까지 못 옮기면 전부 꽝이야.'],[1,'다 지고 가면 무거워서 소리가 납니다.'],[0,'그러니까 머리를 써. 나눠 나르든, 버리고 튀든.']]},
+t2_blend:{o:0,w:0x14221a,f:0x222c26,c:0x3a4a3a,cb:0x14201a,sh:[0x3a6ac8,0xc83a3a,0xd8b030],sign:'지하 배합실',sub:'간판 없는 공장',sc:'#3a9a5a',p:['box','cup','note'],n:{nm:'공장장',male:1,top:0xe8eee8,jacket:0x2a3a30,bottom:0x222228},me:'배합사',
+ L:[[0,'이번 주 납품 세 건이야. 진짜처럼만 보이면 돼.'],[1,'원가는 어디까지 깎습니까?'],[0,'깎을 수 있는 데까지. 단, 사람이 쓰러지면 우리 다 끝이야.']]},
+t2_wreck:{o:0,w:0x1a1228,f:0x1c1426,c:0x2a1e38,cb:0x14101c,sh:[0xc04aff,0x4a2a7a,0xffd447],sign:'원룸 방송실',sub:'새벽 3시',sc:'#c87aff',p:['screen','note','cup'],n:{nm:'편집자',male:0,top:0x3a3a48,bottom:0x22222c},me:'렉카',
+ L:[[0,'큰일 났어요. 우리 얘기가 실시간 1위예요.'],[1,'…해명 방송 켤 거야. 내가 피해자인 걸로 간다.'],[0,'증거랑 말이 어긋나면 그대로 끝이에요.']]},
 t2_king:{o:1,w:0x5a5a6a,f:0x6a6a70,c:0x8a7a6a,cb:0x4a3a3a,sh:null,sign:'우리 구역 입구',sub:'황소파 구역 → 이쪽',sc:'#c83a2a',p:['crown','bat','box'],n:{nm:'오른팔',male:1,top:0x2a2a2a,jacket:0x4a4a4a,bottom:0x2a2a2a},me:'지역의 왕',
  L:[[0,'형님, 황소파 놈들이 우리 구역을 넘보고 있습니다.'],[1,'그럼 이번엔 우리가 쳐들어가지.'],[0,'골목 끝에 구역 짱이 있습니다. 조심하십쇼!']]},
 t2_lawyer:{o:0,w:0x6a4a34,f:0x5a3a2a,c:0x8a6a4a,cb:0x4a2a1a,sh:[0x8a2a2a,0x2a4a2a,0x2a2a5a,0xc8a050],sign:'법무법인 정의',sub:'형사 · 민사 · 증거 분석',sc:'#c8a050',p:['book','scale','paper'],n:{nm:'의뢰인',male:1,top:0xe8e8e8,jacket:0x5a5a6a,bottom:0x3a3a4a},me:'변호사',
@@ -63,7 +79,7 @@ t2_lawyer:{o:0,w:0x6a4a34,f:0x5a3a2a,c:0x8a6a4a,cb:0x4a2a1a,sh:[0x8a2a2a,0x2a4a2
 t2_magic:{o:0,w:0x2a1a4a,f:0x3a2a5a,c:0x6a3a8a,cb:0x2a1a3a,sh:[0xc8a0ff,0xffd447,0xe84a8a],sign:'마법 극장',sub:'오늘의 공연 · 거울 마술',sc:'#c8a0ff',p:['hat','card','candle'],n:{nm:'조수',male:0,top:0xc83a5a,bottom:0x2a2a2a},me:'마술사',
  L:[[0,'선생님, 거울 속 분신이 반대로 움직여요!'],[1,'반전된 동선을 읽어서 둘 다 마법진에 올릴게요.'],[0,'동시에 올라서야 마술이 완성돼요. 관객들이 기다려요!']]},
 t2_missk:{o:0,w:0x3a1a3a,f:0x4a2a4a,c:0xf0d8e8,cb:0xc8a050,sh:[0xffd447,0xffffff,0xe88ab8],sign:'미스코리아 파이널',sub:'본선 무대 · 생중계',sc:'#ffd447',p:['crown','mirror','flower'],n:{nm:'코디',male:0,top:0x2a2a2a,bottom:0x2a2a2a},me:'참가자',
- L:[[0,'파이널 무대예요. 황금 스포트라이트를 먼저 차지해야 해요.'],[1,'빛 안에서 포즈를 터뜨려 호감도를 채울게요.'],[0,'100% 먼저 채우면 왕관은 당신 거예요!']]},
+ L:[[0,'생중계 파이널이에요. 런웨이, 인터뷰, 플래시 순서예요.'],[1,'모든 시선이 저한테 오게 해 볼게요.'],[0,'좋아요. 넘어지지 말고, 웃음 잃지 말고!']]},
 t2_monk:{o:1,w:0x6a8a5a,f:0x5a7a4a,c:0x8a6a4a,cb:0x5a3a2a,sh:null,sign:'산중 암자',sub:'감로수 공양',sc:'#7a4a1a',p:['bowl','candle','flower'],n:{nm:'큰스님',male:1,top:0x8a8070,bottom:0x8a8070,bald:true},me:'스님',
  L:[[0,'계곡 물이 불었구나. 감로수를 들고 절까지 가야 한다.'],[1,'한 방울도 쏟지 않고 징검다리를 건너겠습니다.'],[0,'마음을 고요히 하거라. 서두르면 쏟는 법이니.']]},
 t2_nasa:{o:0,w:0x1a1a30,f:0x2a2a40,c:0xe8e8f0,cb:0x3a3a5a,sh:[0x8ab4ff,0xe8e8f0,0xffd447],sign:'NASA 관측 통제실',sub:'중력 렌즈 관측',sc:'#8ab4ff',p:['screen','telescope','cup'],n:{nm:'수석 연구원',male:0,top:0xffffff,bottom:0x3a3a5a},me:'연구원',
@@ -75,7 +91,7 @@ t2_ocean:{o:0,w:0x1a3a5a,f:0x2a4a6a,c:0xc8d8e0,cb:0xe8b030,sh:[0xe8b030,0x4ae8e8
 t2_painter:{o:0,w:0xd8d4cc,f:0xa8a098,c:0xe8e0d0,cb:0x6a5a4a,sh:[0xe84a4a,0x4a8ae8,0xffd447,0x4ac87a],sign:'아틀리에',sub:'개인전 준비 중',sc:'#8a4a2a',p:['palette','brush','easel'],n:{nm:'갤러리 관장',male:0,top:0x2a2a2a,bottom:0x8a2a3a},me:'화가',
  L:[[0,'아틀리에 그림 속 색이 다 사라지고 흑백이 됐어요!'],[1,'붓길로 괴물을 가둬서 색을 되찾아 올게요.'],[0,'명화가 돌아와야 전시를 열 수 있어요. 부탁해요.']]},
 t2_pastor:{o:0,w:0x3a3040,f:0x4a3a30,c:0x8a6a4a,cb:0x4a3020,sh:[0xffd447,0xffb050,0xe8e8e8],sign:'작은 교회',sub:'저녁 예배',sc:'#ffd447',p:['candle','book','candle'],n:{nm:'장로님',male:1,top:0xe8e8e8,jacket:0x3a3a4a,bottom:0x3a3a4a},me:'목사',
- L:[[0,'목사님, 정전이 됐어요. 아이들이 어둠 속에 있어요.'],[1,'일곱 등불을 지키면서 아이들을 데려올게요.'],[0,'어둠이 등불을 노려요. 십자가 빛으로 지켜 주세요!']]},
+ L:[[0,'목사님, 아이가 이상해요. 다락방에서 혼자 중얼거려요.'],[1,'겁내지 마세요. 제가 올라가 볼게요.'],[0,'침대가 들썩거려요. 십자가를 꼭 쥐세요!']]},
 t2_piano:{o:0,w:0x2a2430,f:0x5a3a2a,c:0x1a1a1a,cb:0x1a1a1a,sh:[0xe8e8e8,0x1a1a1a,0xc8a050],sign:'콘서트홀 무대 뒤',sub:'리사이틀 · 앙코르',sc:'#c8a050',p:['note','flower','cup'],n:{nm:'지휘자',male:1,top:0xffffff,jacket:0x1a1a1a,bottom:0x1a1a1a,tie:0x1a1a1a},me:'피아니스트',
  L:[[0,'오늘 악보가 살아 움직인다는 소문이 있어요.'],[1,'오선지 위를 달려서 마지막 마디까지 갈게요.'],[0,'멈추지 말고 끝까지 연주해 주세요!']]},
 t2_pilot:{o:0,w:0x4a5a6a,f:0x5a6470,c:0x8a949e,cb:0x3a4a5a,sh:[0xe8e8e8,0x4a8ae8,0xffd447],sign:'작전 브리핑실',sub:'편대 요격 임무',sc:'#ffd447',p:['helmet','map','radio'],n:{nm:'편대장',male:1,top:0x5a6a4a,bottom:0x5a6a4a},me:'조종사',
@@ -233,10 +249,11 @@ function play(root,id,ctx){
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};
   function fitPer(p,h){const hb=new THREE.Box3().setFromObject(p.g),H=Math.max(1.2,hb.max.y-hb.min.y);p.g.scale.multiplyScalar(h/H)}
   function fb(top){const g=new THREE.Group();BX(.5,.9,.34,top,0,.9,0,g);BX(.36,.36,.36,0xffdcc0,0,1.55,0,g);return{g}}
-  let me=person({male,age:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  const MECO={t2_acrobat:'곡예사',t2_actor:'배우',t2_agent:'상담원',t2_arch:'고고학자',t2_barista:'바리스타',t2_baseball:'야구선수',t2_basketball:'농구선수',t2_blend:'가짜 식품업자',t2_cabin:'승무원',t2_cook:'요리',t2_creator:'크리에이터',t2_cult:'교주',t2_daycare:'어린이집 교사',t2_dent:'치과의사',t2_designer:'디자이너',t2_dev:'개발자',t2_diplomat:'외교관',t2_eng:'엔지니어',t2_farm:'농부',t2_film:'영화감독',t2_fin:'금융인',t2_fire:'소방관',t2_guide:'여행 가이드',t2_hair:'미용사',t2_hanmed:'한의사',t2_heavy:'건축·정비',t2_idol:'아이돌',t2_king:'지역의 왕',t2_lawyer:'법조인',t2_magic:'마술사',t2_merc:'불법 용병',t2_missk:'미스코리아',t2_monk:'스님',t2_nasa:'NASA 연구원',t2_nco:'부사관',t2_ocean:'해양 탐사원',t2_odds:'승부조작 브로커',t2_officer:'장교',t2_organ:'장기매매 브로커',t2_painter:'화가·사진작가',t2_pastor:'목사',t2_pharm:'약사',t2_piano:'피아니스트',t2_pilot:'전투기 조종사',t2_polar:'극지 연구원',t2_police:'경찰관',t2_politician:'정치인',t2_progamer:'프로게이머',t2_psy:'정신과 의사',t2_rapper:'래퍼',t2_reporter:'기자',t2_scam:'로맨스 스캠 사기꾼',t2_sf:'특수부대',t2_singer:'가수',t2_soccer:'축구선수',t2_spy:'정보요원',t2_swim:'수영선수',t2_tax:'회계·세무사',t2_teacher:'교사',t2_tomb:'도굴·밀렵꾼',t2_vet:'수의사',t2_voice:'보이스피싱 총책',t2_wine:'소믈리에',t2_wreck:'사이버 렉카'},PACO={t2_arch:'고고학자',t2_agent:'상담원',t2_barista:'바리스타',t2_cabin:'승무원',t2_cook:'요리',t2_daycare:'어린이집 교사',t2_dev:'개발자',t2_film:'영화감독',t2_fire:'소방관',t2_hair:'미용사',t2_heavy:'건축·정비',t2_monk:'스님',t2_nasa:'NASA 연구원',t2_nco:'장교',t2_pilot:'전투기 조종사',t2_polar:'극지 연구원',t2_police:'경찰관',t2_rapper:'래퍼',t2_reporter:'기자',t2_sf:'특수부대',t2_spy:'정보요원',t2_teacher:'교사',t2_wine:'소믈리에'};
+  let me=person({costume:MECO[id],noProp:true,male,age:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
   if(!me)me=fb(0x2a3a5a);else fitPer(me,1.85);me.g.position.set(.62,0,2.3);me.g.rotation.y=Math.PI;scene.add(me.g);
   const N=D.n||{};const nOut={top:N.top||0xffffff,bottom:N.bottom||0x3a3a4a};if(N.jacket)nOut.jacket=N.jacket;if(N.tie)nOut.tie=N.tie;if(N.cap)nOut.cap=N.cap;if(N.helmet)nOut.helmet=N.helmet;if(N.bald)nOut.bald=true;
-  let npc=person({male:!!N.male,age:N.bald?60:42,skin:0xf6d2b4,outfit:nOut});
+  let npc=person({costume:PACO[id],noProp:true,male:!!N.male,age:N.bald?60:42,skin:0xf6d2b4,outfit:nOut});
   if(!npc)npc=fb(N.top||0xffffff);else fitPer(npc,1.85);npc.g.position.set(0,0,-.95);scene.add(npc.g);
   /* 대화 */
   const bub=document.createElement('div');bub.className='bub';wrap.appendChild(bub);

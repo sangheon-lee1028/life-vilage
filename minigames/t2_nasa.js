@@ -213,7 +213,7 @@ function run(root,ctx){return new Promise(resolve=>{
 
   /* ---- 사람 + 렌즈 ---- */
   function person(o){if(!W3.person)return null;try{return W3.person(o)}catch(e){return null}}
-  let me=person({male,age:Math.max(22,Math.min(45,SS.age||28)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  let me=person({male,age:Math.max(22,Math.min(45,SS.age||28)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'NASA 연구원',noProp:true,outfit:Object.assign({},SS.outfit||{})});
   if(!me){const g=new THREE.Group();BX(.7,1.1,.4,M(0xeeeeee),0,1.3,0,g);BX(.55,.55,.55,M(0xffdcc0),0,2.1,0,g);me={g}}
   const meRoot=new THREE.Group();scene.add(meRoot);meRoot.add(me.g);
   const hb=new THREE.Box3().setFromObject(me.g),PHt=Math.max(1.6,hb.max.y-hb.min.y),SC=1.9/PHt;me.g.scale.multiplyScalar(SC);const H=PHt*SC;

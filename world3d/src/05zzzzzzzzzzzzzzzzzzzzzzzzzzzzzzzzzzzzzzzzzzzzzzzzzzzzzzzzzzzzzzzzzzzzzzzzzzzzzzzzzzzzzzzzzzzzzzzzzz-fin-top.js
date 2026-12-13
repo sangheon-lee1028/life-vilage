@@ -74,7 +74,7 @@
     const bt=new THREE.Mesh(new THREE.SphereGeometry(.36,16,10),new THREE.MeshLambertMaterial({color:0xe8c050,emissive:0x5a4010}));bt.position.y=.5;bellG.add(bt);
     B(.12,2.4,.12,0x3a2a1a,-2.6,8.6,-11.8);B(.12,2.4,.12,0x3a2a1a,-.6,8.6,-11.8);B(2.2,.12,.12,0x3a2a1a,-1.6,9.9,-11.8);
     const ringW=[];for(let i=0;i<3;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(1,.04,6,40),new THREE.MeshBasicMaterial({color:0xffe080,transparent:true,opacity:0}));r.position.set(-1.6,9.4,-11.6);k.root.add(r);ringW.push(r)}
-    for(let i=0;i<6;i++){const x=-6.4+i*1.4+(i>2?4.6:0);addNpc(k.o,x,-12.6,.1,{pose:i%2?'idle':'wave',y:7.42,age:44+i*3,male:i%3!==1,outfit:SUIT(i,i%3===1)})}
+    for(let i=0;i<6;i++){const x=-6.4+i*1.4+(i>2?4.6:0);addNpc(k.o,x,-12.6,.1,{job:'금융인',pose:i%2?'idle':'wave',y:7.42,age:44+i*3,male:i%3!==1,outfit:SUIT(i,i%3===1)})}
     /* 아래 거래장: 둥근 거래 부스 + 트레이더 수백 명 (환호) */
     [-23,-18,18,23].forEach((x,i)=>{const z=-1+(i%2)*5;k.M(new THREE.CylinderGeometry(2,2,1.1,24),0x2a2a34,x,.55,z);G(k,3.6,.5,.06,[0x4aff8a,0x6ad0ff,0xffd23f,0xff6a8a][i],x,1.6,z+1.9);for(let m=0;m<6;m++){const a=m/6*PI*2;G(k,.5,.32,.04,0x4aff8a,x+Math.sin(a)*1.7,1.4,z+Math.cos(a)*1.7).rotation.y=a}});
     const trad=[];for(let r=0;r<8;r++)for(let c=0;c<18;c++){const x=-15.3+c*1.8+(r%2)*.9,z=-7.4+r*1.6;trad.push({x,z,yaw:PI,top:[0xf4f4f6,0x2a3a6a,0x1a1a24,0x6a8ad8,0xe8e4d8][(c+r)%5],bottom:0x1a1a22,ph:c*.3+r*.7})}

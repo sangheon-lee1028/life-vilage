@@ -326,7 +326,7 @@ function handGeo(){
 }
 function buildPerson(o){
   const box=rbox;   // 이 함수 안의 모든 몸·머리·머리카락 조각은 모서리가 둥글다
-  const male=o.male,k=clamp((o.age-13)/6,0,1),out=Object.assign({},outfitFor(o.age,male),o.outfit||{});
+  const male=o.male,k=clamp((o.age-13)/6,0,1),out=Object.assign({},outfitFor(o.age,male),o.outfit||{},o.costume&&typeof costumeOutfit==='function'?costumeOutfit(o.costume,o.male,o):null);
   {const soft=c=>(typeof c==='number'&&((c>>16)&255)>=230&&((c>>8)&255)>=230&&(c&255)>=230)?shade(c,.78):c;for(const _k of['top','jacket','shoe'])if(out[_k]!=null)out[_k]=soft(out[_k])}   // 흰 옷·신발의 빛 번짐을 살짝 누른다
   const faceG=(o.look&&o.look.grade)||o.grade||'B',skin=faceG==='S'?new THREE.Color(shade(o.skin||SKIN_TONES[0],.95)).lerp(new THREE.Color(0xfff0ea),.22).getHex():faceG==='C'?new THREE.Color(shade(o.skin||SKIN_TONES[0],.95)).lerp(new THREE.Color(0xb88a68),.14).getHex():shade(o.skin||SKIN_TONES[0],.95),dyed=!!(o.look&&(o.look.dyed||(typeof S!=='undefined'&&S&&S.look===o.look&&(S.hist||[]).some(h=>/염색/.test(h))))),hair=out.bald?skin:naturalHair(o.hair||(male?0x2b1d14:0x3a2418),dyed);
   const g=new THREE.Group();g.rotation.order='YXZ';
@@ -344,16 +344,16 @@ function buildPerson(o){
     const l=new THREE.Group();l.position.set(s*.13*(bd==='fat'?FW:bd==='fit'&&MM?1.08:1),P_HIP,0);l.scale.set(.9,1,.9);body.add(l);
     const _lr=RK,_lb=BODYR;RK=.6;BODYR=.6;
     const kn=new THREE.Group();kn.position.set(0,-.32,0);l.add(kn);if(!out.dive)l.userData.knee=kn;   // 무릎 관절: 앉으면 여기서 종아리가 접힌다
-    {const lc=out.skirt?skin:out.bottom;
+    {const lc=out.skirt?skin:out.bottom,lk=out.shin==null?lc:out.shin==='skin'?skin:out.shin;   // lk: 무릎 아래(반바지·긴 양말)
       if(out.dive)box(.23*lsz,.64,.26*lsz,lc,0,-.32,0,l);
       else if(!male&&o.age>=13){const TB=bd==='fit'?(TR==='elite'?.15:.1):0,put=(top,bot,off,drop,c,par)=>{const m=new THREE.Mesh(fLegGeo(top,bot,off,drop,lsz,null,TB),mat(c));m.castShadow=m.receiveShadow=true;par.add(m)};
-        put(.01,-.32,0,0,lc,l);put(-.32,-.64,0,.32,lc,kn);
-        const SG=window.__SPG||(window.__SPG=new THREE.SphereGeometry(1,18,12)),kj=new THREE.Mesh(SG,mat(lc));kj.scale.set(.09*lsz,.08,.098*lsz);kj.castShadow=true;kn.add(kj);
+        put(.01,-.32,0,0,lc,l);put(-.32,-.64,0,.32,lk,kn);
+        const SG=window.__SPG||(window.__SPG=new THREE.SphereGeometry(1,18,12)),kj=new THREE.Mesh(SG,mat(lk));kj.scale.set(.09*lsz,.08,.098*lsz);kj.castShadow=true;kn.add(kj);
         if(out.skirt){put(-.45,-.646,.01,.32,0xe4e4e8,kn);put(-.466,-.488,.018,.32,out.ribbon||shade(out.bottom,1.15),kn)}}
       else{const C=window.__LEGG||(window.__LEGG={}),tube=(wt,dt,wb,db,y0,y1,c,par)=>{const key=[wt,dt,wb,db,y0-y1].map(v=>v.toFixed(3)).join();let g=C[key];if(!g){g=new THREE.CylinderGeometry(1,1,y0-y1,32,18);const q=g.attributes.position,h=y0-y1;for(let i=0;i<q.count;i++){const x=q.getX(i),z=q.getZ(i),r=Math.hypot(x,z),f=q.getY(i)/h+.5;if(r<1e-6)continue;const k=Math.pow(Math.pow(Math.abs(x/r),4)+Math.pow(Math.abs(z/r),4),-.25);q.setX(i,x/r*k*(wb+(wt-wb)*f)/2);q.setZ(i,z/r*k*(db+(dt-db)*f)/2)}g.computeVertexNormals();C[key]=g}const m=new THREE.Mesh(g,mat(c));m.position.y=(y0+y1)/2;m.castShadow=m.receiveShadow=true;par.add(m)};
         /* 겉모습은 위에서 아래까지 한 줄(조금씩 가늘어짐), 무릎(-.32)에서만 나뉜다: 단면이 같아 펴면 이음선이 없다 */
-        tube(.236*lsz,.262*lsz,.218*lsz,.243*lsz,.01,-.32,lc,l);tube(.218*lsz,.243*lsz,.2*lsz,.224*lsz,0,-.32,lc,kn);
-        const SG=window.__SPG||(window.__SPG=new THREE.SphereGeometry(1,18,12)),kj=new THREE.Mesh(SG,mat(lc));kj.scale.set(.107*lsz,.09,.119*lsz);kj.castShadow=true;kn.add(kj);   // 굽혔을 때 무릎 틈을 메우는 둥근 속
+        tube(.236*lsz,.262*lsz,.218*lsz,.243*lsz,.01,-.32,lc,l);tube(.218*lsz,.243*lsz,.2*lsz,.224*lsz,0,-.32,lk,kn);
+        const SG=window.__SPG||(window.__SPG=new THREE.SphereGeometry(1,18,12)),kj=new THREE.Mesh(SG,mat(lk));kj.scale.set(.107*lsz,.09,.119*lsz);kj.castShadow=true;kn.add(kj);   // 굽혔을 때 무릎 틈을 메우는 둥근 속
         if(out.skirt){tube(.212*lsz,.237*lsz,.206*lsz,.231*lsz,-.14,-.3,0xe4e4e8,kn);tube(.216*lsz,.241*lsz,.215*lsz,.24*lsz,-.149,-.171,out.ribbon||shade(out.bottom,1.15),kn)}}}   // 양말 · 양말 줄
     sneaker(kn,out.shoe);   // 신발: 운동화
     if(out.skirt){const slim=!male&&o.age>=13,rx=slim?fLegW(-.585)*lsz/2+(out.skirt?.005:.002):(out.skirt?.106:.102)*lsz,zk=slim?1.1:1.12,C=window.__ANK||(window.__ANK={}),key=rx.toFixed(3)+zk,
@@ -460,7 +460,8 @@ function buildPerson(o){
       if((male&&o.age>=15&&!out.bald)||(FEM&&o.age>=15)){const cw=(jk?.058:.08)*Math.min(1,tw),n=Math.min(1,tw)*(jk?1:1.15);
         for(const cs of[-1,1])for(const [c,off,k] of[[.8,.016,1.13],[.98,.021,1]])cloth(shade(out.top,c),off,male?
           (u,v)=>{const tx=.006+(.058*n*(k>1?1.05:1))*u,ty=1.298-.004*u,bx=.014+.033*n*u*(k>1?1.06:1),by=1.272-.026*u-(k>1?.005:0);return [cs*(tx+(bx-tx)*v),ty+(by-ty)*v]}:
-          (u,v)=>{const x=cs*(.006+cw*u*(k>1?1.05:1)),h=.042*k*Math.pow(Math.max(0,Math.sin(Math.PI*(.16+.82*u))),.7);return [x,1.297-.012*u-h*v]},16,8)}}}
+          (u,v)=>{const x=cs*(.006+cw*u*(k>1?1.05:1)),h=.042*k*Math.pow(Math.max(0,Math.sin(Math.PI*(.16+.82*u))),.7);return [x,1.297-.012*u-h*v]},16,8)}}
+    if(out.costume)costumeBody({out,body,front,cloth,strip,dot,male,tw,td,hw,hd,skirt:!!out.skirt});}
   const nk=!male&&bd==='fit'?(TR==='elite'?.62:.68):1;   // 여자 탄탄(60~) · 최상(80~)은 목을 가늘게
   box(.16*nk,.1,.145*nk,shade(skin,.9),0,1.355,0,body);   // 목: 턱 밑 그늘 색으로 턱과 어깨를 나눈다
      // 목에서 어깨로 내려가는 승모 경사
@@ -468,17 +469,17 @@ function buildPerson(o){
   RK=.35;if(FEM)BODYR=.6;   // 팔·어깨는 덜 둥글게(둥근 토막처럼 보이지 않도록)
   for(const s of[-1,1]){
     const a=new THREE.Group();a.position.set(s*.295*tw,1.285,0);body.add(a);
-    const sl=out.jacket||out.top;
+    const arm=v=>v==null?out.jacket||out.top:v==='skin'?skin:v,sl=arm(out.armU),sf=out.armF==null?sl:arm(out.armF);   // 위팔 · 아래팔 색(민소매·반팔)
     {const SG=window.__SPG||(window.__SPG=new THREE.SphereGeometry(1,18,12)),sd=new THREE.Mesh(SG,mat(sl));sd.scale.set(.078*asz,.085,.084*asz);sd.position.set(s*.006,-.068,0);sd.castShadow=true;sd.visible=false;a.add(sd);a.userData.joint=sd}   // 팔을 높이 들었을 때만 어깨 틈을 메운다 (내렸을 때는 혹처럼 보이므로 숨김)
     {const C=window.__ARMG||(window.__ARMG={}),tube=(wt,dt,wb,db,y0,y1,c,par)=>{const key=[wt,dt,wb,db,y0-y1].map(v=>v.toFixed(3)).join();let g=C[key];if(!g){g=new THREE.CylinderGeometry(1,1,y0-y1,32,1);const p=g.attributes.position,h=y0-y1;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z),f=p.getY(i)/h+.5;if(r<1e-6)continue;const k=Math.pow(Math.pow(Math.abs(x/r),3.2)+Math.pow(Math.abs(z/r),3.2),-1/3.2);p.setX(i,x/r*k*(wb+(wt-wb)*f)/2);p.setZ(i,z/r*k*(db+(dt-db)*f)/2)}g.computeVertexNormals();C[key]=g}const m=new THREE.Mesh(g,mat(c));m.position.set(s*.02,(y0+y1)/2,0);m.castShadow=m.receiveShadow=true;par.add(m)};
       /* 팔꿈치(-.34)에서 위·아래를 나눈다: 단면이 같아 펴면 한 줄로 보인다 */
       const fa=new THREE.Group();fa.position.set(0,-.34,0);a.add(fa);a.userData.elbow=fa;
       const farm=!male&&o.age>=13,put=(top,bot,off,drop,c,par)=>{const m=new THREE.Mesh(fLegGeo(top,bot,off,drop,asz,FARM),mat(c));m.position.x=s*.02;m.castShadow=m.receiveShadow=true;par.add(m)};
-      if(farm){put(-.035,-.34,0,0,sl,a);put(-.34,-.62,0,.34,sl,fa);put(-.592,-.618,.01,.34,shade(sl,.92),fa)}else{
+      if(farm){put(-.035,-.34,0,0,sl,a);put(-.34,-.62,0,.34,sf,fa);put(-.592,-.618,.01,.34,shade(sf,.92),fa)}else{
       {const m=new THREE.Mesh(fLegGeo(-.035,-.34,0,0,asz,MARM),mat(sl));m.position.x=s*.02;m.castShadow=m.receiveShadow=true;a.add(m)}          // 위팔
-      tube(.1635*asz,.1855*asz,.146*asz,.166*asz,0,-.28,sl,fa);          // 아래팔(팔꿈치 기준)
-      tube(.15*asz,.17*asz,.15*asz,.17*asz,-.252,-.276,shade(sl,.92),fa)}   // 소맷단: 얇고 낮게
-      const SG=window.__SPG,ej=new THREE.Mesh(SG,mat(sl));ej.scale.set((farm?.065:.08)*asz,farm?.064:.075,(farm?.072:.091)*asz);ej.position.set(s*.02,0,0);ej.castShadow=true;fa.add(ej)}   // 굽혔을 때 팔꿈치 틈을 메우는 둥근 속
+      tube(.1635*asz,.1855*asz,.146*asz,.166*asz,0,-.28,sf,fa);          // 아래팔(팔꿈치 기준)
+      tube(.15*asz,.17*asz,.15*asz,.17*asz,-.252,-.276,shade(sf,.92),fa)}   // 소맷단: 얇고 낮게
+      const SG=window.__SPG,ej=new THREE.Mesh(SG,mat(sf));ej.scale.set((farm?.065:.08)*asz,farm?.064:.075,(farm?.072:.091)*asz);ej.position.set(s*.02,0,0);ej.castShadow=true;fa.add(ej)}   // 굽혔을 때 팔꿈치 틈을 메우는 둥근 속
     {const sd=a.userData.joint;a.children.forEach(m=>{if(m.isMesh&&m!==sd)m.onBeforeRender=()=>{sd.visible=Math.abs(a.rotation.z)>.7||Math.abs(a.rotation.x)>1.4}})}
     if(out.dive)box(.125*asz,.14,.145*asz,0x14141a,s*.02,-.68+.34,0,a.userData.elbow);else{const hs=shade(skin,.96),hk=asz*(!male&&o.age>=13?.9:1),put=(g,x,y,z,sx)=>{const m=new THREE.Mesh(g,mat(hs));if(m.material.side!==THREE.DoubleSide){const C=window.__HSM||(window.__HSM={});m.material=C[hs]||(C[hs]=Object.assign(m.material.clone(),{side:THREE.DoubleSide}))}m.position.set(x,y,z);m.scale.setScalar(sx);m.castShadow=true;a.userData.elbow.add(m)};
       put(handGeo(),s*.02,-.268,.004,hk);
@@ -501,7 +502,7 @@ function buildPerson(o){
   if(LK.glasses){const fc=shade(LK.frame||0x2a2a30,.68);for(const s of[-1,1]){const x=s*.146,y=.388;box(.25,.022,.025,fc,x,y+.14,.338,head,{ns:true});box(.25,.022,.025,fc,x,y-.1,.338,head,{ns:true});box(.022,.24,.025,fc,x-.125,y+.02,.338,head,{ns:true});box(.022,.24,.025,fc,x+.125,y+.02,.338,head,{ns:true})}box(.05,.03,.03,fc,0,.468,.34,head,{ns:true});box(.04,.03,.4,fc,-.36,eyeY+.08,.16,head,{ns:true});box(.04,.03,.4,fc,.36,eyeY+.08,.16,head,{ns:true})}
   RK=.8;
   const st=LK.style||(male?'short':'long');
-  if(!out.bald)buildHair(head,out.cap||out.dive?(male?'buzz':'shortf'):st,hair,male,sqHead,bd==='fat',!LK.style,faceG==='S');   // 모자 · 잠수 후드 아래는 짧게
+  if(!out.bald)buildHair(head,out.cap||out.dive||(out.hat&&(male||out.hat===2))?(male?'buzz':'shortf'):st,hair,male,sqHead,bd==='fat',!LK.style,faceG==='S');   // 모자 · 잠수 후드 아래는 짧게
   if(out.cap){box(.8,.22,.72,out.cap,0,.8,0,head);box(.8,.07,.34,out.cap,0,.7,.46,head,{ns:true})}
   if(out.dive){   // 후드 · 마스크 · 스노클 · 호흡기
     box(.82,.3,.74,0x14141a,0,.78,0,head);box(.1,.52,.52,0x14141a,-.4,.5,0,head);box(.1,.52,.52,0x14141a,.4,.5,0,head);box(.82,.6,.12,0x14141a,0,.52,-.34,head);
@@ -534,13 +535,23 @@ function buildPerson(o){
   head.children.forEach(c=>{if(!c.userData.keep&&c.position.y>.58){c.position.y=.58+(c.position.y-.58)*.8;c.scale.y*=.9}});   // 정수리 위 머리 파츠는 더 낮게
   body.children.forEach(c=>{if(legs.indexOf(c)>=0)return;if(c===head||arms.indexOf(c)>=0){c.position.y=.7+(c.position.y-.7)*1.1;return}if(c.position.y>.72||c.position.y===0){c.position.y=c.position.y*1.1-.07;c.scale.y*=1.1}});   // 몸통 10% 길게(엉덩이 .7 기준): 목·어깨·옷이 함께 올라간다
   if(faceG==='C')body.scale.x*=.9;   // 못생김: 가로 폭 10% 줄임 (얼굴 · 몸 · 팔다리 모두, 게임에서 g 크기를 바꿔도 유지)
-  return {g,body,legs,arms,head,male,age:o.age,mask};
+  if(out.costume)costumeEnd({out,head,arms,legs,lsz});
+  return {g,body,legs,arms,head,male,age:o.age,mask,costume:out.costume||null};
 }
 /* 아이: 머리는 크고 몸통·팔은 작게 (어른 몸을 줄이기만 하면 어른 같아 보인다) */
 function kidify(p){if(!p||p.kidded)return;p.kidded=1;p.head.scale.multiplyScalar(1.75);p.arms.forEach(a=>{a.scale.set(.85,.8,.85)});p.legs.forEach(l=>{l.scale.set(.9,.9,.9)})}
+/* ⚡ 주변 사람 그림자 단순화: 몸 조각 100여 개가 그림자를 만드는 대신 발밑의 둥근 얼룩 하나만 그린다(주인공은 그대로) */
+function blobShadow(p){
+  p.g.traverse(m=>{if(m.isMesh)m.castShadow=false});
+  if(!window.__BLOB){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),r=x.createRadialGradient(32,32,4,32,32,32);
+    r.addColorStop(0,'rgba(0,0,0,.42)');r.addColorStop(.6,'rgba(0,0,0,.25)');r.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=r;x.fillRect(0,0,64,64);
+    const g=new THREE.PlaneGeometry(.95,.95);g.rotateX(-Math.PI/2);
+    window.__BLOB={g,m:new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2})}}
+  const b=new THREE.Mesh(window.__BLOB.g,window.__BLOB.m);b.position.y=.025;b.userData.extra=1;p.g.add(b);p.blob=b;return p}
 function disposePerson(p){if(p&&p.g.parent)p.g.parent.remove(p.g)}
 function poseTick(p,pose,t){
   if(p.lazy)p.build();   // 장면 인물은 처음 움직일 때 몸을 만든다(05a-helpers.js lazyPerson)
+  if(p.blob)p.blob.visible=!p.g.rotation.x&&!['sit','study','game','cheers','read','nap','sleep','swim'].includes(pose);
   if(p.mask){const sc=(typeof S!=='undefined'&&S&&S.scene)||'';p.mask.visible=!!window.__maskOn&&!(sc==='home'||sc.startsWith('home_')||['covid_news','olympic_home','kidsroom','nursery','bedroom'].includes(sc))}   // 2020년: 집 밖에서는 모두 마스크
   const {body,head,legs,arms}=p;
   if(!p.bat){p.bat=box(.14,1.5,.14,0xc99a5a,0,-.9,.35,arms[0],{ns:true});p.bat.rotation.x=-.6;p.bat.visible=false}
@@ -630,7 +641,7 @@ function poseTick(p,pose,t){
   if(pose==='sit'){const c=(t*.09+(p.lifeSeed||(p.lifeSeed=Math.random()*7)))%3,x=(c-1)/.35,u=x>0&&x<1?Math.sin(x*Math.PI):0;body.rotation.x=-u*.12;arms[1].rotation.x-=u*.9;head.rotation.x-=u*.15;body.position.y+=Math.sin(t*1.7)*.006}
   if(pose==='sleep'){const c=(t*.06+(p.lifeSeed||(p.lifeSeed=Math.random()*7)))%3,x=(c-1)/.4,u=x>0&&x<1?Math.sin(x*Math.PI):0;head.rotation.y=u*.5;arms[1].rotation.x=-u*.6}
   /* 팔꿈치: 동작마다 굽힌다. 손에 도구가 보이는 팔은 도구가 손에서 떨어지지 않게 편 채로 둔다 */
-  {const free=a=>!a.children.some((c,i)=>i>=a.userData.base&&c.visible),E=[0,0];
+  {const free=a=>!a.children.some((c,i)=>i>=a.userData.base&&c.visible&&!c.userData.batch),E=[0,0];
     const bend=(i,e,up)=>{if(free(arms[i])){E[i]=e;if(up)arms[i].rotation.x+=up}};
     if(pose==='sit'){bend(0,-.9);bend(1,-.9)}
     else if(pose==='study'||pose==='game'||pose==='typing'||pose==='nap'){bend(0,-.85,.7);bend(1,-.85,.7)}

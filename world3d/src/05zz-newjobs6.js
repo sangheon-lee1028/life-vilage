@@ -18,7 +18,7 @@
   for(const sx of[-1,1])for(let r=0;r<3;r++)for(let i=0;i<5;i++){const x=sx*(9+i*.9),z=-2.2+r*2.2;addNpc(o,x,z,sx<0?Math.PI*.5:-Math.PI*.5,{pose:(i+r)%3?'cheers':'wave',y:.5+r*.4,age:16+((i*5+r*3)%14),male:(i+r)%3===0,outfit:{top:FC[(i+r)%5],bottom:0x2a2a38,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null}});sticks.push(glow(.18,.8,.18,FC[(i+r*2)%5],x+(sx<0?.4:-.4),1.9+r*.4,z,root))}
   /* 무대 위: 노래하는 가운데와 군무 */
   const GP=[0xff6a9a,0x6ab8ff,0xffd23f,0xb06aff,0x3aff9a,0xffffff];
-  for(let i=0;i<6;i++){const x=-6+i*2.4;addNpc(o,x,-6.4+(i%2)*1,0,{pose:'dance',y:.74,age:19+i,male:i%3===1,outfit:{top:GP[i],bottom:i%2?0x15151a:GP[i],jacket:null,tie:null,skirt:i%2===0&&i!==2,ribbon:null,shoe:0xeee,cap:null}})}
+  for(let i=0;i<6;i++){const x=-6+i*2.4;addNpc(o,x,-6.4+(i%2)*1,0,{job:'아이돌',tint:true,pose:'dance',y:.74,age:19+i,male:i%3===1,outfit:{top:GP[i],bottom:i%2?0x15151a:GP[i],jacket:null,tie:null,skirt:i%2===0&&i!==2,ribbon:null,shoe:0xeee,cap:null}})}
   /* MC 데스크 */
   B(5,.9,1.1,0xe8e0ff,9,.45,3.6);for(let i=0;i<3;i++)B(.3,.02,.2,0x2a2a32,7.6+i*1.2,.92,3.6,{ns:true});
   addNpc(o,8.2,5,Math.PI,{pose:'idle',age:30,male:true,outfit:{top:0xf4f0e8,bottom:0x15151a,jacket:0x2a2a4a,tie:0xcc3a3a,skirt:false,ribbon:null,shoe:0x222,cap:null}});addNpc(o,9.8,5,Math.PI,{pose:'wave',age:27,male:false,outfit:{top:0xff6a9a,bottom:0xff6a9a,jacket:null,tie:null,skirt:true,ribbon:null,shoe:0xeee,cap:null}});

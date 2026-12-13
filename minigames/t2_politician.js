@@ -184,7 +184,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};
   function fitPer(p,h){const hb=new THREE.Box3().setFromObject(p.g),H=Math.max(1.2,hb.max.y-hb.min.y);p.g.scale.multiplyScalar(h/H)}
   const mk=o=>{const p=person(o);if(p){fitPer(p,1.85);return p}return null};
-  let meP=person({male,age:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  let meP=person({male,age:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'정치인',noProp:true,outfit:Object.assign({},SS.outfit||{})});
   if(!meP){const g=new THREE.Group();BX(.5,.9,.34,M(0x2a3a5a),0,.9,0,g);BX(.36,.36,.36,M(0xffdcc0),0,1.55,0,g);meP={g}}else fitPer(meP,1.85);
   const shTex=canvasTex(64,64,(g,w,h)=>{const gr=g.createRadialGradient(32,32,2,32,32,30);gr.addColorStop(0,'rgba(0,0,0,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
   const mkShadow=r=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(r*2,r*2),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.06;scene.add(m);return m};
@@ -192,7 +192,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const myDisc=flat(new THREE.CircleGeometry(1,48),MA(0x3a7aff,.28),0,.05,0),myRing=flat(new THREE.RingGeometry(.93,1,64),MA(0x4a9aff,.85),0,.07,0);
   const pulseRing=flat(new THREE.RingGeometry(.94,1,64),MA(0x8ad0ff,0),0,.09,0);
   /* 상대 후보 */
-  const RIV=[{n:'붉은 당 후보',c:0xe03a3a,cs:'#ff5a5a',x:14,z:-8},{n:'주황 당 후보',c:0xff8a2a,cs:'#ffa04a',x:10,z:9}].map((r,i)=>{const p=mk({male:i===0,age:[55,48][i],skin:0xf2c9a8,hair:[0x8a8a8a,0x2a1a10][i],outfit:{top:r.c,jacket:null,bottom:0x2a2a3a,shoe:0x111}});const g=new THREE.Group();if(p)g.add(p.g);else BX(.5,.9,.3,M(r.c),0,.6,0,g);scene.add(g);
+  const RIV=[{n:'붉은 당 후보',c:0xe03a3a,cs:'#ff5a5a',x:14,z:-8},{n:'주황 당 후보',c:0xff8a2a,cs:'#ffa04a',x:10,z:9}].map((r,i)=>{const p=mk({male:i===0,costume:'정치인',noProp:true,swap:{[0xc8242c]:r.c},age:[55,48][i],skin:0xf2c9a8,hair:[0x8a8a8a,0x2a1a10][i],outfit:{top:r.c,jacket:null,bottom:0x2a2a3a,shoe:0x111}});const g=new THREE.Group();if(p)g.add(p.g);else BX(.5,.9,.3,M(r.c),0,.6,0,g);scene.add(g);
     const disc=flat(new THREE.CircleGeometry(1,48),MA(r.c,.24),0,.04,0),ring=flat(new THREE.RingGeometry(.93,1,64),MA(r.c,.8),0,.06,0);
     const lb=new THREE.Sprite(new THREE.SpriteMaterial({map:canvasTex(256,64,(gg,w,h)=>{gg.font='400 34px "Do Hyeon","Noto Sans KR",sans-serif';gg.textAlign='center';gg.lineWidth=6;gg.strokeStyle='#000';gg.strokeText(r.n,w/2,44);gg.fillStyle=r.cs;gg.fillText(r.n,w/2,44)}),transparent:true,depthTest:false}));lb.scale.set(2.8,.7,1);lb.position.y=2.7;lb.renderOrder=9;g.add(lb);
     return Object.assign(r,{i,p,g,disc,ring,sh:mkShadow(.6),tx:r.x,tz:r.z,wt:0,R:2,absT:rnd(2,4),spT:rnd(3,5),hd:0})});

@@ -15,7 +15,7 @@ const ROBE_WHITE={top:0xf2f2f2,jacket:null,bottom:0xf2f2f2,tie:null,skirt:false,
   B(.8,1.4,.8,0xdfe8f0,7.2,.7,-4);B(.5,.6,.5,0x6ab8e8,7.2,1.7,-4,{ns:true});B(1,.9,1,0xb06a3a,-7,.45,3);B(1.4,1.6,1.4,0x3f9a4a,-7,1.7,3);
   const o=regScene('hospital',{root,cx,spots:{sit:{x:2.2,y:0,z:3.2,yaw:Math.PI},stand:{x:-6,y:0,z:-1.5,yaw:.6}},cam:{pos:[12.5,8.4,10],look:[0,1.4,-.4]},env:{hemi:.85,sun:.5},bg:0xe8eef0});
   const l=new THREE.PointLight(0xf4fcff,.6,28);l.position.set(0,4.4,1);root.add(l);
-  addNpc(o,-3,-5.2,0,{pose:'idle',age:25,male:false,outfit:{top:0xffffff,jacket:0xf4a8c0,bottom:0xf4a8c0,skirt:true,tie:null,ribbon:null,shoe:0xf4f4f4}});
+  addNpc(o,-3,-5.2,0,{job:'간호사',pose:'idle',age:25,male:false,outfit:{top:0xffffff,jacket:0xf4a8c0,bottom:0xf4a8c0,skirt:true,tie:null,ribbon:null,shoe:0xf4f4f4}});
   addNpc(o,-1.2,3.2,Math.PI,{pose:'sit',age:24});addNpc(o,5.2,3.2,Math.PI,{pose:'sit',age:23,male:false});
 })();
 /* ---- 진료실 · 동물병원 ---- */
@@ -32,7 +32,7 @@ function clinicRoom(key,vet){
   const o=regScene(key,{root,cx,spots:{sit:{x:-1,y:0,z:-.9,yaw:Math.PI},stand:{x:1.5,y:0,z:1.6,yaw:.6}},cam:{pos:[10.5,7.2,9.2],look:[0,1.5,-.6]},env:{hemi:.85,sun:.5},bg:0xe4ece8});
   chair(root,-1,-.8,0x4a7a9a,0x4a7a9a);chair(root,-1,-4.7,0x2a2a32,0x2a2a32);
   const l=new THREE.PointLight(0xf4fcff,.6,26);l.position.set(0,4,0);root.add(l);
-  addNpc(o,-1,-4.65,0,{pose:'sit',age:34,outfit:DOC_OUT,male:!vet});
+  addNpc(o,-1,-4.65,0,{pose:'sit',age:34,outfit:DOC_OUT,male:!vet,job:vet?'수의사':'의사'});
   if(vet){const dog=new THREE.Group();dog.position.set(5,1.15,-1.4);root.add(dog);box(1.2,.6,.6,0xc89a5a,0,.3,0,dog);box(.6,.6,.6,0xc89a5a,.8,.7,0,dog);box(.5,.2,.4,0xa07a4a,1.2,.7,0,dog,{ns:true});for(const x of[-.4,.4])for(const z of[-.2,.2])box(.15,.5,.15,0xa07a4a,x,-.1,z,dog);o.dog=dog;o.tick=(T)=>{dog.rotation.y=Math.sin(T*.8)*.2}}
   return o;
 }
@@ -57,7 +57,7 @@ function churchRoom(key,cathedral){
   const o=regScene(key,{root,cx,seats,spots:{sit:{x:me.x,y:.1,z:me.z,yaw:Math.PI},stand:{x:me.x,y:0,z:me.z+1.6,yaw:Math.PI},pulpit:{x:0,y:.5,z:-D/2+2.9,yaw:0}},cam:{pos:[13.5,9,12.5],look:[0,1.6,.2]},env:{hemi:cathedral?.7:.85,sun:cathedral?.4:.5},bg:cathedral?0xcfc8bc:0xe9e2d2});
   o.me=me;const l=new THREE.PointLight(cathedral?0xffd9a0:0xfff4e0,.7,34);l.position.set(0,5,1);root.add(l);
   for(const s of seats){if(s===me)continue;if(Math.random()<.6)addNpc(o,s.x,s.z,Math.PI,{pose:Math.random()<.5?'pray':'sit',y:.1,age:Math.round(rand(16,60)),outfit:{top:pick1([0xe8e0d0,0x6a8ab8,0xb86a6a,0x7aa87a]),jacket:null,bottom:0x3a3a46,tie:null,skirt:false,ribbon:null,shoe:0x2a2a2a}})}
-  o.preacher=addNpc(o,0,-D/2+2.9,0,{pose:'preach',y:.5,age:45,outfit:cathedral?{top:0xf2f2f2,jacket:0xf2f2f2,bottom:0xf2f2f2,tie:null,skirt:false,ribbon:null,shoe:0x222222}:ROBE_DARK});
+  o.preacher=addNpc(o,0,-D/2+2.9,0,{pose:'preach',job:cathedral?null:'목사',y:.5,age:45,outfit:cathedral?{top:0xf2f2f2,jacket:0xf2f2f2,bottom:0xf2f2f2,tie:null,skirt:false,ribbon:null,shoe:0x222222}:ROBE_DARK});
   return o;
 }
 churchRoom('church',false);churchRoom('cathedral',true);
@@ -79,7 +79,7 @@ churchRoom('church',false);churchRoom('cathedral',true);
   for(const [x,z,w,h] of[[-34,-22,30,16],[8,-34,44,18],[40,-20,26,12]]){B(w,h,w*.7,0x7a9a88,x,h/2-1,z);B(w*.6,h*.55,w*.5,0x90b09c,x+3,h*.75,z)}
   B(2.4,.3,2.4,0x6a4a2a,4,.15,6);B(.5,.5,.5,0xd8c890,4,.5,6,{ns:true});
   const o=regScene('temple',{root,cx,big:true,spots:{stand:{x:0,y:0,z:5.6,yaw:Math.PI},sit:{x:4,y:.3,z:6,yaw:Math.PI}},cam:{pos:[15,11,20],look:[0,2.4,-1]},env:{hemi:.9,sun:.9},bg:0xcfe4ee});
-  addNpc(o,-4,2.5,.8,{pose:'pray',outfit:ROBE_MONK,male:true,age:40});addNpc(o,6,3.4,-2.2,{pose:'idle',outfit:ROBE_MONK,male:false,age:30});
+  addNpc(o,-4,2.5,.8,{pose:'pray',job:'스님',outfit:ROBE_MONK,male:true,age:40});addNpc(o,6,3.4,-2.2,{pose:'idle',job:'스님',outfit:ROBE_MONK,male:false,age:30});
   addNpc(o,0,0,0,{path:[[-10,5],[10,5],[10,9],[-10,9]],sp:1.1,d:3});
 })();
 /* ---- 선방(참선방) ---- */
@@ -92,7 +92,7 @@ churchRoom('church',false);churchRoom('cathedral',true);
   const me=seats.find(s=>s.r===1&&s.c===0);
   const o=regScene('zenhall',{root,cx,seats,spots:{sit:{x:me.x,y:-.1,z:me.z,yaw:Math.PI},stand:{x:0,y:0,z:4,yaw:Math.PI}},cam:{pos:[11.5,7.6,9.6],look:[0,1.2,0]},env:{hemi:.75,sun:.4},bg:0xe4d8bc});
   o.me=me;const l=new THREE.PointLight(0xffe9b0,.7,26);l.position.set(0,4,1);root.add(l);
-  for(const s of seats){if(s===me)continue;addNpc(o,s.x,s.z,Math.PI,{pose:'sit',y:-.1,outfit:ROBE_MONK,male:s.c%2===0,age:30+s.c*3})}
+  for(const s of seats){if(s===me)continue;addNpc(o,s.x,s.z,Math.PI,{pose:'sit',job:'스님',y:-.1,outfit:ROBE_MONK,male:s.c%2===0,age:30+s.c*3})}
 })();
 /* ---- 사이비 강당: 어두운 조명, 흰 옷의 사람들 ---- */
 (function(){
@@ -105,5 +105,5 @@ churchRoom('church',false);churchRoom('cathedral',true);
   o.me=me;
   for(const [c,i,x,z] of[[0xb48cff,1,-4,-2],[0xff7ad8,.9,4,-2],[0xffffff,.8,0,-5]]){const l=new THREE.PointLight(c,i,22);l.position.set(x,4.5,z);root.add(l)}
   for(const s of seats){if(s===me)continue;if(Math.random()<.85)addNpc(o,s.x,s.z,Math.PI,{pose:'sit',y:.02,outfit:ROBE_WHITE,age:Math.round(rand(20,50)),male:Math.random()<.5})}
-  o.preacher=addNpc(o,0,-D/2+2.2,0,{pose:'preach',y:.7,outfit:Object.assign({},ROBE_WHITE,{jacket:0xe8d8ff}),age:46});
+  o.preacher=addNpc(o,0,-D/2+2.2,0,{pose:'preach',job:'교주',y:.7,outfit:Object.assign({},ROBE_WHITE,{jacket:0xe8d8ff}),age:46});
 })();

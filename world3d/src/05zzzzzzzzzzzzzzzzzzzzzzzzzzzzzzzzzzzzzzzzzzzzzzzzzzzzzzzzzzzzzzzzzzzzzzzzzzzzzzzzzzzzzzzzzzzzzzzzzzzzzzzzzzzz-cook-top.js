@@ -34,7 +34,7 @@
       fires.push(G(k,.6,.3,.08,0xff7a1a,x,.4,z+.82));for(let j=0;j<4;j++)steam.push({m:SPH(k,.35,0xffffff,x,1.6,z,0x505050,.45),ph:(i*.25+j*.25)%1,x,z})}
     /* 12첩 반상 행렬: 상을 든 궁중 요리사들이 전각으로 줄지어 간다 */
     const COOK=(i)=>GKOUT(0xf4f4f0,0xf4f4f0,{jacket:[0xf4f4f0,0xe8e0c8][i%2],cap:0xf4f4f0,shoe:0x3a2a1a});
-    const trays=[];for(let i=0;i<6;i++){const p=addNpc(k.o,0,0,0,{pose:'carry',age:24+i*3,male:i%3!==1,outfit:COOK(i)});const t=new THREE.Group();k.root.add(t);Bx(t)(1,.08,.7,0x8a2a1a,0,0,0);for(let j=0;j<6;j++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.09,.07,.08,10),new THREE.MeshLambertMaterial({color:[0xe8e4d8,0xd8a040,0x3a8a4a,0xc8402a][j%4]}));b.position.set(-.3+(j%3)*.3,.08,-.15+Math.floor(j/3)*.3);t.add(b)}trays.push({p,t,ph:i/6})}
+    const trays=[];for(let i=0;i<6;i++){const p=addNpc(k.o,0,0,0,{job:'요리',pose:'carry',age:24+i*3,male:i%3!==1,outfit:COOK(i)});const t=new THREE.Group();k.root.add(t);Bx(t)(1,.08,.7,0x8a2a1a,0,0,0);for(let j=0;j<6;j++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.09,.07,.08,10),new THREE.MeshLambertMaterial({color:[0xe8e4d8,0xd8a040,0x3a8a4a,0xc8402a][j%4]}));b.position.set(-.3+(j%3)*.3,.08,-.15+Math.floor(j/3)*.3);t.add(b)}trays.push({p,t,ph:i/6})}
     /* 신선로 (가운데 굴뚝에서 불빛) · 구절판 · 요리사들 */
     B(3,.1,1.6,0x6a3a1a,5,1,2.4);k.M(new THREE.CylinderGeometry(.06,.4,.5,12),0xd8b048,4.4,1.3,2.4,0x4a3008);const sx=G(k,.08,.12,.08,0xff8a2a,4.4,1.62,2.4);
     const gj=k.M(new THREE.CylinderGeometry(.4,.4,.12,8),0x8a1a1a,5.6,1.12,2.4,0x200404);for(let i=0;i<8;i++){const a=i/8*PI*2;k.M(new THREE.BoxGeometry(.18,.04,.18),[0xf4d23a,0x3a8a4a,0xc8402a,0xf4f4ee][i%4],5.6+Math.cos(a)*.25,1.2,2.4+Math.sin(a)*.25)}

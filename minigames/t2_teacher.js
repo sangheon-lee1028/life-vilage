@@ -197,7 +197,7 @@ function run(root,ctx){return new Promise(resolve=>{
   function mkPer(o,h){let p=person(o);if(!p){const g=new THREE.Group();BX(.6,1,.4,M(o.outfit&&o.outfit.top||0xdd8844),0,.9,0,g);BX(.45,.45,.45,M(o.skin||0xffdcc0),0,1.65,0,g);p={g}}
     const hb=new THREE.Box3().setFromObject(p.g),H=Math.max(1.2,hb.max.y-hb.min.y);p.top=hb.max.y;p.g.scale.multiplyScalar(h/H);p.H=h;p.u=H/1.8;return p}
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};
-  let meP=person({male,age:Math.max(26,Math.min(48,SS.age||32)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  let meP=person({male,age:Math.max(26,Math.min(48,SS.age||32)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'교사',noProp:true,outfit:Object.assign({},SS.outfit||{})});
   if(!meP)meP=mkPer({outfit:{top:0x3a7a5a}},1.6);else{const hb=new THREE.Box3().setFromObject(meP.g),H=Math.max(1.2,hb.max.y-hb.min.y);meP.g.scale.multiplyScalar(1.6/H)}
   const tG=new THREE.Group();scene.add(tG);tG.add(meP.g);
   const ptr=new THREE.Group();ptr.position.set(.38,.95,.25);tG.add(ptr);const stick=CY(.025,.025,1.1,M(0xf4f4ea),0,0,.45,ptr,6);stick.rotation.x=Math.PI/2;

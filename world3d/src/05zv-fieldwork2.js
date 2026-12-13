@@ -44,7 +44,7 @@
     ticks.push(T=>{blip.position.x=5.85+((T*.5)%1)*.8;blip.position.y=1.5+(Math.sin(T*9)>.9?.12:0);ecg.material.opacity=.92+Math.sin(T*5)*.05;ecg.material.transparent=true});
     walker(o,[[-4.5,3.7],[4,3.7],[4,2.9],[-4.5,2.9]],1.0,0,NURSE(vet?0x8ad8c8:0xb8e0f0),false);
   };
-  ext('clinic',(c)=>{clinicExtra(c,false);addNpc(c.o,3.2,1.2,Math.PI,{pose:'wave',age:34,male:false,outfit:NURSE(0xb8e0f0)})});
+  ext('clinic',(c)=>{clinicExtra(c,false);addNpc(c.o,3.2,1.2,Math.PI,{job:'간호사',pose:'wave',age:34,male:false,outfit:NURSE(0xb8e0f0)})});
   /* 🐾 동물병원 */
   ext('vet',(c)=>{
     clinicExtra(c,true);const {root,B,ticks}=c;

@@ -29,7 +29,7 @@
     /* 깃발 */
     for(const x of[-9,9]){B(.14,8,.14,0xcfcfd8,x,4,-7.6,{ns:true});B(2.4,1.5,.06,x<0?0xf4f4f6:0x2a4a9a,x+1.2,7.2,-7.6,{ns:true})}
     const o=regScene('law_chief_party',{root,cx,spots:{stand:{x:0,y:2,z:-11.2,yaw:0}},cam:{pos:[0,6.5,16],look:[0,5.4,-8]},env:{hemi:1.1,sun:1},bg:0xcfe4f8});
-    for(let i=0;i<5;i++){const y=.4*(i+1),z=-4-i*2;for(const s of[-1,1])addNpc(o,s*(4.4+i*.6),z,0,{pose:i%2?'cheers':'idle',y:y,age:42+i*3,male:(i+(s>0))%2===0,outfit:ROBE()})}
+    for(let i=0;i<5;i++){const y=.4*(i+1),z=-4-i*2;for(const s of[-1,1])addNpc(o,s*(4.4+i*.6),z,0,{job:'법조인',pose:i%2?'cheers':'idle',y:y,age:42+i*3,male:(i+(s>0))%2===0,outfit:ROBE()})}
     [[-1.8,-5.6],[1.8,-5.6],[0,-4.2]].forEach(([x,z],i)=>addNpc(o,x,z,0,{pose:'wave',y:.8,age:60+i,male:i!==1,outfit:{top:0xf4f4f6,bottom:0x2a2a3a,jacket:0x14141a,tie:0xe8c25a,skirt:false,ribbon:null,shoe:0x111,cap:null}}));
     for(let i=0;i<9;i++)addNpc(o,-12+i*3,8+(i%3),PI,{pose:i%3===0?'film':'cheers',y:0,age:30+i*3,male:i%2===0,outfit:SUIT([0x2a2a3a,0x3a3a5a,0x5a2a2a][i%3])});
     const bq=grp(root,-.9,2.5,-10);const bb=Bx(bq);bb(.2,.4,.2,0x3aa86a,0,0,0,{ns:true});for(let i=0;i<6;i++)bb(.34,.34,.34,PAL[i%8],Math.cos(i)*.3,.4+Math.sin(i)*.1,Math.sin(i)*.3,{ns:true});

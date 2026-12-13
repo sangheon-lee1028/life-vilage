@@ -91,7 +91,7 @@ const stool=(B,x,z,c)=>{B(.5,.12,.5,c,x,.7,z);B(.1,.65,.1,0x777,x,.34,z,{ns:true
   B(3.4,.6,1.2,0x7a8a6a,4.2,.3,3.6);B(3.4,.9,.3,0x7a8a6a,4.2,.8,4.1);B(1.4,.1,1,0x9a7a52,4.2,.55,2.2);
   for(const [x,z,h] of[[-6,2,1.4],[6.2,-1,1.8],[-6.2,5,1.2],[1.8,4.8,1.1]]){B(.7,.6,.7,0xb06a3a,x,.3,z);B(1,h,1,0x3f9a4a,x,.6+h/2,z)}
   for(const [x,z] of[[-3.2,1.2],[-.4,2.4],[-4,4.4]]){B(1.2,.1,1.2,0xe8dcc4,x,.95,z);B(.12,.9,.12,0x6a4a2a,x,.48,z,{ns:true});B(.2,.2,.2,0xf6f6f6,x,1.12,z,{ns:true});chair(root,x-.4,z+1,0xcaa75a,0xcaa75a);chair(root,x+.4,z-1,0xcaa75a,0xcaa75a)}
-  addNpc(sc,-3.2,2.5,Math.PI,{pose:'game',age:24,male:false,y:0});addNpc(sc,-.4,1,0,{pose:'sit',age:27});addNpc(sc,4.2,3.9,Math.PI,{pose:'sit',age:22,male:false,y:.1});addNpc(sc,-1.4,-3.1,0,{pose:'idle',age:23,male:false,outfit:Object.assign(STAFF2(0x8a6a4a),{})});
+  addNpc(sc,-3.2,2.5,Math.PI,{pose:'game',age:24,male:false,y:0});addNpc(sc,-.4,1,0,{pose:'sit',age:27});addNpc(sc,4.2,3.9,Math.PI,{pose:'sit',age:22,male:false,y:.1});addNpc(sc,-1.4,-3.1,0,{job:'바리스타',pose:'idle',age:23,male:false,outfit:Object.assign(STAFF2(0x8a6a4a),{})});
 })();
 /* ---- 분식집: 개방형 조리대 + 철판 + 빨간 스툴 ---- */
 (function(){
@@ -109,7 +109,7 @@ const stool=(B,x,z,c)=>{B(.5,.12,.5,c,x,.7,z);B(.1,.65,.1,0x777,x,.34,z,{ns:true
   sign('분식',2.6,.9,'#ff6a2a','#ffffff',root,0,3.9,-D8()+.2,0);
   // 빨간 플라스틱 스툴 + 낮은 식탁
   for(const x of[-3,-1,1,3])B(1.4,.12,.9,0xf4f0e0,x,.85,1.6);for(let i=0;i<4;i++)for(const dz of[.9,2.3])B(.5,.5,.5,0xcc2f3f,-3+i*2,.25,dz,{ns:true});
-  addNpc(sc,-1,1.2,Math.PI,{pose:'sit',y:.1,age:19,male:false});addNpc(sc,1.2,1.2,Math.PI,{pose:'sit',y:.1,age:21});addNpc(sc,3.2,2.3,0,{pose:'sit',y:.1,age:17,male:false});addNpc(sc,-2.4,-3.9,0,{pose:'idle',age:48,male:false,outfit:Object.assign(STAFF2(0xe8a84a),{})});
+  addNpc(sc,-1,1.2,Math.PI,{pose:'sit',y:.1,age:19,male:false});addNpc(sc,1.2,1.2,Math.PI,{pose:'sit',y:.1,age:21});addNpc(sc,3.2,2.3,0,{pose:'sit',y:.1,age:17,male:false});addNpc(sc,-2.4,-3.9,0,{job:'바리스타',pose:'idle',age:48,male:false,outfit:Object.assign(STAFF2(0xe8a84a),{})});
 })();
 /* ---- 편의점: 진열 통로 + 냉장 쇼케이스 + 창가 취식대 + ATM ---- */
 (function(){

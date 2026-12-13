@@ -148,7 +148,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const male=ctx.male!==undefined?ctx.male:(SS.male!==undefined?SS.male:true);
   const person=(o)=>{try{return W3.person?W3.person(o):null}catch(e){return null}};
   function stub(c){const g=new THREE.Group();BX(.7,1.1,.4,M(c||0x3a6fb0),0,1.3,0,g);BX(.55,.55,.55,M(0xffdcc0),0,2.1,0,g);return{g,body:new THREE.Group(),head:new THREE.Group(),legs:[],arms:[]}}
-  let me=person({male,age:Math.max(22,Math.min(26,SS.age||26)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})})||stub();
+  let me=person({male,age:Math.max(22,Math.min(26,SS.age||26)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'지역의 왕',noProp:true,outfit:Object.assign({},SS.outfit||{})})||stub();
   scene.add(me.g);me.g.traverse(o=>{if(o.isMesh)o.castShadow=true});
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};
   const mkFoe=(d)=>{

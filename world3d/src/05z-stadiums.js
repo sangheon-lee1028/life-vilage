@@ -22,9 +22,9 @@ const crowd=(B,x0,z0,n,rows,dx,dz,dy,cols,rot)=>{for(let r=0;r<rows;r++)for(let 
   const o=regScene('stadium_soccer',{root,cx,big:true,spots:{stand:{x:-1,y:0,z:3,yaw:.4},kick:{x:-1,y:0,z:3,yaw:Math.PI/2}},cam:{pos:[15,11,22],look:[0,1,0]},env:{hemi:.8,sun:.85},bg:0x7ec0ff});
   const loop=(rx,rz,dx,dz)=>[[dx-rx,dz-rz],[dx+rx,dz-rz],[dx+rx,dz+rz],[dx-rx,dz+rz]];
   const A=KIT(0x2a5fa8),Bt=KIT(0xcc2f3f);
-  for(let i=0;i<4;i++)addNpc(o,0,0,0,{path:loop(9-i,5,i*1.5-4,(i%2?3:-3)),sp:2.8+i*.2,d:i*6,outfit:A,age:24});
-  for(let i=0;i<4;i++)addNpc(o,0,0,0,{path:loop(9-i,5,i*1.5-2,(i%2?-3:3)),sp:3+i*.15,d:i*7+3,outfit:Bt,age:25});
-  addNpc(o,-12.4,0,Math.PI/2,{pose:'idle',outfit:KIT(0x3add8a),age:28});addNpc(o,12.4,0,-Math.PI/2,{pose:'idle',outfit:KIT(0xffa23a),age:30});addNpc(o,2,-1,0,{path:loop(6,3,0,0),sp:2.2,d:0,outfit:REF,age:42});
+  for(let i=0;i<4;i++)addNpc(o,0,0,0,{job:'축구선수',tint:true,path:loop(9-i,5,i*1.5-4,(i%2?3:-3)),sp:2.8+i*.2,d:i*6,outfit:A,age:24});
+  for(let i=0;i<4;i++)addNpc(o,0,0,0,{job:'축구선수',tint:true,path:loop(9-i,5,i*1.5-2,(i%2?-3:3)),sp:3+i*.15,d:i*7+3,outfit:Bt,age:25});
+  addNpc(o,-12.4,0,Math.PI/2,{job:'축구선수',tint:true,pose:'idle',outfit:KIT(0x3add8a),age:28});addNpc(o,12.4,0,-Math.PI/2,{job:'축구선수',tint:true,pose:'idle',outfit:KIT(0xffa23a),age:30});addNpc(o,2,-1,0,{path:loop(6,3,0,0),sp:2.2,d:0,outfit:REF,age:42});
   o.tick=(T,pose)=>{const k=T*1.6;ball.position.set(Math.sin(k*.7)*7+(pose==='kick'?-1:0),.45+Math.abs(Math.sin(k*3))*(pose==='kick'?.8:.3),Math.cos(k*.5)*3.5+3);};
 })();
 /* ---- 야구 경기장: 다이아몬드, 외야 펜스와 광고판, 스탠드, 투수와 포수와 심판 ---- */
@@ -50,11 +50,11 @@ const crowd=(B,x0,z0,n,rows,dx,dz,dy,cols,rot)=>{for(let r=0;r<rows;r++)for(let 
   const ball=meshIn(root,sphOf(.22),0xffffff,0,1.4,-3);
   const o=regScene('stadium_baseball',{root,cx,big:true,spots:{stand:{x:.8,y:0,z:1.2,yaw:Math.PI-.5}},cam:{pos:[13,10.5,6],look:[0,1.2,-5]},env:{hemi:.8,sun:.85},bg:0x7ec0ff});
   const W1=KIT(0xffffff),W2=KIT(0x2a5fa8);W2.cap=0x2a5fa8;W1.cap=0xcc2f3f;
-  addNpc(o,0,-3.4,0,{pose:'shoot',age:28,outfit:Object.assign({},W2)});   // 투수(와인드업)
-  addNpc(o,-.2,.9,Math.PI,{pose:'sit',y:0,scale:.9,age:30,outfit:Object.assign({},W1)});   // 포수
+  addNpc(o,0,-3.4,0,{job:'야구선수',tint:true,pose:'shoot',age:28,outfit:Object.assign({},W2)});   // 투수(와인드업)
+  addNpc(o,-.2,.9,Math.PI,{job:'야구선수',tint:true,pose:'sit',y:0,scale:.9,age:30,outfit:Object.assign({},W1)});   // 포수
   addNpc(o,.2,2.2,Math.PI,{pose:'idle',age:48,outfit:{top:0x15151c,bottom:0x15151c,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x111,cap:0x15151c}});   // 심판
-  for(const [x,z] of[[8,-8.8],[-8,-8.8],[0,-17],[-14,-14],[14,-14],[-4,-12],[4,-12]])addNpc(o,x,z,Math.PI,{pose:'idle',age:27,outfit:Object.assign({},W2)});
-  addNpc(o,0,0,0,{path:[[8,-8],[0,-16.2],[-8,-8],[0,-1.6]],sp:3,d:2,age:23,outfit:Object.assign({},W1)});   // 주자
+  for(const [x,z] of[[8,-8.8],[-8,-8.8],[0,-17],[-14,-14],[14,-14],[-4,-12],[4,-12]])addNpc(o,x,z,Math.PI,{job:'야구선수',tint:true,pose:'idle',age:27,outfit:Object.assign({},W2)});
+  addNpc(o,0,0,0,{job:'야구선수',tint:true,path:[[8,-8],[0,-16.2],[-8,-8],[0,-1.6]],sp:3,d:2,age:23,outfit:Object.assign({},W1)});   // 주자
   o.tick=(T,pose)=>{const k=(T*.7)%1;ball.position.set(pose==='swing'?Math.sin(T*2)*6:0,1.4+(pose==='swing'?Math.abs(Math.sin(T*2))*3:Math.sin(k*3)*.2),pose==='swing'?-3-(Math.sin(T*2)+1)*8:-3+k*3.8)};
 })();
 /* ---- 농구 아레나: 실내 코트, 사방 관중석, 점보트론, 치어리더 ---- */
@@ -73,8 +73,8 @@ const crowd=(B,x0,z0,n,rows,dx,dz,dy,cols,rot)=>{for(let r=0;r<rows;r++)for(let 
   const o=regScene('arena_basketball',{root,cx,big:true,spots:{stand:{x:4,y:0,z:1.6,yaw:Math.PI/2}},cam:{pos:[14,9,16],look:[0,1.4,0]},env:{hemi:.7,sun:.25},bg:0x0a0a12});
   const H1=KIT(0xcc2f3f,0x15151c),H2=KIT(0x2a5fa8,0x15151c);
   const loop=(rx,rz,dx,dz)=>[[dx-rx,dz-rz],[dx+rx,dz-rz],[dx+rx,dz+rz],[dx-rx,dz+rz]];
-  for(let i=0;i<4;i++)addNpc(o,0,0,0,{path:loop(8,4,i-1,0),sp:2.6+i*.2,d:i*8,outfit:H1,age:25});
-  for(let i=0;i<4;i++)addNpc(o,0,0,0,{path:loop(8,4,-i+1,0),sp:2.8+i*.15,d:i*9+4,outfit:H2,age:26});
+  for(let i=0;i<4;i++)addNpc(o,0,0,0,{job:'농구선수',tint:true,path:loop(8,4,i-1,0),sp:2.6+i*.2,d:i*8,outfit:H1,age:25});
+  for(let i=0;i<4;i++)addNpc(o,0,0,0,{job:'농구선수',tint:true,path:loop(8,4,-i+1,0),sp:2.8+i*.15,d:i*9+4,outfit:H2,age:26});
   addNpc(o,-4,-8,0,{pose:'idle',outfit:REF,age:45});
   for(let i=0;i<4;i++)addNpc(o,-6+i*2.6,9,Math.PI,{pose:'wave',male:false,age:22,outfit:{top:0xff4a8a,bottom:0xff4a8a,jacket:null,tie:null,skirt:true,ribbon:0xffd23f,shoe:0xeee}});
   o.tick=(T,pose)=>{const k=(T*1.1)%1,up=pose==='shoot';ball.position.set(up?lerp(4,11.3,k):2+Math.sin(T)*2,up?.9+Math.sin(k*Math.PI)*4.6:.4+Math.abs(Math.sin(T*4))*.8,up?lerp(1.6,0,k):2);lights.forEach((l,i)=>l.intensity=.6+Math.abs(Math.sin(T*2+i))*.9);setC(jt,[0x1a2aff,0xff2a6a,0x2aff8a][Math.floor(T*.6)%3])};
@@ -93,7 +93,7 @@ const crowd=(B,x0,z0,n,rows,dx,dz,dy,cols,rot)=>{for(let r=0;r<rows;r++)for(let 
   const myLane=lanes[3];
   const o=regScene('pool_meet',{root,cx,big:true,spots:{stand:{x:-12.9,y:0,z:myLane,yaw:Math.PI/2}},cam:{pos:[12,9,13],look:[0,.8,-1]},env:{hemi:.9,sun:.5},bg:0xdfeaf4});
   o.swimPath=[[-11.4,myLane],[11.4,myLane]];o.swimY=.62;o.swimSp=3.4;
-  [0,1,2,4,5,6,7].forEach((i,j)=>addNpc(o,0,0,0,{path:[[-11.4,lanes[i]],[11.4,lanes[i]]],follow:[1.8,3.2,-.8,.6,-2,2.6,-1.4][j],swim:true,age:22,male:j%2===0,outfit:(j%2===0?{top:[0x2a5fa8,0xcc2f3f,0x2ad0a0,0xffd23f][j%4],bottom:[0x2a5fa8,0xcc2f3f,0x2ad0a0,0xffd23f][j%4],jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xeee}:swimOut(false))}));
+  [0,1,2,4,5,6,7].forEach((i,j)=>addNpc(o,0,0,0,{job:'수영선수·경기',path:[[-11.4,lanes[i]],[11.4,lanes[i]]],follow:[1.8,3.2,-.8,.6,-2,2.6,-1.4][j],swim:true,age:22,male:j%2===0,outfit:(j%2===0?{top:[0x2a5fa8,0xcc2f3f,0x2ad0a0,0xffd23f][j%4],bottom:[0x2a5fa8,0xcc2f3f,0x2ad0a0,0xffd23f][j%4],jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xeee}:swimOut(false))}));
   for(const [x,z,p] of[[-14,5,'idle'],[-14,-5.6,'idle']])addNpc(o,x,z,Math.PI/2,{pose:p,age:40,outfit:REF});
   for(const [x,z] of[[-8,-9.6],[-4,-9.6],[0,-11],[4,-11],[8,-9.6],[-12,-12.4],[10,-12.4]])addNpc(o,x,z,0,{pose:'wave',age:Math.round(rand(16,40)),male:Math.random()<.5});
   o.tick=(T)=>{pool.position.y=.3+Math.sin(T*2)*.02};

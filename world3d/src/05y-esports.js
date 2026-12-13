@@ -17,7 +17,7 @@
   const o=regScene('esports',{root,cx,seats,spots:{sit:{x:-4.6,y:0,z:-D/2+4.35,yaw:0},stand:{x:0,y:0,z:-1.5,yaw:Math.PI}},cam:{near:[12.5,8.4,11],pos:[15,10,13],look:[0,2.4,-2.5]},env:{hemi:.45,sun:.1},bg:0x0a0a14});
   const l=new THREE.PointLight(0xb08aff,1,40);l.position.set(0,6,-2);root.add(l);const l2=new THREE.PointLight(0x4a8aff,.8,30);l2.position.set(-6,4,-3);root.add(l2);
   const TEAM_A={top:0x2a4aff,bottom:0x15151c,jacket:0x2a4aff,tie:null,skirt:false,ribbon:null,shoe:0x222},TEAM_B={top:0xff2a8a,bottom:0x15151c,jacket:0xff2a8a,tie:null,skirt:false,ribbon:null,shoe:0x222};
-  for(const s of seats){if(s.side<0&&s.i===1)continue;addNpc(o,s.x,s.z,0,{pose:'game',y:0,age:21,male:true,outfit:s.side<0?TEAM_A:TEAM_B})}
+  for(const s of seats){if(s.side<0&&s.i===1)continue;addNpc(o,s.x,s.z,0,{job:'프로게이머',tint:true,pose:'game',y:0,age:21,male:true,outfit:s.side<0?TEAM_A:TEAM_B})}
   for(const [x,z] of[[-6,2.4],[-3,2.4],[0,3.8],[3,3.8],[6,2.4],[-5,5.2],[2,5.2],[5.5,6.6]])addNpc(o,x,z,Math.PI,{pose:'wave',age:Math.round(rand(16,28)),male:Math.random()<.5,outfit:{top:Math.random()<.5?0x4a8aff:0xff4a8a,bottom:0x3a3f52,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xeee}});
   o.tick=(T)=>{setC(screen,[0x2a4aff,0x8a2aff,0xff2a8a][Math.floor(T*.7)%3]);beams.forEach((b,i)=>{b.rotation.z=Math.sin(T*.8+i)*.5;b.rotation.x=Math.cos(T*.6+i)*.25});l.intensity=.8+Math.abs(Math.sin(T*3))*.6};
 })();

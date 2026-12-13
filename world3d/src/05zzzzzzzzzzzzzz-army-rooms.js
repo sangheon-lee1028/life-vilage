@@ -42,7 +42,7 @@
     for(const [x,z] of[[-18,-10],[16,-12],[18,6],[-17,9]])tree(x,z,1.2);
     /* 훈련 중인 병사들과 교관(부사관) */
     addNpc(o,-8,-1.0,0,{pose:'lift',age:21,male:true,outfit:FAT(true)});addNpc(o,-5.2,-1.0,.2,{pose:'lift',age:22,male:true,outfit:FAT(true)});addNpc(o,2.2,-.9,-.4,{pose:'idle',age:21,male:true,outfit:FAT(true)});addNpc(o,8,4.0,PI,{pose:'idle',age:20,male:false,outfit:FAT(true)});addNpc(o,10,4.0,PI,{pose:'idle',age:21,male:true,outfit:FAT(true)});
-    addNpc(o,2,5.8,PI*.8,{pose:'idle',y:3.1,age:30,male:true,outfit:OFF()});addNpc(o,-13,3.2,PI*.6,{pose:'sit',age:22,male:true,y:0,outfit:FAT(true)});addNpc(o,-14.8,3.4,PI*.4,{pose:'sit',age:21,male:true,outfit:FAT(true)});
+    addNpc(o,2,5.8,PI*.8,{job:'장교',pose:'idle',y:3.1,age:30,male:true,outfit:OFF()});addNpc(o,-13,3.2,PI*.6,{pose:'sit',age:22,male:true,y:0,outfit:FAT(true)});addNpc(o,-14.8,3.4,PI*.4,{pose:'sit',age:21,male:true,outfit:FAT(true)});
     o.tick=(T)=>{};
   })();
 
@@ -77,7 +77,7 @@
       B(.3,.25,.3,0x2a2a30,x+.5,1.18,2.4,{ns:true});M(cyl(.05,.12,8),0xd83a3a,x-.5,1.1,2.4);
       B(.54,.08,.54,0x20242a,x,.5,3.0);B(.54,.5,.07,0x20242a,x,.82,3.26,{ns:true});
       addNpc(o,x,3.0,PI,{pose:'study',age:21+i,male:i!==1,outfit:FAT(false)})}
-    addNpc(o,2.2,.6,-PI*.7,{pose:'idle',age:33,male:true,outfit:OFF()});addNpc(o,-2.6,-2.4,PI*.3,{pose:'idle',age:29,male:false,outfit:OFF()});
+    addNpc(o,2.2,.6,-PI*.7,{job:'장교',pose:'idle',age:33,male:true,outfit:OFF()});addNpc(o,-2.6,-2.4,PI*.3,{job:'장교',pose:'idle',age:29,male:false,outfit:OFF()});
     B(.5,1.0,.5,0x2a2a32,6.4,.5,2.4);glow(.3,.04,.3,0xff4a4a,6.4,1.02,2.4,root);
     for(const x of[-4,0,4])for(const z of[-2,1.2])glow(2.0,.06,.4,0x9ac8ff,x,4.3,z,root);
     const alarm=glow(.4,.3,.4,0xff2a2a,-6.6,4.0,-4.0,root);
@@ -106,7 +106,7 @@
     const seat=(x,z,ry,pose,age,male,out)=>{B(.5,.06,.5,0x6a5a3a,x,.5,z);for(const dx of[-.2,.2])for(const dz of[-.2,.2])B(.05,.48,.05,0x3a2a14,x+dx,.24,z+dz,{ns:true});addNpc(o,x,z,ry,{pose,age,male,outfit:out})};
     for(let k=0;k<5;k++){seat(-3.6+k*1.8,-2.8,0,'sit',20+k,k%4!==1,FAT(k%2===0));}
     for(let k=0;k<5;k++){seat(-3.0+k*1.8,2.8,PI,'sit',21+k,k%3!==1,FAT(k%2===1));}
-    addNpc(o,-4.6,0,PI/2,{pose:'wave',age:34,male:true,outfit:OFF()});addNpc(o,4.6,0,-PI/2,{pose:'clap',age:28,male:true,outfit:FAT(true)});
+    addNpc(o,-4.6,0,PI/2,{job:'장교',pose:'wave',age:34,male:true,outfit:OFF()});addNpc(o,4.6,0,-PI/2,{pose:'clap',age:28,male:true,outfit:FAT(true)});
     /* 음료 박스, 아이스박스, 장작 더미, 줄전구, 풍선 */
     for(let k=0;k<3;k++)B(1.0,.6,.6,[0x2a6aa8,0xd83a3a,0xffd23f][k],6.6,.3+k*.0,-3+k*.9);B(.8,.5,.6,0x2a6aa8,-6.4,.25,-2.6);for(let k=0;k<4;k++)B(.4,.3,.3,0x6a4a20,-6.4+k*.0,.15+k*.3,3.6,{ns:true});
     for(let k=0;k<22;k++){glow(.14,.14,.14,[0xffe08a,0xff8fb8,0x8fd3ff][k%3],-5.2+k*.5,3.1-Math.sin(k*.4)*.2,-3.4,root);glow(.14,.14,.14,[0xffe08a,0xff8fb8,0x8fd3ff][k%3],-5.2+k*.5,3.1-Math.sin(k*.4)*.2,3.4,root)}

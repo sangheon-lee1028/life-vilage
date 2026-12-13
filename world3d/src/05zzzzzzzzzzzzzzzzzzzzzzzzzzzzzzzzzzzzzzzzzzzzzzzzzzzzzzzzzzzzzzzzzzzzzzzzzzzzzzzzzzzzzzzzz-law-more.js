@@ -59,7 +59,7 @@
     B(22,1.1,3,0x2a1608,0,.55,zb+4.2);B(20,.22,3.2,0x5a3418,0,1.2,zb+4.2);B(20,.9,.3,0x3a2010,0,1.75,zb+5.7,{ns:true});
     B(24,.9,6,0x1a0e04,0,.45,zb+4,{ns:true});
     const judges=[];for(let i=0;i<9;i++){const x=-8+i*2,chief=i===4;B(1.2,2.6,.3,0x5a1a1a,x,2.5,zb+3.1,{ns:true});B(1.2,.2,1,0x5a1a1a,x,1.3,zb+3.7,{ns:true});B(.8,.3,.1,0xe8c25a,x,2.0,zb+5.85,{ns:true});
-      if(!chief)addNpc(k.o,x,zb+3.6,0,{pose:'idle',y:1.3,age:52+i*2,male:i%3!==2,outfit:ROBE(0xffffff)})}
+      if(!chief)addNpc(k.o,x,zb+3.6,0,{job:'법조인',pose:'idle',y:1.3,age:52+i*2,male:i%3!==2,outfit:ROBE(0xffffff)})}
     /* 중앙 연단: 플레이어(재판장)는 가운데에서 선고, 의사봉 */
     const gv=grp(k.root,1.3,2.6,zb+5.3);const gb=Bx(gv);gb(.9,.14,.18,0x6a3a1a,0,0,0);gb(.22,.34,.22,0x8a4a1a,.4,.1,0);gb(.7,.1,.7,0x3a1a08,.9,-.12,0);
     /* 방청석: 양쪽 + 기자석 */

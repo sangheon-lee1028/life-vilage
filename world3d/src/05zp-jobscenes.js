@@ -12,7 +12,7 @@ const POLICEU={top:0x3a4a6a,bottom:0x2a3248,shoe:0x111,jacket:null,tie:0x1a1a22,
   for(let i=0;i<10;i++)B(.14,.9,.14,0xff8a20,-12+i*2.6,.45,6,{ns:true});B(26,.04,.04,0xffe040,0,.9,6,{ns:true});
   const o=regScene('fire_scene',{root,cx,big:true,spots:{stand:{x:2.4,y:0,z:1.6,yaw:Math.PI}},cam:{pos:[16,9.4,21],look:[0,4.4,-5]},env:{hemi:.38,sun:.1},bg:0x1a1218});
   o.tick=T=>{truck.userData.flash(T);amb.userData.flash(T);flames.forEach((f,i)=>{if(f.isLight)f.intensity=.8+Math.abs(Math.sin(T*9+i))*.9;else setC(f,Math.sin(T*10+i*2)>0?0xff7a20:0xffc040)});smoke.forEach((m,i)=>{m.position.y=6+((T*.5+i*.3)%1)*10;m.material.opacity=.5-((T*.5+i*.3)%1)*.45})};
-  for(const [x,z,ry] of[[-1,2.6,.3],[-3,1.8,.6],[4.8,1.8,-.4]])addNpc(o,x,z,Math.PI+ry,{pose:'aim',age:32,male:true,outfit:FIREGEAR});
+  for(const [x,z,ry] of[[-1,2.6,.3],[-3,1.8,.6],[4.8,1.8,-.4]])addNpc(o,x,z,Math.PI+ry,{job:'소방관',pose:'aim',age:32,male:true,outfit:FIREGEAR});
   addNpc(o,9,3,-2.5,{pose:'wave',age:47,male:false,outfit:CASUAL(0x8a6a4a,0x3a3f52)});
 })();
 (function(){   // 🚓 야간 순찰
@@ -25,7 +25,7 @@ const POLICEU={top:0x3a4a6a,bottom:0x2a3248,shoe:0x111,jacket:null,tie:0x1a1a22,
   const pl=new THREE.PointLight(0xff2a2a,1,16);pl.position.set(-1.7,2.4,2.4);root.add(pl);const pl2=new THREE.PointLight(0x2a6aff,1,16);pl2.position.set(-1.7,2.4,3.4);root.add(pl2);
   const o=regScene('patrol',{root,cx,big:true,spots:{stand:{x:3.2,y:0,z:2.4,yaw:Math.PI}},cam:{pos:[8,5,11],look:[0,1.4,.6]},env:{hemi:.4,sun:.1},bg:0x0e1220});
   o.tick=T=>{const a=Math.sin(T*9)>0;car.userData.flash(T);pl.intensity=a?1.4:.1;pl2.intensity=a?.1:1.4};
-  addNpc(o,6.4,2.8,-1.8,{pose:'wave',age:55,male:false,outfit:CASUAL(0xc88a8a,0x4a4a56)});addNpc(o,-7,1,1.2,{pose:'idle',age:24,male:true,outfit:CASUAL(0x15151c,0x2a2a38)});addNpc(o,-5,3.4,2,{pose:'idle',age:30,male:false,outfit:POLICEU});
+  addNpc(o,6.4,2.8,-1.8,{pose:'wave',age:55,male:false,outfit:CASUAL(0xc88a8a,0x4a4a56)});addNpc(o,-7,1,1.2,{pose:'idle',age:24,male:true,outfit:CASUAL(0x15151c,0x2a2a38)});addNpc(o,-5,3.4,2,{job:'경찰관',pose:'idle',age:30,male:false,outfit:POLICEU});
 })();
 function hanokBuild(root,B,x,z,w,d,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;root.add(g);box(w,2.6,d,0xe8d8b8,0,1.4,0,g);box(w+1.6,.3,d+1.6,0x3a3a3e,0,3.2,0,g);box(w+.6,.6,d+.6,0x4a4a50,0,3.7,0,g);box(w*.8,.5,d*.8,0x3a3a3e,0,4.2,0,g);for(const dx of[-w/3,0,w/3]){box(w/4,1.6,.1,0x8a6a4a,dx,1.2,d/2+.03,g,{ns:true});box(w/4-.2,1.4,.06,0xf4ecd8,dx,1.2,d/2+.08,g,{ns:true})}for(const dx of[-w/2,w/2])box(.3,2.8,.3,0x7a3a1a,dx,1.4,d/2,g,{ns:true});return g}
 (function(){   // 🏯 사극 세트

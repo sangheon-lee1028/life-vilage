@@ -221,7 +221,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const mkRing=(c,r)=>{const m=new THREE.Mesh(new THREE.RingGeometry(r*.78,r,28),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.7,depthWrite:false,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.y=.1;scene.add(m);return m};
 
   /* 주인공 */
-  let meP=person({male,age:Math.max(24,Math.min(45,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  let meP=person({male,age:Math.max(24,Math.min(45,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'여행 가이드',noProp:true,outfit:Object.assign({},SS.outfit||{})});
   if(!meP)meP=mkPer({outfit:{top:0xff9a1a}},1.55,0,0xff7a1a);
   else{const hb=new THREE.Box3().setFromObject(meP.g),H=Math.max(1.2,hb.max.y-hb.min.y),u=H/1.8,top=hb.max.y;CY(.2*u,.22*u,.13*u,M(0xff7a1a),0,top-.02*u,0,meP.g,12);BX(.3*u,.03*u,.2*u,M(0xff7a1a),0,top-.05*u,.2*u,meP.g);meP.g.scale.multiplyScalar(1.55/H)}
   const gG=new THREE.Group();scene.add(gG);gG.add(meP.g);
@@ -238,7 +238,7 @@ function run(root,ctx){return new Promise(resolve=>{
       TOUR.push({id:i,type:TYPES[i],p,g:p.g,x:0,z:0,hd:0,s:0,state:'follow',gauge:0,imm:0,ring,ph:rnd(0,6),pt:0,tx:0,tz:0,px:0,pz:0,att:null,shock:0,rv:-1,vis:true,fl:0,sx:0,sz:0,spd:0})}}
   /* 라이벌 투어 */
   const RVL=RIV.map((r,ri)=>{const path=r.path,segs=[];let L=0;for(let i=0;i<path.length;i++){const a=path[i],b=path[(i+1)%path.length],l=hyp(b[0]-a[0],b[1]-a[1]);segs.push([a,b,l,L]);L+=l}
-    const mem=[];for(let k=0;k<r.n;k++){const p=mkPer({male:(k+ri)%2===0,age:30+k*3,skin:[0xffdcc0,0xf6cfa8,0xeab88f][k%3],hair:[0x2a1d14,0x5a3a1a,0x8a6a3a][k%3],outfit:{top:k===0?r.col:[0xdddddd,0xccaa88,0x88aacc,0xaacc88][k%4],jacket:null,tie:null,ribbon:null,bottom:0x3a3a4a,shoe:0x333333,skirt:false}},1.4,k===0?null:(k+ri)%3,[0xdddddd,0xcc8844][k%2],k%2?'bag':'cam');scene.add(p.g);mem.push({p,x:0,z:0,hd:0,ph:rnd(0,6),spd:0})}
+    const mem=[];for(let k=0;k<r.n;k++){const p=mkPer({male:(k+ri)%2===0,...(k===0?{costume:'여행 가이드',noProp:true,swap:{[0x2ab098]:r.col}}:{}),age:30+k*3,skin:[0xffdcc0,0xf6cfa8,0xeab88f][k%3],hair:[0x2a1d14,0x5a3a1a,0x8a6a3a][k%3],outfit:{top:k===0?r.col:[0xdddddd,0xccaa88,0x88aacc,0xaacc88][k%4],jacket:null,tie:null,ribbon:null,bottom:0x3a3a4a,shoe:0x333333,skirt:false}},1.4,k===0?null:(k+ri)%3,[0xdddddd,0xcc8844][k%2],k%2?'bag':'cam');scene.add(p.g);mem.push({p,x:0,z:0,hd:0,ph:rnd(0,6),spd:0})}
     const fg=new THREE.Group();CY(.03,.03,2.9,M(0x8a6a4a),0,1.45,0,fg,6);BX(.9,.55,.03,M(r.col),.46,2.5,0,fg);mem[0].p.g.add(fg);fg.position.set(.5/1.0*.0+.4,0,.1);
     return {...r,segs,L,u:rnd(0,L),mem,att:[],cd:0,ri}});
   function loopPos(rv,u){u=((u%rv.L)+rv.L)%rv.L;for(const s of rv.segs){if(u<=s[3]+s[2]){const f=(u-s[3])/s[2];return[s[0][0]+(s[1][0]-s[0][0])*f,s[0][1]+(s[1][1]-s[0][1])*f,Math.atan2(s[1][0]-s[0][0],s[1][1]-s[0][1])]}}return[rv.segs[0][0][0],rv.segs[0][0][1],0]}

@@ -12,7 +12,7 @@
     for(let i=0;i<5;i++)glow(.3,.12,.3,0xffd070,-7+i*3.5,5,-1,root);
     const L=new THREE.PointLight(0xffb060,1,22);L.position.set(0,3.6,-1);root.add(L);
     const V={top:0xf4f0e8,bottom:0x15151a,jacket:0x15151a,tie:0x8a1a2a,skirt:false,ribbon:null,shoe:0x222,cap:null};
-    addNpc(o,-1.5,-2.2,0,{pose:'cheers',age:38,male:true,outfit:V});addNpc(o,-3.4,-.2,Math.PI*.5,{pose:'idle',age:33,male:false,outfit:CL(0x8a1a2a)});addNpc(o,.4,-.2,-Math.PI*.5,{pose:'cheers',age:44,male:true,outfit:CL(0x3a4a6a,0x2a2a32)});
+    addNpc(o,-1.5,-2.2,0,{job:'소믈리에',pose:'cheers',age:38,male:true,outfit:V});addNpc(o,-3.4,-.2,Math.PI*.5,{pose:'idle',age:33,male:false,outfit:CL(0x8a1a2a)});addNpc(o,.4,-.2,-Math.PI*.5,{pose:'cheers',age:44,male:true,outfit:CL(0x3a4a6a,0x2a2a32)});
     o.tick=T=>{cand.forEach((m,i)=>setC(m,Math.sin(T*9+i*2)>-.7?0xffd070:0xc89040));L.intensity=.9+Math.sin(T*4)*.08};
   })();
   /* ===== 🍇 포도밭: 줄지은 포도나무 · 언덕 위 샤토 · 수확 바구니 ===== */
@@ -45,7 +45,7 @@
     const D=(c)=>({top:c,bottom:0x2a2a38,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null});
     for(let i=0;i<3;i++)addNpc(o,5.2+i*1.3,2.6,Math.PI,{pose:i===1?'clap':'idle',age:40+i*5,male:i!==1,outfit:{...D(i===1?0xe8a0b8:0x2a2a32),jacket:i===1?null:0x2a2a32}});
     for(let r=0;r<3;r++)for(const x of[-9.5,-8,8,9.5])addNpc(o,x,1+r*1.8,x<0?.6:-.6,{pose:(x+r)%2?'clap':'wave',y:.3+r*.3,age:22+(r*7+Math.abs(x)|0)%25,male:(r+x)%2===0,outfit:D([0xe8a0b8,0x6a8aa8,0xc8b080,0x8a6aaa][(r+Math.abs(x))%4|0])});
-    const bar=new THREE.Group();addNpc(o,.2,-3.6,0,{pose:'stir',y:.6,age:30,male:false,outfit:{top:0xf4f0e8,bottom:0x15151a,jacket:0x15151a,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null}});
+    const bar=new THREE.Group();addNpc(o,.2,-3.6,0,{job:'바리스타',pose:'stir',y:.6,age:30,male:false,outfit:{top:0xf4f0e8,bottom:0x15151a,jacket:0x15151a,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null}});
     const st=steam(root,-1.2,3.5,-5.2,5,0xffffff,4,3,1.2);
     const L=[0xffb060,0xff8a8a,0xffe08a].map((c,i)=>{const l=new THREE.PointLight(c,.9,18);l.position.set(-4+i*4,5.6,-2);root.add(l);return l});
     o.tick=T=>{st(T);L.forEach((l,i)=>l.intensity=.7+Math.abs(Math.sin(T*1.5+i*2))*.6)};
@@ -79,8 +79,8 @@
     const D=(c)=>({top:c,bottom:0x2a2a38,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null});
     for(let r=0;r<2;r++)for(let i=0;i<8;i++){const a=-1.1+i*.31;addNpc(o,Math.sin(a)*(9+r*1.4),-1-Math.cos(a)*(9+r*1.4),0,{pose:(i+r)%3?'clap':'wave',y:.5+r*.35,age:18+((i*7+r*3)%35),male:(i+r)%2===0,outfit:D([0xe8a0b8,0x6a8aa8,0xc8b080,0x8a6aaa,0x3a4a6a][(i+r)%5])})}
     const CS=(c,sk)=>({top:c,bottom:c,jacket:null,tie:null,skirt:!!sk,ribbon:0xffd23f,shoe:0xeee,cap:null});
-    addNpc(o,0,-1,0,{pose:'wave',age:30,male:false,outfit:CS(0xff6a9a,true),y:.2});addNpc(o,-2.4,-1.4,.3,{pose:'dance',age:27,male:true,outfit:CS(0x3a8ae8),y:.2});addNpc(o,2.6,-1.2,-.3,{pose:'dance',age:26,male:false,outfit:CS(0xffd23f,true),y:.2});
-    addNpc(o,0,-5,0,{pose:'wave',age:31,male:true,outfit:CS(0xb06aff),y:4.4});
+    addNpc(o,0,-1,0,{job:'곡예사',tint:true,pose:'wave',age:30,male:false,outfit:CS(0xff6a9a,true),y:.2});addNpc(o,-2.4,-1.4,.3,{job:'곡예사',tint:true,pose:'dance',age:27,male:true,outfit:CS(0x3a8ae8),y:.2});addNpc(o,2.6,-1.2,-.3,{job:'곡예사',tint:true,pose:'dance',age:26,male:false,outfit:CS(0xffd23f,true),y:.2});
+    addNpc(o,0,-5,0,{job:'곡예사',tint:true,pose:'wave',age:31,male:true,outfit:CS(0xb06aff),y:4.4});
     o.tick=T=>{sw.rotation.z=Math.sin(T*1.4)*.55;spots.forEach((l,i)=>{l.intensity=1.1+Math.abs(Math.sin(T*1.7+i*2))*.8;l.position.x=Math.sin(T*.7+i*2)*5});bulbs.forEach((m,i)=>setC(m,Math.sin(T*4-i*.5)>0?[0xffd23f,0xff6aa8,0xffffff][i%3]:0x5a4a38))};
   })();
 })();

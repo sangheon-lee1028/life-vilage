@@ -218,7 +218,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};
   function fitPer(p,h){const hb=new THREE.Box3().setFromObject(p.g),H=Math.max(1.2,hb.max.y-hb.min.y);p.g.scale.multiplyScalar(h/H)}
   const mk=o=>{const p=person(o);if(p){fitPer(p,1.85);return p}return null};
-  let meP=person({male,age:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  let meP=person({male,age:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'법조인',noProp:true,outfit:Object.assign({},SS.outfit||{})});
   if(!meP){const g=new THREE.Group();BX(.5,.9,.34,M(0x2a3a5a),0,.9,0,g);BX(.36,.36,.36,M(0xffdcc0),0,1.55,0,g);meP={g}}else fitPer(meP,1.85);
   const tG=new THREE.Group();scene.add(tG);tG.add(meP.g);const meShadow=mkShadow(.6);
   const pinMark=SPH(.14,M(0xffd447,{emissive:0xffa000}),0,0,0);pinMark.visible=false;
@@ -228,7 +228,7 @@ function run(root,ctx){return new Promise(resolve=>{
   /* 재판부 · 서기 · 방청객 */
   const pick=a=>a[Math.floor(Math.random()*a.length)];
   const ROBE={top:0x15151c,jacket:0x15151c,bottom:0x15151c,shoe:0x111111};
-  const judges=[0,1,2].map(i=>{const p=mk({male:i!==2,age:[52,61,44][i],skin:[0xf0c8a4,0xe8bc98,0xf6d2b4][i],hair:[0x2a2a2a,0x9a9a9a,0x1a1410][i],outfit:ROBE});const g=new THREE.Group();if(p)g.add(p.g);else BX(.5,.9,.35,M(0x15151c),0,.9,0,g);g.position.set(-2.8+i*2.8,.6,-8.05);scene.add(g);BX(.42,.06,.1,M(0xf4f4f4),0,1.42,.17,g);BX(.06,.18,.04,M(0xb03030),0,1.32,.2,g);return{p,g}});
+  const judges=[0,1,2].map(i=>{const p=mk({male:i!==2,costume:'법조인',noProp:true,age:[52,61,44][i],skin:[0xf0c8a4,0xe8bc98,0xf6d2b4][i],hair:[0x2a2a2a,0x9a9a9a,0x1a1410][i],outfit:ROBE});const g=new THREE.Group();if(p)g.add(p.g);else BX(.5,.9,.35,M(0x15151c),0,.9,0,g);g.position.set(-2.8+i*2.8,.6,-8.05);scene.add(g);BX(.42,.06,.1,M(0xf4f4f4),0,1.42,.17,g);BX(.06,.18,.04,M(0xb03030),0,1.32,.2,g);return{p,g}});
   const clerk=(()=>{const p=mk({male:false,age:30,skin:0xf6d2b4,hair:0x2a1a10,outfit:{top:0x2a3248,jacket:null,bottom:0x2a3248,shoe:0x111}});const g=new THREE.Group();if(p)g.add(p.g);g.position.set(-6.6,0,-7.35);scene.add(g);return{p,g}})();
   flat(new THREE.PlaneGeometry(26,5),M(0x6a1e22),0,-.01,9.6);
   const crowd=[];for(let r=0;r<2;r++){const bz=7.9+r*1.25;BX(22,.45,.5,wd2,0,.42,bz+.25);BX(22,.8,.12,wd,0,.85,bz+.55);for(let i=0;i<8;i++){if(Math.random()<.15)continue;const x=-9.6+i*2.75+r*1.2+rnd(-.3,.3);const p=mk({male:Math.random()<.5,age:Math.floor(rnd(22,66)),skin:pick([0xf2c9a8,0xe6b48c,0xffdcc0,0xd8a47c]),hair:pick([0x1a1410,0x2a1a10,0x4a3220,0x8a8a8a,0x6a3a1a]),outfit:{top:pick([0x5a7ab0,0xb07a3a,0x4a9a6a,0x9a4a6a,0xd0d0d0,0x3a3a4a,0xc0a060]),jacket:null,bottom:pick([0x333a4a,0x2a2a2a,0x4a4030]),shoe:0x222}});if(!p)continue;const g=new THREE.Group();g.add(p.g);g.position.set(x,0,bz);g.rotation.y=Math.PI;scene.add(g);crowd.push({p,g,ph:rnd(0,6),cl:0,mu:0})}}

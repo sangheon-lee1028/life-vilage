@@ -155,7 +155,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const male=ctx.male!==undefined?ctx.male:(SS.male!==undefined?SS.male:true);
   const person=(o)=>{try{return W3.person?W3.person(o):null}catch(e){return null}};
   const stub=()=>{const g=new THREE.Group();BX(.7,1.1,.4,M(0xd8383a),0,1.3,0,g);BX(.55,.55,.55,M(0xffdcc0),0,2.1,0,g);return{g,body:new THREE.Group(),head:new THREE.Group(),legs:[],arms:[]}};
-  const me=person({male,age:Math.max(22,Math.min(26,SS.age||26)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{},{top:0xd8383a,jacket:null,tie:null,ribbon:null,bottom:0xf4ecdc,shoe:0xe8c050,skirt:false})})||stub();
+  const me=person({male,age:Math.max(22,Math.min(26,SS.age||26)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'곡예사',noProp:true,outfit:Object.assign({},SS.outfit||{},{top:0xd8383a,jacket:null,tie:null,ribbon:null,bottom:0xf4ecdc,shoe:0xe8c050,skirt:false})})||stub();
   const pivot=new THREE.Group();scene.add(pivot);pivot.add(me.g);me.g.scale.setScalar(SCL);me.g.position.set(0,-1.1*SCL,0);   // 몸의 중심(허리) 둘레로 회전한다
   me.g.rotation.y=0;
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};

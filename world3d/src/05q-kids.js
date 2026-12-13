@@ -49,7 +49,7 @@ const PARENT=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:
   B(1.6,2.4,.5,0xe8c878,6.6,1.2,1);for(let r=0;r<3;r++)B(1.4,.1,.4,0x8a6a3a,6.6,.5+r*.8,1,{ns:true});
   const o=regScene('daycare',{root,cx,spots:{stand:{x:.4,y:0,z:5.4,yaw:Math.PI},sit:null},cam:{pos:[11.5,7.6,10.4],look:[0,1.3,-.2]},env:{hemi:.9,sun:.5},bg:0xfff4dc});
   const l=new THREE.PointLight(0xfff4e0,.7,28);l.position.set(0,4,1);root.add(l);
-  addNpc(o,-2,4.4,Math.PI,{pose:'idle',age:27,male:false,outfit:{top:0xffd23f,bottom:0x4a4a56,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xf0f0f0}});
+  addNpc(o,-2,4.4,Math.PI,{job:'어린이집 교사',pose:'idle',age:27,male:false,outfit:{top:0xffd23f,bottom:0x4a4a56,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xf0f0f0}});
   kidNpc(o,-4,1.1,Math.PI,'idle',0xff8fb8,0x4a7acc,true);kidNpc(o,-.6,.8,Math.PI,'idle',0xffd23f,0x4a7acc,false);kidNpc(o,2.8,1.1,Math.PI,'idle',0x8fd3ff,0x3a3f52,false);kidNpc(o,3.8,-1.2,1,'idle',0x9be07a,0x3a3f52,true);kidNpc(o,-3,4,Math.PI,'idle',0xcc4a4a,0x4a7acc,true);
 })();
 /* ---- 가족 식사: 식탁 · 배우자 · 아이들 ---- */
@@ -65,7 +65,7 @@ const PARENT=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:
   chair(root,-1.2,1.5+0,0x8a5a2b,0x8a5a2b);chair(root,1.2,1.5,0x8a5a2b,0x8a5a2b);
   const o=regScene('familymeal',{root,cx,spots:{sit:{x:-1.2,y:0,z:-1.55,yaw:0,h:.54},stand:{x:3,y:0,z:1.4,yaw:Math.PI}},cam:{pos:[8.4,6.6,8],look:[0,1.2,-.2]},env:{hemi:.85,sun:.5},bg:0xfff0dc});
   const l=new THREE.PointLight(0xffe0b0,.9,22);l.position.set(0,3.6,0);root.add(l);
-  addNpc(o,1.2,-1.55,0,{pose:'sit',age:26,male:false,y:0,outfit:{top:0xf0a8c0,bottom:0x6a5a7a,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xeee}});
+  addNpc(o,1.2,-1.55,0,{job:'어린이집 교사',pose:'sit',age:26,male:false,y:0,outfit:{top:0xf0a8c0,bottom:0x6a5a7a,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xeee}});
   kidNpc(o,-1.2,1.55,Math.PI,'sit',0xffd23f,0x4a7acc,false,.2);kidNpc(o,1.2,1.55,Math.PI,'sit',0xff8fb8,0x4a7acc,true,.2);
 })();
 /* ---- 생일 파티: 케이크 · 풍선 · 축하 현수막 ---- */

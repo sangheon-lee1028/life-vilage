@@ -51,10 +51,11 @@ function lazyPerson(spec,kid){
   const g=new THREE.Group();g.rotation.order='YXZ';const p={g,lazy:true};
   p.build=()=>{if(!p.lazy)return p;p.lazy=false;const r=buildPerson(spec);const sc=p.g.scale;if(sc.x===1&&sc.y===1&&sc.z===1)sc.copy(r.g.scale);   /* 누가 크기를 정해 두었으면(아이 등) 그 크기를 그대로 쓴다 — 예전과 같은 규칙 */
     while(r.g.children.length)p.g.add(r.g.children[0]);
-    p.body=r.body;p.legs=r.legs;p.arms=r.arms;p.head=r.head;p.male=r.male;p.age=r.age;p.mask=r.mask;if(kid)kidify(p);return p};
+    p.body=r.body;p.legs=r.legs;p.arms=r.arms;p.head=r.head;p.male=r.male;p.age=r.age;p.mask=r.mask;if(kid)kidify(p);blobShadow(p);return p};
   return p}
 function addNpc(o,x,z,yaw,opt){
   opt=opt||{};const spec={male:opt.male!==undefined?opt.male:Math.random()<.5,age:opt.age||Math.round(rand(14,26)),look:opt.look||faceTraits(),body:opt.body||(()=>{const r=Math.random();return r<.16?'fat':r<.4?'fit':'normal'})(),grade:opt.grade||(()=>{const r=Math.random();return r<.22?'A':r<.78?'B':'C'})(),skin:pick1(NPC_SKIN),hair:opt.hair!==undefined?opt.hair:pick1(NPC_HAIR),outfit:opt.outfit||{top:pick1([0xe0a050,0x6a9a6a,0x8a6ad0,0xd06a6a,0x5a8de0,0xf0a8c0]),bottom:pick1([0x3a4256,0x5a6a98,0x4a4a56]),jacket:null,tie:null,skirt:false,ribbon:null}};
+  if(opt.job){spec.costume=opt.job;if(!opt.age)spec.age=Math.round(rand(24,34));spec.noProp=true;const of=opt.outfit;if(opt.tint&&of)spec.tint=of.jacket!=null?of.jacket:of.top}
   const p=lazyPerson(spec,!!(opt.scale&&opt.scale<.7));
   if(opt.scale)p.g.scale.setScalar(opt.scale);scene.add(p.g);p.g.visible=false;
   if(opt.path){WALKERS2.push({p,o,path:opt.path,d:opt.d||rand(0,40),sp:opt.sp||1.6,lane:opt.lane||0,swim:!!opt.swim,y:opt.y,fr:opt.follow})}

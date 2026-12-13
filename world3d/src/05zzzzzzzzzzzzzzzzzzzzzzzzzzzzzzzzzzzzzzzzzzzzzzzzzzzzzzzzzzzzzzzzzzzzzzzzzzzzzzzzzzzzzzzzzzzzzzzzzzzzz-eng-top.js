@@ -78,7 +78,7 @@
     for(let i=0;i<6;i++){const p=k.M(new THREE.CylinderGeometry(.35,.35,14,12),0xb8bcc4,-16+i*.9,7,zb+2);}
     B(14,.2,2.4,0x4a4e58,6,4.3,3.6);for(const s of[-1,1])B(14,.06,.06,0xffd23f,6,5.3,3.6+s*1.1,{ns:true});for(let i=0;i<5;i++)B(.3,4.3,.3,0x4a4e58,0+i*3,2.15,3.6);
     const sci=[];for(let i=0;i<10;i++)sci.push({x:-12+i*1.6,z:8+(i%2)*1.2,yaw:PI-.3,top:0xf4f4f6,bottom:0x2a2a38,ph:i});PEOPLE(k,sci,{anim:'cheer'});
-    addNpc(k.o,7,3.4,-2.3,{pose:'readst',y:4.4,age:50,male:false,outfit:COAT(0,true)});addNpc(k.o,9,3.8,-2.4,{pose:'idle',y:4.4,age:58,male:true,outfit:COAT(1)});
+    addNpc(k.o,7,3.4,-2.3,{job:'엔지니어',pose:'readst',y:4.4,age:50,male:false,outfit:COAT(0,true)});addNpc(k.o,9,3.8,-2.4,{job:'엔지니어',pose:'idle',y:4.4,age:58,male:true,outfit:COAT(1)});
     /* 큰 화면: 플라스마 온도 */
     const st={t:0};B(14,5,.3,0x020306,6,13,zb+.2,{ns:true});
     canvasPlane(13.6,4.6,500,170,(c,w,h)=>{c.fillStyle='#0a0414';c.fillRect(0,0,w,h);c.textAlign='center';c.fillStyle='#ff8ae8';c.font="bold 22px 'Malgun Gothic',sans-serif";c.fillText('핵융합 첫 점화 성공 · 플라스마 온도',w/2,34);

@@ -178,7 +178,7 @@ function run(root,ctx){return new Promise(resolve=>{
 
   /* ---- 사람 ---- */
   function person(o){if(!W3.person)return null;try{return W3.person(o)}catch(e){return null}}
-  let me=person({male,age:Math.max(22,Math.min(34,SS.age||26)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  let me=person({male,age:Math.max(22,Math.min(34,SS.age||26)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'농구선수',noProp:true,outfit:Object.assign({},SS.outfit||{})});
   if(!me){const g=new THREE.Group();BX(.7,1.1,.4,M(0xd8282e),0,1.3,0,g);BX(.55,.55,.55,M(0xffdcc0),0,2.1,0,g);me={g,body:new THREE.Group(),head:new THREE.Group(),legs:[],arms:[]};g.add(me.body)}
   const meRoot=new THREE.Group();scene.add(meRoot);meRoot.add(me.g);
   const hb=new THREE.Box3().setFromObject(me.g),PH=Math.max(1.6,hb.max.y-hb.min.y),SC=PH/1.8;
@@ -186,7 +186,10 @@ function run(root,ctx){return new Promise(resolve=>{
   {BX(PH*.36,PH*.31,PH*.22,M(0xd8282e),0,PH*.58,0,me.g);BX(PH*.37,PH*.16,PH*.23,M(0xffffff),0,PH*.36,0,me.g);BX(PH*.16,PH*.12,.03,MB(0xffffff),0,PH*.62,-PH*.115,me.g);BX(PH*.37,.05,PH*.23,MB(0xffffff),0,PH*.735,0,me.g);BX(PH*.38,.06,PH*.24,MB(0xffd23f),0,PH*.5,0,me.g)}
   const shadow=(r)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(r,16),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.38,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.04;scene.add(m);return m};
   const meSh=shadow(.7);
-  function kitMan(shirt,shorts,skin,hair,sc){const g=new THREE.Group(),legs=[],arms=[];
+  /* 🧥 다른 선수들도 같은 직업 옷 (색만 팀 색). 3D 캐릭터를 못 만들면 아래 네모 인형을 쓴다. */
+  function kitC(job,opt,skin,hair,sc){if(!W3.person)return null;let p=null;try{p=W3.person(Object.assign({male,age:26,skin,hair,costume:job,noProp:true},opt))}catch(e){p=null}if(!p||!p.costume)return null;
+    const hb=new THREE.Box3().setFromObject(p.g);p.g.scale.multiplyScalar(2.1/Math.max(1.2,hb.max.y-hb.min.y));const g=new THREE.Group();g.add(p.g);g.scale.setScalar((sc||1)*SC);return{g,legs:p.legs,arms:p.arms,body:p.body}}
+  function kitMan(shirt,shorts,skin,hair,sc){const c=kitC('농구선수',{swap:{[0x5a22b8]:shirt}},skin,hair,sc);if(c)return c;const g=new THREE.Group(),legs=[],arms=[];
     for(const x of[-.15,.15]){const l=new THREE.Group();l.position.set(x,.92,0);g.add(l);BX(.19,.5,.22,M(skin),0,-.66,0,l);BX(.22,.44,.25,M(shorts),0,-.2,0,l);BX(.22,.16,.3,M(0xf4f4f4),0,-.9,.03,l);legs.push(l)}
     const body=new THREE.Group();g.add(body);BX(.58,.64,.34,M(shirt),0,1.28,0,body);BX(.6,.06,.36,M(0xffd23f),0,1.0,0,body);BX(.2,.2,.02,MB(0xffd23f),0,1.3,-.18,body);
     for(const x of[-.37,.37]){const a=new THREE.Group();a.position.set(x,1.52,0);g.add(a);BX(.15,.34,.17,M(skin),0,-.14,0,a);BX(.13,.3,.15,M(skin),0,-.46,0,a);arms.push(a)}

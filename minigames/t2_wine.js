@@ -111,7 +111,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const male=ctx.male!==undefined?ctx.male:(SS.male!==undefined?SS.male:true);
   const person=(o)=>{try{return W3.person?W3.person(o):null}catch(e){return null}};
   const stub=()=>{const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.7,1.1,.4),M(0x2a1a3a));b.position.y=1.3;g.add(b);return{g,body:new THREE.Group(),head:new THREE.Group(),legs:[],arms:[]}};
-  const me=person({male,age:Math.max(22,Math.min(26,SS.age||26)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})})||stub();
+  const me=person({male,age:Math.max(22,Math.min(26,SS.age||26)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'소믈리에',noProp:true,outfit:Object.assign({},SS.outfit||{})})||stub();
   scene.add(me.g);
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};
 

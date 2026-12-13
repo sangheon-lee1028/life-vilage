@@ -43,9 +43,9 @@
     for(let m=0;m<3;m++){const mx=x-.62+m*.62;B(.58,.4,.04,0x05070c,mx,1.5,z-.3,{ns:true});B(.04,.4,.04,0x3a3a44,mx,1.22,z-.3,{ns:true});const gl=glow(.52,.34,.02,[0x1a4a8a,0x1a6a3a,0x6a1a2a][(i+m)%3],mx,1.5,z-.27,root);scr.push(gl)}
     B(.5,.04,.2,0x1a1a20,x,1.07,z+.1,{ns:true});M(cyl(.045,.1,8),0xf4ecdc,x+.75,1.1,z+.2);B(.12,.08,.2,0x2a2a30,x-.7,1.09,z+.2,{ns:true});
     B(.54,.08,.54,0x2a2e3a,x,.5,z+.8);B(.54,.5,.07,0x2a2e3a,x,.82,z+1.06,{ns:true});for(const dx of[-.22,.22])for(const dz of[-.22,.22])B(.05,.48,.05,0x16181e,x+dx,.24,z+.8+dz,{ns:true});
-    if((i+(z>0?1:0))%2===0)addNpc(o,x,z+.8,PI,{pose:'study',age:26+(i*3)%9,male:(i+(z>0?1:0))%3!==1,outfit:OUT([0xe8e8ec,0xf4f4f6,0xcfe0f0][i%3],0x1a1a28,[0x2a2a38,null,0x3a4a6a][i%3])});
+    if((i+(z>0?1:0))%2===0)addNpc(o,x,z+.8,PI,{job:'금융인',pose:'study',age:26+(i*3)%9,male:(i+(z>0?1:0))%3!==1,outfit:OUT([0xe8e8ec,0xf4f4f6,0xcfe0f0][i%3],0x1a1a28,[0x2a2a38,null,0x3a4a6a][i%3])});
   }
-  addNpc(o,2.6,2.6,PI*1.1,{pose:'wave',age:30,male:true,outfit:OUT(0xf4f4f6,0x1a1a28,0x2a2a38)});addNpc(o,-4.2,2.4,PI*.9,{pose:'wave',age:28,male:false,outfit:OUT(0xe8e8ec,0x1a1a28,0x3a3a4a)});addNpc(o,5.2,3.0,PI,{pose:'idle',age:34,male:true,outfit:OUT(0xcfe0f0,0x1a1a28,0x2a2a38)});
+  addNpc(o,2.6,2.6,PI*1.1,{job:'금융인',pose:'wave',age:30,male:true,outfit:OUT(0xf4f4f6,0x1a1a28,0x2a2a38)});addNpc(o,-4.2,2.4,PI*.9,{job:'금융인',pose:'wave',age:28,male:false,outfit:OUT(0xe8e8ec,0x1a1a28,0x3a3a4a)});addNpc(o,5.2,3.0,PI,{job:'금융인',pose:'idle',age:34,male:true,outfit:OUT(0xcfe0f0,0x1a1a28,0x2a2a38)});
   /* 유리 회의실 구석, 커피 머신, 경보등, 천장 조명 */
   B(3.2,2.6,.08,0x7ad8ff,6.4,1.5,-3.2).material=new THREE.MeshLambertMaterial({color:0x7ad8ff,transparent:true,opacity:.18});B(.08,2.6,2.4,0x7ad8ff,4.8,1.5,-4.2).material=new THREE.MeshLambertMaterial({color:0x7ad8ff,transparent:true,opacity:.18});B(2.0,.1,1.0,0x3a3a44,6.4,.8,-4.4);
   B(.7,1.2,.6,0x2a2a32,-7.2,.6,-4.6);M(cyl(.1,.12,10),0xf4ecdc,-7.2,1.26,-4.5);

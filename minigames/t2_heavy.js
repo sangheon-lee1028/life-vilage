@@ -109,7 +109,11 @@ const CSS2=`#mgHv{background:#1a1610}
 #mgHv .alert{position:absolute;left:0;right:0;top:19%;text-align:center;font:900 22px 'Do Hyeon','Noto Sans KR',sans-serif;color:#ff5a4a;text-shadow:0 2px 0 #3a0000,0 0 14px #ff0000;pointer-events:none;opacity:0;white-space:pre-line;background:linear-gradient(90deg,transparent,rgba(10,0,0,.6) 20%,rgba(10,0,0,.6) 80%,transparent);padding:6px 0}#mgHv .alert.on{opacity:1}
 #mgHv .slate{position:absolute;left:50%;top:78%;transform:translate(-50%,-50%) rotate(-3deg);width:min(460px,86vw);background:#fff6d8;border:4px solid #f2b81a;border-radius:12px;color:#3a2a00;font:800 24px 'Noto Sans KR',sans-serif;text-align:center;box-shadow:0 10px 40px #0007;z-index:30;pointer-events:none}
 #mgHv .slate div{padding:20px 10px}#mgHv .slate small{display:block;font-size:15px;color:#a07000;margin-top:6px}
-#mgHv .rep{margin:8px auto;text-align:left;font:600 13px 'Noto Sans KR',sans-serif;color:#fff;background:#2a2410;border:2px solid #f2b81a;border-radius:10px;padding:8px 12px;max-width:min(340px,78vw)}#mgHv .rep b{color:#ffd447}`;
+#mgHv .rep{margin:8px auto;text-align:left;font:600 13px 'Noto Sans KR',sans-serif;color:#fff;background:#2a2410;border:2px solid #f2b81a;border-radius:10px;padding:8px 12px;max-width:min(340px,78vw)}#mgHv .rep b{color:#ffd447}
+#mgHv.job .tilt,#mgHv.job .load,#mgHv.job .gbar,#mgHv.job .prompt,#mgHv.job .alert,#mgHv.job .rsbtn{display:none!important}
+#mgHv.job .slate{top:42%}
+#mgHv.job .hud .mid{max-width:56%;background:rgba(10,14,28,.72);border-radius:12px;padding:5px 12px}
+#mgHv.job .msg{top:24%}`;
 function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.userData={c};return t}
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot,pick=a=>a[Math.floor(Math.random()*a.length)];
 
@@ -223,11 +227,11 @@ function run(root,ctx){return new Promise(resolve=>{
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};
   function fitPer(p,h){const hb=new THREE.Box3().setFromObject(p.g),H=Math.max(1.2,hb.max.y-hb.min.y);p.g.scale.multiplyScalar(h/H)}
   const mk=o=>{const p=person(o);if(p){fitPer(p,1.85);return p}return null};
-  let meP=person({male,age:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  let meP=person({male,age:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'건축·정비',noProp:true,outfit:Object.assign({},SS.outfit||{})});
   if(!meP){const g=new THREE.Group();BX(.5,.9,.34,M(0x2a3a5a),0,.9,0,g);BX(.36,.36,.36,M(0xffdcc0),0,1.55,0,g);meP={g}}else fitPer(meP,1.85);
-  function helmet(p,col){if(!p||!p.head)return;const m=M(col||0xffd21a);const d=new THREE.Mesh(new THREE.SphereGeometry(.44,16,10,0,6.283,0,1.6),m);d.position.y=.55;d.scale.y=.85;p.head.add(d);CY(.5,.5,.05,m,0,.55,.06,p.head,18);BX(.09,.1,.7,m,0,.93,0,p.head)}
+  function helmet(p,col){if(!p||!p.head||p.costume)return;const m=M(col||0xffd21a);const d=new THREE.Mesh(new THREE.SphereGeometry(.44,16,10,0,6.283,0,1.6),m);d.position.y=.55;d.scale.y=.85;p.head.add(d);CY(.5,.5,.05,m,0,.55,.06,p.head,18);BX(.09,.1,.7,m,0,.93,0,p.head)}
   helmet(meP,0xffffff);
-  const WK=[];[[1.6,9.9,0,'wave',0xff7a1a],[12.6,-9.7,0,'idle',0xffffff],[-16.4,4.8,.8,'idle',0xffd21a],[16.3,3.4,-.8,'idle',0xffd21a],[-6,-9.8,0,'idle',0xffd21a]].forEach(([x,z,ry,ps,hc],i)=>{const p=mk({male:i!==1,age:28+i*6});if(!p)return;p.g.position.set(x,0,z);p.g.rotation.y=ry;scene.add(p.g);helmet(p,hc);WK.push({p,ps,ph:i*.7})});
+  const WK=[];[[1.6,9.9,0,'wave',0xff7a1a],[12.6,-9.7,0,'idle',0xffffff],[-16.4,4.8,.8,'idle',0xffd21a],[16.3,3.4,-.8,'idle',0xffd21a],[-6,-9.8,0,'idle',0xffd21a]].forEach(([x,z,ry,ps,hc],i)=>{const p=mk({male:i!==1,age:28+i*6,costume:'건축·정비',noProp:true});if(!p)return;p.g.position.set(x,0,z);p.g.rotation.y=ry;scene.add(p.g);helmet(p,hc);WK.push({p,ps,ph:i*.7})});
   const shTex=canvasTex(64,64,(g,w,h)=>{const gr=g.createRadialGradient(32,32,2,32,32,30);gr.addColorStop(0,'rgba(0,0,0,.5)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
   /* ---- 굴삭기 ---- */
   const veh=new THREE.Group();scene.add(veh);const body=new THREE.Group();veh.add(body);
@@ -295,9 +299,129 @@ function run(root,ctx){return new Promise(resolve=>{
   const shout=(t,s)=>{big.textContent=t;big.classList.add('on');bigT=s||1.4};
   function rdFit(){const fit=()=>{document.querySelectorAll('.ov .ic').forEach(ic=>{const ovl=ic.parentElement,b=ovl.querySelector('button');ic.style.zoom=1;if(b)b.style.zoom=1;const cs=getComputedStyle(ovl),avail=ovl.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-24,need=ic.offsetHeight+(b?b.offsetHeight+20:0);if(need>avail){const z=Math.max(.45,avail/need);ic.style.zoom=z;if(b)b.style.zoom=z}})};[0,150,500,1200,2500].forEach(t=>setTimeout(fit,t));if(!window.__rdFitOn){window.__rdFitOn=1;addEventListener('resize',fit)}}
   function rdFont(){rdFit();if(!document.getElementById('mgFontRd')){const l=document.createElement('link');l.id='mgFontRd';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@500;700;800&display=swap';document.head.appendChild(l)}}
-  function overlay(html,btn,cb){const o=document.createElement('div');o.className='ov';o.innerHTML=html+`<button>${btn}</button>`;wrap.appendChild(o);const go=()=>{removeEventListener('keydown',kk,true);o.remove();cb()};const kk=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();go()}};addEventListener('keydown',kk,true);o.querySelector('button').onclick=go;return o}
+  function overlay(html,btn,cb){const o=document.createElement('div');o.className='ov';o.innerHTML=html+`<button>${btn}</button>`;wrap.appendChild(o);const go=()=>{removeEventListener('keydown',kk,true);o.remove();cb()};const kk=e=>{if(e.key==='Enter'||e.key===' '||e.code==='KeyK'){e.preventDefault();e.stopPropagation();go()}};addEventListener('keydown',kk,true);o.querySelector('button').onclick=go;return o}
   const resize=()=>{const w=wrap.clientWidth||innerWidth,hh=wrap.clientHeight||innerHeight;renderer.setSize(w,hh,false);cam.aspect=w/hh;cam.fov=w/hh<.8?84:w/hh<1.3?64:50;cam.updateProjectionMatrix()};
   const ro=new ResizeObserver(resize);ro.observe(wrap);resize();
+
+  /* ================= 장비 교대: 타워 크레인 · 콘크리트 타설 · 로드 롤러 ================= */
+  let job=null,pendJob=0,kHeld=false,jobsDone=0;
+  const jcam=new THREE.PerspectiveCamera(42,1,.1,300);
+  const JOBS=[
+    {name:'타워 크레인',title:'🏗️ 장비 교대 : 타워 크레인',help:'A D 이동 · W S 줄 올리고 내리기 · 흔들림이 멎으면 K로 내려놓기'},
+    {name:'콘크리트 타설',title:'🚛 장비 교대 : 콘크리트 타설',help:'A D 호스 이동 · K를 꾹 눌러 붓고 초록 칸에서 떼기'},
+    {name:'로드 롤러',title:'🚜 장비 교대 : 로드 롤러',help:'W A S D 운전 · 새 아스팔트를 전부 까맣게 다지기 · 라바콘 조심'}];
+  function jobBase(ground){const sc=new THREE.Scene();sc.background=scene.background;sc.add(new THREE.HemisphereLight(0xfff4e0,0x6a5a40,.62));const d=new THREE.DirectionalLight(0xffe8c0,.45);d.position.set(-5,14,10);sc.add(d);
+    flat(new THREE.PlaneGeometry(160,120),M(ground),0,-.02,0,sc);
+    [[-24,-34,7,10],[-13,-38,6,14],[13,-36,8,11],[25,-32,6,8],[1,-44,7,15]].forEach(([x,z,w,h])=>{BX(w,h,4,M(0x9aa4b4),x,h/2,z,sc);for(let y=2;y<h-1;y+=2.4)BX(w*.82,.8,.1,M(0x7a98b8),x,y,z+2.02,sc)});return sc}
+  function worker(sc,x,y,z,o){const p=mk(Object.assign({male:true,age:35,costume:'건축·정비',noProp:true},o||{}));if(!p)return null;p.g.position.set(x,y,z);sc.add(p.g);helmet(p,0xffd21a);return p}
+  function bar(sc,mt,r){const m=CY(r,r,1,mt,0,0,0,sc,8);const a=new THREE.Vector3(),b=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);m.set=(x0,y0,z0,x1,y1,z1)=>{a.set(x0,y0,z0);b.set(x1,y1,z1).sub(a);const L=b.length()||.001;m.scale.set(1,L,1);m.position.copy(a).addScaledVector(b,.5);m.quaternion.setFromUnitVectors(up,b.normalize())};return m}
+  /* ---- 1. 타워 크레인 : 흔들리는 철골 빔 끼우기 ---- */
+  function jobCrane(){const sc=jobBase(0xa89270),Y=M(0xf2b81a),ST=M(0xc8402a),CO=M(0xa8a8a2),JY=11;
+    for(let i=0;i<8;i++){[[-.4,-.4],[.4,-.4],[-.4,.4],[.4,.4]].forEach(([x,z])=>BX(.1,1.5,.1,Y,-7.2+x,.75+i*1.5,z-.9,sc));BX(.9,.09,.09,Y,-7.2,1.5+i*1.5,-.5,sc);const dg=BX(.08,1.7,.08,Y,-7.2,.75+i*1.5,-.5,sc);dg.rotation.z=i%2?.55:-.55}
+    BX(15.6,.22,.3,Y,-.8,JY+.5,0,sc);BX(15.6,.14,.2,Y,-.8,JY+1.15,0,sc);for(let x=-8;x<6.8;x+=.9){const d=BX(.08,.85,.08,Y,x,JY+.82,0,sc);d.rotation.z=(x/.9|0)%2?.65:-.65}BX(1.6,1,.9,M(0x5a5a60),-8.6,JY+.2,0,sc);BX(1.1,1,1,M(0x2a3a5a),-7.2,JY-.3,.2,sc);
+    [-3.4,0,3.4].forEach(x=>{BX(.55,3,.7,CO,x,1.5,0,sc);BX(1,.25,1,M(0x70706a),x,.12,0,sc)});
+    const up=[-1.7,1.7].map(x=>{const m=BX(.34,2.5,.5,ST,x,4.55,0,sc);m.visible=false;return m});
+    const trolley=BX(.8,.35,.6,M(0x3a3a40),0,JY+.28,0,sc),cable=bar(sc,M(0x222222),.03),s1=bar(sc,M(0x222222),.025),s2=bar(sc,M(0x222222),.025),hook=BX(.3,.3,.3,M(0xf2b81a),0,0,0,sc);
+    const mkBeam=()=>{const g=new THREE.Group();sc.add(g);BX(3.3,.08,.55,ST,0,.17,0,g);BX(3.3,.08,.55,ST,0,-.17,0,g);BX(3.3,.34,.12,ST,0,0,0,g);return g};
+    const beam=mkBeam(),ghostM=MA(0xffd447,.35),ghost=BX(3.3,.46,.6,ghostM,0,0,0,sc),arrow=CY(0,.3,.6,MB(0xffd447),0,0,0,sc,4);arrow.rotation.x=Math.PI;
+    const SL=[{x:-1.7,y:3.2},{x:1.7,y:3.2},{x:0,y:6}];
+    const me=worker(sc,-5.6,0,1.6,{male,look,age:28}),w2=worker(sc,5.6,0,1.2,{age:45});if(w2)w2.g.rotation.y=-.5;
+    const J={scene:sc,n:0,tx:-5,tv:0,L:5,th:0,om:0,fall:null,cheer:0,half:7.4,cy:5.6,
+      prog:()=>'철골 '+J.n+' / 3',
+      bpos(){return[J.tx+Math.sin(J.th)*J.L,JY-Math.cos(J.th)*J.L]},
+      ok(){const s=SL[J.n],[bx,by]=J.bpos(),vx=J.tv+J.L*J.om*Math.cos(J.th);return s&&Math.abs(bx-s.x)<.55&&Math.abs(by-s.y)<.65&&Math.abs(vx)<1.3},
+      update(dt){const[ix,iz]=inDir();J.cheer=Math.max(0,J.cheer-dt);
+        const pv=J.tv,want=ix*3;J.tv+=clamp2(want-J.tv,-4.5*dt,4.5*dt);J.tx+=J.tv*dt;if(J.tx<-5.8||J.tx>5.4){J.tx=clamp2(J.tx,-5.8,5.4);J.tv=0}
+        J.L=clamp2(J.L+iz*2.4*dt,2,8.1);const a=(J.tv-pv)/Math.max(dt,.001);
+        const wind=J.n===2?Math.sin(clock*.9)*.14:0;J.om+=(-9/J.L*Math.sin(J.th)-a/J.L*Math.cos(J.th)*.7+wind-1.1*J.om)*dt;J.th+=J.om*dt;
+        if(J.fall){const f=J.fall;f.vy-=14*dt;f.g.position.y+=f.vy*dt;f.g.rotation.z+=f.spin*dt;if(f.g.position.y<.4){sc.remove(f.g);J.fall=null;sndCrash();shake=.5}}},
+      k(){if(J.fall||J.n>=3)return;const s=SL[J.n],[bx,by]=J.bpos(),dx=bx-s.x,dy=by-s.y;
+        if(Math.abs(dx)>1.8||dy>1.8||dy<-1.2){sndTick();say(dy>1.8?'S 로 줄을 더 내려요':'노란 자리까지 옮겨요',1.4);return}
+        if(J.ok()){const g=mkBeam();g.position.set(s.x,s.y,0);J.n++;J.cheer=1.6;sndThump();sndDone();flashA=.25;shake=.2;say(J.n<3?'딱 맞게 들어갔어요!':'골조 완성!',1.6);
+          if(J.n===2)up.forEach(m=>m.visible=true);if(J.n===2)say('2층 빔! 바람이 불어요',2);J.tx=-5;J.tv=0;J.L=4;J.th=0;J.om=0;if(J.n>=3)finishJob('골조 조립 완료!')}
+        else{mist++;const g=mkBeam();g.position.set(bx,by,0);J.fall={g,vy:0,spin:dx>0?-2:2};fadeDmg=.45;say('빗나갔어요! 흔들림이 멎고 자리가 초록일 때 (실수 +1)',2.4);J.tx=-5;J.tv=0;J.L=4;J.th=0;J.om=0}},
+      anim(t){const[bx,by]=J.bpos(),live=J.n<3;trolley.position.x=J.tx;hook.position.set(bx-Math.sin(J.th)*1,by+Math.cos(J.th)*1,0);cable.set(J.tx,JY+.2,0,hook.position.x,hook.position.y,0);
+        beam.visible=cable.visible=live;s1.visible=s2.visible=live;beam.position.set(bx,by,0);beam.rotation.z=J.th*.35;s1.set(hook.position.x,hook.position.y,0,bx-1.3,by+.2,0);s2.set(hook.position.x,hook.position.y,0,bx+1.3,by+.2,0);
+        const s=SL[J.n];ghost.visible=arrow.visible=!!s;if(s){ghost.position.set(s.x,s.y,0);ghostM.color.setHex(J.ok()?0x4aff7a:0xffd447);ghostM.opacity=.3+.2*Math.sin(t*6);arrow.position.set(s.x,s.y+1.1+Math.sin(t*5)*.2,0)}
+        const c=J.cheer>0||J.out>0;if(me)pose(me,c?'cheers':'wave',c?t*6:t);if(w2)pose(w2,c?'clap':'idle',t)}};
+    return J}
+  /* ---- 2. 콘크리트 타설 : 거푸집 4칸 ---- */
+  function jobPour(){const sc=jobBase(0x9a8a70),wood=M(0xc89a5a),dk=M(0x8a6a3a),con=M(0x9c9c96),wet=M(0x86867f),LO=.74,HI=.93;
+    BX(12,.3,2.6,M(0x77776f),0,.15,0,sc);
+    const F=[2.6,3.3,2.1,3.7].map((H,i)=>{const x=-3.6+i*2.4;BX(1.9,H,.12,wood,x,.3+H/2,-.75,sc);[-1,1].forEach(s=>BX(.14,H,1.5,dk,x+s*.95,.3+H/2,0,sc));BX(1.76,H,.04,MA(0x9ad0ff,.07),x,.3+H/2,.76,sc);
+      for(let j=-1;j<=1;j++)CY(.035,.035,H+.5,M(0x8a4a2a),x+j*.5,.3+(H+.5)/2,-.3,sc,5);
+      const fill=BX(1.74,1,1.3,con,x,.3,0,sc),top=BX(1.74,.07,1.3,wet,x,.3,0,sc);
+      const band=BX(1.9,H*(HI-LO),.05,MA(0x3aff7a,.28),x,.3+H*(LO+HI)/2,.8,sc);[LO,HI].forEach((v,n)=>BX(2,.05,.06,MB(n?0xff5a4a:0x4aff7a),x,.3+H*v,.82,sc));
+      const fl=new THREE.Group();fl.position.set(x,.3+H,.75);sc.add(fl);CY(.03,.03,.9,M(0xeeeeee),0,.45,0,fl,5);BX(.55,.34,.04,MB(0x2ac86a),.3,.72,0,fl);fl.visible=false;
+      return{x,H,lv:0,done:false,fill,top,band,fl}});
+    /* 레미콘 + 펌프 붐 */
+    const truck=new THREE.Group();truck.position.set(-7.6,0,-2.4);sc.add(truck);BX(3.6,.4,1.6,M(0x2a2a2e),0,.8,0,truck);BX(1.1,1.4,1.6,M(0xf4f4f0),1.5,1.7,0,truck);BX(.06,.6,1.3,MA(0x9ad0ff,.8),2.08,1.9,0,truck);
+    const drum=new THREE.Group();drum.position.set(-.5,2,0);drum.rotation.z=1.25;truck.add(drum);const dr=new THREE.Group();drum.add(dr);CY(.95,.6,2.3,M(0xeeeef0),0,0,0,dr,14);CY(.97,.93,.3,M(0xff7a1a),0,.2,0,dr,14);for(let i=0;i<5;i++)BX(.12,2,.12,M(0x2a6ad8),Math.cos(i*1.257)*.82,0,Math.sin(i*1.257)*.82,dr);
+    [-1.3,.2,1.6].forEach(x=>[-.85,.85].forEach(z=>{const w=CY(.45,.45,.3,M(0x1a1a1a),x,.45,z,truck,12);w.rotation.x=Math.PI/2}));
+    const b1=bar(sc,M(0xe85a1a),.17),b2=bar(sc,M(0xe85a1a),.13),hose=bar(sc,M(0x333338),.16),stream=bar(sc,M(0x8e8e88),.14),noz=BX(.5,.3,.5,M(0x555560),0,0,0,sc);
+    const splat=flat(new THREE.CircleGeometry(.6,18),M(0x86867f),0,.32,1.0,sc);splat.visible=false;
+    const me=worker(sc,6,0,1.4,{male,look,age:28}),w2=worker(sc,-6,0,1.8,{age:50});if(me)me.g.rotation.y=-.5;
+    const NY=5.4,J={scene:sc,nx:-3.6,flow:0,over:0,half:6.3,cy:2.9,cheer:0,
+      prog:()=>'타설 '+F.filter(f=>f.done).length+' / 4',F,
+      under(){return F.find(f=>Math.abs(J.nx-f.x)<.95)},
+      update(dt){const[ix]=inDir();J.nx=clamp2(J.nx+ix*3.3*dt,-4.8,4.8);J.cheer=Math.max(0,J.cheer-dt);
+        J.flow+=((kHeld?1:0)-J.flow)*Math.min(1,dt*(kHeld?5:8));
+        const f=J.under();splat.visible=J.flow>.15&&(!f||f.done);if(splat.visible)splat.position.x=J.nx;
+        if(f&&!f.done&&J.flow>.02){f.lv+=J.flow*dt*.4*(2.8/f.H)*(1+.25*Math.sin(clock*7));
+          if(f.lv>=1){mist++;f.lv=.45;J.flow=0;kHeld=false;fadeDmg=.4;shake=.3;sndCrash();say('넘쳤어요! 빨간 선 전에 손을 떼요 (실수 +1)',2.4)}}
+        if(f&&!f.done&&!kHeld&&J.flow<.08&&f.lv>=LO){f.done=true;J.cheer=1.4;sndDone();flashA=.2;say('딱 좋아요!',1.2);if(F.every(q=>q.done))finishJob('기둥 타설 완료!')}
+        else if(f&&!f.done&&!kHeld&&J.flow<.08&&f.lv>.05&&J.was)say('조금만 더! 초록 칸까지',1.2);J.was=kHeld;
+        if(J.flow>.2&&Math.random()<dt*7)noise(.18,420,1,'lowpass',.1)},
+      k(){},
+      anim(t){F.forEach(f=>{const h=Math.max(.01,f.lv*f.H);f.fill.scale.y=h;f.fill.position.y=.3+h/2;f.fill.visible=f.top.visible=f.lv>.005;f.top.position.y=.3+h+Math.sin(t*8+f.x)*(f.done?0:.015);f.top.material=f.done?con:wet;f.fl.visible=f.done;f.band.material.opacity=f.done?0:.22+.12*Math.sin(t*5)});
+        const x=J.nx;b1.set(-7.6,2.8,-2.4,x*.4-3,8.4,-1.2);b2.set(x*.4-3,8.4,-1.2,x,NY+1.5,0);hose.set(x,NY+1.5,0,x,NY,0);noz.position.set(x,NY,0);
+        const f=J.under(),sy=f&&!f.done?.3+f.lv*f.H:.3;stream.visible=J.flow>.06;stream.set(x,NY,0,x+Math.sin(t*30)*.03,sy,0);stream.scale.x=stream.scale.z=.4+J.flow*.6;
+        dr.rotation.y=t*3;const c=J.cheer>0||J.out>0;if(me)pose(me,c?'cheers':'wave',c?t*6:t);if(w2)pose(w2,c?'clap':'idle',t)}};
+    return J}
+  /* ---- 3. 로드 롤러 : 새 아스팔트 다지기 ---- */
+  function jobRoll(){const sc=jobBase(0x6a8a4a);
+    BX(14.6,.1,7.6,M(0x44464c),0,0,0,sc);[-1,1].forEach(s=>{BX(15.4,.3,.5,M(0xc8c4b8),0,.1,s*4.05,sc);BX(.5,.3,8.6,M(0xc8c4b8),s*7.55,.1,0,sc)});
+    const fresh=[M(0x8a6a54),M(0x7c5e4a)],done=M(0x1c1d22),cells=[];for(let i=0;i<14;i++)for(let j=0;j<7;j++){const x=-6.5+i,z=-3+j;const m=BX(.98,.12,.98,fresh[(i+j)%2],x,.06,z,sc);cells.push({x,z,m,done:false,skip:false})}
+    const lines=[];for(let x=-6;x<=6;x+=2){const l=BX(1,.02,.14,MB(0xffd447),x,.135,0,sc);l.visible=false;lines.push({l,x})}
+    const cones=[[-3.5,-2],[-.5,1],[2.5,-1],[4.5,2],[.5,-3]].map(([x,z])=>{const g=new THREE.Group();g.position.set(x,.12,z);sc.add(g);BX(.6,.06,.6,M(0xff6a1a),0,.03,0,g);CY(.05,.24,.75,M(0xff6a1a),0,.4,0,g,10);CY(.12,.16,.14,M(0xffffff),0,.42,0,g,10);const c=cells.find(c=>c.x===x&&c.z===z);if(c)c.skip=true;return{x,z,g,hit:false,vy:0,vx:0,vz:0,c}});
+    const rl=new THREE.Group();sc.add(rl);const Y=M(0xf2b81a);const d1=CY(.6,.6,1.9,M(0x8a8c94),0,.66,1.05,rl,18),d2=CY(.6,.6,1.9,M(0x8a8c94),0,.66,-1.05,rl,18);d1.rotation.z=d2.rotation.z=Math.PI/2;
+    [d1,d2].forEach(d=>{for(let i=0;i<6;i++)BX(.12,1.92,.12,M(0x5a5c64),Math.cos(i*1.047)*.56,0,Math.sin(i*1.047)*.56,d)});
+    BX(1.5,.45,2.1,Y,0,1.35,0,rl);BX(1.2,.55,.6,Y,0,1.7,-.75,rl);[-1,1].forEach(s=>[-1.05,1.05].forEach(z=>BX(.1,.8,.14,Y,s*1.02,.95,z,rl)));[-.6,.6].forEach(x=>[-.35,.5].forEach(z=>BX(.07,1.5,.07,M(0x2a2a2e),x,2.3,z,rl)));BX(1.5,.1,1.2,Y,0,3.08,.08,rl);
+    const me=person({male,age:28,look,costume:'건축·정비',noProp:true,outfit:Object.assign({},SS.outfit||{})});if(me){fitPer(me,1.45);me.g.position.set(0,1.35,.15);rl.add(me.g);helmet(me,0xffffff)}
+    const w2=worker(sc,-8.4,0,-2.5,{age:48}),w3=worker(sc,8.4,0,2,{male:false,age:33});if(w2)w2.g.rotation.y=1.3;if(w3)w3.g.rotation.y=-1.3;
+    const steam=[];const need=cells.filter(c=>!c.skip).length;
+    const J={scene:sc,x:-6,z:2.5,vx:0,vz:0,hd:Math.PI/2,got:0,hitT:0,half:8.3,cy:0,top:1,
+      prog:()=>'다짐 '+Math.min(100,Math.round(J.got/need/.92*100))+'%',cones,cells,
+      update(dt){const[ix,iz,L]=inDir();J.hitT=Math.max(0,J.hitT-dt);
+        J.vx+=clamp2(ix*4.2-J.vx,-9*dt,9*dt);J.vz+=clamp2(iz*4.2-J.vz,-9*dt,9*dt);J.x=clamp2(J.x+J.vx*dt,-6.6,6.6);J.z=clamp2(J.z+J.vz*dt,-3.1,3.1);
+        if(L>.15){let d=Math.atan2(ix,iz)-J.hd;while(d>Math.PI/2)d-=Math.PI;while(d<-Math.PI/2)d+=Math.PI;J.hd+=clamp2(d,-4*dt,4*dt)}
+        const sn=Math.sin(J.hd),cs=Math.cos(J.hd);cells.forEach(c=>{if(c.done||c.skip)return;const dx=c.x-J.x,dz=c.z-J.z,al=dx*sn+dz*cs,sd=dx*cs-dz*sn;if(Math.abs(al)<1.6&&Math.abs(sd)<1.2){c.done=true;c.m.material=done;J.got++;if(J.got%3===0){noise(.14,260,1,'lowpass',.12);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:softT,color:0xffffff,transparent:true,depthWrite:false,opacity:.55}));s.position.set(c.x,.4,c.z);sc.add(s);steam.push({s,life:1})}}});
+        cones.forEach(o=>{if(!o.hit&&hyp(o.x-J.x,o.z-J.z)<.9){o.hit=true;o.vy=5;o.vx=(o.x-J.x)*3;o.vz=(o.z-J.z)*3;mist++;fadeDmg=.4;shake=.3;sndHit();say('라바콘을 밟았어요! (실수 +1)',2);J.vx*=-.3;J.vz*=-.3;if(o.c){o.c.skip=false;o.c.done=true;o.c.m.material=done}}
+          if(o.hit&&o.g.visible){o.vy-=14*dt;o.g.position.x+=o.vx*dt;o.g.position.y+=o.vy*dt;o.g.position.z+=o.vz*dt;o.g.rotation.x+=dt*9;if(o.g.position.y<-1)o.g.visible=false}});
+        if(!J.out&&J.got>=need*.92){cells.forEach(c=>{c.done=true;c.m.material=done});lines.forEach(q=>q.l.visible=true);finishJob('도로 포장 완료!')}},
+      k(){sndBal();say('빵빵!',.8)},
+      anim(t){rl.position.set(J.x,.05,J.z);rl.rotation.y=J.hd;const sp=hyp(J.vx,J.vz);d1.rotation.x+=sp*.025;d2.rotation.x+=sp*.025;rl.position.y=.05+(sp>.5?Math.abs(Math.sin(t*22))*.025:0);
+        for(let i=steam.length-1;i>=0;i--){const f=steam[i];f.life-=.018;f.s.position.y+=.022;f.s.scale.setScalar(.6+(1-f.life)*1.4);f.s.material.opacity=Math.max(0,f.life*.5);if(f.life<=0){sc.remove(f.s);f.s.material.dispose();steam.splice(i,1)}}
+        const c=J.out>0;if(me)pose(me,c?'cheers':'sit',c?t*6:t);if(w2)pose(w2,c?'clap':'wave',t*1.3);if(w3)pose(w3,c?'cheers':'idle',c?t*6:t)}};
+    return J}
+  const jslate=()=>wrap.querySelectorAll('.slate.jb').forEach(o=>o.remove());
+  function startJob(i){rocks.splice(0).forEach(r=>{scene.remove(r.m);scene.remove(r.line)});pendJob=0;kHeld=false;
+    job=[jobCrane,jobPour,jobRoll][i]();job.i=i;job.intro=2.6;job.out=0;state='job';wrap.classList.add('job');msg.classList.remove('on');big.classList.remove('on');sndDone();
+    const sl=document.createElement('div');sl.className='slate jb';sl.innerHTML='<div>'+JOBS[i].title+'<small>'+JOBS[i].help+'</small></div>';wrap.appendChild(sl)}
+  function finishJob(t){job.out=2.4;jobsDone++;kHeld=false;shout(t,1.8);flashA=.35;sndDone()}
+  function endJob(){jslate();job=null;kHeld=false;wrap.classList.remove('job')}
+  function stepJob(dt){clock+=dt;const J=job;
+    if(J.intro>0){J.intro-=dt;if(J.intro<=0)jslate()}
+    else if(J.out>0){J.out-=dt;if(J.out<=0){const i=J.i;endJob();state='play';P.sp=0;tilt=0;rkT=5;inv=1.5;say('다시 굴삭기! 남은 웅덩이 '+(4-done_())+'곳',2.4);return}if(J.i===2)J.anim(performance.now()/1000)}
+    else J.update(dt)}
+  function drawJob(){const J=job,t=performance.now()/1000,asp=cam.aspect;jcam.aspect=asp;jcam.updateProjectionMatrix();const tan=Math.tan(jcam.fov*Math.PI/360);
+    if(!(J.i===2&&J.out>0&&J.intro<=0))J.anim(t);
+    let sx=0,sy=0;if(shake>0){sx=rnd(-1,1)*shake*.35;sy=rnd(-1,1)*shake*.3}
+    if(J.top){const half=asp<.9?4.8:J.half,d=Math.max(14,half/(tan*asp)),fx_=asp<.9?clamp2(J.x*.75,-3.5,3.5):0;jcam.position.set(fx_+sx,d*.82+sy,d*.58);jcam.lookAt(fx_,0,asp<.9?1:.3)}
+    else{const d=Math.max(J.cy*2.6+4,J.half*(asp<.9?.86:1)/(tan*asp));jcam.position.set(sx+Math.sin(t*.3)*.5,J.cy+2.2+sy,d);jcam.lookAt(0,asp<.9?J.cy-1:J.cy+.5,0)}
+    hpE.textContent=J.prog();rtE.textContent='실수 '+mist;const h='<span>'+JOBS[J.i].name+'</span><small>'+JOBS[J.i].help+'</small>';if(midE.innerHTML!==h)midE.innerHTML=h;
+    dmg.style.opacity=fadeDmg>0?Math.min(1,fadeDmg*1.4):0;flashE.style.opacity=flashA>0?Math.min(.85,flashA):0;vig.style.background='none';
+    renderer.render(J.scene,jcam)}
 
   /* ---- 상태 ---- */
   const P={x:-11,z:0,hd:Math.PI/2,sp:0,yaw:0,stun:0,cn:0,vx:0,vz:0};
@@ -323,23 +447,23 @@ const inDir=()=>{let x=(keys.d-keys.a)+joy.x,z=(keys.s-keys.w)+joy.y;const L=hyp
   const warnOn=()=>Math.abs(tilt)>.6;
   function hurt(txt,sx,sz){if(inv>0||state!=='play'||rollT>0)return;inv=1.6;mist++;hits++;fadeDmg=.55;shake=.4;sndHit();say(txt+' (실수 +1)',2);P.stun=.6;P.sp*=.2;tilt+=(Math.random()<.5?-1:1)*.35;spk(P.x,1,P.z,12,[0x8a8078,0x444444,0xffffff],3);floatT('쾅!','#ff6a6a',P.x,2.8,P.z,1.4)}
   function rollover(){mist++;rolls++;rollT=2.0;rollDir=Math.sign(tilt)||1;load=0;bias=0;P.sp=0;sndCrash();shake=.7;flashA=.4;fadeDmg=.5;shout('전복!',1.6);say('차체가 넘어갔어요 — 실은 흙도 쏟아졌어요 (실수 +1)',2.6);spk(P.x,.8,P.z,24,[0x7a5a32,0xf2b81a,0x333333],5)}
-  function kdown(){if(state!=='play'||rollT>0)return;if(pcd>0)return;pcd=.25;
+  function kdown(){if(state==='job'){kHeld=true;if(job&&job.intro<=0&&!job.out)job.k();return}if(state!=='play'||rollT>0||pendJob>0)return;if(pcd>0)return;pcd=.25;
     if(warnOn()){bals++;tilt*=.25;bias*=.4;sndBal();flashA=.15;floatT('카운터 밸런스!','#8affb0',P.x,3,P.z,1.6);armMode='bal';armT=.4;return}
     const pt=nearPit();
     if(pt&&pt.st==='filled'&&hyp(pt.x-P.x,pt.z-P.z)<pt.r+.6){const rr=.4+2.4*(1-pt.rt);if(Math.abs(rr-1)<.28){pt.tamp++;tamps++;pt.rt=0;sndThump();{const rg=flat(new THREE.RingGeometry(.85,1,48),MA(0xffe8b0,.8),pt.x,.1,pt.z);rings.push({m:rg,t:0})}for(let k=0;k<10;k++){const a=k/10*6.283;puff(pt.x+Math.cos(a)*pt.r,.3,pt.z+Math.sin(a)*pt.r,0xc8a878,.7,1,.4,1.6)}shake=.25;punch=.3;armMode='tamp';armT=.5;spk(pt.x,.3,pt.z,16,[0x9a8a6a,0xd8c8a0],4);floatT('쿵! 다짐 '+pt.tamp+'/3','#ffe27a',pt.x,2.4,pt.z,1.5);
-        if(pt.tamp>=3){pt.st='solid';cheerT=2.4;sndDone();okT=.8;flashA=.35;shout('지반 '+pt.n+' 다짐 완료!',1.5);spk(pt.x,.6,pt.z,26,[0xd8d8d0,0xffffff,0x8affb0],5,3);if(done_()>=4)setTimeout(win,900)}}
+        if(pt.tamp>=3){pt.st='solid';cheerT=2.4;sndDone();okT=.8;flashA=.35;shout('지반 '+pt.n+' 다짐 완료!',1.5);spk(pt.x,.6,pt.z,26,[0xd8d8d0,0xffffff,0x8affb0],5,3);if(done_()>=4)setTimeout(win,900);else pendJob=1.7}}
       else{misses++;sndMiss();say('타이밍 링이 노란 원에 겹칠 때 K!',1.6);pt.rt=0}return}
     if(pt&&pt.st==='soft'&&load>0){const add=Math.min(load,pt.need-pt.fill);pt.fill+=add;dumps++;load-=add;if(load===0)bias=0;sndDump();armMode='dump';armT=.6;{const bp=new THREE.Vector3();bucket.getWorldPosition(bp);for(let i=0;i<12;i++)setTimeout(()=>{if(cleaned)return;spk(bp.x+rnd(-.2,.2),bp.y-.2,bp.z+rnd(-.2,.2),3,[0x7a5a32,0x9a7a4a,0x5a4028],.5,9)},i*35);for(let k=0;k<5;k++)puff(pt.x+rnd(-1,1),.4,pt.z+rnd(-1,1),0xb89a70,.9,1.2,.5,1.4,.5)}spk(pt.x,.8,pt.z,18,[0x7a5a32,0x9a7a4a],3);floatT('흙 +'+add,'#ffd08a',pt.x,2.2,pt.z,1.4);
       if(pt.fill>=pt.need){pt.st='filled';pt.rt=0;say('웅덩이 '+pt.n+' 메움! 위에 올라가 링 타이밍에 K로 다져요',3)}else say('웅덩이 '+pt.n+' 흙 '+pt.fill+'/'+pt.need+' — 더 퍼 와요',1.8);return}
     if(pt&&pt.st==='soft'&&load===0&&!nearPile()){sndTick();say('흙더미에서 K로 흙을 먼저 퍼 와요',1.6);return}
     const pl=nearPile();if(pl){if(load>=3){sndTick();say('버킷이 가득 찼어요 (3단)',1.4);return}load++;scoops++;pl.dip=.6;bias+=rnd(-.3,.3);sndScoop();armMode='scoop';armT=.6;spk(pl.x,.6,pl.z,10,[0x7a5a32,0x9a8a6a],2.5);floatT('적재 '+load+'단','#ffd08a',P.x,3,P.z,1.2);if(Math.abs(bias)>.35)say('흙이 한쪽으로 쏠렸어요 — 급선회 조심!',2);return}
     sndTick();say('흙더미·웅덩이 가까이에서 K',1.4)}
-  function kup(){}
-  function win(){if(state==='win')return;state='win';winT=0;const f=mist,sc=Math.round(1000+clamp2(400-f*50,0,400)),g=gradeOf(f);end={score:sc,grade:g,stats:{escaped:true,mistakes:f,rolls,hits,scoops,dumps,tamps,bals,time:Math.round(clock)}};flashA=.9;shout('기초 공사 완료!',3.6);say('안정도 100% 달성',4);sndWin();
+  function kup(){kHeld=false}
+  function win(){if(state==='win')return;state='win';winT=0;const f=mist,sc=Math.round(1000+clamp2(400-f*50,0,400)),g=gradeOf(f);end={score:sc,grade:g,stats:{escaped:true,mistakes:f,rolls,hits,scoops,dumps,tamps,bals,jobs:jobsDone,time:Math.round(clock)}};flashA=.9;shout('기초 공사 완료!',3.6);say('안정도 100% 달성',4);sndWin();
     const sl=document.createElement('div');sl.className='slate';sl.innerHTML='<div>기초 공사 안정도 100%<small>연약 지반 4곳을 모두 단단히 다졌습니다</small></div>';wrap.appendChild(sl);
-    setTimeout(()=>{sl.remove();overlay(`<h2>기초 공사 완료!</h2><p>${f<=1?'단 한 번의 전복 없이 완벽한 하중 조절. 현장 최고의 장비 오퍼레이터!':'흔들리는 차체를 붙잡아 가며 끝내 기초를 다져냈다. 믿음직한 현장 기술자!'}</p><div class="rep"><b>공사 일지</b><br>흙 퍼 담기 ${scoops}번 · 쏟기 ${dumps}번 · 진동 다짐 ${tamps}번<br>카운터 밸런스 ${bals}번 · 전복 ${rolls}번 · 낙석 피격 ${hits}번<br>소요 ${Math.floor(clock/60)}분 ${Math.round(clock%60)}초</div><p class="keys">등급 <b style="font-size:34px;color:#ffd447">${g}</b> · ${sc}점<br>실수 ${f}번</p>`,'▶ 결과 받기',done)},5200)}
+    setTimeout(()=>{sl.remove();overlay(`<h2>기초 공사 완료!</h2><p>${f<=1?'단 한 번의 전복 없이 완벽한 하중 조절. 현장 최고의 장비 오퍼레이터!':'흔들리는 차체를 붙잡아 가며 끝내 기초를 다져냈다. 믿음직한 현장 기술자!'}</p><div class="rep"><b>공사 일지</b><br>흙 퍼 담기 ${scoops}번 · 쏟기 ${dumps}번 · 진동 다짐 ${tamps}번<br>크레인 · 타설 · 롤러 작업 ${jobsDone}건 완료<br>카운터 밸런스 ${bals}번 · 전복 ${rolls}번 · 낙석 피격 ${hits}번<br>소요 ${Math.floor(clock/60)}분 ${Math.round(clock%60)}초</div><p class="keys">등급 <b style="font-size:34px;color:#ffd447">${g}</b> · ${sc}점<br>실수 ${f}번</p>`,'▶ 결과 받기',done)},5200)}
   function done(){cleanup();resolve(end)}
-  function startGame(){mist=0;clock=0;end=null;punch=0;inv=0;okT=0;winT=0;load=0;bias=0;tilt=0;rollT=0;rkT=6;rolls=hits=scoops=dumps=tamps=misses=bals=0;pcd=0;
+  function startGame(){endJob();pendJob=0;jobsDone=0;mist=0;clock=0;end=null;punch=0;inv=0;okT=0;winT=0;load=0;bias=0;tilt=0;rollT=0;rkT=6;rolls=hits=scoops=dumps=tamps=misses=bals=0;pcd=0;
     PITS.forEach(p=>{p.fill=0;p.tamp=0;p.st='soft';p.rt=0;p.lk=''});rocks.splice(0).forEach(r=>{scene.remove(r.m);scene.remove(r.line)});
     fl.splice(0).forEach(f=>scene.remove(f.s));fx.splice(0).forEach(f=>scene.remove(f.m));marks.forEach(m=>m.visible=false);PITS.forEach(p=>p.sy=0);
     P.x=-11;P.z=0;P.hd=Math.PI/2;P.sp=0;P.yaw=0;P.stun=0;wrap.querySelectorAll('.slate').forEach(o=>o.remove());state='count';count=3;say('① 흙더미에서 K ② 웅덩이 옆에서 K ③ 다 메우면 링 타이밍에 K',4)}
@@ -351,6 +475,8 @@ const inDir=()=>{let x=(keys.d-keys.a)+joy.x,z=(keys.s-keys.w)+joy.y;const L=hyp
   function step(dt){
     shake=Math.max(0,shake-dt);fadeDmg=Math.max(0,fadeDmg-dt);flashA=Math.max(0,flashA-dt*2.2);inv=Math.max(0,inv-dt);punch=Math.max(0,punch-dt*2.2);okT=Math.max(0,okT-dt);armT=Math.max(0,armT-dt);pcd=Math.max(0,pcd-dt);
     if(msgT>0){msgT-=dt;if(msgT<=0)msg.classList.remove('on')}if(bigT>0){bigT-=dt;if(bigT<=0)big.classList.remove('on')}
+    if(state==='job'){stepJob(dt);return}
+    if(state==='play'&&pendJob>0){pendJob-=dt;if(pendJob<=0){startJob(done_()-1);return}}
     for(let i=fl.length-1;i>=0;i--){const f=fl[i];f.life-=dt;f.s.position.y+=dt*1.4;f.s.material.opacity=Math.min(1,f.life*2);if(f.life<=0){scene.remove(f.s);try{f.s.material.map.dispose()}catch(e){}fl.splice(i,1)}}
     if(state==='count'){count-=dt;const n=Math.ceil(count);if(n!==P.cn&&n>=1&&n<=3){P.cn=n;shout(String(n),.7);sndTick()}if(count<=0){state='play';P.cn=0;shout('작업 개시!',1.2)}}
     if(AC&&(state==='play'||state==='win')){beatT+=dt;if(beatT>=.5){beatT-=.5;const f=BASS[beatN++%BASS.length];tone(f,f,.42,'triangle',.06);if(beatN%2)noise(.05,3000,1,'highpass',.015)}}
@@ -366,7 +492,7 @@ const inDir=()=>{let x=(keys.d-keys.a)+joy.x,z=(keys.s-keys.w)+joy.y;const L=hyp
         if(Math.abs(tilt)>=1)rollover();
         if(warnOn()){beepT-=dt;if(beepT<=0){beepT=.3;sndBeep()}}}
       /* 낙석 */
-      rkT-=dt;if(rkT<=0){rkT=[6.5,5.5,4.5,3.8,3.8][done_()]*rnd(.85,1.15);spawnRock();if(done_()>=2&&Math.random()<.4)spawnRock()}
+      rkT-=dt;if(rkT<=0&&pendJob<=0){rkT=[6.5,5.5,4.5,3.8,3.8][done_()]*rnd(.85,1.15);spawnRock();if(done_()>=2&&Math.random()<.4)spawnRock()}
       for(let i=rocks.length-1;i>=0;i--){const r=rocks[i];r.t+=dt;if(!r.go){r.line.material.opacity=.15+.3*Math.abs(Math.sin(r.t*11));if(r.t>=r.w){r.go=true;r.m.visible=true;r.line.material.opacity=.08}}
         else{r.d+=9*dt;r.x+=r.dx*9*dt;r.z+=r.dz*9*dt;r.m.position.set(r.x,.55+Math.abs(Math.sin(r.d*1.3))*1.2,r.z);r.rk.rotation.x+=dt*8;r.rk.rotation.z+=dt*6;if(!r.hit&&hyp(P.x-r.x,P.z-r.z)<VR+.5){r.hit=true;hurt('튀어 오른 돌멩이에 맞았어요',r.x,r.z)}
           if(r.d>r.len){scene.remove(r.m);scene.remove(r.line);rocks.splice(i,1)}}}}
@@ -390,6 +516,7 @@ const inDir=()=>{let x=(keys.d-keys.a)+joy.x,z=(keys.s-keys.w)+joy.y;const L=hyp
 
   /* ---- 그리기 ---- */
   function draw(){
+    if(state==='job'&&job){drawJob();return}
     const t=performance.now()/1000;
     veh.position.set(P.x,0,P.z);veh.rotation.y=P.hd;vShadow.position.set(P.x,.05,P.z);vShadow.rotation.z=-P.hd;
     const rz=rollT>0?rollDir*(rollT>1.4?(2-rollT)/.6*1.45:rollT>.5?1.45:rollT/.5*1.45):-tilt*.32;body.rotation.z=rz;body.position.y=rollT>0?Math.abs(Math.sin(rz))*.6:Math.abs(tilt)*.15+(P.sp>.5?Math.abs(Math.sin(t*14))*.02:0);
@@ -421,12 +548,12 @@ const inDir=()=>{let x=(keys.d-keys.a)+joy.x,z=(keys.s-keys.w)+joy.y;const L=hyp
     let sx=0,sy=0;if(shake>0){sx=rnd(-1,1)*shake*.5;sy=rnd(-1,1)*shake*.4}
     const cx=clamp2(P.x*.55,-6,6),cz=clamp2(P.z*.45,-3,3);cam.position.set(sx+cx,18-punch*1.2+sy,cz+12.6-punch*.8);cam.lookAt(cx,0,cz+.3);
     renderer.render(scene,cam)}
-  function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;try{step(dt);draw()}catch(e){console.warn('[건축·정비 게임]',e);cleanup();resolve(null);return}raf=requestAnimationFrame(loop)}
-  window.__hvDbg={P,keys,joy,step:dt=>step(dt),draw,kdown,kup,startGame,cleanup:()=>cleanup(),PITS,PILES,OBS,
+  function loop(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;try{step(dt);draw()}catch(e){console.warn('[건축·정비 게임]',e);cleanup();resolve(null);return}raf=requestAnimationFrame(loop)}
+  window.__hvDbg={startJob,get job(){return job},get pend(){return pendJob},P,keys,joy,step:dt=>step(dt),draw,kdown,kup,startGame,cleanup:()=>cleanup(),PITS,PILES,OBS,
     get state(){return state},get mist(){return mist},get load(){return load},get tilt(){return tilt},set tilt(v){tilt=v},get rocks(){return rocks},get rollT(){return rollT},set rkT(v){rkT=v},
     get stats(){return{rolls,hits,scoops,dumps,tamps,misses,bals}}};
   rdFont();
-  overlay(`<div class="ibgw"><svg class="ibg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" style="overflow:hidden" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="600" fill="#9a7a52"/><ellipse cx="560" cy="380" rx="150" ry="70" fill="#2a3438"/><ellipse cx="560" cy="380" rx="150" ry="70" fill="none" stroke="#ff3a2a" stroke-width="8" stroke-dasharray="20 10"/><path d="M80 360 L240 230 L300 360Z" fill="#7a5a32"/><g transform="translate(330,250)"><rect x="0" y="80" width="170" height="40" rx="12" fill="#2a2a2e"/><rect x="20" y="20" width="120" height="64" fill="#f2b81a"/><rect x="30" y="-20" width="50" height="44" fill="#e8a810"/><path d="M130 40 L230 0 L270 80" fill="none" stroke="#f2b81a" stroke-width="16"/><rect x="250" y="70" width="40" height="34" fill="#555"/></g><circle cx="560" cy="380" r="40" fill="none" stroke="#ffd447" stroke-width="6"/></svg></div><div class="ic" style="--a:#f2b81a;--b:#ff7a1a"><div class="ihd"><span class="tag">하중 · 균형 · 지반 다짐</span><h2>건축·정비 게임</h2></div><p class="lead">굴삭기로 웅덩이 4곳을 메우고 <b>진동 다짐</b>으로 단단히 굳혀라!</p><ul class="rl"><li><i>1</i><span><b>흙더미</b> 위에서 <b>K</b> = 퍼 담기(최대 3단) → <b>웅덩이</b> 옆에서 <b>K</b> = 쏟기</span></li><li><i>2</i><span>다 메운 웅덩이 위에서 하얀 링이 <b>노란 원에 겹칠 때 K</b> × 3번 = 다짐 완료</span></li><li class="w"><i>!</i><span>많이 싣고 급선회하면 기울어요. <b>붉은 경고 링</b>이 뜨면 바로 <b>K</b>! 낙석 줄도 피하세요</span></li></ul></div>`,'▶ 작업 개시',()=>{ac();startGame()});
+  overlay(`<div class="ibgw"><svg class="ibg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" style="overflow:hidden" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="600" fill="#9a7a52"/><ellipse cx="560" cy="380" rx="150" ry="70" fill="#2a3438"/><ellipse cx="560" cy="380" rx="150" ry="70" fill="none" stroke="#ff3a2a" stroke-width="8" stroke-dasharray="20 10"/><path d="M80 360 L240 230 L300 360Z" fill="#7a5a32"/><g transform="translate(330,250)"><rect x="0" y="80" width="170" height="40" rx="12" fill="#2a2a2e"/><rect x="20" y="20" width="120" height="64" fill="#f2b81a"/><rect x="30" y="-20" width="50" height="44" fill="#e8a810"/><path d="M130 40 L230 0 L270 80" fill="none" stroke="#f2b81a" stroke-width="16"/><rect x="250" y="70" width="40" height="34" fill="#555"/></g><circle cx="560" cy="380" r="40" fill="none" stroke="#ffd447" stroke-width="6"/></svg></div><div class="ic" style="--a:#f2b81a;--b:#ff7a1a"><div class="ihd"><span class="tag">굴삭기 · 크레인 · 타설 · 롤러</span><h2>건축·정비 게임</h2></div><p class="lead">굴삭기로 웅덩이 4곳을 메우고 <b>진동 다짐</b>으로 단단히 굳혀라!</p><ul class="rl"><li><i>1</i><span><b>흙더미</b> 위에서 <b>K</b> = 퍼 담기(최대 3단) → <b>웅덩이</b> 옆에서 <b>K</b> = 쏟기</span></li><li><i>2</i><span>다 메운 웅덩이 위에서 하얀 링이 <b>노란 원에 겹칠 때 K</b> × 3번 = 다짐 완료</span></li><li class="w"><i>!</i><span>많이 싣고 급선회하면 기울어요. <b>붉은 경고 링</b>이 뜨면 바로 <b>K</b>! 낙석 줄도 피하세요</span></li><li><i>★</i><span>웅덩이를 하나 다질 때마다 <b>타워 크레인 → 콘크리트 타설 → 로드 롤러</b>로 장비 교대!</span></li></ul></div>`,'▶ 작업 개시',()=>{ac();startGame()});
   startGame();state='ready';count=0;
   raf=requestAnimationFrame(loop)
 })}

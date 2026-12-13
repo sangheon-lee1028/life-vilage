@@ -90,7 +90,7 @@
     const dr=glow(.07,.12,.07,0xff4a6a,-4.5,1.2,-1.6,root);const dust=[];for(let i=0;i<8;i++)dust.push(glow(.04,.04,.04,0xfff0d0,0,0,0,root));
     ticks.push(T=>{const k=(T*.5)%1;dr.position.set(-4.5,1.3-k*1.1,-1.6);dust.forEach((m,i)=>{const kk=(T*.15+i/8)%1;m.position.set(2+Math.sin(i+T*.5)*2.5,1+kk*2.4,-3+Math.cos(i)*1.5)})});
     clock(root,B,-1,3.6,-5.4);plant(root,B,-6.5,-4.2,1);
-    addNpc(o,-4.5,-.7,Math.PI,{pose:'paint',age:28,male:false,outfit:SKT(0xffffff,0x4a4a56)});
+    addNpc(o,-4.5,-.7,Math.PI,{job:'디자이너',pose:'paint',age:28,male:false,outfit:SKT(0xffffff,0x4a4a56)});
   });
   /* 🔬 연구실 */
   ext('work_lab',({root,B,ticks,o})=>{
@@ -105,7 +105,7 @@
     const mon=canvasPlane(1.6,.9,160,90,(c,w,h)=>{c.fillStyle='#0a1a12';c.fillRect(0,0,w,h);c.strokeStyle='#4aff8a';c.lineWidth=2;c.beginPath();for(let x=0;x<w;x+=4)c.lineTo(x,45+Math.sin(x/9)*24*Math.sin(x/37));c.stroke()},root,2,2.6,-4.9);
     clock(root,B,5.5,3.6,-4.9);
     ticks.push(T=>{cf.rotation.y=T*14;lid.rotation.y=T*14;bub.forEach((m,i)=>{const k=(T*.45+i/7)%1;m.position.set(-2.6+(i%3)*.65+Math.sin(i*2+T)*.1,1.2+k*.8,-2);m.scale.setScalar(.6+k)});mon.material.opacity=.85+Math.sin(T*6)*.1;mon.material.transparent=true});
-    addNpc(o,-.6,-.7,Math.PI,{pose:'tube',age:30,male:true,outfit:{top:0xffffff,jacket:0xffffff,bottom:0x3a4256,tie:null,skirt:false,ribbon:null,shoe:0x222}});
+    addNpc(o,-.6,-.7,Math.PI,{job:'엔지니어',pose:'tube',age:30,male:true,outfit:{top:0xffffff,jacket:0xffffff,bottom:0x3a4256,tie:null,skirt:false,ribbon:null,shoe:0x222}});
     walker(o,[[-5.5,3.8],[4,3.8],[4,3],[-5.5,3]],1.0,0,{top:0xffffff,jacket:0xffffff,bottom:0x3a4256,tie:null,skirt:false,ribbon:null,shoe:0x222},false);
   });
   /* 📈 증권사 트레이딩 룸 */

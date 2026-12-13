@@ -28,7 +28,7 @@
     const earth=k.M(new THREE.SphereGeometry(300,48,24),0x0a1a3a,0,-330,-160,0x041020);const rim=new THREE.Mesh(new THREE.SphereGeometry(302,48,24),new THREE.MeshBasicMaterial({color:0x4a8ad8,transparent:true,opacity:.2,side:THREE.BackSide}));rim.position.copy(earth.position);k.root.add(rim);
     for(let i=0;i<200;i++)G(k,.3,.3,.3,0xffffff,-120+(i*37)%240,10+((i*13)%60),-150-(i%7)*3);
     /* 강하 대원들: 뒷문으로 달려 나가 떨어진다 (헬멧 라이트 깜빡) */
-    const jumpers=[];for(let i=0;i<6;i++){const p=addNpc(k.o,0,0,0,{pose:'run',age:26+i,male:true,outfit:OP()});const lt=G(k,.12,.12,.12,0x4aff8a,0,0,0);jumpers.push({p,lt,ph:i/6})}
+    const jumpers=[];for(let i=0;i<6;i++){const p=addNpc(k.o,0,0,0,{job:'특수부대',pose:'run',age:26+i,male:true,outfit:OP()});const lt=G(k,.12,.12,.12,0x4aff8a,0,0,0);jumpers.push({p,lt,ph:i/6})}
     for(const [x,z] of[[-1.6,6],[1.6,7]])k.npc(x,z,PI,'idle',true,30,OP());
     k.sign('작전명 「검은 하늘」 · 고도 9,000m',0,6.4,12.9,6,.6,'#ff6a5a','#0a0a0a',26).rotation.y=PI;
     k.ticks.push(T=>{const q=(T*.3)%1;reds.forEach(r=>r.visible=q<.5);go.visible=q>=.5;rl.color.setHex(q<.5?0xff3a2a:0x2aff4a);
@@ -43,12 +43,12 @@
     B(70,5,14,0x8a2a1a,0,2.5,-6);B(70,.3,14,0x6a5a4a,0,5.1,-6);for(let i=0;i<8;i++)k.M(new THREE.CylinderGeometry(.3,.3,60,8),0x8a8a7a,-30+i*.0,5.6,-10+i*1.2).rotation.z=PI/2;
     B(10,10,12,0xe8e8e0,28,10,-6);B(11,.6,13,0x8a2a1a,28,15.3,-6);for(let i=0;i<4;i++)B(2,1,.1,0x2a3a5a,24+i*2.6,12,-.04,{ns:true});
     /* 헬기 3대 (줄타기 강하 · 탐조등) + 내려오는 대원 */
-    const helis=[[-14,22,-6],[0,24,-4],[14,22,-7]].map(([x,y,z],i)=>{const h=HELI(k);h.g.position.set(x,y,z);const b=GBEAM(k,x,y/2+2,z,0xf4f8ff,y,3);b.material.opacity=.1;const rope=B(.05,y-5,.05,0x2a2a2a,x+.6,(y+5)/2,z,{ns:true});const op=[];for(let j=0;j<2;j++)op.push(addNpc(k.o,x+.6,z,0,{pose:'idle',y:6,age:28,male:true,outfit:OP()}));return{h,b,op,x,y,z,ph:i}});
+    const helis=[[-14,22,-6],[0,24,-4],[14,22,-7]].map(([x,y,z],i)=>{const h=HELI(k);h.g.position.set(x,y,z);const b=GBEAM(k,x,y/2+2,z,0xf4f8ff,y,3);b.material.opacity=.1;const rope=B(.05,y-5,.05,0x2a2a2a,x+.6,(y+5)/2,z,{ns:true});const op=[];for(let j=0;j<2;j++)op.push(addNpc(k.o,x+.6,z,0,{job:'특수부대',pose:'idle',y:6,age:28,male:true,outfit:OP()}));return{h,b,op,x,y,z,ph:i}});
     /* 고속정 2척 (물보라) · 조명탄 · 구출된 선원 · 갑판 대원 */
     const boats=[];for(let i=0;i<2;i++){const g=new THREE.Group();k.root.add(g);Bx(g)(6,1,2,0x1a1e16,0,.5,0);Bx(g)(2,.8,1.6,0x2a2e26,-1,1.4,0);const sp=[];for(let j=0;j<8;j++)sp.push(SPH(k,.4,0xe8f4ff,0,0,0,0x4a6a8a,.6));boats.push({g,sp,ph:i*PI})}
     const flares=[];for(let i=0;i<3;i++){const f=SPH(k,.5,0xff6a2a,0,0,0,0xff4a0a);const l=new THREE.PointLight(0xff6a2a,2,40);k.root.add(l);flares.push({f,l,ph:i/3})}
     const crew=[];for(let i=0;i<6;i++)crew.push({x:14+(i%3)*1.2,y:5.2,z:-2+Math.floor(i/3)*1.2,yaw:-PI/2,top:0xe8601a,bottom:0x2a2a32,cap:0xf4f4f0,ph:i});PEOPLE(k,crew,{anim:'wave'});
-    for(const [x,z] of[[-4,-4],[0,-8],[6,-5],[-10,-7]])addNpc(k.o,x,z,PI*.5,{pose:'aim',y:5.2,age:30,male:true,outfit:OP()});
+    for(const [x,z] of[[-4,-4],[0,-8],[6,-5],[-10,-7]])addNpc(k.o,x,z,PI*.5,{job:'특수부대',pose:'aim',y:5.2,age:30,male:true,outfit:OP()});
     k.sign('작전 「바다의 방패」 · 인질 24명 전원 구출',0,22,-30,18,1.4,'#4aff8a','#02030a',52);
     k.ticks.push(T=>{helis.forEach(o=>{o.h.g.position.y=o.y+Math.sin(T*1.1+o.ph)*.3;o.h.rot.rotation.y=T*20;o.b.rotation.z=Math.sin(T*.6+o.ph)*.3;o.op.forEach((p,j)=>{const q=(T*.25+j*.5+o.ph*.2)%1;p.g.position.y=o.y-1-q*(o.y-6)})});
       boats.forEach((b,i)=>{const a=T*.25+b.ph;b.g.position.set(Math.cos(a)*44,.1,10+Math.sin(a)*12);b.g.rotation.y=-a-PI/2;b.sp.forEach((s,j)=>{s.position.set(b.g.position.x-Math.cos(a+PI/2)*(3+j*.8),.3,b.g.position.z-Math.sin(a+PI/2)*(3+j*.8));s.scale.setScalar(1-j*.1)})});

@@ -48,7 +48,7 @@ const artCanvas=(seed)=>(c,w,h)=>{c.fillStyle=['#f4e8d0','#d8e8f4','#f4d8e0','#e
   B(2.4,.14,.8,0x222,0,1.1,-3.4);for(const dx of[-.7,.7])meshIn(root,cylOf(.4,.4,.05,16),0x111,dx,1.2,-3.4,false);
   const ls=[new THREE.PointLight(0xff4a8a,1,12),new THREE.PointLight(0x4ad8ff,1,12),new THREE.PointLight(0xffd23f,.8,12)];[[-3,3,0],[3,3,0],[0,3,-3]].forEach((p,i)=>{ls[i].position.set(...p);root.add(ls[i])});
   o.tick=T=>ls.forEach((l,i)=>{l.intensity=.7+Math.abs(Math.sin(T*2+i*2))*1.2});
-  for(const [x,z,ry] of[[-2.6,.4,.6],[2.6,.4,-.6],[-2.2,-1.8,.3],[2.2,-1.8,-.3],[0,-2.4,0]])addNpc(o,x,z,ry,{pose:'wave',age:25,male:z>-2,outfit:CASUAL(pick1([0x15151c,0xcc2f3f,0xe0b04a]),0x2a2a38),hair:0x15151c});
+  for(const [x,z,ry] of[[-2.6,.4,.6],[2.6,.4,-.6],[-2.2,-1.8,.3],[2.2,-1.8,-.3],[0,-2.4,0]])addNpc(o,x,z,ry,{job:'래퍼',tint:true,pose:'wave',age:25,male:z>-2,outfit:CASUAL(pick1([0x15151c,0xcc2f3f,0xe0b04a]),0x2a2a38),hair:0x15151c});
 })();
 (function(){   // 🏙️ 회장실
   const {root,B,o}=homeScene('chairman',16,11,5,0x3a2a22,0x4a3a30,0x2a1a14,'wood',null,{sit:{x:0,y:0,z:-2.6,yaw:0},stand:{x:0,y:0,z:-2.6,yaw:0}},{pos:[10,6.4,9.8],look:[0,1.6,-1]},{hemi:.55,sun:.2},0x0a0a18);

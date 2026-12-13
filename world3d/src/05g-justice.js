@@ -23,7 +23,7 @@ const PRISONER_OUT={top:0x9a8a5a,jacket:null,bottom:0x8a7a4a,tie:null,skirt:fals
   B(.2,3,3,0xcfe2ee,-3.2,1.5,1.8);B(.1,2.8,2.8,0xb0d0e4,-3.2,1.5,1.8,{ns:true});   // 반투명 유리 느낌의 칸막이
   const o=regScene('police',{root,cx,spots:{sit:{x:.3,y:0,z:3.6,yaw:Math.PI},stand:{x:5,y:0,z:3.4,yaw:.6}},cam:{pos:[12.5,8.2,10.5],look:[0,1.4,.6]},env:{hemi:.7,sun:.4},bg:0xc6ccd4});
   const l=new THREE.PointLight(0xe8f4ff,.7,28);l.position.set(0,4.4,1);root.add(l);
-  addNpc(o,.3,-.15,0,{pose:'sit',age:38,outfit:POLICE_OUT,male:true});addNpc(o,-4,-2.35,0,{pose:'game',age:30,outfit:POLICE_OUT,male:false});addNpc(o,3,-2.35,0,{pose:'game',age:34,outfit:POLICE_OUT,male:true});
+  addNpc(o,.3,-.15,0,{job:'경찰관',pose:'sit',age:38,outfit:POLICE_OUT,male:true});addNpc(o,-4,-2.35,0,{job:'경찰관',pose:'game',age:30,outfit:POLICE_OUT,male:false});addNpc(o,3,-2.35,0,{job:'경찰관',pose:'game',age:34,outfit:POLICE_OUT,male:true});
 })();
 
 /* ---- 법정: 판사석 · 증인석 · 피고인석 · 방청석 ---- */
@@ -39,8 +39,8 @@ const PRISONER_OUT={top:0x9a8a5a,jacket:null,bottom:0x8a7a4a,tie:null,skirt:fals
   B(.2,3.6,2,0x6a4a2a,-W/2+.1,1.8,2);
   const o=regScene('court',{root,cx,spots:{stand:{x:-2.6,y:0,z:.7,yaw:Math.PI},sit:{x:-2.6,y:0,z:.25,yaw:Math.PI}},cam:{pos:[13,9,12],look:[0,1.6,-.4]},env:{hemi:.65,sun:.35},bg:0xcfc4b0});
   const l=new THREE.PointLight(0xffe9c8,.8,34);l.position.set(0,5.4,.5);root.add(l);
-  addNpc(o,0,-D/2+1.65,0,{pose:'idle',y:1.2,age:52,outfit:JUDGE_OUT,male:true});
-  addNpc(o,2.6,.15,Math.PI,{pose:'sit',age:40,outfit:LAWYER_OUT,male:false});addNpc(o,-5,-3.3,.6,{pose:'idle',y:0,age:44,outfit:LAWYER_OUT,male:true});
+  addNpc(o,0,-D/2+1.65,0,{job:'법조인',pose:'idle',y:1.2,age:52,outfit:JUDGE_OUT,male:true});
+  addNpc(o,2.6,.15,Math.PI,{job:'법조인',pose:'sit',age:40,outfit:LAWYER_OUT,male:false});addNpc(o,-5,-3.3,.6,{job:'법조인',pose:'idle',y:0,age:44,outfit:LAWYER_OUT,male:true});
   for(const s of seats){if(Math.random()<.6)addNpc(o,s.x,s.z,Math.PI,{pose:'sit',age:Math.round(rand(20,60))})}
 })();
 
@@ -79,5 +79,5 @@ const PRISONER_OUT={top:0x9a8a5a,jacket:null,bottom:0x8a7a4a,tie:null,skirt:fals
   const o=regScene('prison_yard',{root,cx,big:true,spots:{stand:{x:0,y:0,z:6,yaw:.4},sit:{x:8,y:.5,z:0,yaw:-Math.PI/2}},cam:{pos:[14,12,16],look:[0,1,-1]},env:{hemi:.75,sun:.7},bg:0xcdd4de,path});
   for(const [x,z,yaw] of[[-4,-4,.5],[5,-6,-1],[2,2,2]])addNpc(o,x,z,yaw,{pose:'idle',outfit:PRISONER_OUT,male:true,age:Math.round(rand(24,50))});
   addNpc(o,0,0,0,{path:[[-9,4.2],[9,4.2],[9,-7.2],[-9,-7.2]],sp:1.1,d:6,outfit:PRISONER_OUT,male:true,age:33});
-  addNpc(o,15,-9,0,{pose:'idle',y:0,outfit:POLICE_OUT,male:true,age:40});
+  addNpc(o,15,-9,0,{job:'경찰관',pose:'idle',y:0,outfit:POLICE_OUT,male:true,age:40});
 })();

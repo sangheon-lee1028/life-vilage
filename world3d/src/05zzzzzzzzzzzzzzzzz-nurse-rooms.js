@@ -29,8 +29,8 @@
     B(1.2,.8,.6,0xe8e8ee,-5.2,.5,2.2);B(1.2,.06,.7,0xcfd4dc,-5.2,.94,2.2,{ns:true});for(let i=0;i<5;i++)B(.16,.26,.16,[0xe84a4a,0x4a8ae8,0xf0c84a][i%3],-5.6+i*.24,1.12,2.2,{ns:true});
     B(1,.9,.5,0x9acbe8,-3.4,.5,2.6);B(.8,.5,.04,0x15151c,-3.4,1.2,2.4,{ns:true});glow(.7,.4,.02,0x9acbe8,-3.4,1.2,2.42,root);
     /* 간호사들: 한 명은 맥박 체크, 한 명은 수액 확인 */
-    addNpc(o,-2.2,-1.0,0,{pose:'idle',age:29,male:false,outfit:NURSE(0xf8b8c8)});
-    addNpc(o,2.8,-1.0,PI,{pose:'idle',age:34,male:false,outfit:NURSE(0xb8e0f0)});
+    addNpc(o,-2.2,-1.0,0,{job:'간호사',tint:true,pose:'idle',age:29,male:false,outfit:NURSE(0xf8b8c8)});
+    addNpc(o,2.8,-1.0,PI,{job:'간호사',tint:true,pose:'idle',age:34,male:false,outfit:NURSE(0xb8e0f0)});
   })();
   /* 🗂️ 간호사 스테이션: 카운터, 호출 램프판, 차트 선반, 약 서랍 */
   (function(){
@@ -48,8 +48,8 @@
     o.tick=(T)=>{for(let i=0;i<lamps.length;i++){const on=(Math.sin(T*.7+i*1.9)>.92);try{lamps[i].material.color.setHex(on?0xff4a3a:0x2aff6a)}catch(e){}}};
     /* 환자 침대 이동 베드 */
     B(1.1,.4,2.0,0xffffff,-5.4,.55,-1.2);B(1.1,.1,2.0,0x9ac8e0,-5.4,.9,-1.2,{ns:true});
-    addNpc(o,-1.6,.2,PI,{pose:'idle',age:27,male:false,outfit:NURSE(0xf8b8c8)});
-    addNpc(o,1.8,.2,PI,{pose:'idle',age:31,male:true,outfit:NURSE(0xb8e0f0)});
+    addNpc(o,-1.6,.2,PI,{job:'간호사',tint:true,pose:'idle',age:27,male:false,outfit:NURSE(0xf8b8c8)});
+    addNpc(o,1.8,.2,PI,{job:'간호사',tint:true,pose:'idle',age:31,male:true,outfit:NURSE(0xb8e0f0)});
     addNpc(o,-3.8,-1.6,.4,{pose:'idle',age:52,male:true,outfit:PAT(0xe8d0a0)});
   })();
 })();

@@ -118,7 +118,7 @@
     const glowL=new THREE.PointLight(0xff6a1a,2.4,60);glowL.position.set(0,18,-8);k.root.add(glowL);
     /* 굴절 사다리차: 사다리가 빌딩 중턱까지 */
     const lt=fireTruck(k,-9,-2,.3);const lad=grp(k.root,-8.4,3,-2.6),lb=Bx(lad);lb(.6,.2,10,0xcfcfd8,0,0,-5);for(let i=0;i<10;i++)lb(.7,.08,.08,0xe8e8f0,0,.12,-i,{ns:true});lad.rotation.x=.75;lad.rotation.y=.12;
-    const bucket=grp(lad,0,0,-10);Bx(bucket)(1.4,.9,1.2,0xd82a1a,0,.3,0);bucket.rotation.x=-.75;addNpc(k.o,-9.3,-9.5,PI,{pose:'aim',age:34,male:true,outfit:FIRE(),y:10.1});
+    const bucket=grp(lad,0,0,-10);Bx(bucket)(1.4,.9,1.2,0xd82a1a,0,.3,0);bucket.rotation.x=-.75;addNpc(k.o,-9.3,-9.5,PI,{job:'소방관',pose:'aim',age:34,male:true,outfit:FIRE(),y:10.1});
     /* 물줄기: 바구니·땅에서 창으로 */
     STREAM(k,[-9,11.2,-10],[-5.4,14,-10.7],40,0xbfe4ff,2,.22,.75);
     const rt=fireTruck(k,10,0,-.4);STREAM(k,[7,3.2,-1],[3,11,-10.6],50,0xbfe4ff,4,.22,.75);STREAM(k,[-2,1.2,1],[-3,8,-10.6],45,0xbfe4ff,3,.2,.75);

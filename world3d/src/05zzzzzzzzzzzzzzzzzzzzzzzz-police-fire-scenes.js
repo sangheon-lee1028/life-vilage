@@ -152,7 +152,7 @@
     const lines=B(.06,.06,6,0xf4f4f6,-2,1.6,-1,{ns:true});
     const rain=[];for(let i=0;i<110;i++){const m=glow(.02,.45,.02,0xc8d8f0,(Math.random()-.5)*18,Math.random()*5,(Math.random()-.5)*12,k.root);m.userData.s=.12+Math.random()*.1;rain.push(m)}
     k.o.tick=(T)=>{for(let i=0;i<pos.count;i++){pos.setZ(i,Math.sin(T*1.4+pos.getX(i)*.8+pos.getY(i)*.5)*.08)}pos.needsUpdate=true;boat.position.y=.62+Math.sin(T*1.6)*.06;boat.rotation.z=Math.sin(T*1.2)*.04;for(const m of rain){m.position.y-=m.userData.s*3;if(m.position.y<.5)m.position.y=5}};
-    const R=GKFIRE(0xe8603a);addNpc(k.o,.2,1.4,PI*.5,{pose:'idle',age:33,male:true,outfit:R,y:.62});addNpc(k.o,1.2,1.4,PI,{pose:'carry',age:29,male:true,outfit:R,y:.62});addNpc(k.o,-.8,1.4,0,{pose:'idle',age:56,male:false,outfit:GKOUT(0xc8a8e8,0x4a4a5a),y:.62});
+    const R=GKFIRE(0xe8603a);addNpc(k.o,.2,1.4,PI*.5,{job:'소방관',pose:'idle',age:33,male:true,outfit:R,y:.62});addNpc(k.o,1.2,1.4,PI,{job:'소방관',pose:'carry',age:29,male:true,outfit:R,y:.62});addNpc(k.o,-.8,1.4,0,{pose:'idle',age:56,male:false,outfit:GKOUT(0xc8a8e8,0x4a4a5a),y:.62});
     k.walk([[-6.4,4.6],[6.4,4.6],[6.4,4.2],[-6.4,4.2]],.6,0,true,30,R);
   })();
 })();

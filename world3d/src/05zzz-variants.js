@@ -104,7 +104,7 @@ function vxBuild(o){
   o.built=true;
 }
 function vxDispose(o){
-  if(!o.built)return;scene.remove(o.root);o.root.traverse(m=>{if(m.isMesh&&m.geometry&&m.userData.vxg)m.geometry.dispose()});
+  if(!o.built)return;if(typeof batchDrop==='function')batchDrop(o.root);scene.remove(o.root);o.root.traverse(m=>{if(m.isMesh&&m.geometry&&m.userData.vxg)m.geometry.dispose()});
   while(o.root.children.length)o.root.remove(o.root.children[0]);
   (o.npcs||[]).forEach(n=>scene.remove(n.p.g));o.npcs=[];o.built=false;o.tick=undefined;
 }
