@@ -4,7 +4,6 @@
  * (정의 평판: 0~100, 시작 50) */
 const LJ=n=>{S.lawJ=Math.max(0,Math.min(100,(S.lawJ==null?50:S.lawJ)+n));return n};
 const lawF=k=>{(S.lawFlags=S.lawFlags||{})[k]=1};const hasF=k=>!!(S.lawFlags&&S.lawFlags[k]);
-const JTX=n=>n>0?`정의 평판 +${n}`:n<0?`정의 평판 ${n}`:'';
 const CASEPOOL={'변호사':[],'검사':[],'판사':[]};
 const CASE_SC={firm:'rt_law_firm',court:'rt_law_court',office:'rt_law_office',news:'rt_law_news',sup:'rt_law_sup'};
 /* CF(사건 선택창 도우미)는 다른 파일(73h-media)도 쓰므로 68z-route-helpers.js 로 옮겼다 */

@@ -11,7 +11,6 @@ KEY.unshift(['clergy',/교주\s*(가|되|돼|만들)|목사\s*(가|되|돼|루�
 const PCOLD={cult:'새빛 구원회'};
 const clS=s=>{s.cl=s.cl||{path:null,step:0,t:0,cap:0};return s.cl};
 const setJob=(s,tier,title,pay)=>{s.job={tier,pay,title};s.stage='job';s.stageT=0};
-const isCl=s=>s.job&&(s.job.tier==='종교'||s.job.tier==='수행');
 const WARN_CULT='※ 처음엔 지나치게 친절하고, 가족·친구와 멀어지게 하거나 큰 헌금과 합숙을 요구하는 모임은 위험 신호예요. 의심되면 가족과 상담하고, 피해를 겪고 있다면 112에 도움을 요청할 수 있어요.';
 
 /* ---------- 사이비 모임 (신도 쪽): 달콤한 환대 → 헌금 → 고립 → 탈퇴/간부 ---------- */

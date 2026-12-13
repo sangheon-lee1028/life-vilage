@@ -22,7 +22,6 @@ const LOOK_PARTS={
  brow:{ico:'🪮',n:'눈썹',cost:80,opts:[{id:'thin',n:'가늘고 깔끔한 눈썹',k:'brow'},{id:'normal',n:'자연스러운 눈썹',k:'brow'},{id:'thick',n:'숱 많은 진한 눈썹',k:'brow'}]},
  skin:{ico:'✨',n:'피부 톤',cost:60,opts:LOOK_SKIN.map((x,i)=>({id:'s'+i,n:x.n,k:'skin',c:x.c,sn:x.n}))}
 };
-const PART_MIN=Object.fromEntries(Object.entries(LOOK_PARTS).map(([k,v])=>[k,v.cost]));
 const partLock=k=>()=>S.year-2000<19?'만 19세부터 가능해요':S.money<LOOK_PARTS[k].cost?`자금 ${LOOK_PARTS[k].cost}만원 필요`:null;
 /* 어느 부위를 고칠지 고르는 창 → 모양을 고르는 창 */
 const dispOpt=(L,k,x)=>{if(k==='skin')return L.skin===x.c;return L[x.k]===x.id||(!L[x.k]&&x.id==='normal')||(x.k==='eyeShape'&&(L.eyeShape||'round')===x.id)};

@@ -10,7 +10,6 @@ const NJ=[
  ['*','star','🌟 기획사 오디션 (연예인 연습생)','exam','연예인','🌟',3,3,28,.12,500,0,0,'합격하면 연습생. 외모 평범 이상, 노래·춤·연기 중 하나는 있어야 해요 · 확률은 낮아요','수많은 지원자 중 단 몇 명만이 연습생이 된다',['star_practice','idle'],['연습실 거울 앞에서 같은 동작을 백 번째 반복했다. 땀이 바닥에 떨어졌다. (체력 -1, 행복 +3)',{health:-1,happy:3}],s=>(s.look&&s.look.grade==='C')?'외모 등급이 보통(B) 이상이어야 해요 (성형·운동으로 올릴 수 있어요)':''],
  ['*','miss','👑 미스코리아 대회 도전','exam','미스코리아','👑',4,2,25,.14,480,0,0,'외모 A 이상(예쁨) + 꾸준한 운동이 필요해요 · 여성 지원 대회','수천 명 중 서른 명이 무대에 오른다',['miss_stage','idle'],['대회장 조명 아래 어깨띠를 두르고 걸었다. 심사위원의 시선이 한 사람씩 지나갔다. (행복 +5, 인맥 +3)',{happy:5,social:3}],s=>s.male?'여성 참가 대회예요':(!s.look||(s.look.grade!=='A'&&s.look.grade!=='S')?'외모 등급 A(예쁨)가 필요해요 · 성형외과와 운동으로 올릴 수 있어요':(s.look.body!=='fit'?'꾸준한 운동으로 몸매(날씬한 체형)를 만들어야 해요':''))]
 ];
-const NJ_PICON={};
 (function(){
   for(const j of NJ){
     const [maj,id,label,kind,title,ico,rar,seasons,need,diff,pay,bonus,hp,desc,line,place,ev,chk]=j;

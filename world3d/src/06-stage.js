@@ -218,7 +218,6 @@ function aimCamera(snap){
        * (주인공의 화면 위치는 그대로, 크기만 커진다). 방은 11, 넓은 야외·경기장은 16 이 가장 먼 거리. */
       /* 화면에서의 크기 = 카메라 거리 × 기본 확대값(화면이 넓으면 1.2). '넓게 보기'(2 이상)를 켰을 때는 당기지 않는다 */
       if(me&&viewHome.dist<2){const c=new THREE.Vector3().copy(me.g.position);c.y+=1.2;const d=pp.distanceTo(c),far=(o.big?19:13)/viewHome.dist;
-        window.__aim={d:+d.toFixed(1),far:+far.toFixed(1),vis:me.g.visible,home:viewHome.dist};
         if(d>far&&d<80){const f=far/d;camGoal.pos.sub(c).multiplyScalar(f).add(c);camGoal.look.sub(c).multiplyScalar(f).add(c)}}}
   }
   if(window.__titleOrbit){const _n=performance.now(),_d=Math.min(.05,(_n-(window.__orbT||_n))/1000);window.__orbT=_n;view.yaw+=_d*.09;view.dist=1.15}else window.__orbT=0   // 타이틀 화면: 마을이 천천히 돈다
@@ -302,16 +301,21 @@ function dustTick(T){const c=camNow.look,on=S.scene!=='village';dust.visible=on;
 /* ⚡ 안 움직이는 소품 합치기: 같은 재질끼리 한 덩어리로 그려 그리기 호출을 줄인다.
  *  원본은 지우지 않고 카메라가 안 보는 층(1)으로 옮겨 두고, 매 프레임 살펴서 움직이거나 숨거나 색 재질이 바뀌면 원래대로 되돌린다. */
 const BATCH=new WeakMap();
-function bShown(m,root){for(let p=m;p;p=p.parent){if(!p.visible)return false;if(p===root)return true}return false}   // 떼어 낸 것도 false
-function bChanged(e,root){const m=e.m;
-  if(m.material!==e.mat||m.geometry!==e.geo||e.geo.attributes.position.version!==e.ver||m.castShadow!==e.cast||m.receiveShadow!==e.recv||!bShown(m,root))return true;
-  const a=m.matrixWorld.elements,b=e.mw;for(let i=0;i<16;i++)if(a[i]!==b[i])return true;return false}
-function bPick(root){const l=[];root.traverse(m=>{
-  if(!m.isMesh||m.isSkinnedMesh||m.isInstancedMesh||m.layers.mask!==1||m.onBeforeRender!==THREE.Object3D.prototype.onBeforeRender||!bShown(m,root))return;
+/* 소품·사람 합치기가 함께 쓰는 것: 합쳐도 되는 조각인지, 기록, 바뀌었는지, 원래대로 되돌리기 */
+function bSimple(m){
+  if(!m.isMesh||m.isSkinnedMesh||m.isInstancedMesh||m.userData.batch||m.layers.mask!==1||m.onBeforeRender!==THREE.Object3D.prototype.onBeforeRender)return false;
   const t=m.material,g=m.geometry,at=g&&g.attributes;
-  if(!at||!at.position||!at.normal||Array.isArray(t)||!t.visible||t.transparent||t.isShaderMaterial||(t.map&&!at.uv)||(t.vertexColors&&!at.color))return;
-  if(g.morphAttributes.position||g.drawRange.start||g.drawRange.count!==Infinity||m.matrixWorld.determinant()<=0)return;
-  l.push({m,mat:t,geo:g,ver:at.position.version,cast:m.castShadow,recv:m.receiveShadow,mw:m.matrixWorld.elements.slice()})});return l}
+  return !!(at&&at.position&&at.normal&&!Array.isArray(t)&&t.visible&&!t.transparent&&!t.isShaderMaterial&&!(t.map&&!at.uv)&&!(t.vertexColors&&!at.color)
+    &&!g.morphAttributes.position&&!g.drawRange.start&&g.drawRange.count===Infinity)}
+const bEntry=(m,mx)=>({m,par:m.parent,mat:m.material,geo:m.geometry,ver:m.geometry.attributes.position.version,cast:m.castShadow,recv:m.receiveShadow,mx:mx.elements.slice()});
+function bSame(e,mx){const m=e.m;
+  if(m.material!==e.mat||m.geometry!==e.geo||e.geo.attributes.position.version!==e.ver||m.castShadow!==e.cast||m.receiveShadow!==e.recv)return false;
+  const a=mx.elements,b=e.mx;for(let i=0;i<16;i++)if(a[i]!==b[i])return false;return true}
+const bKey=e=>e.mat.uuid+'|'+(+e.cast)+(+e.recv)+'|'+e.m.renderOrder+'|'+(e.m.userData.extra?1:0);
+const bRestore=k=>{k.list.forEach(e=>e.m.layers.set(0));k.list=[]};
+function bShown(m,root){for(let p=m;p;p=p.parent){if(!p.visible)return false;if(p===root)return true}return false}   // 떼어 낸 것도 false
+const bChanged=(e,root)=>!bShown(e.m,root)||!bSame(e,e.m.matrixWorld);
+function bPick(root){const l=[];root.traverse(m=>{if(bSimple(m)&&bShown(m,root)&&m.matrixWorld.determinant()>0)l.push(bEntry(m,m.matrixWorld))});return l}
 function bGeo(list,t,matOf){
   const keys=['position','normal'];if(t.map)keys.push('uv');if(t.vertexColors)keys.push('color');
   let nv=0,ni=0;for(const e of list){const n=e.geo.attributes.position.count;nv+=n;ni+=e.geo.index?e.geo.index.count:n}
@@ -328,18 +332,18 @@ function bGeo(list,t,matOf){
   g.setIndex(new THREE.BufferAttribute(ix,1));return g}
 function bMake(root,k){
   if(k.mesh){root.remove(k.mesh);k.mesh.geometry.dispose();k.mesh=null}
-  if(k.list.length<2){k.list.forEach(e=>e.m.layers.set(0));k.list=[];return}
+  if(k.list.length<2){bRestore(k);return}
   const t=k.list[0].mat,inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),M=new THREE.Matrix4();
-  const g=bGeo(k.list,t,e=>M.multiplyMatrices(inv,e.m.matrixWorld));for(const e of k.list)e.m.layers.set(1);
+  const g=bGeo(k.list,t,e=>M.multiplyMatrices(inv,e.m.matrixWorld));for(const e of k.list)e.m.layers.set(1);   // 소품은 장면(root) 기준 위치로 굽는다
   k.mesh=new THREE.Mesh(g,t);k.mesh.castShadow=k.list[0].cast;k.mesh.receiveShadow=k.list[0].recv;k.mesh.renderOrder=k.list[0].m.renderOrder;k.mesh.userData.batch=1;root.add(k.mesh)}
-function batchDrop(root){const st=BATCH.get(root);if(!st)return;for(const k of st.packs||[]){k.list.forEach(e=>e.m.layers.set(0));k.list=[];bMake(root,k)}BATCH.delete(root)}
+function batchDrop(root){const st=BATCH.get(root);if(!st)return;for(const k of st.packs||[]){bRestore(k);bMake(root,k)}BATCH.delete(root)}
 function batchTick(root){
   if(window.__noBatch){batchDrop(root);return}
   let st=BATCH.get(root);if(!st)BATCH.set(root,st={f:0});
   if(!st.packs){st.f++;
     if(st.f===3)st.list=bPick(root);                       // 한 번 그려진 뒤의 위치를 적어 두고
     if(st.f>=30&&st.list){const by={};                     // 그동안 그대로인 것만 합친다
-      for(const e of st.list)if(!bChanged(e,root)){const id=e.mat.uuid+'|'+(+e.cast)+(+e.recv)+'|'+e.m.renderOrder;(by[id]=by[id]||{list:[],mesh:null}).list.push(e)}
+      for(const e of st.list)if(!bChanged(e,root)){const id=bKey(e);(by[id]=by[id]||{list:[],mesh:null}).list.push(e)}
       st.packs=Object.values(by).filter(k=>k.list.length>1);st.list=null;st.packs.forEach(k=>bMake(root,k))}
     return}
   for(const k of st.packs){let dirty=false;for(let i=k.list.length-1;i>=0;i--)if(bChanged(k.list[i],root)){k.list[i].m.layers.set(0);k.list.splice(i,1);dirty=true}
@@ -352,26 +356,20 @@ const PB=new Map(),PGEO=new Map(),PB_MAXV=800,PB_PER_FRAME=4;
 function pbPick(p){const l=[],tools=new Set([p.bat,p.rifle,p.book,...Object.values(p.cp||{})]);p.g.traverse(m=>{
   for(let q=m;q&&q!==p.g;q=q.parent)if(!q.visible||tools.has(q))return;          // 손에 드는 소품·숨은 것 (숨은 것은 위치가 아직 계산되지 않았다)
   if(m.parent&&m===m.parent.userData.joint)return;                                // 동작에 따라 보였다 숨는 어깨 속 둥근 조각
-  if(!m.isMesh||m===p.blob||m.userData.batch||m.isSkinnedMesh||m.isInstancedMesh||m.layers.mask!==1||!m.visible||m.onBeforeRender!==THREE.Object3D.prototype.onBeforeRender)return;
-  const t=m.material,g=m.geometry,at=g&&g.attributes;
-  if(!at||!at.position||!at.normal||at.position.count>PB_MAXV||Array.isArray(t)||!t.visible||t.transparent||t.isShaderMaterial||(t.map&&!at.uv)||(t.vertexColors&&!at.color))return;
-  if(g.morphAttributes.position||g.drawRange.start||g.drawRange.count!==Infinity||m.matrix.determinant()<=0)return;
-  l.push({m,par:m.parent,mat:t,geo:g,ver:at.position.version,cast:m.castShadow,recv:m.receiveShadow,mx:m.matrix.elements.slice()})});return l}
-function pbChanged(e){const m=e.m;
-  if(!m.visible||m.parent!==e.par||m.material!==e.mat||m.geometry!==e.geo||e.geo.attributes.position.version!==e.ver||m.castShadow!==e.cast||m.receiveShadow!==e.recv)return true;
-  const a=m.matrix.elements,b=e.mx;for(let i=0;i<16;i++)if(a[i]!==b[i])return true;return false}
+  if(m!==p.blob&&bSimple(m)&&m.geometry.attributes.position.count<=PB_MAXV&&m.matrix.determinant()>0)l.push(bEntry(m,m.matrix))});return l}
+const pbChanged=e=>!e.m.visible||e.m.parent!==e.par||!bSame(e,e.m.matrix);
 function pbFree(k){
   if(!k.mesh)return;k.mesh.parent&&k.mesh.parent.remove(k.mesh);k.mesh=null;
   const c=PGEO.get(k.sig);if(c&&--c.n<=0){c.g.dispose();PGEO.delete(k.sig)}}
 function pbMake(k){
   pbFree(k);
-  if(k.list.length<2){k.list.forEach(e=>e.m.layers.set(0));k.list=[];return}
+  if(k.list.length<2){bRestore(k);return}
   const e0=k.list[0];
   k.sig=(e0.mat.map?'u':'')+(e0.mat.vertexColors?'c':'')+'|'+k.list.map(e=>e.geo.id+'.'+e.ver+':'+e.mx.map(x=>Math.round(x*1e5)).join(',')).join(';');
   let c=PGEO.get(k.sig);if(!c){const M=new THREE.Matrix4();PGEO.set(k.sig,c={g:bGeo(k.list,e0.mat,e=>M.fromArray(e.mx)),n:0})}c.n++;
   const h=k.mesh=new THREE.Mesh(c.g,e0.mat);h.castShadow=e0.cast;h.receiveShadow=e0.recv;h.renderOrder=e0.m.renderOrder;h.userData.batch=1;if(e0.m.userData.extra)h.userData.extra=1;
   e0.par.add(h);for(const e of k.list)e.m.layers.set(1)}
-function pbDrop(p){const st=PB.get(p);if(!st)return;for(const k of st.packs||[]){k.list.forEach(e=>e.m.layers.set(0));k.list=[];pbFree(k)}PB.delete(p)}
+function pbDrop(p){const st=PB.get(p);if(!st)return;for(const k of st.packs||[]){bRestore(k);pbFree(k)}PB.delete(p)}
 let pbFrame=0,pbSlot=0;
 function pbTick(list){
   pbFrame++;
@@ -383,7 +381,7 @@ function pbTick(list){
       if(st.f===3)st.list=pbPick(p);                      // 한 번 그려진 뒤의 관절 안 위치를 적어 두고
       if(st.f>=30&&st.list&&budget>0){budget--;const by=new Map();   // 그동안 그대로인 것만, 몇 사람씩 나눠 합친다
         for(const e of st.list){if(pbChanged(e))continue;let q=by.get(e.par);if(!q)by.set(e.par,q={});
-          const id=e.mat.uuid+'|'+(+e.cast)+(+e.recv)+'|'+e.m.renderOrder+'|'+(e.m.userData.extra?1:0);(q[id]=q[id]||{list:[],mesh:null}).list.push(e)}
+          const id=bKey(e);(q[id]=q[id]||{list:[],mesh:null}).list.push(e)}
         st.packs=[];for(const q of by.values())for(const k of Object.values(q))if(k.list.length>1){st.packs.push(k);pbMake(k)}st.list=null}
       continue}
     if(st.slot===pbFrame%8)for(const k of st.packs){let dirty=false;for(let i=k.list.length-1;i>=0;i--)if(pbChanged(k.list[i])){k.list[i].m.layers.set(0);k.list.splice(i,1);dirty=true}

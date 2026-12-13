@@ -10,7 +10,6 @@ const ROUTES={
 for(const [k,sc,po] of [['rt_op','op_room','stir'],['rt_er','er_ward','idle'],['rt_hairshow','hair_show','idle']])W3_MAP[k]={scene:sc,pose:po};
 const rtOf=t=>(S.route&&S.route[t])||{lv:0,m:0,branch:null};
 const rtSet=(t,o)=>{S.route=S.route||{};S.route[t]=Object.assign(rtOf(t),o)};
-const rtBr=t=>rtOf(t).branch||'';
 /* 승진 이야기: 성공하면 다음 단계로 */
 function RQ(title,lv,qid,qtitle,setup,opts){
   /* 직업마다 붙이는 번호: 불러오는 순서와 상관없이 같게(재능별 묶음을 나중에 불러와도) 직업 이름으로 만든다 */

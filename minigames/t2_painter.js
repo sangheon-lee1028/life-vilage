@@ -189,8 +189,6 @@ function run(root,ctx){return new Promise(resolve=>{
   function ownCell(i,delay){if(own[i])return;own[i]=1;ownCount++;revealQ.push({i,t:clock+delay})}
   function paintCell(i){const cx=i%GW,cz=Math.floor(i/GW);FC.drawImage(painting,cx*20,cz*20,20,20,cx*20,cz*20,20,20);floorTex.needsUpdate=true}
   /* 초기 안전 구역: 테두리 2칸 */
-  function initGrid(){own.fill(0);trailSet.fill(0);ownCount=0;trail=[];drawing=false;pending=null;revealQ=[];
-    FC.clearRect(0,0,PW,PH2);FC.drawImage(floorTex.userData.base||floorTex.userData.c,0,0);}
   /* 바닥 기본 종이를 따로 보관 */
   floorTex.userData.base=(()=>{const c=document.createElement('canvas');c.width=PW;c.height=PH2;c.getContext('2d').drawImage(floorTex.userData.c,0,0);return c})();
   function resetFloor(){FC.drawImage(floorTex.userData.base,0,0);own.fill(0);trailSet.fill(0);ownCount=0;revealQ=[];

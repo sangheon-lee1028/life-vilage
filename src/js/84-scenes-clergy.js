@@ -1,6 +1,5 @@
 /* ===== 성직 루트 장면 (27-clergy.js): 목사·승려는 차분하게, 사이비는 서늘하게 ===== */
 const ROBE={hair:'#f3c9a0',shirt:'#8a8a7a',pants:'#8a8a7a',skin:'#f3c9a0',long:false};
-const CLERIC={hair:'#2b1d14',shirt:'#1e1e24',pants:'#1e1e24',skin:'#f3c9a0',long:false};
 const WHITE={hair:'#2b1d14',shirt:'#f2f2f2',pants:'#f2f2f2',skin:'#f3c9a0',long:false};
 SC.seminary=t=>{classBg(t);R(60,12,72,34,'#6a5a46');R(64,16,64,26,'#2f4a3a');R(92,18,8,18,'#fff');R(88,24,16,5,'#fff');R(70,40,52,2,'#fff6');
   for(let i=0;i<3;i++){R(14+i*60,80,44,4,'#a8784a');R(18+i*60,84,3,12,'#7a5a3a');R(54+i*60,84,3,12,'#7a5a3a');R(22+i*60,72,18,8,'#fff');R(24+i*60,74,14,1,'#999')}

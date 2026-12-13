@@ -291,10 +291,8 @@ const inDir=()=>{let x=(keys.d-keys.a)+joy.x,z=(keys.s-keys.w)+joy.y;const L=hyp
   const liveFan=()=>(state==='play'||state==='finale')&&inFan(camLive());
   function switchCam(){const opts=[];for(let i=0;i<nCam();i++)if(i!==live)opts.push(i);live=pick(opts);camWarn=false;camT=sec===0?7:sec===1?5.6:4.6;sndCut()}
   function startCloseup(){cu={t:0,dur:3.2,done:false};closeTry++;shout('클로즈업!',1.1);say('카운트다운 끝에 K — 완벽한 미소',2.4)}
-  function wrongSong(){}
 
   /* ---- 위험물 ---- */
-  function onLift(){return lift.h>.3&&hyp(P.x,P.z)<LR+TR+.02}
   function spawnJet(){const aim=Math.random()<.45;let x,z,k=0;do{if(aim){x=P.x+rnd(-1.3,1.3);z=P.z+rnd(-1.3,1.3)}else{x=rnd(-8.4,8.4);z=rnd(-5,5)}k++}while((!aim&&hyp(x-P.x,z-P.z)<2.2||(lift.h>.3&&hyp(x,z)<LR+.8))&&k<30);x=clamp(x,-8.6,8.6);z=clamp(z,-5.2,5.2);
     const g=new THREE.Group();const warn=flat(new THREE.RingGeometry(.4,1.0,28),MA(0xff5a4a,.7),0,.1,0,g);const vent=flat(new THREE.CircleGeometry(.5,16),MA(0xffffff,.35),0,.11,0,g);const col=CY(.95,1.05,5.2,MA(0xcfe8ff,.0),0,2.6,0,g,20);g.position.set(x,0,z);scene.add(g);jets.push({x,z,t:0,g,warn,vent,col,hit:false});sndWarn()}
   function spawnProp(){const ax=Math.random()<.5;const type=Math.random()<.5?'mon':'stand';let x,z,vx=0,vz=0;const sp=sec===2?5.2:4.2;

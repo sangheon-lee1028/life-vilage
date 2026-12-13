@@ -9,15 +9,6 @@ const OP_LINES=[
  '아이는 스스로 걷고, 갈림길에서는 당신의 선택을 기다립니다.',
  '타고난 재능은 방향을 알려 줄 뿐, 길은 선택이 만듭니다.',
  '열세 살부터 서른 살까지.\n이 아이의 인생이 시작됩니다.'];
-const OP_TIPS=[
- '💡 재능은 방향을 알려 줄 뿐이에요. 학창 시절의 선택이 직업을 정해요.',
- '💡 운동을 좋아하면 몸이 좋아지고, 귀찮아하면 몸이 불어요. 스무 살에 선택이 찾아와요.',
- '💡 집안 형편에 따라 알바와 학원, 놀 시간이 달라져요.',
- '💡 동아리는 아무 곳이나 들 수 있어요. 재능과 맞으면 더 많이 배워요.',
- '💡 직업마다 루트가 있어요. 의사·간호사·미용사·교사·크리에이터·장교·NASA까지.',
- '💡 ⏸ 멈춤 단추로 쉬어 갈 수 있고, ⚡ 빠르게로 시간을 줄일 수 있어요.',
- '💡 도감에는 걸어간 길마다 채워져요. 모든 칸을 모아 보세요.',
- '💡 화면은 마우스로 끌어 돌릴 수 있고, 휠로 가까이 볼 수 있어요.'];
 function openingScreen(had){
   return new Promise(resolve=>{
     const root=document.createElement('div');root.id='opening';document.body.appendChild(root);document.body.classList.add('oping');

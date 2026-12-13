@@ -161,7 +161,6 @@ function run(root,ctx){return new Promise(resolve=>{
     if(t==='m'){for(let k=0;k<5;k++){const a=k/5*6.283,c=new THREE.Mesh(new THREE.CircleGeometry(.22,6),MB(0x7aff9a,{transparent:true,opacity:.0}));c.rotation.x=-Math.PI/2}}
     return{x:s[0],z:s[1],r:s[2],t,top:TOPS[t],mesh,ring,H,ph:i*1.7+rnd()*3,sink:0}});
   /* 꽃 · 풀 · 나무 (InstancedMesh) */
-  function inst(geo,mat,n,place,cs){const im=new THREE.InstancedMesh(geo,mat,n);const d=new THREE.Object3D();for(let i=0;i<n;i++){place(d,i);d.updateMatrix();im.setMatrixAt(i,d.matrix);if(im.instanceColor!==undefined||true){}}im.instanceMatrix.needsUpdate=true;im.castShadow=!!cs;scene.add(im);return im}
   const FL=380;const flowers=new THREE.InstancedMesh(new THREE.SphereGeometry(.13,5,4),new THREE.MeshLambertMaterial({color:0xffffff}),FL);const d0=new THREE.Object3D(),cc=new THREE.Color();
   for(let i=0;i<FL;i++){const side=rnd()<.5?-1:1;let x,z,y;if(rnd()<.55){x=(rnd()-.5)*22;const b=BANKS[(rnd()*4)|0];z=b.z1+rnd()*(b.z0-b.z1);y=BH+.1}else{x=side*(11.5+rnd()*16);z=14-rnd()*78;y=hillH(x)+.1}
     d0.position.set(x,y,z);d0.scale.setScalar(.7+rnd()*.8);d0.updateMatrix();flowers.setMatrixAt(i,d0.matrix);cc.setHex(flowerCols[(rnd()*5)|0]);flowers.setColorAt(i,cc)}

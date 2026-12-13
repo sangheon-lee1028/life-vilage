@@ -9,41 +9,7 @@ Object.assign(NARR,{religion:n=>`${ga(n)} 마음을 가라앉히려 조용한 �
 KEY.unshift(['religion',/교회|예배|절에|사찰|불교|성당|미사|천주교|기도|템플\s*스테이|종교|연등|성탄|부활절|법회/]);
 
 const FAITH={christian:{n:'개신교',place:'교회',ico:'⛪',rite:'세례'},buddhist:{n:'불교',place:'절',ico:'🛕',rite:'수계'},catholic:{n:'천주교',place:'성당',ico:'⛪',rite:'영세'}};
-const faithOf=s=>s.faith&&FAITH[s.faith];
-function faithVisit(id){
-  return s=>{
-    s.rel=s.rel||{};s.rel[id]=(s.rel[id]||0)+1;
-    const best=Object.keys(s.rel).sort((a,b)=>s.rel[b]-s.rel[a])[0];
-    if(s.rel[best]>=2&&s.faith!==best){s.faith=best;s.hist.push(`${s.year} ${FAITH[best].n}와(과) 가까워졌다`)}
-    if(s.rel[id]===4&&!s.faithDone){s.faithDone=1;const F=FAITH[id];s.hist.push(`${s.year} ${F.rite}를 받았다`);
-      addLog(`🕊️ 오랜 발걸음 끝에 ${F.rite}를 받았다. 공동체의 따뜻한 축하 속에서 마음이 한결 단단해졌다. (행복 +6, 인맥 +4, 멘탈 +4)`,'big');applyFx({happy:6,social:4,mental:4})}
-  };
-}
 /* 종교 행사는 믿는 종교와 계절에 따라 달라진다 */
-function faithEvent(){
-  const f=S.faith,se=S.season; // 0봄 1여름 2가을 3겨울
-  if(f==='christian'){
-    if(se===0)return {label:'🐣 부활절 예배',sc:'church',fx:{happy:3,mental:2,social:2},text:n=>`${ga(n)} 부활절 예배에서 삶은 달걀을 나누며 서로의 안부를 물었다.`};
-    if(se===1)return {label:'🏕️ 여름 수련회',sc:'templestay',fx:{social:4,happy:3,health:1},text:n=>`${ga(n)} 교회 청년부 여름 수련회에서 밤늦도록 찬양하고 이야기를 나눴다.`};
-    if(se===2)return {label:'🍎 추수감사 예배',sc:'church',fx:{mental:3,social:2},text:n=>`${ga(n)} 추수감사 예배에서 한 해를 돌아보며 고마운 사람들을 떠올렸다.`};
-    return {label:'🎄 성탄 예배',sc:'xmas',fx:{happy:4,social:3,mental:2},text:n=>`${ga(n)} 성탄 전야 예배에서 촛불을 들고 캐럴을 불렀다. 마음이 따뜻해졌다.`};
-  }
-  if(f==='buddhist'){
-    if(se===0)return {label:'🏮 부처님오신날 연등',sc:'lantern',fx:{happy:4,mental:3,social:2},text:n=>`${ga(n)} 부처님오신날에 연등을 달고 소원을 적었다. 거리마다 불빛이 번졌다.`};
-    if(se===1)return {label:'🍃 템플스테이',sc:'templestay',fx:{mental:5,health:1},text:n=>`${ga(n)} 템플스테이에서 새벽 예불에 참여하고 차를 마시며 고요한 시간을 보냈다.`};
-    if(se===2)return {label:'🍂 사찰 음악회',sc:'temple',fx:{mental:3,happy:3},text:n=>`${ga(n)} 단풍 든 사찰의 가을 음악회에서 풍경 소리를 들으며 마음을 쉬었다.`};
-    return {label:'🥣 동지 팥죽 나눔',sc:'temple',fx:{social:3,happy:3,mental:2},text:n=>`${ga(n)} 동지에 절에서 팥죽을 나누며 이웃들과 따뜻한 겨울을 맞았다.`};
-  }
-  if(f==='catholic'){
-    if(se===0)return {label:'🕯️ 부활 성야 미사',sc:'cathedral',fx:{mental:4,happy:2},text:n=>`${ga(n)} 부활 성야 미사에서 어둠 속의 촛불이 하나둘 번지는 모습을 보았다.`};
-    if(se===1)return {label:'🌹 청년 모임·피정',sc:'templestay',fx:{social:3,mental:3},text:n=>`${ga(n)} 성당 청년 모임의 피정에서 조용히 자신을 돌아보는 시간을 가졌다.`};
-    if(se===2)return {label:'🍁 위령 성월 기도',sc:'cathedral',fx:{mental:4},text:n=>`${ga(n)} 가을 위령 성월에 먼저 떠난 사람들을 떠올리며 기도했다.`};
-    return {label:'🎄 성탄 미사',sc:'xmas',fx:{happy:4,social:2,mental:3},text:n=>`${ga(n)} 성탄 미사에서 성가대의 합창을 들으며 한 해를 마무리했다.`};
-  }
-  /* 종교가 아직 없을 때: 곁에서 구경하기 */
-  const t=[{label:'🏮 연등 구경',sc:'lantern',fx:{happy:3,mental:2},text:n=>`${ga(n)} 연등 행렬을 구경하며 거리의 불빛에 빠져들었다.`},{label:'🎄 성탄 분위기 즐기기',sc:'xmas',fx:{happy:4,social:2},text:n=>`${ga(n)} 성탄절 분위기로 가득한 거리와 예배당의 캐럴을 구경했다.`}];
-  return se===3?t[1]:se===0?t[0]:{label:'🙏 종교 행사 구경',sc:'temple',fx:{mental:2,happy:2},text:n=>`${ga(n)} 이웃 종교 행사를 구경하며 다양한 믿음의 모습을 마음에 담았다.`};
-}
 
 /* ---------- 이어지는 이벤트 ---------- */
 const fa=s=>s.faith&&civ(s);

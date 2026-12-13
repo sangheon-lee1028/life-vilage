@@ -100,9 +100,3 @@ APPLY.mt_breakup={
  stay:()=>{applyFx({mental:1});playD('sunsetwalk');return '🚪 하고 싶은 말을 삼켰다. 오늘은 그냥 손을 잡고 걸었다. (멘탈 +1)'}
 };
 /* ---------- 자퇴 ---------- */
-function dropoutNow(){
-  const was=S.stage,n=S.name;
-  S.stage=was==='middle'?'dropM':was==='high'?'dropH':'gap';S.stageT=0;S.prog=0;S.tier=null;
-  S.hist.push(`${S.year} ${was==='middle'?'중학교':was==='high'?'고등학교':'대학'} 자퇴`);
-  applyFx({happy:5,mental:5,social:-5,grade:-8});
-}

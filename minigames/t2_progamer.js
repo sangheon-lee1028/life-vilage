@@ -187,7 +187,6 @@ function run(root,ctx){return new Promise(resolve=>{
   const ampRing=new THREE.Mesh(new THREE.RingGeometry(1.5,1.7,32),MA(0x2ab8ff,.9));ampRing.rotation.x=-Math.PI/2;ampRing.position.y=.11;ampRing.visible=false;scene.add(ampRing);
   /* 적 3인 */
   function hpBar(g,y){const bg=new THREE.Mesh(new THREE.PlaneGeometry(1.8,.2),MB(0x220a0a));const fg=new THREE.Mesh(new THREE.PlaneGeometry(1.8,.2),MB(0xff4a4a));const grp=new THREE.Group();grp.add(bg);fg.position.z=.01;grp.add(fg);grp.position.y=y;g.add(grp);return{grp,fg}}
-  function markIcons(g,y){const mk=canvasTex(128,64,(c,w,h)=>{});return null}
   function mkTank(){const g=new THREE.Group();CY(.5,.8,1.4,M(0x4a5a7a),0,.7,0,g,10);BX(1.3,1.1,.8,M(0x6a7aa0),0,1.7,0,g);SP(.38,M(0xe0b090),0,2.55,0,g);CY(.42,.42,.35,M(0x8a9ab8),0,2.7,0,g,10);BX(.5,1.4,.15,M(0x9aa8c8),-.95,1.6,.3,g);BX(.3,.3,1.4,M(0x7a5a3a),.95,1.5,.4,g);g.scale.setScalar(1.15);return g}
   function mkAssassin(){const g=new THREE.Group();CY(.28,.5,1.1,M(0x2a1a3a),0,.55,0,g,8);BX(.7,.9,.4,M(0x3a2450),0,1.4,0,g);SP(.3,M(0xe0b090),0,2.15,0,g);CY(.34,.34,.18,M(0x15101e),0,2.35,0,g,8);BX(.08,.9,.08,MB(0xff4a6a),-.5,1.3,.4,g);BX(.08,.9,.08,MB(0xff4a6a),.5,1.3,.4,g);return g}
   function mkMage(){const g=new THREE.Group();CY(.2,.7,1.5,M(0x6a2aa8),0,.75,0,g,10);BX(.6,.8,.4,M(0x8a3ad8),0,1.7,0,g);SP(.3,M(0xe0b090),0,2.3,0,g);CY(.05,.5,.9,M(0x4a1a78),0,2.9,0,g,8);CY(.5,.5,.06,M(0x4a1a78),0,2.45,0,g,10);BX(.07,1.8,.07,M(0x7a5a2a),.55,1.3,.2,g);SP(.18,MB(0xff7ad8),.55,2.3,.2,g);return g}

@@ -20,7 +20,6 @@ const CULT_STORY=[
 function newMember(){const s=pick(CULT_STORY),taken=((S&&S.lead&&S.lead.mem)||[]).map(m=>m.n),free=CULT_NAMES.filter(x=>!taken.includes(x)),n=pick(free.length?free:CULT_NAMES);return {n,job:s.job,story:s.story,need:s.need,money:s.money,secret:s.secret,trust:30,dep:0,known:false,ruined:false}}
 const mname=m=>`${m.n}(${m.job})`;
 function leadInit(){const ld=S.lead;if(!ld)return null;ld.mem=ld.mem||[];if(ld.rep===undefined)ld.rep=0;if(ld.charm===undefined)ld.charm=10;return ld}
-function leadWin(){return S.lead&&!['army','prison'].includes(S.stage)}
 const playL=sc=>{V.act=sc;V.start=performance.now();V.until=V.start+SCENE_MS};
 const clampv=(v,a,b)=>Math.max(a,Math.min(b,v));
 function addMembers(k){const ld=leadInit(),out=[];for(let i=0;i<k;i++){const m=newMember();ld.mem.push(m);out.push(m)}ld.followers+=k;if(ld.mem.length>12)ld.mem=ld.mem.slice(-12);return out}

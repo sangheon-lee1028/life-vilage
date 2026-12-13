@@ -54,10 +54,6 @@ function calendarMoment(a,L){
   if(mn===9&&f.ch!==y&&['middle','high','univ'].includes(st)&&!f['ch'+st]&&!overseasNow(a)){f.ch=y;f['ch'+st]=1;return open('cl_chuseok','🌕 추석이 돌아왔다. (친척들을 만나는 날)')}   /* 친척 모임은 중학교·고등학교·대학교 때 한 번씩, 인생에 세 번만 */
 }
 /* ---- 🪪 운전면허 · 🚗 자동차 ---- */
-function carLicense(p,cost,intro){
-  applyFx({money:-cost});S.licT=4;
-  if(Math.random()<p+(hasT('careful')?.05:0)){S.license=true;applyFx({happy:5,mental:2});S.hist.push(`${S.year} 운전면허 취득`);return `${intro} 시험 당일, 합격 문자를 받았다! 면허증을 지갑에 넣고 괜히 몇 번을 꺼내 봤다. (행복 +5, 멘탈 +2, -${cost}만원)`}
-  applyFx({mental:-2});return `${intro} 하지만 아쉽게 불합격. 다시 도전해야 한다. (멘탈 -2, -${cost}만원)`}
 CH.cl_fender={title:'💥 접촉사고',text:()=>'신호 대기 중 뒤에서 쿵 하는 소리가 났다. 내려서 보니 범퍼가 살짝 찌그러졌다. 어떻게 할까?',opts:[
  {id:'ins',label:'🧾 보험사에 접수한다',desc:'-20만원 · 가장 정석이에요'},
  {id:'settle',label:'🤝 현장에서 합의한다',desc:'-60만원 · 빨리 끝나요'},
