@@ -61,6 +61,8 @@ TAIL = r"""
     /* 화면 그리기를 멈춘다: 소프트웨어 GL 로 계속 그리면 장면 4천여 개를 올리다 제한 시간을 넘긴다. 장면을 놓고 움직이는 코드(sync·tick)는 그대로 돈다.
      * 다음 단계(인생 돌리기)는 게임이 함수를 직접 불러서 돌리므로 그리기가 없어도 된다 */
     window.requestAnimationFrame=()=>0;
+    /* 첫 화면의 움직이는 표지가 켜져 있으면 게임의 장면 요청을 받지 않으므로 먼저 끈다 */
+    W3D.coverStop&&W3D.coverStop();
     const idle=async()=>{await wait(0);for(let i=0;i<100&&W3D.busy();i++)await wait(50);if(W3D.busy())P.add('장면 전환이 5초 넘게 끝나지 않음')};
     await idle();
     for(const k of names){

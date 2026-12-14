@@ -7,19 +7,19 @@
   const SUITC=[0x2a2a3a,0x3a3a5a,0x5a2a2a,0x2a4a4a,0x6a5a3a,0x4a3a5a];
   const TH={
     soccer:{key:'sport_legend_soccer',name:'축구',main:'#0a3a1a',acc:'#2aa84a',jersey:0xd8283a,num:'10',head:'월드컵 득점왕, 축구의 전설로 남다',
-      lines:['"우승 트로피는 저 혼자 든 게 아닙니다"','"다시 태어나도 축구화를 신겠습니다"','"관중석의 함성이 제 심장이었어요"'],
+      lines:['함께 든 우승컵','다시 태어나도 축구','함성이 내 심장'],
       draw:(c,x,y,r)=>{c.fillStyle='#f4f4f6';c.beginPath();c.arc(x,y,r,0,PI*2);c.fill();c.fillStyle='#1a1a1a';c.beginPath();c.arc(x,y,r*.4,0,PI*2);c.fill()},
       prop:(k,T)=>{const b=k.M(new THREE.SphereGeometry(.3,14,10),0xf4f4f6,-2.4,1.5,-4.4);const tr=grp(k,2.6,.95,-4.4),tb=Bx(tr);tb(.5,.1,.5,0x8a6a1a,0,0,0);tb(.14,.4,.14,0xe8c25a,0,.25,0);const cup=new THREE.Mesh(new THREE.CylinderGeometry(.3,.12,.5,12),new THREE.MeshLambertMaterial({color:0xe8c25a,emissive:0x4a3a08}));cup.position.y=.7;tr.add(cup);T.push((t)=>{b.position.y=1.45+Math.abs(Math.sin(t*2.4))*.25;cup.rotation.y=t})}},
     baseball:{key:'sport_legend_baseball',name:'야구',main:'#0a1a3a',acc:'#e8403a',jersey:0xf4f4f6,num:'21',head:'메이저리그 명예의 전당 헌액, 야구의 전설',
-      lines:['"마지막 공까지 마운드가 제 집이었어요"','"홈런보다 값진 건 동료의 박수였습니다"','"유니폼은 벗어도 야구는 못 벗겠네요"'],
+      lines:['마운드가 내 집','동료의 박수 최고','야구는 못 놓죠'],
       draw:(c,x,y,r)=>{c.fillStyle='#f4f4f6';c.beginPath();c.arc(x,y,r,0,PI*2);c.fill();c.strokeStyle='#c82a2a';c.lineWidth=2;c.beginPath();c.arc(x-r*.9,y,r*.8,-.9,.9);c.stroke();c.beginPath();c.arc(x+r*.9,y,r*.8,PI-.9,PI+.9);c.stroke()},
       prop:(k,T)=>{const g=k.M(new THREE.SphereGeometry(.2,12,10),0xf4f4f6,-2.4,1.4,-4.4);const bt=k.B(.14,1.5,.14,0xc89a5a,2.8,1.2,-4.4);bt.rotation.z=.25;const gl=k.B(.6,.2,.5,0x8a4a1a,2,.95,-4.4);T.push((t)=>{g.position.y=1.35+Math.abs(Math.sin(t*2.2))*.3})}},
     basketball:{key:'sport_legend_basketball',name:'농구',main:'#3a1a0a',acc:'#e8761a',jersey:0xf4c02a,num:'23',head:'NBA 레전드, 영구결번으로 코트를 떠나다',
-      lines:['"마지막 버저비터는 아직도 꿈에 나와요"','"코트가 좁아 보인 적은 없었습니다"','"제 번호가 천장에 걸리다니 믿기지 않네요"'],
+      lines:['아직도 꿈에 나와요','코트는 늘 넓었죠','영구결번이라니…'],
       draw:(c,x,y,r)=>{c.fillStyle='#e8761a';c.beginPath();c.arc(x,y,r,0,PI*2);c.fill();c.strokeStyle='#2a1a0a';c.lineWidth=2;c.beginPath();c.moveTo(x-r,y);c.lineTo(x+r,y);c.moveTo(x,y-r);c.lineTo(x,y+r);c.stroke()},
       prop:(k,T)=>{const b=k.M(new THREE.SphereGeometry(.3,14,10),0xe8761a,-2.4,1.6,-4.4);const ring=new THREE.Mesh(new THREE.TorusGeometry(.4,.04,6,18),new THREE.MeshBasicMaterial({color:0xff5a1a}));ring.rotation.x=PI/2;ring.position.set(2.7,2.4,-4.4);k.root.add(ring);k.B(.05,1.5,.05,0x8a8a94,2.7,1.6,-4.6,{ns:true});T.push((t)=>{b.position.y=1.6+Math.sin(t*2.4)*.35;b.rotation.y=t*5})}},
     swim:{key:'sport_legend_swim',name:'수영',main:'#06306a',acc:'#3ad8ff',jersey:0x1a3a8a,num:'1',head:'올림픽 금메달 6관왕, 수영의 전설',
-      lines:['"물속에서만큼은 세상이 조용했어요"','"금메달보다 새벽 5시의 훈련이 소중해요"','"이제는 후배들의 레인을 열어 주고 싶어요"'],
+      lines:['물속은 고요했죠','새벽 훈련이 보물','이젠 후배 차례'],
       draw:(c,x,y,r)=>{c.strokeStyle='#cfeaff';c.lineWidth=3;c.beginPath();for(let i=-2;i<=2;i++)c.arc(x+i*r*.7,y,r*.5,0,PI);c.stroke()},
       prop:(k,T)=>{const med=[];for(let i=0;i<3;i++){const m=k.M(new THREE.CylinderGeometry(.24,.24,.04,18),0xffd23f,-3+i*.7,1.05,-4.4,0x6a5000);m.rotation.x=PI/2;med.push(m)}k.B(.2,.6,.2,0x3a9ae8,2.8,1.2,-4.4);T.push((t)=>med.forEach((m,i)=>{m.rotation.z=t*2+i;m.position.y=1.05+Math.abs(Math.sin(t*3+i))*.06}))}}
   };
@@ -56,7 +56,7 @@
     const onair=k.sign('ON AIR · LIVE',-12.6,9,zb+.5,5,.9,'#fff','#c8281a',34);
     /* 속보 자막(3종 + 인용 한 마디) */
     const ticker=k.sign('속보  전설의 선수, 마지막 기자회견 생중계',0,9.2,zb+.5,15,1,'#fff','#c8281a',34);
-    const quotes=th.lines.map(t=>k.sign(t,0,1.7,5.2,16,1,'#fff','#14102a',34));quotes.forEach(q=>{q.position.set(0,4.3,-1.6);q.scale.setScalar(.72);q.visible=false});
+    const quotes=th.lines.map(t=>balloon(t,k.root,0,2.7,-6.8,{s:1.7}));quotes.forEach(q=>q.visible=false);
     /* 양옆 방청객: 선 자세로 빽빽 */
     for(const s of[-1,1])for(let r=0;r<5;r++)for(let i=0;i<3;i++)addNpc(k.o,s*(13.2+i*1.1+(r%2)*.4),2+r*1.6,s*PI*.5+PI*.5*0+(s<0?-PI*.5:PI*.5)*0,{pose:(r+i)%3===0?'cheers':'idle',y:r*.3,age:20+((r*5+i*3)%30),male:(r+i)%2===0,outfit:GKOUT(th.jersey,0x2a3a5a,{jacket:null})});
     /* 사람들이 든 팻말 */

@@ -76,7 +76,7 @@
     B(2,.08,.8,0xe8e8ec,3.4,.8,1.6);for(const [dx,dz] of[[-.9,-.3],[.9,-.3],[-.9,.3],[.9,.3]])B(.05,.78,.05,0x6a6a72,3.4+dx,.39,1.6+dz,{ns:true});
     CYL(k,.12,.12,.4,0x2a4a8a,2.8,1.04,1.5);const steam=[];for(let i=0;i<5;i++)steam.push(G(k,.06,.06,.06,0xffffff,3.2+(i%3)*.2,1,1.7));for(let i=0;i<8;i++)CYL(k,.05,.04,.1,0xfafaf4,3.2+(i%4)*.18,.89,1.4+Math.floor(i/4)*.3,0);
     for(let i=0;i<6;i++)SPH(k,.07,0xfafaf4,3.8+(i%3)*.16,.9,1.8+Math.floor(i/3)*.14);
-    k.sign('따뜻한 차 한 잔 하고 들어가렴',3.4,1.4,2.02,2,.3,'#5a3a22','#fff4e0',16);
+    k.npc(3.4,.9,0,'wave',false,44,GKOUT(0xf4f4f6,0x3a4a6a,{jacket:0xc86a5a}));balloon('차 한 잔 하렴',k.root,3.4,2,.9,{who:k.o});
     /* 교문으로 들어가는 수험생들 · 안아 주는 부모 · 경찰 오토바이 */
     for(let i=0;i<8;i++)k.walk([[6+i*.2,6],[1,1],[0,-4.4],[0,-9]],1,i*1.6,i%2===0,18,GKOUT([0x2a2a3a,0x6a4a3a,0x3a4a6a,0xe8e0d0][i%4],0x2a2a32,{jacket:[0x2a2a3a,0x6a4a3a,0x3a4a6a,0xe8e0d0][i%4]}));
     k.npc(7,3.4,PI*1.2,'idle',false,48,GKOUT(0xc8a8a8,0x3a3a42,{jacket:0x8a6a5a}));stu(k,6.6,3.1,0,'idle',0,GKOUT(0x2a2a3a,0x2a2a32,{jacket:0x2a2a3a}));

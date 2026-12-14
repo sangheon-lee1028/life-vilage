@@ -127,6 +127,7 @@ const tCast=(ms,x,y,z,dir,far)=>{tRay.set(new THREE.Vector3(x,y,z),dir);tRay.far
 function tBuried(ms,x,y,z,s){for(const h of[.55,.9,1.25]){let n=0;const cy=y+h*s;for(let i=0;i<8;i++){const a=i*Math.PI/4;if(tCast(ms,x,cy,z,new THREE.Vector3(Math.cos(a),0,Math.sin(a)),.17*s))n++}
   if(tCast(ms,x,cy+.22,z,DOWN,.44))n+=2;if(n>=3)return true}return false}
 const tSeat=(ms,x,z,hip)=>[[0,0],[.18,0],[-.18,0],[0,.18],[0,-.18]].some(([dx,dz])=>tCast(ms,x+dx,hip+.12,z+dz,DOWN,.5));
+function tSeatTop(ms,x,z,hip){let top=null;for(const [dx,dz] of[[0,0],[.15,0],[-.15,0],[0,.15],[0,-.15]]){tRay.set(new THREE.Vector3(x+dx,hip+.24,z+dz),DOWN);tRay.far=.68;const h=tRay.intersectObjects(ms,false)[0];if(h&&(top==null||h.point.y>top))top=h.point.y}return top}
 function tStool(h){const g=new THREE.Group();box(.5,.09,.5,0x8a6a4a,0,h-.05,0,g);for(const [a,b] of[[-1,-1],[1,-1],[-1,1],[1,1]])box(.07,Math.max(.05,h-.09),.07,0x5a4030,a*.19,(h-.09)/2,b*.19,g);return g}
 function tFree(ms,others,x,y,z,s){return !others.some(q=>Math.hypot(q.x-x,q.z-z)<.55&&Math.abs(q.y-y)<.9)&&!tBuried(ms,x,y,z,s)&&!tBuried(ms,x,y,z,s*.93)}
 function tNudge(ms,others,x,y,z,s){for(const r of[.35,.55,.75,1,1.3])for(let i=0;i<8;i++){const a=i*Math.PI/4,nx=x+Math.cos(a)*r,nz=z+Math.sin(a)*r;if(tFree(ms,others,nx,y,nz,s))return[nx,nz]}return null}
@@ -137,6 +138,7 @@ function tidyScene(o){
     if(sp.sit){const st=sp.sit;if(!tSeat(ms,cx+st.x,st.z,.54)&&tBuried(ms,cx+st.x,0,st.z,.95)){const q=tNudge(ms,[],cx+st.x,0,st.z,.95);if(q){st.x=q[0]-cx;st.z=q[1]}}placed.push({x:cx+st.x,y:0,z:st.z})}
     for(const n of o.npcs||[]){const g=n.p.g,s=g.scale.x||1,pos=g.position;if(LYING[n.pose]||(pos.x===cx&&pos.z===0))continue;   // 가운데(0,0)는 장면이 매 순간 옮기는 사람
       if(SITP[n.pose]){if(s<1&&Math.abs(pos.y+.16)<.005)pos.y=.54-.7*s;   // 아이: 몸 크기에 맞춰 앉는 높이를 다시
+        if(o.snapSit){const top=tSeatTop(ms,pos.x,pos.z,pos.y+.7*s);if(top!=null&&Math.abs(pos.y+.7*s-top)>.04)pos.y=top-.7*s}   // 의자 위에 뜨지 않게 앉는 면에 붙인다
         const hip=pos.y+.7*s;if(hip>.35&&!tSeat(ms,pos.x,pos.z,hip)){
           if(placed.some(q=>Math.hypot(q.x-pos.x,q.z-pos.z)<.55)||tBuried(ms,pos.x,0,pos.z,s)){const q=tNudge(ms,placed,pos.x,0,pos.z,s);if(q){pos.x=q[0];pos.z=q[1]}}
           const st=tStool(hip-.01);st.position.set(pos.x-cx,0,pos.z);o.root.add(st)}}
@@ -216,8 +218,8 @@ function aimCamera(snap){
     else{camGoal.pos.copy(pp);camGoal.look.copy(pl);
       /* 📏 크기 맞추기: 장면마다 카메라 거리가 달라 캐릭터가 콩알만 해지는 곳이 있었다. 너무 멀면 주인공을 중심으로 당긴다
        * (주인공의 화면 위치는 그대로, 크기만 커진다). 방은 11, 넓은 야외·경기장은 16 이 가장 먼 거리. */
-      /* 화면에서의 크기 = 카메라 거리 × 기본 확대값(화면이 넓으면 1.2). '넓게 보기'(2 이상)를 켰을 때는 당기지 않는다 */
-      if(me&&viewHome.dist<2){const c=new THREE.Vector3().copy(me.g.position);c.y+=1.2;const d=pp.distanceTo(c),far=(o.big?19:13)/viewHome.dist;
+      /* 화면에서의 크기 = 카메라 거리 × 기본 확대값(화면이 넓으면 1.2). '넓게 보기'(2 이상)를 켰을 때와 전체를 보여 주는 장면(o.wide)은 당기지 않는다 */
+      if(me&&viewHome.dist<2&&!o.wide){const c=new THREE.Vector3().copy(me.g.position);c.y+=1.2;const d=pp.distanceTo(c),far=(o.big?19:13)/viewHome.dist;
         if(d>far&&d<80){const f=far/d;camGoal.pos.sub(c).multiplyScalar(f).add(c);camGoal.look.sub(c).multiplyScalar(f).add(c)}}}
   }
   if(window.__titleOrbit){const _n=performance.now(),_d=Math.min(.05,(_n-(window.__orbT||_n))/1000);window.__orbT=_n;view.yaw+=_d*.09;view.dist=1.15}else window.__orbT=0   // 타이틀 화면: 마을이 천천히 돈다
@@ -227,12 +229,13 @@ function aimCamera(snap){
 const PLACE_N=new Proxy({village:'마을',home:'집',school:'학교',pcbang:'PC방',office:'회사',campus:'대학교',barracks:'생활관',armyfield:'연병장',sport_gym:'헬스장',sport_soccer:'축구장',sport_baseball:'야구장',sport_basketball:'농구장',sport_swim:'수영장',sport_run:'강변 트랙',travel_kr:'한옥마을',travel_jp:'일본',travel_cn:'중국',travel_eu:'유럽',travel_eg:'이집트',travel_us:'미국',travel_ru:'러시아',travel_br:'브라질',travel_au:'호주'},{get:(t,k)=>t[k]||k});
 function caption(){if(hooks.onChange)hooks.onChange(S)}
 function refresh(snap){
-  showScene();applySeason();{const o=S.scene==='village'?null:sceneObj();if(o&&!o.follow)tidyScene(o.vx?o.base:o);tidyKit(o);place();meSeat(o)}aimCamera(snap);caption();
+  showScene();applySeason();{const o=S.scene==='village'?null:sceneObj();if(o&&!o.follow)tidyScene(o.vx?o.base:o);tidyKit(o);place();meSeat(o)}applyExpr();aimCamera(snap);caption();
 }
 
 
 /* ---- 장면 전환 (건너뛰기: 어두워졌다가 밝아진다) ---- */
 let ACTIVE=true,busy=false,pendingT=null,identKey='',wasActive=false;
+let LIVE=null;   // 움직이는 표지(08-live-cover.js)가 켜져 있으면 그 상태
 const fadeEl=document.createElement('div');
 fadeEl.style.cssText='position:absolute;inset:0;background:#1a1530;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:3';
 HOST.appendChild(fadeEl);
@@ -260,6 +263,7 @@ const SPACESUIT={top:0xf4f4f6,bottom:0xf4f4f6,jacket:0xf4f4f6,tie:null,skirt:fal
 const outfitOf=t=>(t.outfitKey&&t.outfitKey.slice(0,2)==='j:'&&typeof outfitByKey==='function')?outfitByKey(t.outfitKey.slice(2),t.male):(t.outfitKey&&t.outfitKey.slice(0,2)==='c:'&&typeof costumeOutfit==='function')?costumeOutfit(t.outfitKey.slice(2),t.male):t.outfitKey==='casual'&&typeof outfitByKey==='function'?outfitByKey('casual',t.male):t.outfitKey==='astro'?SPACESUIT:t.outfitKey==='dive'?DIVEOUT:t.outfitKey==='fire'?FIREGEAR:t.outfitKey==='police'?POLICEU:t.outfitKey==='swim'?swimOut(t.male):t.outfitKey==='mourn'?(t.male?MOURN_M:MOURN_F):t.outfitKey==='army'?FATIGUE:t.outfitKey==='suit'?(t.male?SUIT_M:SUIT_F):t.outfitKey==='pastor'?ROBE_DARK:t.outfitKey==='monk'?ROBE_MONK:t.outfitKey==='cult'?ROBE_WHITE:t.outfitKey==='prisoner'?PRISONER_OUT:null;
 /* 게임이 매 프레임 알려 주는 "지금 보여 줄 모습". t=null 이면 3D를 쉰다. */
 function sync(t){
+  if(LIVE&&!(t&&t._cover)){HOST.style.opacity='1';return true}   // 표지가 켜진 동안에는 게임의 요청을 받지 않는다
   S.act=t?t.act||'':'';
   if(!t){ACTIVE=false;wasActive=false;HOST.style.opacity='0';HOST.style.pointerEvents='none';return false}
   const first=!wasActive;ACTIVE=true;wasActive=true;HOST.style.opacity='1';HOST.style.pointerEvents='auto';
@@ -275,6 +279,7 @@ function sync(t){
   if(t.scene===S.scene&&t.pose!==S.pose&&!busy&&!first){S.pose=t.pose;S.label=t.label||S.label;try{refresh(true)}catch(e){}}
   else if(t.scene!==S.scene||t.pose!==S.pose)transitionTo(t.scene,t.pose,t.label,first);
   else if(t.label&&t.label!==S.label){S.label=t.label}
+  applyExpr();   // 같은 장면에서 하는 일만 바뀌어도 표정이 따라간다
   return true;
 }
 
@@ -395,7 +400,7 @@ function pbPeople(curO){
   return l}
 function frame(now){
   requestAnimationFrame(frame);
-  const busy=S.scene==='village'||['walk','run','swim'].includes(S.pose)||window.__titleOrbit;
+  const busy=S.scene==='village'||['walk','run','swim'].includes(S.pose)||window.__titleOrbit;   /* 표지(LIVE)는 느린 움직임이라 30장으로 충분하다 */
   if(!busy&&now-lastDraw<1000/FPS_CALM-2)return;
   if(lastDraw)qualityWatch(now-lastDraw,now);lastDraw=now;
   const dt=Math.min(.05,(now-last)/1000);last=now;
@@ -458,7 +463,9 @@ function frame(now){
    else ar.visible=false}
   if(S.scene!=='village'&&curO&&curO.root){try{batchTick(curO.root);if(curO.vx&&curO.base.root)batchTick(curO.base.root)}catch(e){window.__noBatch=1;console.warn('소품 합치기 오류',e)}}
   try{pbTick(pbPeople(curO))}catch(e){window.__noBatch=1;console.warn('사람 조각 합치기 오류',e)}
+  if(LIVE&&LIVE.tick)LIVE.tick(now);
   renderer.render(scene,camera);
+  if(LIVE&&LIVE.after)LIVE.after();
 }
 
 rebuildMe();rebuildNpcs();refresh(true);

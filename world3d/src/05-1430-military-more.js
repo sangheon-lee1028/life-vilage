@@ -23,12 +23,12 @@
     for(let i=0;i<9;i++)addNpc(k.o,0,0,0,{path:P1,follow:-(1.7+i*1.55),age:20+(i*3)%8,male:i%5!==4,outfit:FAT()});
     for(let i=0;i<10;i++)addNpc(k.o,0,0,0,{path:P2,follow:-(.3+i*1.55),age:20+(i*3)%8,male:i%6!==5,outfit:FAT(0x5a6a4a)});
     /* 구호 자막 + 먼지 */
-    const shouts=['하나 둘 셋 넷!','군인 정신! 충성!','오른발 왼발 구령 맞춰!','끝까지 간다! 파이팅!'];
-    const caps=shouts.map(t=>k.sign(t,0,9.2,-6.6,10,1.1,'#fff','#2a3a2a',38));caps.forEach(c=>c.visible=false);
+    const shouts=['하나 둘 셋 넷!','군인 정신! 충성!','발 맞춰!','파이팅!'];
+    const caps=shouts.map(t=>balloon(t,k.root,0,2,-7.4,{s:1.6,who:k.o}));caps.forEach(c=>c.visible=false);
     const dust=[];for(let i=0;i<10;i++)dust.push(G(.7,.5,.7,0xd8c898,0,.3,0,k.root));
     for(let i=0;i<6;i++)k.plant(-20+i*8,-10.2,2.4);
     k.lamp(0,10,0,0xfff8e8,.9,48);
-    k.ticks.push((T)=>{const c=Math.floor(T/2.6)%caps.length;caps.forEach((s,i)=>{s.visible=i===c;s.scale.setScalar(1+Math.sin(T*8)*.03)});if(typeof S==='undefined')return;dust.forEach((d,i)=>{const q=pathPos(P1,S.walkD-1.2-i*1.5),u=((T*1.6+i*.17)%1);d.position.set(q.x,.2+u*.9,q.z);d.scale.setScalar(.5+u*1.2);d.visible=S.pose==='run'||S.pose==='walk'})});
+    k.ticks.push((T)=>{const c=Math.floor(T/2.6)%caps.length;caps.forEach((s,i)=>{s.visible=i===c;s.scale.setScalar(1.6*(1+Math.sin(T*8)*.03))});if(typeof S==='undefined')return;dust.forEach((d,i)=>{const q=pathPos(P1,S.walkD-1.2-i*1.5),u=((T*1.6+i*.17)%1);d.position.set(q.x,.2+u*.9,q.z);d.scale.setScalar(.5+u*1.2);d.visible=S.pose==='run'||S.pose==='walk'})});
     GFIN(k);
   })();
 

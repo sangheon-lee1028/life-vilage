@@ -43,7 +43,7 @@
     const arm=JIB(k,9,-8,-2.2);CAM(k,-2,6,-PI*.9);CAM(k,10,2,-1.4);
     const sl=SLATE(k,2,1.6,3,-.6,'액션 「질주 본능」');
     k.npc(1.2,5.4,-2.6,'film',true,30,CREW(0));k.npc(5.6,5,-2,'idle',false,26,CREW(1));k.npc(-4,7,2.6,'idle',true,34,CREW(2));
-    const act=k.sign('🎬 액션!',3.4,3.6,4.6,2.4,.7,'#fff','#c8102a',44);
+    const act=balloon('액션!',k.root,5.6,2,5,{s:1.4,who:k.o});
     k.ticks.push(T=>{const q=(T*.2)%1;
       /* 차: 왼쪽에서 달려와 경사대로 날아오름 */
       const x=-22+q*44,air=x>-9&&x<6?Math.sin((x+9)/15*PI)*5:0;car.position.set(x,air+(x>-11&&x<-7?(x+11)*.3:0),-2);car.rotation.z=x>-9&&x<6?-Math.cos((x+9)/15*PI)*.35:0;car.visible=q<.95;
@@ -72,7 +72,7 @@
     CAM(k,0,3,-PI+.4);k.npc(-1,4.2,2.8,'film',true,32,CREW(0));
     const scared=[];[[5.6,4.2],[6.6,2.6],[7.2,4.6]].forEach(([x,z],i)=>scared.push({x,z,yaw:-2.2,top:[0x14141a,0x3a3a42,0x5a3a6a][i],bottom:0x2a2a32,ph:i*.4}));PEOPLE(k,scared,{anim:'wave'});
     const sl=SLATE(k,1.6,1.6,4.4,-.6,'공포 「그 집의 밤」');
-    const cap=k.sign('컷! …방금 창문에 누구 있었어요?',-1,7.4,-4,10,.9,'#ff5a5a','#05060e',38);
+    const cap=balloon('컷! 창문에 누구?!',k.root,1.4,2,0,{s:1.4,who:k.o});
     /* 번개 */
     const flash=new THREE.PointLight(0xc8d8ff,0,80);flash.position.set(0,18,-6);k.root.add(flash);const bolt=G(k,.2,10,.2,0xe8f0ff,8,14,-20);
     k.ticks.push(T=>{const q=(T*.25)%1,fl=(q>.6&&q<.64)||(q>.68&&q<.7);flash.intensity=fl?4:0;bolt.visible=fl;bolt.rotation.z=Math.sin(T*9)*.2;

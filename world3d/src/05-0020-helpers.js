@@ -15,7 +15,12 @@ const W3POSOF={};
 const WALKERS2=[];      // 장면 안에서 걸어 다니는 배경 인물 {p,o,path,d,sp,lane}
 let NEXT_CX=600;
 function newRoot(){const cx=NEXT_CX;NEXT_CX+=100;const root=new THREE.Group();root.position.x=cx;scene.add(root);root.visible=false;return {root,cx}}
-function regScene(key,o){SCENES[key]=o;return o}
+function regScene(key,o){o.pretty=PRETTY_SCENES.has(key)||key.indexOf('cv_')===0;SCENES[key]=o;return o}
+/* ✨ 아이돌 장면과 표지 장면에는 잘생기고 예쁜 사람만 나온다: 아이돌급 얼굴 · 날씬한 몸 · 안경/점/주근깨 없음(나이 · 옷 · 머리색은 그대로) */
+const PRETTY_SCENES=new Set(['star_practice','fan_meeting','dressing_room','variety_set','backstage','idol_eval','idol_mv','idol_dome','idol_un','idol_10th','idol_dorm','idol_rooftop','idol_no1_trophy','idol_airport']);
+function prettify(s){
+  const a=l=>l[Math.floor(Math.random()*l.length)];s.grade='S';s.body='fit';
+  s.look=Object.assign({},s.look,{grade:'S',faceShape:a(['oval','oval','heart']),noseShape:a(['normal','button']),mouthShape:'smile',eyeShape:a(['big','big','round']),eyeTilt:'flat',eyeGap:'normal',browShape:a(['soft','straight','arched']),brow:'normal',ears:'normal',mole:null,glasses:false,freckles:false})}
 const Bx=(root)=>(w,h,d,c,x,y,z,opt)=>box(w,h,d,c,x,y,z,root,opt);
 const GROUND_KIND={0xa8b890:'grass',0xc9c3b4:'stone',0xbab2a2:'stone',0xe8c878:'sand',0x5a5a62:'asphalt',0xf4f8ff:'snow',0xf2d9a0:'sand',0x6ab85a:'grass',0x8a8a92:'asphalt',0x9aa88a:'grass'};
 function ground(root,w,d,c,y,kind){const k=kind||(typeof c==='number'?GROUND_KIND[c]:null);const m=new THREE.Mesh(geo(w,1,d),typeof c==='number'?(k?surf(k,c,w,d,7):mat(c)):c);m.position.set(0,(y||0)-.5,0);m.receiveShadow=true;root.add(m);return m}
@@ -51,11 +56,12 @@ function lazyPerson(spec,kid){
   const g=new THREE.Group();g.rotation.order='YXZ';const p={g,lazy:true};
   p.build=()=>{if(!p.lazy)return p;p.lazy=false;const r=buildPerson(spec);const sc=p.g.scale;if(sc.x===1&&sc.y===1&&sc.z===1)sc.copy(r.g.scale);   /* 누가 크기를 정해 두었으면(아이 등) 그 크기를 그대로 쓴다 — 예전과 같은 규칙 */
     while(r.g.children.length)p.g.add(r.g.children[0]);
-    p.body=r.body;p.legs=r.legs;p.arms=r.arms;p.head=r.head;p.male=r.male;p.age=r.age;p.mask=r.mask;if(kid)kidify(p);blobShadow(p);return p};
+    p.body=r.body;p.legs=r.legs;p.arms=r.arms;p.head=r.head;p.male=r.male;p.age=r.age;p.mask=r.mask;p.face=r.face;p.tilt=r.tilt;if(kid)kidify(p);blobShadow(p);return p};
   return p}
 function addNpc(o,x,z,yaw,opt){
   opt=opt||{};const spec={male:opt.male!==undefined?opt.male:Math.random()<.5,age:opt.age||Math.round(rand(14,26)),look:opt.look||faceTraits(),body:opt.body||(()=>{const r=Math.random();return r<.16?'fat':r<.4?'fit':'normal'})(),grade:opt.grade||(()=>{const r=Math.random();return r<.22?'A':r<.78?'B':'C'})(),skin:pick1(NPC_SKIN),hair:opt.hair!==undefined?opt.hair:pick1(NPC_HAIR),outfit:opt.outfit||{top:pick1([0xe0a050,0x6a9a6a,0x8a6ad0,0xd06a6a,0x5a8de0,0xf0a8c0]),bottom:pick1([0x3a4256,0x5a6a98,0x4a4a56]),jacket:null,tie:null,skirt:false,ribbon:null}};
   if(opt.job){spec.costume=opt.job;if(!opt.age)spec.age=Math.round(rand(24,34));spec.noProp=true;const of=opt.outfit;if(opt.tint&&of)spec.tint=of.jacket!=null?of.jacket:of.top}
+  if(o.pretty)prettify(spec);
   const p=lazyPerson(spec,!!(opt.scale&&opt.scale<.7));
   if(opt.scale)p.g.scale.setScalar(opt.scale);scene.add(p.g);p.g.visible=false;
   if(opt.path){WALKERS2.push({p,o,path:opt.path,d:opt.d||rand(0,40),sp:opt.sp||1.6,lane:opt.lane||0,swim:!!opt.swim,y:opt.y,fr:opt.follow})}

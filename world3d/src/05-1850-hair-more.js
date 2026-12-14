@@ -52,7 +52,7 @@
     B(.8,.05,.5,0x8a6a4a,-3,.42,1.6);for(let i=0;i<3;i++)CYL(k,.05,.04,.1,0xfafaf4,-3.3+i*.3,.5,1.6,0);
     B(1.6,1,.1,0x14141a,4.4,2.6,zb+.1);const tv=canvasPlane(1.5,.9,150,90,(c,w,h)=>{c.fillStyle='#6a8ab8';c.fillRect(0,0,w,h);c.fillStyle='#ffdcc0';c.beginPath();c.arc(60,46,16,0,PI*2);c.fill();c.fillStyle='#3a2a2a';c.fillRect(46,24,28,10);c.fillStyle='#fff';c.font="bold 12px 'Malgun Gothic'";c.fillText('주말 드라마',80,80)},k.root,4.4,2.6,zb+.16);
     /* 말풍선 (웃음) · 간판 · 달력 */
-    const bubbles=[];for(let i=0;i<3;i++){canvasPlane(.7,.4,70,40,(c,w,h)=>{c.fillStyle='#fff';c.beginPath();c.ellipse(35,18,32,16,0,0,PI*2);c.fill();c.fillStyle='#e8603a';c.font="bold 16px 'Malgun Gothic'";c.textAlign='center';c.fillText(['호호호','그랬대~','아이고'][i],35,24)},k.root,-4.4+i*2.4,2.6,-1.4);bubbles.push(k.root.children[k.root.children.length-1])}
+    k.o.snapSit=1;const bubbles=['호호호~','어머, 그랬대?','아이고, 세상에'].map((t,i)=>balloon(t,k.root,-4.4+i*2.4,1.9,-1.6,{tail:1-i,who:k.o}));
     k.sign('행복미용실 · 매주 화요일 어르신 파마 할인',-1,3.2,zb+.08,5.4,.34,'#c84a6a','#fff4f0',20);
     k.ticks.push(T=>{hoods.forEach((h,i)=>h.visible=Math.sin(T*2+i)>-.3);bubbles.forEach((b,i)=>{const on=Math.sin(T*.9+i*2.1)>.2;b.visible=on;b.position.y=2.6+(on?Math.sin(T*3)*.03:0)})});GFIN(k)});
 

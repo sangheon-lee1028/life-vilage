@@ -52,7 +52,7 @@
     const bear=grp(k,rx-.7,1.15,L.AL+.1);const bb=Bx(bear);bb(.3,.3,.26,0x8a5a2a,0,0,0,{ns:true});bb(.22,.22,.2,0x8a5a2a,0,.28,0,{ns:true});bb(.08,.08,.08,0x8a5a2a,-.1,.42,0,{ns:true});bb(.08,.08,.08,0x8a5a2a,.1,.42,0,{ns:true});
     const tears=[];for(let i=0;i<8;i++)tears.push(G(.05,.1,.05,0x6ac8ff,rx-.15,.9,L.AL+(i%2?.12:-.12),k.root));
     const hearts=[];for(let i=0;i<8;i++)hearts.push(G(.14,.14,.04,0xff6a9a,rx-.15,1,L.AL,k.root));
-    const bub=k.sign('엉엉... ㅠㅠ',rx-.15,1.95,L.AL-.1,1.5,.5,'#fff','#3a5a9a',22,PI/2*.2),bub2=k.sign('헤헤 ♡',rx-.15,1.95,L.AL-.1,1.5,.5,'#fff','#e8608a',22,PI/2*.2);
+    const bub=balloon('엉엉… ㅠㅠ',k.root,rx-.15,1.6,L.AL-.1,{color:'#3a5a9a',who:k.o}),bub2=balloon('헤헤 ♡',k.root,rx-.15,1.6,L.AL-.1,{color:'#d8407a',who:k.o});
     k.sign('좌석벨트',L.x0+8,L.H-.5,zb+.2,1.4,.3,'#ffd23f','#1a2a4a',16);const call=G(.16,.1,.1,0x3aaaff,rx+.1,L.big?3.2:2.45,mz,k.root);
     k.ticks.push((T)=>{const calm=(T%16)>9.5;tears.forEach((t,i)=>{t.visible=!calm;const u=((T*1.3+i*.17)%1);t.position.y=1.2-u*.8});hearts.forEach((h,i)=>{h.visible=calm;const u=((T*.7+i*.13)%1);h.position.set(rx-.15+Math.sin(i*3+T*2)*.4,1.2+u*1.2,L.AL+Math.cos(i*2)*.3);h.scale.setScalar(1-u*.5)});bub.visible=!calm;bub2.visible=calm;bear.position.y=1.15+Math.sin(T*3)*.06;bear.rotation.z=Math.sin(T*3)*.25;call.visible=Math.sin(T*3)>0;wing.visible=Math.sin(T*4)>0});
     GFIN(k);
@@ -70,10 +70,10 @@
     for(const [dx,dz,a] of[[1.4,.7,PI*1.2],[-1.6,.6,PI*.8],[1.0,-1.0,PI*.4],[-1.4,-1.0,-PI*.3]])k.npc(xe+dx,A+dz,a,'idle',dx<0,30+Math.abs(dx*7|0)%20,PAX(PAL[Math.abs(dx*5|0)%8],dx>0));
     B(.9,.5,.4,0x1a8a3a,xe-.5,.25,A+1.0);glow(.5,.18,.04,0xffffff,xe-.5,.35,A+1.2,k.root);glow(.18,.4,.04,0xff2a2a,xe-.5,.35,A+1.22,k.root);
     cyl(k,.12,.12,.9,0x3aaa6a,xe+1.4,.45,A+1.0);
-    const pa=k.sign('기내 의료인을 찾습니다',xe,L.H-.1,A,5,.5,'#fff','#c8281a',24,0);pa.rotation.x=-PI/2.6;pa.position.y=L.H-.2;
+    const pa=balloon('의사 계세요?!',k.root,xe+.6,2,A-.8,{color:'#a81a1a',s:L.big?1.3:1,who:k.o});
     const reds=[];for(let i=0;i<6;i++)reds.push(G(.3,.08,.3,0xff2a2a,L.x0+i*(L.W-3)/5,L.H-.2,A,k.root));
     const cl=k.lamp(xe,L.H-.6,A,0xff4a3a,.2,14);
-    k.ticks.push((T)=>{const on=Math.sin(T*6)>0;pa.visible=on||Math.sin(T*6)>-.5;reds.forEach((r,i)=>r.visible=Math.sin(T*6+i*.5)>0);cl.intensity=on?1.2:.1});
+    k.ticks.push((T)=>{const on=Math.sin(T*6)>0;reds.forEach((r,i)=>r.visible=Math.sin(T*6+i*.5)>0);cl.intensity=on?1.2:.1});
     GFIN(k);
   }
 

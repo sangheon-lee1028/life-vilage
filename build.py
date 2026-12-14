@@ -8,7 +8,7 @@
    src/style.css + src3d/style.css · src3d/body.html · src/js/*.js + src3d/js/*.js + world3d/src(3D)
    → village.html (로컬), publish-village.html (Artifact 게시용, doctype/html/head/body 래퍼 없음)
 """
-import glob, os, sys
+import glob, os, sys, base64
 ROOT = os.path.dirname(os.path.abspath(__file__))
 rd = lambda p: open(os.path.join(ROOT, p), encoding='utf-8').read()
 PROF = bool(os.environ.get('PROF'))
@@ -363,6 +363,11 @@ def assemble(title, css_files, body_file, js_dirs, outs):
             core_of = {os.path.normcase(os.path.join(ROOT, k)): v['core'] for k, v in picks.items()}
     src_of = lambda f: core_of.get(os.path.normcase(f)) if os.path.normcase(f) in core_of else open(f, encoding='utf-8').read()
     js = ("window.__PT=[['start',performance.now()]];\n" if PROF else '') + 'var __FILEPOS=0;\n' + route_head + ''.join(mark(os.path.basename(f)) + '__FILEPOS=%d;\n' % fpos[os.path.normcase(f)] + src_of(f) for f in files) + w3d_js(title == '인생 마을') + mark('end')
+    # 게임 표지: 표지/ 의 그림 이름만 넣는다. 첫 화면은 그 가운데 하나를 3D 로 움직여 보여 준다(src/js/71-opening.js).
+    # 그림 자체(3.3MB)는 페이지에 넣지 않는다 — 표지/*.jpg 는 눈으로 확인하는 용도로만 남긴다.
+    if title == '인생 마을':
+        names = [os.path.splitext(os.path.basename(f))[0] for f in sorted(glob.glob(os.path.join(ROOT, '표지', '*.jpg')))]   # 표지별 제목 색(style.css)
+        js = 'const __COVER_NAMES=%s;\n' % json.dumps(names) + js
     head = '<title>' + title + '</title>\n<style>\n' + css + '</style>\n'
     # ⚡ 있는 이미지 목록: 로컬(village.html)은 assets 폴더 그대로, 게시본(publish-*.html)은 assets/published.txt 에 적힌 것만
     have_local, have_pub = asset_lists() if title == '인생 마을' else (None, None)   # 신의 관전은 예전 그대로
@@ -389,8 +394,10 @@ def assemble(title, css_files, body_file, js_dirs, outs):
     BOOT_MSG = '' if title != '인생 마을' else (
         '<div id="bootMsg" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;'
         'background:#1c2038;color:#ffe08a;font:700 20px sans-serif;text-align:center">🌱 인생 마을을 짓는 중이에요…</div>\n'
-        "<script>addEventListener('DOMContentLoaded',function(){var m=document.getElementById('bootMsg');if(m)m.remove()})</script>\n")
-    BOOT_DONE = '' if title != '인생 마을' else "\n;(function(){var m=document.getElementById('bootMsg');if(m)m.remove()})();"
+        # 첫 화면(#opening)이 준비되기 전에 지우면 게임 화면이 잠깐 비친다. 표지는 움직이기 시작할 때까지 data-hold 로 붙잡는다(71-opening.js). 12초가 지나면 무조건 지운다.
+        "<script>(function(){var t0=Date.now(),id=setInterval(function(){var m=document.getElementById('bootMsg'),o=document.getElementById('opening');"
+        "if(!m||(o&&!o.dataset.hold)||Date.now()-t0>12000){clearInterval(id);if(m)m.remove()}},50)})();</script>\n")
+    BOOT_DONE = ''
     body_for = lambda have, blocks='': body.rstrip('\n') + '\n' + BOOT_MSG + '<script>\n' + BOOT_ERRS + INLINE_MOD + ('const __ASSET_HAVE=%s;\n' % json.dumps(have, ensure_ascii=False) if have is not None else '') + js.rstrip('\n') + BOOT_DONE + '\n</script>\n' + blocks
     full = ('<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width,initial-scale=1">\n'

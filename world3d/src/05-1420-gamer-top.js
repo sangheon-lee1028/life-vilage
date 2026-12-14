@@ -23,6 +23,81 @@
   const rgbTick=(arr,T)=>arr.forEach((m,i)=>m.material.color.setHSL(((T*.25)+i*.07)%1,1,.55));
   const logo=(k,x,y,z,w,h,txt,c1,c2)=>canvasPlane(w,h,Math.round(w*80),Math.round(h*80),(c,cw,ch)=>{c.fillStyle=c1||'#14141a';c.fillRect(0,0,cw,ch);c.strokeStyle=c2||'#c8102a';c.lineWidth=ch*.08;c.beginPath();c.moveTo(cw*.08,ch*.85);c.lineTo(cw*.16,ch*.15);c.lineTo(cw*.24,ch*.85);c.stroke();c.fillStyle='#fff';const fs=Math.min(ch*.55,cw*.66/(txt.length*.62));c.font=`bold ${Math.round(fs)}px sans-serif`;c.textBaseline='middle';c.fillText(txt,cw*.3,ch*.55)},k.root,x,y,z);
 
+  /* 🏆 우승컵: 받침 · 잘록한 목 · 벌어진 잔 · 손잡이 두 개 · 보석 */
+  function trophy(P){
+    const GOLD=new THREE.MeshPhongMaterial({color:0xf0b92a,emissive:0x4a3000,specular:0xfff2c0,shininess:80,side:THREE.DoubleSide}),DARK=new THREE.MeshLambertMaterial({color:0x1a1420});
+    const O=(g,m,y)=>{const o=new THREE.Mesh(g,m);o.position.y=y||0;o.castShadow=true;P.add(o);return o};
+    O(new THREE.CylinderGeometry(.62,.72,.45,24),DARK,.22);O(new THREE.CylinderGeometry(.5,.6,.14,24),GOLD,.52);
+    O(new THREE.LatheGeometry([[.42,.58],[.16,.8],[.12,1.25],[.24,1.38],[.14,1.5],[.34,1.72],[.62,2.05],[.76,2.55],[.82,3.05],[.92,3.14],[.84,3.18],[.74,3.08],[.62,2.5],[.02,2.2]].map(([x,y])=>new THREE.Vector2(x,y)),32),GOLD);
+    for(const d of[-1,1]){const h=O(new THREE.TorusGeometry(.46,.085,10,28,Math.PI*1.25),GOLD,2.5);h.position.x=d*.78;h.rotation.z=d>0?-Math.PI*.62:Math.PI*.37}
+    O(new THREE.TorusGeometry(.79,.05,8,36),GOLD,2.72).rotation.x=Math.PI/2;
+    const gem=O(new THREE.OctahedronGeometry(.19),new THREE.MeshPhongMaterial({color:0x4ac8ff,emissive:0x0a4a80,shininess:90}),2.5);gem.position.z=.8}
+
+  /* 🐉 AR 드래곤 (앞쪽이 +x). 몸은 마디를 이어 물결치고, 날개는 두 번 꺾여 펄럭이며, 가끔 불을 뿜는다. 돌려 주는 함수에 시각(T)을 넣어 움직인다 */
+  function buildDragon(P){
+    const mat=(c,e,op)=>new THREE.MeshPhongMaterial({color:c,emissive:e,specular:0x9adfff,shininess:55,transparent:op!==undefined,opacity:op===undefined?1:op,side:THREE.DoubleSide});
+    const BODY=mat(0x1a9ae0,0x083a66),BELLY=mat(0xffe39a,0x5a4210),BACK=mat(0x2a3ac8,0x0c1250),SKIN=mat(0x8a48f0,0x2e1070,.88),BONE=mat(0x3a7ae8,0x0e2a70),HORN=mat(0xfff0c0,0x6a5420),TOOTH=mat(0xffffff,0x555555);
+    const EYE=new THREE.MeshBasicMaterial({color:0xfff23a}),PUPIL=new THREE.MeshBasicMaterial({color:0x14040a}),GLOW=new THREE.MeshBasicMaterial({color:0xff8a2a});
+    const BALL=new THREE.SphereGeometry(1,20,14),CONE=new THREE.ConeGeometry(1,1,10),UP=new THREE.Vector3(0,1,0);
+    const O=(p,g,m,x,y,z,sx,sy,sz)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);if(sx!==undefined)o.scale.set(sx,sy,sz);p.add(o);return o};
+    /* a→b 로 뻗는 뼈·뿔·발톱: r1 은 a 쪽, r2 는 b 쪽 굵기 */
+    const bone=(p,a,b,r1,r2,m)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A),L=d.length();const o=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,L,8),m||BONE);o.position.copy(A).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(UP,d.normalize());p.add(o);return o};
+    /* 몸통과 꼬리 */
+    const N=56,segs=[];
+    const rad=s=>s<.34?.42+.55*Math.sin(s/.34*PI/2):.97*Math.pow(1-(s-.34)/.66,1.15)+.07;
+    for(let i=0;i<N;i++){const s=i/(N-1),r=rad(s),g=new THREE.Group();P.add(g);O(g,BALL,BODY,0,0,0,Math.max(r*1.3,.26),r,r*.92);
+      if(s<.72)O(g,BALL,BELLY,0,-r*.3,0,Math.max(r,.2),r*.78,r*.72);
+      if(i%3===1){const sp=O(g,CONE,BACK,-.1,r+r*.34,0,r*.22,r*.95,r*.09);sp.rotation.z=.55}
+      segs.push({g,s,r})}
+    const tip=new THREE.Group();P.add(tip);{const sh=new THREE.Shape();sh.moveTo(.3,0);sh.lineTo(-.5,.75);sh.quadraticCurveTo(-.55,.2,-1.5,0);sh.quadraticCurveTo(-.55,-.2,-.5,-.75);O(tip,new THREE.ShapeGeometry(sh),SKIN,0,0,0)}
+    /* 머리 */
+    const head=new THREE.Group();P.add(head);
+    O(head,BALL,BODY,.35,.12,0,.8,.62,.6);
+    bone(head,[.7,.12,0],[2.05,.02,0],.42,.22,BODY);O(head,BALL,BODY,2.05,.03,0,.3,.24,.27);
+    for(const d of[-1,1]){
+      O(head,BALL,BACK,2.18,.16,d*.14,.1,.08,.08);                                    // 콧구멍
+      O(head,BALL,BACK,.85,.52,d*.36,.42,.14,.2).rotation.z=-.22;                       // 눈두덩
+      O(head,BALL,EYE,.93,.34,d*.48,.17,.13,.09);O(head,BALL,PUPIL,.98,.34,d*.56,.035,.11,.03);
+      bone(head,[.05,.55,d*.3],[-.75,1.15,d*.55],.2,.11,HORN);bone(head,[-.75,1.15,d*.55],[-1.75,1.3,d*.68],.11,.01,HORN);
+      bone(head,[0,.2,d*.52],[-.85,.35,d*.95],.11,.01,HORN);bone(head,[.15,-.12,d*.52],[-.6,-.25,d*.98],.09,.01,HORN);
+      bone(head,[1.85,.02,d*.26],[1.5,-.3,d*.75],.05,.03,HORN);bone(head,[1.5,-.3,d*.75],[.5,-.45,d*1.05],.03,.006,HORN);   // 수염
+      for(let i=0;i<5;i++){const x=1.05+i*.22;bone(head,[x,-.16,d*(.33-i*.035)],[x+.02,-.4+(i%2)*.06,d*(.33-i*.035)],.05,.004,TOOTH)}
+    }
+    const jaw=new THREE.Group();jaw.position.set(.55,-.22,0);head.add(jaw);
+    bone(jaw,[0,-.04,0],[1.3,-.12,0],.3,.14,BODY);bone(jaw,[0,-.18,0],[1.2,-.22,0],.2,.08,BELLY);
+    for(const d of[-1,1])for(let i=0;i<4;i++){const x=.6+i*.2;bone(jaw,[x,.04,d*(.21-i*.025)],[x,.27,d*(.21-i*.025)],.045,.004,TOOTH)}
+    const throat=O(jaw,BALL,GLOW,.55,.06,0,.34,.07,.16);
+    /* 날개: 안쪽 마디와 바깥 마디가 따로 꺾인다 */
+    const wing=(d)=>{const inner=new THREE.Group(),outer=new THREE.Group();P.add(inner);inner.add(outer);outer.position.set(.55,0,d*3);
+      const mem=(p,draw)=>{const sh=new THREE.Shape();draw(sh);const g=new THREE.ShapeGeometry(sh,10);g.rotateX(PI/2);if(d<0)g.scale(1,1,-1);g.computeVertexNormals();O(p,g,SKIN,0,0,0)};
+      mem(inner,sh=>{sh.moveTo(1,0);sh.lineTo(.55,3);sh.lineTo(-2.7,3.3);sh.quadraticCurveTo(-1.9,2.3,-2.9,1.6);sh.quadraticCurveTo(-2,1,-2.5,0)});
+      mem(outer,sh=>{sh.moveTo(0,0);sh.quadraticCurveTo(.9,2.6,-.5,5);sh.quadraticCurveTo(-1,3.4,-2.6,3.7);sh.quadraticCurveTo(-2,2.2,-3.9,2);sh.quadraticCurveTo(-2.6,1,-3.25,.3)});
+      bone(inner,[1,0,0],[.55,0,d*3],.24,.17);
+      for(const [x,z] of[[-.5,5],[-2.6,3.7],[-3.9,2]])bone(outer,[0,0,0],[x,0,d*z],.11,.015);
+      bone(inner,[.55,0,d*3],[-2.7,0,d*3.3],.08,.02);bone(outer,[0,0,0],[.55,.25,d*.45],.1,.005,HORN);
+      return{inner,outer,d}};
+    const wings=[wing(1),wing(-1)];
+    /* 다리와 발톱 */
+    const legs=[];for(const [s,big] of[[.27,.8],[.52,1]])for(const d of[-1,1]){const g=new THREE.Group();P.add(g);
+      O(g,BALL,BODY,0,0,d*.12,.42*big,.55*big,.34*big);bone(g,[0,-.25*big,d*.18],[-.55*big,-1*big,d*.3],.22*big,.13*big,BODY);bone(g,[-.55*big,-1*big,d*.3],[.05,-1.4*big,d*.32],.14*big,.09*big,BODY);
+      for(const o of[-1,0,1])bone(g,[.05,-1.4*big,d*.32],[.55*big,-1.55*big,d*.32+o*.22],.07*big,.004,HORN);legs.push({g,s,d})}
+    /* 불길과 반짝이 */
+    const add=(c,op)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false});
+    const flame=[];for(let i=0;i<110;i++)flame.push(O(P,BALL,add([0xfff2b0,0xffa028,0xff4a1a][i%3],.42),0,0,0,.1,.1,.1));
+    const spark=[];for(let i=0;i<34;i++)spark.push(O(P,new THREE.BoxGeometry(.11,.11,.11),add(i%2?0x6af0ff:0xc88aff,.9),0,0,0));
+    const at=(s,T)=>[3.2-s*11.4,1.7*Math.pow(Math.max(0,1-s/.3),1.6)+.42*Math.sin(s*8-T*3.2)*s,.75*Math.sin(s*6.5-T*2.4)*s*s];
+    return T=>{
+      for(const q of segs){const p=at(q.s,T),n=at(Math.min(1,q.s+.02),T);q.g.position.set(p[0],p[1],p[2]);q.g.rotation.set(0,Math.atan2(n[2]-p[2],p[0]-n[0]),Math.atan2(p[1]-n[1],p[0]-n[0]))}
+      {const p=at(1,T),n=at(.97,T);tip.position.set(p[0],p[1],p[2]);tip.rotation.z=Math.atan2(n[1]-p[1],n[0]-p[0])}
+      const h=at(0,T),breath=Math.max(0,Math.sin(T*1.1));
+      head.position.set(h[0],h[1]+.05,h[2]);head.rotation.set(0,Math.sin(T*.8)*.16,.05+Math.sin(T*1.6)*.07);
+      jaw.rotation.z=-.14-breath*.42;throat.visible=breath>.15;
+      for(const w of wings){const f=Math.sin(T*3);const root=at(.3,T);w.inner.position.set(root[0],root[1]+.55,root[2]+w.d*.6);w.inner.rotation.x=-w.d*(.3+f*.42);w.outer.rotation.x=-w.d*Math.sin(T*3-1)*.45}
+      for(const l of legs){const p=at(l.s,T),r=rad(l.s);l.g.position.set(p[0],p[1]-r*.35,p[2]+l.d*r*.7);l.g.rotation.z=Math.sin(T*3+l.s*9)*.1-.1}
+      head.updateMatrix();
+      flame.forEach((f,i)=>{const u=(T*1.5+i/110)%1,q=i*2.39,sp=u*u*1.25;f.visible=breath>.2;f.position.set(2.2+u*4.8,-.2-u*.5+Math.sin(q+T*7)*sp,Math.cos(q+T*5)*sp).applyMatrix4(head.matrix);const k2=(.12+u*.55)*(1-u*.45)*Math.min(1,breath*1.6);f.scale.set(k2*1.3,k2,k2)});
+      spark.forEach((c,i)=>{const u=(T*.45+i/34)%1,p=at(.45+.55*((i*7)%34)/34,T),q=i*2.39;c.position.set(p[0]-u*3,p[1]+Math.sin(q)*(.6+u*1.4),p[2]+Math.cos(q)*(.6+u*1.4));c.rotation.set(T*3+i,T*2,i);const k2=1-u;c.scale.set(k2,k2,k2)})}}
+
   /* ===== 🎧 1~2단계: 감독 코칭 — 게이밍 하우스 연습실, 리플레이 분석 ===== */
   (function(){
     const k=init(GK('gamer_coaching',24,16,6,0x14141a,0x1a1a24,0xc8102a,'carpet',{pos:[12,6.5,11],look:[0,1.4,-2.4]},{hemi:.55,sun:.25},0x0a0a10));const{B,M,zb}=k;const rgb=[];
@@ -72,18 +147,20 @@
 
   /* ===== 🐉 5단계 전용: 월드 챔피언십 우승 — 돔 경기장, AR 드래곤, 우승컵 ===== */
   (function(){
-    const k=init(GK('gamer_worlds',58,40,28,0x0a0a12,0x05050a,0x3a6ae8,'concrete',{pos:[20,13,19],look:[0,4,-6]},{hemi:.55,sun:.2},0x020206));const{B,M,zb}=k;const rgb=[];
+    const k=init(GK('gamer_worlds',58,40,28,0x0a0a12,0x05050a,0x3a6ae8,'concrete',{pos:[20,13,19],look:[0,4,-6]},{hemi:.55,sun:.2},0x020206));const{B,M,zb}=k;const rgb=[];k.o.wide=1;   // 용과 무대가 다 보이게 주인공 쪽으로 당기지 않는다
+    k.ticks.push(()=>{if(scene.background.setHex)scene.background.setHex(0x020206);scene.fog.color.setHex(0x020206)});   // 바닥 밖으로 낮 하늘이 보이지 않게
+
     B(18,1.6,10,0x14141a,0,.8,-6);const edge=G(18.2,.1,10.2,0x3a6ae8,0,1.5,-6,k.root);rgb.push(edge);
     for(let i=0;i<5;i++)station(k,-6+i*3,-9,0,rgb,i*7,TEAM).position.y=1.6;
-    const cup=grp(k,0,1.6,-5);const cc=new THREE.Mesh(new THREE.CylinderGeometry(.7,.35,1.6,20),new THREE.MeshLambertMaterial({color:0xcfd4dc,emissive:0x2a2a3a}));cc.position.y=2.6;cup.add(cc);Bx(cup)(.5,1.6,.5,0xcfd4dc,0,1,0,{ns:true});
-    for(let i=0;i<5;i++){const x=-3+i*1.5;lift(k.npc(x,-5.6,0,i===2?'wave':'cheers',i!==1,22+i,JERSEY()),1.6)}
+    const cup=grp(k,0,1.6,-5);trophy(cup);
+    for(let i=0;i<5;i++){const x=-3+i*1.5;lift(k.npc(x,-5.6,0,i===2?'wave':'clap',i!==1,22+i,JERSEY()),1.6)}
     for(const x of[-19,19]){B(10,6,.4,0x0a0a12,x,9,-14);canvasPlane(9.6,5.6,960,560,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0a1a4a');g.addColorStop(1,'#3a0a14');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='#ffe27a';c.font='bold 90px sans-serif';c.textAlign='center';c.fillText('WORLD',w/2,190);c.fillText('CHAMPIONS',w/2,300);c.fillStyle='#fff';c.font='bold 64px sans-serif';c.fillText('NOVA GAMING',w/2,430)},k.root,x,9,-13.78)}
     logo(k,0,13,zb+1,14,3,'NOVA · WORLDS','#0a0a1a','#ffe27a');
     const stands=[];for(let r=0;r<7;r++){const a=24+r*1.6,b=15+r*1.3;for(let i=0;i<70+r*6;i++){const t=i/(70+r*6)*PI*2,x=Math.cos(t)*a,z=Math.sin(t)*b-2;if(z<-12||z>6)continue;if(i%2===0)stands.push({x,y:r*.9,z,yaw:Math.atan2(-x,-(z+2)),top:[TEAM,0x3a6ae8,0xf4f4f6,0xffd23f][(i+r)%4],bottom:0x14141a,ph:t*8+r});if(i%3===0){const m=B(2.4,r*.9+.2,1.6,0x14141a,x,(r*.9)/2,z,{ns:true});m.rotation.y=-t}}}PEOPLE(k,stands,{anim:'wave'});
-    const dragon=grp(k,0,14,-4);const db=Bx(dragon);const DC=0x6af0ff;db(4,1.2,1.2,DC,0,0,0,{ns:true});db(1.4,1,1,DC,2.6,.4,0,{ns:true});db(.6,.4,.6,0xffe27a,3.3,.5,0,{ns:true});for(let i=0;i<4;i++)db(1,.6-i*.1,.6-i*.1,DC,-2.4-i*1,-.1*i,0,{ns:true});const wL=new THREE.Group();dragon.add(wL);Bx(wL)(3,.1,2.6,0x8a6aff,0,0,1.6,{ns:true});const wR=new THREE.Group();dragon.add(wR);Bx(wR)(3,.1,2.6,0x8a6aff,0,0,-1.6,{ns:true});dragon.traverse(m=>{if(m.material){m.material=m.material.clone();m.material.transparent=true;m.material.opacity=.7}});
+    const dragon=grp(k,0,14,-4);dragon.name='dragon';const fly=buildDragon(dragon);
     const conf=[];for(let i=0;i<160;i++)conf.push(G(.2,.03,.14,[0xffd23f,0x3a6ae8,0xffffff,TEAM][i%4],0,0,0,k.root));
     const bm=[];for(let i=0;i<12;i++){const t=i/12*PI*2;bm.push(GBEAM(k,Math.cos(t)*22,26,Math.sin(t)*14-2,[0x3a6ae8,0xffe27a,0xffffff][i%3],26,2.2))}
-    k.ticks.push((T)=>{rgbTick(rgb,T);cup.position.y=1.6+Math.abs(Math.sin(T*1.5))*.8;cup.rotation.y=T*.5;const a=T*.35;dragon.position.set(Math.cos(a)*16,13+Math.sin(T*.9)*2,-4+Math.sin(a)*9);dragon.rotation.y=-a-PI/2;wL.rotation.x=Math.sin(T*4)*.6;wR.rotation.x=-Math.sin(T*4)*.6;
+    k.ticks.push((T)=>{rgbTick(rgb,T);cup.position.y=1.6+Math.abs(Math.sin(T*1.5))*.8;cup.rotation.y=T*.5;const a=T*.35;dragon.position.set(Math.cos(a)*16,13+Math.sin(T*.9)*2,-4+Math.sin(a)*9);dragon.rotation.y=-a-PI/2;fly(T);
       conf.forEach((c,i)=>{const u=((T*.14+i/160)%1),q=i*2.39,r=1+(i%13)*1.6;c.position.set(Math.cos(q)*r,24-u*23,-4+Math.sin(q)*r*.6);c.rotation.set(T*3+i,T+i,i)});bm.forEach((b,i)=>{b.rotation.z=Math.sin(T*.6+i)*.5;b.rotation.x=Math.cos(T*.5+i)*.4})});
     GFIN(k);
   })();

@@ -184,8 +184,23 @@ function buildHair(head,st,col,male,sq,fat,pin,idol){
   fall('f',{bottom:-.2,th:.07,curl:.03,edge:1.3,top:.57});for(const s of[-1,1])lock('l'+s,[[s*.31,.56,.14],[s*.385,.38,.12],[s*.37,.15,.14],[s*.33,-.04,.13]],[.028,.05,.042,.004],.45);
   if(pin)pink(.27,.66,.25);
 }
+/* 😊 표정: ot·ob 눈 위·아래 열림 · ts 눈꼬리 올림 · lid·ls 눈꺼풀이 덮는 높이·기울기 · by 눈썹 높이 · bt 눈썹 바깥끝 올림 · tilt 고개(+숙임, -치켜듦)
+   입: c 입꼬리(+올림) · sk 한쪽만 올림 · open 'grin'·'grit'·'o'. 표정을 안 주면 원래 얼굴 그대로다. */
+const EXPR={
+  neutral:{c:0},
+  happy:{smile:1,by:.014,open:'grin',blush:0xf59aa4},
+  sad:{ot:.84,ts:-.012,by:.004,bt:-.028,c:-.022,up:.008,tear:1,tilt:.13},
+  tired:{lid:.006,ls:-.006,ob:.85,by:-.008,bt:-.012,c:-.01,bags:1,sweat:1,gape:1,tilt:.11},
+  angry:{lid:.02,ls:.022,by:-.018,bt:.038,open:'grit',blush:0xe8705a,tilt:.06},
+  arrogant:{lid:.008,ls:.002,iy:-.008,by:-.004,byL:.03,bt:.008,c:-.004,sk:.028,tilt:-.17},
+  surprised:{ot:1.22,ob:1.35,ir:.72,by:.032,open:'o',tilt:-.04}
+};
+const EXPR_LIST=[['neutral','무표정'],['happy','기쁨'],['sad','슬픔'],['tired','지침'],['angry','화남'],['arrogant','오만'],['surprised','놀람']];
+/* 이미 만든 사람의 표정만 바꾼다(얼굴 조각 묶음만 새로 그린다) */
+function setExpr(p,expr){const f=p&&p.face;if(!f)return;if(!EXPR[expr])expr='neutral';if(f.cur===expr)return;f.cur=expr;
+  f.g.children.slice().forEach(m=>{f.g.remove(m);m.geometry.dispose()});sFace(f.g,...f.args,expr);p.tilt=EXPR[expr].tilt||0}
 /* 💎 존잘 얼굴: 얼굴 곡면에 딱 붙는 곡선으로 그린 이목구비 */
-function sFace(head,male,hair,skin,eyeC,jaw,grade,LK){   /* S(아이돌급) · A(잘생김·예쁨) · B(보통) · C(못생김) */
+function sFace(head,male,hair,skin,eyeC,jaw,grade,LK,expr){   /* S(아이돌급) · A(잘생김·예쁨) · B(보통) · C(못생김) */
   const idol=grade==='S';
   const fz=(x,y)=>{const ry=y>.36?.295:.325,v=(y-.36)/ry,t=v<0?v*v:0,u=x/(.35*(1-jaw*t)),k=1-Math.pow(Math.abs(u),4.2)-Math.pow(Math.abs(v),4.2);return .314*Math.pow(Math.max(.02,k),1/4.2)};
   const strip=(x0,x1,top,bot,col,layer)=>{const g=gridGeo(22,4,(u,w)=>{const x=x0+(x1-x0)*u,t=top(x),b=Math.min(t,bot(x)),y=b+(t-b)*w;return [x,y,fz(x,y)+layer]});
@@ -194,6 +209,32 @@ function sFace(head,male,hair,skin,eyeC,jaw,grade,LK){   /* S(아이돌급) · A
   const disc=(cx,cy,rx,ry,col,layer,top,bot)=>strip(cx-rx,cx+rx,x=>{const h=cy+ry*Math.sqrt(Math.max(0,1-Math.pow((x-cx)/rx,2)));return top?Math.min(h,top(x)):h},x=>{const l=cy-ry*Math.sqrt(Math.max(0,1-Math.pow((x-cx)/rx,2)));return bot?Math.max(l,bot(x)):l},col,layer);
   const tone=(a,b,t)=>new THREE.Color(a).lerp(new THREE.Color(b),t).getHex();
   const dark=shade(hair,idol?.34:.42),EY=.388,ex=idol?.15:.142;
+  const E=(expr!=='neutral'&&EXPR[expr])||null;   // 무표정 = 원래 얼굴
+  /* 표정에 맞춰 눈꺼풀 곡선 고치기 */
+  const lids=(top0,bot0,mid,u,arc)=>{if(!E)return [top0,bot0];
+    const top=x=>{let t=mid(x)+(top0(x)-mid(x))*(E.ot||1)+(E.ts||0)*u(x)*Math.sqrt(arc(x));if(E.lid!=null)t=Math.min(t,EY+E.lid+(E.ls||0)*u(x));return t};
+    return [top,x=>Math.min(top(x),mid(x)+(bot0(x)-mid(x))*(E.ob||1))]};
+  const browD=(s,br)=>x=>E?((s<0&&E.byL!=null)?E.byL:(E.by||0))+(E.bt||0)*(br(x)*2-1):0;
+  const smileEye=(cx,w,arc)=>{const y=x=>EY-.008+.032*arc(x);strip(cx-w*.5,cx+w*.5,x=>y(x)+.008+.006*arc(x),x=>y(x)-.006,dark,.0098)};   // 웃는 눈 (반달)
+  /* 눈 밑 그늘 · 눈물 · 땀 · 홍조 */
+  const extras=(s,cx,bot)=>{if(!E)return;
+    if(E.bags){strip(cx-.052,cx+.052,x=>bot(x)-.008,x=>bot(x)-.008-.022*Math.max(0,1-Math.pow((x-cx)/.052,2)),tone(skin,0x7a5a78,.3),.0047)}
+    if(E.tear&&s>0){disc(cx+.028,EY-.082,.017,.022,0x7cc4f4,.013);strip(cx+.02,cx+.036,x=>EY-.026,x=>EY-.072,0xa8dcfa,.0125);disc(cx+.022,EY-.076,.005,.007,0xffffff,.0145)}
+    if(E.sweat&&s<0){disc(-.262,.355,.019,.024,0x9ad4f8,.012);strip(-.269,-.255,x=>.405-Math.abs(x+.262)*3,x=>.37,0x9ad4f8,.012);disc(-.268,.348,.005,.008,0xffffff,.0135)}
+    if(E.blush!=null)disc(s*.205,.278,.05,.02,tone(skin,E.blush,.55),.0038)};
+  /* 벌린 입 (웃음 · 이 악물기 · 놀람) */
+  const openMouth=(ly,mw,lip)=>{const u=x=>clamp(x/mw,-1,1),q=x=>Math.max(0,1-u(x)*u(x));
+    if(E.open==='grin'){const w=mw*1.12,v=x=>clamp(x/w,-1,1),top=x=>ly+.01+.016*Math.pow(Math.abs(v(x)),2.4),bot=x=>ly+.026-.066*Math.sqrt(Math.max(0,1-v(x)*v(x)))-.0*v(x);
+      strip(-w,w,x=>top(x)+.005,x=>Math.min(top(x)+.005,bot(x)-.005),shade(lip,.8),.0065);strip(-w*.93,w*.93,top,bot,0x6a2430,.0078);
+      strip(-w*.8,w*.8,x=>top(x)-.001,x=>Math.max(bot(x),top(x)-.014),0xfffaf6,.0092);disc(0,ly-.026,mw*.55,.015,0xf07a80,.009,top,bot)}
+    else if(E.open==='grit'){const top=x=>ly+.016-.012*u(x)*u(x),bot=x=>ly-.018-.016*u(x)*u(x);
+      strip(-mw*1.12,mw*1.12,x=>top(x)+.006,x=>bot(x)-.006,0x5a2028,.0068);strip(-mw*.96,mw*.96,top,bot,0xfaf4ee,.0082);
+      strip(-mw*.96,mw*.96,x=>(top(x)+bot(x))/2+.0022,x=>(top(x)+bot(x))/2-.0022,0x8a5a5a,.0094);for(const k of[-.45,0,.45])strip(k*mw-.002,k*mw+.002,top,bot,0x9a6a6a,.0096)}
+    else{disc(0,ly-.008,.03,.036,shade(lip,.9),.0068);disc(0,ly-.008,.022,.028,0x5a1c28,.008);disc(0,ly-.024,.014,.008,0xe8707a,.0092)}};
+  /* 다문 입 모양 */
+  const shut=(ly,mw,line0)=>{if(!E)return line0;const u=x=>clamp(x/mw,-1,1);
+    return x=>ly+(E.up||0)+(E.c||0)*Math.pow(Math.abs(u(x)),2)+(E.sk||0)*Math.pow(Math.max(0,u(x)),2)};
+  const gape=(ly)=>{if(E&&E.gape){disc(0,ly-.014,.02,.014,0x6a2430,.009)}};
   const es=LK.eyeShape,hk=es==='narrow'?.84:es==='sleepy'?.8:es==='big'?1.1:1,tl=LK.eyeTilt==='up'?.007:LK.eyeTilt==='down'?-.009:0;   // 눈 모양 · 눈꼬리 개성
   const mk=LK.mouthShape==='wide'?1.14:LK.mouthShape==='small'?.88:1,nw=LK.noseShape==='wide'?1.25:LK.noseShape==='pointed'?.85:1;
   if(grade==='B'||grade==='C'){
@@ -201,28 +242,32 @@ function sFace(head,male,hair,skin,eyeC,jaw,grade,LK){   /* S(아이돌급) · A
     for(const s of[-1,1]){
       const w=ug?.094:(male?.126:.13),cx=s*(ug?.152:ex),u=x=>clamp((x-cx)*s/(w/2),-1,1),yy=EY-(ug&&s<0?.008:0);   // 못생김: 눈이 작고 짝짝이, 눈꼬리가 처진다
       const mid=x=>yy+(ug?-.008:.004+tl)*u(x),arc=x=>Math.max(0,1-Math.pow(Math.abs(u(x)),2.2));
-      const top=x=>mid(x)+hk*(ug?.019:(male?.031:.037))*Math.pow(arc(x),.8),bot=x=>mid(x)-hk*(ug?.015:(male?.022:.026))*Math.pow(arc(x),.8);
+      const [top,bot]=lids(x=>mid(x)+hk*(ug?.019:(male?.031:.037))*Math.pow(arc(x),.8),x=>mid(x)-hk*(ug?.015:(male?.022:.026))*Math.pow(arc(x),.8),mid,u,arc),sm=E&&E.smile;
+      if(sm)smileEye(cx,w,arc);else{
       strip(cx-w/2,cx+w/2,top,bot,0xefeae6,.004);
-      const ir=ug?.02:(male?.029:.033);
-      disc(cx,yy+.001,ir,ir,eyeC,.0065,top,bot);disc(cx,yy,ir*.55,ir*.55,0x120d18,.0085,top,bot);disc(cx+.008,yy+.009,ug?.0045:.007,ug?.0045:.007,0xffffff,.011,top,bot);
-      strip(cx-w/2,cx+w/2,x=>top(x)+(ug?.01:(male?.009:.011)),x=>top(x)-.002,dark,.0095);
-      if(!male&&!ug){const a=cx+s*w*.34,b=cx+s*w*.6,q=x=>clamp((x-a)*s/Math.abs(b-a),0,1);strip(Math.min(a,b),Math.max(a,b),x=>top(a)+.009,x=>top(a)-.01+q(x)*.016,dark,.01)}
+      const ir=(ug?.02:(male?.029:.033))*((E&&E.ir)||1),dy=(E&&E.iy)||0;
+      disc(cx,yy+.001+dy,ir,ir,eyeC,.0065,top,bot);disc(cx,yy+dy,ir*.55,ir*.55,0x120d18,.0085,top,bot);disc(cx+.008,yy+.009+dy,ug?.0045:.007,ug?.0045:.007,0xffffff,.011,top,bot);
+      strip(cx-w/2,cx+w/2,x=>top(x)+(ug?.01:(male?.009:.011)),x=>top(x)-.002,dark,.0095);}
+      extras(s,cx,sm?(x=>EY-.012):bot);
+      if(!male&&!ug&&!sm){const a=cx+s*w*.34,b=cx+s*w*.6,q=x=>clamp((x-a)*s/Math.abs(b-a),0,1);strip(Math.min(a,b),Math.max(a,b),x=>top(a)+.009,x=>top(a)-.01+q(x)*.016,dark,.01)}
       if(ug){strip(cx-w*.5,cx+w*.5,x=>bot(x)-.012*arc(x)-.004,x=>bot(x)-.022*arc(x)-.006,shade(skin,.84),.0046);   // 처진 눈 밑
         strip(cx-w*.55,cx+w*.55,x=>top(x)+.019,x=>top(x)+.011,shade(skin,.86),.0047)}   // 두꺼운 눈두덩
       const b0=cx-s*(ug?.088:.07),b1=cx+s*.074,br=x=>clamp((x-b0)/(b1-b0),0,1);
       const by=x=>ug?.447+.016*(1-br(x))-.022*br(x)*br(x)+.006*Math.sin(br(x)*23):(male?.468:.482)+.012*Math.sin(br(x)*Math.PI*.8),bt=x=>(ug?(male?.036:.024):(male?.019:.012))*(1-Math.pow(br(x),3)*(ug?.5:1))+.003;
-      strip(Math.min(b0,b1),Math.max(b0,b1),x=>by(x)+bt(x),by,shade(hair,ug?.5:(male?.62:.75)),.006);
+      const bd=browD(s,br);
+      strip(Math.min(b0,b1),Math.max(b0,b1),x=>by(x)+bt(x)+bd(x),x=>by(x)+bd(x),shade(hair,ug?.5:(male?.62:.75)),.006);
     }
     if(!ug){strip(.01*nw,.023*nw,x=>.352,x=>.268,shade(skin,.91),.004);disc(0,.246,.032*nw,.022,shade(skin,1.0),.015);
       for(const s of[-1,1])disc(s*.016*nw,.229,.0085,.0055,shade(skin,.74),.0165)}
     else{for(const s of[-1,1])strip(s*.03*nw-.007,s*.03*nw+.007,x=>.34,x=>.268,shade(skin,.88),.0042);   // 넓적한 콧대와 커다란 코끝
       disc(0,.248,.052*nw,.036,shade(skin,.95),.018);for(const s of[-1,1]){disc(s*.045*nw,.238,.024,.022,shade(skin,.93),.0175);disc(s*.026*nw,.223,.013,.0085,shade(skin,.58),.02)}}
     const mw=(ug?.08:(male?.058:.056))*mk,mu=x=>clamp(x/mw,-1,1),fade=x=>Math.max(0,1-Math.pow(Math.abs(mu(x)),2));
-    const ly=ug?.158:.162,line=ug?x=>ly-.019*Math.pow(Math.abs(mu(x)),1.7)+.004*Math.sin(mu(x)*3.1):x=>ly+.005*Math.pow(Math.abs(mu(x)),2.2);
+    const ly=ug?.158:.162,line=shut(ly,mw,ug?x=>ly-.019*Math.pow(Math.abs(mu(x)),1.7)+.004*Math.sin(mu(x)*3.1):x=>ly+.005*Math.pow(Math.abs(mu(x)),2.2));
     const upC=ug?(male?0xa86a66:0xc0666c):(male?0xc08078:0xd0686e),loC=ug?(male?0xbc8078:0xd47c80):(male?0xd0948a:0xdf8688);
+    if(E&&E.open)openMouth(ly,mw,upC);else{gape(ly);
     strip(-mw,mw,x=>line(x)+(ug?.008:(male?.01:.015))*fade(x),line,upC,.0065);
     strip(-mw*.86,mw*.86,line,x=>line(x)-(ug?.033:(male?.014:.021))*fade(x/.86),loC,.0065);
-    strip(-mw*1.04,mw*1.04,x=>line(x)+.0028,x=>line(x)-.0028,shade(upC,.55),.0085);
+    strip(-mw*1.04,mw*1.04,x=>line(x)+.0028,x=>line(x)-.0028,shade(upC,.55),.0085);}
     if(ug){for(const [x,y,r] of[[-.225,.305,.012],[-.19,.25,.008],[-.245,.235,.007],[.215,.28,.011],[.17,.205,.008],[.09,.565,.009],[-.05,.105,.008]])disc(x,y,r,r,0xd0766a,.0045);   // 여드름
       for(const s of[-1,1]){const a=s*.07,b=s*.115;strip(Math.min(a,b),Math.max(a,b),x=>.226-Math.abs(x-a)*1.1,x=>.219-Math.abs(x-a)*1.1,shade(skin,.87),.0044)}}   // 팔자 주름
     return;
@@ -230,9 +275,11 @@ function sFace(head,male,hair,skin,eyeC,jaw,grade,LK){   /* S(아이돌급) · A
   for(const s of[-1,1]){
     const w=idol?(male?.19:.188):(male?.158:.15),cx=s*ex,u=x=>clamp((x-cx)*s/(w/2),-1,1);   // u: -1 눈 안쪽 → 1 눈꼬리
     const mid=x=>EY+((male?.011:.012)+tl+(idol?.002:0))*u(x),arc=x=>Math.max(0,1-Math.pow(Math.abs(u(x)),male?2.6:2));
-    const top=x=>mid(x)+hk*(idol?(male?.048:.064):(male?.039:.047))*Math.pow(arc(x),male?.7:.6),bot=x=>mid(x)-hk*(idol?(male?.034:.045):(male?.027:.034))*Math.pow(arc(x),.8);
+    const [top,bot]=lids(x=>mid(x)+hk*(idol?(male?.048:.064):(male?.039:.047))*Math.pow(arc(x),male?.7:.6),x=>mid(x)-hk*(idol?(male?.034:.045):(male?.027:.034))*Math.pow(arc(x),.8),mid,u,arc),sm=E&&E.smile;
+    if(sm)smileEye(cx,w*.92,arc);else{
     strip(cx-w/2,cx+w/2,top,bot,idol?0xfaf8f7:0xf3efec,.004);
-    const ir=idol?(male?.048:.055):(male?.036:.039),ix=cx-s*.004;
+    const ir=(idol?(male?.048:.055):(male?.036:.039))*((E&&E.ir)||1),ix=cx-s*.004,dy=(E&&E.iy)||0,EY0=EY;
+    {const EY=EY0+dy;
     if(idol){   // 아이돌 눈: 진한 테두리 → 따뜻한 홍채 → 아래쪽 맑은 빛 → 큰 반짝임
       disc(ix,EY+.004,ir,ir*1.1,tone(eyeC,0x000000,.45),.0062,top,bot);disc(ix,EY+.002,ir*.84,ir*.93,tone(eyeC,0x8a5a44,.42),.0072,top,bot);
       disc(ix,EY-.02,ir*.58,ir*.34,tone(eyeC,0xd9a27c,.7),.0082,top,bot);disc(ix,EY+.008,ir*.5,ir*.56,0x0c080f,.0092,top,bot);
@@ -240,7 +287,7 @@ function sFace(head,male,hair,skin,eyeC,jaw,grade,LK){   /* S(아이돌급) · A
     }else{
       disc(ix,EY+.004,ir,ir*1.08,eyeC,.0065,top,bot);disc(ix,EY+.002,ir*.55,ir*.62,0x120d18,.0085,top,bot);
       disc(ix+.013,EY+.019,male?.008:.011,male?.008:.011,0xffffff,.011,top,bot);if(!male)disc(ix-.013,EY-.014,.0055,.0055,0xffffff,.011,top,bot);
-    }
+    }}
     strip(cx-w/2,cx+w/2,x=>top(x)+(idol?(male?.017:.019):.014)*(.45+.55*(u(x)+1)/2),x=>top(x)-.002,dark,.0098);   // 윗눈꺼풀 선
     if(!male){const a=cx+s*w*.38,b=cx+s*w*(male?.62:idol?.72:.68),q=x=>clamp((x-a)*s/Math.abs(b-a),0,1),up=male?.01:idol?.036:.028;strip(Math.min(a,b),Math.max(a,b),x=>top(a)+.014+q(x)*(male?-.004:.008),x=>top(a)-.012+q(x)*up,dark,.0102)}   // 눈꼬리 속눈썹
     strip(cx-w*(idol?.42:.36),cx+w*(idol?.42:.36),x=>top(x)+(idol?(male?.031:.04):(male?.026:.033)),x=>top(x)+(idol?(male?.026:.035):(male?.022:.029)),shade(skin,idol?.76:.8),.0045);   // 쌍꺼풀 선
@@ -248,12 +295,13 @@ function sFace(head,male,hair,skin,eyeC,jaw,grade,LK){   /* S(아이돌급) · A
       strip(cx-w*.4,cx+w*.4,x=>bot(x)-.003,x=>bot(x)-.003-.018*arc(x),tone(skin,0xfff6ee,.55),.0046);
       strip(cx-w*.32,cx+w*.32,x=>bot(x)-.022*Math.pow(arc(x),.6),x=>bot(x)-.027*Math.pow(arc(x),.6),shade(skin,.9),.0048);
       const a=cx+s*w*.12,b=cx+s*w*.47;strip(Math.min(a,b),Math.max(a,b),x=>bot(x)+.002,x=>bot(x)-.005*clamp((x-a)*s/(w*.35),0,1),tone(dark,skin,.3),.0096);
-    }
+    }}
+    extras(s,cx,sm?(x=>EY-.012):bot);
     const b0=cx-s*(idol?.086:.082),b1=cx+s*(idol?.102:.092),br=x=>clamp((x-b0)/(b1-b0),0,1);   // 눈썹: 안에서 곧게, 끝이 살짝 올라갔다 내려온다
     const by=x=>(male?.472:.49)+(idol?.008:0)+(male?(idol?.022:.02):.022)*Math.sin(br(x)*Math.PI*.72),bt=x=>(male?(idol?.033:.024):(idol?.015:.013))*(1-Math.pow(br(x),male?2.4:1.8))+.003;
     if(idol){const iy=x=>(male?.474:.494)+(male?.017:.022)*Math.sin(br(x)*Math.PI*.66)-(male?0:.002)*br(x),it=x=>(male?.019:.012)*(1-.82*Math.pow(br(x),1.7))*(.45+.55*Math.sqrt(sm01(0,.14,br(x))));
-      strip(Math.min(b0,b1),Math.max(b0,b1),x=>iy(x)+it(x),iy,shade(hair,male?.58:.74),.006)}
-    else strip(Math.min(b0,b1),Math.max(b0,b1),x=>by(x)+bt(x),by,shade(hair,male?.55:.72),.006);
+      const bd=browD(s,br);strip(Math.min(b0,b1),Math.max(b0,b1),x=>iy(x)+it(x)+bd(x),x=>iy(x)+bd(x),shade(hair,male?.58:.74),.006)}
+    else{const bd=browD(s,br);strip(Math.min(b0,b1),Math.max(b0,b1),x=>by(x)+bt(x)+bd(x),x=>by(x)+bd(x),shade(hair,male?.55:.72),.006)}
     if(!male)disc(s*(idol?.2:.2),idol?.285:.27,idol?.045:.045,idol?.018:.02,idol?tone(skin,0xf6a8ae,.4):0xf6c3c4,.0035);
   }
   /* 코: 곧고 높은 콧대(빛 + 그늘)와 작은 코끝 */
@@ -262,8 +310,10 @@ function sFace(head,male,hair,skin,eyeC,jaw,grade,LK){   /* S(아이돌급) · A
     const nz=x=>Math.max(0,1-Math.pow(x/.019,2));strip(-.019,.019,x=>.2425-.0075*nz(x),x=>.2425-.0075*nz(x)-.0017-.0026*nz(x),shade(skin,.83),.006)}
   else{strip(.008,.024,x=>.37,x=>.262,shade(skin,.9),.004);disc(0,.247,.026,.019,shade(skin,1.02),.016);disc(0,.229,.022,.0055,shade(skin,.78),.006)}
   /* 입: 또렷한 윗입술 산과 도톰한 아랫입술 */
-  const mw=(male?(idol?.067:.062):(idol?.06:.057))*mk,mu=x=>clamp(x/mw,-1,1),line=x=>.165+(male?(idol?.011:.008):(idol?.012:.01))*Math.pow(Math.abs(mu(x)),idol?2.6:2.2),fade=x=>Math.max(0,1-Math.pow(Math.abs(mu(x)),2));
+  const mw=(male?(idol?.067:.062):(idol?.06:.057))*mk,mu=x=>clamp(x/mw,-1,1),line=shut(.165,mw,x=>.165+(male?(idol?.011:.008):(idol?.012:.01))*Math.pow(Math.abs(mu(x)),idol?2.6:2.2)),fade=x=>Math.max(0,1-Math.pow(Math.abs(mu(x)),2));
   const upC=male?(idol?0xc4807a:0xc9837a):(idol?0xd0607a:0xd9566a),loC=male?(idol?0xd9988e:0xd8968a):(idol?0xe67e8e:0xf07a86);
+  if(E&&E.open){openMouth(.165,mw,upC);return}
+  gape(.165);
   strip(-mw,mw,x=>line(x)+(male?(idol?.011:.012):(idol?.016:.019))*fade(x)*(1-(idol?.26:.28)*Math.exp(-Math.pow(x/.012,2))),line,upC,.0065);
   strip(-mw*.88,mw*.88,line,x=>line(x)-(male?(idol?.016:.016):(idol?.025:.027))*fade(x/.88),loC,.0065);
   strip(-mw*1.06,mw*1.06,x=>line(x)+(idol?.0019:.0028),x=>line(x)-(idol?.0019:.0028),shade(upC,.58),.0085);
@@ -316,6 +366,31 @@ function shoulderGeo(X,dMid,dArm){
   return C[key]=gridGeo(24,44,(u,v)=>{const q=v*2-1,x=q*X,w=Math.abs(q),top=fLegW(-w,SHTOP),bot=1.165+.02*sm01(.8,1,w),mid=(top+bot)/2,h=(top-bot)/2,
     d=(dMid+(dArm-dMid)*sm01(.35,.85,w))*Math.sqrt(Math.max(0,1-Math.pow(clamp((w-.84)/.16,0,1),2))),a=u*Math.PI*2,c=Math.cos(a),n=Math.sin(a);
     return [x,mid+h*Math.sign(n)*Math.pow(Math.abs(n),.8),d*Math.sign(c)*Math.pow(Math.abs(c),.8)]},true);
+}
+/* 팔을 들면 어깨 끝은 안으로 접고, 가슴 위에서 위팔까지 둥근 어깨살(삼각근)로 잇는다.
+ * (안 그러면 어깨는 제자리에 남고 팔만 떨어져 나가 보인다) 팔을 내리고 있으면 원래 모양 그대로다. */
+function shoulderFollow(m,arms,asz){
+  const base=m.geometry,body=m.parent,DOWN=new THREE.Vector3(0,-1,0),UP=new THREE.Vector3(0,1,0),dir=new THREE.Vector3(),A=new THREE.Vector3(),B=new THREE.Vector3();
+  const C=window.__SHD||(window.__SHD=new Map()),upd=m.updateMatrixWorld,SG=window.__SPG,px=Math.abs(arms[0].position.x);
+  const caps=arms.map(a=>{let src=null;a.children.forEach(c=>{if(!src&&c.isMesh&&c!==a.userData.joint)src=c});
+    const d=new THREE.Mesh(SG,src?src.material:m.material);d.castShadow=d.receiveShadow=true;d.visible=false;d.onBeforeRender=()=>{};body.add(d);return d});
+  m.onBeforeRender=()=>{};   // 조각 합치기에서 뺀다
+  m.updateMatrixWorld=function(f){
+    const lv=[0,0];
+    for(let i=0;i<2;i++){const a=arms[i],s=i?1:-1,d=caps[i];dir.copy(DOWN).applyQuaternion(a.quaternion);
+      const l=sm01(.4,1.15,Math.acos(clamp(-dir.y,-1,1)));lv[i]=Math.round(l*8);d.visible=l>0&&a.visible;
+      {const k=1-.2*l;a.scale.y=a.scale.y/(a.userData.short||1)*k;a.userData.short=k}   // 들거나 벌린 팔은 길어 보이므로 조금 줄인다
+      if(d.visible){A.set(a.position.x-s*.12,a.position.y-.075,0);B.copy(dir).multiplyScalar(.05*a.scale.y).add(a.position);
+        d.position.copy(A).lerp(B,.5);B.sub(A);const len=B.length(),r=(.06+.026*l)*asz;d.scale.set(r,len/2+.035,r*1.08);d.quaternion.setFromUnitVectors(UP,B.normalize())}}
+    const k=lv.join();
+    if(k!==m.userData.shk){m.userData.shk=k;
+      if(k==='0,0')m.geometry=base;else{const id=base.uuid+'|'+k;let g=C.get(id);
+        if(!g){g=base.clone();const p=g.attributes.position;if(!base.boundingBox)base.computeBoundingBox();const X=base.boundingBox.max.x;
+          for(let n=0;n<p.count;n++){const x=p.getX(n),s=x<0?0:1,w=sm01(px-.12,X,Math.abs(x))*lv[s]/8;if(w<=0)continue;
+            const cx=(s?1:-1)*px,y=p.getY(n);p.setXYZ(n,x+(cx-(s?1:-1)*.03-x)*w,y,p.getZ(n)*(1-.15*w))}
+          g.computeVertexNormals();C.set(id,g)}
+        m.geometry=g}}
+    upd.call(this,f)};
 }
 /* 손: 손바닥에서 손가락 끝까지 마디선 없이 한 덩어리 + 부드러운 엄지 */
 const HANDW=[[0,.084],[-.18,.108],[-.45,.116],[-.7,.106],[-.84,.092],[-.93,.07],[-.98,.042],[-1,0]],HANDD=[[0,.074],[-.18,.088],[-.45,.082],[-.7,.066],[-.84,.056],[-.93,.044],[-.98,.028],[-1,0]];
@@ -465,12 +540,13 @@ function buildPerson(o){
   const nk=!male&&bd==='fit'?(TR==='elite'?.62:.68):1;   // 여자 탄탄(60~) · 최상(80~)은 목을 가늘게
   box(.16*nk,.1,.145*nk,shade(skin,.9),0,1.355,0,body);   // 목: 턱 밑 그늘 색으로 턱과 어깨를 나눈다
      // 목에서 어깨로 내려가는 승모 경사
-  {const m=new THREE.Mesh(shoulderGeo(.295*tw+.016+.086*asz,.12*td,.07*asz),mat(out.jacket||out.top));if(m.material.side!==THREE.DoubleSide){m.material=window.__SHM&&window.__SHM[out.jacket||out.top];if(!m.material){window.__SHM=window.__SHM||{};m.material=window.__SHM[out.jacket||out.top]=mat(out.jacket||out.top).clone();m.material.side=THREE.DoubleSide}}m.castShadow=m.receiveShadow=true;body.add(m)}   // 어깨: 목에서 팔까지 완만하게 이어진다
+  let shm;
+  {const m=new THREE.Mesh(shoulderGeo(.295*tw+.016+.086*asz,.12*td,.07*asz),mat(out.jacket||out.top));if(m.material.side!==THREE.DoubleSide){m.material=window.__SHM&&window.__SHM[out.jacket||out.top];if(!m.material){window.__SHM=window.__SHM||{};m.material=window.__SHM[out.jacket||out.top]=mat(out.jacket||out.top).clone();m.material.side=THREE.DoubleSide}}m.castShadow=m.receiveShadow=true;body.add(m);shm=m}   // 어깨: 목에서 팔까지 완만하게 이어진다
   RK=.35;if(FEM)BODYR=.6;   // 팔·어깨는 덜 둥글게(둥근 토막처럼 보이지 않도록)
   for(const s of[-1,1]){
     const a=new THREE.Group();a.position.set(s*.295*tw,1.285,0);body.add(a);
     const arm=v=>v==null?out.jacket||out.top:v==='skin'?skin:v,sl=arm(out.armU),sf=out.armF==null?sl:arm(out.armF);   // 위팔 · 아래팔 색(민소매·반팔)
-    {const SG=window.__SPG||(window.__SPG=new THREE.SphereGeometry(1,18,12)),sd=new THREE.Mesh(SG,mat(sl));sd.scale.set(.078*asz,.085,.084*asz);sd.position.set(s*.006,-.068,0);sd.castShadow=true;sd.visible=false;a.add(sd);a.userData.joint=sd}   // 팔을 높이 들었을 때만 어깨 틈을 메운다 (내렸을 때는 혹처럼 보이므로 숨김)
+    {const SG=window.__SPG||(window.__SPG=new THREE.SphereGeometry(1,18,12)),sd=new THREE.Mesh(SG,mat(sl));sd.scale.set(.087*asz,.125,.093*asz);sd.position.set(s*.018,-.092,0);sd.castShadow=true;sd.visible=false;a.add(sd);a.userData.joint=sd}   // 팔을 높이 들었을 때만 어깨 틈을 메운다 (내렸을 때는 혹처럼 보이므로 숨김)
     {const C=window.__ARMG||(window.__ARMG={}),tube=(wt,dt,wb,db,y0,y1,c,par)=>{const key=[wt,dt,wb,db,y0-y1].map(v=>v.toFixed(3)).join();let g=C[key];if(!g){g=new THREE.CylinderGeometry(1,1,y0-y1,32,1);const p=g.attributes.position,h=y0-y1;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z),f=p.getY(i)/h+.5;if(r<1e-6)continue;const k=Math.pow(Math.pow(Math.abs(x/r),3.2)+Math.pow(Math.abs(z/r),3.2),-1/3.2);p.setX(i,x/r*k*(wb+(wt-wb)*f)/2);p.setZ(i,z/r*k*(db+(dt-db)*f)/2)}g.computeVertexNormals();C[key]=g}const m=new THREE.Mesh(g,mat(c));m.position.set(s*.02,(y0+y1)/2,0);m.castShadow=m.receiveShadow=true;par.add(m)};
       /* 팔꿈치(-.34)에서 위·아래를 나눈다: 단면이 같아 펴면 한 줄로 보인다 */
       const fa=new THREE.Group();fa.position.set(0,-.34,0);a.add(fa);a.userData.elbow=fa;
@@ -480,7 +556,7 @@ function buildPerson(o){
       tube(.1635*asz,.1855*asz,.146*asz,.166*asz,0,-.28,sf,fa);          // 아래팔(팔꿈치 기준)
       tube(.15*asz,.17*asz,.15*asz,.17*asz,-.252,-.276,shade(sf,.92),fa)}   // 소맷단: 얇고 낮게
       const SG=window.__SPG,ej=new THREE.Mesh(SG,mat(sf));ej.scale.set((farm?.065:.08)*asz,farm?.064:.075,(farm?.072:.091)*asz);ej.position.set(s*.02,0,0);ej.castShadow=true;fa.add(ej)}   // 굽혔을 때 팔꿈치 틈을 메우는 둥근 속
-    {const sd=a.userData.joint;a.children.forEach(m=>{if(m.isMesh&&m!==sd)m.onBeforeRender=()=>{sd.visible=Math.abs(a.rotation.z)>.7||Math.abs(a.rotation.x)>1.4}})}
+    {const sd=a.userData.joint;a.children.forEach(m=>{if(m.isMesh&&m!==sd)m.onBeforeRender=()=>{sd.visible=Math.abs(a.rotation.z)>.5||Math.abs(a.rotation.x)>.9}})}
     if(out.dive)box(.125*asz,.14,.145*asz,0x14141a,s*.02,-.68+.34,0,a.userData.elbow);else{const hs=shade(skin,.96),hk=asz*(!male&&o.age>=13?.9:1),put=(g,x,y,z,sx)=>{const m=new THREE.Mesh(g,mat(hs));if(m.material.side!==THREE.DoubleSide){const C=window.__HSM||(window.__HSM={});m.material=C[hs]||(C[hs]=Object.assign(m.material.clone(),{side:THREE.DoubleSide}))}m.position.set(x,y,z);m.scale.setScalar(sx);m.castShadow=true;a.userData.elbow.add(m)};
       put(handGeo(),s*.02,-.268,.004,hk);
       const TG=window.__SPG,tm=new THREE.Mesh(TG,mat(hs));tm.scale.set(.02*hk,.05*hk,.025*hk);tm.position.set(s*.02-s*.044*hk,-.268-.066*hk,.004+.022*hk);tm.rotation.set(-.2,0,-s*.3);a.userData.elbow.add(tm)}   // 손: 손바닥 · 손가락 · 엄지
@@ -488,7 +564,7 @@ function buildPerson(o){
     arms.push(a);
   }
   BODYR=0;RK=1;
-  const head=new THREE.Group();head.position.set(0,1.34,0);body.add(head);
+  const head=new THREE.Group();head.position.set(0,1.34,0);head.name='hd';body.add(head);
   BODYR=0;const sqHead=faceG==='S'?(male?.36:.47):faceG==='A'?(male?.27:.37):faceG==='C'?(male?.06:.1):(o.look&&o.look.faceShape)==='square'?.13:(male?.21:.29);{let hg=headGeo(sqHead);if(faceG==='S'){const C=window.__SHEAD||(window.__SHEAD={}),k=String(sqHead);if(!C[k]){const g=hg.clone(),a=g.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i)+.36,w=1-.06*Math.exp(-Math.pow((y-.18)/.11,2)),lift=.045*Math.min(1,Math.pow(x/.27,2))*sm01(.25,.04,y);a.setXYZ(i,x*w,y+lift-.36,a.getZ(i))}g.computeVertexNormals();C[k]=g}hg=C[k]}const hm=new THREE.Mesh(hg,mat(skin));hm.position.set(0,.36,0);if(bd==='fat')hm.scale.set(1.07,1,1);hm.castShadow=hm.receiveShadow=true;head.add(hm)}   /* 얼굴: 이마에서 턱까지 한 덩어리 곡면 */
   const LK=o.look||{},nz=LK.nose==='high'?1.3:LK.nose==='small'?.75:(LK.noseShape==='long'?1.3:LK.noseShape==='button'?.82:LK.noseShape==='pointed'?1.12:1),nw=LK.noseShape==='wide'?1.45:LK.noseShape==='pointed'?.78:LK.noseShape==='button'?1.12:1,lpz=LK.lips==='full'?1.5:LK.lips==='thin'?.7:1,chinW=LK.jaw==='vline'?.17:LK.jaw==='soft'?.32:.26,eyeC=LK.eye||0x2a2140,es=LK.eyeShape||'round',gr=LK.grade||o.grade||'B',gm=gr==='S'?.98:gr==='A'?1.08:gr==='C'?.88:1;   // 외모 등급: A(잘생김·예쁨) · B(평범) · C(못생김)
   const FS=LK.faceShape||'oval',MS=LK.mouthShape||'normal',mw=MS==='wide'?1.32:MS==='small'?.74:1,tilt=LK.eyeTilt==='up'?.16:LK.eyeTilt==='down'?-.14:0,ex=LK.eyeGap==='wide'?.2:LK.eyeGap==='close'?.145:.17,BS=LK.browShape||'straight',browRot=BS==='angry'?.22:BS==='soft'?-.22:BS==='arched'?.1:0,er=LK.ears==='big'?1.45:LK.ears==='small'?.8:1,fxs=FS==='round'?1.06:FS==='long'?.93:FS==='heart'?.98:1,fys=FS==='round'?.96:FS==='long'?1.09:1;   // 얼굴 개성: 얼굴형 · 입 · 눈매 · 눈 간격 · 눈썹 · 귀
@@ -496,7 +572,7 @@ function buildPerson(o){
   for(const s of[-1,1]){
     {const EG=window.__SPG||(window.__SPG=new THREE.SphereGeometry(1,18,12)),ear=(rx,ry,rz,x,y,z,c)=>{const m=new THREE.Mesh(EG,mat(c));m.scale.set(rx*er,ry*er,rz*er);m.position.set(x,y,z);head.add(m)};ear(.032,.062,.044,s*.35,.35,-.015,skin);ear(.01,.036,.024,s*(.35+.028*er),.353,-.01,shade(skin,.82))}   /* 귀: 작고 둥근 귓바퀴 + 귓불 + 안쪽 오목한 그늘 */
   }
-  sFace(head,male,hair,skin,eyeC,sqHead,gr,LK);
+  const expr=o.expr||LK.expr,fg=new THREE.Group();fg.userData.keep=true;head.add(fg);sFace(fg,male,hair,skin,eyeC,sqHead,gr,LK,expr);const face={g:fg,args:[male,hair,skin,eyeC,sqHead,gr,LK],cur:EXPR[expr]?expr:'neutral'};
   if(LK.mole)box(.03,.03,.02,0x5a3a2a,LK.mole==='l'?-.2:.2,.15,.337,head,{ns:true});   // 점
   if(LK.freckles){for(const [x,y] of[[-.26,.3],[-.2,.26],[-.12,.3],[.12,.3],[.2,.26],[.26,.3]])box(.03,.03,.02,0x9a6a4a,x,y,.325,head,{ns:true})}
   if(LK.glasses){const fc=shade(LK.frame||0x2a2a30,.68);for(const s of[-1,1]){const x=s*.146,y=.388;box(.25,.022,.025,fc,x,y+.14,.338,head,{ns:true});box(.25,.022,.025,fc,x,y-.1,.338,head,{ns:true});box(.022,.24,.025,fc,x-.125,y+.02,.338,head,{ns:true});box(.022,.24,.025,fc,x+.125,y+.02,.338,head,{ns:true})}box(.05,.03,.03,fc,0,.468,.34,head,{ns:true});box(.04,.03,.4,fc,-.36,eyeY+.08,.16,head,{ns:true});box(.04,.03,.4,fc,.36,eyeY+.08,.16,head,{ns:true})}
@@ -535,8 +611,9 @@ function buildPerson(o){
   head.children.forEach(c=>{if(!c.userData.keep&&c.position.y>.58){c.position.y=.58+(c.position.y-.58)*.8;c.scale.y*=.9}});   // 정수리 위 머리 파츠는 더 낮게
   body.children.forEach(c=>{if(legs.indexOf(c)>=0)return;if(c===head||arms.indexOf(c)>=0){c.position.y=.7+(c.position.y-.7)*1.1;return}if(c.position.y>.72||c.position.y===0){c.position.y=c.position.y*1.1-.07;c.scale.y*=1.1}});   // 몸통 10% 길게(엉덩이 .7 기준): 목·어깨·옷이 함께 올라간다
   if(faceG==='C')body.scale.x*=.9;   // 못생김: 가로 폭 10% 줄임 (얼굴 · 몸 · 팔다리 모두, 게임에서 g 크기를 바꿔도 유지)
+  shoulderFollow(shm,arms,asz);   // 몸통 늘리기 뒤에 붙인다
   if(out.costume)costumeEnd({out,head,arms,legs,lsz});
-  return {g,body,legs,arms,head,male,age:o.age,mask,costume:out.costume||null};
+  return {g,body,legs,arms,head,male,age:o.age,mask,costume:out.costume||null,face,tilt:(EXPR[expr]&&EXPR[expr].tilt)||0};
 }
 /* 아이: 머리는 크고 몸통·팔은 작게 (어른 몸을 줄이기만 하면 어른 같아 보인다) */
 function kidify(p){if(!p||p.kidded)return;p.kidded=1;p.head.scale.multiplyScalar(1.75);p.arms.forEach(a=>{a.scale.set(.85,.8,.85)});p.legs.forEach(l=>{l.scale.set(.9,.9,.9)})}
@@ -603,6 +680,7 @@ function poseTick(p,pose,t){
     case'swim':{arms[0].rotation.x=t*6;arms[1].rotation.x=t*6+Math.PI;legs[0].rotation.x=Math.sin(t*14)*.4;legs[1].rotation.x=-Math.sin(t*14)*.4;head.rotation.y=Math.sin(t*3)*.3;break}
     case'wave':{arms[1].rotation.x=-2.7+Math.sin(t*7)*.3;arms[0].rotation.x=Math.sin(t*1.5)*.06;head.rotation.y=Math.sin(t*1.2)*.2;break}
     case'pray':{arms[0].rotation.x=-1.0;arms[1].rotation.x=-1.0;arms[0].rotation.z=-.45;arms[1].rotation.z=.45;head.rotation.x=.45;body.rotation.x=.05;body.position.y=Math.sin(t*1.2)*.01;break}
+    case'kneel':{arms[0].rotation.x=-1.0;arms[1].rotation.x=-1.0;arms[0].rotation.z=-.45;arms[1].rotation.z=.45;head.rotation.x=.4;body.position.y=-.24+Math.sin(t*9)*.006;break}   // 무릎 꿇고 두 손 모아 빌기
     case'preach':{arms[0].rotation.x=-.5+Math.sin(t*2.3)*.5;arms[1].rotation.x=-1.0+Math.sin(t*3.1)*.6;head.rotation.y=Math.sin(t*1.1)*.25;body.position.y=Math.abs(Math.sin(t*2.3))*.02;break}
     case'bowl':{const k=(t*.5)%1;if(k<.5){arms[1].rotation.x=-.2+k*.6;body.rotation.x=0}else{const u=(k-.5)*2;arms[1].rotation.x=-1.8*Math.sin(u*Math.PI);body.rotation.x=.25*Math.sin(u*Math.PI);legs[0].rotation.x=-.4*Math.sin(u*Math.PI)}arms[0].rotation.x=.1;head.rotation.y=-.2;break}
     case'sing':{arms[1].rotation.x=-1.5;arms[1].rotation.z=.2;arms[0].rotation.x=Math.sin(t*2.6)*.5-.3;head.rotation.x=-.12+Math.sin(t*5)*.05;body.position.y=Math.abs(Math.sin(t*2.6))*.03;break}
@@ -650,7 +728,7 @@ function poseTick(p,pose,t){
     else if(pose==='run'){bend(0,-1.3);bend(1,-1.3)}
     else if(pose==='wave')bend(1,-.75+Math.sin(t*7)*.35,.3);
     else if(pose==='clap'){bend(0,-1.0,.55);bend(1,-1.0,.55)}
-    else if(pose==='pray'){bend(0,-1.15,.5);bend(1,-1.15,.5)}
+    else if(pose==='pray'||pose==='kneel'){bend(0,-1.15,.5);bend(1,-1.15,.5)}
     else if(pose==='sing')bend(1,-1.6,.7);
     else{for(const i of[0,1]){const x=arms[i].rotation.x;if(!['sleep','swim','jack','lift','shoot','aim','swing','dig','carry','bowl','dance','peace'].includes(pose))bend(i,x<-.6?-Math.min(.7,(-x-.6)*.8):0,x<-.6?Math.min(.45,(-x-.6)*.5):0)}}
     arms.forEach((a,i)=>{if(a.userData.elbow)a.userData.elbow.rotation.x=E[i]})}
@@ -662,7 +740,9 @@ function poseTick(p,pose,t){
     else if(pose==='kick')k=i?.1:Math.max(0,Math.sin(t*5))*1.2;
     else if(pose==='shoot')k=Math.max(0,-l.rotation.x)*1.8;
     else if(pose==='dig'&&!i)k=.55;
+    else if(pose==='kneel')k=1.76;   // 발끝이 바닥에 묻히지 않게 종아리를 살짝 든다
     kn.rotation.x=k});
+  if(p.tilt)head.rotation.x+=p.tilt;   // 표정에 따른 고개 각도
 }
 function placePerson(p,x,y,z,yaw,lying){
   p.g.position.set(x,y,z);

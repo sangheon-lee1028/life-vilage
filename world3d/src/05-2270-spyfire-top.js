@@ -30,8 +30,8 @@
     /* 미행자들 : 신문 · 선글라스 · 모자 */
     const tails=[];for(let i=0;i<3;i++){const m=MAN(k,[0x4a4a52,0x6a4a3a,0x3a5a4a][i],0x1a1a22,{hair:0x2a2a2a});m.g.position.set(-14-i*4,0,2+(i%2)*2.4);m.g.rotation.y=-PI/2;bx(m.g,.5,.12,.5,0x14141a,0,1.86,0);bx(m.g,.7,.5,.05,0xf4f0e0,.4,1.15,-.25);tails.push(m)}
     /* 교관 : 옥상에서 쌍안경 + 스톱워치 / 지붕 위 감시 카메라 */
-    k.B(8,1,6,0x8a7a6a,18,12.5,-14);const ins=MAN(k,0x2a2a38,0x14141c,{hair:0x6a6a72});ins.g.position.set(18,13,-14);ins.g.rotation.y=PI*.1;bx(ins.g,.3,.2,.5,0x14141a,0,1.55,-.35);
-    k.sign('교관 : 3분 안에 미행 3명을 찾아라',18,15.4,-11.2,12,1.1,'#fff','#2a2a38',28);
+    k.B(7,8.2,4,0x8a7a6a,8,4.1,-16.5);for(const x of[-2,0,2])for(const y of[2,4.4,6.6])k.B(1.1,1,.1,0x4a5a6a,8+x,y,-14.46,{ns:true});const ins=MAN(k,0x2a2a38,0x14141c,{hair:0x6a6a72});ins.g.position.set(8,8.2,-15.4);ins.g.rotation.y=PI*.1;bx(ins.g,.3,.2,.5,0x14141a,0,1.55,-.35);
+    balloon('미행 3명 찾아!',k.root,8,10.3,-15.4,{s:2.4});
     /* 시장 사람들 : 지나가는 행인 */
     const ppl=[];for(let i=0;i<16;i++){const m=MAN(k,cols[i%6],[0x3a3a4a,0x5a4a3a][i%2],{hair:[0x14100c,0x6a3a1a,0x2c3856][i%3],scale:.95});m.g.position.set(-26+i*3.4,0,-4+(i%4)*2.4);m.g.rotation.y=i%2?PI/2:-PI/2;ppl.push(m)}
     /* 식별 선 : 훈련생→미행자 시선 점선 (깜빡) */
@@ -68,7 +68,7 @@
     /* 구조된 시민들 + 구급대 */
     for(let i=0;i<5;i++)addNpc(k.o,8+(i%3)*1.4,12-Math.floor(i/3)*1.8,PI*.8,{pose:i%2?'sit':'idle',age:20+i*8,male:i%2===0,outfit:GKOUT([0x8aa0c8,0xe8c898,0x3aa86a][i%3],0x3a3a4a,{})});k.B(1.8,.5,.9,0xf4f4f6,-10,.4,12);k.B(1.8,.5,.9,0xf4f4f6,-10,.4,13.4);
     const rescuer=MAN(k,0xe8a83a,0x2a2a32,{hair:0x14141a});rescuer.g.position.set(-8,0,-4);const vict=MAN(k,0x8a3aa8,0x3a3a4a,{hair:0x6a3a1a});
-    k.npc(0,12,PI,'preach',true,48,GKOUT(0xffffff,0x2a2a38,{jacket:0xd8283a,tie:0x14141a}));k.sign('지휘 : 제연 팬 가동 · 4구역 진입',0,6.4,10,10,.9,'#ffd23f','#14141a',26);
+    k.npc(0,12,PI,'preach',true,48,GKOUT(0xffffff,0x2a2a38,{jacket:0xd8283a,tie:0x14141a}));balloon('4구역 진입!',k.root,0,2,12,{s:2,who:k.o});
     /* 제연 팬 + 스프링클러 물줄기 */
     for(let i=0;i<4;i++){const f=k.M(new THREE.CylinderGeometry(1.2,1.2,3,12),0x8a8e98,-6+i*4,9.2,-4-i*10,0x08080a);f.rotation.x=PI/2}
     const rotors=[];for(let i=0;i<4;i++)rotors.push(bx(k.root,.2,2.2,.1,0x3a3a42,-6+i*4,9.2,-2.4-i*10));

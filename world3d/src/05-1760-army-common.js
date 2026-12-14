@@ -13,7 +13,8 @@
     const sky=(w,h,x,y,z,ry)=>canvasPlane(w,h,64,256,(c,cw,ch)=>{const g=c.createLinearGradient(0,0,0,ch);stops.forEach((s,i)=>g.addColorStop(i/(stops.length-1),s));c.fillStyle=g;c.fillRect(0,0,cw,ch)},k.root,x,y,z,ry);
     sky(k.W*3,k.H*4,0,k.H*1.4,-k.D/2-k.D*.8,0);sky(k.D*3,k.H*4,-k.W/2-k.W*.8,k.H*1.4,0,PI/2)};
   const SOLD=(c)=>GKOUT(c||0x4a5a3a,0x3a4a2a,{jacket:c||0x4a5a3a,cap:0x3a4a2a,shoe:0x1a1a14});
-  const CAP=(k,lines,y,z,w,ry)=>{const cs=lines.map(t=>k.sign(t,0,y,z,w||11,1.1,'#fff','#2a3a2a',40,ry));cs.forEach(c=>c.visible=false);return T=>{const i=Math.floor(T/2.8)%cs.length;cs.forEach((c,j)=>c.visible=j===i)}};
+  /* 교관이 외치는 구령: 말풍선을 돌아가며 띄운다 */
+  const CAP=(k,lines,x,y,z,sc,tl)=>{const cs=lines.map(t=>balloon(t,k.root,x,y,z,{s:sc||1.8,who:k.o,tail:tl||0}));cs.forEach(c=>c.visible=false);return T=>{const i=Math.floor(T/2.8)%cs.length;cs.forEach((c,j)=>c.visible=j===i)}};
   const SAND=(k,x,z,n,rows)=>{for(let r=0;r<(rows||2);r++)for(let i=0;i<n;i++)k.B(.56,.24,.34,[0xc8b488,0xbca878][(i+r)%2],x+(i-(n-1)/2)*.58+(r%2)*.29,.12+r*.25,z,{ns:true})};
 
   /* ===================== 🎯 실탄 사격장 (1단계) ===================== */
@@ -29,13 +30,14 @@
     /* 뒤 흙둑 + 통제탑 + 붉은 깃발 */
     B(36,4,4,0x8a7a5a,0,2,-20);B(36,.3,4.2,0x6a8a3a,0,4.1,-20,{ns:true});
     B(3,5,3,0x7a8a6a,17,2.5,-1);B(3.6,.3,3.6,0x4a5a3a,17,5.15,-1);B(.1,.8,2.4,0xcfe0f0,15.45,3.8,-1,{ns:true});k.flag(17,-4,'#c8283a','#c8283a',7);
-    k.npc(15,1,-PI/2,'wave',true,40,GKOUT(0x3a4a2a,0x2a3a1a,{jacket:0x3a4a2a,cap:0x1a1a14,tie:0xd8b84a}));
+    k.npc(-1.4,7.9,PI*.85,'wave',true,40,GKOUT(0x3a4a2a,0x2a3a1a,{jacket:0x3a4a2a,cap:0x1a1a14,tie:0xd8b84a}));
     /* 사수들 (가운데 칸은 주인공) + 뒤에서 지켜보는 조교 */
     LX.forEach((x,i)=>{if(x!==0)k.npc(x,6.4,PI,'aim',i%3!==1,21+i,SOLD())});
     for(const x of[-5,5])k.npc(x,9.4,PI,'idle',true,26,GKOUT(0x3a4a2a,0x2a3a1a,{jacket:0x3a4a2a,cap:0xd8b84a}));
+    for(const n of k.o.npcs){const q=n.p.g.position;if(q.z>5.7&&q.z<8.7)q.y=.3}   /* 사대(높이 .3) 위에 선다 */
     /* 총구 불꽃 + 연기 */
     const fx=LX.map((x,i)=>({f:G(k,.22,.22,.22,0xffd24a,x+.08,1.45,5.3),s:SPH(k,.18,0xe8e8e4,x,1.5,5.2,0x404040,.6),ph:i*.71}));
-    const tick=CAP(k,['사로 준비 끝!','조준… 사격 개시!','명중! 잘했다!','탄피 확인! 사격 중지!'],5.4,-17.7,12);
+    const tick=CAP(k,['사로 준비 끝!','조준… 사격 개시!','명중! 잘했다!','사격 중지!'],-1.4,3.3,7.9,1.3,-1);
     k.ticks.push(T=>{tick(T);fx.forEach(o=>{const q=(T*.9+o.ph)%1;o.f.visible=q<.05;const s=(q-.0)*2;o.s.visible=q<.5;o.s.position.y=1.5+s*.8;o.s.scale.setScalar(.6+s*2);o.s.material.opacity=.55*(1-q*2)});
       tg.forEach(o=>{const q=(T*.35+o.ph)%1;o.g.rotation.x=q<.55?0:q<.62?-(q-.55)/.07*1.4:q<.9?-1.4:-1.4*(1-(q-.9)/.1);o.dust.material.opacity=q>.55&&q<.68?.6*(1-(q-.55)/.13):0;o.dust.scale.setScalar(1+(q-.55)*8)})});GFIN(k)});
 
@@ -60,7 +62,7 @@
     const tent=k.M(new THREE.ConeGeometry(2.4,2.2,4),0x4a5a3a,-12,1.1,7);tent.rotation.y=PI/4;
     for(let i=0;i<70;i++)B(.5,.04,.5,[0x3a4a2a,0x5a6a3a,0x6a5a3a][i%3],9+(i%10)*.5,2.2+((i*7)%5)*.02,4+Math.floor(i/10)*.5,{ns:true});for(const [x,z] of[[9,4],[13.4,4],[9,7.4],[13.4,7.4]])B(.08,2.2,.08,0x6a5a3a,x,1.1,z,{ns:true});
     k.npc(-1,3.4,PI*.9,'wave',true,34,GKOUT(0x3a4a2a,0x2a3a1a,{jacket:0x3a4a2a,cap:0x1a1a14,tie:0xd8b84a}));
-    const tick=CAP(k,['진지 공사 · 해 지기 전에 끝낸다!','허리 숙이고! 한 삽 더!','모래주머니 두 줄 더 쌓아!','잘했다! 물 마시고 10분 휴식!'],6.6,-12,13);
+    const tick=CAP(k,['해 지기 전에!','한 삽 더!','두 줄 더!','10분 휴식!'],-1,3.6,3.4,1.8);
     k.ticks.push(T=>{tick(T);piles.forEach((p,i)=>{const g=(T*.05+i*.13)%1;p.scale.set(.8+g*.8,.8+g*.9,.8+g*.8)});
       clods.forEach(c=>{const q=(T*1.5+c.ph)%1;const u=Math.min(1,q*1.6);c.m.visible=q<.62;c.m.position.set(c.x+(c.tx-c.x)*u,.4+Math.sin(u*PI)*1.3,c.z+(c.tz-c.z)*u);c.m.rotation.x=T*6})});GFIN(k)});
 
@@ -69,7 +71,7 @@
     OPEN(k,['#5a9ae0','#a8d0f4','#eef0e4']);
     /* 사열대 + 교관 + 확성기 */
     B(6,1,3,0x8a8a7a,0,.5,-6);B(6,2.6,.3,0x5a6a4a,0,2.3,-7.4);k.sign('○○사단 전투체력 훈련',0,3.2,-7.2,5.6,.7,'#fff','#2a3a2a',30);
-    k.npc(0,-5.6,0,'wave',true,44,GKOUT(0x3a4a2a,0x2a3a1a,{jacket:0x3a4a2a,cap:0x1a1a14,tie:0xd8b84a}));
+    k.npc(-1.5,-5.4,0,'wave',true,44,GKOUT(0x3a4a2a,0x2a3a1a,{jacket:0x3a4a2a,cap:0x1a1a14,tie:0xd8b84a}));k.o.npcs[k.o.npcs.length-1].p.g.position.y=1;
     for(const x of[-2.6,2.6]){B(.1,2.4,.1,0x6a6a6a,x,2.2,-6.4,{ns:true});k.M(new THREE.ConeGeometry(.3,.5,10,1,true),0xe8e8e8,x,3.4,-6.2).rotation.x=-PI/2}
     /* 병사 80명: 주인공(맨 앞 가운데)과 다 같이 팔벌려뛰기 */
     const ppl=[];for(let r=0;r<8;r++)for(let c=0;c<10;c++){const x=-9+c*2,z=.6+r*1.8;if(r===0&&(c===4||c===5))continue;ppl.push({x,z,yaw:PI,top:[0x4a5a3a,0x55653f][(r+c)%2],bottom:0x3a4a2a,cap:0x3a4a2a,ph:0})}
@@ -84,6 +86,6 @@
     /* 국기·부대기 · 연막(초록) · 흙먼지 */
     k.flag(-22,-14,'#fff','#c83a3a',9);k.flag(22,-14,'#2a5a2a','#ffd23f',9);
     const smoke=[];for(let i=0;i<10;i++)smoke.push({m:SPH(k,.6,[0x8ad88a,0xc8f0c8][i%2],19,1,24,0x204020,.5),ph:i/10});
-    const tick=CAP(k,['하나! 둘! 셋! 넷!','팔 끝까지 뻗는다! 다 같이!','마지막 구호는 생략한다!','좋아! 오늘 최고 기록!'],7.4,25,12,PI);
+    const tick=CAP(k,['하나! 둘! 셋! 넷!','팔 쭉!','구호 생략!','최고 기록!'],-1.5,3.4,-5.4,1.2,-1);
     k.ticks.push(T=>{tick(T);rope.rotation.z=Math.sin(T*1.6)*.05;smoke.forEach(s=>{const q=(T*.2+s.ph)%1;s.m.position.set(19-q*3,1+q*5,24+Math.sin(q*6+s.ph*9));s.m.scale.setScalar(1+q*3);s.m.material.opacity=.5*(1-q)})});GFIN(k)});
 })();

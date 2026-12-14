@@ -44,6 +44,8 @@ function box(w,h,d,c,x,y,z,parent,opt){
 }
 const glow=(w,h,d,c,x,y,z,p)=>{const m=new THREE.Mesh(geo(w,h,d),bas(c));m.position.set(x,y,z);if(p)p.add(m);return m};
 
+/* 글 점검용: 이 글판을 만든 장면 파일 이름 */
+const srcOf=()=>((new Error().stack||'').match(/w3d\/(?!01-core)[\w.-]+\.js:\d+/g)||[]).slice(0,2).join(' ');
 /* 글자 간판: 글꼴이 늦게 로드돼도 다시 그린다 */
 const SIGNS=[];
 function drawSign(s){
@@ -57,9 +59,47 @@ function sign(text,bw,bh,bg,fg,parent,x,y,z,ry,o){
   const tex=new THREE.CanvasTexture(cv);
   const s={cv,tex,text,bg,fg,fs:o.fs||.58,border:o.border};drawSign(s);SIGNS.push(s);
   const m=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),new THREE.MeshBasicMaterial({map:tex}));
-  m.position.set(x,y,z);if(ry)m.rotation.y=ry;if(parent)parent.add(m);return m;
+  m.userData.tx=text;m.userData.src=srcOf();m.position.set(x,y,z);if(ry)m.rotation.y=ry;if(parent)parent.add(m);return m;
 }
 if(document.fonts&&document.fonts.load){document.fonts.load('40px Jua','가나다').then(()=>SIGNS.forEach(drawSign)).catch(()=>{})}
+
+/* ===== 💬 만화 말풍선: 사람이 하는 말은 간판이 아니라 꼬리 달린 풍선으로 =====
+ * (x,y,z)는 꼬리 끝(말하는 사람 머리 위). o.who=장면 객체를 주면 (x,z)에 가장 가까운 사람을 찾아 머리를 따라간다.
+ * 늘 화면을 마주 본다. '!'로 끝나면 뾰족한 외침, '(…)'로 감싸면 점선 속말.
+ * o.s 크기 배율, o.up 꼬리를 늘려 풍선만 위로(겹칠 때), o.tail -1·0·1 꼬리 방향(null 이면 꼬리 없음), o.color 글자색. 돌려주는 것은 그룹(position·visible·scale 그대로 쓰면 된다). */
+const BALLOONS=[];
+function balloon(text,parent,x,y,z,o){
+  o=o||{};const think=/^\(.*\)$/.test(text),t=think?text.slice(1,-1):text,shout=!think&&/!\s*\S{0,2}$/.test(t)&&o.tail!==null;
+  const lines=[t];if(t.length>11){const mid=t.length/2;let cut=-1;for(let i=0;i<t.length;i++)if(t[i]===' '&&(cut<0||Math.abs(i-mid)<Math.abs(cut-mid)))cut=i;if(cut>0)lines.splice(0,1,t.slice(0,cut),t.slice(cut+1))}
+  const FONT="28px Jua,'Malgun Gothic',sans-serif",mc=document.createElement('canvas').getContext('2d');mc.font=FONT;
+  const tw=Math.max(...lines.map(l=>mc.measureText(l).width||l.length*28));
+  const bw=Math.ceil(Math.max(48,tw+(shout?54:30))),bh=lines.length*31+(shout?28:14),tail=o.tail===null?0:13+Math.round((o.up||0)/.008),pad=8,cw=bw+pad*2,ch=bh+tail+pad*2;
+  const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const tex=new THREE.CanvasTexture(cv);tex.minFilter=THREE.LinearFilter;tex.generateMipmaps=false;
+  const draw=()=>{const c=cv.getContext('2d');c.clearRect(0,0,cw,ch);
+    const mx=cw/2,my=pad+bh/2,side=o.tail||0;
+    const body=()=>{c.beginPath();
+      if(shout){const n=Math.max(14,Math.round((bw+bh)/22)),rx=bw/2,ry=bh/2;for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2,r=i%2?.84:1,px=mx+Math.cos(a)*rx*r,py=my+Math.sin(a)*ry*r;i?c.lineTo(px,py):c.moveTo(px,py)}}
+      else{const x0=pad,y0=pad,x1=pad+bw,y1=pad+bh,r=Math.min(20,bh/2);c.moveTo(x0+r,y0);c.arcTo(x1,y0,x1,y1,r);c.arcTo(x1,y1,x0,y1,r);c.arcTo(x0,y1,x0,y0,r);c.arcTo(x0,y0,x1,y0,r)}
+      c.closePath()};
+    const tip=()=>{c.beginPath();const bx=mx+side*bw*.18,by=pad+bh-(shout?bh*.14:3);c.moveTo(bx-8,by);c.lineTo(bx+side*10,ch-pad);c.lineTo(bx+8,by);c.closePath()};
+    c.lineJoin='round';c.lineWidth=7;c.strokeStyle='#1c1c26';if(think)c.setLineDash([12,9]);
+    body();c.stroke();c.setLineDash([]);if(tail){tip();c.stroke()}
+    c.fillStyle='#fff';body();c.fill();if(tail){tip();c.fill()}
+    c.fillStyle=o.color||(think?'#5a5a6a':'#1c1c26');c.font=FONT;c.textAlign='center';c.textBaseline='middle';
+    lines.forEach((l,i)=>c.fillText(l,mx,my+(i-(lines.length-1)/2)*31+2));tex.needsUpdate=true};
+  draw();BALLOONS.push(draw);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false,depthWrite:false,fog:false}));
+  const K=.0072;sp.scale.set(cw*K,ch*K,1);sp.renderOrder=1100;   /* 글자·풍선 크기는 K 하나로 */
+  if(tail)sp.center.set((cw/2+(o.tail||0)*(bw*.18+10))/cw,pad/ch);else sp.center.set(.5,.5);
+  const g=new THREE.Group();g.add(sp);g.position.set(x,y,z);if(o.s)g.scale.setScalar(o.s);g.userData.tx=text;g.userData.src=srcOf();g.userData.at={o:o.who,x,y,z};if(parent)parent.add(g);
+  if(o.who){let who=null;const v=new THREE.Vector3();sp.frustumCulled=false;
+    sp.onBeforeRender=()=>{if(!who){let best=3;for(const n of o.who.npcs||[]){const d=Math.hypot(n.p.g.position.x-o.who.cx-x,n.p.g.position.z-z);if(d<best){best=d;who=n}}if(!who)return}
+      const G=who.p.g,h=G.getObjectByName('hd'),s=G.scale.x||1;
+      if(h){h.getWorldPosition(v);v.y+=.62*s}else{v.copy(G.position);v.y+=1.95*s}
+      parent.worldToLocal(v);g.position.copy(v)}}
+  return g;
+}
+if(document.fonts&&document.fonts.load)document.fonts.load('30px Jua','가나다').then(()=>BALLOONS.forEach(f=>f())).catch(()=>{});
 
 /* ===== 표면 무늬: 마루·타일·카펫·잔디·모래·돌 등을 작은 그림(캔버스)으로 입혀서 밋밋한 색 대신 질감이 나게 한다 ===== */
 const TEXB={},TEXM={};
@@ -102,6 +142,6 @@ function canvasPlane(pw,ph,cw,ch,draw,parent,x,y,z,ry){
   it.run=()=>{if(it.cv)run()};CPS.push(it);
   const gk=pw+'_'+ph,m=new THREE.Mesh(CP_GEO[gk]||(CP_GEO[gk]=new THREE.PlaneGeometry(pw,ph)),new THREE.MeshBasicMaterial({map:tex,transparent:true}));
   m.onBeforeRender=function(){if(!it.cv)run();this.onBeforeRender=function(){}};
-  m.position.set(x,y,z);if(ry)m.rotation.y=ry;if(parent)parent.add(m);return m;
+  m.userData.dr=[draw,cw,ch];m.userData.src=srcOf();m.position.set(x,y,z);if(ry)m.rotation.y=ry;if(parent)parent.add(m);return m;
 }
 if(document.fonts&&document.fonts.load)document.fonts.load('40px Jua','가나다').then(()=>CPS.forEach(i=>i.run())).catch(()=>{});

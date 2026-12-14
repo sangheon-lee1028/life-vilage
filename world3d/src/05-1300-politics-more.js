@@ -62,8 +62,8 @@
     const dome=k.M(new THREE.SphereGeometry(5,28,14,0,PI*2,0,PI/2),0x5a8aa8,0,9,-12);const dm=dome;B(.3,3,.3,0xcfcfd8,0,15.8,-12,{ns:true});
     for(let i=0;i<9;i++)B(30-i*.4,.24,2.2,0xd8d0c4,0,.12+i*.0,-6.4+i*.15-.0,{ns:true});
     k.sign('국 회 의 사 당',0,7,-8.6,10,.9,'#fff','#2a2a3a',34);
-    B(18,.9,7,0x6a1a2a,0,.45,-2);B(18.2,.14,7.2,0xd8b84a,0,.95,-2,{ns:true});B(1.7,1.5,1,0x5a3a22,0,1.65,-3.4);k.sign('宣誓',0,1.7,-2.88,1.2,.6,'#ffe27a','#5a3a22',24);
-    k.npc(0,-4.2,0,'wave',true,58,GKOUT(0xf4f4f6,0x14142a,{jacket:0x14142a,tie:0x2a4a9a}));addNpc(k.o,-2.6,-3.6,.4,{job:'정치인',pose:'idle',age:64,male:true,outfit:GKOUT(0x14141a,0x14141a,{jacket:0x14141a}),y:.9});addNpc(k.o,2.8,-3.6,-.3,{pose:'cheers',age:56,male:false,outfit:DRESS(0xe8608a),y:.9});
+    B(18,.9,7,0x6a1a2a,0,.45,-2);B(18.2,.14,7.2,0xd8b84a,0,.95,-2,{ns:true});B(1.7,1,1,0x5a3a22,0,1.45,-3.4);k.sign('宣誓',0,1.45,-2.88,1.2,.6,'#ffe27a','#5a3a22',24);
+    k.npc(0,-4.2,0,'wave',true,58,GKOUT(0xf4f4f6,0x14142a,{jacket:0x14142a,tie:0x2a4a9a}),.97);addNpc(k.o,-2.6,-3.6,.4,{job:'정치인',pose:'idle',age:64,male:true,outfit:GKOUT(0x14141a,0x14141a,{jacket:0x14141a}),y:.9});addNpc(k.o,2.8,-3.6,-.3,{pose:'clap',age:56,male:false,outfit:DRESS(0xe8608a),y:.9});
     tgk(k,-6,5.6,-6.6,3.6,2.4);tgk(k,6,5.6,-6.6,3.6,2.4);B(.14,6,.14,0xd8d8e0,-7.9,3.3,-6.6,{ns:true});B(.14,6,.14,0xd8d8e0,4.1,3.3,-6.6,{ns:true});
     B(.14,6,.14,0xd8d8e0,-7.9,3.3,-6.6,{ns:true});
     B(4,.06,24,0x8a1a2a,0,.04,10,{ns:true});

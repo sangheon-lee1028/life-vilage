@@ -41,14 +41,14 @@
     for(let i=0;i<4;i++)k.B(.5,.4,.4,[0xe8803a,0xf4f0e8,0xc8283a,0x3a9ac8][i],.4+i*.2,1.3+Math.floor(i/2)*.0,-3.8+i*.3,{ns:true});
     /* 구독자 카운터 + 떠오르는 채팅 말풍선 */
     const cv=document.createElement('canvas');cv.width=240;cv.height=90;const cx=cv.getContext('2d'),tex=new THREE.CanvasTexture(cv);const cnt=new THREE.Mesh(new THREE.PlaneGeometry(4.4,1.6),new THREE.MeshBasicMaterial({map:tex}));cnt.position.set(6,5,zb+.3);k.root.add(cnt);const drw=n=>{cx.fillStyle='#14141a';cx.fillRect(0,0,240,90);cx.fillStyle='#ff4a4a';cx.font='bold 22px sans-serif';cx.fillText('● LIVE  시청자 3명',12,32);cx.fillStyle='#ffd23f';cx.font='bold 34px sans-serif';cx.fillText('구독자 '+n+'명',12,74);tex.needsUpdate=true};drw(87);
-    const msg=['ㅋㅋㅋ','첫 시청자!','구독 눌렀어요','오늘도 파이팅','목소리 좋다','엄마 오심ㅋㅋ'];const bub=msg.map((t,i)=>TXT(k,t,0,0,0,1.8,.6,'#2a2a38','#fffbe8',0,26));
+    const msg=['ㅋㅋㅋ','첫 시청자!','구독 눌렀어요','오늘도 파이팅','목소리 좋다','엄마 오심ㅋㅋ'];const bub=msg.map((t,i)=>balloon(t,k.root,0,0,0,{tail:null}));
     /* 방문 틈으로 엄마 + 말풍선 */
-    k.B(.2,5,3,0x6a4a2a,12.8,2.5,4);G(k,.05,4.6,1.2,0xfff4d8,12.7,2.4,4);k.npc(11.5,4,-PI/2,'preach',false,45,GKOUT(0xe8d8c8,0x6a5a7a,{}));TXT(k,'밥 먹어~ 방송 그만!',10.2,3.4,4,3.6,.7,'#c8283a','#fffbe8',-PI/2*0,24);
+    k.B(.2,5,3,0x6a4a2a,12.8,2.5,4);G(k,.05,4.6,1.2,0xfff4d8,12.7,2.4,4);k.npc(11.5,4,-PI/2,'preach',false,45,GKOUT(0xe8d8c8,0x6a5a7a,{}));balloon('밥 먹어~!',k.root,11.5,2,4,{s:1.3,color:'#c8283a',who:k.o});
     /* 방 꾸미기 : 포스터 · 인형 · 책상 PC */
     for(let i=0;i<3;i++)canvasPlane(1.6,2.2,60,80,(c,w,h)=>{c.fillStyle=['#ff9ad0','#9ad8ff','#ffd23f'][i];c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font='bold 16px sans-serif';c.textAlign='center';c.fillText('STAR',w/2,40)},k.root,-9+i*2.2,3.6,zb+.2,0);
     k.desk(-9,5,3,1.2,0x7a5a3a,0x6ad0ff);for(let i=0;i<5;i++)SPH(k,.35,[0xffd23f,0xff9ad0,0x9ad8ff,0xf4f4f6,0xc89aff][i],-10+i*.5,.35,8.5,0x201020);
     k.lamp(0,6,0,0xffe8d0,.8,18);const catb=bx(k.root,.9,.5,.5,0xe8a86a,8,.5,-2);
-    k.ticks.push(T=>{ring.material.color.setHex(Math.floor(T*2)%2?0xfff4e0:0xffe8f8);bub.forEach((b,i)=>{const t=((T*.18+i/6)%1);b.position.set(-3+i*1.2+Math.sin(T+i)*.3,2.2+t*3.6,-.2);b.material.opacity=1;b.visible=t<.92});const n=87+Math.floor(T*.7)%40;if(n!==k._n){k._n=n;drw(n)}catb.position.y=.5+Math.abs(Math.sin(T*2))*.03});GFIN(k)});
+    k.ticks.push(T=>{ring.material.color.setHex(Math.floor(T*2)%2?0xfff4e0:0xffe8f8);bub.forEach((b,i)=>{const t=((T*.18+i/6)%1);b.position.set(-3+i*1.2+Math.sin(T+i)*.3,2.2+t*3.6,-.2);b.visible=t<.92});const n=87+Math.floor(T*.7)%40;if(n!==k._n){k._n=n;drw(n)}catb.position.y=.5+Math.abs(Math.sin(T*2))*.03});GFIN(k)});
 
   /* ---------------------------------------------------------------- 크리에이터 · 초대형 도미노 챌린지 (3-4) */
   W('cr_domino_arena',()=>{const k=init(GK('cr_domino_arena',70,50,22,0xc8a068,0x1a1c2a,0x0a0a12,'wood',{pos:[14,12,26],look:[0,1,-6]},{hemi:.7,sun:.4},0x14162a,{x:20,y:0,z:14,yaw:PI*1.2}));

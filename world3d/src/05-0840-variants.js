@@ -70,7 +70,11 @@ const VKITS={
  stack:C=>{const g=C.g;for(let i=0;i<3;i++){const p=C.W(-3.4-i*.7,.2+i*.5);for(let k=0;k<5+i*2;k++)box(.7,.08,.5,0xf4f4f0,p.x,.05+k*.09,p.z,g,{ns:true})}},
  dust:C=>{const g=C.g,ms=[];for(let i=0;i<30;i++){const p=C.W(C.rnd()*10-5,C.rnd()*8-2);ms.push(glow(.05,.05,.05,0xfff0c0,p.x,C.rnd()*5,p.z,g))}C.tick(T=>ms.forEach((m,i)=>{m.position.y+=Math.sin(T*.6+i)*.004;m.position.x+=Math.cos(T*.5+i)*.004}))},
  rays:C=>{const g=C.g;for(let i=0;i<3;i++){const p=C.W(-4+i*3.2,2.4);const m=new THREE.Mesh(new THREE.BoxGeometry(.9,9,.2),new THREE.MeshBasicMaterial({color:0xfff0b0,transparent:true,opacity:.09,depthWrite:false}));m.position.set(p.x,4,p.z);m.rotation.z=.25;g.add(m)}},
- chatbub:C=>{const g=C.g,ms=[];[['…',-2.6],['?',2.4]].forEach(([t,a],i)=>{const p=C.W(a,1.2);ms.push(canvasPlane(1.1,.8,110,80,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(6,6,98,56);c.fillStyle='#333';c.font='bold 40px sans-serif';c.textAlign='center';c.fillText(t,55,50)},g,p.x,2.9+i*.2,p.z,C.faceCamY))});C.tick(T=>ms.forEach((m,i)=>m.position.y=2.9+i*.2+Math.sin(T*2+i)*.1))},
+ chatbub:C=>{const g=C.g,o=C.o,cx=o.base.cx,V=new THREE.Vector3(),mk=(t,d)=>{const b=balloon(t,g,0,2,0,{s:.85,tail:d});b.visible=false;return b},a=mk('…',-1),q=mk('?',1);
+   let who;const at=(b,p,dy)=>{const h=p.getObjectByName('hd');if(h){h.getWorldPosition(V);b.position.set(V.x-cx,V.y+.62*p.scale.y,V.z)}else b.position.set(p.position.x-cx,p.position.y+dy,p.position.z);b.visible=true};
+   C.tick((T,pose,me)=>{if(!me||!me.g)return;at(a,me.g,1.95);
+     if(!who){let best=7;for(const n of[...(o.npcs||[]),...(o.base.npcs||[])]){if(!n.p.g.visible)continue;const d=n.p.g.position.distanceTo(me.g.position);if(d>.5&&d<best){best=d;who=n}}}
+     if(who)at(q,who.p.g,1.95);else q.visible=false})},
  camera:C=>{const g=C.g,p=C.W(-3.2,2.4);for(let i=0;i<3;i++){const a=i*2.1;box(.05,1.5,.05,0x333,p.x+Math.cos(a)*.35,.75,p.z+Math.sin(a)*.35,g,{ns:true})}box(.5,.35,.35,0x15151a,p.x,1.65,p.z,g);glow(.2,.2,.1,0x9ad8ff,p.x,1.65,p.z+.2,g);const q=C.W(3.4,2.4);box(.06,2.4,.06,0x333,q.x,1.2,q.z,g,{ns:true});glow(.9,.5,.4,0xfff4d0,q.x,2.5,q.z,g)},
  bed:C=>{const g=C.g,p=C.W(3.4,1.2);box(1.1,.5,2.4,0xcfd8e0,p.x,.45,p.z,g);box(1,.2,2.2,0xffffff,p.x,.78,p.z,g,{ns:true});box(.8,.18,.5,0xf4f0e8,p.x,.95,p.z-.8,g,{ns:true});box(.04,1.4,.04,0x888,p.x+.7,1.2,p.z,g,{ns:true});glow(.12,.3,.12,0x7bdcff,p.x+.7,1.9,p.z,g)},
  desk:C=>{const g=C.g,p=C.W(0,-1.8);box(2.2,.12,.9,0x8a6a45,p.x,.9,p.z,g);box(.1,.9,.8,0x5a4028,p.x-1,.45,p.z,g);box(.1,.9,.8,0x5a4028,p.x+1,.45,p.z,g);box(.7,.04,.4,0x333,p.x,.98,p.z,g,{ns:true});box(.6,.4,.04,0x222,p.x,1.2,p.z+.22,g,{ns:true});glow(.5,.32,.02,0x7bdcff,p.x,1.2,p.z+.19,g)},
@@ -86,9 +90,103 @@ const VKITS={
  night:C=>{C.o.mood='night'}
 };
 /* 가운데 위쪽에 걸리는 작은 안내 팻말(이벤트마다 다른 문구) */
+/* 팻말 설명글: 짧은 이름표(EVS 의 팻말) → [제목, 장면 설명 한 줄]. 표에 없으면 이름표만 건다 */
+const VX_DESC={
+ "마지막 레이스":["마지막 레이스","마지막 출발선 앞, 숨을 고른다"],
+ "새벽 훈련":["새벽 훈련","아무도 없는 새벽, 땀이 먼저 깬다"],
+ "식단 관리":["식단 관리","치킨 냄새를 뒤로하고 닭가슴살"],
+ "부상":["부상","뛰고 싶은데 몸이 말린다"],
+ "스폰서":["스폰서","내 이름 옆에 로고가 붙을지도"],
+ "인터뷰":["인터뷰","마이크 앞, 첫마디가 제일 어렵다"],
+ "모교 특강":["모교 특강","그때 그 강당, 이번엔 단상 위"],
+ "전지훈련":["전지훈련","캐리어 가득 각오를 싣고 떠난다"],
+ "재대결":["재대결","그날의 패배를 갚을 차례"],
+ "응원":["응원","내 이름을 부르는 소리가 들린다"],
+ "개막식":["개막식","깃발을 들고 맨 앞에 선다"],
+ "학업과 훈련":["학업과 훈련","한 손엔 책, 한 손엔 운동화"],
+ "첫 전국대회":["첫 전국대회","전국에서 모인 얼굴들, 심장이 뛴다"],
+ "선발전":["선발전","태극마크까지 딱 한 번"],
+ "세계선수권":["세계선수권","세계의 벽이 눈앞에 있다"],
+ "올림픽 결승":["올림픽 결승","4년을 걸고 서는 단 한 번의 무대"],
+ "새벽 전화":["새벽 전화","잠든 도시에서 울리는 전화 한 통"],
+ "이웃 할머니":["이웃 할머니","복도 끝, 짐 앞에서 한숨 쉬는 할머니"],
+ "월세 인상":["월세 인상","문자 한 통에 통장이 먼저 떨린다"],
+ "층간소음":["층간소음","새벽 두 시, 위층은 아직도 뛴다"],
+ "꿈 vs 현실":["꿈 vs 현실","옥상 위로 해가 뜨고 고민도 뜬다"],
+ "투표소":["투표소","작은 종이 한 장의 무게"],
+ "소개팅":["소개팅","식어 가는 커피, 뜨거운 귀"],
+ "그 사람의 연락":["그 사람의 연락","비 오는 밤, 화면에 뜬 낯익은 이름"],
+ "마라톤":["마라톤","출발선에 서면 되돌릴 수 없다"],
+ "병문안":["병문안","하얀 병실에 과일 바구니 하나"],
+ "한강 치맥":["한강 치맥","강바람에 치킨, 오늘은 다 괜찮다"],
+ "동창회":["동창회","다들 변했는데 웃음소리는 그대로"],
+ "룸메이트":["룸메이트","냉장고 푸딩은 누가 먹었을까"],
+ "키오스크":["키오스크","뒤에 선 줄이 자꾸 길어진다"],
+ "주운 지갑":["주운 지갑","골목에 떨어진 지갑, 주위엔 아무도 없다"],
+ "중고거래":["중고거래","역 앞 3번 출구, 시세보다 너무 싸다"],
+ "로또 한 장":["로또 한 장","천 원어치 꿈을 지갑에 넣는다"],
+ "투자자":["투자자","돈을 대는 사람의 표정이 굳었다"],
+ "영화제 초청":["영화제 초청","봉투 속에서 나온 초청장"],
+ "캐스팅":["캐스팅","이 얼굴일까, 저 얼굴일까"],
+ "엑스트라":["엑스트라","이름 없는 배역에도 사연은 있다"],
+ "촬영 첫날":["촬영 첫날","첫 슬레이트 소리가 울린다"],
+ "우천 촬영":["우천 촬영","비는 내리고 해는 기다려 주지 않는다"],
+ "영화제 본선":["영화제 본선","레드카펫 끝에 내 이름이 있다"],
+ "투자 유치":["투자 유치","시나리오 한 권으로 설득해야 한다"],
+ "편집실":["편집실","모니터 불빛만 남은 새벽"],
+ "시리즈 제안":["시리즈 제안","이야기를 더 길게 해 볼 기회"],
+ "관객과의 대화":["관객과의 대화","불이 켜지고 질문이 날아온다"],
+ "거장":["거장","내 이름 앞에 붙기 시작한 두 글자"],
+ "단편 영화":["단편 영화","짧지만 전부를 담은 한 편"],
+ "장편 데뷔":["장편 데뷔","초록 배경 앞, 첫 장편의 막이 오른다"],
+ "흥행 감독":["흥행 감독","숫자를 좇을까, 하고 싶은 걸 할까"],
+ "영화제의 밤":["영화제의 밤","샴페인 거품처럼 들뜬 밤"],
+ "첫 시안":["첫 시안","하얀 화면에 첫 선을 긋는다"],
+ "마감 압박":["마감 압박","시계는 가고 시안은 그대로"],
+ "브랜드 리뉴얼":["브랜드 리뉴얼","익숙한 얼굴을 새로 그린다"],
+ "디렉터 제안":["디렉터 제안","이제는 그리는 사람에서 이끄는 사람"],
+ "디자인 스튜디오 대":["디자인 스튜디오 대표","내 이름을 건 스튜디오가 열린다"],
+ "색의 논쟁":["색의 논쟁","파랑이냐 남색이냐, 회의는 두 시간째"],
+ "앱 첫 화면":["앱 첫 화면","첫 화면 하나에 모두가 달라붙었다"],
+ "공모전":["공모전","마감 전날, 마지막 픽셀을 다듬는다"],
+ "까다로운 의뢰인":["까다로운 의뢰인","“느낌은 좋은데 느낌이 아니에요”"],
+ "TV 인터뷰":["TV 인터뷰","카메라가 켜지면 손끝부터 굳는다"],
+ "학생 멘토링":["학생 멘토링","헤매던 내가 길을 알려 준다"],
+ "독립 제안":["독립 제안","회사 밖에서 불어오는 바람"],
+ "번아웃":["번아웃","켜 둔 모니터 앞, 손이 움직이지 않는다"],
+ "클라이언트의 \"느낌":["클라이언트의 “느낌”","그 ‘느낌’을 찾아 열일곱 번째 수정"],
+ "첫 전시":["첫 전시","빈 벽에 첫 작품을 건다"],
+ "평단의 혹평":["평단의 혹평","짧은 평 한 줄이 오래 남는다"],
+ "비엔날레 초청":["비엔날레 초청","세계가 모이는 전시장에서 온 편지"],
+ "대표 작가의 길":["대표 작가의 길","오로라처럼 번지는 내 이름"],
+ "미술관 설립":["미술관 설립","내 그림이 머물 집을 짓는다"],
+ "빛을 기다리다":["빛을 기다리다","단 한 번의 빛을 위해 몇 시간째"],
+ "작품이 안 팔린다":["작품이 안 팔린다","거리의 발길은 그냥 지나간다"],
+ "큐레이터 제안":["큐레이터 제안","다른 작가를 빛낼 자리가 왔다"],
+ "인물 사진":["인물 사진","셔터보다 먼저 마음이 열려야 한다"],
+ "공모전 대상":["공모전 대상","내 이름이 가장 마지막에 불렸다"],
+ "학생 지도":["학생 지도","서툰 손끝에서 옛날의 내가 보인다"],
+ "해외 레지던시":["해외 레지던시","낯선 하늘 아래에서 그리는 몇 달"],
+ "창작의 벽":["창작의 벽","흰 캔버스가 벽처럼 서 있다"],
+ "첫 손님":["첫 손님","가위를 쥔 손이 살짝 떨린다"],
+ "불만 손님":["불만 손님","거울 속 손님의 눈썹이 올라간다"],
+ "웨딩 의뢰":["웨딩 의뢰","인생에서 가장 예쁜 날을 맡았다"],
+ "내 샵 오픈":["내 샵 오픈","간판에 불이 켜지는 첫날"],
+ "뷰티 브랜드 론칭":["뷰티 브랜드 론칭","내 손맛을 병에 담아 세상에"],
+ "단골의 부탁":["단골의 부탁","늘 오던 분이 어렵게 말을 꺼낸다"],
+ "눈물의 손님":["눈물의 손님","머리를 자르다 말고 눈물이 떨어진다"],
+ "화보 촬영":["화보 촬영","조명 아래서 한 올까지 살아야 한다"],
+ "임대료 인상":["임대료 인상","오른 월세 고지서가 거울 옆에 놓였다"],
+ "신입 교육":["신입 교육","가위 잡는 법부터 다시 함께"],
+ "대회 출전":["대회 출전","타이머가 돌고 가위가 춤춘다"],
+ "SNS 후기":["SNS 후기","별점 하나에 하루가 오르내린다"],
+ "손목 통증":["손목 통증","가위를 내려놓고 손목을 주무른다"]
+};
 function vxSign(C,text){
-  if(!text)return;const p=C.W(0,3.2),w=Math.max(2.2,text.length*.42+.8);
-  canvasPlane(w,.9,Math.round(w*90),80,(c,cw,ch)=>{c.fillStyle='rgba(18,22,34,.86)';c.fillRect(2,2,cw-4,ch-4);c.strokeStyle='#ffd23f';c.lineWidth=4;c.strokeRect(5,5,cw-10,ch-10);c.fillStyle='#fff';c.font="bold 34px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2+2)},C.g,p.x+C.r.x*-2.7,3.3,p.z+C.r.z*-2.7,C.faceCamY)}
+  if(!text)return;const d=VX_DESC[text],title=d?d[0]:text,desc=d?d[1]:'',p=C.W(0,3.2),w=Math.max(2.6,title.length*.42+.8,desc.length*.27+1),h=desc?1.35:.9;
+  const m=canvasPlane(w,h,Math.round(w*90),Math.round(h*90),(c,cw,ch)=>{c.fillStyle='rgba(18,22,34,.88)';c.fillRect(2,2,cw-4,ch-4);c.strokeStyle='#ffd23f';c.lineWidth=4;c.strokeRect(5,5,cw-10,ch-10);c.textAlign='center';c.textBaseline='middle';
+    c.fillStyle=desc?'#ffd23f':'#fff';c.font="bold 34px 'Malgun Gothic',sans-serif";c.fillText(title,cw/2,desc?38:ch/2+2,cw-28);
+    if(desc){c.fillStyle='#fff';c.font="24px 'Malgun Gothic',sans-serif";c.fillText(desc,cw/2,86,cw-28)}},C.g,p.x+C.r.x*-2.7,3.3,p.z+C.r.z*-2.7,C.faceCamY);m.scale.setScalar(.85);m.material.depthTest=false;m.renderOrder=1050}
 /* 변형 장면 만들기 */
 function vxBuild(o){
   const b=o.base,g=o.root,sp=b.spots,st=(sp&&(sp.stand||sp.sit))||{x:0,z:0};
@@ -100,7 +198,7 @@ function vxBuild(o){
   g.position.x=b.cx;scene.add(g);o.npcs=[];o.empty=false;o.mood=null;
   for(const k of o.kits){const nm=k.split(':')[0],arg=k.split(':')[1];try{if(nm==='tint')C.tint(parseInt(arg,16),1.1,3);else if(VKITS[nm])VKITS[nm](C)}catch(e){console.warn('kit',nm,e.message)}}
   try{vxSign(C,o.sign)}catch(e){}
-  o.tick=(T,pose,me)=>{if(b.tick)b.tick(T,pose,me);for(let i=0;i<ticks.length;i++)ticks[i](T)};
+  o.tick=(T,pose,me)=>{if(b.tick)b.tick(T,pose,me);for(let i=0;i<ticks.length;i++)ticks[i](T,pose,me)};
   o.built=true;
 }
 function vxDispose(o){

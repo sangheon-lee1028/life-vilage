@@ -42,11 +42,11 @@
   addNpc(o,-1.6,-2.9+1.1,Math.PI,{pose:'sit',age:24,male:false,outfit:CAS(0xf4a8c0)});
   const pl=new THREE.PointLight(0xffc880,1.3,22);pl.position.set(-6,4.2,-2);root.add(pl);const pl2=new THREE.PointLight(0xdfe8ff,.9,16);pl2.position.set(5,4,3);root.add(pl2);
   /* 딸꾹 표시와 흔들리는 시야 */
-  const hic=canvasPlane(1.5,.7,150,70,(c,w,h)=>{c.clearRect(0,0,w,h);c.font="bold 34px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.lineWidth=7;c.strokeStyle='#222';c.strokeText('딸꾹… 😵',w/2,h/2);c.fillStyle='#ffe9a0';c.fillText('딸꾹… 😵',w/2,h/2)},root,4.0,2.9,1.0);hic.material.transparent=true;
+  const hic=balloon('딸꾹… 😵',root,4.0,2,1.0);
   const lamps=[];
   o.tick=T=>{
     dr.position.x=-24+((T*3.2)%60);dr.rotation.y=0;
-    hic.position.y=2.9+Math.sin(T*3)*.08;hic.material.opacity=.6+Math.sin(T*2.4)*.4;
+    hic.position.y=2.9+Math.sin(T*3)*.08;hic.visible=Math.sin(T*2.4)>-.6;
     hl.intensity=.8+Math.sin(T*5)*.12;
   };
 })();

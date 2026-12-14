@@ -45,7 +45,7 @@
     /* 구의원 : 어깨띠 + 절하며 떡 접시 건넴 + 보좌관 + 확성기 반장 */
     const cl=MAN(k,0x2a3a6a,0x14141c,{hair:0x14100c});SASH(cl,0xe8203a);cl.g.position.set(4,0,6);cl.g.rotation.y=PI*1.1;const tray=bx(cl.g,.9,.08,.6,0xf4f0e8,0,1.1,-.5);
     const aide=MAN(k,0x6a6a7a,0x2a2a34,{hair:0x2b1d14});aide.g.position.set(7,0,7);aide.g.rotation.y=PI*1.2;bx(aide.g,.5,.34,.05,0x3a6aa8,.2,1.0,-.3);
-    const ban=MAN(k,0xe8a83a,0x3a3a46,{hair:0x8a8a8a});ban.g.position.set(-10,0,6);ban.g.rotation.y=PI*.95;bx(ban.g,.3,.4,.5,0xf4f4f6,.3,1.5,-.4);k.sign('반장 : 조용히 해주세요~',-10,3.4,6,6,.8,'#fff','#8a3a2a',26);
+    const ban=MAN(k,0xe8a83a,0x3a3a46,{hair:0x8a8a8a});ban.g.position.set(-10,0,6);ban.g.rotation.y=PI*.95;bx(ban.g,.3,.4,.5,0xf4f4f6,.3,1.5,-.4);balloon('조용~!',k.root,-10,2.3,6,{s:1.6});
     /* 트로트 노래방 : 스피커 + 마이크 든 할머니 + 음표 */
     k.B(1.6,2.6,1.4,0x14141a,-15,1.3,4);k.B(1.6,2.6,1.4,0x14141a,-11,1.3,4);G(k,.6,.6,.1,0xff4a8a,-15,1.8,3.3);G(k,.6,.6,.1,0xff4a8a,-11,1.8,3.3);const sg=MAN(k,0xff9ad0,0x6a3a8a,{hair:0xd8d8d8});sg.g.position.set(-13,0,4.6);sg.g.rotation.y=PI;bx(sg.g,.1,.4,.1,0x14141a,.35,1.7,-.3);NOTES(k,-13,3,4,8);k.sign('🎤 트로트 한마당',-13,5.4,3.8,7,.9,'#fff','#8a2a6a',28);
     /* 동네 : 가로수 + 낡은 가로등 + 주민 + 강아지 */

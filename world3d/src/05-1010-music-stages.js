@@ -73,12 +73,12 @@
     const {M}=mk(root);
     B(14,4,.2,0xff9ac8,0,2.6,-4.9);B(4.6,3,.1,0x7ad0ff,-4.2,2.2,-4.7,{ns:true});B(4.6,3,.1,0xffe27a,4.2,2.2,-4.7,{ns:true});
     canvasPlane(5,1,500,100,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#e83a8a';c.font="bold 56px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('🎉 대환장 예능쇼 🎉',w/2,h/2)},root,0,4.4,-4.6);
-    B(6,.6,1.4,0xe84a6a,-1,.3,-2.4);B(6,1,.3,0xe84a6a,-1,1,-3);B(1.2,.5,.9,0xf8c84a,3.4,.25,-1.2);
+    B(6,.45,1.4,0xe84a6a,-1,.225,-2.4);B(6,1,.3,0xe84a6a,-1,.95,-3);o.snapSit=1;B(1.2,.5,.9,0xf8c84a,3.4,.25,-1.2);
     B(2,.1,1,0xffffff,-4,.5,-.4,{ns:true});B(.1,.5,.1,0xaaa,-4,.25,-.4,{ns:true});
     const laugh=glow(2.6,.7,.1,0xff4a4a,5.6,3.8,-4.4,root);
     for(const x of[-7,7]){B(.2,5.6,.2,0x333,x,2.8,-3,{ns:true});B(1.2,.8,.5,0x222,x,5.2,-3,{ns:true});glow(1.1,.6,.05,0xfff4d8,x,5.2,-2.75,root)}
     B(1,.8,.8,0x1a1a1a,-6,1.1,2.4,{ns:true});B(.1,1,.1,0x333,-6,.55,2.4,{ns:true});
-    addNpc(o,-2.4,-2.0,0,{pose:'idle',age:42,male:true,outfit:OUT(0x6a8aff,0x2a2a38)});addNpc(o,.8,-2.0,0,{pose:'wave',age:36,male:false,outfit:OUT(0xff8ab0,0x3a3a4a)});
+    addNpc(o,-2.4,-2.0,0,{pose:'sit',age:42,male:true,outfit:OUT(0x6a8aff,0x2a2a38)});addNpc(o,.8,-2.0,0,{pose:'cheers',age:36,male:false,outfit:OUT(0xff8ab0,0x3a3a4a)});
     for(let i=0;i<10;i++)addNpc(o,-5.6+i*1.2,3.4,PI,{pose:'clap',age:20+i*2,male:i%3===0,outfit:OUT([0xf08aa8,0x8ac8f0,0xf0d870,0xa8e0a0][i%4],0x2a2a38)});
     o.tick=(T)=>{try{laugh.material.color.setHex(Math.sin(T*3)>0?0xff4a4a:0xffe84a)}catch(e){}};
   })();

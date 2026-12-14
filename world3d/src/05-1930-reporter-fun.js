@@ -32,7 +32,7 @@
     const TX=-3.4,TZ=-3;B(.7,7,.7,0x6a4a2a,TX,3.5,TZ);const br=B(2.6,.2,.2,0x6a4a2a,TX+1,6.6,TZ,{ns:true});br.rotation.z=.25;
     const leaves=[];for(let i=0;i<12;i++){const s=SPH(k,1.2+(i%3)*.3,[0xf4c83a,0xe8b82a,0xffd84a][i%3],TX+Math.cos(i*1.7)*1.6,6.4+Math.sin(i*2.3)*1.1,TZ+Math.sin(i*1.7)*1.2,0x3a2a00);leaves.push(s)}
     const cat=CAT(k,0xf0a050);cat.g.position.set(TX+1.9,7.15,TZ+.2);cat.g.rotation.y=-PI/2-.4;
-    const meow=k.sign('냐아앙~',TX+2.6,8.4,TZ+.4,1.6,.5,'#c8503a','#fff8e0',30);
+    const meow=balloon('냐아앙~',k.root,TX+1.9,7.9,TZ+.2,{s:1.5,color:'#c8503a'});
     /* 떨어지는 은행잎 */
     const fall=[];for(let i=0;i<24;i++)fall.push({m:G(k,.14,.02,.1,0xf4c83a,0,0,0),ph:i/24});
     /* 소방관 + 사다리 · 참치캔 흔드는 할머니 · 구경꾼 */

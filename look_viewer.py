@@ -79,7 +79,7 @@ const GRADES=[['S','최상 (조각 미남·인형 미녀)'],['A','잘생김·예
 const NATURAL=[['검은',0x15151a],['짙은 갈색',0x2b1d14],['갈색',0x5a3a22],['남색',0x2c3856]];
 const DYES=SALON_COLORS.filter(x=>!NATURAL.some(n=>n[1]===x.c)).map(x=>[x.n,x.c]);
 const POSES=[['idle','서기'],['walk','걷기'],['run','뛰기'],['sit','앉기'],['wave','손 흔들기']];
-const st={male:true,age:24,body:'normal',grade:'B',style:'short',hair:0x2b1d14,dyed:false,glasses:false,pose:'idle',cmp:'none',view:'full',job:''};
+const st={male:true,age:24,body:'normal',grade:'B',style:'short',hair:0x2b1d14,dyed:false,glasses:false,pose:'idle',cmp:'none',view:'full',job:'',expr:'neutral'};
 const $=id=>document.getElementById(id),cv=$('cv');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x6a5aa0);
@@ -89,6 +89,7 @@ const floor=new THREE.Mesh(new THREE.CircleGeometry(9,48),new THREE.MeshLambertM
 const cam=new THREE.PerspectiveCamera(18,1,.1,100);
 let people=[],yaw=.35;
 function variants(){
+  if(st.cmp==='expr')return EXPR_LIST.map(([k,n])=>({expr:k,tag:n}));
   if(st.cmp==='body')return BODIES.map(([k,n])=>({body:k,tag:n.split(' · ')[1]}));
   if(st.cmp==='grade')return GRADES.map(([k,n])=>({grade:k,tag:n.split(' (')[0]}));
   if(st.cmp==='hair')return NATURAL.map(([n,c])=>({hair:c,dyed:false,tag:n}));
@@ -99,7 +100,7 @@ function make(v){
   const o={...st,...v},key=o.body;
   const look={style:o.style,grade:o.grade,body:key==='obese'?'fat':key==='elite'?'fit':key,tier:key,glasses:o.glasses,dyed:o.dyed,
     faceShape:'oval',noseShape:'normal',mouthShape:'normal',eyeTilt:'flat',eyeGap:'normal',browShape:'straight',ears:'normal',eyeShape:'round',brow:'normal',frame:0x2a2a30};
-  const p=buildPerson({male:o.male,age:o.job?Math.max(22,o.age):o.age,hair:o.hair,look,costume:o.job||undefined});p.lifeSeed=.5;return p;
+  const p=buildPerson({male:o.male,age:o.job?Math.max(22,o.age):o.age,hair:o.hair,look,costume:o.job||undefined,expr:o.expr});p.lifeSeed=.5;return p;
 }
 function rebuild(){
   people.forEach(p=>scene.remove(p.g));
@@ -110,9 +111,12 @@ function rebuild(){
 function frame(){
   const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
   R.setSize(w,h,false);cam.aspect=w/h;
-  const face=st.view==='face',gap=face?.62:people.length>6?.95:1.15;people.forEach((p,i)=>p.g.position.x=(i-(people.length-1)/2)*gap);
+  const face=st.view==='face',gap=face?.62:people.length>6?.95:1.15,cols=st.cmp==='expr'&&w<700?4:people.length,rows=Math.ceil(people.length/cols)||1;
+  const solo=st.cmp==='expr'&&face;people.forEach(p=>p.body.children.forEach(c=>{if(c!==p.head)c.visible=!solo}));   // 표정 비교는 머리만
+  const tg=$('tags');tg.style.flexWrap=rows>1?'wrap':'';tg.style.justifyContent='center';[...tg.children].forEach(e=>e.style.flex=rows>1?'0 0 24%':'');   // 두 줄이면 이름표도 두 줄
+  people.forEach((p,i)=>{const r=Math.floor(i/cols),n=Math.min(cols,people.length-r*cols);p.g.position.x=(i%cols-(n-1)/2)*gap;p.g.position.y=(rows-1-r)*(face?.78:2.1)});
   const top=people.length?Math.max(...people.map(p=>{p.g.updateMatrixWorld(true);return new THREE.Box3().setFromObject(p.head).max.y})):1.8;
-  const t=Math.tan(cam.fov*Math.PI/360),d=Math.max((face?.95:2.55)/(2*t),(people.length*gap+.1)/(2*t*cam.aspect)),mid=face?top-.27:.9;
+  const t=Math.tan(cam.fov*Math.PI/360),d=Math.max((face?.95+(rows-1)*.78:2.55+(rows-1)*2.1)/(2*t),(Math.min(cols,people.length)*gap+.1)/(2*t*cam.aspect)),mid=face?top-.27-(rows-1)*.39:.9+(rows-1)*1.05;
   cam.position.set(0,mid+d*(face?.02:.08),d);cam.lookAt(0,mid,0);cam.updateProjectionMatrix();
 }
 function loop(ms){
@@ -148,9 +152,10 @@ function render(){
   const step=d=>{const i=ALL.indexOf(st.job);st.job=ALL[i<0?(d>0?0:ALL.length-1):(i+d+ALL.length)%ALL.length];render()};
   pv.onclick=()=>step(-1);nx.onclick=()=>step(1);
   $('panel').replaceChildren(
+    group('표정',EXPR_LIST,v=>st.expr===v,v=>{st.expr=v;if(st.cmp==='expr')st.cmp='none'}),
     jf,
     group('보기',[['full','전신'],['face','얼굴 가까이']],v=>st.view===v,v=>st.view=v),
-    group('나란히 비교',[['none','한 명'],['jobs','같은 분야 옷'],['body','운동 단계'],['grade','외모 등급'],['hair','자연 머리색']],v=>st.cmp===v,v=>st.cmp=v),
+    group('나란히 비교',[['none','한 명'],['expr','표정 7가지'],['jobs','같은 분야 옷'],['body','운동 단계'],['grade','외모 등급'],['hair','자연 머리색']],v=>st.cmp===v,v=>{st.cmp=v;if(v==='expr')st.view='face'}),
     group('성별',[[true,'남자'],[false,'여자']],v=>st.male===v,v=>st.male=v),
     age,
     group('운동 상태',BODIES,v=>st.body===v,v=>st.body=v),

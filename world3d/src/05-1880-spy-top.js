@@ -93,7 +93,7 @@
     B(.9,.12,.6,0x2a2a2a,1.6,.06,.4);const lid=B(.9,.6,.04,0x2a2a2a,1.6,.4,.12,{ns:true});lid.rotation.x=-.3;const core=k.M(new THREE.OctahedronGeometry(.18),0x4ad8ff,1.6,.32,.4,0x4ad8ff);
     const cl=k.lamp(1.6,.8,.4,0x4ad8ff,1.2,4);
     /* 작전 자막 */
-    const caps=['작전명 「새벽별」 · 세계 정상회의 테러 저지','폭발 장치 회수 완료 · 피해 0','세계 정상 12명 전원 안전 확보','국장님, 작전 성공입니다'].map(t=>{const s=k.sign(t,0,12.6,-14.4,14,1,'#6ad0ff','#02030a',40);s.visible=false;return s});
+    const caps=['작전명 「새벽별」 · 세계 정상회의 테러 저지','폭발 장치 회수 완료 · 피해 0','세계 정상 12명 전원 안전 확보','작전 성공!'].map(t=>{const s=t[0]==='국'?balloon(t,k.root,-3,2,3.6,{s:1.6,tail:-1,who:k.o}):k.sign(t,0,12.6,-14.4,14,1,'#6ad0ff','#02030a',40);s.visible=false;return s});
     k.lamp(-4,7,-9,0xfff4d8,1.2,14);k.lamp(0,10,6,0x8aa8ff,.4,40);
     k.ticks.push(T=>{const c=Math.floor(T/3)%caps.length;caps.forEach((s,i)=>s.visible=i===c);
       rot.rotation.y=T*18;trot.rotation.x=T*24;heli.position.y=8.6+Math.sin(T*1.1)*.25;heli.rotation.z=Math.sin(T*.7)*.04;nav.visible=Math.floor(T*2)%2===0;

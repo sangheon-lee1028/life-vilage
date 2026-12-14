@@ -68,7 +68,7 @@
     /* 메뉴판 · 앞치마 선생님 · 행주 */
     canvasPlane(2,1.2,200,120,(c,w,h)=>{c.fillStyle='#fffaf0';c.fillRect(0,0,w,h);c.strokeStyle='#e8b878';c.lineWidth=6;c.strokeRect(3,3,w-6,h-6);c.fillStyle='#8a5a2a';c.font="bold 20px 'Malgun Gothic',sans-serif";c.fillText('오늘의 점심',50,28);c.font="18px 'Malgun Gothic',sans-serif";['🍚 현미밥','🥣 미역국','🍗 닭조림','🥬 시금치나물'].forEach((t,i)=>c.fillText(t,24,54+i*18))},k.root,4.8,2.2,zb+.06);
     k.npc(3.4,-2.6,PI*.9,'idle',false,34,GKOUT(0xf4f4f6,0x3a4a6a,{jacket:0xffb8c8}));
-    k.sign('잘 먹겠습니다!',-1.4,3.1,zb+.08,3,.4,'#e8603a','#fff4e0',26);
+    balloon('잘 먹겠습니다!',k.root,-3.95,1.3,-1.25,{who:k.o});
     k.ticks.push(T=>{steam.forEach((s,i)=>{const u=(T*.5+i/8)%1;s.position.y=1.3+u*1.2;s.position.x=(i%2?2.2:1.2)+Math.sin(u*6+i)*.1;s.scale.setScalar(1+u*1.5);s.visible=u<.9})});GFIN(k)});
 
   /* ---------- 1~2: 비 오는 날 장화 놀이 — 마당 물웅덩이, 우비·장화, 튀는 물방울, 우산 ---------- */
