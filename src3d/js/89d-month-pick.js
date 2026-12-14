@@ -29,7 +29,7 @@
 
   const STN={grade:'학업',health:'체력',mental:'멘탈',social:'인맥',happy:'행복',spec:'스펙',money:'만원'};
   const fxText=a=>{const f=(ACT[a]&&ACT[a].fx)||{};return Object.entries(f).filter(([k,v])=>v&&STN[k]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,4).map(([k,v])=>k==='money'?`${v>0?'+':''}${v}만원`:`${STN[k]} ${v>0?'+':''}${v}`).join(' · ')};
-  const DESC={work:'승진 숙련도 2배'};
+  const DESC={work:'일터에서 실력과 돈을 쌓아요'};
   function options(){
     const out=[],has=a=>out.includes(a),okq=a=>!window.__qAllow||__qAllow(a);   // 칸이 남은 종류만(89e)
     if(!invalid('work')&&okq('work'))out.push('work');

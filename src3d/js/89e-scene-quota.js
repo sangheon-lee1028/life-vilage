@@ -120,6 +120,8 @@
   /* 중·고 졸업식 자리는 학교 칸에서 남겨 둔다 */
   const reserve=(b,k,c)=>(c==='school'&&(k==='middle'||k==='high')&&!b.seen.cl_gradMid&&!b.seen.cl_gradHigh)?1:0;
   /* 89b 가 부른다: 방금 생긴 이벤트를 세거나 막는다 */
+  /* 선택창을 취소하면 "문득 선택의 순간이…" 같은 이번 달 안내 문장도 걷는다(수치가 바뀐 글은 남긴다) */
+  const dropNote=()=>{const l=S.log&&S.log[0]&&S.log[0].l;if(!l)return;for(let i=l.length-1;i>=0;i--)if(l[i].c==='ev'&&!/[+-]\s*\d/.test(l[i].t)){l.splice(i,1);return}};
   window.__qFilter=function(chain){
     if(!S.pending)return;const k=String(S.pending);
     if(k==='job_life')return;
@@ -129,10 +131,10 @@
     const ess=chain||isEss(k);
     /* 뒤 이야기가 있는 이야기(1편)는 이 단계에 남은 장면이 3개 이상일 때만 시작한다 — 끝 무렵에 시작하면 2편·엔딩이 넘친다 */
     const head=!ess&&(CH[k+'_w']||CH[k+'_l']);const room=k&&key()&&!key().startsWith('job')?total(q)-shownN(b)-saved(b,q,key()):99;
-    if(head&&room<3){S.pending=null;try{const L0=window.__qLog0,l=L0&&L0.l;if(L0&&S.log[0]===L0&&l&&l.length>window.__qLogN)l.pop()}catch(e){}return}
+    if(head&&room<3){S.pending=null;try{dropNote()}catch(e){}return}
     if(!ess&&(left(b,q,c)-reserve(b,key(),c)<=0||b.seen[k])){
       S.pending=null;
-      try{const L0=window.__qLog0,l=L0&&L0.l;if(L0&&S.log[0]===L0&&l&&l.length>window.__qLogN)l.pop()}catch(e){}
+      try{dropNote()}catch(e){}
       return}
     b.seen[k]=1;use(b,c,ess)};
 

@@ -14,8 +14,8 @@
     const cur=R.stages[r.lv];
     if(r.lv>=last)return {t,ico:R.ico,cur,next:null,pct:100,top:true,parts:[]};
     if(R.branchId&&r.lv===R.branchLv&&!r.branch)return {t,ico:R.ico,cur,next:R.stages[r.lv+1],pct:100,branch:true,parts:[]};
-    const need=(R.need||RT_NEED)[r.lv]||{spec:0,m:1};
-    const parts=[['근무',Math.min(r.m||0,need.m),need.m,'개월'],['스펙',Math.min(S.spec||0,need.spec),need.spec,'']];
+    let need=(R.need||RT_NEED)[r.lv]||{spec:0,m:1},done=r.m||0;if(rtFast()){const w=rtPlan(r.lv),mo=Math.round((w.to-w.from)*12);need={spec:0,m:mo};done=Math.max(0,Math.min(mo,Math.round((rtAge()-w.from)*12)))}
+    const parts=[['근무',Math.min(done,need.m),need.m,'개월'],...(need.spec?[['스펙',Math.min(S.spec||0,need.spec),need.spec,'']]:[])];
     if(need.health)parts.push(['체력',Math.min(S.health||0,need.health),need.health,'']);
     const pct=Math.round(parts.reduce((a,p)=>a+(p[2]?p[1]/p[2]:1),0)/parts.length*100);
     return {t,ico:R.ico,cur,next:R.stages[r.lv+1],pct,parts,cool:(r.cool||0)>0};
@@ -77,7 +77,7 @@ body.oping #promoHud,body.isheet #promoHud{visibility:hidden}
       const mt=Math.max(0,T-4),tot=Math.max(1,MIDDLE_LEN-4);return {ico:'🏫',lbl:`중학교 ${Math.min(3,Math.floor(mt/4)+1)}학년`,goal:'중학교 졸업',left:MIDDLE_LEN-T,done:mt,total:tot};
     }
     if(st==='high')return {ico:'🏫',lbl:`고등학교 ${Math.min(3,Math.floor(T/4)+1)}학년`,goal:'고등학교 졸업',left:12-T,done:T,total:12};
-    if(st==='univ'){const L=S.univLen||UNIV_LEN||16,u=S.univT||0;if(S.onLeave>0)return {ico:'⏸️',lbl:'대학교 휴학 중',goal:'복학',left:S.onLeave,done:0,total:S.onLeave};return {ico:'🎓',lbl:`대학교 ${Math.floor(u/4)+1}학년`,goal:'대학 졸업',left:L-u,done:u,total:L}}
+    if(st==='univ'){const L=S.univLen||UNIV_LEN||16,u=S.univT||0;if(S.onLeave>0)return {ico:'⏸️',lbl:'대학교 휴학 중',goal:'복학',left:S.onLeave,done:0,total:S.onLeave};return {ico:'🎓',lbl:`대학교 ${Math.floor(u/4)+1}학년`,goal:L>8?'4학년(취업)':'대학 졸업',left:L-u,done:u,total:L}}
     if(st==='army'){const tot=ARMY_SEASONS||4,l=S.armyLeft||0;return {ico:'🪖',lbl:'군 복무 중',goal:'전역',left:l,done:tot-l,total:tot}}
     return null;
   }

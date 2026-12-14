@@ -22,9 +22,9 @@ function RQ(title,lv,qid,qtitle,setup,opts){
     const orig=APPLY[id]['o'+i];
     APPLY[id]['o'+i]=()=>{
       const msg=orig(),R=ROUTES[title];
-      if(S._jw){rtSet(title,{lv:lv+1,m:0,cool:3});S.hist.push(`${S.year} ${R.ico} ${title} 루트: ${R.stages[lv+1]}(으)로 승진`);S.jfCool=0;
+      if(S._jw){rtSet(title,{lv:lv+1,m:0,cool:rtFast()?1:3});S.hist.push(`${S.year} ${R.ico} ${title} 루트: ${R.stages[lv+1]}(으)로 승진`);S.jfCool=0;
         return msg+` ${R.ico} ${R.stages[lv+1]}(이)가 되었다! (매달 직급 수당 +${R.bonus[lv+1]}만원)`}
-      rtSet(title,{cool:5});return msg};
+      rtSet(title,{cool:rtFast()?1:5});return msg};
   });
   RTID[title]=RTID[title]||[];RTID[title][lv]=id;
 }
@@ -94,17 +94,30 @@ function routeText(){
   return `<p>${R.ico} ${S.job.title} 루트: <b>${R.stages[r.lv]}</b>${r.branch?` · ${r.branch}`:''} (${r.lv+1}/5)</p>`;
 }
 const RT_NEED=[{spec:26,m:4},{spec:38,m:6},{spec:50,m:6},{spec:62,m:8}];
+/* 승진 조건. 마을 판(13~30세)은 일한 개월 수·스펙이 아니라 나이에 맞춰 올라간다.
+ *  · 고졸(20~21살부터 일): 2년마다 한 단계. 20~21 1단계, 22~23 2단계, 24~25 3단계, 26~27 4단계, 28살부터 5단계
+ *  · 대졸(23~24살부터 일): 1년~1년 반마다 한 단계, 29살에 5단계
+ *  처음 일을 시작한 나이(S.workAge)부터 29살까지를 네 번에 나눈다(한 번은 최소 1년·최대 2년).
+ *  직업을 바꿔 뒤처져도 한 단계에서 최소 세 걸음은 일한 뒤 따라잡는다 */
+const rtFast=()=>UNIV_LEN<16;
+const rtAge=()=>S.year-2000+S.season/4;
+const rtPlan=lv=>{const a0=S.workAge==null?rtAge():S.workAge,step=Math.max(1,Math.min(2,(29-a0)/4));return {step,from:a0+step*lv,to:a0+step*(lv+1)}};
 function routeStep(a,L){
   if(S.over||S.dead||S.stage!=='job'||!S.job)return;
   const t=S.job.title,R=ROUTES[t];if(!R)return;
+  if(rtFast()&&S.workAge==null)S.workAge=rtAge();
   const r=rtOf(t);rtSet(t,{m:r.m+1,cool:Math.max(0,(r.cool||0)-1)});
   if(r.lv>=1){const inc=R.bonus[r.lv];applyFx({money:inc});S.rtAcc=(S.rtAcc||0)+inc;S.rtN=(S.rtN||0)+1;if(S.rtN%3===0){L(`💰 ${R.stages[r.lv]} 직급 수당이 이어졌다. 최근 석 달 약 ${S.rtAcc}만원. ${R.ico}`,'');S.rtAcc=0}}
   if(S.pending||r.lv>=R.stages.length-1)return;
   // 갈림길이 먼저
   if(R.branchId&&r.lv===R.branchLv&&!r.branch){S.pending=R.branchId;L(`${R.ico} 앞으로의 길을 정할 때가 왔다.`,'big');return}
-  const need=(R.need||RT_NEED)[r.lv];
-  if((r.cool||0)>0||r.m<need.m||S.spec<need.spec||(need.health&&S.health<need.health))return;
-  if(Math.random()>.22)return;
+  if(rtFast()){
+    if((r.cool||0)>0||r.m<3||rtAge()<rtPlan(r.lv).to)return;
+  }else{
+    const need=(R.need||RT_NEED)[r.lv];
+    if((r.cool||0)>0||r.m<need.m||S.spec<need.spec||(need.health&&S.health<need.health))return;
+    if(Math.random()>.22)return;
+  }
   S.pending=RTID[t][r.lv];L(`${R.ico} ${R.stages[r.lv]}에서 한 단계 올라설 기회가 찾아왔다.`,'big');
 }
 /* 이 세 직업은 전용 루트가 있으므로 공통 고수입 이야기는 쓰지 않는다 */

@@ -35,8 +35,8 @@ const slSchool=()=>['middle','high'].includes(S.stage);
       S.lastDetailId=null;
       const academy=Math.random()<slFam().academy;
       return academy
-        ?{id:'sl_academy',act:false,sc:'cram',text:(n,s)=>`${n}은(는) 방과 후 학원에서 늦게까지 문제를 풀었다. 선생님이 짚어 준 부분이 시험에 딱 나왔다. (학업 +5, 멘탈 -1${s.family==='rich'?'':', -8만원'})`,fx:{grade:5,mental:-1,money:S.family==='rich'?0:-8}}
-        :{id:'sl_self',act:false,sc:'study',text:(n,s)=>`${n}은(는) 집 책상에서 혼자 교재를 풀었다. 모르는 문제에서 한참 막혔지만 끝까지 붙들었다. (학업 +2, 멘탈 +1)`,fx:{grade:2,mental:1}};
+        ?{id:'sl_academy',act:false,sc:'cram',text:(n,s)=>bagPick('s_academy',[`${n}은(는) 방과 후 학원에서 늦게까지 문제를 풀었다. 선생님이 짚어 준 부분이 시험에 딱 나왔다.`,`${n}은(는) 학원 모의고사에서 처음으로 앞자리 점수를 받았다.`,`${n}은(는) 학원 쉬는 시간에 삼각김밥을 먹으며 단어를 외웠다.`,`${n}은(는) 학원 선생님께 남아서 질문하다 막차를 탈 뻔했다.`,`${n}은(는) 학원 숙제를 끝내느라 눈이 뻑뻑해졌다.`,`${n}은(는) 학원에서 어려운 유형 하나를 완전히 이해했다.`])+` (학업 +5, 멘탈 -1${s.family==='rich'?'':', -8만원'})`,fx:{grade:5,mental:-1,money:S.family==='rich'?0:-8}}
+        :{id:'sl_self',act:false,sc:'study',text:(n,s)=>bagPick('s_self',[`${n}은(는) 집 책상에서 혼자 교재를 풀었다. 모르는 문제에서 한참 막혔지만 끝까지 붙들었다.`,`${n}은(는) 책상에 스탠드를 켜고 조용히 한 단원을 끝냈다.`,`${n}은(는) 인터넷 강의를 두 번 돌려 보고 겨우 알아들었다.`,`${n}은(는) 계획표를 새로 짜고 첫 칸에 동그라미를 쳤다.`,`${n}은(는) 공부하다 책상 정리를 시작할 뻔했지만 참았다.`,`${n}은(는) 틀린 문제를 다시 풀어 이번엔 맞혔다.`])+` (학업 +2, 멘탈 +1)`,fx:{grade:2,mental:1}};
     }
     return _pd.apply(this,arguments);
   };

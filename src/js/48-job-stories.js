@@ -29,7 +29,7 @@ function Q(title,id,qtitle,setup,opts,intro){
     const [,,sc,stat,base,wt,wf,lt,lf,ex]=o,e=ex||{};
     playD((EVK[id]&&EVK[id][i])||(sc==='job'?act:sc));
     const p=Math.max(.1,Math.min(.92,(base==null?1:base)+(stat?(S[stat]-50)/260:0)+jrep()*.008));
-    const r=Math.random(),win=lt==null?true:r<p,great=win&&lt!=null&&r<p*.3;   // 성공 중 30%는 대성공
+    const r=Math.random(),pw=/^rt\d_/.test(id)&&rtFast()?1:p,win=lt==null?true:r<pw,great=win&&lt!=null&&r<p*.3;   // 성공 중 30%는 대성공
     S._jw=win;
     let [tx,fx]=win?[wt,wf]:[lt,lf];
     if(great&&window.lifePic)try{lifePic('✨',(qtitle||'').replace(/^\S+\s/,'')+' 대성공',3,(typeof JOB_KEY!=='undefined'&&JOB_KEY[title])?[{kind:'jobs',id:'job_'+JOB_KEY[title]}]:[])}catch(e){}

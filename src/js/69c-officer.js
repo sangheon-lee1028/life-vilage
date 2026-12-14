@@ -7,7 +7,7 @@ ROUTES['장교']={ico:'🎖️',stages:['소위','대위','중령','장군','국
 for(const [k,sc,po] of [['rt_war','war_room','idle'],['rt_def','defense_office','sit'],['job_officer','barracks','idle']])W3_MAP[k]={scene:sc,pose:po};
 JXACT['장교']='job_officer';JOB_PLACE['장교']=['war_room','idle'];
 /* 입대: 장교 지원 */
-CH.army.opts.push({id:'officer',label:'🎖️ 장교 지원 (학사장교·ROTC)',desc:'리더십을 길러요. 복무 후 직업군인으로 남을 수도 있어요 · 8계절',lock:s=>(s.grade<55||s.health<55)?'학업 55 · 체력 55 이상 필요':null});
+CH.army.opts.push({id:'officer',label:'🎖️ 장교 지원 (학사장교·ROTC)',desc:'리더십을 길러요. 복무 후 직업군인으로 남을 수도 있어요 · 1년',lock:s=>(s.grade<55||s.health<55)?'학업 55 · 체력 55 이상 필요':null});
 APPLY.army.officer=()=>{S.armyType='officer';S.armyLeft=8;S.hist.push(`${S.year} 장교로 지원`);applyFx({health:2,social:3,spec:3});return '🎖️ 장교로 지원했다. 어깨에 작은 계급장이 얹혔다. 병사들을 이끄는 일이 이렇게 무거울 줄은 몰랐다. (체력 +2, 인맥 +3, 스펙 +3)'};
 CH.rt_off_stay={title:'🎖️ 복무를 마치며',text:()=>'임관 후 복무 기간이 끝나 간다. 상관이 말했다. "자네 같은 지휘관이 군에 남아 주면 좋겠네." 직업군인으로 남을까, 사회로 돌아갈까?',opts:[
  {id:'stay',label:'🎖️ 직업군인으로 남는다 (장기 복무)',desc:'장교 루트가 시작돼요 · 소위에서 장군, 국방부 장관까지'},

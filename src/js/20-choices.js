@@ -30,7 +30,7 @@ const CH={
     if(MAJ[k].need&&s.grade<MAJ[k].need)return `학업 ${MAJ[k].need} 이상 필요`;
     if(MAJ[k].four&&s.tier==='2년제 대학')return '4년제 대학에만 있어요';
     return null}}))},
- univ2:{title:'🌱 대학 생활의 중반, 무엇에 집중할까?',text:s=>`${eun(s.name)} 어느덧 대학 3학년이다. 남은 시간을 어떻게 쓸까?`,opts:[
+ univ2:{title:'🌱 대학 생활의 중반, 무엇에 집중할까?',text:s=>`${eun(s.name)} 어느덧 대학 2학년이다. 남은 시간을 어떻게 쓸까?`,opts:[
   {id:'grind',label:'학점 올인',desc:'학업을 크게 올려요. 멘탈 소모가 커요'},
   {id:'contest',label:'대외활동·공모전',desc:'스펙과 인맥을 쌓아요'},
   {id:'fun',label:'마음껏 놀고 즐기기',desc:'행복과 인맥은 오르지만 학업이 떨어져요'}]},
@@ -121,7 +121,7 @@ function lockPath(s,p){
   if(p.kind==='exam'&&p.need&&s.grade<p.need)return `학업 ${p.need} 이상 필요`;
   return null;
 }
-CH.career={title:'🧭 졸업 이후, 어떤 길로 갈까?',text:s=>`${eun(s.name)} ${s.tier||'대학'} ${s.major||''}을(를) 졸업했다. 앞으로의 진로를 정해야 한다.`,opts:s=>{
+CH.career={title:'🧭 이제 어떤 길로 갈까?',text:s=>s.year4>0?`${eun(s.name)} ${s.tier||'대학'} ${s.major||''} 4학년이 됐다. 학교를 마무리하면서 일을 시작할 수 있다.`:`${eun(s.name)} ${s.tier||'대학'} ${s.major||''}을(를) 졸업했다. 앞으로의 진로를 정해야 한다.`,opts:s=>{
   const ps=PATHS[s.major]||[];
   const arr=ps.map(p=>({id:p.id,label:p.label,desc:p.desc,lock:()=>lockPath(s,p)}));
   if((s.trips||0)>=2){

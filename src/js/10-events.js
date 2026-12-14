@@ -682,7 +682,10 @@ function advance(L){
   }
   else if(S.stage==='univ'){
     S.univT=(S.univT||0)+1;if(S.univT===Math.floor((S.univLen||16)*3/8))S.pending='univ2';
-    if(S.univT>=(S.univLen||16)){S.stage='hunt';S.stageT=0;L(`${eun(n)} 대학을 졸업했다. 이제 진로를 정해야 한다.`,'big');S.pending='career';S.hist.push(`${S.year+(S.season===3?1:0)} 대학 졸업`)}
+    if(S.univT>=(S.univLen||16)){S.stage='hunt';S.stageT=0;S.pending='career';
+      /* 마을 판의 4년제: 학교 생활은 3년, 4학년부터는 일할 수 있고 졸업장은 1년 뒤에 받는다 */
+      if(UNIV_LEN<16&&(S.univLen||16)>8){S.year4=5;L(`${eun(n)} 4학년이 됐다. 이제부터는 직장에 다닐 수 있다.`,'big');S.hist.push(`${S.year+(S.season===3?1:0)} 대학교 4학년`)}
+      else{L(`${eun(n)} 대학을 졸업했다. 이제 진로를 정해야 한다.`,'big');S.hist.push(`${S.year+(S.season===3?1:0)} 대학 졸업`)}}
   }
   else if(S.stage==='army'){
     S.armyLeft--;
@@ -694,6 +697,7 @@ function advance(L){
     const tier=sc>=95?'대기업':sc>=66?'중견·공기업':sc>=46?'중소·스타트업':sc>=30?'계약직':null;
     if(tier&&Math.random()<.5){S.stage='hunt';trySearch(L)}
   }
+  if(S.year4>0&&!['univ','army','prison'].includes(S.stage)&&--S.year4===0){L(`${eun(n)} 4학년을 마치고 대학을 졸업했다. 🎓`,'big');S.hist.push(`${S.year} 대학 졸업`)}
   /* 시간 */
   S.season++;
   if(S.season>3){S.season=0;S.year++}

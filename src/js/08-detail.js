@@ -36,9 +36,9 @@ const DETAIL={
   {id:'bff',label:'🤝 절친과 놀기',desc:'옥상에서 과자 나눠 먹기',kw:/절친|베프/,lock:s=>s.bff?null:'절친이 생기면 열려요',fx:{happy:4,mental:3,social:1,money:-3},sc:'bffhang',text:n=>`${ga(n)} 절친과 옥상 벤치에 나란히 앉아 과자를 나눠 먹으며 별것 아닌 얘기로 한참 웃었다.`},
   {id:'boardgame',label:'🎲 보드게임 카페',desc:'머리 쓰며 놀기',kw:/보드게임|방탈출/,fx:{social:2,happy:1,money:-10},sc:'boardgame',text:n=>`${ga(n)} 보드게임 카페에서 우정이 깨질 뻔한 승부를 펼쳤다.`}]},
  rest:{title:'🛌 어떻게 쉴까요?',opts:()=>[
-  {id:'sleep',label:'😴 푹 자기',desc:'체력 +',kw:/잠|낮잠|자라/,fx:{health:2},text:n=>`${ga(n)} 알람을 끄고 오후까지 푹 잤다.`},
-  {id:'walk',label:'🌳 산책',desc:'멘탈 +',kw:/산책|바람/,fx:{mental:2,health:1},sc:'parkwalk',text:n=>`${ga(n)} 이어폰을 끼고 동네 공원을 천천히 걸었다.`},
-  {id:'drama',label:'📺 드라마 정주행',desc:'행복 +',kw:/드라마|넷플|정주행|영화/,fx:{happy:3,health:-1},sc:'drama',text:n=>`${ga(n)} 이불 속에서 간식과 함께 드라마를 정주행했다.`}]},
+  {id:'sleep',label:'😴 푹 자기',desc:'체력 +',kw:/잠|낮잠|자라/,fx:{health:2},text:n=>bagPick('d_sleep',[`${ga(n)} 알람을 끄고 오후까지 푹 잤다.`,`${eun(n)} 점심 냄새에 겨우 눈을 떴다.`,`${ga(n)} 커튼을 치고 꿈도 없이 잤다.`,`${eun(n)} 낮잠 한 번에 밀린 피로를 다 풀었다.`,`${ga(n)} 이불을 돌돌 말고 늦잠을 즐겼다.`,`${eun(n)} 일찍 누워 열두 시간을 내리 잤다.`])},
+  {id:'walk',label:'🌳 산책',desc:'멘탈 +',kw:/산책|바람/,fx:{mental:2,health:1},sc:'parkwalk',text:n=>bagPick('d_walk',[`${ga(n)} 이어폰을 끼고 동네 공원을 천천히 걸었다.`,`${eun(n)} 해 질 무렵 골목을 따라 한참 걸었다.`,`${ga(n)} 공원 벤치에 앉아 사람 구경을 했다.`,`${eun(n)} 낯선 길로 돌아오며 새 빵집을 발견했다.`,`${ga(n)} 나뭇잎 밟는 소리를 들으며 걸었다.`,`${eun(n)} 복잡한 생각이 걸음마다 조금씩 가라앉았다.`])},
+  {id:'drama',label:'📺 드라마 정주행',desc:'행복 +',kw:/드라마|넷플|정주행|영화/,fx:{happy:3,health:-1},sc:'drama',text:n=>bagPick('d_drama',[`${ga(n)} 이불 속에서 간식과 함께 드라마를 정주행했다.`,`${eun(n)} 다음 화 예고에 낚여 새벽까지 봤다.`,`${ga(n)} 영화 한 편을 보고 눈이 퉁퉁 부었다.`,`${eun(n)} 옛날 예능을 보며 배를 잡고 웃었다.`,`${ga(n)} 결말이 궁금해 밥도 화면 앞에서 먹었다.`,`${eun(n)} 좋아하는 장면을 세 번이나 돌려 봤다.`])}]},
  date:{title:'💕 어디서 데이트할까요?',opts:()=>[
   {id:'cinema',label:'🎬 영화관',desc:'둘이 팝콘 나눠 먹기',kw:/영화/,lock:s=>s.partner?null:'연인이 있어야 해요',sc:'datecinema',fx:{happy:1,money:-5},text:n=>`${ga(n)} 연인과 영화관에서 손을 잡고 영화를 봤다.`},
   {id:'cafe',label:'☕ 카페',desc:'수다 떨기',kw:/카페/,lock:s=>s.partner?null:'연인이 있어야 해요',sc:'datecafe',fx:{mental:1},text:n=>`${ga(n)} 연인과 카페에서 시간 가는 줄 모르고 이야기했다.`},

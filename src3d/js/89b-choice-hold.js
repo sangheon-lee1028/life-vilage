@@ -10,6 +10,17 @@ window.__afterChoiceMs=4000;
   const EV_ACT={cl_sports:'sportsday',cl_sports_u:'sportsday',cl_trip:'ev:trip',cl_festival:'festival',cl_chuseok:'chuseok',cl_gradMid:'gradalone',cl_gradHigh:'gradalone'};
   try{W3_MAP['ev:trip']={scene:'trip_stage',pose:'idle'}}catch(e){}
   /* 모든 갈림길: 고르기 전에 보여 줄 장면을 찾는다 — 정해 둔 장면 → 이벤트 장면표(EVK·LSCENE·EVSC) → 첫 선택지가 여는 장면 */
+  /* 전용 장면이 없어 직전 화면 위에 뜨던 선택창: 내용에 맞는 3D 장면을 붙인다 [선택창 → 장면] */
+  const SHOW={tm_job_0:'model_studio',tm_job_1:'model_studio',tm_scout:'model_street',
+    hs:'school',sl_plan:'teacher_office',after:'school',admit:'school',major:'campus',univ2:'campus',career:'graduation',
+    lt_club_univ:'campus_fair',job_life:'office',company:'meeting_room',travelCareer:'airport',
+    era_covid:'covid_news',cl_stock_kind:'stock_up',
+    dm_group:'studygroup',dm_allnight:'study_room',dm_slump:'library',dm_show:'work_studio',
+    dm_offer:'shop_conv',dm_coworker:'shop_conv',dm_customer:'shop_conv',
+    tough:'rooftop',cultInvite:'park',lt_exam_help_l:'teacher_office',lt_pet_w:'vet_consult'};
+  /* 집에서 겪는 일은 활동 이름으로 잡아야 지금 사는 집이 나온다 */
+  Object.assign(EV_ACT,{cheat:'cheat',dm_lonely:'rest',army:'cheat',prepFail:'cheat',sl_dream:'cheat'});
+  try{for(const [k,sc] of Object.entries(SHOW)){const key='ev:'+sc;if(!W3_MAP[key])W3_MAP[key]={scene:sc,pose:typeof slPoseOf==='function'?slPoseOf(sc):'idle'};EV_ACT[k]=key}}catch(e){console.warn('ev-show',e)}
   const PARSED={};
   const fromApply=k=>{if(k in PARSED)return PARSED[k];let r=null;try{const a=APPLY[k];const fs=typeof a==='function'?[a]:a?Object.values(a):[];for(const f of fs){if(typeof f!=='function')continue;const m=/playD\('([^']+)'\)/.exec(f.toString());if(m){r=m[1];break}}}catch(e){}return PARSED[k]=r};
   const evScene=k=>{try{return EV_ACT[k]||(typeof EVK!=='undefined'&&EVK[k]&&EVK[k][3])||(typeof LSCENE!=='undefined'&&LSCENE[k])||(window.EVSC&&EVSC[k]&&EVSC[k][0])||fromApply(k)||null}catch(e){return null}};
