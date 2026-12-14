@@ -368,7 +368,7 @@ function rollEvents(L,a,cnt,p0){
     const tot=pool.reduce((s,o)=>s+o.e.w,0);let r=Math.random()*tot,c=pool[0];
     for(const o of pool){if((r-=o.e.w)<=0){c=o;break}}
     S.recent.push(c.i);if(S.recent.length>18)S.recent.shift();
-    L(c.e.t(S),'ev');applyFx(c.e.f);if(c.e.after)c.e.after(S);
+    L(c.e.t(S),'ev');if(c.e.sc){const _l=S.log[0]&&S.log[0].l;if(_l&&_l.length)_l[_l.length-1].sc=c.e.sc}applyFx(c.e.f);if(c.e.after)c.e.after(S);
     const _app=c.e.sc&&(!V.act||V.act===a);
     if(_app){V.act=c.e.sc;V.start=performance.now();V.until=V.start+SCENE_MS}
     if((_app||!c.e.sc||V.act===a)&&typeof evUidAssign==='function')evUidAssign();

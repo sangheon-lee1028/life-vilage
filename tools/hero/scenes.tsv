@@ -1,0 +1,1089 @@
+server_room		개발자[1,2]	원소 주기율표 / H He Li Be B C N O / | 실험실 안전 / 보안경 착용 / 가운 착용 / 환기 확 | 연구 일정 / 1월 설계 / 3월 실험 / 6월 발표
+meeting_room		개발자[2,3]	Q3 REVIEW | 이번 분기 목표 / 매출 120% / 신규 고객 30  | 안전 수칙 / 정리정돈 / 비상구 확인 / 소화기 위치 | GO! TEAM / 함께라면 가능!
+home_study			
+lounge		개발자[1]	
+corridor			
+lobby		정치인[1]	WELCOME
+interview_room		경찰관[2]	
+seminar_hall		경영 컨설턴트	SEMINAR 2026
+press_room		프로게이머[3]	
+tv_control		기자[3,4]	
+archive_room		회계·세무사[1]	
+banquet_hall		외교관[3,4]	
+school			이번 분기 목표 / 매출 120% / 신규 고객 30  | 안전 수칙 / 정리정돈 / 비상구 확인 / 소화기 위치 | GO! TEAM / 함께라면 가능! | 오늘의 수업 / x² + 3x + 2 = 0 → (x+
+pcbang			PC방 | FPS | MOBA | RPG
+campus			○○대학교 | 중 앙 도 서 관 | 공과대학 | ○○ 대 학 교
+sport_run			FINISH · 10K RUN
+church		목사[1,2]	
+cathedral			
+bowling			볼링 | STRIKE! 90 | SPARE 20 | TURKEY 30
+hangang			자전거 대여 | 치킨·라면
+photobooth			인생네컷 | LIFE 4 CUTS
+amuse			DREAM PARK
+boardcafe			BOARD CAFE | 시간당 3,000원 / 음료 포함 +2,000 / 신작
+cinema			
+mall			패션 | 신발 | 카페 | 서점
+warehouse			상하차 구역
+park			시민공원 ♣
+playground			
+library			도서관 · LIBRARY | 이달의 추천 도서 / · 어린 왕자 / · 데미안 / 
+subway			강남 / 역삼 / 선릉 / 삼성 / 종합운동장 / 잠실 | 여름 특가 | 신작 개봉 | 청년 월세 지원
+tarot			✦ 타로 ✦ / 오늘의 운세
+blooddrive			헌혈의 집
+road			
+gamble		지역의 왕[3,4]	★ 가상의 오락실 ★
+electionnight		정치인[3]	개표 현황 78.4% / 기호 1 48.7% / 기호 
+shop_meat			
+shop_conv			24시 | 1+1
+familymeal			
+birthdayparty			HAPPY BIRTHDAY!
+sportsday			○○학교 | START | 청 팀 | 홍 팀
+school_cafeteria			오늘의 급식 / 잡곡밥 미역국 / 제육볶음 김치 / 계
+school_exam			조용히! 시험 중
+science_lab			산·염기 중화 반응 / HCl + NaOH → NaCl
+accident			119 | 119 구급 | 경찰 POLICE
+gravesite			
+waterpark			WATER PARK
+alley		지역의 왕[1,2]	
+moving			
+petshop			새 가족 찾아요
+volunteer		스님[3,4]	따뜻한 한 끼
+home_party			HAPPY PARTY!
+ill_appendix			
+ill_flu			
+ill_gastro			응급실
+ill_allergy			119
+ill_faint			
+ill_dental			치아
+date_cafe			오늘의 메뉴
+date_book			
+date_picnic			
+bff_hang			
+school_committee			학교폭력대책심의위원회
+anger_class			화가 날 때 / 1. 멈춘다 / 2. 숨을 4초 들이쉰
+school_service			교내 봉사 활동 중
+school_suspend			반 성 문
+delivery_run			치킨 | 분식 | 24H | 피자
+trip_stage			수학여행 밤 장기자랑
+trip_room			
+school_booth			○○학교 | 우 리 학 교 축 제 | 떡볶이 | 츄러스
+school_stage			○○학교 | 우리학교 가을 축제 / STAGE 18:00
+graduation			○○학교 | 졸업을 진심으로 축하합니다 | 졸업 포토존
+chuseok			즐거운 한가위
+campus_fair			○○대학교 | 중 앙 도 서 관 | 공과대학 | ○○ 대 학 교
+club_band			🎸 BAND ROOM | ♪ | ♫ | ♬
+club_science			H / He / Li / Be / B / C / N / | E = mc² / 2H₂ + O₂ → 2H₂O / F 
+club_volunteer		목사[2,3]	❤ / 함께하는 봉사 | 🤲 따뜻한 도시락 나눔 | ❤ | 봉사 일정 / 화 · 도시락 나눔 / 목 · 연탄 봉사
+club_book			
+club_cook			🍳 COOKING CLUB | 오늘의 레시피 / · 계란 3개 / · 버터 한 스푼 
+club_film			SCENE 3 / TAKE 2 | 우리의 여름 | 📷 ACTION!
+club_theater			🎭 햄릿 · 공연중
+club_sports			⚽ 체육부 · 오늘도 파이팅! | 2 : 1
+club_art			
+club_coding			def solve(n): / for i in range | 알고리즘 스터디 · 오늘의 문제 / O(n log n) | TODO / 버그! / 아이디어 / 배포 / 공부 /  | Hello, / World! / CODING CLUB
+club_debate			논제: 교복은 폐지해야 한다 | 02:30 | 찬성 팀 / 반대 팀 | 찬
+club_animal			🐾 동물·원예반
+hospital		의사	대기 12번 → 3번 진료실 | 응급실 ER | 건강 정보 / 손 씻기 30초! | 손 씻기
+clinic		치과의사[2]	손 씻기 6단계 / 1 손바닥 / 2 손등 / 3 손가 | 건강 검진 안내 / 월~금 09:00~17:30 / 점 | + 진료 | 금연 구역 / 병원 전 구역 / 금연입니다
+vet		수의사[1,2]	손 씻기 6단계 / 1 손바닥 / 2 손등 / 3 손가 | 건강 검진 안내 / 월~금 09:00~17:30 / 점 | + 진료 | 금연 구역 / 병원 전 구역 / 금연입니다
+hospital_ward		간호사[2]	손 씻기 6단계 / 1 손바닥 / 2 손등 / 3 손가 | 건강 검진 안내 / 월~금 09:00~17:30 / 점 | + 진료 | 금연 구역 / 병원 전 구역 / 금연입니다
+police		경찰관[3]	경찰서 | 수사 현황 | 법은 만인에게 평등 / 헌법 제11조 | 민원 안내 / 접수 09:00~18:00 / 방문 상담
+work_fire		소방관[1,2]	119 | 119 소방 | 119 안전센터 | 출동 대기 / 01 화재 신고 접수 / 02 구급 출동
+fight_hit			퍽!
+fight_stab			!
+date_gallery2			빛과 색 · 특별전
+date_tower2			
+olympic_arena			PYEONGCHANG 2018 / 동계올림픽
+olympic_home			LIVE · 올림픽 / 쇼트트랙 결승
+macaron_shop			마카롱 / 수제 마카롱 · 커피 · 홍차 / 각 2,8
+tanghulu_shop			탕후루 / 과일 탕후루 · 수제 음료 / 꼬치 4,00
+dubaichoco_shop			두바이 초콜릿 / 두바이 초콜릿 · 핫초코 / 조각 7
+dujjonku_shop			두쫀쿠 / 두바이 쫀득 쿠키 · 커피 / 개당 6,50
+covid_news			
+scout_gym			전국 소년체전 | 12 : 08 / PRELIM
+scholarship_hall			체육 특기자 장학금 수여식 | 장 학 금 / 300만원 / — 체육 특기자 —
+model_street			FASHION | ☕ CAFE
+model_studio		미스코리아[3,4]	CONTACT SHEET
+teen_runway			YOUTH FASHION WEEK
+apt_corridor			12 ▲ | 1201호 | 1202호 | 1203호
+apt_carry			12 ▲ | 1201호 | 1202호 | 1203호
+apt_elev			12 ▲ | 1201호 | 1202호 | 1203호
+apt_staff			12 ▲ | 1201호 | 1202호 | 1203호
+study_room			독서실 | 정숙 | 열람실 이용 안내 / · 정숙 유지 / · 음식물 반입
+study_cafe			STUDY CAFE
+cram_school			f(x)=ax²+bx+c / x = (-b±√(b²-4 | ★ 합격 기원 · 끝까지 가자 ★ | 수학 전문 학원 | 이번 달 시간표 / 월 수학 / 영어 / 화 과학 / 
+stream_booth			GG | ON AIR | 방장님 오늘도 파이팅! / ㅋㅋㅋ 방금 그거 뭐임 /  | LIVE ● 1,284명
+living_game			SCORE 12,480 / ♥♥♥ | LEVEL UP
+music_show		가수[2,3]	🏆 오늘의 1위 🏆
+busking_street		가수[1,2]	
+rap_battle		래퍼[1,2]	RAP / FLOW / VIBE / REAL / YO  | FLOW / VIBE / REAL / YO / MIC  | VIBE / REAL / YO / MIC / BEAT  | REAL / YO / MIC / BEAT / RAP /
+fan_meeting		아이돌[4,5]	💖 FAN MEETING 💖
+variety_set		아이돌[2,3]	🎉 대환장 예능쇼 🎉
+cult		교주[1,2]	참 빛의 아버지 | 의심은 죄다 | 모든 것을 바쳐라 | 세상은 곧 끝난다
+cult_street_recruit		교주[1,2]	🚇 3번 출구 | 무료 마음 상담 · 행복 설문
+cult_camp		교주[2,3]	휴대폰 보관함 (외부 연락 금지) | 합숙 일과 / 04:00 기상 · 회개 기도 / 06:
+cult_stream		교주[2,3]	새빛 구원회 · 오늘의 기적 | 아멘!!! / 할렐루야 ㅠㅠ / 기적이다 / 아버지 감 | ₩ 48,210,000 | ● LIVE
+cult_boardroom		교주[4,5]	신도 명부 · 재산 현황
+film_action_car		영화감독[2,3]	액션 「질주 본능」 / SCENE 37 TAKE 4 | 액션!
+film_horror		영화감독[2,3]	공포 「그 집의 밤」 / SCENE 37 TAKE 4 | 컷! 창문에 누구?!
+film_space_epic		영화감독[4]	SF 「별의 전쟁」 / SCENE 37 TAKE 4 | 제작비 3,000억 · SF 블록버스터 「별의 전쟁」
+film_kaiju		영화감독[5]	감독 | 괴수 「심연의 왕」 / SCENE 37 TAKE 4 | 글로벌 블록버스터 「심연의 왕」 · 클라이맥스 촬영
+office			이번 분기 목표 120% | 이달의 매출 ▲ 12%
+barracks		부사관[2,3]	
+armyfield		부사관[2]	
+travel_kr			한옥마을 | 韓屋 마을 / Welcome to Korea
+travel_jp			ようこそ 日本 / Welcome to Japan | ラーメン | SHIBUYA
+travel_cn			欢迎 中国 / Welcome to China
+travel_eu			BIENVENUE / Welcome to Europe
+travel_eg			مرحبا مصر / Welcome to Egypt
+travel_us			NEW / YORK | NEW YORK / Welcome to the USA
+travel_ru			ДОБРО ПОЖАЛОВАТЬ / Welcome to  | M
+travel_br			BEM-VINDO / Welcome to Brazil
+travel_au			G'DAY / Welcome to Australia
+sport_gym		곡예사[1]	
+sport_soccer			HOME 2 : 1 AWAY
+sport_baseball			1 2 3 4 5 6 7 8 9 R / H 0 1 0 
+sport_basketball			HOOP / DREAM / ONE ON ONE / GO
+sport_swim		수영선수[1,2]	
+shop_shop			
+temple		스님[1,2]	
+zenhall		스님[2,3]	
+court		판사[2,3]	법은 만인에게 평등 / 헌법 제11조 | 민원 안내 / 접수 09:00~18:00 / 방문 상담 | 저작권 · 개인정보 / 보호합시다
+prison			
+prison_yard			
+karaoke		지역의 왕[1]	♪ 오늘의 노래 ♪ / 너와 나의 계절 / ♬ ♪ ♬  | KARAOKE | 인기곡 TOP 5 / 1. 벚꽃 엔딩 / 2. 밤편지 
+restaurant		요리[3,4]	RISTORANTE | 오늘의 메뉴 / 스테이크 38,000 / 파스타 18,
+club		지역의 왕[2,3]	NIGHT CLUB
+pocha		지역의 왕[1]	
+wedding		목사[3]	
+assembly		목사[5]	의 회
+airport		승무원[1]	도쿄 10:20 탑승 중 / 파리 13:45 지연
+prison_study			검정고시 / D-90 합격하자 / 하루 3시간
+prison_work			작 업 장
+prison_escape			
+work_corp		경영 컨설턴트	이번 분기 목표 / 매출 120% / 신규 고객 30  | 안전 수칙 / 정리정돈 / 비상구 확인 / 소화기 위치 | GO! TEAM / 함께라면 가능! | 12 ▲
+work_dev		개발자[1,2]	이번 분기 목표 / 매출 120% / 신규 고객 30  | 안전 수칙 / 정리정돈 / 비상구 확인 / 소화기 위치 | GO! TEAM / 함께라면 가능! | SPRINT 12 · TODO / DOING / DON
+work_law		판사[1,2]	법은 만인에게 평등 / 헌법 제11조 | 민원 안내 / 접수 09:00~18:00 / 방문 상담 | 저작권 · 개인정보 / 보호합시다 | 변호사 사무소
+work_gov		정치인[1,2]	법은 만인에게 평등 / 헌법 제11조 | 민원 안내 / 접수 09:00~18:00 / 방문 상담 | 저작권 · 개인정보 / 보호합시다 | 대기번호 127 → 3번 창구
+work_news		기자[1,2]	ON AIR | NEWS 9 / 오늘의 주요 뉴스 | ON AIR / 생방송 중 정숙 | 오늘의 편성표 / 07:00 뉴스 / 09:00 라이프
+work_studio		디자이너[1,2]	전시 안내 / 월~일 10:00~18:00 / 입장 무 | 색상환 / 빨강 주황 노랑 / 초록 파랑 보라 | 작업 일정 / 스케치 / 채색 / 마감
+work_lab		엔지니어[3,4]	원소 주기율표 / H He Li Be B C N O / | 실험실 안전 / 보안경 착용 / 가운 착용 / 환기 확 | 연구 일정 / 1월 설계 / 3월 실험 / 6월 발표 | E = mc² / ∫ f(x) dx = F(b) - F
+work_fin		금융인[1]	이번 분기 목표 / 매출 120% / 신규 고객 30  | 안전 수칙 / 정리정돈 / 비상구 확인 / 소화기 위치 | GO! TEAM / 함께라면 가능! | KOSPI 2,741.3 ▲ 1.2%
+shop_chicken			치킨 | LIVE 3 : 2 | 배달 접수
+shop_pizza			마르게리타 12,000 / 콰트로 치즈 15,000 /
+shop_burger			DINER
+shop_cafe		바리스타[1,2]	아메리카노 4,000 / 카페라떼 4,500 / 딸기 
+shop_snack			분식 | 떡볶이 4,000 · 순대 4,000 / 김밥 3,50
+school_high		상담원[1]	수능 D-100 / 지금의 한 문제가 내일의 나를 만든 | 11월 / 1 / 2 / 3 / 4 / 5 / 6 / 
+lecture		교사[1,2]	경제학원론 · 3주차 / ● 수요와 공급의 균형 / ●
+home_goshiwon			305호
+home_share			청소 당번표 / 월 민수 / 화 지연 / 수 나 / 목
+home_oneroom			
+home_jeonse			
+home_newly			♥ / 우리의 첫날
+counsel_room		정신과 의사[3,4]	전시 안내 / 월~일 10:00~18:00 / 입장 무 | 색상환 / 빨강 주황 노랑 / 초록 파랑 보라 | 작업 일정 / 스케치 / 채색 / 마감
+pharmacy		약사[1,2]	손 씻기 6단계 / 1 손바닥 / 2 손등 / 3 손가 | 건강 검진 안내 / 월~금 09:00~17:30 / 점 | + 진료 | 금연 구역 / 병원 전 구역 / 금연입니다
+nursery		어린이집 교사[1,2]	우리 아기방
+kidsroom			
+daycare		어린이집 교사[1,2]	해님반 친구들
+school_hall		교사[4,5]	제 13회 입학식 · 졸업식
+rooftop		상담원[1,2]	
+teacher_office		상담원[3]	이번 분기 목표 / 매출 120% / 신규 고객 30  | 안전 수칙 / 정리정돈 / 비상구 확인 / 소화기 위치 | GO! TEAM / 함께라면 가능! | 이달의 학사 일정 / 5/8 중간고사 / 5/20 체육
+funeral		스님[3]	
+memorial		스님[4,5]	…
+esports		프로게이머[3,4]	FINAL LEAGUE / TEAM A VS TEAM 
+stadium_soccer		축구선수[1,2]	HOME 1 : 1 AWAY / 67'
+stadium_baseball		야구선수[1,2]	TEAM 1 2 3 4 5 6 7 8 9 R / HOM
+arena_basketball		농구선수[1,2]	86 : 84 / 4Q 0:12
+pool_meet		수영선수[1,2]	1 | 2 | 3 | 4
+prison_old			
+prison_gang			
+prison_alone			
+prison_letter			
+prison_visit			면 회 실
+ill_pox			격리 / 수두 · 7일
+ill_ear			귀의 구조
+ill_chest			
+ill_eye			E / F P / T O Z / L P E D / P  | 결막염
+ill_checkup			MRI 촬영 중
+date_river			
+date_gallery			
+date_tower			
+hunting_bar			헌팅포차
+studygroup		목사[1]	이번 주 스터디 / 1. 개념 정리 발표 / 2. 모의
+jobfair			대기업 | IT·스타트업 | 금융 | 공공기관
+mbti			ENFP | INTJ | ISFJ | ESTP
+driving_school			운전면허 학원 | 연 수 중
+car_drive			
+car_fender			△
+car_garage			정비 · 점검
+sf_range		특수부대[1,2]	사 격 장
+sf_yugyuk			극 기 훈 련
+sf_jump		특수부대[1,2]	
+sf_survive		특수부대[1]	
+sf_brief		특수부대[3,4]	작전 구역 | 작전 브리핑 / ● 목표: 적 지역 핵심 시설 확보 /
+sf_infiltrate		특수부대[2,3]	
+sf_battle		특수부대[3,4]	
+sf_ceremony			무 공 훈 장 수 여 식
+stock_up			▲ +12.4%
+stock_down			▼ -12.7%
+campus_fest			○○대학교 | 중 앙 도 서 관 | 공과대학 | ○○ 대 학 교
+work_atelier		화가·사진작가[1]	전시 안내 / 월~일 10:00~18:00 / 입장 무 | 색상환 / 빨강 주황 노랑 / 초록 파랑 보라 | 작업 일정 / 스케치 / 채색 / 마감
+work_writer			
+work_photo		화가·사진작가[1,2]	
+work_record		가수[1,2]	ON AIR | ON AIR / 생방송 중 정숙 | 오늘의 편성표 / 07:00 뉴스 / 09:00 라이프 | 시청률 1위! / 감사합니다
+work_rap		래퍼[1,2]	FLOW / HIP HOP · CYPHER
+chairman		지역의 왕[5]	CHAIRMAN
+work_kitchen		요리[1,2]	안전 제일 / 장갑 착용 / 보호안경 / 정리정돈 | 오늘의 작업 / 재료 점검 / 공정 확인 / 마감 검수
+work_salon		미용사[1,2]	전시 안내 / 월~일 10:00~18:00 / 입장 무 | 색상환 / 빨강 주황 노랑 / 초록 파랑 보라 | 작업 일정 / 스케치 / 채색 / 마감
+work_farm		스님[1]	
+work_set		영화감독[1]	ON AIR | ON AIR / 생방송 중 정숙 | 오늘의 편성표 / 07:00 뉴스 / 09:00 라이프 | 시청률 1위! / 감사합니다
+work_creator		크리에이터[1,2]	● LIVE 12,483명 | ㅋㅋㅋㅋ 개웃기네 / 후원 감사합니다! / 오늘도 달린
+fire_scene		소방관[2,3]	119 | 119 구급 | 119 소방
+patrol		경찰관[1,2]	경찰 POLICE | 치킨 | 24H | 편의점
+film_period			사극 SC 04 · TAKE 2
+film_action			
+office_crush			❤ | 3분기 목표 / 신규 계약 +24%
+work_bakery		요리[1,2]	🥐 갓 구운 빵
+work_bar		지역의 왕[3]	B A R
+work_florist			💐 FLOWER
+work_tattoo			INK STUDIO
+work_zoo			사 자 / 서식지: 아프리카 / 가까이 가지 마세요
+work_garage		건축·정비[1,2]	
+work_carpentry		건축·정비[1,2]	
+work_interior		디자이너[1]	거실 평면도 A안 / 소파 · TV · 서재
+beauty_clinic			BEAUTY CLINIC | Before / After
+face_lab			
+beauty_salon		미용사[3]	HAIR COLOR
+fight_brawl		지역의 왕[4]	
+cc_rap			HIP·HOP LIVE / 래퍼 단독 공연
+cc_idol			IDOL LIVE ♥ / 우리의 콘서트
+cc_singer			BAND LIVE / 밴드 단독 콘서트
+cc_fest			SUMMER FEST / 야외 음악 페스티벌 | FEST / LIVE
+drink_pocha			포장마차
+dui_night			포차 | 대리 | 딸꾹… 😵
+chef_contest			전국 요리 경연대회 결선
+chef_tv		요리[3]	ON AIR
+photo_wedding			Wedding Day
+photo_celeb			
+gang_hq		지역의 왕[2]	NIGHT
+gang_turf		지역의 왕[2,3]	PC방 | 24H | 포차 | 호프
+gang_ceremony		지역의 왕[4]	한 식구
+war_room		장교[3,4]	법은 만인에게 평등 / 헌법 제11조 | 민원 안내 / 접수 09:00~18:00 / 방문 상담 | 저작권 · 개인정보 / 보호합시다 | JOINT OPERATIONS CENTER
+coup_night			
+defense_office			국방부 장관 / MINISTER OF DEFENSE
+spy_hq		정보요원[4,5]	CLASSIFIED · OPERATION 7
+spy_night		정보요원[4]	24H | BAR | 호텔 | RAMEN
+polar_base		극지 연구원[1,2]	
+polar_lab		극지 연구원[1,2]	원소 주기율표 / H He Li Be B C N O / | 실험실 안전 / 보안경 착용 / 가운 착용 / 환기 확 | 연구 일정 / 1월 설계 / 3월 실험 / 6월 발표 | ICE CORE · CO2 ppm
+ocean_sub		해양 탐사원[3,4]	DEPTH / 3,420m
+ocean_floor			
+magic_stage		마술사[3]	
+magic_bar		마술사[2]	
+miss_stage		미스코리아[1,2]	MISS KOREA
+star_practice		아이돌[1,2]	
+film_set			CINEMA
+tv_studio		마술사[4]	ON AIR | ON AIR / 생방송 중 정숙 | 오늘의 편성표 / 07:00 뉴스 / 09:00 라이프 | 시청률 1위! / 감사합니다
+ocean_deck		해양 탐사원[2,3]	
+red_carpet		배우[4]	🌿 FILM FESTIVAL 🌿 | FF
+everest_base			
+everest_summit			
+dig_site		고고학자[1,2]	
+dig_lab		고고학자[1,2]	RADIOCARBON 3,420 BP
+wine_cellar		소믈리에[1,2]	
+vineyard		소믈리에[4]	
+cafe_champ		바리스타[3,4]	☕ BARISTA CHAMPIONSHIP
+coffee_farm		바리스타[3]	
+circus_tent		곡예사[3,4]	
+celeb_date			
+celeb_wed			
+space_walk			
+space_ufo			블랙홀이 끌어당긴다 … | 어둠 속에서 빛이 나타났다 | 빛이 나를 붙잡았다 | 빛의 길을 따라 정거장으로
+jet_hangar		전투기 조종사[1]	✈ FIGHTER WING
+jet_cockpit		전투기 조종사[2,3]	
+airshow		전투기 조종사[2,3]	
+podium			1 | 2 | 3 | WORLD GAMES
+concert_hall		피아니스트[3]	
+practice_room		프로게이머[1]	
+supreme_court		판사[5]	⚖
+law_firm		판사[1,2]	
+police_hq		경찰관[4,5]	법은 만인에게 평등 / 헌법 제11조 | 민원 안내 / 접수 09:00~18:00 / 방문 상담 | 저작권 · 개인정보 / 보호합시다 | 112 · REAL-TIME DISPATCH
+fire_station		소방관[3]	안전 제일 / 장갑 착용 / 보호안경 / 정리정돈 | 오늘의 작업 / 재료 점검 / 공정 확인 / 마감 검수
+dental_clinic		치과의사[1,2]	손 씻기 6단계 / 1 손바닥 / 2 손등 / 3 손가 | 건강 검진 안내 / 월~금 09:00~17:30 / 점 | + 진료 | 금연 구역 / 병원 전 구역 / 금연입니다
+hanbang_clinic		한의사[1,2]	안전 제일 / 장갑 착용 / 보호안경 / 정리정돈 | 오늘의 작업 / 재료 점검 / 공정 확인 / 마감 검수 | 醫 / 心
+negotiation		지역의 왕[4,5]	양자 정상회담
+press_conf		기자[2]	기 자 회 견
+demo_day		디자이너[4]	DEMO DAY / MAU 1,200,000 ▲ 340
+op_room		의사	수술실 3
+er_ward		간호사[3,4]	응급실 EMERGENCY
+hair_show		미용사[5]	HAIR COLLECTION / 헤어 쇼 · 올해의 스
+smoke_alley		지역의 왕[1]	
+mission_control		NASA 연구원[1,2,3]	원소 주기율표 / H He Li Be B C N O / | 실험실 안전 / 보안경 착용 / 가운 착용 / 환기 확 | 연구 일정 / 1월 설계 / 3월 실험 / 6월 발표 | MISSION CONTROL · ORBIT 03
+launch_pad		NASA 연구원[3,4]	T-00:10
+moon_surface			
+dressing_room		배우[2]	
+backstage		래퍼[3]	
+screening_room		영화감독[3]	PREMIERE
+location_street		화가·사진작가[1]	
+dance_studio		곡예사[3]	
+piano_studio		피아니스트[2]	
+wine_tasting		소믈리에[2,3]	오늘의 시음 / 샤르도네 2018 / 피노누아 2016
+tea_room			
+sky_terrace			
+cabin			
+ice_cave		극지 연구원[3]	
+aurora_field			
+harbor		해양 탐사원[1,2]	
+ocean_lab		해양 탐사원[1,2]	
+tarmac			
+briefing_room		승무원[3]	
+locker_room		프로게이머[2]	
+physio_room		수영선수[2]	손 씻기 6단계 / 1 손바닥 / 2 손등 / 3 손가 | 건강 검진 안내 / 월~금 09:00~17:30 / 점 | + 진료 | 금연 구역 / 병원 전 구역 / 금연입니다
+kennel		수의사[1,2]	안전 제일 / 장갑 착용 / 보호안경 / 정리정돈 | 오늘의 작업 / 재료 점검 / 공정 확인 / 마감 검수
+herb_garden		한의사[2,3]	
+dispensary		약사[1,2]	손 씻기 6단계 / 1 손바닥 / 2 손등 / 3 손가 | 건강 검진 안내 / 월~금 09:00~17:30 / 점 | + 진료 | 금연 구역 / 병원 전 구역 / 금연입니다
+waiting_room		약사[1]	손 씻기 6단계 / 1 손바닥 / 2 손등 / 3 손가 | 건강 검진 안내 / 월~금 09:00~17:30 / 점 | + 진료 | 금연 구역 / 병원 전 구역 / 금연입니다
+deliberation_room		판사[4]	
+justice_plaza		판사[5]	
+flight_simulator			
+g_centrifuge		NASA 연구원[2,3]	9G / 주의
+polar_garage		극지 연구원[1,2]	
+iceberg_bay			
+storyboard_room		디자이너[1]	
+greenscreen_stage		영화감독[3]	
+piano_workshop		피아니스트[1]	
+orchestra_rehearsal			
+cave_tomb		고고학자[3,4]	
+field_camp		고고학자[1]	
+wine_auction			
+champagne_caves		소믈리에[2,3]	
+intro_stage			
+factory_line		엔지니어[1,2]	안전 제일 · 헬멧 착용 | 제 1 조립 라인 | 오늘 생산 482대 / 불량률 0.3% | 작업 전 점검 / 1 보호구 착용 / 2 비상 정지 확
+proto_lab		엔지니어[1,2]	시제품 시험장 · TEST BED | 배터리 팩 설계도 Rev.3 / 120kWh | 온도 42.3℃ 전압 398V 방전 85% | -40℃
+counsel_school		상담원[1,2]	 | 마음 건강 수칙 / 잘 자기 / 잘 먹기 / 털어놓기 | 상담실 | 친구와 잘 지내려면 / 1 먼저 인사하기 / 2 마음 
+calm_room		상담원[2]	마음 쉼터 🌿
+trading_floor		금융인[2,3]	서울 / 09:41 | 도쿄 / 09:41 | 런던 / 00:41 | 뉴욕 / 19:41
+audit_site		회계·세무사[1,2]	2019 | 2020 | 2021 | 2022
+tax_office		회계·세무사[1,2]	1 | 2 | 3 | 4
+bank_branch		금융인[1,2]	1 | 2 | 3 | 4
+training_ground		부사관[1,2]	분대 전투 훈련장
+command_post		장교[2,3]	통신 점검 / 중대 ○ / 1중대 정상 / 2중대 정상 | 기상 · 가시거리 / 맑음 18℃ / 바람 3m/s / | 대대 지휘소 · 보안 구역
+army_bbq			제 1 중대 · 단결 회식
+aircraft_cabin		승무원[2]	SKY AIR 스카이항공 | EXIT | 좌석벨트를 매 주세요
+aircraft_galley		승무원[1]	GALLEY 후방
+art_gallery			
+darkroom			
+ward_round		간호사[1,2]	
+nurse_station		간호사[1,2]	간호사 스테이션
+war_set			
+romance_set			봄날 카페
+greenhouse		농부[2,3]	
+orchard		농부[3,4]	
+law_library		판사[1,4]	법률 도서관
+detention_visit		판사[2,3]	접견실 | 접견 시간 10분
+prosecutor_room		판사[3]	증 1 | 증 2 | 증 3 | 검사실
+embassy		외교관[3,4]	대한민국 대사관
+summit_hall		외교관[5]	SUMMIT 2030
+consulate		외교관[1,2]	A 창구 | B 창구 | C 창구 | 영사 민원실 · 여권 · 사증 · 재외국민 보호
+un_assembly		외교관[4,5]	
+negotiation_room		외교관[2,3]	통역 | 한·○ 통상 협상
+ambassador_residence		외교관[4]	
+safehouse		정보요원[3]	
+stakeout		정보요원[2]	
+cyber_ops		정보요원[3,4]	0x3c910e ACCESS 0 / 0x9e740abf | 사이버 보안 상황실
+decode_room		정보요원[1,2]	0 7 4 1 8 5 2 9 6 3 0 7 4 1 8  | 암호 해독실
+border_check		정보요원[3,4]	국경 검문소
+dead_drop		정보요원[2,3]	
+academy_track		소방관[1]	종합 훈련장
+academy_gym		소방관[1]	체력단련장 · 강한 체력이 강한 구조를 만든다
+obstacle_course		소방관[1]	종합 장애물 코스
+detective_office		경찰관[3,4]	피해자1 / 피해자2 / 피해자3 / 피해자4 / 피해 | 강력계 | 수배
+crime_scene		경찰관[4]	1 | 2 | 3 | 4
+dispatch_112		경찰관[3,4]	112 신고 접수 현황 | 112 종합상황실
+lockup		경찰관[2,3]	유치장 · 면회 신청
+traffic_stop		경찰관[2]	속도 단속 중
+equipment_room		소방관[2]	장비 점검표 | 장비실 · 오늘의 점검은 내일의 생명
+rescue_tower		소방관[2]	119 구조 훈련탑
+forest_fire		소방관[3,4]	
+dispatch_119		소방관[4,5]	119 출동 현황 / 화재 관악구 신림동 출동 중 /  | 119 종합상황실
+flood_rescue		소방관[3,4]	
+worldcup_final		축구선수[4,5]	월드컵 결승전 | 월드컵 결승전 / 2 : 2 / 연장 전반 118분
+worldcup_trophy		축구선수[5]	월드컵 챔피언
+world_series		야구선수[4,5]	월드시리즈 · 7차전
+hall_of_fame		야구선수[5]	LEGEND / No.1 / No.2 / No.3 /  | 명예의 전당 / HALL OF FAME | 명예의 전당 헌액식
+nba_finals		농구선수[4,5]	3 | 6 | 9 | 12
+jersey_retire		농구선수[5]	LEGEND | 7 / LEGEND
+olympic_aquatics		수영선수[4,5]	1 | 2 | 3 | 4
+olympic_podium		수영선수[5]	1 | 2 | 3 | 올림픽 시상식
+pageant_rehearsal		미스코리아[1,2]	워킹 레슨 · 11시 본선 대비
+pageant_dressing		미스코리아[1]	No.3 | No.4 | No.5 | No.6
+pageant_interview		미스코리아[2]	심사위원 1 | 심사위원 2 | 심사위원 3 | 심사위원 4
+fashion_shoot		미스코리아[3]	화보 촬영 중
+grand_pageant_final		미스코리아[2,3]	FINAL
+crowning_ceremony		미스코리아[3]	제○○회 대회 · 왕관 수여
+street_magic		마술사[1]	
+magic_workshop		마술사[1,2]	톱질 상자 | 주의: 칼날
+magic_tv		마술사[4]	MAGIC LIVE / 마술 생방송
+magic_theater		마술사[5]	GRAND ILLUSION
+magic_backstage		마술사[2,3]	출연 순서 | 1. 공중부양 | 2. 공중부양 | 3. 공중부양
+magic_contest		마술사[4,5]	9 | 10 | 세계 마술 선수권 / WORLD MAGIC CHAMPI
+audition_room		배우[1]	1 | 2 | 3 | 4
+script_reading		배우[1,2]	1회 · 2회 · 3회 장면 순서 | 대본 리딩 · 3회차
+drama_set		배우[2,3]	감독 | Scene 12 · Take 3
+theater_stage		배우[1,2]	연극 〈겨울 이야기〉
+film_awards		배우[4,5]	영화제 시상식 / AWARDS · 최우수 작품상
+press_event		배우[3,4]	〈별빛 아래서〉 제작발표회 / 매주 월·화 밤 10시 
+aerial_training		곡예사[1,2]	
+tightrope_stage		곡예사[3,4]	
+acrobat_gym		곡예사[1,2]	곡예 훈련장 · 안전이 먼저
+street_acrobat		곡예사[2]	
+circus_wagons		곡예사[4,5]	미용 | 의상 | 소품 | 오늘의 순서
+circus_gala		곡예사[4,5]	월드 서커스 갈라
+dental_consult		치과의사[3,4]	파노라마 X-ray · 임플란트 부위 | 치과 상담실 · 치료 계획 설명 | 올바른 칫솔질
+hanbang_consult		한의사[3,4]	한의원 · 맥진·침·한약
+vet_consult		수의사[3,4]	X-ray · 우측 앞다리 | 동물병원 · 반려동물 상담 | 예방접종 안내
+farm_plot		농부[1]	우리 텃밭
+farm_field		농부[2]	○○ 농장
+farm_tiller		농부[3]	○○ 농장 · 경운기 작업
+farm_tractor		농부[4]	○○ 농장 대표
+farm_vast		농부[5]	○○ 농업 법인
+science_study		해양 탐사원[1]	∇·E = ρ/ε₀ / F = G m₁m₂ / r² / | 연구실 · 문헌 검토 중
+festival_palace		영화감독[4]	국제 영화제 / 경쟁 부문 시상식
+master_homage		영화감독[5]	대표작 1 | 대표작 2 | 대표작 3 | 대표작 4
+archaeo_seminar		고고학자[4]	고대 도시 유적 발굴 보고 / 제7차 발굴 · 신전 지 | 국제 고고학 학술 세미나 | 유적 단면 · 층위 1 / 유적 단면 · 층위 2 / 
+own_museum		고고학자[5]	○○ 고고학 박물관 | 세계적 고고학자 ○○ 기념관 | 위대한 / 발굴의 역사 | 설립자 ○○
+psych_clinic		정신과 의사[3]	○○ 마음 정신건강의학과의원 | 접수 · 예약 · 상담
+psych_center		정신과 의사[4,5]	불안과 회복: 집단 치료의 효과 / · 치료 전후 증상 | ○○ 정신건강센터 | 센터장실 | 마음이 쉬는 곳
+psych_hospital		정신과 의사[5]	병원 모형 | 감사패 1 | 감사패 2 | 감사패 3
+dental_own		치과의사[3]	○○ 치과의원 · 임플란트 · 교정 | 건강한 미소, 평생 치아
+dental_hq		치과의사[3]	전국 32개 지점 / 이번 달 신환 1,284명 / 임 | 임플란트 술기 교육 | ○○ 네트워크 치과 본사
+dental_hospital		치과의사[5]	○○ 치과병원 | 층별 안내 | 5F 교정과 | 4F 임플란트센터
+hanbang_own		한의사[3]	○○ 한의원 · 침 · 뜸 · 한약
+hanbang_hospital		한의사[4]	○○ 한방병원 · 한방내과 병동 | 약탕실
+hanbang_director		한의사[5]	○○ 한방병원 · 약탕원 | 탕전 · 제환 · 포장
+vet_own		수의사[3]	○○ 동물병원 · 24시
+vet_center		수의사[4]	CT · MRI 영상의학 | 수술실 | 중환자실(ICU) | ○○ 동물의료센터
+vet_group		수의사[5]	전국 140개 동물병원 / 연 진료 건수 38만 / 반 | ○○ 동물병원 그룹 | 우리 가족 마스코트 | 지점 1
+pharma_own		약사[3]	○○ 약국 · 처방 조제 · 복약 상담
+pharma_chain		약사[4]	약국 체인 214개 지점 / 오늘 출고 18,420건  | ○○ 약국 체인 본사 · 물류센터
+pharma_company		약사[5]	NEW DRUG / 신약 승인 · 임상 3상 성공 /  | ○○ 제약 · 연구소 · 생산동
+nurse_icu		간호사[3]	중환자실 · 전문 간호사 파트
+nurse_head_ward		간호사[4,5]	병동 인수인계 · 3교대 / 301호 김○○ 수술 후  | ○○병원 5병동 · 수간호사
+nursing_office		간호사[5]	전체 간호사 조회 / 안전하고 따뜻한 간호 / 올해의  | 우수상 1 | 우수상 2 | 우수상 3
+mp_elected		정치인[4]	기호 2번 ○○○ / 국민과 함께, 지역과 함께 | 당선 확정 | 개표 현황 | ○○○
+president_news		정치인[5]	ON AIR | ○○○ 후보 | 제 ○○대 대통령 / 당선 확정 / ○○○ 후보 득표율 | 전국 개표 99.8%
+police_commissioner		경찰관[5]	경찰청 | 경찰청장 취임 · 사열식
+fire_chief_hq		소방관[5]	소방청 | 소방청장 취임 · 환영 물대포 아치
+fin_deal		금융인[3]	DEAL CLOSED
+fin_ipo		금융인[4]	○○전자 ▲3.2% ○○바이오 ▲5.1% ○○건설 ▼0 | 신규 상장 첫날 / 시초가 대비 +30% 상한가 | ▲ 30% | 상장 기념 타종
+fin_ceo		금융인[5]	CEO | 祝 취임 | 祝 영전 | 祝 번영
+acc_review		회계·세무사[3]	A동 · 재고자산 실사
+acc_partner		회계·세무사[4]	신임 파트너 | 파트너 선임을 축하합니다
+acc_ceo		회계·세무사[5]	祝 영전 | 회계법인 대표 취임 | 祝 대표 취임 | 祝 번창
+dev_war_room		개발자[3]	서비스 장애 발생 · 오류율 98% | 복구 완료 · 정상 운영 중 | AM 03:12 | 원인: 캐시 만료 → DB 과부하
+dev_launch_control		개발자[4]	글로벌 런칭 · 동시 접속자 | 100만 명 돌파! | LIVE
+startup_unicorn		개발자[5]	UNICORN · 기업가치 1조
+eng_robot_cell		엔지니어[3]	시제품 가동 시험 · 불량률 0.02% | PASS
+eng_lab_unveil		엔지니어[4]	특허 등록 · 차세대 구동 기술 공개 | E = mc² η = 0.94 / ∇·B = 0 τ =
+eng_factory_rollout		엔지니어[5]	NEW MODEL · 첫 출고식 | 총괄 사장 · 신제품 발표
+build_topping		건축·정비[3]	상량식 | 무사 안전 · 번영 기원
+build_bridge		건축·정비[3,4]	교량 준공 · 개통식
+build_tower_plaza		건축·정비[5]	랜드마크 타워 | 랜드마크 타워 준공
+hima_gear_check		여행 가이드[4,5]	장비 점검표 / ☑ 아이젠(크램폰) / ☑ 피켈 · 로
+hima_briefing		여행 가이드[4]	등반 루트 | BC → C1 → C2 → C3 → 정상 / 5,364
+hima_acclimatize		여행 가이드[4]	
+hima_summit_flag		여행 가이드[4,5]	
+hima_summit_photo		여행 가이드[5]	대한민국 원정대 · 8,848m
+hima_summit_sunrise		여행 가이드[5]	
+magic_kids_party		마술사[1,2]	지우의 7번째 생일 축하해!
+magic_cruise		마술사[4,5]	선상 매직 쇼
+counsel_idol		상담원[4,5]	COMEBACK D-3 | 오늘은 마음 이야기만 해요
+counsel_athlete		상담원[4,5]	국가대표 선수단 · 결승 전 멘탈 코칭 | 들숨 4초 · 멈춤 4초 · 날숨 6초 | 결승 D-DAY
+counsel_president		상담원[5]	봉황
+counsel_astronaut		상담원[5]	귀환 우주비행사 격리 관찰실 | MISSION COMPLETE · 180일
+crew_kid_cry		승무원[1,2]	엉엉… ㅠㅠ | 헤헤 ♡ | 좌석벨트
+crew_emergency		승무원[2]	의사 계세요?!
+crew_turbulence		승무원[2]	FASTEN SEAT BELT · 난기류 주의
+crew_safety		승무원[1,2]	안전 안내 · SAFETY DEMONSTRATION
+crew_big_kid_cry		승무원[5]	엉엉… ㅠㅠ | 헤헤 ♡ | 좌석벨트
+crew_big_emergency		승무원[4]	의사 계세요?!
+crew_big_turbulence		승무원[3,4]	FASTEN SEAT BELT · 난기류 주의
+crew_big_birthday		승무원[3,4]	HAPPY BIRTHDAY!
+crew_big_safety		승무원[5]	안전 안내 · SAFETY DEMONSTRATION
+crew_big_service		승무원[5]	BUSINESS · ECONOMY 기내식 서비스
+crew_training		승무원[1]	CABIN CREW TRAINING · 비상 탈출 훈련
+crew_layover		승무원[3,4]	24H | BAR | RAMEN | GRAND HOTEL
+crew_hq_party		승무원[5]	서비스 본부장 취임을 축하합니다
+film_indie_alley		영화감독[1,2]	감독 | 포차 | 24시 김밥
+film_short_cafe		영화감독[1,2]	감독 | 카페 봄날
+film_epic_battle		영화감독[4,5]	감독 | 대작 사극 ‹천년의 성› 전투씬 · 보조출연 600명
+film_epic_chase		영화감독[4,5]	감독 | 블록버스터 ‹레드 라인› 카체이스 · 제작비 2,000
+art_big_studio		화가·사진작가[3,4]	대작 ‹빛의 강› 제작 중 · 가로 22m
+art_solo_exhibit		화가·사진작가[4,5]	○○○ 개인전 ‹시간의 결›
+art_auction		화가·사진작가[4,5]	LOT 27 · ○○○ ‹붉은 정원› | ₩ 12,800,000,000 | 낙찰!
+art_rep_party		화가·사진작가[4]	축! 올해의 대표 작가 선정 | 올해의 작가상
+art_master_tribute		화가·사진작가[5]	거장 ○○○ 헌정전
+pol_street		정치인[1]	○○○ | ○○역 3번 출구 | 출근길 인사 · 민생을 먼저 챙기겠습니다 · ○○당 | 기호 2번
+pol_assembly		정치인[4]	대한민국 국회 본회의 | 가 결 | 재석 192 · 찬성 130 · 반대 62
+pol_inauguration		정치인[5]	국 회 의 사 당 | 宣誓 | 제 ○○대 / 대통령 취임식 / LIVE
+pol_office		정치인[5]	PRESIDENT | 鳳 | 09:00 · 첫 출근 · 첫 결재
+principal_assembly		교사[5]	○○고등학교 | 1반 | 2반 | 3반
+principal_graduation		교사[4,5]	제○○회 졸업식 | 너희의 내일을 응원한다
+principal_lunch		교사[4]	오늘의 급식 / 김치볶음밥 · 미역국 · 돈가스 / 깍 | 교장 선생님과 함께하는 점심
+arch_golden_tomb		고고학자[4,5]	3,000년 만에 열린 왕의 무덤
+arch_lost_city		고고학자[4,5]	지도에 없던 도시 · 라이다로 찾다
+arch_colossus		고고학자[5]	[속보] 세기의 발견 — 사막에서 높이 14m 거대 석 | PRESS
+cook_street_cart		요리[1,2]	맛나 분식
+cook_prep_corner		요리[1,2]	재료 손질 300인분
+cook_grand_banquet		요리[5]	국빈 만찬 · 정상회담 기념 500인
+cook_open_kitchen		요리[4,5]	MICHELIN ★★★
+cook_world_contest		요리[5]	05:00 | WORLD CHEF CHAMPIONSHIP · FINA | 한국 | 프랑스
+news_election_center		기자[4,5]	제○○대 대통령 선거 개표방송 / 기호1 50.8% /
+news_press_hall		기자[4,5]	윤전기 1호 | 윤전기 2호 | 윤전기 3호 | 윤전기 4호
+news_editor_party		기자[4]	○○일보 / 편집국장 취임 / 특종 1면 · 오늘 아침 | 축 편집국장 취임 | ★ 올해의 기자상 · 특종상
+news_ceo_rooftop		기자[5]	○ | 미 | 디 | 어
+design_runway		디자이너[4]	MAISON ○○○ / PARIS FASHION WEE
+design_facade		디자이너[4,5]	MEDIA FACADE · 디자인 디렉터 ○○○ 작품 
+design_expo		디자이너[4,5]	WORLD DESIGN EXPO · 대한민국관
+design_ceo_party		디자이너[5]	STUDIO ○○○ · 대표 취임 & 레드닷 대상 | red dot
+creator_mega_studio		크리에이터[4,5]	○○ STUDIO · 메인 채널 제작센터
+creator_silver		크리에이터[3]	LIVE / 구독자 100,000명 / 🥈 실버 버튼 | 10만 감사합니다 | 실버 축하해요!! | 처음부터 봤어요 ㅠㅠ
+creator_gold		크리에이터[4]	구독자 100만 팬미팅 | 사랑해요 | 덕분에 행복 | 100만 축하
+creator_ceo		크리에이터[5]	사랑해요 | 평생 구독 | 10,000,000 / 구독자 1,000만 · 감사합니 | 1,000만 실화냐
+piano_practice_hall		피아니스트[1,2]	♪ | ♫ | ♬ | 101호
+piano_lounge_gig		피아니스트[1,2]	♪ | ♫ | ♬ | ♩
+piano_open_air		피아니스트[4,5]	♪ | ♫ | ♬ | ♩
+piano_symphony		피아니스트[4,5]	♪ | ♫ | ♬ | ♩
+piano_award		피아니스트[5]	WORLD MUSIC AWARDS / Best Pian
+singer_audition		가수[1,2]	♪ | ○○ 오디션 · 1차 예선 | No.247
+singer_stadium		가수[4,5]	WORLD TOUR · SEOUL MAIN STADIU
+singer_awards		가수[4,5]	○○ MUSIC AWARDS / 대 상 / 올해의 가수
+singer_walk_of_fame		가수[5]	명예의 거리 · WALK OF FAME
+singer_olympic		가수[5]	LIVE · 전 세계 40억 명 시청 | OPENING CEREMONY · 개막 공연 ○○○
+sport_talk_soccer		축구선수[4]	ON AIR | 월드컵 스타 토크쇼 · 우리가 대표팀이다! | ○○○ 선수 | △△△ 선수
+sport_talk_baseball		야구선수[4]	ON AIR | ○○○ 선수 | △△△ 선수 | □□□ 선수
+sport_talk_basketball		농구선수[4]	ON AIR | ○○○ 선수 | △△△ 선수 | □□□ 선수
+sport_talk_swim		수영선수[4]	ON AIR | ○○○ 선수 | △△△ 선수 | □□□ 선수
+barista_rush		바리스타[1,2]	아메리카노 4,500 · 라떼 5,000 / 카푸치노 
+barista_roastery		바리스타[1,2]	BRAZIL
+barista_medal		바리스타[3]	1 | 2 | 3 | ○○ 바리스타 챔피언십 · 시상식
+barista_expo		바리스타[3,4]	WORLD COFFEE EXPO · LATTE ART  | BOOTH
+barista_world		바리스타[4,5]	WORLD BARISTA CHAMPIONSHIP / C
+barista_ceo		바리스타[5]	○○ COFFEE | GLOBAL 1,000 STORES | 글로벌 1000호점 오픈 · 대표 ○○○
+gamer_coaching		프로게이머[1,2]	NOVA GAMING | REPLAY · 23:41 한타 | KDA 7/1/9 | 밴픽 · 1세트
+gamer_variety		프로게이머[4,5]	KDA 7/1/9 | 겜잘알 대결 / 프로게이머 vs 연예인 · 반응속도 챌 | VS | ㅋㅋㅋㅋ
+gamer_mvp		프로게이머[4]	SEASON MVP / NOVA · ○○○ (MID)  | ○○○ MVP
+gamer_worlds		프로게이머[5]	KDA 7/1/9 | WORLD / CHAMPIONS / NOVA GAMIN | NOVA · WORLDS
+army_run		부사관[1]	○○사단 신병교육대 | 하나 둘 셋 넷! | 군인 정신! 충성! | 발 맞춰!
+jet_flight_training		전투기 조종사[1,2]	편대 비행 훈련 · 고도 12,000ft
+rap_cypher		래퍼[1,2]	CYPHER | YO | BARS | FLOW
+rap_festival		래퍼[4,5]	HIPHOP FEST
+rap_label		래퍼[4]	GOLD CROWN REC. | 전속 계약서
+rap_mural		래퍼[5]	LEGEND
+rap_rooftop		래퍼[5]	H
+idol_eval		아이돌[1,2]	1 | 2 | 3 | 4
+idol_mv		아이돌[3,4]	MV SHOOT · "SUGAR RUSH"
+idol_dome		아이돌[4,5]	WORLD TOUR · TOKYO DOME
+idol_un		아이돌[5]	UN GENERAL ASSEMBLY / Youth & 
+idol_10th		아이돌[5]	10 / THANK YOU FOR 10 YEARS /  | ♥ 10년 동안 고마워 · 앞으로도 함께 ♥
+som_study		소믈리에[1]	보르도 / 부르고뉴 / 샹파뉴 / 론 / 루아르 / 프
+som_service		소믈리에[1,2]	Restaurant · Wine List
+som_contest		소믈리에[4,5]	BEST SOMMELIER OF THE WORLD / 
+som_vault		소믈리에[4,5]	Cave · 120,000 bottles · since
+som_harvest		소믈리에[4]	VENDANGES · 포도 수확 축제
+som_chateau		소믈리에[5]	CHÂTEAU ○○○ · GRAND OPENING
+hair_shampoo		미용사[1,2]	동네 미용실 ‹예쁨›
+hair_practice		미용사[1,2]	CLOSED
+hair_bridal		미용사[3,4]	Bridal Room · 오늘의 신부
+hair_fashion_backstage		미용사[3,4]	BACKSTAGE · HAIR TEAM · 쇼 시작 1 | 15:00
+hair_brand		미용사[5]	○○ BEAUTY | LAUNCHING · 대표 ○○○
+farm_weed		농부[1]	
+farm_paddy		농부[2]	모내기 · 5월
+farm_harvest		농부[3]	○○농장 수확 · 오늘 배추 300포기
+farm_ranch		농부[4]	○○ 목장
+farm_smart		농부[5]	수확 진행률 62% · 드론 10대 운행 / 토양 수분 | ○○ 농업법인 · 스마트팜 1,200ha
+kinder_sportsday		어린이집 교사[3]	제7회 ○○어린이집 가족 운동회
+kinder_graduation		어린이집 교사[4,5]	제5회 졸업식 · 꿈나무반 | 첫 등원 | 소풍 | 재롱잔치
+jet_dogfight_kill		전투기 조종사[4,5]	LOCK | 교전 · 적 전투기 포착 · 미사일 발사 준비 | 적 전투기 격추 성공!
+jet_base_strike		전투기 조종사[5]	적 기지 폭격 · 목표 파괴 진행 중
+jet_wing_cmd		전투기 조종사[5]	제○○전투비행단 | 비행단장 취임 | 비행단장 취임을 축하합니다
+jet_instructor		전투기 조종사[4]	공중전 기동 · 고도 에너지 관리 / ① 선회권 우위  | 전투기 교관 과정 · FIGHTER INSTRUCTOR
+jet_escape		전투기 조종사[5]	경고! 미사일 다수 접근 · MISSILE | 적기 11대 추격 · 플레어 투하 · 이탈 기동
+moon_explore		NASA 연구원[5]	
+moon_base		NASA 연구원[5]	
+space_meal		NASA 연구원[4,5]	우주 식사 시간 · 무중력 | ECLSS | LAB-3 | COLUMBUS
+nasa_neutral_buoyancy		NASA 연구원[1,2]	중성부력 훈련 수조 · NBL
+nasa_engine_test		NASA 연구원[1,2]	T-10 점검 완료 | T-5 점화 준비 | T-0 점화! | 연소 시험 진행 중
+astro_celebrate		NASA 연구원[4]	우주항공 | 우주비행 운영동 | 우주비행사 임명을 축하합니다!
+space_station		NASA 연구원[4,5]	ECLSS | LAB-3 | COLUMBUS | EXPRESS
+spaceship_ascent		NASA 연구원[4]	T+ 0.0 s / ALT 0 km / VEL 0.0  | 발사! 우주선이 하늘로 솟구친다 | 1단 분리 · 하늘이 어두워진다 | 궤도 진입 · 무중력
+spaceship_return		NASA 연구원[4,5]	T+ 0.0 s / ALT 400 km / VEL 7. | 궤도 이탈 엔진 점화 | 대기권 재진입 · 불꽃에 휩싸인다 | 낙하산 전개
+space_welcome		NASA 연구원[5]	무사히 돌아오셨습니다! 환영합니다
+space_aurora			ECLSS | LAB-3 | COLUMBUS | EXPRESS
+space_call			ECLSS | LAB-3 | COLUMBUS | EXPRESS
+polar_ice_core		극지 연구원[2,3]	
+polar_blizzard		극지 연구원[4]	블리자드 경보 · 풍속 38 m/s
+polar_pole		극지 연구원[5]	남극점 도달 · 극지연구소 탐사대
+ocean_cockpit		해양 탐사원[3]	DEPTH 120 m
+ocean_wreck		해양 탐사원[4]	침몰선 정밀 조사 · 수심 62 m
+ocean_trench		해양 탐사원[5]	챌린저 딥 10,935 m · 신종 생물 발견
+polar_icebreaker		극지 연구원[4,5]	H | 극지 연구선
+ocean_whale		해양 탐사원[4,5]	혹등고래와 함께 헤엄치기 · 수심 14 m
+polar_aurora		극지 연구원[3,4]	
+polar_subglacial		극지 연구원[5]	빙저호 도달! 3,769 m
+ocean_vent		해양 탐사원[4,5]	수심 2,600 m · 분출수 350℃
+ocean_squid		해양 탐사원[5]	수심 980 m · 대왕오징어 촬영 성공
+polar_chief_party		극지 연구원[4]	기지 대장 취임을 축하합니다 | 우리 기지
+ocean_pilot_party		해양 탐사원[3]	해누리 1호 | 잠수정 조종사 임명을 축하합니다
+law_judge_appoint		판사[4]	대한민국 법원 | 판사 임관식
+law_en_banc		판사[5]	대법원 · 전원합의체
+med_chief_party		치과의사[5]	병원장 취임을 축하합니다
+psy_group		정신과 의사[3]	오늘의 마음 나누기 🌱
+psy_keynote		정신과 의사[4]	마음은 회복된다 / — 30년 임상 연구가 보여 준 것 | 세계 정신의학 학회 · 기조강연
+psy_center_open		정신과 의사[5]	국립 마음건강센터
+dent_ribbon		치과의사[3]	새봄 치과 · 오늘 개원했어요
+dent_network		치과의사[4]	전국 30개 지점 | 서울점 | 부산점 | 대구점
+hanb_acupuncture		한의사[3]	침구실
+hanb_decoction		한의사[4]	한방병원 탕전실 — 하루 3,000첩
+hanb_signboard		한의사[5]	새봄 한방병원
+vet_farmcall		수의사[3]	
+vet_wildrelease		수의사[4]	야생동물 구조센터 · 치료 마친 독수리를 하늘로
+vet_rescue_open		수의사[5]	새봄 동물 메디컬 그룹 · 본원 개관
+pharm_night		약사[3]	심야 약국 · 새벽 2시까지
+pharm_100th		약사[4]	분식 | 꽃집 | 안경 | 빵집
+pharm_launch		약사[5]	NEW · SB-27 / 10년의 연구, 한 알의 희망 | 새봄제약 신약 발표회
+nurse_nicu		간호사[3]	신생아 집중치료실 · 조용히 해 주세요 🤫
+nurse_field		간호사[4]	재난 의료 지원 현장 · 간호 지휘
+nurse_pinning		간호사[5]	간호부장 취임 · 나이팅게일 선서식
+rap_mv_garage		래퍼[3,4]	NO LIMIT
+rap_club_show		래퍼[3,4]	HIP-HOP NIGHT · SOLD OUT
+piano_competition		피아니스트[3,4]	제○○회 국제 피아노 콩쿠르 · 결선 | 결선 진출자 6명 / 1 ●●●●● 9.8 / 2 ●●
+piano_cathedral		피아니스트[3,4]	
+teacher_field_trip		교사[2,3]	새봄고 2학년 1호차 | 새봄고 2학년 2호차 | 2-3
+teacher_festival		교사[2,3]	☕ 2-3 별빛 카페
+counsel_crisis_line		상담원[3,4]	☎ 생명의 전화 · 24시간 | 오늘 받은 전화 / 312 / ● 대기 2명
+counsel_forest		상담원[3,4]	🌿 마음 쉼 숲 캠프
+cook_service_rush		요리[3]	
+cook_omakase		요리[3]	鮨 · 새봄
+cult_drug_deal		교주[4]	교단 비자금 · 새벽 3시 폐항구
+cult_dark_rite		교주[4]	
+cult_compound		교주[5]	새빛 성지 — 외부인 출입 금지
+cult_vault		교주[5]	신도들의 헌금 · 장부에 없는 돈
+police_chief_party		경찰관[5]	★ | 제○○대 경찰청장 취임식
+police_raid		경찰관[5]	○○ 범죄 조직 일망타진 — 47명 검거
+fire_chief_party		소방관[5]	제○○대 소방청장 취임식
+fire_inferno		소방관[5]	초고층 화재 · 대응 3단계 발령
+sf_firefight		특수부대[3]	
+sf_bazooka		특수부대[4]	해외 파병 · 테러 조직 거점 소탕 작전
+sf_northraid		특수부대[5]	북측 ○○ 전진 기지 | ■ TOP SECRET / 기밀 임무 · 작전명 「새벽
+actor_hollywood_set		배우[5]	STAGE 7 | DIRECTOR | 블록버스터 「ORBIT」 크랭크인
+actor_open_cinema		배우[5]	1999 · 첫 주연작 / 국민 배우 특별전 · 한강 
+acro_water_circus		곡예사[5]	AQUA · 물 위의 서커스
+acro_skywalk		곡예사[5]	● LIVE | 세계 최고 높이 줄타기 · 생중계
+singer_rooftop_live		가수[4]	깜짝 옥상 라이브 · 지금 이 노래
+singer_beachfest		가수[4]	SUMMER WAVE FESTIVAL
+law_chief_party		판사[5]	법원장 취임을 축하합니다
+diplo_minister_party		외교관[5]	외교부 장관 취임을 축하합니다
+spy_director_party		정보요원[5]	상황 정상 · 국내외 거점 전원 응답 · 보안등급 1 | ■ TOP SECRET / 정보기관 국장 취임을 축하합
+sport_legend_soccer		축구선수[5]	10 | 사랑해요 | 레전드 | 전설의 마지막 인터뷰 / 월드컵 득점왕, 축구의 전설로
+sport_legend_baseball		야구선수[5]	21 | 사랑해요 | 레전드 | ON AIR · LIVE
+sport_legend_basketball		농구선수[5]	23 | 사랑해요 | 레전드 | ON AIR · LIVE
+sport_legend_swim		수영선수[5]	1 | 사랑해요 | 레전드 | ON AIR · LIVE
+art_rooftop		화가·사진작가[1,2]	
+art_cafe_show		화가·사진작가[3]	첫 개인전 · 「작은 빛들」
+art_cosmos		화가·사진작가[2,3]	가을 출사 · 코스모스 들판
+cr_room_live		크리에이터[1,2]	ON AIR | LIVE ● 1200명 / 안녕하세요!! / 너무 귀여
+cr_camping		크리에이터[2,3]	
+cr_fanfest		크리에이터[4]	구독자 1,000,000명 🎉 | 굿즈 | 포토존 | 사인회
+cr_droneshow		크리에이터[5]	H | 구독자 1,000만 · 감사합니다
+design_moodboard		디자이너[2,3]	★ | 가 | Aa | ◆
+design_popup		디자이너[2,3]	SEOUL DESIGN POP-UP · 오늘 오픈
+pastor_dawn		목사[4]	새벽 기도회 · 오전 5시
+pastor_cantata		목사[3,4]	성탄 칸타타 · 기쁘다 구주 오셨네
+pastor_crusade		목사[4,5]	2030 한마음 연합 대성회
+pastor_dedication		목사[5]	새 성전 봉헌 예배
+monk_lantern		스님[4,5]	대웅전 | 부처님 오신 날 · 연등회
+monk_bell		스님[4]	산사의 아침 · 범종 33타
+monk_dharma		스님[5]	백만 불자 대법회
+monk_grotto		스님[5]	
+mil_range		부사관[1]	1 | 2 | 3 | 4
+mil_trench		부사관[2]	해 지기 전에! | 한 삽 더! | 두 줄 더! | 10분 휴식!
+mil_pt		부사관[3]	○○사단 전투체력 훈련 | 하나! 둘! 셋! 넷! | 팔 쭉! | 구호 생략!
+ms_world_assembly		미스코리아[5]	세계 평화 총회 · 글로벌 친선대사 특별 연설 | 글로벌 친선대사 / 전 세계 190개국 생중계 / LI
+ms_palace_gala		미스코리아[5]	로열 갈라 · 올해의 세계 여성상
+mil_general		장교[4]	준장 진급을 축하합니다
+mil_minister		장교[5]	제○○대 국방부 장관 취임식
+mil_sgm_party		부사관[3]	상사 진급을 축하합니다! 🎉
+mil_csm		부사관[4]	원사 진급 · 30년 군 생활의 꽃 | 원사 ★ 축하
+acc_warroom		회계·세무사[3,4]	연결 재무상태표 / 자산총계 / 1,000억 / 유동자 | 손익계산서 / 자산총계 / 76,732억 / 유동자산  | 현금흐름표 / 자산총계 / 82,836억 / 유동자산  | 감사 위험 지도
+fin_command		금융인[4,5]	뉴욕 ▼1.50% / 런던 ▲2.76% / 프랑크푸르트 | GLOBAL INVESTMENT HQ · 글로벌 투자  | 코스피 ▼0.00 / 나스닥 ▲0.34 / S&P500 | 포트폴리오 실시간 수익률
+build_trainee		건축·정비[1]	오늘: 영롱쌓기 / · 줄눈 10mm 지키기 / · 수 | 국가기술자격 실습장 · 안전모 착용
+build_roadside		건축·정비[1,2]	24시 긴급 출동
+build_hanok		건축·정비[3]	문화재 보수 공사 중 · 경복궁 ○○각
+build_rail_depot		건축·정비[3,4]	KR 7502 | 차량기지 중정비 고 · 3번 선 리프트 작업 중
+counsel_sandplay		상담원[1]	모래놀이 치료실 · 마음대로 만들어도 괜찮아요
+counsel_bus		상담원[2]	푸른섬초등학교 분교장 | ♥ 찾아가는 마음 버스
+counsel_circle		상담원[3]	우리의 약속 / 돌을 든 사람만 말해요 / 끝까지 들어 | 속상해 / 무서웠어 / 미안해 / 억울해 / 고마워 / | 회복적 대화 모임 · 학교폭력 화해 조정
+diplo_cable		외교관[2]	서울 | 워싱턴 | 파리 | 베이징
+diplo_treaty		외교관[3]	대한민국 · 가나 자유무역협정 서명식
+diplo_evac		외교관[5]	대한민국 정부 전세기 | 어서 오세요, 무사 귀환을 환영합니다
+acc_inventory		회계·세무사[2]	재고 실사표 / ✓ / ✗ | 기말 재고 실사 · 12월 31일
+acc_season		회계·세무사[2,3]	5월 / 1 / 2 / 3 / 4 / 5 / 6 / 7 | 종합소득세 신고 마감 D-4 | 2024 영수증
+acc_forensic		회계·세무사[3,4]	A사 매출 | 유령 거래처 | B은행 대출 | 대표 계좌
+acc_taxaudit		회계·세무사[4,5]	세무조사 기간 · 협조 부탁드립니다 | 국세청
+acc_award		회계·세무사[5]	국세청 | 제58회 납세자의 날 / 성실 신고 문화를 이끈 공로 
+fin_vault		금융인[1]	시재 점검표 / 차액 0원 | 금고 · 2인 1조 출입
+fin_factory		금융인[2]	오늘 생산량 / 128,400 / 수율 98.7% ·  | 2차전지 3공장 · 투자자 견학
+fin_street		금융인[1,2]	삼성전자 ▼0.0% / 현대차 ▲3.7% / KOSPI | 여의나루역 ⑤ | 모닝 커피 | 경제신문
+fin_crash		금융인[3,4]	KOSPI ▼ 8.4% / ⚠ 서킷브레이커 발동 | 비상 대응 회의 · 전 직원 대기
+fin_forum		금융인[4,5]	GLOBAL FINANCE FORUM · 아시아 금리의 | EN | 中文 | 日本語
+art_mural		화가·사진작가[2]	우리 골목 벽화 프로젝트 · 신진 작가와 함께
+design_night_desk		디자이너[1]	시안_최종_진짜최종_v7.psd | 23:40 | 디자인팀 · 마감 D-1
+design_print_check		디자이너[2]	SUMMER / 교정 2차 · 색 확인 | ○○인쇄 · 오프셋 4도
+acc_nation		회계·세무사[5]	국가 결산 총액 / 656.0조 원 | 검증 완료 기관 / 280 / 312곳 | 남은 검증 항목 / 48건 | 오차율 / 0.0000%
+fin_bell		금융인[5]	🔔 상장 첫날 · 시가총액 100조 원 돌파 / 🚀 | 반도체 / ▲ 5.05% / 2차전지 / ▼ 5.94% | 반도체 / ▼ 5.46% / 2차전지 / ▲ 2.47% | 코스피 ▼0.00 / 나스닥 ▲1.68 / 다우 ▼1.
+hair_exam		미용사[1]	10 | 01 | 02 | 03
+hair_perm_day		미용사[2]	주말 드라마 | 호호호~ | 어머, 그랬대? | 아이고, 세상에
+hair_volunteer		미용사[3]	♥ 햇살요양원 찾아가는 미용 봉사 ♥
+hair_sageuk		미용사[4]	KBS 대하사극 〈왕의 정원〉 · 14부 촬영
+hair_academy		미용사[4,5]	LIVE · 원장님 시그니처 레이어드 컷 | ○○ HAIR ACADEMY · 원장 특강
+hair_worldcup		미용사[5]	1 | 2 | 3 | WORLD HAIR CUP 2040 · PARIS / 
+kinder_nap		어린이집 교사[1]	♪ | ♫ | 쉿! 낮잠 시간 (1:00 ~ 2:30)
+kinder_lunch		어린이집 교사[1]	오늘의 점심 / 🍚 현미밥 / 🥣 미역국 / 🍗  | 잘 먹겠습니다!
+kinder_rainy		어린이집 교사[2]	🌈 무지개 어린이집
+kinder_recital		어린이집 교사[2,3]	🐰 해님반 재롱잔치 🐻
+kinder_farm		어린이집 교사[3]	어린이 보호 차량 | 꼬꼬 동물농장 · 만지기 체험장
+kinder_fire_drill		어린이집 교사[3,4]	119 소방 | 🏃 | 인원 점검 / ✓ | 집결 장소
+kinder_my_open		어린이집 교사[4]	햇 / 살 / 나 / 무 / / 어 / 린 / 이 /  | 축 / 개 / 원
+kinder_christmas		어린이집 교사[4,5]	♪ | ♫ | 🎄 메리 크리스마스! 🎅
+kinder_foundation		어린이집 교사[5]	햇살나무 재단 · 전국 20개 원 / 원아 2,140명 | 서울 1원 | 부산 3원 | 광주 2원
+kinder_union_entrance		어린이집 교사[5]	햇살나무 재단 연합 입학식 / 전국 20개 원 · 새  | 재단 이사장 | 서울 햇살나무 | 부산 햇살나무
+teacher_volcano		교사[1,2]	화산은 왜 폭발할까? / 베이킹소다 + 식초 → 이산화 | ⚠ 보안경 필수 | 과학실 2 · 지구과학
+teacher_trip_night		교사[3]	23:40 | 3-2 점호 / ✓ / ? | 제주 수학여행 2일차 · 밤 11시 소등
+teacher_suneung		교사[3]	2027학년도 수능 제12시험장 | 선배님 수능 대박! 찍으면 정답 🍀 | 만점! | 화이팅
+teacher_open_class		교사[4]	공개 수업 · 2학년 국어 / 학습 목표: 시 속 화자 | 1모둠 | 2모둠 | 3모둠
+teacher_reunion		교사[5]	푸른숲고등학교 | 💐 1996년 졸업 3반이 선생님을 찾아왔습니다 | 1996 졸업 3-3
+spy_globe_ops		정보요원[5]	SEOUL · SAT-1 / TRACK 32A | LONDON · SAT-2 / TRACK 5AA | NEW YORK · SAT-3 / TRACK 82A | TOKYO · SAT-4 / TRACK 456
+spy_rooftop_op		정보요원[5]	H | 작전명 「새벽별」 · 세계 정상회의 테러 저지 | 폭발 장치 회수 완료 · 피해 0 | 세계 정상 12명 전원 안전 확보
+cook_menu_lab		요리[4]	가을 코스 · 신메뉴 시식회 / 전채 / 수프 / 생선 | HERB GARDEN | 시식 평가표 · ★ 5점 만점 | HEAD CHEF · 테스트 키친
+dev_ai_dc		개발자[4,5]	AI 데이터센터 「아틀라스」 가동 | 실시간 연산 성능 / 1.180 엑사플롭스
+dev_keynote		개발자[5]	NOVA / 생각하는 AI · 전 세계 동시 공개 /  | GLOBAL DEV SUMMIT 2030 · 기조연설
+dev_billion		개발자[5]	출시 국가 192곳 · 지원 언어 87개 | 전 세계 사용자 수 / 990,000,000 / 명
+eng_rocket		엔지니어[4,5]	엔진 연소 시험 · 추력 / 980 톤 / 연소 0초 
+eng_hyperloop		엔지니어[5]	세계 최초 초고속 자기부상 열차 · 첫 시운전 | 현재 속도 / 0 km/h
+eng_fusion		엔지니어[5]	핵융합 첫 점화 성공 · 플라스마 온도 / 10,000 | 인공 태양 「한빛」 핵융합 발전소
+build_sky555		건축·정비[4,5]	높이 555m · 국내 최고층 타워 상량
+build_seabridge		건축·정비[5]	해상 대교 마지막 상판 연결 · 총길이 21km
+build_megadome		건축·정비[5]	세계 최대 돔 경기장 「하늘마루」 지붕 완공
+rep_cat_tree		기자[1,2]	냐아앙~ | LIVE / 은행나무 고양이, 3시간째 "안 내려가" 
+rep_pumpkin		기자[2,3]	제17회 왕호박 선발대회 🎃 | 0 kg / 측정 중… | LIVE / 왕호박 선발대회 현장… 무게 측정 중
+rep_seagull		기자[3]	LIVE / 해운대 피서 인파 생중계… 오늘 30만 명
+polar_penguins		극지 연구원[3]	황제펭귄 개체 수 조사 · 12,480마리
+polar_meteor		극지 연구원[5]	남극 빙원 · 세계 최대 운석 발굴 (무게 42톤 · 
+arch_dino		고고학자[2,3]	초식공룡 전신 화석 발굴 · 길이 18m
+arch_shipwreck		고고학자[3]	수중 발굴 · 800년 전 무역선 · 청자 2만 점
+arch_crown		고고학자[3]	천년 왕릉 금관 출토! 「우리가 해냈다」
+gamer_tryout		프로게이머[1]	10 | 11 | 12 | 13
+gamer_tunnel		프로게이머[3]	MAIN STAGE · 데뷔전 입장 | NOVA ENERGY | STORM AIR | PIXEL GEAR
+gamer_retire		프로게이머[5]	7 / FOREVER ACE / LEGEND | WORLD ×3 / 정규 시즌 우승 / 국제 대회 석권 | MVP ×5 / 정규 시즌 우승 / 국제 대회 석권 / | 영원한 에이스 · 7번 영구결번
+som_icewine		소믈리에[3]	지금 기온 / -10℃ | 영하 10℃ 한밤 아이스와인 수확
+som_balloon		소믈리에[3]	해돋이 열기구 와인 페어링 투어
+cook_palace		요리[4]	국빈 만찬 · 12개국 정상
+cook_desert		요리[5]	세계 최고 셰프 특별 만찬 · 사막 별빛 100인 정찬
+bar_flagship		바리스타[4]	RESERVE ROASTERY · 세계 최대 플래그십 
+bar_plaza		바리스타[5]	NEW · 골든 리저브 / 한 잔의 황금빛 | 전 세계 1,000호점 / 오늘 동시 출시 | 당신의 아침을 바꾸다 / RESERVE | 🌏 54개국 / 같은 순간, 같은 한 잔
+bar_cruise		바리스타[5]	브랜드 커피 크루즈 「골든 리저브호」 첫 항해
+som_nose		소믈리에[1]	오늘의 향 퀴즈 / 1. 레몬 · 자몽 ✔ / 2. 제 | 향 | 향 맞히기 훈련
+som_seacellar		소믈리에[5]	수심 40m · 해저 와인 저장고
+pastor_crystal		목사[4,5]	성탄 전야 연합 예배 · 3만 명
+pastor_campfire		목사[1,2]	여름 수련회 · 「별빛 아래 찬양」
+pastor_breadtruck		목사[1]	🍲 따뜻한 한 끼 나눔
+pastor_island		목사[2]	섬마을 「작은 등대 교회」 심방
+cult_basement		교주[1]	선택받은 144명 / · 가족에게 말하지 말 것 / ·
+cult_funpark		교주[3]	놀 이 동 산 | "마지막 날, 우리만 남는다"
+cult_offering		교주[3]	"모든 것을 내려놓으면 구원받는다"
+farm_contract_hall		농부[1,2]	○○마을 회관 · 추곡 수매 계약 | 10월 / 수매 / D-3 | 햅쌀 80kg | 수 매 계 약 서
+farm_contract_export		농부[4,5]	수출 계약 체결식 · 프리미엄 딸기 50톤 | EXPORT CONTRACT | KOREA FRESH · 해외 수출
+gang_bridge_war		지역의 왕[5]	두 지역의 왕, 대교 위에서 마주 서다
+gang_port_clash		지역의 왕[5]	항구 부두 · 두 왕의 마지막 결전
+cult_lasttrain		교주[1]	마음 건강 설문 | 다음 역은 … 종착역입니다
+cult_pyramid		교주[4,5]	「새 하늘」 성전 봉헌식 · 신도 3만
+design_clay		디자이너[3]	콘셉트카 「EVO-7」 1:1 클레이 모델
+design_vrui		디자이너[3]	앱 리디자인 v3 · 사용성 점수 / 62 / 71 / | VR 디자인 리뷰 룸
+design_finale		디자이너[5]	K | GLOBAL FASHION WEEK · 피날레 · 올해
+psy_er_night		정신과 의사[1,2]	ROOM 01 / ROOM 02 / ROOM 03 /  | 응급 · 정신과 당직
+psy_case_conf		정신과 의사[1,2]	증례 발표 · 32세 여성, 우울 삽화 / • 주소 · | 감별 진단 | ○○병원 정신건강의학과 · 월요 증례 회의
+psy_sleep_lab		정신과 의사[2,3]	EEG N2 02:48 | 수면다원검사실 · 야간 검사 중
+psy_campaign		정신과 의사[4,5]	마음건강 박람회 · 괜찮아요 캠페인 | 마음 검진 | 스트레스 측정 | 상담 부스
+art_glacier		화가·사진작가[3]	빙하 호수 오로라 원정 · 「북쪽 하늘의 춤」 촬영
+art_immerse		화가·사진작가[5]	거장 회고전 · 50년의 붓질
+bar_latte		바리스타[1]	오늘의 라떼아트 연습 / 하트 ✔ ✔ ✔ / 튤립 ✔  | 라떼아트 연습 — 오늘은 하트부터
+bar_cupping		바리스타[2]	커피 / 향 휠 | 커핑 점수표 / 향 / 8.5 / 산미 / 8.0 /  | 커핑 시음 수업 — 향 · 산미 · 바디 · 밸런스
+gamer_pcbang		프로게이머[1,2]	랭크 게임 · 승리 1연승 | 04:12
+gamer_house		프로게이머[2,3]	스크림 · 오늘 연습 / 0 / : / 우리 팀 vs  | TEAM RED | 우승 트로피 자리
+gamer_arena		프로게이머[4,5]	2 / : / WORLD FINAL · 5세트 결승 | 우리 팀 · 바론 획득! | 시청자 1억 2천만
+piano_blossom		피아니스트[2]	♪ | ♫ | ♬ | ♩
+piano_lake		피아니스트[3]	♪ | ♫ | ♬ | ♩
+piano_glass		피아니스트[5]	♪ | ♫ | ♬ | ♩
+rap_underpass		래퍼[1]	♪ | ♫ | FLOW | REAL
+rap_laundry		래퍼[2]	OPEN 24H | 돌고 도는 내 인생 / 세탁기처럼
+rap_legend		래퍼[5]	LEGEND / 20주년 헌정 공연 · 5만 관중 · 
+singer_fansign		가수[3]	♥ 1집 「봄날의 고백」 팬사인회 ♥ | 봄날의 고백 | 음원 차트 / 1위 | ♥
+singer_radio		가수[3]	♪ | ♫ | 사랑해요 | ● ON AIR
+acro_firemarket		곡예사[2]	야시장 · 오늘 밤 불 쇼!
+acro_gears		곡예사[3]	XII / III / VI / IX | 시계탑 서커스 「멈추지 않는 시간」
+magic_cvs		마술사[1]	♥ | 24시 편의점
+magic_mirror		마술사[3]	거울 미로 쇼 「일곱 개의 나」
+magic_vanish		마술사[5]	세계 생중계 · 「탑이 사라진다」
+nco_gop		부사관[4,5]	경계 구역 | 최전방 GOP · 새벽 수색 정찰
+nco_flood		부사관[4,5]	국군 대민 지원 · 급식소
+nco_retire		부사관[5]	○○사단 | 원사 ○○○ 님, 30년 감사합니다
+off_carrier		장교[4,5]	17 | 연합 함대 사열 · 국방부 장관 승함
+off_parade		장교[5]	국군의 날 시가행진
+off_bunker		장교[5]	국방부 지하 전략 지휘통제실
+spec_halo		특수부대[4,5]	작전명 「검은 하늘」 · 고도 9,000m
+spec_tanker		특수부대[5]	작전 「바다의 방패」 · 인질 24명 전원 구출
+spec_mountain		특수부대[5]	특수전 사령부 · 비밀 기지 「용의 둥지」
+soc_youth_pitch		축구선수[1,2]	드리블 · 패스 · 슛
+soc_tactics_board		축구선수[2,3]	NEXT MATCH vs 라이벌 FC
+soc_derby_tunnel		축구선수[3,4]	DERBY DAY
+soc_rainy_match		축구선수[3,4]	
+soc_wc_parade		축구선수[5]	🇰🇷 대한민국 월드컵 영웅 환영 | CHAMPIONS
+bb_batting_cage		야구선수[1,2]	
+bb_dugout		야구선수[2,3]	HOME DUGOUT · NEVER GIVE UP | SCORE HOME 3 : 3 AWAY · 8TH
+bb_clutch_bat		야구선수[3,4]	9회말 2사 만루 / HOME 3 : 4 AWAY S 
+bb_postgame_water		야구선수[3,4]	끝내기 홈런! 5 : 4
+bb_mlb_opening		야구선수[5]	OPENING DAY / MAJOR LEAGUE · 새
+bk_streetcourt		농구선수[1,2]	HOOP / DREAM / 3점슛 / MVP / NO.
+bk_freethrow		농구선수[2,3]	연속 자유투 성공 · 새벽 개인 훈련
+bk_timeout		농구선수[3,4]	4쿼터 00:41 / HOME 88 : 90 AWAY 
+bk_buzzer_beater		농구선수[3,4]	
+bk_allstar_dunk		농구선수[5]	ALL-STAR | SLAM DUNK CONTEST / 올스타 덩크 콘테스
+sw_dawn_lane		수영선수[1]	05:42 1,500m
+sw_altitude_camp		수영선수[2,3]	고지대 전지훈련 캠프
+sw_start_block		수영선수[3]	1 | 2 | 3 | 4
+sw_open_water		수영선수[3,4]	FINISH
+sw_world_record		수영선수[4,5]	
+sf_rappel		특수부대[2]	SPECIAL FORCES RAPPEL
+jet_centrifuge		전투기 조종사[1]	G-FORCE / 7.0 G HOLD
+jet_night_land		전투기 조종사[3,4]	NIGHT TRAP
+jet_air_refuel		전투기 조종사[3,4]	
+off_cadet_drill		장교[1,2]	육군 사관학교
+off_sandtable		장교[2]	작전 지도 토의 · 모의 전술
+off_joint_landing		장교[4]	연합 합동 상륙 훈련 · 사열
+nco_rifle_clean		부사관[1]	총은 병사의 생명 · 오늘의 수입
+nco_night_guard		부사관[3]	
+ms_profile_shoot		미스코리아[1]	7 | 10 | 13 | 16
+ms_global_parade		미스코리아[4,5]	
+ms_crown_pass		미스코리아[5]	왕관 전달식 · 새로운 여왕의 탄생
+idol_dorm		아이돌[1]	D-3 월말 평가 | DEBUT / DREAM | 체중·보컬 체크 | Z
+idol_rooftop		아이돌[1]	
+idol_no1_trophy		아이돌[3]	
+idol_airport		아이돌[4]	WELCOME | 월드투어 성공 | ♥ 사랑해요 ♥ | 1st in the World
+actor_extras_tent		배우[1]	단역 · 보조출연 대기 | ★ 주연 대기실
+actor_cannes_stairs		배우[4,5]	INTERNATIONAL FILM FESTIVAL
+mk_dawn_chant		스님[1]	大雄殿
+mk_sagyeong		스님[1,2]	般 / 若 / 波 / 羅 / 蜜 / 多 / 心 / 經  | 사경 · 마음을 쓰다
+mk_balwoo		스님[2]	발우공양 · 한 톨도 남기지 않습니다
+mk_snow_hermitage		스님[3]	禪房
+cr_blanket_fort		크리에이터[1,2]	ㅋㅋㅋ | 첫 시청자! | 구독 눌렀어요 | 오늘도 파이팅
+cr_domino_arena		크리에이터[3,4]	LAST ONE
+cr_africa_charity		크리에이터[5]	희망 학교 · 구독자 1000만 기부 프로젝트 | 💧 깨끗한 물 | 쌀 · 책 · 의약품
+rp_stakeout		기자[1]	24시 편의점 | 잠복 D+3 · 오늘은 나온다
+rp_typhoon_live		기자[3]	● LIVE 제 ○호 태풍 현장 연결 | 강풍 · 폭우 · 해일 주의
+rp_giant_press		기자[5]	創刊 100周年 特別號 / 첫 윤전기 가동 · 100년
+oc_tidepool		해양 탐사원[1]	🦀 갯벌 생물 조사 · 1㎡ 방형구
+oc_coral_nursery		해양 탐사원[2]	산호 이식 · 생존율 92% | 🐠 오늘 심은 산호 48조각
+ar_star_survey		고고학자[1]	Trench 4 · 3D 측량 오차 ±2mm
+ar_rock_rubbing		고고학자[2]	울산 반구대 암각화 · 고래 사냥 6천 년
+sp_tail_drill		정보요원[1,2]	남문 전통시장 · 미행 감지 훈련 구간 | 미행 3명 찾아! | 발견 0 / 3
+fr_tunnel_inferno		소방관[4]	비상구 ← 120m | 119 서울소방재난본부 | 4구역 진입!
+dv_hackathon		개발자[1]	CLOUD | AI LAB | DEV CORP | OPEN SRC
+dv_bug_zoo		개발자[2,3]	</> | { } | => | BUG
+dv_commit_garden		개발자[3,4]	월 | 화 | 수 | 목
+en_wind_tunnel		엔지니어[1]	풍동 실험실 · 항력계수 측정
+en_bridge_contest		엔지니어[1,2]	제12회 전국 공학 꿈나무 막대 다리 대회 | 팀 1 | 팀 2 | 팀 3
+en_crash_test		엔지니어[2]	충돌 시험 · 시속 56km 정면 충돌 (ODB)
+en_turbine_hall		엔지니어[3]	1호기 | 2호기 | 3호기 | ○○ 수력발전소 · 1호기 정기 점검 (안전)
+en_shake_table		엔지니어[3,4]	초고층 건물 내진 성능 검증
+pl_dongne_meeting		정치인[2]	♪ | ♫ | ♬ | ♩
+pl_campaign_truck		정치인[2,3]	♪ | ♫ | ♬ | ♩
+pl_debate_stage		정치인[3,4]	● ON AIR | 2025 / 대선 토론 | 기호 1번 / ○○○ 후보 | 기호 2번 / △△△ 후보
+pl_liberation_day		정치인[4,5]	광복 80주년 경축식 | 대통령
+ep_jdg_drawing			
+ep_jdg_pressure			謹 呈
+ep_jdg_court			⚖ | 가 정 법 원
+ep_jdg_open			
+ep_jdg_rain			
+ep_pol_boy			24시 편의점
+ep_pol_chief			형 사 과 장 | 과장
+ep_pol_hideout			
+ep_pol_home			아이들이 안전한 동네 · ○○파출소
+ep_pol_empty			
+hanm_herb_lesson		한의사[1,2]	百草藥欌
+hanm_acu_practice		한의사[1,2]	경혈 실습 — 천 번 찔러 한 번 고친다
+hanm_congress		한의사[4,5]	세계 전통의학 학술대회 / 東醫, 세계의 처방이 되다 
+hanm_medical_town		한의사[5]	새봄 한방 의료원 준공
+vetn_night_er		수의사[1,2]	24시 응급
+vetn_hydro_rehab		수의사[2,3]	재활 치료실 · 한 걸음씩 다시
+vetn_elephant		수의사[4,5]	국립 동물의료원 · 아시아 코끼리 대수술 | 심박 32 · 안정
+vetn_sanctuary		수의사[5]	새봄 야생동물 보호구역 · 개원
+phm_first_dispense		약사[1]	조 제 실
+phm_counsel		약사[2,3]	복약 지도 · 궁금한 건 다 물어보세요 | 🌅 / 아침 식후 / ☀️ / 점심 식후 / 🌙 / | 하루 세 번 💊
+phm_cleanroom		약사[2,3]	무균 조제실 — 손 소독 후 입실
+phm_research		약사[4,5]	새봄 제약 중앙연구소 · 신약 후보 SB-401 | 효능 분석 ▲ 92% | 임상 3상 · 안전성 통과
+phm_factory		약사[4,5]	새봄 제약 스마트 공장 · 필수의약품 하루 100만 정
+dnt_phantom		치과의사[1,2]	치과 임상 실습실 · 0.1mm를 배운다
+dnt_kids		치과의사[1,2]	치카치카 · 하나도 안 아파요!
+dnt_nobel		치과의사[4,5]	노벨 생리의학상 · 세계 최초 치아 재생 치료
+dnt_hospital_ship		치과의사[4,5]	WORLD SMILE · 세계 무료 치과 병원선 · 4
+nrs_call_bells		간호사[1]	305호 | 내과 병동 · 새벽 3시 12분 · 담당 환자 18명 | 301호 | 302호
+nrs_isolation		간호사[1,2]	⚠ 음압 격리병동 · 방호복 착용 4시간째
+nrs_blackout_or		간호사[3,4]	태풍 정전 · 비상 발전기 재가동까지 40분
+nrs_quake_camp		간호사[5]	대한민국 긴급구호대 · 국경 없는 야전병원
+orb_errand_office		장기매매 브로커[1]	3월 | 번개 심부름센터 · 무엇이든 해 드립니다 | 이번 주 일감 / 월 · 택배 대리수령 / 화 · 줄 
+orb_night_delivery		장기매매 브로커[1]	24시 편의점
+orb_station_recruit		장기매매 브로커[2]	○○역 대합실 | 열차 행선지 출발 타는곳 / 무궁화 / 부산 / 23: | 승차권 · 매표 | 급전 · 당일 해결 / 신용 상관없음 · 010-●●●
+orb_debt_office		장기매매 브로커[3]	대박 금융 · 신용 걱정 마세요 | 각 서 | 信 用 第 一 | 갚을게요…
+orb_cold_dock		장기매매 브로커[3]	01 | 02 | 03 | 04
+orb_old_van		장기매매 브로커[1,2]	○○ 카센터 (휴업)
+orb_soup_lesson		장기매매 브로커[1,2]	3월 | 24시 소머리국밥 | 국밥 9,000 / 수육 25,000 / 소주 4,00
+orb_fake_clinic		장기매매 브로커[2,3]	행복 건강검진센터 · 무료 검진 이벤트 | 접 수 | ㄱ ㄴ / ㄷ ㄹ ㅁ / ㅂ ㅅ ㅇ ㅈ / ㅊ ㅋ ㅌ  | 무료 검진 / 선착순!
+orb_cellar		장기매매 브로커[3,4]	살려 주세요! | 집에 애가… | 뭐든 할게요!
+orb_dirty_or		장기매매 브로커[4]	살려 주세요!
+orb_night_port		장기매매 브로커[4,5]	보내 주세요!
+orb_vip_auction		장기매매 브로커[4,5]	비 공 개 경 매 · 번호표 없는 자 출입 금지
+orb_throne_hall		장기매매 브로커[5]	◆ 총 책 ◆ | 살려 주십시오! | 용서를…
+orb_endless_floor		장기매매 브로커[5]	오늘 할당량을 채우기 전에는 아무도 못 나간다 | 살려 줘요… | 무서워…
+rs_pcbang		로맨스 스캠 사기꾼[1]	24시 ○○ PC방 · 1시간 1,000원 | ♥ 대화 중 | 야간 알바 모집 / 채팅만 하면 OK
+rs_oneroom		로맨스 스캠 사기꾼[1]	3월 | ♥ 대화 중 | 월세 / 40만원 / D-3
+rs_cafe_lesson		로맨스 스캠 사기꾼[1,2]	♥ 대화 중 | 카페 · 오후의 편지 | 오늘의 메뉴 / 아메리카노 4,000 / 라떼 4,50
+rs_selfstudio		로맨스 스캠 사기꾼[1,2]	♥ 대화 중 | 셀프 사진관 · 1시간 대여 | BUSINESS CLASS
+rs_profile_room		로맨스 스캠 사기꾼[2]	♥ 대화 중 | 담당 프로필 27개
+rs_shutter_office		로맨스 스캠 사기꾼[2,3]	♥ 대화 중 | (주)○○ 마케팅 · 관계자만 | 임 대 문 의 | 이번 주 팀 규칙 / ① 창문 열지 않기 / ② 사진 
+rs_script_meeting		로맨스 스캠 사기꾼[3]	♥ 대화 중 | 3월 실적 — 팀별 / 1팀 ▮▮▮▮▮▮▮▮ 목표 달성 | 밖에서는 서로 모른 척
+rs_parking_cash		로맨스 스캠 사기꾼[3]	B3-10 | B4-4 | B3-4 | B4-10
+rs_hidden_door		로맨스 스캠 사기꾼[3,4]	♥ 대화 중 | ○○ 중고서점 · 창고
+rs_branch_center		로맨스 스캠 사기꾼[4]	♥ 대화 중 | 제4지부 · 외부 반입 금지 | 서울 03:10 | 도쿄 03:10
+rs_penthouse		로맨스 스캠 사기꾼[4,5]	잘못했어요… | 한 번만 봐주세요
+rs_secret_lounge		로맨스 스캠 사기꾼[4,5]	예약 없이는 들어올 수 없습니다 | 조용히 | 잘못했습니다… | 시키는 대로…
+rs_celeb_throne		로맨스 스캠 사기꾼[5]	◆ 총 책 ◆ | 정말 잘못했어요 | 용서해 주세요 | 뭐든 하겠습니다
+rs_world_hq		로맨스 스캠 사기꾼[5]	♥ 대화 중 | WORLD HEADQUARTERS · 접속 중 42개국 | 한 번만 기회를… | 잘못했습니다!
+mf_field		승부조작 브로커[1]	○○ 조기축구회 · 일요일 아침
+mf_pub		승부조작 브로커[1]	레드 1 : 0 블루 67분 | 스포츠 펍 · 전 경기 생중계
+mf_bbq		승부조작 브로커[1,2]	참숯 ○○ 갈비 | 차림표 / 갈비 16,000 / 삼겹살 14,000 /
+mf_locker		승부조작 브로커[1,2]	작전판 / 4-3-3 전방 압박 / 세트피스: 2번 / | ○○ 시청 축구단 라커룸
+mf_tunnel		승부조작 브로커[2]	선수 외 출입 금지
+mf_sauna		승부조작 브로커[2,3]	참숯 불가마 92℃
+mf_boxing		승부조작 브로커[3]	10 / 올해의 선수 | 7 / 올해의 선수 | ○○ 복싱 — 세계 챔피언의 산실
+mf_racetrack		승부조작 브로커[3]	1 | 3 | 7 | 9
+mf_esports		승부조작 브로커[3,4]	WORLD CHAMPIONSHIP 결승 / RED DR
+mf_oddsroom		승부조작 브로커[4]	해외 축구 / 레드 : 스타즈 / 1.00 / 블루 : | 야구 / 블루 : 유나이티드 / 1.50 / 타이거 : | 농구 / 타이거 : 시티 / 2.00 / 스타즈 : 레 | e스포츠 / 스타즈 : 레드 / 2.50 / 유나이티드
+mf_yacht		승부조작 브로커[4,5]	눈감아 주세요…
+mf_skybox		승부조작 브로커[4,5]	세계 챔피언스 결승 · 후반 88분 | 제가 책임지죠… | 선발 빠질게요…
+mf_trophy		승부조작 브로커[5]	10 / 올해의 선수 | 7 / 올해의 선수 | ◆ 모든 우승은 여기서 정해진다 ◆ | 23 / 올해의 선수
+mf_final		승부조작 브로커[5]	시키는 대로… | WORLD FINAL / 3 : 0 / 레드 / 블루  | 영웅이었는데…
+mc_gym		불법 용병[1]	○○ 휘트니스 · 복싱
+mc_paintball		불법 용병[1]	○○ 서바이벌 게임장
+mc_range		불법 용병[1,2]	○○ 실탄 사격장 | 이번 달 기록 / 1위 ○○○ 99점 / 2위 박○○ 
+mc_march		불법 용병[1,2]	정상까지 12km
+mc_dock		불법 용병[2]	
+mc_backroom		불법 용병[2,3]	현금만 · 영수증 없음
+mc_cage		불법 용병[3]	무제한 · 항복 없음
+mc_jungle		불법 용병[3]	
+mc_convoy		불법 용병[3,4]	
+mc_rooftop		불법 용병[4]	
+mc_heli		불법 용병[4,5]	
+mc_train		불법 용병[4,5]	
+mc_fortress		불법 용병[5]	◆ ○○ 시큐리티 · 돈만 내면 어느 전쟁이든 ◆ | 살려 주시오 | 두 배 주겠소! | 철수하겠습니다…
+mc_warfield		불법 용병[5]	항복이다! | 못 당하겠소…
+vp_locker		보이스피싱 총책[1]	○○역 3번 출구 · 물품보관함
+vp_gosiwon		보이스피싱 총책[1]	4월 | 고수익 알바 / 일당 50만원! / 전달만 하면 끝
+vp_booth		보이스피싱 총책[1,2]	신입 첫 주 목표 / 1. 또박또박 읽기 / 2. 떨지 | ○○ 컨설팅
+vp_parasol		보이스피싱 총책[1,2]	24시 ○○편의점
+vp_basement		보이스피싱 총책[2]	문 열지 말 것
+vp_van		보이스피싱 총책[2,3]	
+vp_floor		보이스피싱 총책[3]	오늘의 실적 순위 / 1위 3팀 / 12억 4천 / 2 | 목표까지 / D-2 | 이번 달 / 98% | 오늘도 1등!
+vp_compound		보이스피싱 총책[3]	○○ 국제 테크 파크 | 꼭 채울게요…
+vp_burn		보이스피싱 총책[3,4]	다 태워!
+vp_vault		보이스피싱 총책[4]	금고 A · 금일 입금 48억
+vp_tower		보이스피싱 총책[4,5]	거점 27개국 / 실시간 입금 ▲ | 속보 / 세계 수배 1순위 / 일명 "그 목소리" / 
+vp_jet		보이스피싱 총책[4,5]	속보 / 세계 수배 1순위 / 일명 "그 목소리" /  | 누가 날 잡아?
+vp_gala		보이스피싱 총책[5]	거점 27개국 / 실시간 입금 ▲ | 속보 / 세계 수배 1순위 / 일명 "그 목소리" /  | ◆ 목 소 리 의 제 왕 ◆ | 만나 주세요
+vp_island		보이스피싱 총책[5]	속보 / 세계 수배 1순위 / 일명 "그 목소리" /  | 위대한 총책
+wr_keyboard		사이버 렉카[1]	눈물의 진실? | 직접 봤다 | 댓글 알바 · 건당 300원 / └ 진짜 별로네 / ▲
+wr_street		사이버 렉카[1]	○○분식 | 꽃집 봄날 | ○○약국 | 그만 좀 해!
+wr_thumbnail		사이버 렉카[1,2]	눈물의 진실? | 직접 봤다 | 소름 돋는 과거 | 충격 단독!!
+wr_bush		사이버 렉카[1,2]	숨겨둔 정체 | 또 따라왔나? | ● LIVE / 86명
+wr_accident		사이버 렉카[2]	실화냐 | 충격 단독!! | 해명해! | 찍지 마세요!
+wr_funeral		사이버 렉카[2,3]	실화냐 | 해명해! | ㅋㅋㅋ 꿀잼 | 구독 눌렀다
+wr_studio		사이버 렉카[3]	○○○ | 실화냐 | 끝났습니다 | 해명해!
+wr_ambush		사이버 렉카[3]	실화냐 | 해명해! | ㅋㅋㅋ 꿀잼 | 구독 눌렀다
+wr_delete		사이버 렉카[3,4]	미공개 영상 2탄 / 오늘 밤 12시 공개 예정 | 영상 내려 주세요 | 얼마 줄 건데? | ● LIVE / 900명
+wr_factory		사이버 렉카[4]	실화냐 | 눈물의 진실? | 직접 봤다 | 소름 돋는 과거
+wr_drone		사이버 렉카[4,5]	실화냐 | 눈물의 진실? | 직접 봤다 | 소름 돋는 과거
+wr_apology		사이버 렉카[4,5]	실화냐 | 눈물의 진실? | 끝났습니다 | 해명해!
+wr_trial		사이버 렉카[5]	실화냐 | 눈물의 진실? | 직접 봤다 | 소름 돋는 과거
+wr_kingdom		사이버 렉카[5]	실화냐 | 눈물의 진실? | 직접 봤다 | 소름 돋는 과거
+tr_ledge		도굴·밀렵꾼[1]	발 헛디디면 끝이야!
+tr_grave		도굴·밀렵꾼[1]	쉿, 불빛 낮춰!
+tr_shaft		도굴·밀렵꾼[1,2]	꽉 잡아!
+tr_tunnel		도굴·밀렵꾼[1,2]	빨리 파!
+tr_blast		도굴·밀렵꾼[2]	封 | 화 약 · 화 기 엄 금 | 터진다! 귀 막아!
+tr_snakes		도굴·밀렵꾼[2,3]	움직이지 마…
+tr_traps		도굴·밀렵꾼[3]	밟지 마!
+tr_boulder		도굴·밀렵꾼[3]	뛰어!!
+tr_wreck		도굴·밀렵꾼[3,4]	공기 3분 남았어!
+tr_smuggle		도굴·밀렵꾼[4]	단속선이다!
+tr_lava		도굴·밀렵꾼[4,5]	다리 무너진다! | 황금상만 챙겨!
+tr_colossus		도굴·밀렵꾼[4,5]	통째로 가져가!
+tr_emperor		도굴·밀렵꾼[5]	◆ 천 년 동 안 아 무 도 못 연 무 덤 ◆ | 관부터 빼! | 다 챙겨!
+tr_market		도굴·밀렵꾼[5]	◆ 지 하 암 시 장 · 오 늘 의 경 매 ◆ | 황금상 300억! | 500억 내겠소!
+fd_repack		가짜 식품업자[1]	수 입 산 | ★ 국내산 | 「정 직 한 식 품」 제 2 창 고 | 착! 붙이면 국산!
+fd_door		가짜 식품업자[1]	만병통치즙 | 효도 세트 | 아들이라 생각해요~
+fd_angel		가짜 식품업자[1,2]	★ 착한 청년의 효도 잔치 ★ | 동네가 뽑은 착한 가게 | 착한 청년이야! | 우리 아들보다 낫네~
+fd_sticker		가짜 식품업자[1,2]	2025.03.01 | 2028.03.01 | 기한 지남 | ★ 오늘 효도 잔치 음식 ★
+fd_sesame		가짜 식품업자[2]	식 용 유 | 갈색 색소 | 국산 100% 참기름 | 참깨 (장식용 1알)
+fd_bee		가짜 식품업자[2,3]	설 탕 | 지리산 토종꿀 100% | 꿀벌 직원 1 마리 근무 중 | 벌은 한 마리!
+fd_rats		가짜 식품업자[3]	위생 제일 | 찍찍! | 다 주워 담아!
+fd_farm		가짜 식품업자[3]	햇살 가득 자연 농장 | (플라스틱) | 자, 웃어요! 유~기~농~
+fd_inspect		가짜 식품업자[3,4]	위생 등급 ★★★★★ | 창 고 (출입 금지) | 위생이 생명! | (빨리 치워!)
+fd_factory		가짜 식품업자[4]	색 소 | 방부제 | 조미료 폭탄 | 그냥 물
+fd_homeshop		가짜 식품업자[4,5]	만병통치 장수환 | 먹으면 10년 젊어집니다! / 매진 임박 ★ 299,0 | ● 주문 48,213 | 뱉는 통
+fd_escape		가짜 식품업자[4,5]	(주) 정 직 한 식 품 | 환불해! | 배탈 났다! | 사기꾼 나와!
+fd_award		가짜 식품업자[5]	● 긴급 제보 — 착한 기업의 진짜 공장 | ★ 올 해 의 착 한 기 업 인 상 ★ | 저거… 쥐 아니야?! | 합성이에요!
+fd_empire		가짜 식품업자[5]	회장님 전용 · 수입 유기농 | 국민 장수환 | ◆ 국 민 건 강 그 룹 ◆ | ※ 회장님은 자사 제품을 드시지 않습니다
+home			(집·마을·행동별 대사)
+home_dim			(집·마을·행동별 대사)
+village			(집·마을·행동별 대사)
+village_dim			(집·마을·행동별 대사)
+act_abroad			(집·마을·행동별 대사)
+act_asset			(집·마을·행동별 대사)
+act_bizgrow			(집·마을·행동별 대사)
+act_changemajor			(집·마을·행동별 대사)
+act_comeback			(집·마을·행동별 대사)
+act_date			(집·마을·행동별 대사)
+act_dui			(집·마을·행동별 대사)
+act_familyplan			(집·마을·행동별 대사)
+act_jobchange			(집·마을·행동별 대사)
+act_looks			(집·마을·행동별 대사)
+act_parttime			(집·마을·행동별 대사)
+act_pet			(집·마을·행동별 대사)
+act_pro			(집·마을·행동별 대사)
+act_promote			(집·마을·행동별 대사)
+act_quit			(집·마을·행동별 대사)
+act_reform			(집·마을·행동별 대사)
+act_religion			(집·마을·행동별 대사)
+act_shop			(집·마을·행동별 대사)
+act_sidejob			(집·마을·행동별 대사)
+act_steal			(집·마을·행동별 대사)
+act_therapy			(집·마을·행동별 대사)
+act_transfer			(집·마을·행동별 대사)
+act_affair			(집·마을·행동별 대사)
+act_breakup			(집·마을·행동별 대사)
+act_divorce			(집·마을·행동별 대사)
+act_dvhome			(집·마을·행동별 대사)
+act_jobprep			(집·마을·행동별 대사)
+act_rest			(집·마을·행동별 대사)
+act_scam			(집·마을·행동별 대사)
+act_work			(집·마을·행동별 대사)
