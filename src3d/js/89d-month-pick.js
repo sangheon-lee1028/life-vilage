@@ -52,11 +52,14 @@
   document.head.appendChild(st);
   let el=null;
   window.__pickDelayMs=5000;
+  /* 고른 활동은 5초 보여 주고 다음 선택지 */
+  const _cfg=window.__sceneCfg;if(_cfg)window.__sceneCfg=function(){const c=_cfg.apply(this,arguments);return c&&{...c,wait:window.__pickDelayMs}};
   /* 자동 진행이 다음 걸음 전에 부른다. 고를 때까지 기다리는 Promise를 돌려준다 */
   window.__beforeStep=function(){
     /* 단계별 장면 개수(89e-scene-quota.js): 꼭 채워야 할 칸이면 카드 대신 그 장면이 잡힌다 */
     {const f=window.__qStep?window.__qStep():null;if(f){if(f.ev)return Promise.resolve(null);if(f.act){window.__stepAct=f.act;if(window.__mixToast&&!window.__noMonthPick)__mixToast(f.act);return null}}}
     if(!S||S.over||S.pending||window.__noMonthPick)return null;
+    if(window.__skipPickOnce){window.__skipPickOnce=false;return null}   // 방금 선택창에 답했다: 바로 다음 활동 장면으로(89b)
     const opts=options();if(!opts.length)return null;
     return new Promise(res=>{
       if(el)el.remove();el=document.createElement('div');el.id='monthPick';

@@ -23,6 +23,8 @@ window.__afterChoiceMs=4000;
   window.__releaseHeld=function(now){
     if(!S||!S.heldEv||S.over)return false;
     const k=S.heldEv;
+    const seen=!S.heldAt&&V.act===evScene(k)&&performance.now()-V.start>=window.__evPreviewMs-500;   // 방금 5초 본 활동 장면이 곧 이벤트 장면이면 또 기다리지 않는다
+    if(seen)now=true;
     if(!now&&!S.heldAt){S.heldAt=performance.now();const sc=evScene(k);if(sc){V.act=sc;V.start=performance.now();V.until=V.start+120000;V.queue=[]}return true}
     if(!now&&performance.now()-S.heldAt<window.__evPreviewMs)return true;
     S.pending=k;S.heldEv=null;S.heldAt=0;showEvScene();
@@ -75,14 +77,17 @@ window.__afterChoiceMs=4000;
     }catch(e){}
     return r};
   /* ② 결과 장면이 이벤트 장면과 같으면 결과를 위해 따로 기다리지 않는다 */
-  const sc3=a=>{try{return slSceneOf(a)}catch(e){return null}};
   const _co=hookIn('chooseOption');_co.wrap=function(){
-    const ev=S&&String(S.pending),act0=V.act,before=sc3(V.act);const r=_co.apply(this,arguments);
+    const ev=S&&String(S.pending),act0=V.act;const r=_co.apply(this,arguments);
     /* ⑧ 이어지는 이야기(2편·엔딩)는 바로 붙이지 않고 3~5달 뒤에 찾아오게 한다 */
     try{if(S.pending&&String(S.pending)!==ev&&CHAIN.test(String(S.pending))){(S.chainQs=S.chainQs||[]).push({id:String(S.pending),m:3+Math.floor(Math.random()*3)});S.pending=null}}catch(e){}
     try{if(S.pending&&String(S.pending)!==ev&&window.__qOn&&__qOn())__qFilter(true)}catch(e){}   // 이어지는 이벤트도 장면 개수에 센다
     /* ⑨ 고른 뒤에는 늘 결과를 보여 줄 시간을 둔다(__afterChoiceMs). 고른 선택에서 바로 이어지는 선택지(신혼여행·회사 고르기 등)도
      *    곧바로 띄우지 않고 맡아 두었다가, 결과를 본 뒤 → 그 장면 3초 → 선택창 순서로 꺼낸다 */
+    /* 누르면 바로 넘어간다: 결과 장면이 새로 열리면 그 장면을 5초, 화면이 그대로면 기다리지 않고
+     * 카드 없이 다음 활동으로 간다(__skipPickOnce). 둘 다 '장면 5초 → 선택지' 순서가 된다 */
+    const settle=()=>{const same=V.act===act0;window.__afterChoiceMs=same?0:5000;window.__skipPickOnce=same};
+    try{settle();setTimeout(settle,0)}catch(e){}
     try{window.__choiceDoneAt=performance.now();
       if(S.pending&&String(S.pending)!==ev&&window.__auto&&!S.heldEv){S.heldEv=String(S.pending);S.heldAt=0;S.pending=null}
       S.evQuiet=window.__EV_QUIET}catch(e){}

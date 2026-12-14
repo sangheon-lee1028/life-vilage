@@ -22,7 +22,7 @@ async function autoPlay(){
     if(window.__routeBusy&&window.__routeBusy()){await sleep(150);continue}   // 재능별 게임 코드를 불러오는 중이면 잠깐 기다린다(97b)
     if(!S.pending){const hold=window.__afterChoiceMs||0,since=performance.now()-(window.__choiceDoneAt||-1e9);if(hold>0&&since<hold){await sleep(Math.min(500,hold-since));continue}}   // 고른 직후에는 결과를 먼저 보여 준다 — 다음 선택창·카드는 그 뒤에
     if(window.__releaseHeld&&window.__releaseHeld()){await sleep(300);continue}   // 이번 달 장면을 다 보여 준 뒤에 맡아 둔 이벤트를 꺼낸다(89b)
-    if(S.pending){await sleep(500);continue}      // 선택창이 떠 있으면 고를 때까지 기다린다
+    if(S.pending){await sleep(150);continue}      // 선택창이 떠 있으면 고를 때까지 기다린다
     if(window.__mgDue&&window.__mgDue()){await window.__runMinigame(S.mgDue);continue}   // 단계가 바뀌는 순간의 미니게임(89f)
     /* 이 단계(학년·승진 단계)의 장면을 다 봤으면 남은 달은 장면 없이 빨리 넘긴다. 중요한 이벤트가 오면 멈춘다(89e __qSkip) */
     if(window.__qSkip&&window.__qSkip()){const sv={a:V.act,s:V.start,u:V.until};S.qEvOnly=true;setBusy(true);

@@ -1,6 +1,7 @@
 /* ===== 행동 유효성/순종/자유 선택 ===== */
 function invalid(a){
   const st=S.stage;
+  if(a==='parttime'&&S.year-2000<17)return '아직 알바를 할 나이가 아니야… (고등학생부터)';
   if((a==='quit'||a==='jobchange'||a==='promote'||a==='sidejob')&&S.job&&S.job.tier==='정치')return '의원직은 임기 중에 그만두거나 바꿀 수 없어… (정치 루트는 계속 이어가요)';
   if((a==='quit'||a==='jobchange'||a==='promote'||a==='sidejob'||a==='startup')&&S.job&&(S.job.tier==='종교'||S.job.tier==='수행'))return '성직의 길에서는 그럴 수 없어… (성직 루트 패널에서 내려놓을 수 있어요)';
   if(a==='clergy'&&S.year-2000<19)return '아직 성직의 길을 걷기엔 일러… (19세부터)';
