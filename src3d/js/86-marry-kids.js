@@ -1,5 +1,5 @@
 /* ===== 💍 결혼과 아이: 선택으로 정한다 (인생 마을 전용) =====
- *  · 결혼: 20살부터, 연인이 있을 때 가끔 "결혼할까?" 선택창이 뜬다. (결혼한다 / 조금 더 사귄다 / 결혼하지 않는다)
+ *  · 결혼: 저절로 뜨지 않는다. 연애 카드 안의 '결혼 이야기를 꺼낸다'(89d-month-pick.js)에서만. (결혼한다 / 조금 더 사귄다 / 결혼하지 않는다)
  *  · 아이: 결혼한 뒤 가끔 "아이를 가질까?" 선택창이 뜬다. 자녀는 최대 2명. (갖기로 한다 / 입양 / 아직은 둘이 / 아이 없이)
  *  · 예전의 '저절로 프러포즈 결혼' 이벤트는 끈다. */
 const SL_KID_MAX=2;
@@ -8,8 +8,8 @@ const slBusy=()=>!S||S.over||S.pending||['army','prison','middle','high'].includ
 /* 예전 자동 프러포즈 이벤트 끄기 */
 try{for(const e of EVENTS){if(e&&e.ok&&e.t&&/프러포즈|새 식구가 생겼다/.test(String(e.t)))e.ok=()=>false}}catch(e){}
 
-CH.sl_marry={title:'💍 결혼 이야기가 나왔다',grid:1,
- text:s=>`${s.name}의 연인이 조심스럽게 말을 꺼냈다. "우리, 앞으로를 같이 생각해 볼까?" 함께한 시간이 쌓였다. 결혼은 기쁜 일이지만 비용과 책임이 따른다. (결혼식 약 1000만원 · 가진 돈 ${s.money}만원)`,
+CH.sl_marry={title:'💍 결혼 이야기를 꺼냈다',grid:1,
+ text:s=>`${s.name}은(는) 연인에게 조심스럽게 말을 꺼냈다. "우리, 앞으로를 같이 생각해 볼까?" 함께한 시간이 쌓였다. 결혼은 기쁜 일이지만 비용과 책임이 따른다. (결혼식 약 1000만원 · 가진 돈 ${s.money}만원)`,
  opts:s=>[
   {id:'yes',label:'💍 결혼한다',desc:`행복 ↑ · 둘이 가정을 이뤄요 · 약 1000만원${s.money<1000?' (모자라면 빚)':''}`},
   {id:'later',label:'⏳ 조금 더 사귄다',desc:'서두르지 않아요 · 나중에 다시 이야기가 나와요'},
@@ -49,8 +49,6 @@ APPLY.sl_kid={
     try{
       if(slBusy())return r;
       if(S.marryT>0)S.marryT--;
-      /* 결혼: 20살부터, 연인이 있고 마음이 안정돼 있을 때 */
-      if(S.partner&&!S.married&&!S.noMarry&&age()>=20&&!(S.marryT>0)&&S.happy>=45&&S.stage!=='dropM'&&Math.random()<.07){S.pending='sl_marry';return r}
       /* 아이: 결혼한 뒤, 2명까지 */
       if(S.married&&!S.noKids&&slKids()<SL_KID_MAX&&!(S.planT>0)&&!(S.adoptT>0)&&!(S.waitT>0)&&!(S.kidAskT>0)&&Math.random()<.08){S.pending='sl_kid';S.kidAskT=6;return r}
       if(S.kidAskT>0)S.kidAskT--;

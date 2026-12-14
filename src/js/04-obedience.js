@@ -39,7 +39,7 @@ function invalid(a){
   if(a==='hit'&&S.health<40)return '힘이 없어서 엄두가 안 나… (체력 40 이상)';
   if(a==='dvhome'&&!(S.partner||(S.kidsList&&S.kidsList.length)))return '함께 사는 가족이 없는데…';
   if(a==='confess'&&S.partner)return '이미 연인이 있는데…?';
-  if(a==='marry'){if(S.married)return '이미 결혼했는데?';if(!S.partner)return '결혼할 사람이 없는데…';if(S.year-2000<18)return '아직 결혼할 나이가 아니야. (2018년, 18세부터)'}
+  if(a==='marry'){if(S.married)return '이미 결혼했는데?';if(!S.partner)return '결혼할 사람이 없는데…';if(S.year-2000<20)return '아직 결혼할 나이가 아니야. (20살부터)'}
   if(a==='startup')return '창업의 길은 없어졌어.';
   if(a==='dropout'&&!['middle','high','univ'].includes(st))return '이미 학교 밖에 있는데…?';
   if(st==='army'&&!['study','exercise','rest','jobprep','hangout','smoke','drink','murder','bully','hit','die','selfend'].includes(a))return '여긴 군대야… 그건 못 해.';

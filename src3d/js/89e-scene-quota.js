@@ -166,7 +166,7 @@
   const EVFILL={school:{middle:['cl_sports','cl_trip','cl_festival','lt_club'],high:['cl_sports','cl_trip','cl_festival'],univ:['cl_sports_u','lt_club_univ'],army:['sl_bbq']},family:{middle:['cl_chuseok'],high:['cl_chuseok'],univ:['lt_parent']}   /* 대학생은 추석이 없다(81-calendar-trim) → 부모님의 전화 */,fstudy:{}};
   const ok=a=>{try{return ACT[a]&&!invalid(a)}catch(e){return false}};
   const pickAct=c=>{const L={exercise:['exercise'],study:['study','jobprep'],fstudy:['groupstudy'],health:['exercise','rest'],play:['hangout','game','travel','amuse','concert','hobby','pool','shop'],drink:['drink','hunting','club'],
-      love:S.married?['family','date']:S.partner?['date','marry']:['confess','blind','gwating','date'],work:S.stage==='job'?['work']:['parttime','study','jobprep']}[c]||[];
+      love:S.married?['family','date']:S.partner?['date']:['confess','blind','gwating','date'],work:S.stage==='job'?['work']:['parttime','study','jobprep']}[c]||[];
     const c2=L.filter(ok).filter(a=>actCat(a)===c);if(!c2.length)return null;
     if(c==='love'&&!S.partner&&!S.married)return c2[0];
     return c2[Math.floor(Math.random()*c2.length)]};
