@@ -71,12 +71,12 @@ function uniNpc(o,x,z,yaw,pose,opt){const m=Math.random()<.5;return addNpc(o,x,z
   canvasPlane(5,1.4,500,140,(c,w,h)=>{c.fillStyle='#14202a';c.fillRect(0,0,w,h);c.fillStyle='#ffd23f';c.font="bold 52px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('조용히! 시험 중',w/2,h/2)},root,-2.6,3.6,-D/2+.1);
   B(1.3,1.3,.1,0xf6f6f6,3.6,4.2,-D/2+.1,{ns:true});B(.06,.5,.04,0x222,3.6,4.3,-D/2+.16,{ns:true});B(.4,.05,.04,0x222,3.7,4.2,-D/2+.16,{ns:true});   // 시계
   B(2.4,1.2,1,0x6a5a42,-4,.6,-4.6);B(.5,.1,.6,0xf6f6f0,-3.6,1.3,-4.6,{ns:true});B(.4,.3,.3,0x333,-4.4,1.35,-4.6,{ns:true});   // 감독관 책상
-  const seats=[];for(let r=0;r<3;r++)for(let c=0;c<4;c++){const x=-4.8+c*3.2,z=-1.4+r*3.2;B(1.8,.1,1.2,0xe0d0a8,x,1.1,z);for(const dx of[-.8,.8])for(const dz of[-.5,.5])B(.1,1.05,.1,0x666,x+dx,.55,z+dz,{ns:true});B(.7,.05,.5,0xfafaf5,x-.2,1.17,z+.05,{ns:true});B(.3,.06,.06,0xcc4a4a,x+.4,1.17,z+.2,{ns:true});B(.4,.5,.4,0x8a8a92,x,.25,z+.9,{ns:true});seats.push({x,z:z+1.05,r,c})}
+  const seats=[];for(let r=0;r<3;r++)for(let c=0;c<4;c++){const x=-4.8+c*3.2,z=-1.4+r*3.2;B(1.8,.1,1.2,0xe0d0a8,x,1.1,z);for(const dx of[-.8,.8])for(const dz of[-.5,.5])B(.1,1.05,.1,0x666,x+dx,.55,z+dz,{ns:true});B(.7,.05,.5,0xfafaf5,x-.2,1.17,z+.05,{ns:true});B(.3,.06,.06,0xcc4a4a,x+.4,1.17,z+.2,{ns:true});schoolChair(root,x,z+1.05,0x7a8aa0);seats.push({x,z:z+1.05,r,c})}
   const me=seats.find(s=>s.r===1&&s.c===1);
   const o=regScene('school_exam',{root,cx,seats,spots:{sit:{x:me.x,y:0,z:me.z,yaw:Math.PI},stand:{x:0,y:0,z:4.5,yaw:Math.PI}},cam:{near:[10.5,6.6,7.4],pos:[12.5,8.4,10],look:[0,1.5,-.6]},env:{hemi:.8,sun:.3},bg:0xdfe4e6});o.me=me;
   const l=new THREE.PointLight(0xf4f8ff,.8,32);l.position.set(0,4.4,.5);root.add(l);
-  for(const s of seats){if(s===me)continue;uniNpc(o,s.x,s.z,Math.PI,'study',{y:0})}
-  addNpc(o,-2.8,-4.6,0,{job:'교사',pose:'idle',age:45,male:true,outfit:{top:0xf6f6f6,jacket:0x4a4a56,bottom:0x3a3a46,tie:0x2a5fa8,skirt:false,ribbon:null,shoe:0x222}});
+  for(const s of seats){if(s===me)continue;uniNpc(o,s.x,s.z,Math.PI,'study',{y:-.16})}
+  addNpc(o,-2.2,-4.6,0,{job:'교사',pose:'idle',age:45,male:true,outfit:{top:0xf6f6f6,jacket:0x4a4a56,bottom:0x3a3a46,tie:0x2a5fa8,skirt:false,ribbon:null,shoe:0x222}});
 })();
 /* ---- 과학실 ---- */
 (function(){

@@ -51,7 +51,7 @@ const winAt=(B,x,y,z,w,h,c)=>{B(w,h,.2,0xffffff,x,y,z);B(w-.4,h-.4,.1,c||0x9fd3f
 })();
 /* ---- 전셋집(아파트): 거실 · 소파 · TV · 식탁 · 큰 창 ---- */
 (function(){
-  const {root,B,o}=homeScene('home_jeonse',17,13,5.4,0xc8b08a,0xf6f1e6,0xd8c8a8,'wood',null,{sit:{x:-6,y:0,z:-4.8,yaw:Math.PI},bed:{x:6.2,y:.96,z:-2.2},stand:{x:0,y:0,z:2,yaw:.5}},{pos:[13.5,9,11],look:[-.2,1.6,-.8]},{hemi:.85,sun:.55},0xeee8dc);
+  const {root,B,o}=homeScene('home_jeonse',17,13,5.4,0xc8b08a,0xf6f1e6,0xd8c8a8,'wood',null,{sit:{x:-6,y:0,z:-4.8,yaw:Math.PI},bed:{x:6.2,y:.96,z:-2.2},stand:{x:-.4,y:0,z:1.8,yaw:.5}},{pos:[13.5,9,11],look:[-.2,1.6,-.8]},{hemi:.85,sun:.55},0xeee8dc);
   winAt(B,-1.4,3.2,-6.4,5,3,0x9fd3f2);B(1.2,3.4,.3,0xe8d0b0,-4.3,3.2,-6.2,{ns:true});B(1.2,3.4,.3,0xe8d0b0,1.5,3.2,-6.2,{ns:true});
   for(const [x,h] of[[-2.6,1.3],[-2,2],[-1.4,1.6],[-.8,2.4],[-.2,1.2]])B(.5,h,.1,0x6a7a96,x,1.9+h/2,-6.34,{ns:true});
   B(5.6,.12,3.6,0xb8a078,-1.4,.07,.4,{ns:true});B(4.4,.7,1.3,0x7a8aa8,-1.4,.35,2.6);B(4.4,1,.3,0x7a8aa8,-1.4,.95,3.2);B(2.4,.5,1.2,0x6a4a2a,-1.4,.55,.4);

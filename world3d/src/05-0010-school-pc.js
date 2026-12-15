@@ -38,7 +38,7 @@ function buildSchool(cx){
     B(.62,.03,.46,0xffffff,x+.15,1.19,z+.05,{ns:true});for(let l=0;l<4;l++)B(.5,.012,.02,0x9ab,x+.15,1.205,z-.1+l*.1,{ns:true});
     B(.5,.12,.18,[0xff8fb8,0x6ab8e8,0xb8e6a0][k%3],x+.7,1.22,z-.35,{ns:true});B(.05,.05,.35,0xf0c040,x+.1,1.22,z+.25,{ns:true});
     B(.5,.6,.2,bookCols[(k+2)%6],x+1.2,.5,z+.5,{ns:true});   // 책상 옆에 걸린 가방
-    chair(root,x,z+1.55,0xd9a84a,0xd9a84a);
+    schoolChair(root,x,z+1.7,0xd9a84a);   // 어른 몸 크기에 맞춘 학교 의자(04-home.js)
     seats.push({x,z:z+1.7,r,c});
   }
   const me=seats.find(s=>s.r===1&&s.c===1);

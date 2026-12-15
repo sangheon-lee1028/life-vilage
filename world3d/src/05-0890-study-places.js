@@ -92,7 +92,7 @@
 
   /* 🏫 학원 */
   (function(){
-    const {root,B,o}=homeScene('cram_school',12,9,3.8,0xc8b896,0xf2ecdc,0x8a7a5a,'wood',null,SIT(1.1,2.0),{pos:[3.0,3.7,7.0],look:[0,1.5,-1.8],near:[2.8,2.4,2.6]},{hemi:.85,sun:.35},0xf4eedc);
+    const {root,B,o}=homeScene('cram_school',12,9,3.8,0xc8b896,0xf2ecdc,0x8a7a5a,'wood',null,{sit:{x:1.1,y:0,z:3.1,yaw:PI},stand:{x:2.4,y:0,z:-3.2,yaw:PI}},{pos:[3.0,3.7,7.0],look:[0,1.5,-1.8],near:[2.8,2.4,2.6]},{hemi:.85,sun:.35},0xf4eedc);
     const {M,cyl,sph,plant,clock,cup,win,blinds,poster}=kit(root,B);
     B(6.2,2.3,.1,0x2a4a3a,0,2.3,-4.4);B(6.4,.12,.14,0x8a6a40,0,3.5,-4.38,{ns:true});B(6.4,.12,.14,0x8a6a40,0,1.15,-4.38,{ns:true});
     for(let i=0;i<5;i++)B(.2,.04,.08,0xf4f4e8,-2.4+i*.35,1.2,-4.3,{ns:true});
@@ -108,11 +108,11 @@
     B(.7,.5,.3,0xf2f2f2,-5.5,3.1,-2.4);
     B(1.4,.9,.7,0x8a6a40,-2.3,.45,-3.3);B(1.5,.06,.8,0xb89a68,-2.3,.93,-3.3,{ns:true});B(.5,.03,.36,0xc8c8cc,-2.3,.97,-3.3,{ns:true});B(.5,.3,.03,0xc8c8cc,-2.3,1.13,-3.45,{ns:true});glow(.44,.24,.02,0x9acfff,-2.3,1.14,-3.43,root);
     addNpc(o,-1.3,-3.5,0,{pose:'idle',age:32,male:true,outfit:OUT(0xf4f4f6,0x3a3a4a,0x6a6a7a)});
-    for(let r=0;r<3;r++)for(let i=0;i<4;i++){const x=-3.3+i*2.2,z=-1.6+r*1.5;
+    for(let r=0;r<3;r++)for(let i=0;i<4;i++){const x=-3.3+i*2.2,z=-1.8+r*1.9;
       B(1.05,.06,.62,0xdcc8a0,x,.95,z);B(1.0,.12,.55,0xc8b088,x,.86,z,{ns:true});for(const dx of[-.45,.45])for(const dz of[-.22,.22])B(.05,.92,.05,0x4a4a50,x+dx,.46,z+dz,{ns:true});
       B(.3,.03,.22,0xf8f8f4,x-.2,.99,z+.05,{ns:true});B(.2,.1,.06,[0x2a6ab0,0xb02a4a,0x2ab07a][(i+r)%3],x+.3,1.02,z-.12,{ns:true});
-      B(.5,.06,.5,0x6a7a9a,x,.5,z+.55);B(.5,.4,.06,0x6a7a9a,x,.78,z+.8,{ns:true});for(const dx of[-.2,.2])for(const dz of[-.2,.2])B(.04,.48,.04,0x2a2a30,x+dx,.24,z+.55+dz,{ns:true});
-      if(!(r===2&&i===2))addNpc(o,x,z+.55,PI,{pose:'study',age:15+(i+r)%4,male:(i+r)%2===0,outfit:OUT([0x8ab8e8,0xf4a8a8,0xe8d08a,0xa0d8b0][(i*2+r)%4])})}
+      schoolChair(root,x,z+.9,0x6a7a9a);
+      if(!(r===2&&i===2))addNpc(o,x,z+.9,PI,{pose:'study',y:-.16,age:15+(i+r)%4,male:(i+r)%2===0,outfit:OUT([0x8ab8e8,0xf4a8a8,0xe8d08a,0xa0d8b0][(i*2+r)%4])})}
     for(const z of[-3,-1,1])for(const x of[-3,3])glow(2.4,.08,.4,0xfffff0,x,3.65,z,root);
     plant(-5.3,-3.9,1.1);plant(5.3,3.6,1.1);
   })();

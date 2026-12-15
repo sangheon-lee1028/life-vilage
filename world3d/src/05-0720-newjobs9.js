@@ -82,7 +82,7 @@ function sharpJet(parent,col,x,y,z){
     const o=regScene('airshow',{root,cx,spots:{stand:{x:-4,y:0,z:6,yaw:Math.PI},sit:{x:-4,y:0,z:6,yaw:Math.PI}},cam:{pos:[6,3.6,15],look:[0,6.5,-8]},env:{hemi:1,sun:1},bg:0x7ab8f4});
     const fm=[[0,0],[-3,-3],[3,-3],[0,-6],[0,-3]].map(([dx,dz],i)=>jet(root,[0xcc3a3a,0xf4f4f6,0xf4f4f6,0xcc3a3a,0xf4f4f6][i],0,8,0));
         const CR=[0xe8a0b8,0x6a8aa8,0xc8b080,0x8a6aaa,0x3a4a6a];
-    for(const sx of[-1,1])for(let r=0;r<3;r++)for(let i=0;i<4;i++)addNpc(o,sx*(14+i*2),9+r*1.4+.3,Math.PI,{pose:(i+r)%3?'cheers':'wave',y:.9+r*.8,age:8+((i*7+r*5)%50),male:(i+r)%2===0,outfit:FS(CR[(i+r)%5])});
+    for(const sx of[-1,1])for(let r=0;r<3;r++)for(let i=0;i<4;i++)addNpc(o,sx*(14+i*2),9+r*1.4+.3,Math.PI,{pose:(i+r)%3?'cheers':'wave',y:(i+r)%3?.2+r*.8:.9+r*.8,age:8+((i*7+r*5)%50),male:(i+r)%2===0,outfit:FS(CR[(i+r)%5])});
     addNpc(o,-1.4,6.5,Math.PI,{job:'전투기 조종사',pose:'wave',age:34,male:true,outfit:{...CL(0x4a5a3a),jacket:0x4a5a3a}});
     o.tick=T=>{fm.forEach((f,i)=>{const [dx,dz]=[[0,0],[-3,-3],[3,-3],[0,-6],[0,-3]][i],a=T*.45,R=13;f.g.position.set(Math.cos(a)*R+dz*Math.cos(a+1.57)*-1,9+Math.sin(a*2)*2.4+dx*.2,-8+Math.sin(a)*8+dx*.2*Math.sin(a));f.g.rotation.y=-a-Math.PI/2+Math.PI;f.g.rotation.x=Math.sin(a)*.2;f.eng.visible=Math.sin(T*10+i)>-.5})};
   })();

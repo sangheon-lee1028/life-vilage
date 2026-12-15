@@ -15,7 +15,7 @@ const W3POSOF={};
 const WALKERS2=[];      // 장면 안에서 걸어 다니는 배경 인물 {p,o,path,d,sp,lane}
 let NEXT_CX=600;
 function newRoot(){const cx=NEXT_CX;NEXT_CX+=100;const root=new THREE.Group();root.position.x=cx;scene.add(root);root.visible=false;return {root,cx}}
-function regScene(key,o){o.pretty=PRETTY_SCENES.has(key)||key.indexOf('cv_')===0;SCENES[key]=o;return o}
+function regScene(key,o){o.key=key;o.float=/^(ocean_|nasa_neutral|film_space|space_|sf_jump|moon_|polar_icebreaker)/.test(key);o.pretty=PRETTY_SCENES.has(key)||key.indexOf('cv_')===0;SCENES[key]=o;return o}
 /* ✨ 아이돌 장면과 표지 장면에는 잘생기고 예쁜 사람만 나온다: 아이돌급 얼굴 · 날씬한 몸 · 안경/점/주근깨 없음(나이 · 옷 · 머리색은 그대로) */
 const PRETTY_SCENES=new Set(['star_practice','fan_meeting','dressing_room','variety_set','backstage','idol_eval','idol_mv','idol_dome','idol_un','idol_10th','idol_dorm','idol_rooftop','idol_no1_trophy','idol_airport']);
 function prettify(s){

@@ -604,7 +604,7 @@ function buildPerson(o){
     box(.06,.62,.06,out.dive,-.42,.48,.18,head,{ns:true});box(.06,.06,.2,out.dive,-.42,.78,.1,head,{ns:true});
     box(.22,.12,.12,0x2a2a30,0,.13,.38,head);box(.06,.06,.3,0x1a1a22,.18,.14,.2,head,{ns:true});}
   const hs=.63-.035*k;{const dk=gr==='S'?(male?.85:.78):gr==='A'?(male?.92:.88):gr==='C'?1.04:(male?.96:.94);head.scale.set(hs*(LK.face||1)*fxs*dk*(gr==='S'?(male?.94:.87):gr==='A'?(male?.97:.93):gr==='C'?1.06:(male?.99:.97)),hs*fys*dk*(gr==='S'?1.04:gr==='A'?1.02:gr==='C'?.96:1),hs*dk)}   // 💎 S·A등급: 작은 얼굴   // 머리는 작게: 몸 전체의 약 1/5
-  g.scale.setScalar((.79+.21*k)*(LK.tall||1));   // 19세에 다 자라서 20세부터는 같은 크기
+  g.scale.setScalar(LK.tall||1);   // 몸 크기는 나이와 상관없이 성인 크기(1)로 통일한다. 가구·장면이 성인 기준이라 학생만 작으면 의자·책상이 너무 커 보였다 (머리 비율은 나이별 그대로)
   if(out.helmet){const gl=new THREE.Mesh(sphOf(.64),new THREE.MeshLambertMaterial({color:0xcfe8ff,transparent:true,opacity:.2,depthWrite:false}));gl.position.set(0,.36,0);gl.scale.set(1.12,1,1.06);head.add(gl);box(.78,.16,.78,0xf4f4f6,0,-.04,0,head,{ns:true});box(.5,.08,.04,0xffd23f,0,.72,.33,head,{ns:true})}   // 우주복 헬멧(투명 바이저)
   if(out.dive){   // 🤿 잠수 장비: 부력조끼(BCD) · 공기통 · 호흡기 호스 · 웨이트 벨트
     const ac=out.dive,cyl=(r,h,c,x,y,z,rx)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,14),new THREE.MeshLambertMaterial({color:c}));m.position.set(x,y,z);if(rx)m.rotation.x=rx;body.add(m);return m};

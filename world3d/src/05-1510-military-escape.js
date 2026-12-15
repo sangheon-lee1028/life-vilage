@@ -27,7 +27,8 @@
   /* HUD */
   const warn=canvasPlane(7.6,.9,760,90,(c,w,h)=>{c.fillStyle='rgba(150,10,10,.88)';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font="bold 40px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('경고! 미사일 다수 접근 · MISSILE',w/2,h/2+2)},root,-4.6,8.6,-4);
   const info=canvasPlane(7.2,.8,720,80,(c,w,h)=>{c.fillStyle='rgba(10,20,50,.8)';c.fillRect(0,0,w,h);c.fillStyle='#8fe8ff';c.font="bold 34px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('적기 11대 추격 · 플레어 투하 · 이탈 기동',w/2,h/2+2)},root,4.8,8.4,-4);
-  const o=regScene('jet_escape',{root,cx,spots:{stand:{x:0,y:3,z:1.2,yaw:0},sit:{x:0,y:0,h:3.2,z:1.2,yaw:0}},cam:{pos:[4.2,5.2,17],look:[0,3.4,-13]},env:{hemi:1.05,sun:1.15},bg:0xd8483a});
+  box(.8,.12,.9,0x2a2f3a,0,3.14,1.2,root);box(.8,.7,.12,0x2a2f3a,0,3.55,0.7,root);   // 조종석(앉는 면 3.2)
+    const o=regScene('jet_escape',{root,cx,spots:{stand:{x:0,y:3,z:1.2,yaw:0},sit:{x:0,y:0,h:3.2,z:1.2,yaw:0}},cam:{pos:[4.2,5.2,17],look:[0,3.4,-13]},env:{hemi:1.05,sun:1.15},bg:0xd8483a});
   const lerp=(a,b,k)=>a+(b-a)*k,ease=(k)=>k*k*(3-2*k);
   ticks.push((T)=>{
     /* 배럴롤: 9초마다 1.5초 동안 월드가 한 바퀴 돈다 */

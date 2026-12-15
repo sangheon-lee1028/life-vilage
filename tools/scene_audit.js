@@ -11,26 +11,27 @@ window.__audit=async keys=>{
   const V=(x,y,z)=>new THREE.Vector3(x,y,z);
   for(const k of keys){
     const hp=(typeof slPoseOf==='function'&&slPoseOf(k))||'idle';await __go(k,hp);const o=W3D.scenes()[k];o.root.updateMatrixWorld(true);
-    const ms=[];o.root.traverse(m=>{if(m.isMesh&&m.visible&&!(m.material&&m.material.transparent&&m.material.opacity<.6))ms.push(m)});
+    const ms=[];o.root.traverse(m=>{if(m.isMesh&&m.visible&&!(m.parent&&m.parent.userData&&m.parent.userData.carried)&&!(m.material&&m.material.transparent&&m.material.opacity<.6))ms.push(m)});
     const cast=(x,y,z,d,far)=>{R.set(V(x,y,z),d);R.far=far;const h=R.intersectObjects(ms,false)[0];return h?h.distance:null};
     const bad=[],people=[];
     const me=W3D.props();
-    (o.npcs||[]).forEach((n,i)=>people.push({id:'n'+i,pose:n.pose,x:n.p.g.position.x,y:n.p.g.position.y,z:n.p.g.position.z,yaw:n.p.g.rotation.y,s:n.p.g.scale.x||1}));
+    (o.npcs||[]).forEach((n,i)=>people.push({id:'n'+i,pose:n.pose,x:n.p.g.position.x,y:n.p.g.position.y,z:n.p.g.position.z,yaw:n.p.g.rotation.y,s:n.p.g.scale.x||1,vis:n.p.g.visible}));
     const sp=o.spots&&o.spots.stand;const heroes=[{id:'주인공',pose:hp,x:me.me[0],y:me.me[1],z:me.me[2],yaw:me.yaw,s:1}];
+    const FLT=/^(ocean_|nasa_neutral|film_space|space_|sf_jump|moon_|polar_icebreaker)/.test(k);/* 물속·우주·달·흔들리는 배: 일부러 떠 있거나 물에 잠기는 장면 */
     for(const p of heroes.concat(people)){
-      if(p.pose==='sleep')continue;const at=`${p.id} ${p.pose} (${(p.x-(o.cx||0)).toFixed(1)},${p.y.toFixed(2)},${p.z.toFixed(1)})`;
+      if(p.pose==='sleep'||p.pose==='nap')continue;/* 자는 사람은 책상에 엎드려 겹치는 게 정상 */const at=`${p.id} ${p.pose} (${(p.x-(o.cx||0)).toFixed(1)},${p.y.toFixed(2)},${p.z.toFixed(1)})`;
       const f=V(Math.sin(p.yaw),0,Math.cos(p.yaw));
       if(SIT[p.pose]){const hip=p.y+.7*p.s;let top=null;for(const [dx,dz] of[[0,0],[.15,0],[-.15,0],[0,.15],[0,-.15]]){const d=cast(p.x+dx,hip+.3,p.z+dz,V(0,-1,0),.9);if(d!=null){const t=hip+.3-d;if(top==null||Math.abs(t-hip)<Math.abs(top-hip))top=t}}
         if(top==null)bad.push(at+' 엉덩이 밑에 앉을 것이 없음');else if(Math.abs(top-hip)>.13)bad.push(at+` 앉은 높이 어긋남 ${(hip-top).toFixed(2)}`);
-        const d=cast(p.x,hip+.32*p.s,p.z,f,.34);if(d!=null)bad.push(at+' 앞이 막힘(등받이·탁자를 보고 앉음) '+d.toFixed(2));
-        const side=V(f.z,0,-f.x);for(const sg of[-1,1]){const d2=cast(p.x+side.x*.25*sg,hip+.3,p.z+side.z*.25*sg,V(0,-1,0),.5);if(d2==null){bad.push(at+' 의자 가장자리에 걸침');break}}
-        let back=false,wrong=false;for(let i=0;i<8;i++){const a=i*Math.PI/4,dv=V(Math.cos(a),0,Math.sin(a));if(cast(p.x,hip+.36,p.z,dv,.58)!=null){const dt=dv.dot(f);if(dt<-.7)back=true;else if(dt>-.3&&dt<.5)wrong=true}}if(wrong&&!back)bad.push(at+' 등받이가 옆·앞에 있음(방향 어긋남)')}
+        const d=cast(p.x,hip+.32*p.s,p.z,f,.22);/* 몸 앞뒤 반지름이 약 .2 라 그보다 가까울 때만 막힘으로 본다(식탁·비행기 좌석 앞은 정상) */if(d!=null)bad.push(at+' 앞이 막힘(등받이·탁자를 보고 앉음) '+d.toFixed(2));
+        const side=V(f.z,0,-f.x);for(const sg of[-1,1]){const d2=cast(p.x+side.x*.2*sg,hip+.3,p.z+side.z*.2*sg,V(0,-1,0),.5);if(d2==null){bad.push(at+' 의자 가장자리에 걸침');break}}
+        /* 엉덩이 반폭이 약 .15~.2 라 양옆 .2 안에 앉는 면이 있으면 걸침이 아니다 */let back=false,wrong=false;for(let i=0;i<8;i++){const a=i*Math.PI/4,dv=V(Math.cos(a),0,Math.sin(a));if(cast(p.x,hip+.36,p.z,dv,.58)!=null){const dt=dv.dot(f);if(dt<-.7)back=true;else if(dt>-.3&&dt<.5)wrong=true}}if(wrong&&!back)bad.push(at+' 등받이가 옆·앞에 있음(방향 어긋남)')}
       else{let hitH=[];for(const h of[.45,.85,1.25]){let n=0;const cy=p.y+h*p.s;if(cy<.12)continue;for(let i=0;i<8;i++){const a=i*Math.PI/4;if(cast(p.x,cy,p.z,V(Math.cos(a),0,Math.sin(a)),.2*p.s)!=null)n++}if(n>=2)hitH.push(h+':'+n)}
-        const dn=cast(p.x,p.y+1.3*p.s,p.z,V(0,-1,0),1.0*p.s);if(dn!=null&&p.y+1.3*p.s-dn>Math.max(.25,p.y+.25))hitH.push('속:'+(p.y+1.3*p.s-dn).toFixed(2));
+        const dn=FLT?null:cast(p.x,p.y+1.3*p.s,p.z,V(0,-1,0),1.0*p.s);if(dn!=null&&p.y+1.3*p.s-dn>Math.max(.25,p.y+.25))hitH.push('속:'+(p.y+1.3*p.s-dn).toFixed(2));
         if(hitH.length)bad.push(at+' 가구에 끼임 '+hitH.join(' '));
-        if(p.y>.15&&cast(p.x,p.y+.25,p.z,V(0,-1,0),.5)==null)bad.push(at+' 공중에 떠 있음')}
+        if(p.y>.15&&!/^(ocean_|nasa_neutral|film_space|space_|sf_jump|moon_|polar_icebreaker)/.test(k)&&cast(p.x,p.y+.25,p.z,V(0,-1,0),.5)==null)bad.push(at+' 공중에 떠 있음')}
     }
-    const all=heroes.concat(people);for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const a=all[i],b=all[j],d=Math.hypot(a.x-b.x,a.z-b.z);if(d<.5&&Math.abs(a.y-b.y)<.9)bad.push(`${a.id}·${b.id} 서로 겹침 ${d.toFixed(2)}`)}
+    const all=heroes.concat(people);for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const a=all[i],b=all[j];if(a.vis===false||b.vis===false)continue;/* 성별에 따라 하나만 보이는 짝은 겹쳐 둬도 된다 */const d=Math.hypot(a.x-b.x,a.z-b.z);if(d<.5&&Math.abs(a.y-b.y)<.9)bad.push(`${a.id}·${b.id} 서로 겹침 ${d.toFixed(2)}`)}
     if(bad.length)out[k]=bad;
   }
   return out};

@@ -102,7 +102,7 @@ function tableFor2(key,W,D,H,fl,wl,tr,cam,env,bg,decor){
   B(4,2.2,.12,0xf8f8f8,0,2.5,-4.9);TXTP(3.6,2,360,200,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#2a5fa8';c.font="bold 28px 'Malgun Gothic',sans-serif";c.fillText('이번 주 스터디',20,36);c.fillStyle='#333';c.font="22px 'Malgun Gothic',sans-serif";['1. 개념 정리 발표','2. 모의고사 풀이','3. 오답 같이 보기','다음 모임 토 14시'].forEach((t,i)=>c.fillText(t,24,80+i*34))},root,0,2.5,-4.82);
   B(.5,3.4,5,0x6a4a2a,-6,1.7,-1);for(let r=0;r<4;r++)for(let i=0;i<8;i++)B(.2,.6,.4,[0xcc4a4a,0x4a7acc,0xe0b04a,0x3add8a][(i+r)%4],-5.7,.6+r*.8,-3.2+i*.62,{ns:true});
   const l=new THREE.PointLight(0xfff0d0,.9,24);l.position.set(0,3.4,0);root.add(l);
-  addNpc(o,-2.4,-.4,0,{pose:'study',age:21,male:false});addNpc(o,-.6,-1.6,0,{pose:'study',age:22,male:true});addNpc(o,1.2,-1.6,0,{pose:'study',age:21,male:false});addNpc(o,2.8,-.4,0,{pose:'study',age:23,male:true});addNpc(o,.8,1.4,Math.PI,{pose:'study',age:22,male:false});
+  addNpc(o,-2.4,-.4,0,{pose:'study',age:21,male:false});addNpc(o,-.6,-1.6,0,{pose:'study',age:22,male:true});addNpc(o,1.2,-1.6,0,{pose:'study',age:21,male:false});addNpc(o,2.8,-.4,0,{pose:'study',age:23,male:true});addNpc(o,1,1.9,Math.PI,{pose:'study',age:22,male:false});
 })();
 /* ---- 🧑‍💼 직업 박람회: 부스 · 현수막 · 줄 서는 지원자 · 접수대 · 증명사진 · 모의 면접 ---- */
 (function(){

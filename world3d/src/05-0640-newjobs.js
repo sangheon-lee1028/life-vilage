@@ -116,7 +116,7 @@
   })();
   /* ===== 🎩 마술 무대: 붉은 커튼 · 스포트라이트 · 객석 · 사라지는 상자 ===== */
   (function(){
-    const {root,B,o}=homeScene('magic_stage',20,14,7,0x2a1020,0x3a1428,0x1a0a14,'carpet',null,{stand:{x:0,y:0,z:-3.4,yaw:0},sit:{x:0,y:0,z:-3.4,yaw:0}},{pos:[0,3.6,11],look:[0,2.2,-4]},{hemi:.45,sun:.06},0x0a0408);
+    const {root,B,o}=homeScene('magic_stage',20,14,7,0x2a1020,0x3a1428,0x1a0a14,'carpet',null,{stand:{x:0,y:.57,z:-3.4,yaw:0},sit:{x:0,y:.57,z:-3.4,yaw:0}},{pos:[0,3.6,11],look:[0,2.2,-4]},{hemi:.45,sun:.06},0x0a0408);
     B(16,.5,6,0x4a2a1a,0,.25,-4);B(16.2,.1,6.2,0xc8a050,0,.52,-4,{ns:true});
     for(const s of[-1,1]){for(let i=0;i<5;i++)B(1.6,7,.5,0x8a1a2a,s*(7.4-i*.1)+0,3.5,-6.9+i*.25,{ns:true})}   // 커튼
     B(18,.8,.5,0x8a1a2a,0,6.6,-6.8,{ns:true});B(15,5,.2,0x2a0a14,0,3,-7.1);
@@ -130,7 +130,7 @@
     for(let r=0;r<4;r++)for(let i=0;i<9;i++){if(Math.abs(-8+i*2)<2.5)continue;B(.8,.5,.7,0x6a1a2a,-8+i*2,.25+r*.35,2+r*1.5,{ns:true})}
     const D=(c)=>({top:c,bottom:0x2a2a38,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null});
     for(let r=0;r<3;r++)for(let i=0;i<8;i++){if((i+r)%4===3||Math.abs(-7+i*2)<2.5)continue;addNpc(o,-7+i*2,2.4+r*1.5,Math.PI,{pose:i%3?'clap':'wave',y:.5+r*.3,age:18+((i*5+r*3)%30),male:(i+r)%2===0,outfit:D([0xe8a0b8,0x6a8aa8,0xc8b080,0x8a6aaa,0x3a4a6a][(i+r)%5])})}
-    addNpc(o,-3.2,-3.6,.4,{pose:'wave',age:25,male:false,outfit:{top:0xf0e0f0,bottom:0xf0e0f0,jacket:null,tie:null,skirt:true,ribbon:0xff6aa8,shoe:0xeee,cap:null}});   // 조수
+    addNpc(o,-3.2,-3.6,.4,{pose:'wave',y:.57,age:25,male:false,outfit:{top:0xf0e0f0,bottom:0xf0e0f0,jacket:null,tie:null,skirt:true,ribbon:0xff6aa8,shoe:0xeee,cap:null}});   // 조수
     o.tick=T=>{spots.forEach((l,i)=>{l.intensity=1+Math.abs(Math.sin(T*1.6+i*2))*.8;l.position.x=Math.sin(T*.5+i*2)*5});doves.forEach((g,i)=>{const a=T*.9+i*1.1;g.position.set(Math.cos(a)*5,4+Math.sin(a*1.3)*1.2,-3+Math.sin(a)*2);g.rotation.y=-a+Math.PI/2;g.rotation.z=Math.sin(T*9+i)*.4})};
   })();
   /* ===== 🃏 클로즈업 마술 바: 카드 테이블 · 칵테일 · 지켜보는 손님 ===== */

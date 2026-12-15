@@ -31,6 +31,7 @@
     const kill=canvasPlane(9,1.4,900,140,(c,w,h)=>{c.fillStyle='rgba(120,20,20,.85)';c.fillRect(0,0,w,h);c.fillStyle='#ffe27a';c.font="bold 70px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('적 전투기 격추 성공!',w/2,h/2+4)},root,-3,8.6,-8);kill.visible=false;
     const EP=(p)=>{const q=Math.min(p,5);return {x:22-q*3.2,y:5-q*.2+Math.sin(p*1.4)*.3,z:-30-q*.8}};
     const START={x:1.6,y:2.4,z:-3},HIT=EP(5);
+    box(.8,.12,.9,0x2a2f3a,0,3.14,-1.2,root);box(.8,.7,.12,0x2a2f3a,0,3.55,-0.7,root);   // 조종석(앉는 면 3.2)
     const o=regScene('jet_dogfight_kill',{root,cx,spots:{stand:{x:0,y:3,z:-.5,yaw:PI},sit:{x:0,y:0,h:3.2,z:-1.2,yaw:PI}},cam:{pos:[3,5.2,12.5],look:[.2,3.9,-14]},env:{hemi:1.15,sun:1.2},bg:0x2a6ad0});
     ticks.push((T)=>{
       env.rotation.z=Math.sin(T*.3)*.1;cl.forEach(m=>{m.position.z+=.6;if(m.position.z>9)m.position.z=-95});L.eng.scale.setScalar(.8+Math.abs(Math.sin(T*22))*.5);F.eng.scale.setScalar(.8+Math.abs(Math.sin(T*20))*.5);fw.position.y=4+Math.sin(T*1.1)*.25;
@@ -75,6 +76,7 @@
     const aa=[];for(let i=0;i<24;i++)aa.push(G(.14,1.4,.14,0xffe27a,0,0,0,root));
     const mfrom={x:0,y:2.4,z:-3};
     const hud=canvasPlane(7.6,.8,760,80,(c,w,h)=>{c.fillStyle='rgba(60,10,10,.8)';c.fillRect(0,0,w,h);c.fillStyle='#ffd27a';c.font="bold 36px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('적 기지 폭격 · 목표 파괴 진행 중',w/2,h/2+2)},root,-5,8.4,-6);
+    box(.8,.12,.9,0x2a2f3a,0,3.14,-1.2,root);box(.8,.7,.12,0x2a2f3a,0,3.55,-0.7,root);   // 조종석(앉는 면 3.2)
     const o=regScene('jet_base_strike',{root,cx,spots:{stand:{x:0,y:3,z:-.5,yaw:PI},sit:{x:0,y:0,h:3.2,z:-1.2,yaw:PI}},cam:{pos:[4,8.6,15],look:[-1,.2,-24]},env:{hemi:1.1,sun:1.1},bg:0xc8885a});
     ticks.push((T)=>{
       env.rotation.z=Math.sin(T*.35)*.08;L.eng.scale.setScalar(.8+Math.abs(Math.sin(T*22))*.5);F.eng.scale.setScalar(.8+Math.abs(Math.sin(T*20))*.5);F2.eng.scale.setScalar(.8+Math.abs(Math.sin(T*19))*.5);fw.position.y=3.6+Math.sin(T*1.1)*.25;fw2.position.y=3.6+Math.sin(T*1.3+1)*.25;
@@ -99,7 +101,8 @@
 
   /* ================= 🎖️ 5단계: 비행단장 취임 축하 (공군 기지) ================= */
   (function(){
-    const k=GK('jet_wing_cmd',48,28,16,0x8a8a86,0xa8d0f0,0x6a7a8a,'concrete',{pos:[20,10,24],look:[0,3.4,-7]},{hemi:.95,sun:1},0xa8d0f0,{x:0,y:.5,z:-1,yaw:0});const{B,M,zb}=k;k.ticks=[];
+    const k=GK('jet_wing_cmd',48,28,16,0x8a8a86,0xa8d0f0,0x6a7a8a,'concrete',{pos:[20,10,24],look:[0,3.4,-7]},{hemi:.95,sun:1},0xa8d0f0,{x:0,y:1.02,z:-1,yaw:0});const{B,M,zb}=k;k.ticks=[];
+    {const n0=k.npc;k.npc=(x,z,yaw,pose,male,age,outfit)=>{const q=n0(x,z,yaw,pose==='cheers'?'wave':pose,male,age,outfit);if(Math.abs(x)<6.8&&z>-3.4&&z<2.4)q.g.position.y=1.02;return q}}   // 단상 윗면 높이 1.02 에 사람을 세운다(앉는 자세는 서서 환호로)
     B(34,6,5,0x6a7a6a,0,3,-12.4);for(let i=0;i<7;i++)B(3.4,3.4,.2,0x2a2a30,-12+i*4,1.7,-9.8);B(34,.8,5.4,0x4a5a4a,0,6.4,-12.4);k.sign('제○○전투비행단',0,8,-9.8,13,1.2,'#fff','#2a3a5a',40);
     const park=[];for(let i=0;i<4;i++){const j=sharpJet(k.root,[0x7c848e,0x6c747e,0x7c848e,0x6c747e][i],-11+i*7.4,.7,-5.5);j.g.rotation.y=-PI/2;j.g.scale.setScalar(1.3);park.push(j)}
     B(14,.9,6,0x6a1a2a,0,.45,-.5);B(14.2,.14,6.2,0xd8b84a,0,.95,-.5,{ns:true});B(1.8,1.5,1,0x4a4a52,-4,1.65,-2.2);k.sign('비행단장 취임',-4,1.7,-1.68,1.4,.6,'#ffe27a','#2a3a5a',22);

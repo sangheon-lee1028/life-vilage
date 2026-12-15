@@ -149,5 +149,5 @@ const CASUAL=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:
     for(let k=0;k<6;k++)glow(.3,.3,.3,[0xffd23f,0xff4a4a,0xffffff][k%3],x-2.5+k,3.2,.6,root)}
   for(const x of[-14,14])lampIn(root,x,7);
   const o=regScene('pocha',{root,cx,big:true,spots:{sit:{x:-9.4,y:0,z:-1.1,yaw:Math.PI,h:.54},stand:{x:-4,y:0,z:3.4,yaw:Math.PI}},cam:{pos:[2,10,10],look:[-5,.8,-1]},env:{hemi:.4,sun:.18},bg:0x141a33});
-  for(const [x,z,m] of[[-6.6,-3,true],[-1.4,-1.3,false],[6.6,-2.4,true],[1.4,-1.3,true],[9.4,-1,false]])addNpc(o,x,z,Math.PI,{pose:'sit',male:m,age:Math.round(rand(21,30))});
+  for(const [x,z,m] of[[-6.6,-2.1,true],[-1.4,-.4,false],[6.6,-2.1,true],[1.4,-.4,true],[9.4,-.4,false]])addNpc(o,x,z,Math.PI,{pose:'sit',male:m,age:Math.round(rand(21,30))});
 })();

@@ -34,7 +34,7 @@
     /* 신도석 (기존 장면과 같은 자리) */
     const seats=[];for(let r=0;r<4;r++)for(let c=-3;c<=3;c++){if(c===0)continue;const x=c*1.9,z=-1+r*2.2;B(1.4,.16,.9,0x2a1a20,x,.5,z);seats.push({x,z:z+.1,r,c})}
     const me=seats.find(s=>s.r===2&&s.c===-1);k.o.seats=seats;k.o.me=me;
-    k.o.spots={sit:{x:me.x,y:.02,z:me.z,yaw:PI},stand:{x:me.x,y:0,z:me.z+1.8,yaw:PI},pulpit:{x:0,y:1,z:zb+2.2,yaw:0}};
+    k.o.spots={sit:{x:me.x,y:.02,z:me.z,yaw:PI},stand:{x:me.x,y:0,z:me.z+3.4,yaw:PI},pulpit:{x:0,y:1,z:zb+2.2,yaw:0}};
     const hands=[];for(const s of seats){if(s===me)continue;if((s.r+s.c+7)%5===0)continue;const p=addNpc(k.o,s.x,s.z,PI,{pose:(s.r+s.c)%3===0?'wave':'sit',y:.02,outfit:WHITE(),age:20+((s.r*17+s.c*7+40)%45),male:(s.r+s.c)%2===0});hands.push(p)}
     k.o.preacher=addNpc(k.o,0,zb+2.2,0,{pose:'preach',y:1,outfit:GKOUT(0xf2f2f2,0xf2f2f2,{jacket:0xd8b84a}),age:50});
     /* 통로의 검은 옷 감시자 + 헌금 바구니 돌리는 사람 */
@@ -97,7 +97,7 @@
     const cam=grp(k.root,0,0,2.4),cb=Bx(cam);cb(.1,1.6,.1,0x2a2a2a,0,.8,0);cb(.9,.6,1.2,0x14141a,0,1.8,0);cb(.4,.4,.4,0x2a2a32,0,1.8,-.7);glow(.12,.12,.04,0xff2a2a,.3,2.1,-.3,cam);
     /* 연출된 '기적': 휠체어에서 일어나는 연기자 */
     const wc=grp(k.root,-2.2,.6,-3.4),wb=Bx(wc);wb(.8,.1,.8,0x2a2a2a,0,.5,0);wb(.8,.8,.1,0x2a2a2a,0,.9,-.4);for(const s of[-1,1])wc.add((()=>{const m=new THREE.Mesh(new THREE.TorusGeometry(.4,.05,6,18),new THREE.MeshLambertMaterial({color:0x5a5a5a}));m.position.set(s*.45,.4,0);m.rotation.y=PI/2;return m})());
-    const actor=addNpc(k.o,-2.2,-3.2,0,{pose:'wave',age:55,male:true,outfit:CAS(0xd8d0c0,0x5a5a6a),y:.6});
+    const actor=addNpc(k.o,-2.2,-2.4,0,{pose:'wave',age:55,male:true,outfit:CAS(0xd8d0c0,0x5a5a6a),y:.6});
     /* 모니터: 댓글 폭주 + 후원금 */
     canvasPlane(3.4,2.2,340,220,(c,w,h)=>{c.fillStyle='#0a0a10';c.fillRect(0,0,w,h);c.font="16px 'Malgun Gothic',sans-serif";const L=['아멘!!!','할렐루야 ㅠㅠ','기적이다','아버지 감사합니다','💰 100,000원 후원','저도 고쳐 주세요','아멘','💰 500,000원 후원','눈물이 나요'];for(let i=0;i<9;i++){const t=L[(i+Math.floor(st.t*2))%L.length];c.fillStyle=t.includes('💰')?'#ffd84a':'#cfe4ff';c.fillText(t,10,22+i*22)}},k.root,6.4,2.4,zb+.2);const chat=CPS[CPS.length-1];
     canvasPlane(3,1,300,100,(c,w,h)=>{c.fillStyle='#1a0a04';c.fillRect(0,0,w,h);c.fillStyle='#ffd84a';c.font="bold 40px sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('₩ '+(48210000+Math.floor(st.t*137000)).toLocaleString(),w/2,h/2)},k.root,-6.4,2.8,zb+.2);const cnt=CPS[CPS.length-1];

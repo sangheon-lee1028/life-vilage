@@ -34,7 +34,7 @@
     for(let i=0;i<3;i++)k.flag(-8+i*2,-4.2,['#fff','#2a4a9a','#c83a3a'][i],['#c83a3a','#f4e8a8','#fff'][i],4);
     /* 사람들: 식탁에 앉아 건배 + 서서 환호, 가운데 새 기지 대장 */
     for(let i=0;i<6;i++){const x=-4+i*1.6;k.npc(x,-.9,0,'cheers',i%2===0,28+i*3,KNIT(PAL[i%8]));k.npc(x+.3,1.9,PI,'cheers',i%2===1,30+i*3,KNIT(PAL[(i+3)%8]))}
-    for(let i=0;i<4;i++)k.npc(-5.6+i*3.8,4.6,PI*(i%2?.9:1.1),i%2?'wave':'cheers',i%2===0,26+i*4,KNIT(PAL[(i+1)%8]));
+    for(let i=0;i<4;i++)k.npc(-5.6+i*3.8,i%2?4.6:4.2,PI*(i%2?.9:1.1),i%2?'wave':'cheers',i%2===0,26+i*4,KNIT(PAL[(i+1)%8]));
     k.npc(-2.4,-2.4,PI*.15,'wave',true,58,SUITF(0xe8403a));k.npc(2.2,-2.6,-PI*.2,'cheers',false,44,KNIT(0xe8608a));
     const plq=grp(k.root,-1.2,1.4,-1.4);const pq=Bx(plq);pq(1.2,.8,.1,0x8a6a3a,0,0,0);pq(1.0,.6,.04,0xf4e0a0,0,0,.06,{ns:true});
     const bl=[];for(let i=0;i<10;i++){const m=M(new THREE.SphereGeometry(.3,10,8),PAL[i%8],-6+i*1.3,4.4+(i%3)*.3,-3);B(.01,2.2,.01,0xcccccc,-6+i*1.3,3.2,-3,{ns:true});bl.push(m)}
