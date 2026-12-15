@@ -7,9 +7,7 @@ const SL_BLAND=['home','home_newly','village','home_goshiwon','home_share','home
 const SL_DETAIL_FIRST=['hangout'];
 const slSceneOf=a=>{try{const t=world3dTarget(a);return t?t.scene:'village'}catch(e){return 'village'}};
 (function(){
-  const _tk=hookIn('tick');
-  _tk.wrap=function(){
-    const r=_tk.apply(this,arguments);
+  tickStep('scene-pick',function(){
     try{
       if(S&&!S.over&&V&&V.act&&V.queue&&V.queue.length){
         const list=[V.act,...V.queue];
@@ -17,7 +15,7 @@ const slSceneOf=a=>{try{const t=world3dTarget(a);return t?t.scene:'village'}catc
         /* '친구와 놀기' 같은 행동은 늘 한 곳(보드게임 카페)이 먼저 나와 PC방·볼링·노래방·한강 같은 세부 장면이 가려졌다 */
         if(SL_DETAIL_FIRST.includes(V.act)&&list.length>1){
           const d=list.findIndex((x,i)=>i>0&&!SL_BLAND.includes(slSceneOf(x))&&!/^ev\d+_/.test(x));
-          if(d>0){const pick=list[d];V.act=pick;V.start=performance.now();V.until=V.start+SCENE_MS;V.queue=list.filter((x,i)=>i!==d);return r}
+          if(d>0){const pick=list[d];V.act=pick;V.start=performance.now();V.until=V.start+SCENE_MS;V.queue=list.filter((x,i)=>i!==d);return}
         }
         if(firstGood>0&&SL_BLAND.includes(slSceneOf(list[0]))){
           const pick=list[firstGood];
@@ -26,6 +24,5 @@ const slSceneOf=a=>{try{const t=world3dTarget(a);return t?t.scene:'village'}catc
         }
       }
     }catch(e){console.warn('scene-pick',e)}
-    return r;
-  };
+    });
 })();

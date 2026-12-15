@@ -4,25 +4,22 @@
  * 법조인은 한 줄 사다리: 수습 변호사(1) → 변호사(2) → 검사(3) → 판사(4) → 법원장(5). */
 const SL_LADDER=(t)=>{const lv=rtOf(t).lv;if(t==='변호사')return lv<=0?1:2;if(t==='검사')return 3;if(t==='판사')return lv>=3?5:4;return Math.min(5,lv+1)};
 (function(){
-  const _tk=hookIn('tick');
-  _tk.wrap=function(){
-    const r=_tk.apply(this,arguments);
+  tickStep('stage-scenes',function(){
     try{
-      if(!S||S.over||S.pending||S.stage!=='job'||!S.job||!V.act)return r;
-      const t=S.job.title,plan=SL_STAGE_PLAN[t],pool=SL_WORK[t];if(!plan||!pool)return r;
+      if(!S||S.over||S.pending||S.stage!=='job'||!S.job||!V.act)return;
+      const t=S.job.title,plan=SL_STAGE_PLAN[t],pool=SL_WORK[t];if(!plan||!pool)return;
       const sc=slSceneOf(V.act);
-      if(!(SL_BLAND.includes(sc)||pool.includes(sc)))return r;
+      if(!(SL_BLAND.includes(sc)||pool.includes(sc)))return;
       const st=SL_LADDER(t);
       const okAt=s=>pool.filter(x=>plan[x]&&plan[x].includes(s));
       let allowed=okAt(st);
       for(let d=1;d<5&&!allowed.length;d++)allowed=okAt(st-d).concat(okAt(st+d));
-      if(!allowed.length||allowed.includes(sc))return r;
+      if(!allowed.length||allowed.includes(sc))return;
       const scenes=W3D.scenes?W3D.scenes():null;
-      const ok=allowed.filter(x=>!scenes||scenes[x]);const cand=ok.filter(x=>x!==S.slLastWork),arr=cand.length?cand:ok;if(!arr.length)return r;
+      const ok=allowed.filter(x=>!scenes||scenes[x]);const cand=ok.filter(x=>x!==S.slLastWork),arr=cand.length?cand:ok;if(!arr.length)return;
       const pick=arr[Math.floor(Math.random()*arr.length)];S.slLastWork=pick;
       const key='wk:'+pick;if(!W3_MAP[key])W3_MAP[key]={scene:pick,pose:(typeof slPoseOf==='function'?slPoseOf(pick):'idle')};if(/^moon_/.test(pick))W3_MOOD[key]='space';
       V.act=key;V.start=performance.now();V.until=V.start+SCENE_MS;
     }catch(e){console.warn('stage-scenes',e)}
-    return r;
-  };
+    });
 })();

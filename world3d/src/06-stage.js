@@ -97,6 +97,23 @@ function sitY(p){return SEAT_Y-P_HIP*p.g.scale.x}
 /* ---- 장면 놓기 ---- */
 function curHome(){return WORLD.home[S.wealth]}
 function sceneObj(){return S.scene==='home'?curHome():SCENES[S.scene]||null}
+/* 하늘: 계절마다 [꼭대기, 중간, 지평선, 안개색]. 카메라를 따라다니는 둥근 지붕에 칠한다.
+ * 배경색이 안개색 그대로일 때만 보여서, 밤·우주·표지처럼 배경을 바꾼 장면에서는 저절로 사라진다. */
+const DUSK=[[0x6f9fd8,0xb4cdee,0xf7ddd0,0xdcd6e0],[0x4f94dc,0x9cc6f2,0xe8e4e4,0xc8d8ea],[0x6a80bc,0xd2a6b4,0xffcf9e,0xe4c0a8],[0x8496c0,0xc0cce4,0xece6ec,0xd4d8e6]];
+const skyGeo=new THREE.SphereGeometry(150,24,24);skyGeo.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(skyGeo.attributes.position.count*3),3));
+const skyDome=new THREE.Mesh(skyGeo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,depthTest:false,depthWrite:false,fog:false}));
+skyDome.renderOrder=-1000;skyDome.frustumCulled=false;scene.add(skyDome);
+let skyKey=-1;
+function paintSky(d){
+  if(skyKey===d[3])return;skyKey=d[3];
+  const p=skyGeo.attributes.position,col=skyGeo.attributes.color,a=new THREE.Color(),top=new THREE.Color(d[0]),mid=new THREE.Color(d[1]),low=new THREE.Color(d[2]);
+  for(let i=0;i<p.count;i++){const y=p.getY(i)/150;
+    if(y<.02)a.set(d[3]);else if(y<.16)a.copy(low).lerp(mid,(y-.02)/.14);else a.copy(mid).lerp(top,Math.min(1,(y-.16)/.3));
+    col.setXYZ(i,a.r,a.g,a.b)}
+  col.needsUpdate=true;
+}
+skyDome.onBeforeRender=function(r,s,cam){this.matrixWorld.setPosition(cam.position);
+  const bg=s.background;this.material.colorWrite=!!(bg&&bg.isColor&&bg.getHex()===skyKey)};
 function showScene(){
   village.visible=S.scene==='village'&&!S.city;city.visible=S.scene==='village'&&!!S.city;if(S.city)setCityLevel(S.city);if(typeof emgGroup!=='undefined')emgGroup.visible=S.scene==='village';showHouse(S.wealth);
   for(const t in WORLD.home)WORLD.home[t].root.visible=(S.scene==='home'&&t===S.wealth);
@@ -111,8 +128,12 @@ function showScene(){
   else{const bg=S.scene==='home'?(S.wealth==='poor'?0xb9b4a6:S.wealth==='rich'?0xe9e0f0:0xdfe6f2):o.bg;
     scene.background.setHex(bg);scene.fog.color.setHex(bg);scene.fog.near=60;scene.fog.far=300;hemi.intensity=o.env.hemi;hemi.color.setHex(S.scene==='pcbang'?0x8a7aff:0xffffff);sun.intensity=o.env.sun;
     if(o.big)sunFocus(o.cx,0,38,40);else sunFocus(o.cx,0,15,17)}
+  /* 바깥 장면: 노을빛 하늘 · 따뜻한 해 · 보랏빛 그늘 */
+  sun.color.setHex(0xfff1dc);hemi.groundColor.setHex(0x8fbf6a);
+  if(!o||o.bg==null){const d=DUSK[S.season];scene.background.setHex(d[3]);scene.fog.color.setHex(d[3]);scene.fog.near=48;scene.fog.far=165;paintSky(d);
+    hemi.color.setHex(0xdccaff);hemi.groundColor.setHex(0x8a6248);hemi.intensity*=.8;sun.color.setHex(0xffd2a8);sun.intensity*=1.12}
+  else{if(S.scene!=='pcbang')hemi.color.setHex(0xfff4ea);hemi.groundColor.setHex(0x9a7a68);hemi.intensity=Math.max(hemi.intensity*.9,.52);sun.color.setHex(0xffeedb);sun.intensity*=1.04}
   /* 분위기: 한밤(night)이나 어둡게(dim). 슬프거나 위험한 장면에서 쓴다 */
-  sun.color.setHex(0xfff1dc);
   const dimLights=f=>{const roots=[...Object.values(SCENES).map(o=>o.root),...Object.values(WORLD.home).map(h=>h.root)];for(const r of roots)for(const l of r.children)if(l.isPointLight){if(l._i0===undefined)l._i0=l.intensity;l.intensity=l._i0*f}};
   dimLights(S.mood==='night'?.3:S.mood==='dim'?.5:S.mood==='space'?.55:1);
   if(S.mood==='night'){scene.background.setHex(0x121a33);scene.fog.color.setHex(0x121a33);hemi.intensity*=.42;hemi.color.setHex(0x7a88ff);sun.intensity*=.28;sun.color.setHex(0x9aa8ff)}
@@ -229,7 +250,7 @@ function aimCamera(snap){
 const PLACE_N=new Proxy({village:'마을',home:'집',school:'학교',pcbang:'PC방',office:'회사',campus:'대학교',barracks:'생활관',armyfield:'연병장',sport_gym:'헬스장',sport_soccer:'축구장',sport_baseball:'야구장',sport_basketball:'농구장',sport_swim:'수영장',sport_run:'강변 트랙',travel_kr:'한옥마을',travel_jp:'일본',travel_cn:'중국',travel_eu:'유럽',travel_eg:'이집트',travel_us:'미국',travel_ru:'러시아',travel_br:'브라질',travel_au:'호주'},{get:(t,k)=>t[k]||k});
 function caption(){if(hooks.onChange)hooks.onChange(S)}
 function refresh(snap){
-  showScene();applySeason();{const o=S.scene==='village'?null:sceneObj();if(o&&!o.follow)tidyScene(o.vx?o.base:o);tidyKit(o);place();meSeat(o)}applyExpr();aimCamera(snap);caption();
+  showScene();applySeason();{const o=S.scene==='village'?null:sceneObj();if(o&&!o.follow)tidyScene(o.vx?o.base:o);tidyKit(o);if(o){dressScene(o.root,o);if(o.vx&&o.base)dressScene(o.base.root,o.base)}else if(S.scene==='village')dressScene(S.city?city:village);place();meSeat(o)}applyExpr();aimCamera(snap);caption();
 }
 
 

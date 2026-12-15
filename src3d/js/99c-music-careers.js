@@ -138,23 +138,20 @@ for(const k of Object.keys(MU_CON)){
 DEX.push({id:'sl_mu_top',cat:'직업',ico:'🌍',name:'세계가 아는 음악인',rar:5,hint:'가수·래퍼·아이돌로 위상 최고 단계에 오르기',desc:'나라가 달라도 후렴을 따라 부르는 사람들이 있었다.',test:()=>!!(S&&(S.muFame||0)>=88)});
 DEX.push({id:'sl_mu_var',cat:'직업',ico:'📺',name:'예능에 나간 날',rar:2,hint:'가수·래퍼·아이돌로 예능에 출연하기',desc:'카메라 불이 켜지자 웃음이 먼저 나왔다.',test:()=>!!(S&&S.muVarN2)});
 (function(){
-  const _tk=hookIn('tick');
-  _tk.wrap=function(){
-    const r=_tk.apply(this,arguments);
+  tickStep('music-careers',function(){
     try{
-      if(!S||S.over||S.stage!=='job'||!S.job||!MU_CON[S.job.title])return r;
+      if(!S||S.over||S.stage!=='job'||!S.job||!MU_CON[S.job.title])return;
       const k=S.job.title;
       if(S.muJob&&S.muJob!==k){S.muJob=k;S.muFame=0;S.muN=0;S.muLast=null;S.muBeef=0}
       if(!S.pending&&(S.muShoot>0||S.muPrem)&&V.act){
         const sc=S.muShoot>0?S.muScene:S.muPrem;const scenes=W3D.scenes?W3D.scenes():null;
         if(!scenes||scenes[sc]){const key='wk:'+sc;if(!W3_MAP[key])W3_MAP[key]={scene:sc,pose:'sing'};V.act=key;V.start=performance.now();V.until=V.start+SCENE_MS}
-        if(S.muShoot>0)S.muShoot--;else S.muPrem=null;return r}
-      if(S.pending)return r;
-      if(S.muCool>0){S.muCool--;return r}
-      if((S.muN||0)<14&&Math.random()<.3){S.pending=MU_CY[k];S.muCool=3;return r}
-      if((S.muVarN||0)<4&&Math.random()<.1){S.pending=MU_VAR[k].id;S.muVarN=(S.muVarN||0)+1;S.muCool=2;return r}
-      if((S.muStgN||0)<4&&(S.muFame||0)>=8&&Math.random()<.1){S.pending=MU_STG[k].id;S.muStgN=(S.muStgN||0)+1;S.muCool=2;return r}
+        if(S.muShoot>0)S.muShoot--;else S.muPrem=null;return}
+      if(S.pending)return;
+      if(S.muCool>0){S.muCool--;return}
+      if((S.muN||0)<14&&Math.random()<.3){S.pending=MU_CY[k];S.muCool=3;return}
+      if((S.muVarN||0)<4&&Math.random()<.1){S.pending=MU_VAR[k].id;S.muVarN=(S.muVarN||0)+1;S.muCool=2;return}
+      if((S.muStgN||0)<4&&(S.muFame||0)>=8&&Math.random()<.1){S.pending=MU_STG[k].id;S.muStgN=(S.muStgN||0)+1;S.muCool=2;return}
     }catch(e){console.warn('music-careers',e)}
-    return r;
-  };
+    });
 })();

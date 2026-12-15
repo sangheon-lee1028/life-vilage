@@ -5,18 +5,16 @@ END_YEAR=2030;AGE_CAP=30;LIFE_YEARS=17;MIDDLE_LEN=16;UNIV_LEN=12;ARMY_YEAR=2021;
 /* 첫 해(13세)는 초등학교 6학년 */
 (function(){const _l0=label0;label0=function(){if(S&&S.stage==='middle'&&S.year===2013)return '초등학교 6학년';return _l0.apply(this,arguments)}})();
 (function(){
-  const _nl=hookIn('newLife');_nl.wrap=function(){
-    _nl.apply(this,arguments);
+  hookPost('newLife','timeline',function(){
     try{
       S.hist[0]=S.hist[0].replace('중학교 입학','초등학교 6학년');
       if(S.speech)S.speech=S.speech.replace('(교복이 크다…)','(곧 중학생이 된다…)').replace(/어디선가[^.]*.?/,'');
       save();render();
     }catch(e){}
-  };
-  const _cs=hookIn('clubStep');_cs.wrap=function(a,L){
-    _cs.apply(this,arguments);
+  });
+  hookPost('clubStep','timeline-2',function(a,L){
     try{if(S.stage==='middle'&&S.year===2014&&!S.mid14){S.mid14=1;S.hist.push('2014 중학교 입학');L('🏫 교복을 입고 중학교에 입학했다. 새 교실, 새 친구들. 14살의 시작이다.','big')}}catch(e){}
-  };
+  });
 })();
 /* 군복무는 모두 1년(4계절). 선택창과 결과 글에 남은 옛 기간 안내도 1년으로 바꾼다 */
 const armyText=t=>String(t).replace(/조금 더 길지만 |복무가 길어지지만 /g,'').replace('환경은 좋지만 조금 더 길다','환경이 좋은 편이다').replace(/복무가 길어지지만/g,'').replace(/\d+계절( 복무)?/g,'1년$1');

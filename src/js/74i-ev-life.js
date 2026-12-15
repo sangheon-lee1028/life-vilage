@@ -2,7 +2,7 @@
  * 예전에는 생활 사건 16개가 평범한 장소 10곳을 같이 썼다(월세·층간소음·헤어진 사람·룸메이트·중고거래 5개가 모두 같은 '집').
  * 이제 사건처럼 장소 위에 그 이야기만의 소품·팻말·분위기를 얹고, 선택지마다 결과 장면이 따로 나온다(이벤트마다 4장면).
  * 형식은 74-evcore.js 의 EVS: '기본장면|분위기|소품+소품|팻말|포즈|옷'. 직업 대신 null 을 쓰면 이벤트 id 로 바로 잇는다. */
-EVS(null,'lt_elder','apt_corridor||heart|이웃 할머니');            // 👵 이웃 할머니의 짐: 전용 아파트 복도(world3d 05-0830-rooms5-apt.js). 박스 더미·손수레·할머니가 장면에 있다
+EVS(null,'lt_elder','apt_carry||heart|이웃 할머니');            // 👵 이웃 할머니의 짐: 전용 아파트 복도(world3d 05-0830-rooms5-apt.js). 박스 더미·손수레·할머니가 장면에 있다
 EVS(null,'lt_rent','home_oneroom|dim|docs+phone+money|월세 인상');   // 🏠 월세 인상 통보
 EVS(null,'lt_neighbor','home_jeonse|night|alarm+moon+chatbub|층간소음'); // 🏢 층간소음: 한밤중 쿵쿵
 EVS(null,'lt_dream','rooftop||sunrise+star+books|꿈 vs 현실');      // ✨ 꿈 vs 현실: 옥상의 새벽
@@ -23,5 +23,5 @@ const LRESULT={
   lt_elder:['lt_elder_carry','lt_elder_elev','lt_elder_staff']   // 💪 박스를 들어 집 앞까지 · 🛗 엘리베이터 문을 잡아 드린다 · 📞 관리사무소에 연락한다
 };
 W3_MAP.lt_elder_carry={scene:'apt_carry',pose:'carry'};   // 주인공이 박스를 안고 1201호 앞, 할머니가 문 앞에서 반긴다
-W3_MAP.lt_elder_elev={scene:'apt_elev',pose:'idle'};      // 열린 엘리베이터 안에 할머니와 손수레, 주인공은 버튼 옆
-W3_MAP.lt_elder_staff={scene:'apt_staff',pose:'idle'};    // 관리 직원이 손수레를 밀고, 주인공은 한 걸음 뒤에서
+W3_MAP.lt_elder_elev={scene:'apt_carry',pose:'idle'};      // 열린 엘리베이터 안에 할머니와 손수레, 주인공은 버튼 옆
+W3_MAP.lt_elder_staff={scene:'apt_carry',pose:'idle'};    // 관리 직원이 손수레를 밀고, 주인공은 한 걸음 뒤에서

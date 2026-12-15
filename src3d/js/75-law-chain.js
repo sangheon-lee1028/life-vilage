@@ -7,13 +7,11 @@ ROUTES['판사'].stages=['판사','판사','판사','법원장','법원장'];
 ROUTES['판사'].need[3]={spec:80,m:10};   /* 부장 단계 뒤 '법원장'이 사다리의 끝 */
 const SL_LAW_CHAIN={'변호사':['검사',0,'🏛️','변호사로서 인정받아 검찰로 자리를 옮겼다. 이제 법정 반대편, 수사와 기소의 자리에 선다.',2],'검사':['판사',0,'🔨','검사로서의 경력을 인정받아 법관으로 임용됐다. 이제 법대 위에서 판결문을 쓰는 자리에 선다.',1]};
 (function(){
-  const _tk=hookIn('tick');
-  _tk.wrap=function(){
-    const r=_tk.apply(this,arguments);
+  tickStep('law-chain',function(){
     try{
-      if(!S||S.over||S.stage!=='job'||!S.job||S.pending)return r;
+      if(!S||S.over||S.stage!=='job'||!S.job||S.pending)return;
       const t=S.job.title,c=SL_LAW_CHAIN[t];
-      if(!c||S['slChain_'+t]||rtOf(t).lv<c[4])return r;
+      if(!c||S['slChain_'+t]||rtOf(t).lv<c[4])return;
       S['slChain_'+t]=1;
       const nt=c[0];
       S.job.title=nt;S.title=nt;S.job.pay=Math.max(S.job.pay||0,nt==='판사'?1250:1300);
@@ -22,6 +20,5 @@ const SL_LAW_CHAIN={'변호사':['검사',0,'🏛️','변호사로서 인정받
       addLog(`${c[2]} ${c[3]}`,'big');applyFx({happy:6,mental:2});
       try{lifePic(c[2],`${t}에서 ${nt}으로`,4,[])}catch(e){}
     }catch(e){console.warn('law-chain',e)}
-    return r;
-  };
+    });
 })();

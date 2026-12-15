@@ -43,7 +43,7 @@ function buildSchool(cx){
   }
   const me=seats.find(s=>s.r===1&&s.c===1);
   const lights=[];const l=new THREE.PointLight(0xfff4e0,.7,34);l.position.set(0,5,1);root.add(l);lights.push(l);
-  const o={root,seats,spots:{sit:{x:me.x,y:0,z:me.z,yaw:Math.PI},stand:{x:0,y:0,z:4.2,yaw:Math.PI+.4}},cam:{pos:[13.5,8.6,10],look:[0,1.6,-.4]},env:{hemi:.78,sun:.55},lights,cx,me};
+  const o={root,seats,spots:{sit:{x:me.x,y:0,z:me.z,yaw:Math.PI},stand:{x:2.1,y:0,z:3.1,yaw:Math.PI+.4}},cam:{pos:[13.5,8.6,10],look:[0,1.6,-.4]},env:{hemi:.78,sun:.55},lights,cx,me};
   // 선생님: 칠판 앞에서 설명한다 (학생들을 마주 본다)
   o.teacher=addNpc(Object.assign(o,{cx}),-2.2,-4.6,0,{pose:'preach',age:26,male:false,outfit:{top:0xf4efe4,jacket:0x6a5a7a,bottom:0x3a3a46,skirt:true,tie:null,ribbon:null,shoe:0x2a2a2a}});
   o.teacher.g.scale.setScalar(1.02);

@@ -11,16 +11,10 @@ const NJ5=[
     EXTRA_PICON[title]=ico;EXTRA_PLINE[title]=line;JOB_PLACE_EXTRA[title]=place;
     const p={id,label,kind,title,seasons,need,diff,pay,bonus,hp,desc};
     (window.COMMON_PATHS=window.COMMON_PATHS||[]).push(p);
-    APPLY.career[id]=()=>applyPath(p);
     DEX.push({id:'job:'+title,cat:'직업',ico,name:title,rar,hint:desc.split(' · ')[0].replace(/^합격하면 /,'')+'를 걷는 길',desc:line+'.',test:()=>S.job&&S.job.title===title});
     EVENTS.push(ES('job_'+id,2.2,s=>s.stage==='job'&&s.job&&s.job.title===title,()=>ev[0],ev[1]));
     JXACT[title]='job_'+id;JOB_PLACE[title]=place;
   }
-  const o0=hookProp(CH.career,'opts');
-  o0.wrap=function(s){
-    const arr=o0(s),have=new Set(arr.map(x=>x.id)),gi=arr.findIndex(x=>x.id==='general');
-    const add=NJ5.map(j=>window.COMMON_PATHS.find(p=>p.id===j[1])).filter(p=>p&&!have.has(p.id)).map(p=>({id:p.id,label:p.label,desc:p.desc,lock:()=>lockPath(s,p)}));
-    if(add.length){if(gi>=0)arr.splice(gi,0,...add);else arr.push(...add)}return arr};
 })();
 ROUTES['전투기 조종사']={ico:'🛩️',stages:['조종 후보생','초급 전투 조종사','편대 리더','전술 교관','비행단장(에이스)'],bonus:[0,50,130,300,600],branchLv:1,branchId:'rt_jet_field',need:[{spec:62,m:6,health:75},{spec:70,m:8,health:75},{spec:78,m:10,health:74},{spec:86,m:14,health:72}]};
 ROUTES['운동선수']={ico:'🏅',stages:['유망주 선수','프로·실업 선수','국가대표','세계선수권 챔피언','올림픽 금메달리스트'],bonus:[0,45,130,320,650],branchLv:1,branchId:'rt_ath_sport',need:[{spec:20,m:5,health:76},{spec:28,m:7,health:78},{spec:36,m:9,health:80},{spec:44,m:12,health:78}]};

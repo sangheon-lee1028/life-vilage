@@ -2,7 +2,7 @@
  * 도시(S.city>0)가 아닐 때 village 그룹에 함께 보인다. */
 const VP={clouds:[],blades:null,smoke:[],birds:[],cows:[],hens:[]};
 (function(){
-  const V2=(w,h,d,c,x,y,z,p,o)=>box(w,h,d,c,x,y,z,p||village,o);
+  const V2=(w,h,d,c,x,y,z,p,o)=>cbox(w,h,d,c,x,y,z,p||village,o);
   /* 논 · 밭 */
   const field=(x,z,w,d,col,rows)=>{V2(w+.6,.12,d+.6,0xa8884a,x,.06,z,null,{ns:true});V2(w,.14,d,0x7ac8e0,x,.1,z,null,{ns:true});
     for(let i=0;i<rows;i++)for(let k=0;k<Math.floor(w/1.1);k++)V2(.12,.45,.12,col,x-w/2+.6+k*1.1,.34,z-d/2+.7+i*(d-1.4)/Math.max(1,rows-1),null,{ns:true})};

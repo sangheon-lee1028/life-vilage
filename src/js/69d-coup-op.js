@@ -73,13 +73,11 @@ APPLY.rt_coupx_3={
  wait:()=>{const ok=Math.random()<.45;return coupFinish(ok?2:-1,'대기',ok?'관저를 겹겹이 둘러싸고 기다렸다. 해가 뜰 무렵 관저의 불이 하나둘 꺼졌다.':'기다리는 사이 외국 정부들의 규탄 성명이 쏟아졌고, 아군 사이에 동요가 번졌다.')}};
 
 /* ---------- 진행: 최고 지휘관 몇 달 뒤 꼭 한 번 ---------- */
-const _rsCoup=hookIn('routeStep');
-_rsCoup.wrap=function(a,L){
-  _rsCoup(a,L);
+hookPost('routeStep','coup-op',function(a,L){
   if(S.over||S.dead||S.pending||S.coupTried||S.coupOp||S.stage!=='job'||!S.job)return;
   const t=S.job.title;if(t!=='장교'&&t!=='특수부대')return;const r=rtOf(t);
   if(r.lv>=4&&(r.m||0)>=4){S.pending='rt_coupx_decide';L(t==='장교'?'🌑 장관 집무실의 문이 조용히 닫혔다.':'🌑 사령관실에 지휘관들이 모였다.','big')}
-};
+});
 DEX.push(
  {id:'rt_coupx_pres',cat:'어두운 길',ico:'👑',name:'하룻밤의 대통령',rar:5,hint:'최고 지휘관이 되어 쿠데타를 끝까지 성공시키기 (불법이에요)',desc:'전차와 무전기로 대통령 집무실에 앉았다. 그 의자는 생각보다 차가웠다.',test:()=>!!S.coupPres},
  {id:'rt_coupx_fail',cat:'어두운 길',ico:'⛓️',name:'새벽에 끝난 혁명',rar:4,hint:'최고 지휘관이 되어 쿠데타를 일으켰다가 실패하기',desc:'해가 뜨자 모든 것이 끝났다.',test:()=>(S.hist||[]).some(h=>/쿠데타가 실패해 내란죄/.test(h))}

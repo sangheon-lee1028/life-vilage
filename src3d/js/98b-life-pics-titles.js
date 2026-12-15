@@ -19,7 +19,7 @@
     if(S.gang&&S.gang.tier>=6)once('power','🚩','지역의 왕이 되었다',5);
     if(S.job&&TOP[S.job.title]&&typeof rtOf==='function'&&rtOf(S.job.title).lv>=4)once('worldstage','🏅',S.job.title+' 세계 무대의 정상에 섰다',5);
   }
-  const _r=hookIn('render');_r.wrap=function(){const v=_r.apply(this,arguments);try{check()}catch(e){}return v};
+  hookPost('render','life-pics-titles',function(){try{check()}catch(e){}});
   /* 동아리: 동아리 이야기에서 성공했을 때 */
   for(const c of CLUBS){const A=APPLY['cb_'+c.id];if(!A)continue;
     for(const o in A){const f=A[o];A[o]=function(){const r=f.apply(this,arguments);try{if(S._lw)once('club_'+c.id,c.ico,c.n+'에서 빛난 순간',3)}catch(e){}return r}}}

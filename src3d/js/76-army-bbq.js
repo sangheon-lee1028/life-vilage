@@ -16,20 +16,17 @@ APPLY.sl_bbq={
 };
 DEX.push({id:'sl_bbq',cat:'군',ico:'🍖',name:'부대 고기 파티',rar:2,hint:'부대원들과 막사 앞에서 고기 굽기',desc:'연기 속에서 웃음소리가 오가던 날, 훈련보다 오래 기억에 남았다.',test:()=>!!(S&&S.slBbq)});
 (function(){
-  const _tk=hookIn('tick');
-  _tk.wrap=function(){
-    const r=_tk.apply(this,arguments);
+  tickStep('army-bbq',function(){
     try{
-      if(!S||S.over||S.pending)return r;
+      if(!S||S.over||S.pending)return;
       const staff=S.stage==='job'&&S.job&&['부사관','장교','특수부대','전투기 조종사'].includes(S.job.title);
-      if(S.stage!=='army'&&!staff)return r;
-      if(S.slBbqCool>0){S.slBbqCool--;return r}
+      if(S.stage!=='army'&&!staff)return;
+      if(S.slBbqCool>0){S.slBbqCool--;return}
       const max=S.stage==='army'?1:3;
-      if((S.slBbqN||0)>=(S.stage==='army'?1:3)&&S.stage!=='army')return r;
-      if(S.stage==='army'){if(S.slBbqArmy)return r}
+      if((S.slBbqN||0)>=(S.stage==='army'?1:3)&&S.stage!=='army')return;
+      if(S.stage==='army'){if(S.slBbqArmy)return}
       const p=S.stage==='army'?.22:.12;
       if(Math.random()<p){S.pending='sl_bbq';S.slBbqCool=S.stage==='army'?99:14;if(S.stage==='army')S.slBbqArmy=1;else S.slBbqN=(S.slBbqN||0)+1}
     }catch(e){console.warn('army-bbq',e)}
-    return r;
-  };
+    });
 })();

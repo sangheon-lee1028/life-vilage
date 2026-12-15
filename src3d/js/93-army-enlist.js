@@ -26,8 +26,7 @@ APPLY.sl_army=new Proxy({},{get:(t,k)=>()=>{
 }});
 /* 고등학교를 마치면 입대하고, 전역 뒤에는 대학으로 이어진다 */
 (function(){
-  const _ad=hookIn('advance');
-  _ad.wrap=function(L){
+  hookAround('advance','army-enlist',_ad=>function(L){
     const wasStage=S.stage;
     _ad.apply(this,arguments);
     try{
@@ -40,7 +39,7 @@ APPLY.sl_army=new Proxy({},{get:(t,k)=>()=>{
         if(S.stage==='high'||S.stage==='gap'){S.stage='high';S.stageT=0;S.pending='after'}
       }
     }catch(e){console.warn('sl-faith/army',e)}
-  };
+  });
 })();
 /* 🦅 특수부대 단계를 1년(12달) 복무에 맞춘다. 원래 일정(40-special-forces.js)은 22달짜리라
  * 마을에서는 생존 훈련·작전 브리핑·야간 침투·교전·훈장이 한 번도 오지 않았다. 순서와 내용은 그대로, 달만 앞당긴다. */

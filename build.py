@@ -348,9 +348,9 @@ def assemble(title, css_files, body_file, js_dirs, outs):
                 for p in sorted(m['files'], key=lambda p: order.get(os.path.normcase(os.path.join(ROOT, p.split('::')[0])), 9999)):
                     pos = fpos.get(os.path.normcase(os.path.join(ROOT, p.split('::')[0])), 0)
                     if '::' in p:
-                        parts.append('/* ===== %s ===== */\n__FILEPOS=%d;\n%s\n' % (p, pos, picks[p.split('::')[0]]['mods'].get(mid, '')))
+                        parts.append('/* ===== %s ===== */\n__FILEPOS=%d;__FILENAME=%s;\n%s\n' % (p, pos, json.dumps(os.path.basename(p.split('::')[0])), picks[p.split('::')[0]]['mods'].get(mid, '')))
                     else:
-                        parts.append('/* ===== %s ===== */\n__FILEPOS=%d;\n%s\n' % (p, pos, rd(p)))
+                        parts.append('/* ===== %s ===== */\n__FILEPOS=%d;__FILENAME=%s;\n%s\n' % (p, pos, json.dumps(os.path.basename(p)), rd(p)))
                 code = ''.join(parts)
                 ver = hashlib.md5(code.encode('utf-8')).hexdigest()[:8]
                 with open(os.path.join(out_dir, mid + '.js'), 'w', encoding='utf-8', newline='\n') as f:
@@ -362,7 +362,7 @@ def assemble(title, css_files, body_file, js_dirs, outs):
             route_head = 'const __ROUTE_MODS=%s;\n' % json.dumps(meta, ensure_ascii=False)
             core_of = {os.path.normcase(os.path.join(ROOT, k)): v['core'] for k, v in picks.items()}
     src_of = lambda f: core_of.get(os.path.normcase(f)) if os.path.normcase(f) in core_of else open(f, encoding='utf-8').read()
-    js = ("window.__PT=[['start',performance.now()]];\n" if PROF else '') + 'var __FILEPOS=0;\n' + route_head + ''.join(mark(os.path.basename(f)) + '__FILEPOS=%d;\n' % fpos[os.path.normcase(f)] + src_of(f) for f in files) + w3d_js(title == '인생 마을') + mark('end')
+    js = ("window.__PT=[['start',performance.now()]];\n" if PROF else '') + 'var __FILEPOS=0,__FILENAME="";\n' + route_head + ''.join(mark(os.path.basename(f)) + '__FILEPOS=%d;__FILENAME=%s;\n' % (fpos[os.path.normcase(f)], json.dumps(os.path.basename(f))) + src_of(f) for f in files) + w3d_js(title == '인생 마을') + mark('end')
     # 게임 표지: 표지/ 의 그림 이름만 넣는다. 첫 화면은 그 가운데 하나를 3D 로 움직여 보여 준다(src/js/71-opening.js).
     # 그림 자체(3.3MB)는 페이지에 넣지 않는다 — 표지/*.jpg 는 눈으로 확인하는 용도로만 남긴다.
     if title == '인생 마을':
@@ -435,3 +435,12 @@ if __name__ == '__main__':
             print(f'[인생 마을] 새 지도로 다시 빌드 → village.html {a:,}자, publish-village.html {b:,}자')
         else:
             print('[장면 지도] 자동으로 못 만들었어요. 바뀐 파일의 장면은 늘 미리 만들어지니 게임은 그대로 돌아가요 (조금 느릴 수 있음).')
+    # 빠른 자동 점검(tools/check.py --quick): 빌드가 끝나면 화면 없는 Chrome 으로 1~2분 돌려 오류·말이 안 되는 상황을 찾는다.
+    # 문제가 있으면 종료 번호 1. 건너뛰려면: NO_VERIFY=1 python build.py   (전체 점검은 그대로 사용자가 시킬 때만)
+    if os.environ.get('NO_VERIFY') != '1':
+        import subprocess
+        print('[빠른 점검] 시작…', flush=True)
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'check.py'), '--quick', '--no-build'], cwd=ROOT, env=dict(os.environ, PYTHONUTF8='1'))
+        if r.returncode:
+            print('[빠른 점검] ✗ 문제가 있어요. 위 목록을 보고 고친 뒤 다시 빌드하세요. (빌드 파일은 만들어져 있어요)')
+            sys.exit(1)

@@ -30,6 +30,8 @@ const gradOpts=(lbl)=>[
  ['alone','🚶 조용히 교정을 한 바퀴 돈다','혼자 시간을 갖고 싶어요','gradalone',{mental:2,happy:2},'🚶 사람들이 빠진 교정을 한 바퀴 걸었다. 교문 앞에서 한 번 돌아서서 건물을 올려다봤다. (멘탈 +2, 행복 +2)']];
 CALS('cl_gradMid','🎓 중학교 졸업식','졸업장을 받아 든 날. 오늘을 어떻게 보낼까?',gradOpts('중학교'));
 CALS('cl_gradHigh','🎓 고등학교 졸업식','고등학교 마지막 날. 오늘을 어떻게 보낼까?',gradOpts('고등학교'));
+/* 대학교 졸업식: 마을 판에서 4학년을 마칠 때 한 번(10-events.js) */
+CALS('sl_gradUniv','🎓 대학교 졸업식','학사모를 쓰는 날. 오늘을 어떻게 보낼까?',gradOpts('대학교').map(o=>o[0]==='friends'?['friends','🎉 동기들과 뒤풀이한다','학사모를 던지며 사진을',o[3],o[4],'🎉 동기들과 학사모를 하늘로 던지고 밤늦게까지 지난 이야기를 나눴다. (행복 +6, 인맥 +4)']:o));
 /* ---- 🌕 추석 (매년 9월) ---- */
 CH.cl_chuseok={title:'🌕 추석',text:s=>hd(s,'parentLoss')?'올해도 추석이 돌아왔다. 한 자리가 비어 있는 상 위로 보름달이 떴다. 어떻게 보낼까?':'오랜만에 온 가족이 모였다. 상 위에 전과 송편이 가득하다. 어떻게 보낼까?',opts:s=>{
   const L=[{id:'help',label:'🥟 송편을 빚고 차례상 차리는 걸 돕는다',desc:'가족과 가까워져요'},{id:'greet',label:'🧧 어른들께 인사드리고 용돈을 받는다',desc:'덕담과 용돈'},{id:'hide',label:'😮‍💨 잔소리가 길어져 방에서 쉰다',desc:'혼자만의 시간'},{id:'grave',label:'🪦 성묘를 따라간다',desc:'조상님께 인사해요'}];
@@ -43,13 +45,17 @@ APPLY.cl_chuseok={
 };
 function overseasNow(a){return (S.abroadT>0)||(a==='travel'&&!!(DEST[S.dest]||{}).ov)}
 function calendarMoment(a,L){
+  /* 졸업식은 학교마다 꼭 한 번: 그 달에 작은 갈림길이 먼저 잡혀도 밀어내고 연다(놓치면 다음 달) */
+  if(!S.over&&S.name&&(S.stage==='middle'||S.stage==='high')&&S.stageT>=11&&(monthNo()===12||monthNo()===1||monthNo()===2)&&(!S.pending||/^(lt_|dm_|tm_)/.test(S.pending))){
+    const c=(S.cal=S.cal||{}),k='gr'+S.stage;
+    if(!c[k]){c[k]=1;S.pending=S.stage==='middle'?'cl_gradMid':'cl_gradHigh';L('🎓 졸업식 날이 왔다.','big');return}
+  }
   if(S.pending||S.over||!S.name)return;
   const mn=monthNo(),y=S.year,st=S.stage,f=(S.cal=S.cal||{}),open=(id,msg)=>{S.pending=id;L(msg,'big')};
   if(st==='middle'||st==='high'){
     if(mn===5&&f.sp!==y){f.sp=y;return open('cl_sports','🏃 오늘은 학교 체육대회 날이다.')}
     if(mn===10&&S.stageT>=4&&!f['tr'+st]){f['tr'+st]=1;return open('cl_trip','🚌 기다리던 수학여행을 떠났다.')}
     if(mn===11&&f.fe!==y){f.fe=y;return open('cl_festival','🎪 학교 축제가 열렸다.')}
-    if(mn===1&&S.stageT>=11&&!f['gr'+st]){f['gr'+st]=1;return open(st==='middle'?'cl_gradMid':'cl_gradHigh','🎓 졸업식 날이 왔다.')}
   }
   if(mn===9&&f.ch!==y&&['middle','high','univ'].includes(st)&&!f['ch'+st]&&!overseasNow(a)){f.ch=y;f['ch'+st]=1;return open('cl_chuseok','🌕 추석이 돌아왔다. (친척들을 만나는 날)')}   /* 친척 모임은 중학교·고등학교·대학교 때 한 번씩, 인생에 세 번만 */
 }

@@ -53,23 +53,20 @@ DEX.push({id:'sl_film_war',cat:'직업',ico:'💥',name:'전쟁 영화 감독',r
 DEX.push({id:'sl_film_romance',cat:'직업',ico:'💕',name:'로맨스 영화 감독',rar:2,hint:'영화감독으로 로맨스 영화를 촬영하기',desc:'꽃잎이 흩날리는 거리에서 두 사람의 장면을 담았다.',test:()=>!!(S&&(S.dfFilms||[]).includes('romance'))});
 DEX.push({id:'sl_film_world',cat:'직업',ico:'👑',name:'세계적인 거장 감독',rar:5,hint:'영화감독으로 세계적인 거장이 되기',desc:'어느 나라에서든 내 이름만으로 영화가 개봉됐다.',test:()=>!!(S&&(S.dfFame||0)>=88)});
 (function(){
-  const _tk=hookIn('tick');
-  _tk.wrap=function(){
-    const r=_tk.apply(this,arguments);
+  tickStep('director-films',function(){
     try{
-      if(!S||S.over||S.stage!=='job'||!S.job||S.job.title!=='영화감독')return r;
+      if(!S||S.over||S.stage!=='job'||!S.job||S.job.title!=='영화감독')return;
       if(!S.pending&&(S.dfShoot>0||S.dfPrem)&&V.act){
         const sc=S.dfShoot>0?S.dfScene:S.dfPrem;
         const scenes=W3D.scenes?W3D.scenes():null;
         if(!scenes||scenes[sc]){const key='wk:'+sc;if(!W3_MAP[key])W3_MAP[key]={scene:sc,pose:'idle'};V.act=key;V.start=performance.now();V.until=V.start+SCENE_MS}
         if(S.dfShoot>0)S.dfShoot--;else S.dfPrem=null;
-        return r;
+        return;
       }
-      if(S.pending)return r;
-      if(S.dfCool>0){S.dfCool--;return r}
-      if((S.dfFilms||[]).length>=14)return r;
+      if(S.pending)return;
+      if(S.dfCool>0){S.dfCool--;return}
+      if((S.dfFilms||[]).length>=14)return;
       if(Math.random()<.3){S.pending='sl_film';S.dfCool=3}
     }catch(e){console.warn('director-films',e)}
-    return r;
-  };
+    });
 })();

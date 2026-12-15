@@ -3,11 +3,9 @@
  * 스펙이 낮으면 반년 더 인턴으로 지낸다(한 번). 군·성직·노동·조직의 길은 인턴이 없다. */
 const INTERN_SKIP=/^(국방부|종교|수행|노동)$/;
 (function(){
-  const _tk=hookIn('tick');
-  _tk.wrap=function(){
-    const r=_tk.apply(this,arguments);
+  tickStep('intern',function(){
     try{
-      if(!S||S.over)return r;
+      if(!S||S.over)return;
       /* 첫 직장을 얻은 순간 */
       if(S.job&&!S.slHired&&S.stage==='job'){
         S.slHired=1;
@@ -30,13 +28,9 @@ const INTERN_SKIP=/^(국방부|종교|수행|노동)$/;
         }
       }else if(S.intern&&!S.job){S.intern=null}
     }catch(e){console.warn('intern',e)}
-    return r;
-  };
-  const _rd=hookIn('render');
-  _rd.wrap=function(){
-    const v=_rd.apply(this,arguments);
+    });
+  hookPost('render','intern',function(){
     try{if(S&&S.intern){const m=document.getElementById('meta');if(m&&!/인턴/.test(m.textContent))m.textContent+=' · 🧑‍💼 인턴'}}catch(e){}
-    return v;
-  };
+    });
 })();
 DEX.push({id:'sl_intern_done',cat:'직업',ico:'🎉',name:'정규직 전환',rar:2,hint:'인턴에서 정규직이 되기',desc:'1년의 인턴 생활을 마치고 정규직이 되었다.',test:()=>!!(S&&S.slHired&&!S.intern&&S.job&&(S.hist||[]).some(h=>/정규직으로 전환/.test(h)))});

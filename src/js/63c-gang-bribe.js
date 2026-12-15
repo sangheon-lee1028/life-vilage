@@ -1,14 +1,13 @@
 /* ===== 조직 루트 3: 간부·지역왕의 뇌물 — 경찰에게 돈을 건네 죄를 덮으려 한다 =====
  * 높은 자리에서는 수사가 닥쳐올 때 선택지가 생긴다. 하지만 뇌물은 그 자체로 범죄이고, 들통나면 훨씬 큰 처벌로 돌아온다.
  * 돈으로 덮는 길은 안전해 보여도 위험하고, 손을 씻는 길보다 훨씬 빨리 무너질 수 있다. */
-const _gangBustReal=hookIn('gangBust');
-_gangBustReal.wrap=function(L,note){
+hookAround('gangBust','gang-bribe',_gangBustReal=>function(L,note){
   const g=S.gang;
   if(g&&g.tier>=5&&S.money>=100&&!S.stopBribePrompt){
     S.bribeNote=note||'수사 소식이 들어왔다.';S.pending='gg_bribe';
     L(`🚔 ${S.bribeNote} 경찰 쪽에 선이 닿아 있는 사람이 조용히 귀띔을 해 왔다.`,'big');return}
   S.stopBribePrompt=0;_gangBustReal(L,note);
-};
+});
 const bribeScandal=()=>{
   /* 뇌물이 들통났다: 원래 사건보다 큰 처벌 */
   S.hist.push(`${S.year} 경찰 뇌물 사건이 드러났다`);applyFx({mental:-8,happy:-6});

@@ -1,5 +1,5 @@
 /* ===== 만남·결정: 같은 '고백'도 방식에 따라, 같은 '소개팅'도 장소에 따라 전혀 다른 하루가 된다 =====
- * 고백·소개팅·과팅·클럽·헌팅포차·결혼·자퇴·이별은 누르면 한 번 더 묻는다. 방식마다 장소·확률·여파가 다르고
+ * 고백·소개팅·과팅·클럽·헌팅포차·결혼·이별은 누르면 한 번 더 묻는다. 방식마다 장소·확률·여파가 다르고
  * 늘 "그만두는 길"이 하나는 있다. 연인이 이미 있으면 소개팅 류는 기존 흐름(들킬 위험)대로 흘러간다. */
 const loveP=b=>Math.min(.75,Math.max(.1,b+S.social/350+S.happy/700+(hasT('extro')?.06:0)-(hasT('shy')?.04:0)));
 function winLove(how,msg,fx){S.partner=true;S.hist.push(`${S.year} ${how}`);applyFx(fx||{happy:10});return msg}
@@ -99,4 +99,3 @@ APPLY.mt_breakup={
  pause:()=>{applyFx({mental:-2});S.pauseT=3;playD('hangang');if(Math.random()<.35){return breakDo('시간을 갖다 자연스럽게',{happy:-6,mental:-5},'⏸️ "시간을 갖자"던 말이 서서히 연락이 뜸한 사이로 바뀌었다. 어느새 서로 이별을 받아들였다. 💔 (행복 -6, 멘탈 -5)','breakup')}return '⏸️ 한동안 연락을 줄이고 각자의 시간을 보냈다. 생각은 정리됐지만 마음은 여전히 복잡하다. (멘탈 -2)'},
  stay:()=>{applyFx({mental:1});playD('sunsetwalk');return '🚪 하고 싶은 말을 삼켰다. 오늘은 그냥 손을 잡고 걸었다. (멘탈 +1)'}
 };
-/* ---------- 자퇴 ---------- */

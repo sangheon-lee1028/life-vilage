@@ -2,7 +2,7 @@
  * S.city: 0=마을 · 1=광역시(중층 건물) · 2=수도권(고층 빌딩 숲).
  * 산책 경로(마을 도로와 같은 사각 순환길)는 그대로 인도가 되고, 그 바깥에 차도·상가·고층 빌딩이 둘러싼다. 안쪽은 광장 공원. */
 const city=new THREE.Group();scene.add(city);city.visible=false;
-const CB=(w,h,d,c,x,y,z,p,o)=>box(w,h,d,c,x,y,z,p||city,o);
+const CB=(w,h,d,c,x,y,z,p,o)=>cbox(w,h,d,c,x,y,z,p||city,o);
 let _cs=20250117;const crr=()=>{_cs=(_cs*16807)%2147483647;return (_cs-1)/2147483646};
 const crand=(a,b)=>a+crr()*(b-a),cpick=a=>a[Math.floor(crr()*a.length)];
 const CITY={towers:[],cars:[],lights:[],jets:[],screens:[],heli:null,level:2};
@@ -17,7 +17,7 @@ function rectPos(d,o){
 }
 const rectLen=o=>2*(2*(AX+o)+2*(AZ+o));
 /* 건물 외벽 무늬 */
-const FACADE={glass:['#5a98c8','#8ac8f0','#2f6a98'],steel:['#4a6a8a','#7aa8c8','#2a4a68'],beige:['#d8c8a8','#8ab0d0','#a89878'],white:['#e8ecf0','#7aa8c8','#b8c0c8'],dark:['#2a3040','#4a7aa8','#161c2c'],brick:['#b0654a','#e8d8a8','#7a4030']};
+const FACADE={glass:['#6f9fc0','#b9d6ee','#557fa6'],steel:['#8d7fa8','#c3b4da','#6c5f88'],beige:['#e3c9a0','#a7c0d8','#c29f78'],white:['#f1e6dc','#a9c4da','#cdb9ac'],dark:['#6a5478','#a98fc0','#4c3a5a'],brick:['#c8765c','#f2d9b0','#8e5446']};
 const _ftex={};
 function facadeTex(kind){
   if(_ftex[kind])return _ftex[kind];
@@ -68,7 +68,8 @@ function shop(x,z,w,d,h,dir){
   /* ---- 가로등 · 가로수 · 벤치 ---- */
   const lampAt=(x,z,ry)=>{CB(.16,4.2,.16,0x4a4e58,x,2.1,z,null,{ns:true});CB(.9,.16,.16,0x4a4e58,x+Math.sin(ry)*.4,4.2,z+Math.cos(ry)*.4,null,{ns:true});glow(.5,.14,.3,0xfff2b0,x+Math.sin(ry)*.7,4.08,z+Math.cos(ry)*.7,city)};
   for(let i=-16;i<=16;i+=4){lampAt(i,AZ-1.9,Math.PI);lampAt(i,-AZ+1.9,0)}for(let j=-12;j<=12;j+=4){lampAt(AX-1.9,j,-Math.PI/2);lampAt(-AX+1.9,j,Math.PI/2)}
-  const ctree=(x,z,s)=>{const g=new THREE.Group();g.position.set(x,0,z);city.add(g);CB(.7*s,.5*s,.7*s,0x8a8a84,0,.25*s,0,g,{ns:true});CB(.4*s,2.0*s,.4*s,0x7a5230,0,1.4*s,0,g,{ns:true});CB(2.0*s,1.4*s,2.0*s,topMat,0,2.8*s,0,g,{ns:true});CB(1.4*s,1.1*s,1.4*s,top2Mat,0,3.8*s,0,g,{ns:true})};
+  const ctree=(x,z,s)=>{const g=new THREE.Group();g.position.set(x,0,z);city.add(g);CB(.7*s,.5*s,.7*s,0x9a8a86,0,.25*s,0,g,{ns:true});const l=new THREE.Group();l.scale.setScalar(.86*s);l.position.y=.2*s;g.add(l);
+    clayMesh(trunkGeo,0x8a5a38,0,1.15,0,l);clayMesh(LEAVES[0],topMat,0,0,0,l);clayMesh(LEAVES[1],top2Mat,0,0,0,l)};
   for(let i=-24;i<=24;i+=6){ctree(i,AZ+R0+RW+3.2,.9);ctree(i,-AZ-R0-RW-3.2,.9)}for(let j=-20;j<=20;j+=6){ctree(AX+R0+RW+3.2,j,.9);ctree(-AX-R0-RW-3.2,j,.9)}
   for(const [x,z] of[[-12,-7],[12,7],[-12,7],[12,-7]])ctree(x,z,1)
   const bench=(x,z,ry)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;city.add(g);CB(2,.14,.7,0x8a5a2b,0,.6,0,g,{ns:true});CB(2,.5,.1,0x8a5a2b,0,.95,-.3,g,{ns:true});CB(.12,.6,.6,0x333,-.8,.3,0,g,{ns:true});CB(.12,.6,.6,0x333,.8,.3,0,g,{ns:true})};
@@ -118,7 +119,7 @@ function setCityLevel(l){
 }
 /* 일반 승용차 · 택시 · 버스 */
 function simpleCar(col,kind){
-  const g=new THREE.Group(),B=(w,h,d,c,x,y,z,o)=>box(w,h,d,c,x,y,z,g,o);
+  const g=new THREE.Group(),B=(w,h,d,c,x,y,z,o)=>cbox(w,h,d,c,x,y,z,g,o);
   if(kind==='bus'){B(7,2.2,2.2,col,0,1.4,0);B(7.02,.3,2.24,0xf4f4f4,0,.7,0,{ns:true});for(let i=0;i<5;i++){B(1,.7,.06,0x8ac8e8,-2.6+i*1.3,1.8,1.12,{ns:true});B(1,.7,.06,0x8ac8e8,-2.6+i*1.3,1.8,-1.12,{ns:true})}B(.1,.9,2,0x8ac8e8,3.5,1.7,0,{ns:true});for(const x of[-2.3,2.3])for(const z of[-1.1,1.1]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.3,14),new THREE.MeshLambertMaterial({color:0x16161c}));w.rotation.x=Math.PI/2;w.position.set(x,.5,z);g.add(w)}return g}
   B(4.2,.6,1.8,col,0,.7,0);B(2.2,.7,1.7,col,-.2,1.3,0);B(1.1,.5,.06,0x2a3a4a,-.2,1.4,.87,{ns:true});B(1.1,.5,.06,0x2a3a4a,-.2,1.4,-.87,{ns:true});const ws=B(.08,.5,1.5,0x2a3a4a,.95,1.4,0,{ns:true});ws.rotation.z=-.5;
   glow(.06,.2,.35,0xfff4d0,2.1,.8,.6,g);glow(.06,.2,.35,0xfff4d0,2.1,.8,-.6,g);glow(.06,.2,.3,0xff3a3a,-2.1,.8,.6,g);glow(.06,.2,.3,0xff3a3a,-2.1,.8,-.6,g);

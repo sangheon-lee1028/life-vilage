@@ -58,9 +58,7 @@ APPLY.cm_reality={
  yes:()=>{playD('md_var');applyFx({money:4000,happy:4,social:4,mental:-2});return `부부의 일상이 방송되자 "이상적인 부부"라는 반응이 쏟아졌다. 두 사람 모두 광고가 늘었다. (+4,000만원, 행복 +4, 인맥 +4, 멘탈 -2)`},
  no:()=>{applyFx({mental:2,happy:3});return '사생활은 지키기로 했다. 집에서 둘이 먹는 저녁이 가장 행복했다. (멘탈 +2, 행복 +3)'}};
 /* 매달 진행 */
-const _routeStepCM=hookIn('routeStep');
-_routeStepCM.wrap=function(a,L){
-  _routeStepCM(a,L);
+hookPost('routeStep','celeb-romance',function(a,L){
   if(S.over||S.dead||S.pending||S.stage!=='job'||!S.job)return;
   const t=S.job.title;if(!CM_TITLES.includes(t))return;
   S.cmCool=Math.max(0,(S.cmCool||0)-1);
@@ -81,7 +79,7 @@ _routeStepCM.wrap=function(a,L){
     if(c.t%24===12&&Math.random()<.6){S.pending='cm_reality';L('📺 부부 예능 섭외가 들어왔다.','big')}
     else if(Math.random()<.04){applyFx({happy:4});L(`💞 ${c.n}와(과) 결혼기념일 저녁을 보냈다. 서로의 손을 오래 잡았다. (행복 +4)`,'')}
   }
-};
+});
 DEX.push(
  {id:'cm_couple',cat:'특별한 순간',ico:'💞',name:'스타 커플',rar:4,hint:'유명해진 뒤 다른 스타와 연애하기',desc:'뛰어난 외모의 스타와 사랑에 빠졌다.',test:()=>!!(S.celeb&&['dating','married'].includes(S.celeb.stage))},
  {id:'cm_wed',cat:'특별한 순간',ico:'💒',name:'스타 부부',rar:5,hint:'유명한 스타와 결혼하기',desc:'플래시 세례 속에서 스타와 결혼식을 올렸다.',test:()=>!!(S.celeb&&S.celeb.stage==='married')}

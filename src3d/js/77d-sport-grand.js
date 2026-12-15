@@ -3,29 +3,26 @@
  * 낮은 단계(유망주·프로 초반)에서는 평소 경기장이 나오고, 주전·대표 이상이 되면 큰 무대가 점점 늘어난다. */
 const SL_GRAND={'축구선수':['worldcup_final','worldcup_trophy'],'야구선수':['world_series','hall_of_fame'],'농구선수':['nba_finals','jersey_retire'],'수영선수':['olympic_aquatics','olympic_podium'],'배우':['film_awards','red_carpet'],'미스코리아':['grand_pageant_final','crowning_ceremony'],'마술사':['magic_theater','magic_contest'],'곡예사':['circus_gala','tightrope_stage']};
 (function(){
-  const _tk=hookIn('tick');
-  _tk.wrap=function(){
-    const r=_tk.apply(this,arguments);
+  tickStep('sport-grand',function(){
     try{
-      if(!S||S.over||S.pending||S.stage!=='job'||!S.job||!V.act)return r;
-      const t=S.job.title,g=SL_GRAND[t];if(!g)return r;
+      if(!S||S.over||S.pending||S.stage!=='job'||!S.job||!V.act)return;
+      const t=S.job.title,g=SL_GRAND[t];if(!g)return;
       const lv=rtOf(t).lv,sc=slSceneOf(V.act);
       const scenes=W3D.scenes?W3D.scenes():null;
       const isGrand=g.includes(sc);
       const p=[0,0,.22,.5,.75][Math.min(4,lv)];
       if(isGrand&&lv<2){   /* 아직 큰 무대에 서기 전이면 평소 경기장으로 */
-        const norm=(SL_WORK[t]||[]).filter(x=>!g.includes(x)&&(!scenes||scenes[x]));if(!norm.length)return r;
-        const pick=norm[Math.floor(Math.random()*norm.length)];const key='wk:'+pick;if(!W3_MAP[key])W3_MAP[key]={scene:pick,pose:'idle'};V.act=key;V.start=performance.now();V.until=V.start+SCENE_MS;return r}
-      if(isGrand||(!SL_BLAND.includes(sc)&&!(SL_WORK[t]||[]).includes(sc)))return r;
-      if(Math.random()>p)return r;
-      const ok=g.filter(x=>!scenes||scenes[x]).filter(x=>x!==S.slLastWork);if(!ok.length)return r;
+        const norm=(SL_WORK[t]||[]).filter(x=>!g.includes(x)&&(!scenes||scenes[x]));if(!norm.length)return;
+        const pick=norm[Math.floor(Math.random()*norm.length)];const key='wk:'+pick;if(!W3_MAP[key])W3_MAP[key]={scene:pick,pose:'idle'};V.act=key;V.start=performance.now();V.until=V.start+SCENE_MS;return}
+      if(isGrand||(!SL_BLAND.includes(sc)&&!(SL_WORK[t]||[]).includes(sc)))return;
+      if(Math.random()>p)return;
+      const ok=g.filter(x=>!scenes||scenes[x]).filter(x=>x!==S.slLastWork);if(!ok.length)return;
       /* 레전드 단계에서는 시상식·헌액식 같은 기념 장면 비중이 높다 */
       const pick=lv>=4&&Math.random()<.6?g[1]:ok[Math.floor(Math.random()*ok.length)];S.slLastWork=pick;
       const key='wk:'+pick;if(!W3_MAP[key])W3_MAP[key]={scene:pick,pose:'idle'};
       V.act=key;V.start=performance.now();V.until=V.start+SCENE_MS;
     }catch(e){console.warn('sport-grand',e)}
-    return r;
-  };
+    });
 })();
 /* 마지막 단계 이벤트와 큰 대회 이벤트는 그 무대에서 */
 try{

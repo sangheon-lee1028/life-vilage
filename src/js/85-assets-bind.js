@@ -23,12 +23,13 @@ const JOB_KEY={'화가':'painter','소설가':'novelist','사진작가':'photogr
  '지방의원':'councilor','국회의원':'assembly_member','신학생':'seminarian','전도사':'evangelist','목사':'pastor','담임 목사':'senior_pastor','행자':'monk_novice','사미':'samanera','사미니':'samaneri','스님 (비구)':'monk','스님 (비구니)':'nun_monk','교주':'cult_leader'};
 /* 재능 직업 이름 → 사진 파일 이름(needed-photos.html 과 맞춘다) */
 Object.assign(JOB_KEY,{'변호사':'lawyer','검사':'lawyer','판사':'lawyer','정신과 의사':'psychiatrist','치과의사':'dentist','한의사':'oriental','수의사':'vetdoc','외교관':'diplomat','정보요원':'spy','경찰관':'police','소방관':'firefighter','정치인':'politician','회계·세무사':'taxacc','건축·정비':'archi','축구선수':'soccer','야구선수':'baseball','농구선수':'basketball','수영선수':'swimmer','특수부대':'special','전투기 조종사':'fighter','장교':'officer','부사관':'nco','미스코리아':'miss','아이돌':'idol','배우':'actor','마술사':'magic','곡예사':'acro','피아니스트':'pianist','크리에이터':'creator','프로게이머':'progamer','영화감독':'director','화가·사진작가':'painter','NASA 연구원':'n_nasa','극지 연구원':'polar','해양 탐사원':'ocean','고고학자':'archaeologist','승무원':'cabin','상담원':'counselor','소믈리에':'somm','요리':'cook','바리스타':'barista','미용사':'stylist','농부':'farmer','어린이집 교사':'kinder','스님':'monk'});
-const TIER_KEY={'대기업':'large_corp','외국계 기업':'foreign_corp','공기업·공공기관':'public_corp','중견기업':'mid_corp','중소기업':'small_corp','스타트업':'startup','계약직·프리랜서':'freelancer','전문직':'professional','정치':'politics','종교':'religion','수행':'practice'};
+/* 반대(범죄) 직업 8개 */
+Object.assign(JOB_KEY,{'장기매매 브로커':'organ_broker','보이스피싱 총책':'phishing_boss','로맨스 스캠 사기꾼':'romance_scam','승부조작 브로커':'match_fixer','불법 용병':'mercenary','사이버 렉카':'cyber_wrecker','도굴·밀렵꾼':'tomb_raider','가짜 식품업자':'fake_food'});
+const TIER_KEY={'전문직':'professional','정치':'politics','종교':'religion','수행':'practice'};
 /* 데이터에 imageId 필드 붙이기 — 재능별 게임 코드 묶음(97b)을 나중에 불러오면 새 직업 길이 생기므로 그때 다시 부른다(이미 붙은 건 그대로) */
 function bindJobImages(){
   for(const m of Object.keys(PATHS))for(const p of PATHS[m]){if(p.title&&!JOB_KEY[p.title])JOB_KEY[p.title]=p.id;p.imageId=p.imageId||'job_'+(JOB_KEY[p.title]||p.id)}
   (window.COMMON_PATHS||[]).forEach(p=>{if(p.title&&!JOB_KEY[p.title])JOB_KEY[p.title]=p.id;p.imageId=p.imageId||'job_'+(JOB_KEY[p.title]||p.id)});
-  for(const c of COMP)c.imageId=c.imageId||'tier_'+(TIER_KEY[c.n]||c.n);
 }
 bindJobImages();
 const jobImageIds=j=>{const a=[];if(j&&j.title&&JOB_KEY[j.title])a.push({kind:'jobs',id:'job_'+JOB_KEY[j.title]});if(j&&j.tier&&TIER_KEY[j.tier])a.push({kind:'jobs',id:'tier_'+TIER_KEY[j.tier]});return a};
@@ -38,10 +39,8 @@ function endingImageIds(kind){
   if(kind==='order'||kind==='self'||kind==='crisis'){ids.push('ending_'+kind,'ending_death')}
   else if(S.stage==='biz'&&S.biz){const k=kindOf(S.biz);if(S.biz.group)ids.push('ending_chaebol');ids.push('ending_biz_'+k,'ending_biz')}
   else if(S.job&&S.stage==='job'){const j=S.job;if(JOB_KEY[j.title])ids.push('ending_job_'+JOB_KEY[j.title],{kind:'jobs',id:'job_'+JOB_KEY[j.title]});   /* 직업 엔딩 전용 사진이 없으면 결과 화면용 직업 사진을 그대로 쓴다 */if(TIER_KEY[j.tier])ids.push('ending_tier_'+TIER_KEY[j.tier]);ids.push('ending_job')}
-  else if(S.stage==='prep'&&S.prep)ids.push(S.prep.kind==='artist'?'ending_prep_artist':'ending_prep','ending_prep');
   else if(S.stage==='prison')ids.push('ending_prison');
   else if(S.stage==='trainee')ids.push('ending_trainee');
-  else if(S.stage==='grad')ids.push('ending_grad');
   else if(S.stage==='univ')ids.push('ending_univ');
   else if(S.stage==='army')ids.push('ending_army');
   else if(S.money>=800)ids.push('ending_savings');
@@ -108,7 +107,6 @@ const ENDING_DESC={
   prep_artist:'무명 아티스트 주인공이 작은 연습실이나 길거리 무대에서 악기나 마이크를 들고 무대를 꿈꾸며 아직 달리는 모습. 따뜻한 조명, 희망과 외로움이 섞인 분위기.',
   prison:'교도소에 수감된 채 26살을 맞은 주인공. 창살 사이로 비치는 저녁 햇빛과 고개 숙인 실루엣. 직접적인 폭력 없이 쓸쓸한 분위기, 출소를 기다리는 모습.',
   trainee:'작은 가게에서 앞치마를 두르고 사장님께 기술과 비법을 배우는 수련생 주인공. 주방이나 작업대 앞에서 선배의 손놀림을 열심히 따라 하는 따뜻하고 성실한 분위기. 아이돌 연습실이 아님.',
-  grad:'대학원생 주인공이 늦은 밤 연구실에서 논문과 실험 도구, 모니터 불빛 아래 집중해 있는 모습. 연구실의 불빛이 따뜻하게 켜진 분위기.',
   univ:'늦게 시작한 대학 생활. 주인공이 한적한 캠퍼스에서 책을 안고 천천히 걸어가는 모습. 차분하고 느긋한 희망의 분위기.',
   army:'군 복무 중인 주인공이 가을 저녁 부대 연병장이나 막사 앞에서 군복 차림으로 먼 하늘을 바라보는 모습. 길고 고요한 분위기.',
   savings:'알바로 모은 종잣돈으로 작은 가게를 열 준비를 하는 주인공. 빈 가게 앞에서 열쇠와 통장을 들고 설레며 서 있는 모습. 희망찬 아침 분위기.',
@@ -127,7 +125,7 @@ function assetManifest(){
   Object.keys(SHOPS).forEach(k=>add('events','startup_'+k,'가게 · '+SHOPS[k].n,'startup'));
   Object.keys(JOB_KEY).forEach(t=>add('jobs','job_'+JOB_KEY[t],'직업 · '+t,'office'));
   Object.keys(TIER_KEY).forEach(t=>add('jobs','tier_'+TIER_KEY[t],'회사 종류 · '+t,'office'));
-  ['order','self','crisis','death','default','job','biz','prep','prep_artist','prison','trainee','grad','univ','army','savings','hunt','lost'].forEach(k=>add('endings','ending_'+k,'엔딩 · '+k+' — '+(ENDING_DESC[k]||''),'이모지'));
+  ['order','self','crisis','death','default','job','biz','prison','trainee','univ','army','savings','hunt','lost'].forEach(k=>add('endings','ending_'+k,'엔딩 · '+k+' — '+(ENDING_DESC[k]||''),'이모지'));
   Object.keys(SHOPS).forEach(k=>add('endings','ending_biz_'+k,'엔딩 · 가게 '+SHOPS[k].n,'ending_biz'));
   Object.keys(TIER_KEY).forEach(t=>add('endings','ending_tier_'+TIER_KEY[t],'엔딩 · 회사 종류 '+t,'ending_job'));
   return rows;

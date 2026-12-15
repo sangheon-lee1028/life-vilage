@@ -2,11 +2,6 @@
  * 어느 종교도 우월하거나 열등하게 그리지 않는다. 마음의 안정·공동체·봉사 중심, 세 종교의 효과는 비슷하게 맞춘다.
  * 같은 종교를 여러 번 찾으면 그 종교가 '나의 종교'로 자리 잡고(S.faith), 4번째에 세례·수계·영세를 받는다.
  * 장면은 82-scenes-religion.js */
-Object.assign(ACT,{religion:{n:'종교 활동',i:'🙏',fx:{}}});
-Object.assign(SAY_OK,{religion:['마음이 편해지는 곳에 가 볼까.','잠깐 기도하고 싶어.','조용한 곳에서 마음을 정리하고 싶어.']});
-Object.assign(SAY_NO,{religion:['오늘은 그냥 쉬고 싶어.','종교는 아직 잘 모르겠어.']});
-Object.assign(NARR,{religion:n=>`${ga(n)} 마음을 가라앉히려 조용한 곳을 찾았다.`});
-KEY.unshift(['religion',/교회|예배|절에|사찰|불교|성당|미사|천주교|기도|템플\s*스테이|종교|연등|성탄|부활절|법회/]);
 
 const FAITH={christian:{n:'개신교',place:'교회',ico:'⛪',rite:'세례'},buddhist:{n:'불교',place:'절',ico:'🛕',rite:'수계'},catholic:{n:'천주교',place:'성당',ico:'⛪',rite:'영세'}};
 /* 종교 행사는 믿는 종교와 계절에 따라 달라진다 */

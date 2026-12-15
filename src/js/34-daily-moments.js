@@ -16,7 +16,7 @@ function dailyMomentMaybe(a,L){
   const pool=DM_POOL[a].filter(m=>!m.ok||m.ok(S));if(!pool.length)return;
   const m=pick(pool);S.dmCool=2;S.pending=m.id;L(bagPick('dm_note',['✨ 문득 선택의 순간이 찾아왔다.','✨ 잠깐, 어떻게 할지 정해야 할 일이 생겼다.','✨ 작은 갈림길 앞에 섰다.','✨ 그냥 넘기기 어려운 일이 눈앞에 생겼다.','✨ 마음이 두 갈래로 나뉘는 순간이 왔다.','✨ 평범하던 하루에 고민거리가 하나 끼어들었다.','✨ 뜻밖의 상황이 대답을 기다리고 있었다.']),'ev');
 }
-const stu=s=>['middle','high','univ','grad'].includes(s.stage);
+const stu=s=>['middle','high','univ'].includes(s.stage);
 const worker=s=>s.stage==='job'||s.stage==='biz';
 /* ---------- 공부 ---------- */
 DM('study','dm_slump','📚 집중이 안 돼요','책을 펴 놓은 지 한 시간, 글자가 눈에 들어오지 않는다. 어떻게 할까?',stu,[

@@ -69,19 +69,6 @@ function tableFor2(key,W,D,H,fl,wl,tr,cam,env,bg,decor){
   o.tick=T=>petals.forEach((m,i)=>{m.position.y-=.012;m.position.x+=Math.sin(T+i)*.004;if(m.position.y<0)m.position.y=6})
   addNpc(o,6,2,Math.PI,{pose:'sit',age:34,male:false});addNpc(o,-6,4,Math.PI/2,{pose:'idle',age:8,male:true,scale:.6});
 })();
-(function(){   // 🌃 야경 전망대
-  const {root,B,o}=homeScene('date_tower',14,9,4.6,0x2a2a3a,0x15152a,0x2a2a3a,'carpet',null,{stand:{x:-.8,y:0,z:2.2,yaw:Math.PI},sit:{x:-.8,y:0,z:2.2,yaw:Math.PI}},{pos:[4.4,4.2,9.6],look:[.2,1.7,-1.6]},{hemi:.62,sun:.25},0x0a0a1c);
-  const gl=new THREE.MeshLambertMaterial({color:0x6a8aff,transparent:true,opacity:.18});const gw=new THREE.Mesh(geo(13.6,3.4,.1),gl);gw.position.set(0,2.2,-3.5);root.add(gw);
-  B(13.6,.5,.5,0x3a3a4a,0,.3,-3.4);B(13.6,.1,.2,0x888,0,1.3,-3.3,{ns:true});
-  for(let i=0;i<40;i++){const w=rand(.6,1.6),h=rand(1.5,6);B(w,h,.6,0x15152a,-14+i*.72,h/2-1,-14,{ns:true});for(let k=0;k<Math.min(8,h*1.5);k++)if(Math.random()<.5)glow(.12,.14,.04,[0xffe08a,0xfff6d0,0x8ad8ff][k%3],-14+i*.72+rand(-.2,.2),.6+k*.62-.4,-13.6,root)}
-  B(.3,.3,.3,0xffd070,3,.15,-1,{ns:true});
-  for(const x of[-5,5])B(.12,.12,.12,0xffd070,x,3.4,-3,{ns:true});
-  const l=new THREE.PointLight(0xffd8a0,1.1,20);l.position.set(0,3.2,3);root.add(l);
-  const st=[];for(let i=0;i<50;i++){const m=glow(.08,.08,.04,0xffffff,rand(-6,6),rand(3,5),-3.3,root);st.push(m)}
-  o.tick=T=>st.forEach((m,i)=>setC(m,Math.sin(T*2+i)>0?0xffffff:0x8a9ac8));
-  o.couple={side:1.3,back:0};
-  addNpc(o,3.2,.8,Math.PI,{pose:'idle',age:30,male:false});addNpc(o,-4.2,1,Math.PI,{pose:'idle',age:26,male:true});
-})();
 /* ---- 🍻 헌팅포차: 번화가 대신 네온 간판과 높은 테이블, 합석이 오가는 실내 술집 ---- */
 (function(){
   const {root,cx}=newRoot(),B=Bx(root),W=16,D=12,H=5;
@@ -117,31 +104,73 @@ function tableFor2(key,W,D,H,fl,wl,tr,cam,env,bg,decor){
   const l=new THREE.PointLight(0xfff0d0,.9,24);l.position.set(0,3.4,0);root.add(l);
   addNpc(o,-2.4,-.4,0,{pose:'study',age:21,male:false});addNpc(o,-.6,-1.6,0,{pose:'study',age:22,male:true});addNpc(o,1.2,-1.6,0,{pose:'study',age:21,male:false});addNpc(o,2.8,-.4,0,{pose:'study',age:23,male:true});addNpc(o,.8,1.4,Math.PI,{pose:'study',age:22,male:false});
 })();
-/* ---- 🧑‍💼 직업 박람회: 부스 · 현수막 · 이력서 든 사람들 ---- */
+/* ---- 🧑‍💼 직업 박람회: 부스 · 현수막 · 줄 서는 지원자 · 접수대 · 증명사진 · 모의 면접 ---- */
 (function(){
   const {root,B,o}=homeScene('jobfair',20,12,5.4,0xdcdcdc,0xf4f4f6,0x8a96a8,'tile',null,{stand:{x:-6,y:0,z:2.4,yaw:Math.PI/2}},{pos:[4,7.4,11.6],look:[0,1.2,-.4]},{hemi:.9,sun:.5},0xe8ecf2);
-  const names=['대기업','IT·스타트업','금융','공공기관','의료·바이오','디자인'];const cols=[0x2a5fa8,0x3aaa7a,0xe0a02a,0x7a5aaa,0xe85a7a,0x2aa8c8];
-  for(let i=0;i<6;i++){const x=-7.5+i*3;B(2.6,.9,1.2,cols[i],x,.45,-3.4);B(2.6,.08,1.4,0xf4f4f0,x,.95,-3.4,{ns:true});B(2.8,2,.15,cols[i],x,2.7,-4.4);signT(root,names[i],x,3.9,-4.3,2.6,'#'+cols[i].toString(16).padStart(6,'0'),'#fff',0);B(.12,1.8,.12,0x888,x-1.3,1,-3.4,{ns:true});B(.12,1.8,.12,0x888,x+1.3,1,-3.4,{ns:true});B(.5,.04,.4,0xffffff,x-.6,1.01,-3.3,{ns:true});B(.3,.2,.3,0xffd23f,x+.6,1.1,-3.3,{ns:true})}
+  const hex=c=>'#'+c.toString(16).padStart(6,'0');
+  const names=['대기업','IT·스타트업','금융','공공기관','의료·바이오','디자인'];
+  const subs=['신입 공채','개발자 채용','공채 설명회','청년 인턴','연구직 상담','포트폴리오'];
+  const cols=[0x2a5fa8,0x3aaa7a,0xe0a02a,0x7a5aaa,0xe85a7a,0x2aa8c8];
+  /* 바닥: 복도 카펫 + 안내 화살표 */
+  B(19,.03,1.8,0x2a3f6a,0,.03,2.6,{ns:true});for(let i=0;i<9;i++)B(.5,.035,.18,0xffd23f,-8+i*2,.05,2.6,{ns:true});
+  /* 부스 6개: 앞 카운터 · 뒤 패널 · 모니터 · 안내 책자 · 이름표 · 천장 간판 */
+  for(let i=0;i<6;i++){const x=-7.5+i*3,c=cols[i];
+    B(2.6,.9,1.2,c,x,.45,-3.4);B(2.6,.08,1.4,0xf4f4f0,x,.95,-3.4,{ns:true});
+    B(2.8,2.2,.15,c,x,2.8,-4.4);B(2.4,1.0,.08,0x15151c,x,2.5,-4.3,{ns:true});glow(2.2,.82,.04,[0x7bdcff,0xa8ffd0,0xffe8a0,0xd8c8ff,0xffc8d8,0xa8f0ff][i],x,2.5,-4.24,root);   // 뒤 모니터(회사 소개 영상)
+    signT(root,names[i],x,3.95,-4.3,2.6,hex(c),'#fff',0);signT(root,subs[i],x,3.45,-4.28,2.2,'#ffffff',hex(c),0);
+    B(.12,1.8,.12,0x888,x-1.3,1,-3.4,{ns:true});B(.12,1.8,.12,0x888,x+1.3,1,-3.4,{ns:true});
+    for(let k=0;k<3;k++)B(.34,.03,.44,[0xffffff,0xffe8a0,0xd8f0ff][k],x-.7+k*.22,1.0+k*.03,-3.3,{ns:true});   // 안내 책자 더미
+    B(.3,.2,.3,0xffd23f,x+.8,1.1,-3.3,{ns:true});B(.5,.12,.04,0xffffff,x,.78,-2.78,{ns:true});}   // 사탕 그릇 · 카운터 앞 이름 팻말
   signT(root,'직업 박람회',0,5,-5.8,7,'#15305a','#ffd23f',0);for(let i=0;i<12;i++)glow(.3,.3,.04,[0xff4a6a,0xffd23f,0x4aa8ff][i%3],-6+i,4.6,-5.7,root);
-  for(const x of[-9,9])B(.4,1.6,.1,0xdcdcdc,x,.8,3);
+  /* 천장 트러스 + 스포트라이트, 천장에서 내려온 현수막 */
+  B(19,.12,.12,0x4a4a52,0,5.1,-1.2,{ns:true});B(19,.12,.12,0x4a4a52,0,5.1,3.4,{ns:true});for(const x of[-9.4,9.4])B(.12,.12,4.7,0x4a4a52,x,5.1,1.1,{ns:true});
+  for(let i=0;i<7;i++)glow(.26,.22,.26,0xfff4d8,-9+i*3,4.95,-1.2,root);
+  /* 세워 둔 X배너 */
+  for(const [x,t,c] of[[-6,'면접 꿀팁',0x3aaa7a],[-3,'채용 일정표',0x2a5fa8],[3,'이력서 첨삭',0xe0a02a],[6,'현직자 멘토링',0x7a5aaa]]){B(.9,1.7,.06,0x2a2a32,x,.85,-.5,{ns:true});signT(root,t,x,1.35,-.46,.8,hex(c),'#fff',0)}
+  /* 왼쪽 앞: 줄 서는 지원자 + 기둥줄 */
+  for(const z of[-1.9,1]){B(.08,.9,.08,0x888,-8.3,.45,z,{ns:true});B(.08,.9,.08,0x888,-6.7,.45,z,{ns:true})}
+  B(.04,.04,2.9,0xcc2a2a,-8.3,.85,-.45,{ns:true});B(.04,.04,2.9,0xcc2a2a,-6.7,.85,-.45,{ns:true});
+  /* 오른쪽: 접수대 · 증명사진 부스 */
+  B(1.2,1,3,0x2a3a5a,9.3,.5,-3.2);B(1.3,.08,3.1,0xf4f4f0,9.3,1.03,-3.2,{ns:true});signT(root,'접수·안내',9.3,2.3,-3.2,2,'#2a3a5a','#ffd23f',Math.PI/2);
+  for(let k=0;k<4;k++)B(.4,.03,.3,0xffffff,9.2,1.06,-4.2+k*.6,{ns:true});   // 접수 명단
+  B(.15,2.5,2.4,0xf4f4f6,9.9,1.25,.2);B(.06,2.4,2.2,0x6aa8e8,9.8,1.25,.2,{ns:true});B(.5,.6,.5,0x222,8.9,1.5,.2,{ns:true});glow(.3,.3,.04,0xffffff,8.7,2.2,.2,root);   // 사진 배경지 · 카메라 · 조명
+  signT(root,'무료 증명사진',9.5,2.9,.2,1.8,'#6aa8e8','#fff',Math.PI/2);
+  /* 왼쪽 벽: 채용 동향 보드 + 모의 면접 코너 */
+  B(.1,2.2,4,0xf4f4f6,-9.9,1.6,.4);for(let k=0;k<3;k++){B(.06,.9,1.1,[0xe8f0ff,0xfff0d8,0xe8ffe8][k],-9.8,1.8,-1+k*1.35,{ns:true});for(let j=0;j<3;j++)B(.05,.1,.8,[0x2a5fa8,0x3aaa7a,0xe0a02a][(j+k)%3],-9.77,1.5+j*.28,-1+k*1.35,{ns:true})}
+  signT(root,'올해 채용 동향',-9.8,3.1,.4,2.6,'#15305a','#fff',-Math.PI/2);
+  B(1.8,.08,1,0xf4f4f0,-9,.92,-4.7,{ns:true});B(.1,.9,.1,0x888,-9.7,.45,-4.7,{ns:true});B(.1,.9,.1,0x888,-8.3,.45,-4.7,{ns:true});signT(root,'모의 면접',-9,1.8,-5.4,1.8,'#7a5aaa','#fff',0);
   const l=new THREE.PointLight(0xffffff,.8,40);l.position.set(0,5,1);root.add(l);
   o.path=[[-8,2.4],[8,2.4],[8,.2],[-8,.2]];
   const S2=(c)=>({top:c,jacket:0x222a3a,bottom:0x222a3a,tie:0xcc4a4a,skirt:false,ribbon:null,shoe:0x222});
+  const SF=(c)=>({top:c,jacket:0x2a3a5a,bottom:0x2a3a5a,tie:null,skirt:true,ribbon:null,shoe:0x222});
+  const STF=(c)=>({top:0xffffff,bottom:0x2a3a5a,jacket:c,tie:null,skirt:false,ribbon:null,shoe:0x222});
   addNpc(o,0,0,0,{path:[[-8,3],[8,3],[8,1],[-8,1]],sp:1.1,d:4,age:24,outfit:S2(0xf4f4f4)});addNpc(o,0,0,0,{path:[[8,3.8],[-8,3.8]],sp:1.3,d:3,age:25,male:false,outfit:S2(0xf4f4f4)});
-  for(const x of[-7.5,-4.5,-1.5,1.5,4.5,7.5])addNpc(o,x,-2.5,0,{pose:'idle',age:36,male:x>0,outfit:{top:0xffffff,bottom:0x2a3a5a,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222}});
+  /* 부스마다 현직자: 회사 색 조끼 */
+  const rec=[];for(let i=0;i<6;i++){const x=-7.5+i*3;rec.push(addNpc(o,x,-2.5,0,{pose:i%2?'wave':'idle',age:30+i*2,male:i%2===0,outfit:STF(cols[i])}))}
+  /* 지원자: 부스 앞에서 이력서를 내밀며 대화 */
   addNpc(o,-1.5,-1.6,Math.PI,{pose:'idle',age:23,male:false,outfit:S2(0xf4f4f4)});addNpc(o,4.5,-1.5,Math.PI,{pose:'wave',age:22,male:true,outfit:S2(0xf4f4f4)});
+  addNpc(o,1.5,-1.6,Math.PI,{pose:'idle',age:24,male:true,outfit:SF(0xffffff)});addNpc(o,-4.5,-1.6,Math.PI,{pose:'idle',age:22,male:false,outfit:SF(0xf4f4f4)});
+  /* 대기업 줄: 3명이 차례를 기다린다 */
+  [[-7.5,-1.4],[-7.5,-.45],[-7.5,.5]].forEach(([x,z],i)=>addNpc(o,x,z,Math.PI,{pose:'idle',age:22+i,male:i!==1,outfit:S2(0xf4f4f4)}));
+  /* 접수대 직원 + 사진 부스 줄 + 모의 면접 */
+  addNpc(o,8.2,-3.8,-Math.PI/2,{pose:'idle',age:27,male:false,outfit:STF(0x2a3a5a)});addNpc(o,8.2,-2.6,-Math.PI/2,{pose:'wave',age:29,male:true,outfit:STF(0x2a3a5a)});
+  addNpc(o,8.4,.2,Math.PI/2,{pose:'idle',age:23,male:false,outfit:SF(0xffffff)});
+  addNpc(o,-9,-3.7,0,{pose:'idle',age:38,male:true,outfit:{top:0xffffff,bottom:0x222a3a,jacket:0x4a3a6a,tie:0x7a5aaa,skirt:false,ribbon:null,shoe:0x222}});addNpc(o,-9,-5.3,Math.PI,{pose:'idle',age:22,male:false,outfit:SF(0xffffff)});
+  /* 말풍선: 하는 말은 짧게 */
+  balloon('이력서 주세요!',root,-7.5,2.15,-2.5,{who:o});balloon('저, 질문이…',root,-1.5,2.15,-1.6,{who:o});balloon('연봉이 얼마예요?',root,1.5,2.15,-1.6,{who:o});balloon('공고 보고 왔어요',root,-4.5,2.15,-1.6,{who:o});
+  balloon('(떨린다…)',root,-7.5,2.15,.5,{who:o});balloon('다음 분 오세요',root,8.2,2.15,-2.6,{who:o});balloon('지원 동기는요?',root,-9,2.15,-3.7,{who:o});
 })();
 /* ---- 🧩 MBTI 열풍: 카페 테이블에서 서로의 유형을 맞혀 본다 ---- */
 (function(){
-  const {root,B,o}=homeScene('mbti',12,9,4,0xd8b888,0xfff0f4,0xc8a078,'wood',null,{sit:{x:-1.5,y:0,z:1.3,yaw:Math.PI},stand:{x:-1.5,y:0,z:1.3,yaw:Math.PI}},{pos:[7.8,5.8,6.4],look:[0,1.2,-.3]},{hemi:.85,sun:.45},0xf4e4e0);
+  const {root,B,o}=homeScene('mbti',12,9,4,0xd8b888,0xfff0f4,0xc8a078,'wood',null,{sit:{x:-1,y:0,z:1.75,yaw:Math.PI},stand:{x:-4.2,y:0,z:.5,yaw:1.7}},{pos:[7.8,5.8,6.4],look:[0,1.2,-.3]},{hemi:.85,sun:.45},0xf4e4e0);
   B(4,.14,2,0xf4f0e8,0,1.0,-.2);B(.2,.95,.2,0x6a5a4a,0,.5,-.2,{ns:true});
-  const types=['ENFP','INTJ','ISFJ','ESTP','INFP','ENTJ','ISTP','ESFJ'],tc=['#e8a838','#7a5aaa','#3aaa7a','#e85a3a','#4aa8e8','#2a5fa8','#888','#e85a8a'];
-  types.forEach((t,i)=>{const x=-6+i*1.7;TXTP(1.4,1,140,100,(c,w,h)=>{c.fillStyle=tc[i];c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font="bold 38px sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText(t,w/2,h/2)},root,x,3,-4.4)});
-  signT(root,'너 MBTI 뭐야?',0,3.7,-4.4,4,'#fff','#e85a8a',0).visible=true;
+  const types=['ENFP','INTJ','ISFJ','ESTP','INFP','ENTJ','ISTP','ESFJ'];   // 벽 간판 대신 탁자 위 유형 카드와 사람들의 말풍선으로 보여 준다
   for(let i=0;i<4;i++){const c=['#e8a838','#7a5aaa','#3aaa7a','#4aa8e8'][i];TXTP(.5,.34,100,68,(cx2,w,h)=>{cx2.fillStyle=c;cx2.fillRect(0,0,w,h);cx2.fillStyle='#fff';cx2.font="bold 22px sans-serif";cx2.textAlign='center';cx2.fillText(types[i],w/2,44)},root,-1.2+i*.8,1.09,-.2).rotation.x=-Math.PI/2}
   for(const x of[-2.7,-1,.7,2.4]){B(.9,.12,.9,0x6a4a2a,x,.5,1.7);B(.9,.9,.12,0x6a4a2a,x,1,2.1)}
   const l=new THREE.PointLight(0xffe8e0,.9,24);l.position.set(0,3.4,0);root.add(l);
-  addNpc(o,-2.6,-.9,0,{pose:'wave',age:21,male:false});addNpc(o,-.4,-1.5,0,{pose:'sit',age:22,male:true});addNpc(o,1.6,-1,0,{pose:'wave',age:21,male:false});addNpc(o,2.8,.9,Math.PI,{pose:'sit',age:23,male:true});
+  addNpc(o,-2.6,-.9,0,{pose:'wave',age:21,male:false});o.snapSit=1;   // 주인공이 앉을 때 높이를 의자 면에 맞춘다
+  addNpc(o,-.4,-2,0,{pose:'idle',age:22,male:true});addNpc(o,1.6,-2.1,0,{pose:'wave',age:21,male:false});addNpc(o,2.9,-.2,-Math.PI/2,{pose:'idle',age:23,male:true});
+  balloon('너 MBTI 뭐야?',root,-2.6,2.15,-.9,{who:o});balloon('나 ENFP야!',root,-.4,2.15,-2,{who:o});balloon('헐, 나 T인데?',root,1.6,2.15,-2.1,{who:o});balloon('난 I라서…',root,2.9,2.15,-.2,{who:o});
 })();
 /* ---- 🤝 절친: 옥상 벤치, 나란히 앉아 과자를 나눈다 ---- */
 (function(){

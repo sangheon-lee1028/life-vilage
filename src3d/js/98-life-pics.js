@@ -79,7 +79,7 @@ function lpScan(){
   }
   S.lpN=S.hist.length;
 }
-(function(){const _r=hookIn('render');_r.wrap=function(){const v=_r.apply(this,arguments);try{lpScan()}catch(e){}return v}})();
+(function(){hookPost('render','life-pics',function(){try{lpScan()}catch(e){}})})();
 /* ---- 창 ---- */
 function lpOpen(){
   let ov=document.getElementById('lpov');

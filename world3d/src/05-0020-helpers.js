@@ -29,7 +29,9 @@ const coneG={},cylG={},sphG={};
 const coneOf=(r,h,n)=>{const k=r+'_'+h+'_'+n;return coneG[k]||(coneG[k]=new THREE.ConeGeometry(r,h,n||4))};
 const cylOf=(rt,rb,h,n)=>{const k=rt+'_'+rb+'_'+h+'_'+n;return cylG[k]||(cylG[k]=new THREE.CylinderGeometry(rt,rb,h,n||12))};
 const sphOf=(r)=>sphG[r]||(sphG[r]=new THREE.SphereGeometry(r,14,10));
-function treeIn(root,x,z,s,top,top2){s=s||1;const g=new THREE.Group();g.position.set(x,0,z);root.add(g);box(.5*s,2.2*s,.5*s,0x7a5230,0,1.1*s,0,g);box(2.4*s,1.6*s,2.4*s,top||topMat,0,2.6*s,0,g);box(1.6*s,1.2*s,1.6*s,top2||top2Mat,0,3.8*s,0,g);return g}
+/* 모든 장면이 함께 쓰는 나무: 잎 뭉치를 모은 둥근 나무 */
+const TREEG={};function treeClump(k){if(!TREEG[k]){let s=k?29:11;const R=()=>(s=(s*16807)%2147483647)/2147483647,r=k?.72:1.08,a=[[0,0,0,r*.82]];for(let i=0;i<(k?16:30);i++){const t=R()*6.283,u=Math.acos(2*R()-1),m=.75+R()*.35;a.push([Math.sin(u)*Math.cos(t)*r*m,Math.cos(u)*r*.78*m,Math.sin(u)*Math.sin(t)*r*m,r*(.2+R()*.18)])}TREEG[k]=clumpGeo(a)}return TREEG[k]}
+function treeIn(root,x,z,s,top,top2){s=s||1;const g=new THREE.Group();g.position.set(x,0,z);root.add(g);meshIn(g,cylOf(.2,.34,2.3,8),0x7a5230,0,1.15,0);const c=new THREE.Group();g.add(c);c.scale.setScalar(s);g.children[0].scale.setScalar(s);g.children[0].position.y=1.15*s;meshIn(c,treeClump(0),top||topMat,0,2.75,0).rotation.y=(x*7+z*3)%6.28;meshIn(c,treeClump(1),top2||top2Mat,.1,3.75,.05).rotation.y=(x*3+z*5)%6.28;return g}
 function palmIn(root,x,z,s){s=s||1;const g=new THREE.Group();g.position.set(x,0,z);root.add(g);box(.4*s,3.6*s,.4*s,0x8a6a3a,0,1.8*s,0,g);for(let i=0;i<4;i++){const a=i*Math.PI/2,l=box(.35*s,.12*s,2.2*s,0x3f9a4a,Math.sin(a)*1.0*s,3.7*s,Math.cos(a)*1.0*s,g);l.rotation.y=a;l.rotation.x=.25}return g}
 function pineIn(root,x,z,s,c,snow){s=s||1;const g=new THREE.Group();g.position.set(x,0,z);root.add(g);box(.4*s,1.2*s,.4*s,0x6a4a2a,0,.6*s,0,g);for(let i=0;i<3;i++)meshIn(g,coneOf(1.6*s-i*.4*s,1.8*s,6),c||0x2f6f3a,0,1.6*s+i*1.1*s,0);if(snow)meshIn(g,coneOf(.8*s,.9*s,6),0xffffff,0,4.4*s,0);return g}
 function lampIn(root,x,z){box(.18,3.4,.18,0x4a4a56,x,1.7,z,root);box(.5,.22,.22,0x4a4a56,x+.2,3.4,z,root);glow(.36,.14,.2,0xfff2b0,x+.3,3.28,z,root)}
@@ -53,7 +55,7 @@ const pick1=a=>a[Math.floor(Math.random()*a.length)];
  *  장면 수백 개의 인물 수천 명을 시작할 때 다 만들면 로딩이 수 초 걸리고 메모리도 크게 든다.
  *  위치·회전·크기는 바깥 그룹(p.g)에만 걸리므로, 몸을 나중에 그룹 안에 붙여도 똑같이 보인다. */
 function lazyPerson(spec,kid){
-  const g=new THREE.Group();g.rotation.order='YXZ';const p={g,lazy:true};
+  const g=new THREE.Group();g.rotation.order='YXZ';g.userData.person=1;const p={g,lazy:true};
   p.build=()=>{if(!p.lazy)return p;p.lazy=false;const r=buildPerson(spec);const sc=p.g.scale;if(sc.x===1&&sc.y===1&&sc.z===1)sc.copy(r.g.scale);   /* 누가 크기를 정해 두었으면(아이 등) 그 크기를 그대로 쓴다 — 예전과 같은 규칙 */
     while(r.g.children.length)p.g.add(r.g.children[0]);
     p.body=r.body;p.legs=r.legs;p.arms=r.arms;p.head=r.head;p.male=r.male;p.age=r.age;p.mask=r.mask;p.face=r.face;p.tilt=r.tilt;if(kid)kidify(p);blobShadow(p);return p};

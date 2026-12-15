@@ -15,15 +15,12 @@ const MAJ={
 const MAJC={'컴퓨터공학':'#2ecc71','기계·전자공학':'#4a7bd0','의학·약학':'#e06a6a','간호·보건':'#f8a0c0','경영·경제':'#e0b24a','인문·어문':'#a378d8','법·행정':'#8a5a2b','예체능':'#e84aa0','체육':'#d33','교육':'#f2a02a'};
 const ARMYFX={sf:{money:35,health:-1,mental:-1},air:{mental:1,happy:1},katusa:{spec:2},social:{money:40,happy:1},nco:{money:40}};
 const CH={
- hs:{title:'🏫 어느 고등학교로 갈까?',text:s=>`${s.name}의 중학교 졸업식. 진학할 고등학교를 정해야 한다.`,opts:[
+ hs:{title:'🏫 어느 고등학교로 갈까?',text:s=>`${eun(s.name)} 중학교를 졸업했다. 진학할 고등학교를 정해야 한다.`,opts:[
   {id:'general',label:'일반고',desc:'입시 중심의 무난한 코스. 대학 진학에 유리해요'},
   {id:'tech',label:'특성화고 (기술)',desc:'자격증과 현장 실습. 고졸 취업에 유리하지만 성적은 불리해요'},
   {id:'sports',label:'체육고',desc:'체력과 운동 특기. 체대 진학이나 운동의 길을 노려요'},
   {id:'special',label:'특목고 (외고·과학고)',desc:'치열한 공부 경쟁. 스펙과 학업에 유리하지만 멘탈 부담이 커요',lock:s=>s.grade<58?'학업 58 이상이어야 입학할 수 있어요':null}]},
- after:{title:'🎓 졸업 후, 어떤 길로 갈까?',text:s=>`${eun(s.name)} 고등학교(${HS[s.hsType||'general'].n})를 졸업했다. 앞으로의 진로를 정해야 한다.`,opts:[
-  {id:'univ',label:'대학 진학',desc:'수능 점수로 갈 수 있는 대학이 정해져요'},
-  {id:'work',label:'바로 취업',desc:'고졸 취업. 특성화고 출신이 특히 유리해요'},
-  {id:'sports',label:'체대 입시',desc:'체력과 실기로 체육 계열 대학을 노려요',lock:s=>s.hsType==='sports'?null:'체육고 출신만 지원할 수 있어요'}]},
+ after:{title:'🎓 졸업 후, 어떤 길로 갈까?',text:s=>`${eun(s.name)} 고등학교(${HS[s.hsType||'general'].n})를 졸업했다. 앞으로의 진로를 정해야 한다.`,opts:[]},
  admit:{title:'🎓 어느 대학에 갈까?',text:s=>`수능 결과, ${s.admit}까지 합격선이다. 합격한 대학 중에서 골라야 한다.`,opts:s=>TIERS.map(t=>({id:t.n,label:t.n,desc:TDESC[t.n],lock:()=>t.lv<lvOf(s.admit)?'합격선 미달':null}))},
  major:{title:'📚 어떤 학과를 선택할까?',text:s=>`${eun(s.name)} ${s.tier||'대학'}에 입학했다. 학과를 골라야 한다.`,opts:s=>
   Object.keys(MAJ).map(k=>({id:k,label:k,desc:MAJ[k].desc,lock:()=>{
@@ -39,7 +36,6 @@ const CH={
   {id:'sf',label:'🦅 특수부대 지원 (특전사·수색)',desc:'혹독한 훈련과 실전 임무 · 8계절',lock:s=>s.health<70?'체력 70 이상 필요':null},
   {id:'air',label:'공군·해군',desc:'조금 더 길지만 환경이 좋아요. 7계절'},
   {id:'katusa',label:'카투사',desc:'영어와 스펙에 도움이 돼요',lock:s=>(s.grade<55||s.spec<8)?'학업 55 · 스펙 8 이상 필요':null},
-  {id:'social',label:'사회복무요원',desc:'출퇴근하며 돈도 벌어요. 신체등급 판정 필요',lock:s=>s.health>60?'체력 60 이하일 때만 가능해요':null},
   {id:'nco',label:'부사관 지원',desc:'복무가 길어지지만 월급이 높아요. 10계절'}]}
 };
 const APPLY={
@@ -49,17 +45,7 @@ const APPLY={
   sports:()=>{S.hsType='sports';applyFx({health:10,grade:-5,social:3,happy:3});S.hist.push(`${S.year} 체육고 입학`);return '체육고에 입학했다. 매일 땀 흘리는 학교생활이 시작됐다. (체력 +10, 학업 -5)'},
   special:()=>{S.hsType='special';applyFx({grade:8,spec:4,mental:-5,social:-2});S.hist.push(`${S.year} 특목고 입학`);return '특목고에 입학했다. 치열한 경쟁이 시작된다. (학업 +8, 스펙 +4, 멘탈 -5)'}
  },
- after:{
-  univ:()=>{const t=tierOf();if(t||S.hsType==='tech'){startAdmission(addLog,'normal');return null}
-    S.stage='gap';S.prog=0;applyFx({mental:-12,happy:-8});S.hist.push(`${S.year} 입시 실패, 방황`);return '수능을 망쳤다… 일단 알바를 하며 다시 길을 찾기로 했다.'},
-  work:()=>{const ok=trySearch(addLog,S.hsType==='tech'?22:S.hsType==='special'?4:0);if(ok)return null;
-    S.stage='gap';S.prog=0;applyFx({mental:-6});S.hist.push(`${S.year} 고졸 취업 실패`);return '취업문이 좁았다. 일단 알바를 하며 다시 준비하기로 했다.'},
-  sports:()=>{const sc=S.health+S.grade*.5+ri(-12,12)+regT();const tier=sc>=100?'서울권 대학':sc>=82?'경기권 대학':sc>=62?'지방권 대학':sc>=45?'2년제 대학':null;
-    if(tier){enterUniv(addLog,'normal','체육',tier);return null}
-    S.stage='gap';S.prog=0;applyFx({mental:-10,happy:-6});S.hist.push(`${S.year} 체대 입시 실패`);return '체대 입시에 실패했다… 다시 길을 찾아야 한다.'},
-  shop:()=>{S.stage='trainee';S.stageT=0;S.trainee={kind:null,skill:0};S.pending='shopLearn';S.hist.push(`${S.year} 장사의 길을 택했다`);return '대학 대신 장사의 길을 택했다. 어떤 가게에서 일을 배울까?'},
-  retry:()=>{S.stage='gap';S.prog=Math.max(S.prog||0,3);applyFx({mental:-3});S.hist.push(`${S.year} 재수 결심`);return '재수를 결심했다. 공부에 집중하면 대학 입학이 빨라진다.'}
- },
+ after:{},
  major:{},
  admit:{},
  univ2:{
@@ -79,19 +65,16 @@ const APPLY={
 for(const k of Object.keys(MAJ))APPLY.major[k]=()=>{S.major=k;applyFx(MAJ[k].fx);if(k==='의학·약학'&&S.univLen>8)S.univLen=(UNIV_LEN<16?UNIV_LEN:20);S.hist.push(`${S.year} 학과: ${k}`);return `${k}과(와) 학과를 선택했다.`};
 for(const t of TIERS)APPLY.admit[t.n]=()=>{enterUniv(addLog,S.admitMode||'normal',null,t.n);return null};
 const optsOf=c=>typeof c.opts==='function'?c.opts(S):c.opts;
-/* ---- 졸업 이후 진로 · 전문직 · 대학원 · 회사 선택 ---- */
+/* ---- 졸업 이후 진로: 직업별 정보(이름·급여). 선택지는 99zzzzzzz-dark-jobs.js 가 만든다 ---- */
 const remain=()=>(END_YEAR-S.year)*4-S.season;
 const PATHS={
  '컴퓨터공학':[
-  {id:'it',label:'IT 기업 개발자로 취업',kind:'hunt',title:'개발자',bonus:8,desc:'개발자 직군으로 취업을 준비해요'},
-  {id:'ai',label:'대학원 진학 → AI 연구원',kind:'grad',title:'연구원',bonus:4,desc:'석사 과정(8계절) 후 연구직을 노려요'}],
+  {id:'it',label:'IT 기업 개발자로 취업',kind:'hunt',title:'개발자',bonus:8,desc:'개발자 직군으로 취업을 준비해요'}],
  '기계·전자공학':[
-  {id:'eng',label:'제조·반도체 엔지니어로 취업',kind:'hunt',title:'엔지니어',bonus:8,desc:'엔지니어 직군으로 취업을 준비해요'},
-  {id:'res',label:'대학원 진학 → 연구원',kind:'grad',title:'연구원',bonus:4,desc:'석사 과정(8계절) 후 연구직을 노려요'}],
+  {id:'eng',label:'제조·반도체 엔지니어로 취업',kind:'hunt',title:'엔지니어',bonus:8,desc:'엔지니어 직군으로 취업을 준비해요'}],
  '의학·약학':[
   {id:'doctor',label:'의사 국가고시',kind:'exam',title:'의사',seasons:4,need:60,diff:.12,pay:1200,desc:'합격하면 의사! 어렵지만 보상이 가장 커요'},
-  {id:'pharm',label:'약사 국가고시',kind:'exam',title:'약사',seasons:3,need:55,diff:.06,pay:750,desc:'합격하면 약사. 안정적인 전문직이에요'},
-  {id:'bio',label:'대학원 진학 → 제약·바이오 연구원',kind:'grad',title:'연구원',bonus:4,desc:'석사 과정(8계절) 후 연구직을 노려요'}],
+  {id:'pharm',label:'약사 국가고시',kind:'exam',title:'약사',seasons:3,need:55,diff:.06,pay:750,desc:'합격하면 약사. 안정적인 전문직이에요'}],
  '간호·보건':[
   {id:'nurse',label:'간호사 국가고시 → 병원 취업',kind:'exam',title:'간호사',seasons:1,need:35,diff:-.15,pay:480,desc:'합격률이 높고 취업이 안정적이에요'}],
  '경영·경제':[
@@ -117,33 +100,11 @@ const PATHS={
   {id:'tutor',label:'학원 강사로 취업',kind:'hunt',title:'강사',bonus:2,desc:'교육 직군으로 취업을 준비해요'}]
 };
 function lockPath(s,p){
-  if(p.kind==='grad'){if(s.tier==='2년제 대학')return '4년제 졸업자만 가능해요';if(s.grade<45)return '학업 45 이상 필요';if(remain()<10)return '남은 시간이 부족해요 (석사 8계절)'}
   if(p.kind==='exam'&&p.need&&s.grade<p.need)return `학업 ${p.need} 이상 필요`;
   return null;
 }
-CH.career={title:'🧭 이제 어떤 길로 갈까?',text:s=>s.year4>0?`${eun(s.name)} ${s.tier||'대학'} ${s.major||''} 4학년이 됐다. 학교를 마무리하면서 일을 시작할 수 있다.`:`${eun(s.name)} ${s.tier||'대학'} ${s.major||''}을(를) 졸업했다. 앞으로의 진로를 정해야 한다.`,opts:s=>{
-  const ps=PATHS[s.major]||[];
-  const arr=ps.map(p=>({id:p.id,label:p.label,desc:p.desc,lock:()=>lockPath(s,p)}));
-  if((s.trips||0)>=2){
-    arr.push({id:'guide',label:'여행 가이드 도전',desc:'여행 경험을 살려 해외 가이드가 돼요 (해외여행 3회 이상)',lock:()=>(s.trips||0)<3?'해외여행 3회 이상 필요':null});
-    arr.push({id:'crew',label:'항공 승무원 도전',desc:'하늘 위가 일터. 사교 45·체력 45·스펙 12 이상',lock:()=>crewLock(s)});
-  }
-  arr.push({id:'general',label:'일반 취업 준비',desc:'전공에 얽매이지 않고 다양한 회사에 지원해요'});
-  if(!ps.some(p=>p.kind==='grad'))arr.push({id:'grad',label:'대학원 진학',desc:'석사 과정(8계절). 졸업 후 취업에 큰 가산점',lock:()=>lockPath(s,{kind:'grad'})});
-  return arr;}};
+CH.career={title:'🧭 이제 어떤 길로 갈까?',text:s=>s.year4>0?`${eun(s.name)} ${s.tier||'대학'} ${s.major||''} 4학년이 됐다. 학교를 마무리하면서 일을 시작할 수 있다.`:`${eun(s.name)} ${s.tier||'대학'} ${s.major||''}을(를) 졸업했다. 앞으로의 진로를 정해야 한다.`,opts:[]};
 APPLY.career={};
-function applyPath(p){
-  S.path=p.id;S.title=p.title;S.pathBonus=p.bonus||0;
-  if(p.kind==='hunt'){S.stage='hunt';S.stageT=0;S.hist.push(`${S.year} 진로: ${p.title} 취업 준비`);return `${p.title} 직군으로 취업 준비를 시작한다.`}
-  if(p.kind==='grad'){S.stage='grad';S.stageT=0;S.gradLeft=8;S.hist.push(`${S.year} 대학원 진학`);return `대학원에 진학했다. 연구실 생활이 시작된다. (8계절)`}
-  if(p.kind==='artist'){S.stage='prep';S.stageT=0;S.prep={id:'artist',title:p.title||'아티스트',kind:'artist',sub:p.sub||'singer',left:99,prog:0};S.hist.push(`${S.year} ${p.title||'아티스트'} 데뷔에 도전`);return `${p.title||'아티스트'}의 꿈을 안고 무대를 향해 달린다.`}
-  S.stage='prep';S.stageT=0;S.prep={id:p.id,title:p.title,kind:'exam',mode:p.mode,len:p.seasons,left:p.seasons,prog:0,tries:0,diff:p.diff||0,pay:p.pay||700};
-  S.hist.push(`${S.year} ${p.title} 시험 준비`);return `${p.title} 시험 준비를 시작했다. (${p.seasons}계절)`;
-}
-for(const ps of Object.values(PATHS))for(const p of ps)APPLY.career[p.id]=()=>applyPath(p);
-APPLY.career.general=()=>{S.stage='hunt';S.stageT=0;S.title=null;S.pathBonus=0;S.hist.push(`${S.year} 일반 취업 준비`);return '다양한 회사에 지원하기로 했다.'};
-APPLY.career.grad=()=>applyPath({id:'grad',kind:'grad',title:null,bonus:3});
-APPLY.career.startup=()=>{S.pending='shopType';return '창업을 결심했다. 어떤 가게를 열까?'};
 /* ---- 해외여행(일본·중국·유럽·이집트·미국)과 여행 가이드·승무원 루트 ---- */
 const DEST={
  kr:{n:'국내',cost:80},
@@ -183,20 +144,6 @@ NARR.travel=n=>{
    au:[`${ga(n)} 시드니 오페라하우스 앞에서 항구의 노을을 봤다. 🇦🇺 (호주)`,`${eun(n)} 아웃백에서 캥거루가 뛰노는 걸 구경했다. 🇦🇺 (호주)`]
   };
   return pick(T[S.dest||'kr']);
-};
-const crewLock=s=>((s.trips||0)<3)?'해외여행 3회 이상 필요':(s.social<45||s.health<45||s.spec<12)?'사교 45 · 체력 45 · 스펙 12 이상 필요':null;
-const GUIDE_PATH={id:'guide',kind:'exam',mode:'travel',title:'여행 가이드',seasons:2,diff:-.1,pay:420};
-const CREW_PATH={id:'crew',kind:'exam',mode:'travel',title:'항공 승무원',seasons:3,diff:.1,pay:650};
-APPLY.career.guide=()=>applyPath(GUIDE_PATH);
-APPLY.career.crew=()=>applyPath(CREW_PATH);
-CH.travelCareer={title:'✈️ 여행에 푹 빠진 인생',text:s=>`${eun(s.name)} 벌써 해외를 ${s.trips}번이나 다녀왔다. 여행을 직업으로 삼아볼까?`,opts:[
-  {id:'guide',label:'여행 가이드',desc:'세계 곳곳을 안내하는 사람. 자격 준비 2계절',lock:s=>(s.trips||0)<3?'해외여행 3회 이상 필요':null},
-  {id:'crew',label:'항공 승무원',desc:'하늘 위가 일터. 준비 3계절 · 사교 45·체력 45·스펙 12 이상',lock:s=>crewLock(s)},
-  {id:'keep',label:'지금처럼 취미로 즐긴다',desc:'하던 일을 계속해요'}]};
-APPLY.travelCareer={
- guide:()=>applyPath(GUIDE_PATH),
- crew:()=>applyPath(CREW_PATH),
- keep:()=>'여행은 취미로 즐기기로 했다.'
 };
 /* ---- 놀이공원·수영장 / 괴롭힘·일탈 루트 ---- */
 Object.assign(SAY_OK,{
@@ -410,26 +357,6 @@ APPLY.tempt={
  join:()=>{const g=ri(60,140);S.money+=g;S.delinq=cl((S.delinq||0)+8);if(Math.random()<.5){startCrime('theft');return `남의 물건에 손을 댔다. (+${g}만원)`}return `무사히 넘어갔다. (+${g}만원) 하지만 불안이 가시지 않는다.`},
  refuse:()=>{S.delinq=Math.max(0,(S.delinq||0)-5);applyFx({mental:2});return '거절했다. 무리의 눈초리가 따가웠지만 마음은 편했다. (일탈 지수 -5)'}
 };
-CH.prepFail={title:'😔 불합격… 어떻게 할까?',text:s=>`${eun(s.name)} ${(s.prep||{}).title||''} 시험에서 떨어졌다. 다시 도전할 수도, 다른 길을 찾을 수도 있다.`,opts:[
-  {id:'retry',label:'한 번 더 도전',desc:'3계절 더 준비해요. 이전 공부가 일부 남아요',lock:s=>remain()<3?'남은 시간이 부족해요':null},
-  {id:'giveup',label:'시험을 접고 취업 준비',desc:'다른 길로 방향을 틀어요'}]};
-APPLY.prepFail={
- retry:()=>{S.prep.left=3;S.prep.tries=(S.prep.tries||0)+1;S.prep.prog*=.6;applyFx({mental:-3});return '한 번 더 도전하기로 했다. 이를 악물었다.'},
- giveup:()=>{S.stage='hunt';S.stageT=0;S.title=null;S.pathBonus=0;S.prep=null;applyFx({mental:-4});S.hist.push(`${S.year} 시험을 접고 취업 준비`);return '시험을 접고 취업을 준비하기로 했다.'}
-};
-const COMP=[
- {n:'대기업',pay:700,req:95,desc:'높은 연봉과 간판. 야근과 경쟁이 심해요'},
- {n:'외국계 기업',pay:650,req:85,desc:'수평적 문화와 높은 연봉',lock:s=>s.spec<20?'스펙 20 이상 필요':null},
- {n:'공기업·공공기관',pay:560,req:76,desc:'안정적이고 칼퇴가 가능해요'},
- {n:'중견기업',pay:500,req:66,desc:'균형 잡힌 연봉과 안정성'},
- {n:'중소기업',pay:380,req:46,desc:'작지만 폭넓게 배워요'},
- {n:'스타트업',pay:320,req:38,desc:'적은 월급, 큰 성장. 대박이 날 수도 있어요!'},
- {n:'계약직·프리랜서',pay:260,req:30,desc:'일단 경력부터 쌓아요'}
-];
-const COMPFX={'대기업':{mental:-1},'외국계 기업':{spec:1},'공기업·공공기관':{mental:1,happy:1},'스타트업':{mental:-1,spec:1},'계약직·프리랜서':{mental:-1}};
-CH.company={title:'🏢 어느 회사로 갈까?',text:s=>`여러 곳에서 합격 통보를 받았다.${s.title?` (${s.title} 직무)`:''} 회사 종류를 골라야 한다.`,opts:s=>COMP.map(c=>({id:c.n,label:`${c.n} · 월 ${c.pay}만원`,desc:c.desc,lock:()=>(s.offer||0)<c.req?'서류 탈락 (점수 부족)':(c.lock?c.lock(s):null)}))};
-APPLY.company={};
-for(const c of COMP)APPLY.company[c.n]=()=>{S.job={tier:c.n,pay:c.pay,title:S.title||null};S.stage='job';S.stageT=0;S.offer=null;S.hist.push(`${S.year} ${c.n}${S.title?' '+S.title:''} 입사`);applyFx({happy:12,mental:6});return `${c.n}${S.title?' '+S.title:''}(으)로 입사했다! 🎉`};
 function showChoice(){
   const el=$('choice');
   if(!S||!S.pending||S.over){el.hidden=true;window._lastChoice=null;return}

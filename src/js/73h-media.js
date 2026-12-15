@@ -70,9 +70,7 @@ APPLY.idol_practice={
  mid:()=>{playD('idol_dance');S.danceLv=(S.danceLv||0)+1;S.fit=Math.min(100,(S.fit||50)+2);applyFx({spec:2});return '파트별로 쪼개 어려운 구간만 집중해 맞췄다. 멤버들과 박수를 치며 서로의 동작을 고쳐 줬다. (스펙 +2, 안무 Lv +1)'},
  rest:()=>{playD('idol_dance');applyFx({health:2,mental:2});return '스트레칭을 하고 따뜻한 차를 마시며 몸을 풀었다. 무리하지 않는 하루가 오히려 다음 날 컨디션을 살렸다. (체력 +2, 멘탈 +2)'}};
 /* 방송 활동 진행: 루트 단계가 오를수록 더 큰 방송·광고가 들어온다 */
-const _routeStepMD=hookIn('routeStep');
-_routeStepMD.wrap=function(a,L){
-  _routeStepMD(a,L);
+hookPost('routeStep','media',function(a,L){
   if(S.over||S.dead||S.pending||S.stage!=='job'||!S.job)return;
   const t=S.job.title;if(!MDT.includes(t))return;
   S.mdCool=Math.max(0,(S.mdCool||0)-1);
@@ -84,7 +82,7 @@ _routeStepMD.wrap=function(a,L){
   else if(r<.27){id=`md_${t}_var_${k}`;msg='🎪 예능 프로그램에서 섭외가 들어왔다.'}
   else if(r<.36&&k>=1){id=`md_${t}_ad_${k}`;msg='💰 광고 모델 제안이 들어왔다.'}
   if(id&&CH[id]){S.pending=id;S.mdCool=2;L(msg,'big')}
-};
+});
 DEX.push(
  {id:'md_show',cat:'특별한 순간',ico:'📺',name:'음악방송 무대',rar:3,hint:'가수·래퍼·아이돌 루트에서 음악방송에 출연하기',desc:'카메라 앞에서 첫 음악방송 무대를 마쳤다.',test:()=>(S.hist||[]).some(h=>/음악방송|뮤직 라이브/.test(h))||rtOf('가수').lv>=2||rtOf('래퍼').lv>=2||rtOf('아이돌').lv>=2},
  {id:'md_dance',cat:'직업',ico:'💃',name:'연습벌레',rar:3,hint:'아이돌로서 안무 연습을 많이 하기',desc:'바닥에 땀이 고일 만큼 연습했다.',test:()=>(S.danceLv||0)>=12}

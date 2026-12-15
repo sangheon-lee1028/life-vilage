@@ -82,6 +82,6 @@ function load(){
 
 const STAGE_N={middle:'중학생',high:'고등학생',dropM:'중퇴 · 사회 초년생',dropH:'자퇴생 · 알바 인생',gap:'입시 실패 · 방황 중',univ:'대학생',army:'군 복무 중',hunt:'취업 준비생',job:'직장인'};
 const age=()=>S.year-2000;
-let label0=()=>S.stage==='prison'&&S.prison?`${prisonName(S.prison)} 수감 중`:S.stage==='trainee'&&S.trainee?`${S.trainee.kind&&SHOPS[S.trainee.kind]?SHOPS[S.trainee.kind].n+' ':''}가게 수련생`:S.stage==='prep'&&S.prep?`${S.prep.title} ${S.prep.kind==='artist'?'지망생':'시험 준비생'}`:S.stage==='grad'?'대학원생 (석사)':S.stage==='job'&&S.job&&S.job.title?`${S.job.tier==='전문직'?'':S.job.tier+' '}${S.job.title}`:S.stage==='hunt'&&S.title?`취업 준비생 (${S.title} 지망)`:S.stage==='high'&&S.hsType?`${STAGE_N.high} (${HS[S.hsType].n})`:S.stage==='biz'&&S.biz?`${S.biz.type} 사장님`:S.stage==='univ'&&S.tier?`${STAGE_N.univ} (${S.tier}${S.major?' · '+S.major:''})`:S.stage==='job'&&S.job?`${S.job.tier} 직장인`:STAGE_N[S.stage];
+let label0=()=>S.stage==='prison'&&S.prison?`${prisonName(S.prison)} 수감 중`:S.stage==='trainee'&&S.trainee?`${S.trainee.kind&&SHOPS[S.trainee.kind]?SHOPS[S.trainee.kind].n+' ':''}가게 수련생`:S.stage==='job'&&S.job&&S.job.title?`${S.job.tier==='전문직'?'':S.job.tier+' '}${S.job.title}`:S.stage==='hunt'&&S.title?`${S.title} 지망`:S.stage==='high'&&S.hsType?`${STAGE_N.high} (${HS[S.hsType].n})`:S.stage==='biz'&&S.biz?`${S.biz.type} 사장님`:S.stage==='univ'&&S.tier?`${STAGE_N.univ} (${S.tier}${S.major?' · '+S.major:''})`:S.stage==='job'&&S.job?`${S.job.tier} 직장인`:STAGE_N[S.stage];
 const label=()=>label0()+(S.stage==='univ'&&S.onLeave>0?' · 휴학 중':'');
 

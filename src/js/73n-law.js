@@ -33,7 +33,7 @@ APPLY.rt_law_move={
  pro:()=>{lawSwitch('검사',1300,1,'변호사에서 검사로 임용됐다');return '임용장 수여식에서 검사 선서를 했다. "나는 헌법과 법률에 따라 공정하게 직무를 수행할 것을 서약합니다." 변호사 배지를 서랍에 넣고 검사 배지를 달았다. 🏛️ 이제 평검사다. (행복 +12, 멘탈 +2, 인맥 +3)'},
  jdg:()=>{lawSwitch('판사',1250,1,'변호사에서 판사로 임용됐다');return '법관 임용 면접을 통과해 법복을 받았다. 처음 법대에 올라서자 방청석이 한눈에 들어왔다. 늘 서 있던 변호인석이 저 아래에 보였다. 🔨 이제 합의부 판사다. (행복 +12, 멘탈 +2, 인맥 +3)'},
  stay:()=>{S.lawMoved='stay';applyFx({happy:3,social:2});return '"저는 의뢰인 곁에 있겠습니다." 로펌 대표가 환하게 웃으며 악수를 청했다. 파트너 자리가 준비됐다. (행복 +3, 인맥 +2)'}};
-const _rsLaw=hookIn('routeStep');_rsLaw.wrap=function(a,L){_rsLaw(a,L);if(S.over||S.dead||S.pending||S.stage!=='job'||!S.job)return;if(S.job.title==='변호사'&&rtOf('변호사').lv===2&&!S.lawMoved&&Math.random()<.3){S.pending='rt_law_move';L('⚖️ 검찰과 법원에서 임용 제안이 왔다.','big')}};
+hookPost('routeStep','law',function(a,L){if(S.over||S.dead||S.pending||S.stage!=='job'||!S.job)return;if(S.job.title==='변호사'&&rtOf('변호사').lv===2&&!S.lawMoved&&Math.random()<.3){S.pending='rt_law_move';L('⚖️ 검찰과 법원에서 임용 제안이 왔다.','big')}});
 RT('변호사',3,'partner','🏢 파트너 변호사의 선택','파트너 변호사가 됐다. 로펌은 지금 최대 고객인 재벌 그룹의 비리 의혹 사건 수임을 앞두고 있다. 수임료는 사상 최고지만 사회적 비판이 거세다. 파트너 회의에서 당신의 한 표가 갈린다.','rt_law_firm',[
  ['⚖️ 수임하되 법적 권리 보호와 사회적 책임의 선을 분명히 한다','균형','spec','원칙을 지킨 수임이 업계의 모범이 됐다. 로펌 평판도 올라갔다.','선을 둘러싼 논쟁이 길어졌다.'],
  ['🤝 파트너들과 토론해 합의된 윤리 기준을 만든다','리더십','social','토론 끝에 만든 윤리 규정이 로펌의 새 기준이 됐다. 존경받는 파트너가 됐다.','토론이 길어져 수임 시기를 놓쳤다.'],

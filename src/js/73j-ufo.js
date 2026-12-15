@@ -52,12 +52,10 @@ function spaceLostEnd(snap){
 }
 DEX.push({id:'space_lost',cat:'어두운 길',ico:'🌌',name:'우주 미아',rar:4,hint:'블랙홀 앞에서 손을 놓기',desc:'별들 사이로 천천히 멀어졌다. 밤하늘 어딘가에 그 별이 있다.',test:()=>!!S.spaceLost});
 /* 우주비행사(정거장) 단계 이상에서 평생 한 번 */
-const _routeStepUFO=hookIn('routeStep');
-_routeStepUFO.wrap=function(a,L){
-  _routeStepUFO(a,L);
+hookPost('routeStep','ufo',function(a,L){
   if(S.over||S.dead||S.pending||S.stage!=='job'||!S.job||S.job.title!=='NASA 연구원')return;
   if(S.alienHelp||rtOf('NASA 연구원').lv<3||!S.spaceOn)return;   // 우주에 올라가 있는 동안에만
   S.ufoWait=(S.ufoWait||0)+1;   // 우주비행사가 된 뒤 3개월째에 반드시 한 번 일어난다(평생 한 번)
   if(S.ufoWait>=3){S.ufoWait=0;S.pending='rt_nasa_walk';L('🛰️ 오늘은 정거장 바깥에서 선외 활동이 예정돼 있다.','big')}
-};
+});
 DEX.push({id:'alien_help',cat:'특별한 순간',ico:'🛸',name:'외계인의 도움',rar:5,hint:'우주정거장 선외 활동 중 위기의 순간을 맞기',desc:'블랙홀 앞에서 정체불명의 비행체가 나타나 구해 주었다. 이 일은 지금도 기밀이다.',test:()=>!!S.alienHelp});

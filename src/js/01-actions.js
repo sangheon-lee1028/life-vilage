@@ -9,24 +9,24 @@ const ACT={
  date:{n:'연애',i:'💕',fx:{happy:6,social:3,money:-50,grade:-1}},
  game:{n:'게임',i:'🎮',fx:{happy:5,mental:2,grade:-4,health:-2}},
  jobprep:{n:'스펙 쌓기',i:'📝',fx:{spec:7,mental:-3,health:-1,happy:-1,money:-20}},
- dropout:{n:'자퇴',i:'🚪',fx:{}},
+ 
  confess:{n:'고백',i:'💘',fx:{happy:2,mental:-2}},
  marry:{n:'결혼',i:'💍',fx:{}},
  startup:{n:'창업',i:'🏪',fx:{}},
  die:{n:'끝',i:'🕯️',fx:{}},
  amuse:{n:'놀이동산',i:'🎢',fx:{happy:9,social:4,mental:3,money:-40,health:-1}},
  pool:{n:'수영장',i:'🏖️',fx:{happy:7,health:2,social:3,mental:2,money:-20}},
- bully:{n:'괴롭히기',i:'😠',fx:{social:2,happy:2,mental:-2}},
- hit:{n:'폭행(때리기)',i:'👊',fx:{health:-1,social:1,mental:-3}},
+ 
+ 
  family:{n:'아이와 놀기',i:'👨‍👩‍👧',fx:{happy:6,mental:3,money:-20,social:1}},
- smoke:{n:'흡연',i:'🚬',fx:{health:-4,mental:2,money:-5}},
- drink:{n:'음주',i:'🍺',fx:{health:-3,happy:3,grade:-3,money:-10}},
+ 
+ 
  club:{n:'클럽',i:'🪩',fx:{happy:8,social:5,health:-3,money:-40,mental:2}},
  hunting:{n:'헌팅포차',i:'🍻',fx:{happy:5,social:4,health:-2,money:-30}},
  blind:{n:'소개팅',i:'💝',fx:{happy:3,social:2,money:-20}},
  gwating:{n:'과팅',i:'🎓',fx:{happy:5,social:5,money:-15}},
- steal:{n:'도둑질',i:'🕶️',fx:{happy:2,mental:-3}},
- murder:{n:'중범죄(살인)',i:'⛓️',fx:{mental:-20,happy:-15}},
+ 
+ 
 };
 const STAT=[['grade','📖 학업'],['health','💪 체력'],['mental','🧠 멘탈'],['social','🤝 인맥'],['happy','😊 행복'],['spec','📝 스펙']];
 

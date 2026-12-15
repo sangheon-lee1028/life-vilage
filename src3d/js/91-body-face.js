@@ -33,9 +33,7 @@ APPLY.sl_face={
 };
 /* 20살이 되면 몸 → 몇 달 뒤 얼굴 순서로 고민이 찾아온다 */
 (function(){
-  const _cs=hookIn('clubStep');
-  _cs.wrap=function(a,L){
-    _cs.apply(this,arguments);
+  hookPost('clubStep','body-face',function(a,L){
     try{
       if(S.pending||S.over||S.dead||!S.look||!S.talent||['army','prison'].includes(S.stage)||S.year<2020)return;
       if(S.slBodyDone==null&&S.slBodyAsk==null){S.slBodyAsk=1;if(slBodyFat()){S.pending='sl_body';L('🪞 스무 살이 되었다. 문득 거울 속 모습이 낯설다.','big');return}S.slBodyDone=1}
@@ -44,13 +42,12 @@ APPLY.sl_face={
         if(S.slFaceWait>=3){S.slFaceAsk=1;if(slNeedFace()){S.pending='sl_face';L('💄 요즘 들어 얼굴에 대한 생각이 부쩍 많아졌다.','big');return}S.slFaceDone=1}
       }
     }catch(e){}
-  };
+  });
 })();
 /* 몸의 흐름: 운동을 좋아하면 몸이 점점 좋아지고, 귀찮아하면 천천히 불어난다 (기존에는 누구나 서서히 불어났다) */
 (function(){
-  const _ls=hookIn('looksStep');
-  _ls.wrap=function(a,L){
+  hookAround('looksStep','body-face-2',_ls=>function(a,L){
     try{if(S&&S.look&&S.talent&&typeof S.sportLike==='boolean'&&!['army','prison'].includes(S.stage)){S.fit=cl((S.fit==null?50:S.fit)+(S.sportLike?1.25:1.6))}}catch(e){}
     return _ls.apply(this,arguments);
-  };
+  });
 })();

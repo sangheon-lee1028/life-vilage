@@ -87,4 +87,3 @@ DEX.push(
  {id:'fit1',cat:'특별한 순간',ico:'🏋️',name:'운동으로 만든 몸',rar:2,hint:'꾸준한 운동으로 몸을 만들기',desc:'땀의 결과로 몸이 눈에 띄게 달라졌다.',test:()=>(S.hist||[]).some(h=>/운동으로 몸이 좋아졌다/.test(h))},
  {id:'looksA',cat:'특별한 순간',ico:'✨',name:'눈부신 외모',rar:3,hint:'외모 등급 A(잘생김·예쁨)가 되기',desc:'사람들이 한 번 더 돌아볼 만큼 눈부신 모습이 되었다.',test:()=>!!(S.look&&(S.look.grade==='A'||S.look.grade==='S'))}
 );
-W3_MAP.facelab={scene:'face_lab',pose:'idle'};

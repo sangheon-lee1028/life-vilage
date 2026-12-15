@@ -13,9 +13,8 @@ const EVENTS=[
  {w:3,ok:s=>s.stage==='univ',t:s=>`동아리에 가입해 새로운 사람들을 만났다. (인맥 +6, 행복 +3)`,f:{social:6,happy:3}},
  {w:2,ok:s=>s.stage==='univ'&&s.grade>=60,t:s=>`성적 우수 장학금을 받았다! (+120만원, 행복 +4)`,f:{money:120,happy:4}},
  {w:3,ok:s=>s.stage==='univ',t:s=>`팀플 조원이 잠수를 탔다. 혼자 다 했다. (멘탈 -5, 스펙 +2)`,f:{mental:-5,spec:2}},
- {w:3,ok:s=>['dropM','dropH','gap'].includes(s.stage),t:s=>`알바 사장님이 갑질을 했다. (멘탈 -6)`,f:{mental:-6}},
- {w:2,ok:s=>['dropM','dropH','gap'].includes(s.stage),t:s=>`알바 동료가 소중한 인생 선배가 되어주었다. (인맥 +5, 행복 +3)`,f:{social:5,happy:3}},
- {w:3,ok:s=>s.stage==='hunt',t:s=>`면접에서 떨어졌다. 한동안 멍하니 천장만 봤다. (멘탈 -8, 스펙 +2)`,f:{mental:-8,spec:2}},
+ {w:3,ok:s=>['dropM','dropH','gap'].includes(s.stage)&&ag(s)>=17,t:s=>`알바 사장님이 갑질을 했다. (멘탈 -6)`,f:{mental:-6}},
+ {w:2,ok:s=>['dropM','dropH','gap'].includes(s.stage)&&ag(s)>=17,t:s=>`알바 동료가 소중한 인생 선배가 되어주었다. (인맥 +5, 행복 +3)`,f:{social:5,happy:3}},
  {w:2,ok:s=>['hunt','univ','gap'].includes(s.stage)&&age()>=19,t:s=>`자격증 시험에 합격했다! (스펙 +6)`,f:{spec:6}},
  {w:3,ok:s=>s.stage==='job',t:s=>`야근 폭탄이 떨어졌다. (멘탈 -6, +60만원)`,f:{mental:-6,money:60}},
  {w:2,ok:s=>s.stage==='job',t:s=>`회식이 길어졌다. 다음 날 숙취가 심했다. (인맥 +3, 체력 -3)`,f:{social:3,health:-3}},
@@ -29,5 +28,4 @@ const YEAR_EVENTS=[
  {y:2020,s:0,ok:s=>s.stage==='univ',t:s=>`코로나19로 비대면 수업이 시작됐다. 캠퍼스 낭만은 증발했다. (인맥 -6, 행복 -6, 멘탈 -4)`,f:{social:-6,happy:-6,mental:-4}},
  {y:2020,s:0,ok:s=>s.stage!=='univ',t:s=>`코로나19로 마스크 없이는 못 나가는 세상이 됐다. (멘탈 -3)`,f:{mental:-3}},
  {y:2022,s:3,ok:s=>true,t:s=>`ChatGPT가 세상에 등장했다! ${ga(s.name)} 처음 써보고 눈이 휘둥그레졌다. (학업 +3, 스펙 +3)${$('next3')?'':'  ※ 혹시 신의 속삭임도… AI?'}`,f:{grade:3,spec:3,happy:2}},
- {y:2023,s:0,ok:s=>s.stage==='hunt',t:s=>`취업 한파가 매섭다. 서류 합격이 하늘의 별 따기다. (멘탈 -5)`,f:{mental:-5}},
 ];

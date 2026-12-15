@@ -134,9 +134,7 @@ CASE('판사','j_divorce','👪 이혼과 양육','court','결혼 12년 차 부�
 /* ============ 사건 진행: 달마다 새 사건 ============ */
 {
   const LAWT=['변호사','검사','판사'];
-  const _routeStepCase=hookIn('routeStep');
-  _routeStepCase.wrap=function(a,L){
-    _routeStepCase(a,L);
+  hookPost('routeStep','cases',function(a,L){
     if(S.over||S.dead||S.pending||S.stage!=='job'||!S.job)return;
     const t=S.job.title;if(!LAWT.includes(t))return;
     S.caseCool=Math.max(0,(S.caseCool||0)-1);
@@ -146,12 +144,11 @@ CASE('판사','j_divorce','👪 이혼과 양육','court','결혼 12년 차 부�
     if(S.caseCool>0||Math.random()>.16)return;
     const lv=rtOf(t).lv,seen=(S.caseSeen=S.caseSeen||{})[t]=S.caseSeen[t]||[];
     let pool=CASEPOOL[t].filter(c=>c.min<=lv&&!seen.includes(c.id));
-    if(!pool.length){S.caseSeen[t]=[];pool=CASEPOOL[t].filter(c=>c.min<=lv)}
+    
     const c=pool[Math.floor(Math.random()*pool.length)];if(!c)return;
     seen.push(c.id);S.pending=c.id;S.caseCool=2;L(`📂 새 사건이 배당됐다.`,'big')
-  };
-  const _rtt=hookIn('routeText');
-  _rtt.wrap=function(){let s=_rtt();if(S&&S.job&&LAWT.includes(S.job.title)){const j=S.lawJ==null?50:S.lawJ;s+=`<p>⚖️ 정의 평판 <b>${j}</b> / 100 · ${j>=80?'정의의 법조인':j>=60?'믿을 수 있는 법조인':j>=40?'평범한 법조인':j>=20?'이익을 따르는 법조인':'비난받는 법조인'}</p>`}return s};
+  });
+  hookAround('routeText','cases-2',_rtt=>function(){let s=_rtt();if(S&&S.job&&LAWT.includes(S.job.title)){const j=S.lawJ==null?50:S.lawJ;s+=`<p>⚖️ 정의 평판 <b>${j}</b> / 100 · ${j>=80?'정의의 법조인':j>=60?'믿을 수 있는 법조인':j>=40?'평범한 법조인':j>=20?'이익을 따르는 법조인':'비난받는 법조인'}</p>`}return s});
 }
 DEX.push(
  {id:'case_justice',cat:'특별한 순간',ico:'🕊️',name:'정의의 법조인',rar:5,hint:'법조인으로 일하며 정의 평판을 80 이상으로 올리기',desc:'돈과 이름보다 사람을 먼저 생각하는 법조인이 되었다.',test:()=>(S.lawJ||50)>=80},

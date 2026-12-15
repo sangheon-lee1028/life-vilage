@@ -41,7 +41,6 @@
     B(1.2,.9,.8,0xe8eef4,-3.6,.45,-3.7);B(1.0,.08,.7,0x2a2a32,-3.6,.95,-3.7,{ns:true});const paper=B(.5,.02,.36,0xffffff,-3.6,1.0,-3.4,{ns:true});glow(.5,.04,.04,0x7aff9a,-3.1,.8,-3.3,root);
     B(.5,1.0,.5,0xe8e8ec,6.2,.5,3.2);M(cyl(.18,.38,14),0x9fd8ff,6.2,1.2,3.2,0x3a6a8a,.7);
     plant(-6.3,3.8,1.2);plant(6.2,-4.0,1.1);
-    for(const x of[-3.4,0,3.4])for(const z of[-2,1.4])glow(2.2,.07,.4,0xfafcff,x,4.1,z,root);
     for(const x of[-2,.4,2.0]){B(.04,.5,.04,0x2a2a30,x+.8,1.35,-.4,{ns:true});M(new THREE.ConeGeometry(.2,.2,12),0x2a8a5a,x+.8,1.65,-.4,0x0a2a18)}
     o.tick=(T)=>{paper.position.z=-3.4+((T*.4)%1)*.5;paper.visible=((T*.4)%3)<2};
   })();
@@ -70,7 +69,6 @@
     addNpc(o,-5,1.2,PI,{pose:'sit',age:60,male:true,outfit:OUT(0xc8a888,0x3a3a44)});addNpc(o,-3.2,2.6,PI,{pose:'sit',age:35,male:false,outfit:OUT(0xe8c0d0,0x3a3a44)});addNpc(o,-.4,.2,PI,{pose:'idle',age:44,male:true,outfit:OUT(0xdfe8ee,0x2a2a38,0x4a4a58,0x2a3a6a)});addNpc(o,4.2,1.2,PI,{pose:'idle',age:52,male:false,outfit:OUT(0xe0d0f0,0x2a2a38)});
     B(2.0,.1,.9,0x8a6a40,5.2,1.0,2.8);for(const dx of[-.9,.9])B(.08,1.0,.8,0x6a4020,5.2+dx,.5,2.8,{ns:true});for(let k=0;k<3;k++)B(.3,.02,.22,0xfafaf8,4.6+k*.5,1.06,2.8,{ns:true});M(cyl(.025,.2,6),0x2a3a8a,4.5,1.1,3.0);
     plant(6.2,-3.8,1.2);plant(-6.4,-3.8,1.1);B(.5,1.0,.5,0xe8e8ec,6.4,.5,-1.2);M(cyl(.18,.38,14),0x9fd8ff,6.4,1.2,-1.2,0x3a6a8a,.7);
-    for(const x of[-3.4,0,3.4])for(const z of[-2,1.4])glow(2.2,.07,.4,0xfafcff,x,4.1,z,root);
     o.tick=(T)=>{if(Math.floor(T*2)!==o._l){o._l=Math.floor(T*2);bd.upd(T)}};
   })();
 

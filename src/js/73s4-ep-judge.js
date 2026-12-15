@@ -37,13 +37,11 @@
 
   const HARD=Object.keys(CH).find(k=>/^rt2_hard_/.test(k)&&/어려운 판결/.test(CH[k].title));
   chain(HARD,'epJdg','rt_ep_jdg1','그날 아이가 법정을 나서며 그림 한 장을 두고 갔다.');
-  const _rs=hookIn('routeStep');
-  _rs.wrap=function(a,L){
-    _rs.apply(this,arguments);
+  hookPost('routeStep','ep-judge',function(a,L){
     try{
       if(S.over||S.dead||S.pending||S.stage!=='job'||!S.job||S.job.title!=='판사'||S.epJdg||(rtOf(S.job.title).m||0)<2)return;
       if(HARD){S.pending=HARD;L('⚖️ 오래 걸릴 사건 하나가 배당됐다.','big')}
     }catch(e){console.warn('episode',e)}
-  };
+  });
   DEX.push({id:'ep_jdg',cat:'특별한 순간',ico:'🧸',name:'열린 방문',rar:4,hint:'판사가 되어 아이를 지키는 판결 내리기',desc:'그림 속 방문이 활짝 열려 있었다.',test:()=>!!S.epJdgWin});
 })();

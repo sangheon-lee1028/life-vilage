@@ -2,6 +2,7 @@
 
     python tools/check.py              빌드한 뒤 전부 점검 (몇 분)
     python tools/check.py --no-build   이미 빌드한 것을 점검
+    python tools/check.py --quick      빠른 점검(약 1~2분): 3D 장면 화면 올리기를 빼고, 3D 장면 만들기·화면 올리기와 옛 인생 돌리기를 빼고 이벤트 정적 검사(2초) + life_audit 60판. build.py 가 빌드 끝에 자동으로 부른다
     python tools/check.py --lives 6    재능마다 인생을 6번씩 (기본 2번)
     python tools/check.py --seed 123   같은 인생을 다시 돌려 보기 (결과 맨 위에 적힌 번호)
 
@@ -46,16 +47,17 @@ TAIL = r"""
   await wait(2000);
   window.save=()=>{};
   await step('시작',async()=>{if(typeof newLife!=='function')throw new Error('게임이 열리지 않음');(window.__bootErrs||[]).forEach(e=>P.add('시작 오류: '+e))});
-  await step('재능별 코드',async()=>{await routeLoadAll();const st=__routeStat();stat['코드 묶음']=st.loaded.length+'/'+st.mods.length;
+  await step('재능별 코드',async()=>{await routeLoadAll();const st=__routeStat();
+    (window.__tickCheck?__tickCheck():[]).forEach(m=>P.add('tick 단계 순서 규칙 위반: '+m));stat['코드 묶음']=st.loaded.length+'/'+st.mods.length;
     st.mods.filter(m=>!st.loaded.includes(m)).forEach(m=>P.add('묶음을 불러오지 못함: '+m));
     if(window.__hookStray)__hookStray().forEach(h=>P.add('덧붙인 코드가 연결되지 않음: '+h))});
-  await step('3D 장면 만들기',async()=>{__w3dFlushAll();await wait(50);stat['3D 장면']=Object.keys(W3D.scenes()).length;
+  if(!__QUICK__)await step('3D 장면 만들기',async()=>{__w3dFlushAll();await wait(50);stat['3D 장면']=Object.keys(W3D.scenes()).length;
     const have=new Set(Object.keys(W3D.scenes()));
     const need={};
     if(typeof SL_WORK!=='undefined')for(const [job,l] of Object.entries(SL_WORK))l.forEach(k=>need[k]=job);
     if(typeof SL_STAGE_PLAN!=='undefined')for(const [job,p] of Object.entries(SL_STAGE_PLAN))Object.keys(p).forEach(k=>need[k]=job);
     for(const k in need)if(!have.has(k)&&k!=='home'&&k!=='village')P.add('직업 장면 목록에는 있는데 장면이 없음: '+k+' ('+need[k]+')')});
-  await step('3D 장면 화면에 올리기',async()=>{
+  if(!__QUICK__)await step('3D 장면 화면에 올리기',async()=>{
     const names=Object.keys(W3D.scenes()),dummy=W3D.person({male:true,age:25});let n=0;
     /* 게임이 스스로 장면을 바꾸던 중이면 끝날 때까지 기다린다(바쁜 동안 부탁한 장면은 뒤로 밀린다) */
     /* 화면 그리기를 멈춘다: 소프트웨어 GL 로 계속 그리면 장면 4천여 개를 올리다 제한 시간을 넘긴다. 장면을 놓고 움직이는 코드(sync·tick)는 그대로 돈다.
@@ -73,8 +75,8 @@ TAIL = r"""
       if(n%100===0){await phase('3D 장면 화면에 올리기: '+n+'/'+names.length);await idle()}
     }
     stat['화면에 올린 장면']=n+'/'+names.length;W3D.sync(null)});
-  await step('인생 돌리기',async()=>{
-    const talents=Object.keys(TALENT_BY);let lives=0,months=0,popups=0,ended=0;const seen=new Set();
+  if(!__QUICK__)await step('인생 돌리기',async()=>{
+    let talents=Object.keys(TALENT_BY);if(__QUICK__){talents=talents.sort(()=>Math.random()-.5).slice(0,10)}let lives=0,months=0,popups=0,ended=0;const seen=new Set();
     for(const tal of talents){for(let n=0;n<__LIVES__;n++){
       await phase('인생 돌리기: '+tal+' '+(n+1));
       newLife();S.talent=tal;lives++;
@@ -94,7 +96,7 @@ TAIL = r"""
             const f=APPLY[p]&&APPLY[p][x.id];
             if(!f)P.add('선택지를 눌러도 아무 일이 없음: '+p+' → '+x.id);else f();
           }else{tick();months++}
-          if(i%5===0)render();
+          if(!__QUICK__&&i%5===0)render();
         }catch(e){P.add(tal+' · '+at+': '+(e.message||e)+' '+String(e.stack||'').split('\n').slice(1,2).join('').trim());S.pending=null}
       }
       if(S.over||S.dead)ended++;
@@ -103,6 +105,14 @@ TAIL = r"""
   await step('미니게임 파일',async()=>{let ok=0;const ids=__MINIGAMES__;
     for(const id of ids){try{__inlineMod('minigames/'+id+'.js');if(window.MINIGAMES[id])ok++;else P.add('미니게임이 열리지 않음: '+id)}catch(e){P.add('미니게임 오류: '+id+' '+(e.message||e))}}
     stat['미니게임']=ok+'/'+ids.length});
+  if(__QUICK__)await step('이벤트 정적 검사',async()=>{
+    const r=__eventLint();stat['이벤트 정적 검사']=r.events+'개 · '+r.cells+'칸';
+    for(const [k,v] of Object.entries(r.bad))P.add('이벤트가 안 맞는 때에도 나올 수 있음: '+k+' · '+v)});
+  if(__QUICK__)await step('인생 점검(life_audit)',async()=>{
+    await __life({lives:60,seed0:__SEED__});const R=__lifeReport();stat['인생 점검']=R.lives+'판 · '+R.ticks+'달';
+    for(const [k,v] of Object.entries(R.stepErrs||{}))P.add('tick 단계 오류 '+k+' ('+v.n+'번): '+v.first);
+    for(const [k,n] of Object.entries(R.errs))P.add('인생 점검 오류('+n+'번): '+k+' · 씨앗 '+JSON.stringify((R.errSeeds[k]||[]).map(x=>x.seed)));
+    for(const r of R.rows){if(/^글\|군인 아닌데 군대말\|bootcamp/.test(r.k))continue;P.add('인생 점검 위반('+r.n+'번): '+r.k+' · '+(r.ex||[]).join(' // ').slice(0,120))}});
   await send('/report',{stat,bad:P.bad,note:P.note});
 })();
 </script>
@@ -135,7 +145,9 @@ def main():
         print('✗ Chrome 이나 Edge 를 찾지 못했어요'); return 1
     page = open(os.path.join(ROOT, 'publish-village.html'), encoding='utf-8').read()
     ids = sorted(f[:-3] for f in os.listdir(os.path.join(ROOT, 'minigames')) if f.endswith('.js') and not f.startswith('_') and not f.endswith('_src.js'))   # _src 는 게시본에 안 넣는 원본 사본
-    tail = TAIL.replace('__LIVES__', str(lives)).replace('__MINIGAMES__', json.dumps(ids))
+    quick = '--quick' in args
+    audit = (open(os.path.join(ROOT, 'tools', 'life_audit.js'), encoding='utf-8').read() + '\n' + open(os.path.join(ROOT, 'tools', 'event_lint.js'), encoding='utf-8').read()) if quick else ''
+    tail = ('<script>' + audit + '</script>' if quick else '') + TAIL.replace('__QUICK__', 'true' if quick else 'false').replace('__SEED__', str(seed)).replace('__LIVES__', str(lives)).replace('__MINIGAMES__', json.dumps(ids))
     body = ('<!doctype html><meta charset="utf-8">' + HEAD.replace('__SEED__', str(seed)) + page + tail).encode('utf-8')
     got = {'report': None, 'phase': '브라우저 켜기', 'at': time.time()}
     done = threading.Event()
@@ -155,13 +167,13 @@ def main():
             else:
                 name = data.split(':')[0]
                 if name != got['phase'].split(':')[0]:
-                    print('  …', name, flush=True)
+                    print('  …', name, f'({round(time.time() - t0)}초)', flush=True)
                 got['phase'], got['at'] = data, time.time()
 
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     prof = tempfile.mkdtemp(prefix='check_')   # 따로 쓰는 프로필: 내 브라우저의 저장 기록을 건드리지 않는다
-    print(f'점검 시작 (번호 {seed}, 재능마다 인생 {lives}번)', flush=True)
+    print(f'점검 시작 (번호 {seed}, ' + ('빠른 점검' if quick else f'재능마다 인생 {lives}번') + ')', flush=True)
     t0 = time.time()
     br = subprocess.Popen([BROWSERS[0], '--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist',
                            '--mute-audio', '--no-first-run', '--window-size=1200,800', '--user-data-dir=' + prof,

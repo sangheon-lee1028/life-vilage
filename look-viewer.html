@@ -660,7 +660,7 @@ function disposePerson(p){if(p&&p.g.parent)p.g.parent.remove(p.g)}
 function poseTick(p,pose,t){
   if(p.lazy)p.build();   // 장면 인물은 처음 움직일 때 몸을 만든다(05-0020-helpers.js lazyPerson)
   if(p.blob)p.blob.visible=!p.g.rotation.x&&!['sit','study','game','cheers','read','nap','sleep','swim'].includes(pose);
-  if(p.mask){const sc=(typeof S!=='undefined'&&S&&S.scene)||'';p.mask.visible=!!window.__maskOn&&!(sc==='home'||sc.startsWith('home_')||['covid_news','olympic_home','kidsroom','nursery','bedroom'].includes(sc))}   // 2020년: 집 밖에서는 모두 마스크
+  if(p.mask){const sc=(typeof S!=='undefined'&&S&&S.scene)||'';p.mask.visible=!!window.__maskOn&&!(sc==='home'||sc.startsWith('home_')||['covid_news','kidsroom','nursery','bedroom'].includes(sc))}   // 2020년: 집 밖에서는 모두 마스크
   const {body,head,legs,arms}=p;
   if(!p.bat){p.bat=box(.14,1.5,.14,0xc99a5a,0,-.9,.35,arms[0],{ns:true});p.bat.rotation.x=-.6;p.bat.visible=false}
   p.bat.visible=pose==='swing';

@@ -42,8 +42,8 @@
     for(const [x,y,z,c] of[[-4,6.4,2.6,0xe83a3a],[-7,7.4,-1.5,0x3a8ae8],[3,7.0,-8,0xffd23f]]){const k=M(new THREE.BoxGeometry(.9,.9,.03),c,x,y,z);k.rotation.z=PI/4;M(new THREE.CylinderGeometry(.01,.01,y-.2,5),0xdddddd,x,y/2,z+.01)}
     for(const [x,z,c] of[[-7,9,0xff4a6a],[-6.4,9.3,0xffd23f],[-5.8,9.1,0x4aa0ff]]){M(sph(.34),c,x,2.6+(x%1)*.2,z);B(.02,2.3,.02,0xdddddd,x,1.3,z,{ns:true})}
     for(let k=0;k<30;k++)B(.1,.02,.1,0xffc8dc,-10+((k*47)%200)/10,.06,-9+((k*61)%160)/10,{ns:true});
-    addNpc(o,-5,1.2,Math.PI,{pose:'sit',age:20,male:false,y:.1});addNpc(o,-6.4,1.8,Math.PI*.6,{pose:'sit',age:21,male:true,y:.1});
-    B(2.4,.06,1.8,0xe85a7a,-5.7,.09,1.5,{ns:true});B(.5,.3,.4,0xb88a58,-5.2,.28,1.8,{ns:true});
+    for(const [x,z,yaw] of[[-5,1.2,Math.PI],[-6.4,1.8,Math.PI*.6]]){const g=new THREE.Group();g.position.set(x,.1,z);g.rotation.y=yaw-Math.PI;root.add(g);chair(g,0,0,0x3a7a5a,0x3a7a5a);addNpc(o,x,z,yaw,{pose:'sit',age:x>-6?20:21,male:x<=-6,y:-.06})}
+    B(2.4,.06,1.8,0xe85a7a,-5.7,.09,1.5,{ns:true});B(.5,.3,.4,0xb88a58,-5.6,.28,2.7,{ns:true});
   });
 
   /* 🌇 한강 */

@@ -9,28 +9,29 @@ const slFam=()=>SL_FAM[S.family]||SL_FAM.mid;
 const slSchool=()=>['middle','high'].includes(S.stage);
 /* 달마다 하는 일 */
 (function(){
-  const _fc=hookIn('freeChoice');
-  _fc.wrap=function(){
+  hookAround('freeChoice','school-life',_fc=>function(){
     if(!slSchool()||S.delinqRoute||!S.talent)return _fc.apply(this,arguments);
-    const f=slFam(),opts=[],add=(a,w)=>{if(w>0&&!invalid(a)&&a!=='dropout')opts.push([a,w])};
+    const f=slFam(),opts=[],add=(a,w)=>{if(w>0&&!invalid(a))opts.push([a,w])};
     const ag=Math.max(13,S.year-2000);
-    add('study',hasT('diligent')?5.5:4);
-    add('hangout',3.5*(1-f.work));add('parttime',3.5*f.work);
+    /* 중학교는 놀고, 고등학교는 공부한다 (단계별 가중치) */
+    const mid=S.stage==='middle';
+    add('study',mid?(hasT('diligent')?4.5:3):(hasT('diligent')?8:6.5));
+    add('hangout',mid?5:2.5*(1-f.work));add('parttime',mid?0:3.5*f.work);
     add('exercise',S.sportLike?2.8:.5);
     add('rest',(S.mental<40||S.health<40)?6:1.2);
-    add('game',hasT('lazy')||hasT('shy')?2:.9);
-    if(ag>=15&&!S.partner)add('date',1);
-    add('hobby',1);add('amuse',.6);add('pool',.4);add('travel',.3);
+    add('game',hasT('lazy')||hasT('shy')?2:(mid?2.5:.9));
+    if(ag>=15&&!S.partner)add('date',mid?.7:1);
+    add('hobby',1);
+    if(mid){add('amuse',1.6);add('pool',1.1);add('travel',.5)}
     if(S.pet)add('pet',2);
     const tot=opts.reduce((s,o)=>s+o[1],0);let r=Math.random()*tot;
     for(const [a,w] of opts){if((r-=w)<=0)return a}
     return 'rest';
-  };
+  });
 })();
 /* 공부: 학원 / 집 자습 */
 (function(){
-  const _pd=hookIn('pickDetailOpt');
-  _pd.wrap=function(a){
+  hookAround('pickDetailOpt','school-life-2',_pd=>function(a){
     if(a==='study'&&slSchool()&&S.talent&&!S.nextDetail){
       S.lastDetailId=null;
       const academy=Math.random()<slFam().academy;
@@ -39,15 +40,13 @@ const slSchool=()=>['middle','high'].includes(S.stage);
         :{id:'sl_self',act:false,sc:'study',text:(n,s)=>bagPick('s_self',[`${n}은(는) 집 책상에서 혼자 교재를 풀었다. 모르는 문제에서 한참 막혔지만 끝까지 붙들었다.`,`${n}은(는) 책상에 스탠드를 켜고 조용히 한 단원을 끝냈다.`,`${n}은(는) 인터넷 강의를 두 번 돌려 보고 겨우 알아들었다.`,`${n}은(는) 계획표를 새로 짜고 첫 칸에 동그라미를 쳤다.`,`${n}은(는) 공부하다 책상 정리를 시작할 뻔했지만 참았다.`,`${n}은(는) 틀린 문제를 다시 풀어 이번엔 맞혔다.`])+` (학업 +2, 멘탈 +1)`,fx:{grade:2,mental:1}};
     }
     return _pd.apply(this,arguments);
-  };
+  });
 })();
 /* 동아리: 재능 분야와 맞으면 스펙이 더 오른다 */
 const SL_CLUB_FIELD={band:['music','star'],science:['sci','it','med'],volunteer:['med','edu','law'],book:['art','edu','law'],cook:['cook'],film:['art','star','media'],theater:['star'],sports:['sport','army'],art:['art'],coding:['it'],debate:['law','fin'],animal:['med','sci','trip','care']};
 const slClubFit=id=>!!(S&&S.talent&&(SL_CLUB_FIELD[id]||[]).includes(S.talent));
 (function(){
-  const _cs=hookIn('clubStep');
-  _cs.wrap=function(a,L){
-    _cs.apply(this,arguments);
+  hookPost('clubStep','school-life-3',function(a,L){
     try{
       const mine=[S.club,S.club2].filter(Boolean);
       for(const id of mine){
@@ -57,5 +56,5 @@ const slClubFit=id=>!!(S&&S.talent&&(SL_CLUB_FIELD[id]||[]).includes(S.talent));
         else if(Math.random()<.3)applyFx({spec:1});
       }
     }catch(e){}
-  };
+  });
 })();

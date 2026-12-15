@@ -6,12 +6,6 @@ const ARTIST={
  photog:{t:'사진작가',ico:'📷',pay:450,p:()=>.05+S.spec/450+S.social/700,msg:'📷 공모전 입상과 함께 첫 전시 제안을 받았다. 벽에 걸린 내 사진 앞에서 사람들이 발을 멈췄다. 사진작가로 데뷔했다!'},
  singer:{t:'가수',ico:'🎤',pay:600,p:()=>.04+S.spec/480+S.social/500,msg:'🎤 오디션에 합격해 첫 음원을 발표했다. 라디오에서 내 목소리가 흘러나왔다. 가수로 데뷔했다!'},
  rapper:{t:'래퍼',ico:'🎧',pay:560,p:()=>.04+S.spec/460+S.social/520,msg:'🎧 랩 배틀 우승을 계기로 첫 믹스테이프를 냈다. 마이크를 잡자 관객이 가사를 따라 외쳤다. 래퍼로 데뷔했다!'}};
-function artistTick(pr,L,n){
-  applyFx({money:30,mental:-1});
-  const A=ARTIST[pr.sub||'singer']||ARTIST.singer;
-  const p=A.p()+(['가수','디자이너'].includes(S.dream)?.04:0);
-  if(Math.random()<p){S.job={tier:'전문직',title:A.t,pay:A.pay,kind:'artist',sub:pr.sub};S.stage='job';S.stageT=0;S.prep=null;S.hist.push(`${S.year} ${A.t}로 데뷔`);L(`${A.msg} (행복 +20)`,'big');applyFx({happy:20,mental:8})}
-}
 const isArt=(s,t)=>s.stage==='job'&&s.job&&s.job.title===t;
 EVENTS.push(
  ES('exhibition',2.4,s=>isArt(s,'화가'),s=>'작은 갤러리에서 개인전이 열렸다. 낯선 사람이 그림 앞에서 한참을 서 있다가 "이 그림, 팔 수 있나요?"라고 물었다. (돈 +120, 행복 +6)',{money:120,happy:6}),

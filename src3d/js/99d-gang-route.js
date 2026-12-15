@@ -37,17 +37,14 @@ APPLY.gg_do.tour=()=>{S.pending='gg_tour';return '발길 닿는 대로 동네를
 APPLY.gg_boss.tour=()=>{S.pending='gg_tour';return '내 구역을 직접 걸어 보기로 했다.'};
 /* 지역의 왕 길: 거의 매달 오늘의 행동이 뜬다 */
 (function(){
-  const _tk=hookIn('tick');
-  _tk.wrap=function(){
-    const r=_tk.apply(this,arguments);
+  tickStep('gang-route',function(){
     try{
-      if(!S||S.over||S.dead||S.pending||!S.gang||S.slAura!=='gang')return r;
-      if(['prison','army'].includes(S.stage))return r;
-      if(S.ggCool>0){S.ggCool--;return r}
+      if(!S||S.over||S.dead||S.pending||!S.gang||S.slAura!=='gang')return;
+      if(['prison','army'].includes(S.stage))return;
+      if(S.ggCool>0){S.ggCool--;return}
       if(Math.random()<.6){S.pending=S.gang.tier>=5?'gg_boss':'gg_do';S.ggCool=1}
     }catch(e){console.warn('gang-route',e)}
-    return r;
-  };
+    });
 })();
 DEX.push({id:'gang_tour',cat:'어두운 길',ico:'🗺️',name:'동네를 걷다',rar:1,hint:'조직 길에서 동네를 돌아다니기',desc:'내 구역의 골목을 하나씩 걸었다. 눈길이 따라붙었다.',test:()=>!!(S&&S.gang&&S.ggTourN)});
 {const _a=APPLY.gg_tour;for(const k of Object.keys(GT_PLACES)){const f=_a[k];_a[k]=()=>{S.ggTourN=(S.ggTourN||0)+1;return f()}}}

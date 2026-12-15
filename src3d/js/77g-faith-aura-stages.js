@@ -52,9 +52,7 @@ function faPose(key,sc,st){
   return typeof slPoseOf==='function'?slPoseOf(sc):'idle';
 }
 (function(){
-  const _tk=hookIn('tick');
-  _tk.wrap=function(){
-    const r=_tk.apply(this,arguments);
+  tickStep('faith-aura-stages',function(){
     try{window.__jobTitle=S&&S.job?S.job.title:''}catch(e){}   /* 3D 장면(의료 취임 축하 현수막)이 직업 이름을 읽는다 */
     try{w3dWantSync()}catch(e){}
     try{
@@ -69,13 +67,13 @@ function faPose(key,sc,st){
           else if(S.gang.tier<st+1)gangRank(st+1,(x,c)=>addLog(x,c));
         }
       }
-      if(!S||S.over||S.pending||!V.act)return r;
-      const ro=faRoute();if(!ro)return r;
-      const plan=SL_STAGE_PLAN[ro.key];if(!plan)return r;
-      const sc=slSceneOf(V.act);if(!SL_BLAND.includes(sc))return r;
+      if(!S||S.over||S.pending||!V.act)return;
+      const ro=faRoute();if(!ro)return;
+      const plan=SL_STAGE_PLAN[ro.key];if(!plan)return;
+      const sc=slSceneOf(V.act);if(!SL_BLAND.includes(sc))return;
       const okAt=s=>Object.keys(plan).filter(x=>plan[x].includes(s));
       const scenes=W3D.scenes?W3D.scenes():null;
-      const ok=okAt(ro.st).filter(x=>!scenes||scenes[x]);if(!ok.length)return r;
+      const ok=okAt(ro.st).filter(x=>!scenes||scenes[x]);if(!ok.length)return;
       const cand=ok.filter(x=>x!==S.slLastWork),arr=cand.length?cand:ok;
       const pick=arr[Math.floor(Math.random()*arr.length)];S.slLastWork=pick;
       const pose=faPose(ro.key,pick,ro.st),key='fa:'+pick+':'+pose;
@@ -83,6 +81,5 @@ function faPose(key,sc,st){
       if(/^(gang_|fight_|gamble|club|work_bar)/.test(pick)&&!W3_MOOD[key])W3_MOOD[key]=pick==='gang_turf'?'night':'dim';
       V.act=key;V.start=performance.now();V.until=V.start+SCENE_MS;
     }catch(e){console.warn('faith-aura-stages',e)}
-    return r;
-  };
+    });
 })();

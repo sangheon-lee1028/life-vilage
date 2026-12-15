@@ -128,7 +128,7 @@ function surf(kind,c,w,d,s){
   const base=TEXB[k]||(TEXB[k]=new THREE.CanvasTexture(patternCanvas(kind,c)));
   const t=base.clone();t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(Math.max(1,w/s),Math.max(1,d/s));
   if(renderer.capabilities&&renderer.capabilities.getMaxAnisotropy)t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
-  return new THREE.MeshLambertMaterial({map:t});
+  const m=new THREE.MeshLambertMaterial({map:t});m.userData.tint=c;return m;
 }
 
 /* 직접 그린 그림판(칠판 글씨, 포스터, 도면 등): draw(ctx,폭,높이)가 그린다. 글꼴이 늦게 와도 다시 그린다 */

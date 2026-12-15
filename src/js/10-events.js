@@ -76,7 +76,7 @@ E(2,s=>civ(s)&&ag(s)>=15,s=>`다이어트에 도전했다. 닭가슴살은 맛�
 E(3,s=>ag(s)>=18&&civ(s)&&!s.flags.lic,s=>`운전면허 시험에 합격했다! 도로주행은 간신히 통과했다. (스펙 +4, 행복 +4)`,{spec:4,happy:4,money:-100},s=>{s.flags.lic=1;s.hist.push(`${s.year} 운전면허 취득`)}),
 E(2,s=>(uni(s)||isJob(s))&&!s.flags.moved,s=>`처음으로 자취를 시작했다. 자유롭지만 빨래는 누가 해주지 않는다. (행복 +4, 멘탈 -2)`,{happy:4,mental:-2,money:-100},s=>{s.flags.moved=1;s.hist.push(`${s.year} 자취 시작`)}),
 E(3,s=>isJob(s)&&!s.flags.firstpay,s=>`첫 월급을 받았다! 부모님께 선물을 사드렸다. (행복 +6, -40만원)`,{happy:6,money:-40},s=>{s.flags.firstpay=1}),
-E(2,s=>outs(s),s=>`알바 월급날! 통장에 찍힌 숫자가 반가웠다. (행복 +4, +40만원)`,{happy:4,money:40}),
+E(2,s=>outs(s)&&ag(s)>=17,s=>`알바 월급날! 통장에 찍힌 숫자가 반가웠다. (행복 +4, +40만원)`,{happy:4,money:40}),
 E(2,s=>uni(s),s=>`선배가 밥을 사줬다. 나도 언젠간 후배에게 사줘야지. (행복 +3, 인맥 +3)`,{happy:3,social:3}),
 E(2,s=>uni(s),s=>`교수님과 면담을 했다. 의외로 따뜻한 조언을 들었다. (학업 +3, 스펙 +2)`,{grade:3,spec:2}),
 /* --- 대학 --- */
@@ -113,8 +113,8 @@ E(3,s=>hunt(s),s=>`부모님의 "취업은 언제 하니?"라는 말이 비수�
 E(3,s=>outs(s),s=>`검정고시 학원에 등록했다. 늦었다고 생각했던 때가 가장 빠른 때다. (학업 +3)`,{grade:3,money:-30},s=>{s.prog++}),
 E(3,s=>outs(s),s=>`'내 길이 맞나' 하는 생각에 잠 못 이뤘다. (멘탈 -3)`,{mental:-3}),
 E(3,s=>outs(s),s=>`친구들이 대학 생활 사진을 올린 걸 보고 부러웠다. (멘탈 -4, 행복 -2)`,{mental:-4,happy:-2}),
-E(2,s=>outs(s),s=>`알바 점장님이 일 잘한다고 인정해줬다. (스펙 +3, +30만원, 행복 +3)`,{spec:3,money:30,happy:3}),
-E(2,s=>outs(s),s=>`PC방 알바를 하며 사장님 몰래 게임 한 판을 했다. 들키진 않았다. (행복 +4, +40만원)`,{happy:4,money:40}),
+E(2,s=>outs(s)&&ag(s)>=17,s=>`알바 점장님이 일 잘한다고 인정해줬다. (스펙 +3, +30만원, 행복 +3)`,{spec:3,money:30,happy:3}),
+E(2,s=>outs(s)&&ag(s)>=17,s=>`PC방 알바를 하며 사장님 몰래 게임 한 판을 했다. 들키진 않았다. (행복 +4, +40만원)`,{happy:4,money:40}),
 E(2,s=>outs(s),s=>`편의점 단골 할머니가 챙겨온 귤을 건네주셨다. 마음이 따뜻해졌다. (행복 +4, 멘탈 +3)`,{happy:4,mental:3})
 );
 EVENTS.push(
@@ -147,7 +147,7 @@ EVENTS.push(
 /* --- 지역 --- */
 E(2,s=>R_('서울')(s)&&ag(s)>=14,s=>`지하철 2호선 출퇴근길이 지옥이었다. 사람에 밀려 내릴 곳을 지나쳤다. (멘탈 -3, 체력 -2)`,{mental:-3,health:-2}),
 E(2,s=>R_('서울')(s)&&civ(s),s=>`한강 야경을 보며 친구와 오래 이야기했다. (행복 +4, 인맥 +2)`,{happy:4,social:2}),
-E(2,s=>R_('경기')(s)||R_('인천')(s),s=>`광역버스에서 두 시간씩 졸며 통학·출근했다. (체력 -3, 멘탈 -2)`,{health:-3,mental:-2}),
+E(2,s=>R_('경기')(s)||R_('인천')(s),s=>`광역버스에서 두 시간씩 졸며 ${['middle','high'].includes(s.stage)?'통학':'통학·출근'}했다. (체력 -3, 멘탈 -2)`,{health:-3,mental:-2}),
 E(3,s=>R_('부산')(s)&&civ(s),s=>`해운대 바다를 보며 돼지국밥을 먹었다. 이 맛에 부산이다. (행복 +5, 멘탈 +3)`,{happy:5,mental:3}),
 E(2,s=>R_('대구')(s),s=>`대구의 폭염에 땀이 줄줄 흘렀다. 에어컨 없이는 못 산다. (체력 -3)`,{health:-3}),
 E(2,s=>R_('대전')(s),s=>`성심당에서 튀김소보로를 줄 서서 사 먹었다. (행복 +4)`,{happy:4}),
@@ -207,18 +207,7 @@ E(2,s=>rt(s),s=>`부모님이 학교에 불려오셨다. 부모님의 눈물을 
 E(4,s=>((s.smoke||0)>=35||(s.drink||0)>=35)&&!s.quitOffered,s=>`몸이 보내는 신호가 심상치 않다. 기침이 멎지 않고 숨이 찬다. (체력 -3)`,{health:-3},s=>{s.pending='quit';s.quitOffered=1})
 );
 const jt=(s,t)=>s.stage==='job'&&s.job&&s.job.tier===t, jj=(s,t)=>s.stage==='job'&&s.job&&s.job.title===t;
-const inPrep=s=>s.stage==='prep'&&s.prep&&s.prep.kind==='exam', inArtist=s=>s.stage==='prep'&&s.prep&&s.prep.kind==='artist';
 EVENTS.push(
-/* --- 회사 종류별 --- */
-E(2,s=>jt(s,'대기업'),s=>`연말 인사평가에서 좋은 평가를 받았다. (스펙 +4, +150만원)`,{spec:4,money:150}),
-E(3,s=>jt(s,'대기업'),s=>`대형 프로젝트 마감으로 몇 주를 밤새웠다. (멘탈 -6, 체력 -4, +80만원)`,{mental:-6,health:-4,money:80}),
-E(3,s=>jt(s,'공기업·공공기관'),s=>`칼퇴하고 취미 생활을 즐겼다. 이게 공기업의 맛이다. (행복 +5, 멘탈 +3)`,{happy:5,mental:3}),
-E(2,s=>jt(s,'외국계 기업'),s=>`영어 화상회의에서 의견을 냈다. 동료들이 놀랐다. (스펙 +4, 멘탈 -2)`,{spec:4,mental:-2}),
-E(3,s=>jt(s,'스타트업'),s=>`투자 유치 소식! 회사가 들썩인다. (스펙 +3, 행복 +5, +100만원)`,{spec:3,happy:5,money:100}),
-E(2,s=>jt(s,'스타트업'),s=>`자금난으로 월급이 밀렸다. (멘탈 -6, -60만원)`,{mental:-6,money:-60}),
-E(2,s=>jt(s,'중소기업'),s=>`사장님이 직접 일을 가르쳐 주셨다. 여러 업무를 배운다. (스펙 +4)`,{spec:4}),
-E(2,s=>jt(s,'중견기업'),s=>`팀 회식에서 팀장님과 가까워졌다. (인맥 +4, 행복 +2)`,{social:4,happy:2}),
-E(2,s=>jt(s,'계약직·프리랜서'),s=>`계약 연장 여부로 불안한 날들이 이어졌다. (멘탈 -5)`,{mental:-5}),
 /* --- 직업별 --- */
 E(3,s=>jj(s,'의사'),s=>`응급실 당직을 서며 며칠 밤을 새웠다. (체력 -5, 멘탈 -4, 스펙 +3)`,{health:-5,mental:-4,spec:3}),
 E(2,s=>jj(s,'의사'),s=>`어려운 수술을 성공적으로 마치고 환자 가족의 감사 인사를 받았다. (행복 +8)`,{happy:8}),
@@ -243,17 +232,7 @@ E(3,s=>jj(s,'항공 승무원'),s=>`기내 난기류 속에서도 침착하게 �
 E(3,s=>jj(s,'항공 승무원'),s=>`해외 도시에서 레이오버. 낯선 거리를 신나게 돌아다녔다. (행복 +7, 체력 -2)`,{happy:7,health:-2}),
 E(2,s=>jj(s,'항공 승무원'),s=>`시차 적응에 실패해 며칠간 비몽사몽이었다. (체력 -5, 멘탈 -3)`,{health:-5,mental:-3}),
 /* --- 대학원 --- */
-E(3,s=>s.stage==='grad',s=>`교수님과의 면담에서 논문 방향을 잡았다. (스펙 +3, 멘탈 +2)`,{spec:3,mental:2}),
-E(3,s=>s.stage==='grad',s=>`실험이 계속 실패해 연구실에서 밤을 새웠다. (멘탈 -5, 체력 -3)`,{mental:-5,health:-3}),
-E(2,s=>s.stage==='grad',s=>`학회에서 첫 발표를 마쳤다. (스펙 +4, 인맥 +3)`,{spec:4,social:3}),
-E(2,s=>s.stage==='grad',s=>`연구비 정산이 늦어져 생활비가 빠듯하다. (-20만원, 멘탈 -2)`,{money:-20,mental:-2}),
 /* --- 시험 준비 --- */
-E(3,inPrep,s=>`스터디 그룹에서 서로 힘이 되어주었다. (인맥 +3, 멘탈 +3)`,{social:3,mental:3}),
-E(3,inPrep,s=>`모의고사 점수가 오르지 않아 슬럼프가 왔다. (멘탈 -5)`,{mental:-5}),
-E(2,inPrep,s=>`모의고사에서 고득점을 받았다! (행복 +5, 학업 +2)`,{happy:5,grade:2}),
-E(2,inPrep,s=>`부모님의 응원 문자에 눈물이 핑 돌았다. (멘탈 +4, 행복 +2)`,{mental:4,happy:2}),
-E(3,inArtist,s=>`버스킹에 지나가던 사람들이 박수를 쳐줬다. (행복 +5, 인맥 +2)`,{happy:5,social:2}),
-E(2,inArtist,s=>`오디션에서 탈락했다. 다시 연습실로. (멘탈 -4)`,{mental:-4}),
 /* --- 여행 --- */
 E(2,s=>(s.trips||0)>=1&&civ(s),s=>`여행 사진을 정리하다 추억에 잠겼다. 또 떠나고 싶다. (행복 +4)`,{happy:4}),
 E(2,s=>(s.trips||0)>=2&&civ(s),s=>`여행에서 만난 외국인 친구와 연락을 이어가고 있다. (인맥 +4, 스펙 +2)`,{social:4,spec:2})
@@ -413,14 +392,7 @@ function tick(){
   if(a==='selfend'){S.log.shift();endLife('self');return}
   const mul=S.inspired?1.5:1;S.inspired=false;
   S.lastAct=a;playScene(a);if(a==='travel')pickDest();if(a==='exercise')pickSport();if(a==='amuse'||a==='pool')S.lv=Math.random()<.5?1:0;
-  if(a==='dropout'){meetMomentStart(a,L,n)}
-  else if(false){
-    const was=S.stage;
-    L(`${ga(n)} 부모님과 선생님의 만류에도 ${was==='univ'?'대학을 자퇴':'학교를 자퇴'}했다.`,'big');
-    S.stage=was==='middle'?'dropM':was==='high'?'dropH':'gap';S.stageT=0;S.prog=0;S.tier=null;
-    S.hist.push(`${S.year} ${was==='middle'?'중학교':was==='high'?'고등학교':'대학'} 자퇴`);
-    applyFx({happy:5,mental:5,social:-5,grade:-8});
-  }else{
+  {
     const det=pickDetailOpt(a);const NT=det?det.text(n,S):NARR[a](n);
     if(wasFree&&!['army'].includes(S.stage))L(WHISPER_TAG+NT,'');else L(NT,'');
     if(S.stage==='job'&&a==='parttime'){L('야근 수당을 챙겼다. 몸은 힘들다.','')}
@@ -445,17 +417,8 @@ function tick(){
       S.married=true;S.money=Math.max(0,S.money-150);
       L(`${eun(n)} 연인과 결혼식을 올렸다! 💍 (행복 +15, -150만원)`,'big');applyFx({happy:15,mental:3});S.hist.push(`${S.year} 결혼 (${age()}세)`);
     }
-    {const _d=S.lastDetailId;S.curDetail=_d;lifeAction(a,L,n);S.lastDetailId=_d;decisionAction(a,L,n);S.lastDetailId=_d;familyAction(a,L,n);S.lastDetailId=_d;politicsAction(a,L,n);S.lastDetailId=_d;proAction(a,L,n);S.lastDetailId=_d;tragedyAction(a,L,n);S.lastDetailId=_d;darkAction(a,L,n);S.lastDetailId=_d;clergyAction(a,L,n);S.lastDetailId=_d;prisonAction(a,L,n);S.lastDetailId=null}
+    {const _d=S.lastDetailId;S.curDetail=_d;lifeAction(a,L,n);S.lastDetailId=_d;decisionAction(a,L,n);S.lastDetailId=_d;familyAction(a,L,n);S.lastDetailId=_d;tragedyAction(a,L,n);S.lastDetailId=_d;clergyAction(a,L,n);S.lastDetailId=_d;prisonAction(a,L,n);S.lastDetailId=null}
     if(a==='startup'){S.pending='shopType';L(`${ga(n)} 자기 가게를 차리기로 마음먹었다. 어떤 가게를 열까?`,'big')}
-    if(a==='smoke'||a==='drink'){
-      S[a]=cl((S[a]||0)+Math.round((a==='smoke'?12:10)*MPF));
-      if(S.stage==='army'&&a==='drink'&&Math.random()<.15){L(`부대 안에서 몰래 마시다 적발되어 징계를 받았다… (멘탈 -6, 행복 -5)`,'big');applyFx({mental:-6,happy:-5})}
-      if(age()<19){
-        S.delinq=cl((S.delinq||0)+Math.round(5*MPF));
-        if(!S.warned){S.warned=1;L(`※ 미성년자의 음주·흡연은 건강에 해롭고 학교 징계 대상이에요.`,'ev')}
-        if(Math.random()<.22){S.record=(S.record||0)+1;L(`선생님께 걸렸다… 징계를 받고 부모님께 연락이 갔다. (생활기록부 +1, 멘탈 -6, 학업 -4)`,'big');applyFx({mental:-6,grade:-4})}
-      }
-    }
     if(['club','hunting','blind','gwating'].includes(a)&&!meetMomentStart(a,L,n)){
       const base={club:.12,hunting:.18,blind:.35,gwating:.3}[a];
       const p=Math.min(.6,Math.max(.03,base*.75+S.social/350+S.happy/700+LB()*.5))*(mul>1?1.15:1)*MPF;
@@ -473,48 +436,12 @@ function tick(){
         }
       }
     }
-    if(a==='steal'){
-      const g=ri(40,120);S.money+=g;S.delinq=cl((S.delinq||0)+Math.round(8*MPF));
-      if(Math.random()<(hasT('careful')?.3:.45)*MPF)startCrime('theft');
-      else L(`아무 일 없이 빠져나왔다. 가슴이 두근거린다. (+${g}만원) 하지만 언젠가 잡힐지도 모른다.`,'ev');
-    }
-    if(a==='murder'){S.delinq=100;startCrime('homicide');const _v=S.curDetail||'stranger';if(S.crime)S.crime.victim=_v;murderTrace(_v,L)}
     if(a==='family'){for(const k of (S.kidsList||[]))k.bond=cl((k.bond||40)+8)}
-    if(a==='hit'&&S.stage==='army'&&!(S.curDetail&&HITT[S.curDetail])){
-      S.delinq=cl((S.delinq||0)+Math.round(12*MPF));
-      if(!S.warned3){S.warned3=1;L(`※ 군대 내 폭행·가혹행위는 영창 징계, 군사재판, 형사처벌 대상이에요.`,'ev')}
-      const r=Math.random()/MPF;
-      if(r<.15)startCrime('assault');
-      else if(r<.5){S.record=(S.record||0)+1;L(`폭행 사실이 드러나 헌병대 조사 끝에 영창 징계를 받았다… (멘탈 -8, 행복 -6)`,'big');applyFx({mental:-8,happy:-6})}
-      else L(`맞은 후임의 겁에 질린 표정이 마음에 남았다. 아직 보고되지는 않았지만… (멘탈 -3)`,'ev');
-    }
-    if(a==='hit'&&['middle','high'].includes(S.stage)&&!(S.curDetail&&HITT[S.curDetail])){
-      S.delinq=cl((S.delinq||0)+Math.round(12*MPF));
-      if(!S.warned2){S.warned2=1;L(`※ 학교폭력은 피해 학생에게 깊은 상처를 남기고, 학폭위·징계·전학·퇴학, 심하면 형사처벌로 이어질 수 있어요.`,'ev')}
-      const r=Math.random()/MPF;
-      if(r<.12)startCrime('assault');
-      else if(r<.5){S.record=(S.record||0)+1;S.pending='remorse';playD('schoolcommittee');L(`학교폭력 신고가 접수되어 학폭위가 열렸다… (생활기록부 +1, 멘탈 -8)`,'big');applyFx({mental:-8})}
-      else L(`맞은 친구의 겁에 질린 표정이 오래 마음에 남았다. 아직 신고는 되지 않았지만… (멘탈 -3)`,'ev');
-    }
-    if(a==='bully'&&S.stage==='army'){
-      S.delinq=cl((S.delinq||0)+Math.round(10*MPF));
-      if(!S.warned3){S.warned3=1;L(`※ 군대 내 가혹행위·괴롭힘은 징계, 군사재판, 형사처벌 대상이에요.`,'ev')}
-      const r=Math.random()/MPF;
-      if(r<.10)startCrime('assault');
-      else if(r<.35){S.record=(S.record||0)+1;L(`후임이 군 인권센터에 신고해 영창 징계를 받았다… (멘탈 -8, 행복 -6)`,'big');applyFx({mental:-8,happy:-6})}
-      else L(`후임의 겁먹은 눈빛이 오래 마음에 남았다. (멘탈 -2)`,'ev');
-    }
-    if(a==='bully'&&S.stage!=='army'){
-      S.delinq=cl((S.delinq||0)+Math.round(10*MPF));
-      if(Math.random()<.3){S.record=(S.record||0)+1;S.pending='remorse';L(`학교폭력 신고가 접수되어 학폭위가 열렸다… (생활기록부 +1, 멘탈 -8)`,'big');applyFx({mental:-8})}
-      else L(`괴롭힘을 당한 친구의 어두운 표정이 오래 마음에 남았다. (멘탈 -2)`,'ev');
-    }
     if(['dropM','dropH','gap'].includes(S.stage)&&a==='study'&&(S.mo||0)>=2){
       S.prog++;const need=S.stage==='dropM'?14:8;
       if(S.prog===Math.ceil(need/2)){L(`${eun(n)} 검정고시를 준비하며 공부 리듬을 되찾았다.`,'ev')}
       if(S.prog>=need){startAdmission(L,'late')}
     }
-    if(a==='jobprep'&&['dropM','dropH','gap'].includes(S.stage)&&age()>=19&&(S.mo||0)>=2)trySearch(L);
   }
   /* ---- 한 달 단위 ----
    * 첫째·둘째 달: 행동 한 달분(위에서 처리)과 가벼운 우연 이벤트만 진행한다.
@@ -558,31 +485,7 @@ function tick(){
     const sp=SHOPS[tr.kind]||SHOPS.cafe;
     if(tr.skill>=12&&S.money>=Math.round(sp.cost*.7)&&!S.pending)S.pending='traineeDone';
   }
-  if(S.stage==='grad'){
-    applyFx({spec:2,grade:2,money:30,mental:-1});S.gradLeft=(S.gradLeft||8)-1;
-    if(S.gradLeft<=0){S.stage='hunt';S.stageT=0;S.degree='석사';S.hist.push(`${S.year} 석사 학위 취득`);L(`${eun(n)} 석사 논문을 통과하고 학위를 받았다! 🎓 (스펙 +6, 취업 가산점)`,'big');applyFx({spec:6,happy:8})}
-  }
-  if(S.stage==='prep'&&S.prep){
-    const pr=S.prep;
-    if(pr.kind==='artist'){
-      artistTick(pr,L,n);
-    }else{
-      pr.prog+=(a==='study'||a==='jobprep'||(pr.mode==='travel'&&a==='travel'))?2:.8;applyFx({mental:-2});pr.left--;
-      if(pr.left<=0){
-        const tr=Math.min(.2,(S.trips||0)*.03);
-        const p=Math.min(.92,Math.max(.1,pr.mode==='travel'?(.3+S.social/250+S.spec/200+tr+pr.prog/(pr.len*2.2)*.25-(pr.diff||0)):(.2+S.grade/160+pr.prog/(pr.len*2.2)*.35+(pr.tries?.05:0)-(pr.diff||0))));
-        if(Math.random()<p){
-          S.job={tier:'전문직',title:pr.title,pay:pr.pay||700};S.stage='job';S.stageT=0;S.prep=null;S.hist.push(`${S.year} ${pr.title} 합격·입사`);
-          L(`${eun(n)} ${pr.title} 시험에 합격했다! 🎉 (행복 +20)`,'big');applyFx({happy:20,mental:10});
-        }else{S.pending='prepFail';L(`${pr.title} 시험 결과는 불합격이었다… (멘탈 -10)`,'big');applyFx({mental:-10,happy:-8})}
-      }
-    }
-  }
-  if((S.trips||0)>=3&&!S.travelOffered&&['dropM','dropH','gap','hunt','job','biz'].includes(S.stage)&&S.year-2000>=19){S.travelOffered=1;S.pending='travelCareer'}
   /* 일탈·괴롭힘 후속 */
-  if(S.smoke>0){if(a!=='smoke')S.smoke=Math.max(0,S.smoke-2);if(S.smoke>=20)applyFx({health:-Math.floor(S.smoke/20)});if(S.smoke>=50)applyFx({mental:-2})}
-  if(S.drink>0){if(a!=='drink')S.drink=Math.max(0,S.drink-2);if(S.drink>=50)applyFx({health:-2,mental:-2})}
-  if(!['bully','smoke','drink'].includes(a)&&S.delinq>0)S.delinq=Math.max(0,S.delinq-1);
   if(S.bulliedT>0){
     S.bulliedT--;
     if(S.bulliedT>0){L(`괴롭힘이 계속되고 있다. 학교에 가는 게 두렵다. (멘탈 -3, 행복 -3, 학업 -2)`,'ev');applyFx({mental:-3,happy:-3,grade:-2});V.act='bullied';V.start=performance.now();V.until=V.start+SCENE_MS}
@@ -601,7 +504,7 @@ function tick(){
     else applyFx({money:-10});
     if(S.kidsList.some(k=>k.bond<=10))applyFx({mental:-1});
   }
-  petUpkeep(a);lifeUpkeep();decisionUpkeep();familyUpkeep();tragedyUpkeep();darkUpkeep();debtUpkeep();clergyUpkeep();prisonUpkeep();balanceUpkeep();hardshipUpkeep();proUpkeep(a);
+  petUpkeep(a);lifeUpkeep();decisionUpkeep();familyUpkeep();tragedyUpkeep();darkUpkeep();debtUpkeep();clergyUpkeep();prisonUpkeep();balanceUpkeep();hardshipUpkeep();
   if(hasT('optimistic')&&S.mental<100)S.mental=cl(S.mental+1);
   if(S.married){applyFx({happy:1});if(S.stage!=='job'&&S.stage!=='biz')S.money=Math.max(0,S.money-20)}
   /* 월급/용돈 */
@@ -609,7 +512,7 @@ function tick(){
   if(['middle','high'].includes(st))S.money+=fam().allow[0];
   else if(st==='univ')S.money+=fam().allow[1];
   else if(['gap','hunt','dropM','dropH'].includes(st)&&S.family==='rich')S.money+=40;
-  else if(st==='job'&&S.job){S.money+=S.job.pay+(S.job.title==='여행 가이드'?(S.trips||0)*10:0);applyFx(COMPFX[S.job.tier]||{});if(S.job.tier==='스타트업'&&Math.random()<.04){S.money+=1500;L(`스톡옵션이 터졌다! 회사가 대박을 쳤다. 🚀 (+1500만원)`,'big')}}
+  else if(st==='job'&&S.job){S.money+=S.job.pay+(S.job.title==='여행 가이드'?(S.trips||0)*10:0);}
   if(S.money<=0){applyFx({mental:-3});}
   /* 연도 이벤트 */
   for(const e of YEAR_EVENTS)if(e.y===S.year&&e.s===S.season&&e.ok(S)){L(e.t(S),'ev');applyFx(e.f)}
@@ -663,14 +566,6 @@ function enterUniv(L,mode,major,forceTier){
   S.hist.push(`${S.year} ${tier} 입학${mode==='late'?' (늦깎이)':''}`);
   applyFx({happy:10,mental:5});if(major)S.major=major;else S.pending='major';
 }
-function trySearch(L,extra=0){
-  const bonus=uniBonus()+jobBonus();
-  const sc=S.spec*.55+S.grade*.28+S.social*.1+bonus+ri(-14,14)+(typeof extra==='number'?extra:0);
-  if(sc<30)return false;
-  S.offer=Math.round(sc);S.pending='company';
-  L(`${eun(S.name)} 여러 회사에서 합격 소식을 받았다! 🎉 어디로 갈까?`,'big');
-  return true;
-}
 function advance(L){
   const n=S.name;
   if(S.stage==='middle'&&S.stageT>=MIDDLE_LEN){S.stage='high';S.stageT=0;L(`${eun(n)} 중학교를 졸업했다. 어느 고등학교로 갈지 정해야 한다.`,'big');S.pending='hs';S.hist.push(`${S.year+(S.season===3?1:0)} 고등학교 입학`)}
@@ -691,13 +586,8 @@ function advance(L){
     S.armyLeft--;
     if(S.armyLeft<=0){S.stage=S.prev||'univ';S.prev=null;L(`${eun(n)} 전역했다! 군대 밖 공기가 달다. 🎖️`,'big');S.hist.push(`${S.year} 전역`);applyFx({mental:6,spec:2,health:4})}
   }
-  else if(S.stage==='hunt'){
-    const bonus=uniBonus()+jobBonus();
-    const sc=S.spec*.55+S.grade*.28+S.social*.1+bonus+ri(-14,14)+(typeof extra==='number'?extra:0);
-    const tier=sc>=95?'대기업':sc>=66?'중견·공기업':sc>=46?'중소·스타트업':sc>=30?'계약직':null;
-    if(tier&&Math.random()<.5){S.stage='hunt';trySearch(L)}
-  }
-  if(S.year4>0&&!['univ','army','prison'].includes(S.stage)&&--S.year4===0){L(`${eun(n)} 4학년을 마치고 대학을 졸업했다. 🎓`,'big');S.hist.push(`${S.year} 대학 졸업`)}
+  if(S.year4>0&&!['univ','army','prison'].includes(S.stage)&&--S.year4===0){L(`${eun(n)} 4학년을 마치고 대학을 졸업했다. 🎓`,'big');S.hist.push(`${S.year} 대학 졸업`);S.gradDue=1}
+  if(S.gradDue&&!S.pending&&!['army','prison'].includes(S.stage)){S.gradDue=0;S.pending='sl_gradUniv'}
   /* 시간 */
   S.season++;
   if(S.season>3){S.season=0;S.year++}

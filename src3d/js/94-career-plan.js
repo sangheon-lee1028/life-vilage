@@ -51,27 +51,14 @@ APPLY.sl_plan=new Proxy({},{get:(t,k)=>()=>{
 }});
 /* 고등학교 졸업 직전에 직업 선택을 끼워 넣는다 */
 (function(){
-  const _ad=hookIn('advance');
-  _ad.wrap=function(L){
-    _ad.apply(this,arguments);
+  hookPost('advance','career-plan',function(L){
     try{if(S.pending==='after'&&!S.slPlan&&S.stage==='high'&&CP_JOBS[S.talent]){S.pending='sl_plan'}}catch(e){}
-  };
+  });
 })();
-/* 대학 졸업 뒤 진로: 꿈꾼 길 하나로 이어진다 */
-(function(){
-  const _co=hookProp(CH.career,'opts');
-  _co.wrap=function(s){
-    const arr=_co.apply(this,arguments);
-    if(!s.slPlan||!s.slPlan.path)return arr;
-    const p=cpFind(s.slPlan.path);if(!p||!APPLY.career[p.id])return arr;
-    return [{id:p.id,label:`${s.slPlan.ico} ${s.slPlan.name} (꿈꿔 온 길)`,desc:p.desc,lock:()=>null},{id:'general',label:'일반 취업 준비',desc:'꿈과 다른 길을 찾아 다양한 회사에 지원해요'}];
-  };
-})();
-
 /* 🚀 NASA 연구원: 과학 재능의 상위 길 (예전에는 우연한 제안으로만 만날 수 있었다) */
 (function(){
   const p={id:'n_nasa',label:'🚀 NASA 연구원 도전 (우주비행사까지)',kind:'exam',title:'NASA 연구원',seasons:5,need:0,diff:.3,pay:900,bonus:4,hp:0,desc:'합격하면 NASA 연구원 · 달 탐사선과 우주비행사의 길 · 가장 높고 어려운 길이에요'};
-  (window.COMMON_PATHS=window.COMMON_PATHS||[]).push(p);APPLY.career[p.id]=()=>applyPath(p);
+  (window.COMMON_PATHS=window.COMMON_PATHS||[]).push(p);
 })();
 /* 도감의 직업 칸은 장면 배치안의 직업만 남긴다. 법조인은 변호사·검사·판사 사다리라 셋 다 남긴다.
    재능별 묶음(97b)을 불러오면 직업 칸이 다시 생기므로 그때도 부른다 */

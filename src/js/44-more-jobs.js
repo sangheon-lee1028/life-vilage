@@ -47,7 +47,6 @@ const EXTRA_PICON={},EXTRA_PLINE={},JOB_PLACE_EXTRA={},W3_EXTRA=[];
     j.p=p;
     if(maj==='*'){(window.COMMON_PATHS=window.COMMON_PATHS||[]).push(p)}
     else for(const m of maj.split('|')){if(m==='*'){(window.COMMON_PATHS=window.COMMON_PATHS||[]).push(p)}else if(PATHS[m]&&!PATHS[m].some(x=>x.id===id))PATHS[m].push(p)}
-    APPLY.career[id]=()=>applyPath(p);
     if(sub)ARTIST[sub]={t:title,ico,pay:({actor:500,webtoon:450,composer:500,director:520,creator:480})[sub],p:()=>.04+S.spec/470+S.social/540,msg:`${ico} 오랜 준비 끝에 ${title}(으)로 데뷔했다!`};
     // 도감 칸
     DEX.push({id:'job:'+title,cat:'직업',ico,name:title,rar,hint:desc.replace(/^합격하면 /,'').replace(/\.$/,'')+'를 걷는 길',desc:line+'.',test:()=>S.job&&S.job.title===title});
@@ -61,9 +60,4 @@ const EXTRA_PICON={},EXTRA_PLINE={},JOB_PLACE_EXTRA={},W3_EXTRA=[];
 /* 체력 조건 + 공통 길을 선택지에 끼워 넣는다 */
 (function(){
   const lp=lockPath;lockPath=function(s,p){if(p.hp&&s.health<p.hp)return `체력 ${p.hp} 이상 필요`;return lp(s,p)};
-  const o0=hookProp(CH.career,'opts');
-  o0.wrap=function(s){
-    const arr=o0(s),have=new Set(arr.map(x=>x.id)),gi=arr.findIndex(x=>x.id==='general');
-    const add=(window.COMMON_PATHS||[]).filter(p=>!have.has(p.id)).map(p=>({id:p.id,label:p.label,desc:p.desc,lock:()=>lockPath(s,p)}));
-    if(gi>=0)arr.splice(gi,0,...add);else arr.push(...add);return arr};
 })();

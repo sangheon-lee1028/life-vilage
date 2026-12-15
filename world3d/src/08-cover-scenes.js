@@ -999,7 +999,7 @@ COVER_BUILD.fire_rescue=function(){
   const tmp=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);let last=null;
   k.ticks.push(T=>{const dt=last==null?.016:Math.min(.1,T-last);last=T;
     /* 아래 호스는 2·3층 창을 번갈아, 사다리 위는 오른쪽 위 창 */
-    const list=WIN.filter(w=>w.x<1),ua=list.filter(w=>w.y>2),n=ua.length,c=T/3.2,i=Math.floor(c)%n,mv=ease((c%1-.75)/.25),a=ua[i],b=ua[(i+1)%n];
+    const list=WIN.filter(w=>w.x<1),ua=list.filter(w=>w.y>2),n=Math.max(1,ua.length),c=Math.max(0,T)/3.2,i=Math.floor(c)%n,mv=ease((c%1-.75)/.25),a=ua[i]||ua[0]||WIN[0],b=ua[(i+1)%n]||a;
     const tx=a.x+(b.x-a.x)*mv+Math.sin(T*5)*.3,ty=a.y+(b.y-a.y)*mv+Math.cos(T*4)*.2;
     sA.from.set(-2.4,1.95,1.32);sA.to.set(tx,ty,ZB+.5);run(sA,T,1.4,1.5);
     tmp.subVectors(sA.to,sA.from).normalize();tmp.y+=.35;tmp.normalize();noz.position.copy(sA.from).addScaledVector(tmp,-.2);noz.quaternion.setFromUnitVectors(up,tmp);

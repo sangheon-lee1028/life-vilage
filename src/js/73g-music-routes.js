@@ -8,16 +8,10 @@ const NJ4=[
     EXTRA_PICON[title]=ico;EXTRA_PLINE[title]=line;JOB_PLACE_EXTRA[title]=place;
     const p={id,label,kind,title,seasons,need,diff,pay,bonus,hp,desc};if(chk)p.chk=chk;
     (window.COMMON_PATHS=window.COMMON_PATHS||[]).push(p);
-    APPLY.career[id]=()=>applyPath(p);
     DEX.push({id:'job:'+title,cat:'직업',ico,name:title,rar,hint:desc.split(' · ')[0].replace(/^합격하면 /,'')+'를 걷는 길',desc:line+'.',test:()=>S.job&&S.job.title===title});
     EVENTS.push(ES('job_'+id,2.2,s=>s.stage==='job'&&s.job&&s.job.title===title,()=>ev[0],ev[1]));
     JXACT[title]='job_'+id;JOB_PLACE[title]=place;
   }
-  const o0=hookProp(CH.career,'opts');
-  o0.wrap=function(s){
-    const arr=o0(s),have=new Set(arr.map(x=>x.id)),gi=arr.findIndex(x=>x.id==='general');
-    const add=NJ4.map(j=>window.COMMON_PATHS.find(p=>p.id===j[1])).filter(p=>p&&!have.has(p.id)).map(p=>({id:p.id,label:p.label,desc:p.desc,lock:()=>lockPath(s,p)}));
-    if(add.length){if(gi>=0)arr.splice(gi,0,...add);else arr.push(...add)}return arr};
 })();
 ROUTES['가수']={ico:'🎤',stages:['가수 지망생','신인 가수(데뷔)','히트 가수','대상 가수','레전드 가수'],bonus:[0,40,120,300,600],branchLv:1,branchId:'rt_sing_genre',need:[{spec:24,m:5},{spec:34,m:6},{spec:46,m:8},{spec:58,m:12}]};
 ROUTES['래퍼']={ico:'🎧',stages:['언더그라운드 래퍼','배틀 챔피언','메이저 래퍼','힙합 레이블 대표','힙합 레전드'],bonus:[0,35,110,280,560],branchLv:1,branchId:'rt_rap_style',need:[{spec:22,m:5},{spec:32,m:6},{spec:44,m:8},{spec:56,m:12}]};

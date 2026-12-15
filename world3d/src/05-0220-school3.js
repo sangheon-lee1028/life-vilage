@@ -97,7 +97,6 @@ function uniNpc(o,x,z,yaw,pose,opt){const m=Math.random()<.5;return addNpc(o,x,z
 /* ---- 기존 교실 디테일 보강 ---- */
 LATE.push(()=>aug('school',(root,B,o,tick)=>{   // 시간표 · 급식 우유 상자 · 분리수거함 · 천장 형광등 · 흔들리는 커튼
   canvasPlane(2.2,2.4,220,240,(c,w,h)=>{c.fillStyle='#fffdf4';c.fillRect(0,0,w,h);c.fillStyle='#2a5fa8';c.fillRect(0,0,w,34);c.fillStyle='#fff';c.font="bold 22px 'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('1학년 3반 시간표',w/2,25);c.fillStyle='#333';c.font="17px 'Malgun Gothic',sans-serif";['국어  수학  영어','과학  사회  체육','음악  미술  기술','도덕  역사  자율'].forEach((t,i)=>c.fillText(t,w/2,64+i*34))},root,-5.5,3.6,-6.5+.2);
-  for(const x of[-4,0,4])glow(3.4,.12,.5,0xf4f8ff,x,5.3,-1,root);
   B(1.2,1,.8,0xe8eef4,7.4,.5,4.8);B(1.2,1,.8,0xcfe8d0,7.4,.5,3.8);B(1.2,1,.8,0xe8d8b0,7.4,.5,2.8);   // 분리수거함 3통
   B(1.4,.7,1.2,0xfafaf5,7.2,.35,-5.4);for(let i=0;i<6;i++)B(.4,.4,.5,0xfafaf5,6.7+(i%3)*.5,.8+Math.floor(i/3)*.4,-5.4,{ns:true});   // 우유 상자
 }));
