@@ -1,19 +1,15 @@
 /* ===== ⏳ 13~30세 타임라인 (인생 마을 전용) =====
  *  13세 초등학교 6학년(첫 해) → 14~16 중학교 → 17~19 고등학교 → 20~22 대학교(4학년부터 일) · 남자는 21살에 군대 1년 → 30세에 인생이 끝난다.
  *  (군 재능은 20살에 먼저 입대하고 대학은 그 뒤에 다닌다. 군복무는 모두 1년이다.) */
-END_YEAR=2030;AGE_CAP=30;LIFE_YEARS=17;MIDDLE_LEN=16;UNIV_LEN=12;ARMY_YEAR=2021;ARMY_SEASONS=4;
-/* 첫 해(13세)는 초등학교 6학년 */
-(function(){const _l0=label0;label0=function(){if(S&&S.stage==='middle'&&S.year===2013)return '초등학교 6학년';return _l0.apply(this,arguments)}})();
+START_YEAR=2015;END_YEAR=2030;AGE_CAP=30;LIFE_YEARS=15;MIDDLE_LEN=8;UNIV_LEN=12;ARMY_YEAR=2021;ARMY_SEASONS=4;
+/* 15세 중학교 2학년에서 시작(초등학생 없음): 중학교 2년 → 고등학교 3년 → 대학교 … */
 (function(){
   hookPost('newLife','timeline',function(){
     try{
-      S.hist[0]=S.hist[0].replace('중학교 입학','초등학교 6학년');
-      if(S.speech)S.speech=S.speech.replace('(교복이 크다…)','(곧 중학생이 된다…)').replace(/어디선가[^.]*.?/,'');
+      S.hist[0]=S.hist[0].replace('중학교 입학','중학교 2학년');
+      if(S.speech)S.speech=S.speech.replace('(교복이 크다…)','(벌써 중학교 2학년이네…)').replace(/어디선가[^.]*.?/,'');
       save();render();
     }catch(e){}
-  });
-  hookPost('clubStep','timeline-2',function(a,L){
-    try{if(S.stage==='middle'&&S.year===2014&&!S.mid14){S.mid14=1;S.hist.push('2014 중학교 입학');L('🏫 교복을 입고 중학교에 입학했다. 새 교실, 새 친구들. 14살의 시작이다.','big')}}catch(e){}
   });
 })();
 /* 군복무는 모두 1년(4계절). 선택창과 결과 글에 남은 옛 기간 안내도 1년으로 바꾼다 */

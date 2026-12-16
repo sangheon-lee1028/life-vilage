@@ -73,8 +73,7 @@ body.oping #promoHud,body.isheet #promoHud{visibility:hidden}
     if(!S||S.over)return null;
     const st=S.stage,T=S.stageT||0;
     if(st==='middle'){
-      if(S.year===2013&&T<4)return {ico:'🎒',lbl:'초등학교 6학년',goal:'중학교 입학',left:4-T,done:T,total:4};
-      const mt=Math.max(0,T-4),tot=Math.max(1,MIDDLE_LEN-4);return {ico:'🏫',lbl:`중학교 ${Math.min(3,Math.floor(mt/4)+1)}학년`,goal:'중학교 졸업',left:MIDDLE_LEN-T,done:mt,total:tot};
+      const mt=Math.max(0,T),tot=Math.max(1,MIDDLE_LEN);return {ico:'🏫',lbl:`중학교 ${Math.min(3,Math.floor(mt/4)+2)}학년`,goal:'중학교 졸업',left:MIDDLE_LEN-T,done:mt,total:tot};
     }
     if(st==='high')return {ico:'🏫',lbl:`고등학교 ${Math.min(3,Math.floor(T/4)+1)}학년`,goal:'고등학교 졸업',left:12-T,done:T,total:12};
     if(st==='univ'){const L=S.univLen||UNIV_LEN||16,u=S.univT||0;if(S.onLeave>0)return {ico:'⏸️',lbl:'대학교 휴학 중',goal:'복학',left:S.onLeave,done:0,total:S.onLeave};return {ico:'🎓',lbl:`대학교 ${Math.floor(u/4)+1}학년`,goal:L>8?'4학년(취업)':'대학 졸업',left:L-u,done:u,total:L}}
