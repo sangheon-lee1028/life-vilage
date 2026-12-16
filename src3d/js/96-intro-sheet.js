@@ -22,7 +22,7 @@ function introSheet(){
       const tr=(S.traits||[]).map(x=>(typeof TRAITS!=='undefined'&&TRAITS[x])?TRAITS[x].ico+' '+TRAITS[x].n:x).join('  ');
       const gr=S.look?S.look.grade:'B',gname=({A:'잘생긴·예쁜 편',B:'평범한 얼굴',C:'평범보다 조금 아쉬운 얼굴',S:'눈에 띄는 외모'})[gr]||'평범한 얼굴';
       const vals=IS_STATS.map(s=>Math.max(0,Math.min(100,Math.round(S[s[0]]||0))));
-      ov.innerHTML=`<div class="isname"><b>${S.full}</b><span>${S.male?'남자':'여자'} · 13세 · ${S.region||''}</span></div>
+      ov.innerHTML=`<div class="isname"><b>${S.full}</b><span>${S.male?'남자':'여자'} · ${S.year-2000}세 · ${S.region||''}</span></div>
       <div class="ispanel"><div class="isq">이 아이를 키우시겠습니까?</div>
         ${t?`<div class="istalent"><span>${t.ico}</span><div><small>재능</small><b>${t.field}: ${t.name}</b></div></div>`:''}
         <div class="isinfo">

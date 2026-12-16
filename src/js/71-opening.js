@@ -81,7 +81,7 @@ function openingScreen(had){
       const f=(typeof fam==='function')?fam():{icon:'🏠',n:''};
       const tr=(S.traits||[]).map(t=>(typeof TRAITS!=='undefined'&&TRAITS[t])?TRAITS[t].n:t).join(', ');
       root.innerHTML=`<div class="opdq"><div class="opq">이 아이를 키우시겠습니까?</div>
-        <div class="opcard"><div class="opname">${S.full} <small>${S.male?'남자아이':'여자아이'} · 13세</small></div>
+        <div class="opcard"><div class="opname">${S.full} <small>${S.male?'남자아이':'여자아이'} · ${S.year-2000}세</small></div>
         <div class="oprow"><span>🏘️ ${S.region||''}</span><span>${f.icon} ${f.n||'집안'}</span><span>🧠 ${tr}</span></div>
         <div class="oprow"><span>🪞 ${typeof lookText==='function'?lookText(S.look):''}</span></div>
         <p class="opsay">${S.speech||''}</p></div>

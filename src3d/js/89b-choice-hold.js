@@ -50,7 +50,7 @@ window.__afterChoiceMs=4000;
   const OPTIONAL=/^(lt_|dm_|tm_)/;
   window.__EV_QUIET=window.__EV_QUIET||6;   // 개월
   const ESSENTIAL=/^(hs$|sl_|after$|admit$|major$|cl_grad|ath_|gg_|lt_newkid_|cult)/;
-  const SCHOOL_EV={middle:{opt:9,gap:3},high:{opt:5,gap:5}};   // opt=필수 말고 나올 수 있는 횟수, gap=그 사이 최소 개월
+  const SCHOOL_EV={middle:{opt:5,gap:3},high:{opt:5,gap:5}};   // opt=필수 말고 나올 수 있는 횟수, gap=그 사이 최소 개월
   const JOB_EV={opt:2,gap:4};
   const JOB_ESSENTIAL=/^(rt|jd_|jgd_|j3_|jc_|fm\d|gg_|police|trial|army|cheat|tempt|hd_|parenting)/;   // 승진·이직·사업·사건 줄거리는 막지 않는다
   /* 승진 단계 열쇠: 승진 길이 없는 직업은 1년 반마다 한 단계로 친다 */

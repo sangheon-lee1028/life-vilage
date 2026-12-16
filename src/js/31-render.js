@@ -15,7 +15,7 @@ function render(){
   $('stats').innerHTML=STAT.map(([k,l])=>`<div class="st">${l} ${S[k]}<div class="bar"><i class="${S[k]>=70?'hi':S[k]<=25?'lo':''}" style="width:${S[k]}%"></i></div></div>`).join('');
   $('bubble').innerHTML=`<b>${S.name}</b>: ${S.speech||'…'}`;
   $('hist').innerHTML=S.hist.map(x=>`<li>${x}</li>`).join('');
-  const TOTM=(END_YEAR-START_YEAR)*12,done=Math.min(TOTM,((S.year-2013)*4+S.season)*3+(S.mo||0)),pct=Math.round(done/TOTM*100);
+  const TOTM=(END_YEAR-START_YEAR)*12,done=Math.min(TOTM,((S.year-START_YEAR)*4+S.season)*3+(S.mo||0)),pct=Math.round(done/TOTM*100);
   $('situ').innerHTML=`<div class="st">${AGE_CAP}세까지 ${done}/${TOTM}개월 (${pct}%)<div class="bar"><i style="width:${pct}%"></i></div></div>
     <p><b>${label()}</b> · ${S.year-2000}세</p>
     <p>${S.region||'?'} 출신 · ${fam().icon} ${fam().label}</p>

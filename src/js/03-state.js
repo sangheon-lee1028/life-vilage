@@ -44,7 +44,7 @@ function newLife(){
   S={male,name:g,full,year:START_YEAR,season:0,mo:0,stage:'middle',stageT:0,prev:null,armyLeft:0,
     grade:ri(35,60),health:ri(55,80),mental:ri(55,80),social:ri(35,65),happy:ri(50,75),spec:ri(0,8),money:30,
     docile:ri(15,80),trust:30,likes,dislikes,partner:false,married:false,kids:0,biz:null,dead:null,dep:0,crisis:0,cheered:false,recent:[],dream:null,tier:null,job:null,prog:0,
-    power:MAX_POWER,cmds:0,queued:null,inspired:false,flags:{},hist:[`2013 ${full}, 중학교 입학`],log:[],speech:null,over:false};
+    power:MAX_POWER,cmds:0,queued:null,inspired:false,flags:{},hist:[`${START_YEAR} ${full}, 중학교 입학`],log:[],speech:null,over:false};
   S.look=randomLook(male);
   const reg=pickRegion(),fb=FAM[pickFamily()];
   S.family=Object.keys(FAM).find(k=>FAM[k]===fb);S.region=reg.n;
@@ -55,7 +55,7 @@ function newLife(){
   S.traits=[...pairs].sort(()=>Math.random()-.5).slice(0,2).map(p=>pick(p));
   const TS={extro:{social:8},shy:{social:-8},diligent:{grade:5},lazy:{grade:-4},optimistic:{mental:6},sensitive:{mental:-6},adventurous:{happy:2},careful:{money:10}};
   for(const t of S.traits)for(const k in TS[t])S[k]=k==='money'?S[k]+TS[t][k]:cl(S[k]+TS[t][k]);
-  S.hist[0]=`2013 ${reg.n}에서 ${fb.hist} ${full}, 중학교 입학`;
+  S.hist[0]=`${START_YEAR} ${reg.n}에서 ${fb.hist} ${full}, 중학교 입학`;
   S.speech=`(교복이 크다…) 안녕, 나는 ${g}. ${reg.n}에서 태어났어. ${fb.say} 내 성격은 ${S.traits.map(t=>TRAITS[t].n).join(', ')}이래. 어디선가 누가 보고 있는 느낌이 들어.`;
   save();render();
 }

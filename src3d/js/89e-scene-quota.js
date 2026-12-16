@@ -8,7 +8,7 @@
 (function(){
   /* ---- 정해 둔 개수 ---- */
   const QUOTA={
-    middle:{study:2,fstudy:2,school:5,pw:3,love:1,family:1,career:1,health:1},          // 16 (공부 3→2 · 놀기·알바 4→3 · 운동·휴식 2→1 · 생활 사건 1→0)
+    middle:{study:1,fstudy:1,school:3,pw:1,love:1,career:1},                               // 8 (15세 중2 시작: 중학교 2년)
     high:  {study:4,fstudy:2,school:4,pw:2,love:1,family:1,career:3,health:1},          // 18
     univ:  {fstudy:2,school:2,pw:5,drink:2,love:3,family:1,career:1},                   // 16
     army:  {work:2,school:1,play:1,health:1}                                             // 5

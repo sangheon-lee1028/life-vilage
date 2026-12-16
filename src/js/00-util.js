@@ -3,7 +3,7 @@ let SCENE_MS=2400;
 /* ===== 유틸 ===== */
 let MAX_POWER=3;   // 한 번에 쓸 수 있는 신력. 인생 마을에서는 한 달에 1번
 let WHISPER_TAG='(신의 속삭임 없이) ',END_YEAR=2026,AGE_CAP=26,LIFE_YEARS=13,MIDDLE_LEN=12,UNIV_LEN=16,ARMY_YEAR=2021,ARMY_SEASONS=6;   /* 인생 마을 판이 13~30세로 바꾼다 */
-const START_YEAR=2013,SEASONS=['봄','여름','가을','겨울'];
+let START_YEAR=2013;const SEASONS=['봄','여름','가을','겨울'];
 const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
 const cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
 /* 문장 돌려 뽑기: 묶음을 다 쓰기 전에는 같은 것이 다시 나오지 않고, 새 묶음 첫 장도 방금 것과 다르다 */
