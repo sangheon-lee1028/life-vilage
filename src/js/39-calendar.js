@@ -46,7 +46,7 @@ APPLY.cl_chuseok={
 function overseasNow(a){return (S.abroadT>0)||(a==='travel'&&!!(DEST[S.dest]||{}).ov)}
 function calendarMoment(a,L){
   /* 졸업식은 학교마다 꼭 한 번: 그 달에 작은 갈림길이 먼저 잡혀도 밀어내고 연다(놓치면 다음 달) */
-  if(!S.over&&S.name&&(S.stage==='middle'||S.stage==='high')&&S.stageT>=11&&(monthNo()===12||monthNo()===1||monthNo()===2)&&(!S.pending||/^(lt_|dm_|tm_)/.test(S.pending))){
+  if(!S.over&&S.name&&(S.stage==='middle'||S.stage==='high')&&S.stageT>=(S.stage==='middle'?MIDDLE_LEN-1:11)&&(monthNo()===12||monthNo()===1||monthNo()===2)&&(!S.pending||/^(lt_|dm_|tm_)/.test(S.pending))){
     const c=(S.cal=S.cal||{}),k='gr'+S.stage;
     if(!c[k]){c[k]=1;S.pending=S.stage==='middle'?'cl_gradMid':'cl_gradHigh';L('🎓 졸업식 날이 왔다.','big');return}
   }

@@ -58,7 +58,7 @@
 
   /* ☕ 스터디카페 */
   (function(){
-    const {root,B,o}=homeScene('study_cafe',12,9,4.2,0xb88a58,0xf0e6d6,0x7a5a38,'wood',null,SIT(0,1.0),{pos:[3.0,3.2,6.4],look:[0,1.1,-1.0],near:[2.8,2.2,2.6]},{hemi:.7,sun:.3},0xe8dcc8);
+    const {root,B,o}=homeScene('study_cafe',12,9,4.2,0xb88a58,0xf0e6d6,0x7a5a38,'wood',null,{sit:{x:0,y:0,z:.85,yaw:PI},stand:{x:0,y:0,z:2.3,yaw:PI}},{pos:[3.0,3.2,6.4],look:[0,1.1,-1.0],near:[2.8,2.2,2.6]},{hemi:.7,sun:.3},0xe8dcc8);
     const {M,cyl,sph,chair,plant,clock,cup,win,poster}=kit(root,B);
     for(const x of[-3.6,-.4]){win(x,2.4,-4.38,2.6,2.0);B(.34,2.4,.08,0xe8d8b8,x-1.5,2.4,-4.3,{ns:true});B(.34,2.4,.08,0xe8d8b8,x+1.5,2.4,-4.3,{ns:true});
       const beam=M(new THREE.PlaneGeometry(1.6,5.2),0xfff4c8,x+.8,1.2,-2.1,0xfff0b0,.1);beam.rotation.x=-1.05}
@@ -74,7 +74,8 @@
     for(let i=0;i<5;i++){const x=-2.8+i*1.4;
       B(.5,.03,.36,0xc8c8cc,x,1.08,-.38);B(.5,.32,.03,0xc8c8cc,x,1.26,-.56,{ns:true});glow(.44,.26,.02,0x9acfff,x,1.27,-.54,root);
       B(.3,.02,.22,[0xf4e8d8,0xe8f0f8,0xf8e8e8][i%3],x-.5,1.07,-.1,{ns:true});B(.04,.12,.04,0x2a6ab0,x-.62,1.12,-.08,{ns:true});cup(x+.45,1.06,-.2,[0xf4ecdc,0xc8a070,0xe8c0c8][i%3]);
-      if(i!==2){chair(x,.85,0x7a4a28);addNpc(o,x,.85,PI,{pose:'study',age:19+i*2,male:i%2===0,outfit:OUT([0xf4a8a8,0x8ab8e8,0xe8d08a,0xa0d8b0][i%4])})}
+      chair(x,.85,0x7a4a28);   // 가운데(x=0) 자리는 주인공 자리: 의자를 놓고 사람만 비운다(전엔 의자가 없어 옆 사람 자리에 겹쳐 앉았다)
+      if(i!==2){addNpc(o,x,.85,PI,{pose:'study',age:19+i*2,male:i%2===0,outfit:OUT([0xf4a8a8,0x8ab8e8,0xe8d08a,0xa0d8b0][i%4])})}
       chair(x,-1.65,0x7a4a28);
       if(i%2===1&&i!==3)addNpc(o,x,-1.65,0,{pose:'study',age:20+i,male:i%2===1,outfit:OUT([0xe0c070,0x9ac89a][i%2])});
     }

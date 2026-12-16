@@ -25,7 +25,7 @@
 
   /* ---- 새 행동: 👥 친구랑 공부 ---- */
   ACT.groupstudy={n:'친구랑 공부',i:'👥',fx:{grade:3,social:2,mental:-1}};
-  NARR.groupstudy=n=>pick([`${eun(n)} 친구들과 스터디카페에 모여 서로 모르는 문제를 물어봤다.`,`${ga(n)} 친구와 시험 범위를 나눠 요약 노트를 만들었다.`,`${eun(n)} 친구들과 문제를 내고 맞히며 공부했다. 웃다가 혼나기도 했다.`]);
+  NARR.groupstudy=n=>pick([`${eun(n)} 친구들과 모여 앉아 서로 모르는 문제를 물어봤다.`,`${ga(n)} 친구와 시험 범위를 나눠 요약 노트를 만들었다.`,`${eun(n)} 친구들과 문제를 내고 맞히며 공부했다. 웃다가 혼나기도 했다.`]);
   try{W3_MAP.groupstudy={scene:'study_cafe',pose:'study'}}catch(e){}
   invalidRule('같이공부-친구없음',function(a){
     if(a==='groupstudy')return (S&&['middle','high','univ'].includes(S.stage))?null:'같이 공부할 친구가 없어요.';
