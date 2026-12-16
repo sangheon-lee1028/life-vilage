@@ -1085,7 +1085,7 @@ function invalid(a){
   if(a==='confess'&&S.partner)return '이미 연인이 있는데…?';
   if(a==='marry'){if(S.married)return '이미 결혼했는데?';if(!S.partner)return '결혼할 사람이 없는데…';if(S.year-2000<20)return '아직 결혼할 나이가 아니야. (20살부터)'}
   if(a==='startup')return '창업의 길은 없어졌어.';
-  if(st==='army'&&!['study','exercise','rest','jobprep','hangout','die','selfend'].includes(a))return '여긴 군대야… 그건 못 해.';
+  if(st==='army'&&!/^mil_/.test(a)&&!['study','exercise','rest','jobprep','hangout','die','selfend'].includes(a))return '여긴 군대야… 그건 못 해.';
   if(a==='jobprep'&&['middle','high'].includes(st)&&S.year<2018)return '스펙은 아직 이르지 않나?';
   return null;
 }
@@ -12655,6 +12655,31 @@ __FILEPOS=189;__FILENAME="89d-month-pick.js";
     }catch(e){}
     });
 
+  /* 🪖 군 복무 중에는 군대 카드·군대 장면·군대 이야기만 */
+  const MIL={
+    mil_train:{n:'훈련',i:'🎖️',fx:{health:4,mental:-2,spec:1},sc:['armyfield','mil_range','mil_trench','army_run'],t:['땡볕 아래에서 온종일 훈련을 받았다. 군화 속이 땀으로 흥건했다.','사격 훈련에서 표적 한가운데를 맞혔다. 조교가 고개를 끄덕였다.']},
+    mil_pt:{n:'체력단련',i:'🏃',fx:{health:5,happy:1},sc:['mil_pt','army_run'],t:['동기들과 연병장을 돌았다. 마지막 바퀴는 서로 등을 밀어 주며 뛰었다.','팔굽혀펴기 개수가 부쩍 늘었다.']},
+    mil_guard:{n:'경계근무',i:'🌙',fx:{mental:-2,social:2,spec:1},sc:['nco_night_guard'],t:['새벽 경계근무를 섰다. 선임과 별을 보며 사회 이야기를 나눴다.','졸음을 쫓아 가며 초소를 지켰다. 멀리서 고라니가 울었다.']},
+    mil_gun:{n:'총기 손질',i:'🧰',fx:{spec:2,mental:1},sc:['nco_rifle_clean'],t:['생활관에 둘러앉아 총기를 닦았다. 먼지 한 톨 없어야 검사를 통과한다.']},
+    mil_study:{n:'연등(자기계발)',i:'📚',fx:{grade:3,spec:2,mental:-1},sc:['barracks'],t:['취침 점호 뒤 연등 시간에 자격증 책을 폈다. 전역하면 쓸 데가 있을 것이다.']},
+    mil_rest:{n:'개인정비',i:'🪖',fx:{mental:6,happy:4,health:2},sc:['barracks'],t:['개인정비 시간에 편지를 읽었다. 몇 번이고 다시 읽었다.','PX에서 사 온 냉동만두를 동기들과 나눠 먹었다.']}};
+  for(const [k,m] of Object.entries(MIL)){
+    ACT[k]={n:m.n,i:m.i,fx:m.fx};NARR[k]=n=>`${ga(n)} ${pick(m.t)}`;
+    try{W3_MAP[k]={scene:m.sc[0],pose:slPoseOf(m.sc[0])}}catch(e){}}
+  invalidRule('군대-카드',function(a){if(MIL[a])return S&&S.stage==='army'?null:'군대에 있을 때만 할 수 있어요.'});
+  const milOpts=()=>Object.keys(MIL).map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1]);
+  /* 군 복무 중 민간 이야기는 나오지 않게: 선택창은 군대·시대·사건 것만, 우연한 일은 군대 것만 */
+  const MIL_EV=/^(army$|sl_bbq|sl_army|sf_|era_|gg_|police|trial|rt_off)/;
+  tickStep('army-life',function(){
+    try{
+      if(!S||S.over||S.stage!=='army')return;
+      for(const key of ['pending','heldEv'])if(S[key]&&!MIL_EV.test(String(S[key]))){S[key]=null;if(key==='heldEv')S.heldAt=0}
+      const m=MIL[S.lastAct];
+      if(m&&!S.pending){const sc=m.sc[Math.floor(Math.random()*m.sc.length)],key='wk:'+sc;if(!W3_MAP[key])W3_MAP[key]={scene:sc,pose:slPoseOf(sc)};V.act=key;V.start=performance.now();V.until=V.start+SCENE_MS;V.queue=[]}
+    }catch(e){console.warn('army-life',e)}
+  });
+  for(const e of EVENTS){const o=e.ok;if(!o)continue;const mil=/(^|[^!\w])arm\(/.test(String(o));e.ok=function(s){return (s.stage!=='army'||mil)&&o.apply(this,arguments)}}
+
   const STN={grade:'학업',health:'체력',mental:'멘탈',social:'인맥',happy:'행복',spec:'스펙',money:'만원'};
   const fxText=a=>{const f=(ACT[a]&&ACT[a].fx)||{};return Object.entries(f).filter(([k,v])=>v&&STN[k]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,4).map(([k,v])=>k==='money'?`${v>0?'+':''}${v}만원`:`${STN[k]} ${v>0?'+':''}${v}`).join(' · ')};
   const DESC={work:'일터에서 실력과 돈을 쌓아요'};
@@ -12694,13 +12719,14 @@ __FILEPOS=189;__FILENAME="89d-month-pick.js";
         if(S.heldEv){S.nextForced=S.heldEv;S.heldEv=null;S.heldAt=0;S.qEvOnly=false}}   // 고른 행동 장면을 먼저 보고, 그 뒤에 이 이벤트(90-init.js)
       else if(f.act){window.__stepAct=f.act;dateStep=f.act==='date'&&canMarry()&&!window.__noMonthPick;forced=dateStep?null:f.act}}}
     if(!S||S.over||S.pending||window.__noMonthPick)return null;
-    let opts=dateStep?[]:forced?[forced]:options();if(!dateStep&&!opts.length)opts=['rest'];
+    const mil=S.stage==='army';if(mil){dateStep=false;forced=null;window.__stepAct=null}
+    let opts=mil?milOpts():dateStep?[]:forced?[forced]:options();if(!dateStep&&!opts.length)opts=['rest'];
     return new Promise(res=>{
       if(el)el.remove();el=document.createElement('div');el.id='monthPick';
       const card=(a,ic,n,d,cls)=>`<button class="mc${cls||''}" data-a="${a}"><div class="ic">${ic}</div><b>${n}</b><span>${d}</span></button>`;
       /* 연애 안의 두 번째 선택 */
       const dateMenu=()=>{el.innerHTML=`<h3>💞 연애 · 무엇을 할까?</h3><div class="row">${card('date','💑','데이트한다',fxText('date'))}${card('talk','💍','결혼 이야기를 꺼낸다','결혼할지 함께 정해요')}</div>`};
-      el.innerHTML=`<h3>📅 ${typeof dateLabel==='function'?dateLabel():''} · 이번에는 무엇을 할까?</h3><div class="row">${opts.map(a=>`<button class="mc${a==='work'?' work':''}" data-a="${a}"><div class="ic">${ACT[a].i}</div><b>${ACT[a].n}</b><span>${DESC[a]?DESC[a]+'<br>':''}${fxText(a)}</span></button>`).join('')}</div>${forced?'':'<button class="auto" data-a="">🎲 알아서 (주인공 마음대로)</button>'}`;
+      el.innerHTML=`<h3>📅 ${typeof dateLabel==='function'?dateLabel():''} · 이번에는 무엇을 할까?</h3><div class="row">${opts.map(a=>`<button class="mc${a==='work'?' work':''}" data-a="${a}"><div class="ic">${ACT[a].i}</div><b>${ACT[a].n}</b><span>${DESC[a]?DESC[a]+'<br>':''}${fxText(a)}</span></button>`).join('')}</div>${forced||mil?'':'<button class="auto" data-a="">🎲 알아서 (주인공 마음대로)</button>'}`;
       if(dateStep)dateMenu();
       /* 장면이 시작되고 5초 동안은 장면만 보여 준다. 카드는 그 뒤에 뜬다 */
       const wait=Math.max(0,Math.min(window.__pickDelayMs,(V.start||0)+window.__pickDelayMs-performance.now()));
@@ -12812,7 +12838,7 @@ __FILEPOS=190;__FILENAME="89e-scene-quota.js";
     for(const c of want.concat(['play','family','love','school']))if((q[c]||0)>0)return c;
     return want[0]}
   const isEss=k=>ESS.some(([re])=>re.test(k));
-  const ACTCAT={study:'study',jobprep:'study',groupstudy:'fstudy',exercise:'health',rest:'health',hangout:'play',game:'play',travel:'play',amuse:'play',pool:'play',shop:'play',hobby:'play',concert:'play',pet:'play',looks:'play',salon:'play',
+  const ACTCAT={mil_train:'health',mil_pt:'health',mil_rest:'health',mil_guard:'work',mil_gun:'work',mil_study:'work',study:'study',jobprep:'study',groupstudy:'fstudy',exercise:'health',rest:'health',hangout:'play',game:'play',travel:'play',amuse:'play',pool:'play',shop:'play',hobby:'play',concert:'play',pet:'play',looks:'play',salon:'play',
     date:'love',confess:'love',blind:'love',gwating:'love',marry:'love',familyplan:'love',family:'love',drink:'drink',club:'drink',hunting:'drink',parttime:'work',work:'work',sidejob:'work'};
   const actCat=a=>{let c=ACTCAT[a]||'life';const st=S.stage;
     if(a==='exercise'&&S.sportLike&&SPORT[st])return 'exercise';
