@@ -7,7 +7,7 @@ WHISPER_TAG='';
 window.__sceneFloor=3000;window.__tps=2;
 /* 장면 속도: 직업을 얻은 뒤(직장·사업 등)는 한 달에 장면 하나를 7초씩 보여 주고,
  * 취업 전(중·고·대학·군대·취업 준비)은 석 달을 한 장면(3.5초)으로 묶어 빠르게 지나간다. */
-const SL_FAST_STAGES=['middle','high','univ','dropM','dropH','army','hunt','prep','grad'];
+const SL_FAST_STAGES=['middle','high','univ','dropM','dropH','army','hunt'];
 window.__sceneCfg=function(){
   /* 장면 개수를 정해 둔 단계는 '남은 개월 ÷ 남은 칸'으로 한 걸음 길이를 정한다(89e) */
   {const t=window.__qTps?window.__qTps():null;if(t)return {tps:t,scene:S.stage==='job'?7000:6000,wait:S.stage==='job'?7500:6500}}
@@ -34,8 +34,7 @@ function slJobEvents(){
 function slAutoStart(){try{if(!window.__auto&&S&&!S.over&&!document.body.classList.contains('isheet')&&!document.body.classList.contains('oping'))autoPlay()}catch(e){}}
 document.addEventListener('opening-done',()=>setTimeout(slAutoStart,500));
 (function(){
-  const _is=hookIn('introSheet');
-  _is.wrap=function(){return _is.apply(this,arguments).then(()=>setTimeout(slAutoStart,400))};
+  hookAround('introSheet','choice-mode',_is=>function(){return _is.apply(this,arguments).then(()=>setTimeout(slAutoStart,400))});
   /* 멈춰 있다가 새 인생·선택이 끝나면 다시 흐른다: 혹시 멈춘 채 빠져나온 경우를 위해 가끔 확인 */
   setInterval(()=>{try{if(window.__userPaused)return;if(S&&!S.over&&!window.__auto&&!S.pending&&!document.body.classList.contains('isheet')&&!document.body.classList.contains('oping')&&document.getElementById('opening')==null&&window.__chStarted)slAutoStart()}catch(e){}},2500);
   document.addEventListener('opening-done',()=>{window.__chStarted=true});

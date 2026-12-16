@@ -110,9 +110,7 @@ CASE('소방관','fire_school','🏫 학교 화재 훈련','rt_fire_st','초등�
  ['🚨 훈련이 실패했다고 지적하며 아이들에게 엄하게 주의를 준다','엄격',()=>{FT(-3);applyFx({mental:-2,social:-2});return '엄한 주의에 아이들이 위축됐다. 훈련은 끝났지만 아이들 표정이 굳었다. 선생님이 조용히 아쉬움을 표했다. (안전 평판 -3, 멘탈 -2, 인맥 -2)'}]],0);
 /* 경찰·소방 사건 진행 */
 {
-  const _routeStepCase2=hookIn('routeStep');
-  _routeStepCase2.wrap=function(a,L){
-    _routeStepCase2(a,L);
+  hookPost('routeStep','cases2',function(a,L){
     if(S.over||S.dead||S.pending||S.stage!=='job'||!S.job)return;
     const t=S.job.title;if(t!=='경찰관'&&t!=='소방관')return;
     S.caseCool=Math.max(0,(S.caseCool||0)-1);
@@ -120,13 +118,12 @@ CASE('소방관','fire_school','🏫 학교 화재 훈련','rt_fire_st','초등�
     if(S.caseCool>0||Math.random()>.16)return;
     const lv=rtOf(t).lv,seen=(S.caseSeen=S.caseSeen||{})[t]=S.caseSeen[t]||[];
     let pool=CASEPOOL[t].filter(c=>c.min<=lv&&!seen.includes(c.id));
-    if(!pool.length){S.caseSeen[t]=[];pool=CASEPOOL[t].filter(c=>c.min<=lv)}
+    
     const c=pool[Math.floor(Math.random()*pool.length)];if(!c)return;
     seen.push(c.id);S.pending=c.id;S.caseCool=2;L(t==='경찰관'?'📞 112 신고가 접수됐다.':'🚨 출동 벨이 울렸다.','big')
-  };
-  const _rtt2=hookIn('routeText');
-  _rtt2.wrap=function(){let s=_rtt2();if(S&&S.job){if(S.job.title==='경찰관'){const j=S.polT==null?50:S.polT;s+=`<p>🚔 시민 신뢰 <b>${j}</b> / 100 · ${j>=80?'시민의 지팡이':j>=60?'믿음직한 경찰':j>=40?'평범한 경찰':j>=20?'불신받는 경찰':'비난받는 경찰'}</p>`}
-    else if(S.job.title==='소방관'){const j=S.fireT==null?50:S.fireT;s+=`<p>🚒 안전 평판 <b>${j}</b> / 100 · ${j>=80?'시민의 영웅':j>=60?'믿음직한 소방관':j>=40?'평범한 소방관':j>=20?'아쉬운 소방관':'비난받는 소방관'}</p>`}}return s}
+  });
+  hookAround('routeText','cases2-2',_rtt2=>function(){let s=_rtt2();if(S&&S.job){if(S.job.title==='경찰관'){const j=S.polT==null?50:S.polT;s+=`<p>🚔 시민 신뢰 <b>${j}</b> / 100 · ${j>=80?'시민의 지팡이':j>=60?'믿음직한 경찰':j>=40?'평범한 경찰':j>=20?'불신받는 경찰':'비난받는 경찰'}</p>`}
+    else if(S.job.title==='소방관'){const j=S.fireT==null?50:S.fireT;s+=`<p>🚒 안전 평판 <b>${j}</b> / 100 · ${j>=80?'시민의 영웅':j>=60?'믿음직한 소방관':j>=40?'평범한 소방관':j>=20?'아쉬운 소방관':'비난받는 소방관'}</p>`}}return s})
 }
 DEX.push(
  {id:'pol_trust',cat:'특별한 순간',ico:'🚔',name:'시민의 지팡이',rar:5,hint:'경찰관으로 일하며 시민 신뢰를 80 이상으로 올리기',desc:'시민의 곁을 지킨 경찰로 기억됐다.',test:()=>(S.polT||50)>=80},

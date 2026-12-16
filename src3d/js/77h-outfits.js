@@ -122,7 +122,7 @@ function outfitKeyFor(scene,sc){
     const gangOn=S.gang&&S.gang.tier>=3;
     if(gangOn)return 'j:gang';                                                   // 조직원·간부·지역왕은 늘 검은 옷
     if((S.gang||S.delinqRoute)&&GANG_SCENES.test(scene))return 'j:thug';      // 일진·양아치가 패거리 장면에
-    if(S.stage!=='job'||!S.job)return adult&&!['hunt','grad','army','prison'].includes(S.stage)?'casual':'';   // 학생·대학생은 나이대로(교복·캐주얼), 취준생은 정장
+    if(S.stage!=='job'||!S.job)return adult&&!['hunt','army','prison'].includes(S.stage)?'casual':'';   // 학생·대학생은 나이대로(교복·캐주얼), 취준생은 정장
     const J=S.job,title=J.title||'';
     const key=OUTFIT_OF_TITLE[title]||(J.tier&&/기업|공기업|공공|은행|사무|정규|계약/.test(J.tier)?'suit':null);
     const ev=outfitEvOf(sc);

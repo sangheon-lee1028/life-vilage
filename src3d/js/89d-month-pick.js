@@ -9,14 +9,12 @@
   ACT.work={n:'일에 집중',i:'💼',fx:{spec:3,money:40,mental:-2,happy:-1}};
   NARR.work=n=>{const t=(S&&S.job&&S.job.title)||'일';return pick([`${eun(n)} ${t} 일에 온 힘을 쏟았다. 야근도 마다하지 않았다.`,`${ga(n)} 이번에는 일에만 집중했다. 선배가 "요즘 달라졌네" 하고 웃었다.`,`${eun(n)} 맡은 일을 끝까지 파고들었다. 실력이 한 뼘 자랐다.`])};
   try{W3_MAP.work={scene:'home',pose:'idle'}}catch(e){}
-  const _inv=hookIn('invalid');_inv.wrap=function(a){if(a==='work'){return (S&&(S.stage==='job'||S.stage==='biz'))?null:'일하는 곳이 없어요.'}return _inv.apply(this,arguments)};
+  invalidRule('일터-없음',function(a){if(a==='work'){return (S&&(S.stage==='job'||S.stage==='biz'))?null:'일하는 곳이 없어요.'}});
   /* 일에 집중한 달은 승진 근무 개월이 한 번 더 쌓인다 */
-  const _rs=hookIn('routeStep');
-  _rs.wrap=function(a,L){const r=_rs.apply(this,arguments);try{if(a==='work'&&S.stage==='job'&&S.job&&ROUTES[S.job.title]){const t=S.job.title,o=rtOf(t);rtSet(t,{m:(o.m||0)+1})}}catch(e){}return r};
+  hookPost('routeStep','month-pick-2',function(a,L){try{if(a==='work'&&S.stage==='job'&&S.job&&ROUTES[S.job.title]){const t=S.job.title,o=rtOf(t);rtSet(t,{m:(o.m||0)+1})}}catch(e){}});
 
   /* 일에 집중했는데 장면이 집으로 남았으면, 지금 승진 단계에 맞는 일터 장면을 고른다 */
-  const _tk=hookIn('tick');_tk.wrap=function(){
-    const r=_tk.apply(this,arguments);
+  tickStep('month-pick',function(){
     try{
       if(S&&S.lastAct==='work'&&!S.pending&&!S.over&&S.stage==='job'&&S.job&&SL_BLAND.includes(slSceneOf(V.act))){
         const t=S.job.title,pool=(SL_WORK[t]||[]),scenes=W3D&&W3D.scenes?W3D.scenes():null,plan=(typeof SL_STAGE_PLAN!=='undefined'&&SL_STAGE_PLAN[t])||null;
@@ -25,7 +23,7 @@
         if(ok.length){const pk=ok[Math.floor(Math.random()*ok.length)],key='wk:'+pk;if(!W3_MAP[key])W3_MAP[key]={scene:pk,pose:'idle'};V.act=key;V.start=performance.now();V.until=V.start+SCENE_MS}
       }
     }catch(e){}
-    return r};
+    });
 
   const STN={grade:'학업',health:'체력',mental:'멘탈',social:'인맥',happy:'행복',spec:'스펙',money:'만원'};
   const fxText=a=>{const f=(ACT[a]&&ACT[a].fx)||{};return Object.entries(f).filter(([k,v])=>v&&STN[k]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,4).map(([k,v])=>k==='money'?`${v>0?'+':''}${v}만원`:`${STN[k]} ${v>0?'+':''}${v}`).join(' · ')};
@@ -35,7 +33,7 @@
     if(!invalid('work')&&okq('work'))out.push('work');
     if(!invalid('groupstudy')&&okq('groupstudy')&&Math.random()<.6)out.push('groupstudy');
     for(let i=0;i<40&&out.length<3;i++){let a;try{a=freeChoice()}catch(e){a='rest'}if(a&&ACT[a]&&!has(a)&&!invalid(a)&&okq(a))out.push(a)}
-    for(const a of ['rest','study','groupstudy','exercise','hangout','date','drink','work'])if(out.length<3&&!has(a)&&!invalid(a)&&okq(a))out.push(a);
+    for(const a of ['rest','study','groupstudy','exercise','hangout','date','work'])if(out.length<3&&!has(a)&&!invalid(a)&&okq(a))out.push(a);
     if((S.mental<30||S.health<30)&&!has('rest')&&!invalid('rest')&&okq('rest')&&out.length)out[out.length-1]='rest';
     return out.slice(0,3);
   }

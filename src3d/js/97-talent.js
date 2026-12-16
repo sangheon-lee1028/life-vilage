@@ -32,15 +32,14 @@ pickRegion=()=>{
   for(const x of pool){if((t-=x.w)<=0)return x}return pool[0];
 };
 /* 새 인생: 재능 · 외모 25/50/25 · 운동 · 도박 */
-(function(){const _nl=hookIn('newLife');_nl.wrap=function(){
-  _nl.apply(this,arguments);
+(function(){hookPost('newLife','talent',function(){
   try{
     const t=pickTalent();S.talent=t.id;
     S.sportLike=Math.random()<.5;S.gambleLike=Math.random()<.1;
     if(S.look){const g=Math.random();S.look.grade=g<.25?'C':g<.75?'B':'A'}
     save();render();
   }catch(e){console.warn('talent',e)}
-}})();
+})})();
 /* ---- 재능 표시 · 직업 후보 창 ---- */
 function talentDraw(){
   const card=document.getElementById('trait');if(!card||!S||!S.talent)return;
@@ -55,4 +54,4 @@ function talentOpen(){
   ov.innerHTML=`<div class="tlbox"><div class="tlhd"><b>${t.ico} ${t.field}: ${t.name}</b><button type="button" class="tb" data-tlclose>닫기</button></div><p class="tlnote">이 재능으로 갈 수 있는 직업 후보예요. 어떤 길로 갈지는 학창 시절의 선택이 정해요.</p><div class="tljobs">${t.jobs.map(j=>`<span>${j}</span>`).join('')}</div>${t.note?`<p class="tlnote2">${t.note}</p>`:''}</div>`;
   ov.hidden=false;
 }
-(function(){const _r=hookIn('render');_r.wrap=function(){const v=_r.apply(this,arguments);try{talentDraw()}catch(e){}return v}})();
+(function(){hookPost('render','talent-2',function(){try{talentDraw()}catch(e){}})})();

@@ -95,7 +95,7 @@
     const guests=[];for(let r=0;r<4;r++)for(let c=0;c<18;c++)guests.push({x:-17+c*2+(r%2)*.6,z:1+r*1.7,yaw:face(-17+c*2,1+r*1.7,0,-3),top:[0x14141a,0xf4f4f6,0x8a1a2a,0xd8b84a][(c+r)%4],bottom:0x14141a,ph:c*.3+r});PEOPLE(k,guests,{anim:'cheer'});
     for(let i=0;i<20;i++){const t=i/19,x=-18+t*36,sag=1.6*(1-Math.pow(2*t-1,2));G(.24,.24,.24,0xffd890,x,7-sag,-.5,k.root)}for(const x of[-18,18])B(.14,7.2,.14,0x3a3a3a,x,3.6,-.5,{ns:true});
     for(let r=0;r<3;r++)for(let i=0;i<14;i++){const x=-22+i*3.4,z=-16-r*2;B(.1,1,.1,0x6a4a2a,x,.5,z,{ns:true});k.M(new THREE.SphereGeometry(.6,6,5),0x2a5a2a,x,1.2,z)}
-    const fw=[];for(let b=0;b<4;b++){const cx=-15+b*10,cy=18+(b%2)*3;for(let i=0;i<22;i++){const a=Math.random()*PI*2,e=Math.acos(2*Math.random()-1);fw.push([G(.3,.3,.3,[0xffd23f,0xffffff,0xe8403a,0xff9ad8][i%4],cx,cy,-14,k.root),cx,cy,[Math.sin(e)*Math.cos(a),Math.sin(e)*Math.sin(a),Math.cos(e)*.3],b])}}
+    const fw=[];for(let b=0;b<4;b++){const cx=-15+b*10,cy=18+(b%2)*3;for(let i=0;i<22;i++){const a=RND()*PI*2,e=Math.acos(2*RND()-1);fw.push([G(.3,.3,.3,[0xffd23f,0xffffff,0xe8403a,0xff9ad8][i%4],cx,cy,-14,k.root),cx,cy,[Math.sin(e)*Math.cos(a),Math.sin(e)*Math.sin(a),Math.cos(e)*.3],b])}}
     k.lamp(0,6,-3,0xffd8a0,1.4,24);
     k.ticks.push((T)=>fw.forEach(([m,cx,cy,d,b])=>{const v=(((T+b*.9)%3.6)/3.6),w=Math.min(1,v/.7);m.visible=v<.85;m.position.set(cx+d[0]*5*w,cy+d[1]*5*w-w*w*2.5,-14+d[2]*5*w)}));
     GFIN(k);

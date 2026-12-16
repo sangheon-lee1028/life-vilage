@@ -7,7 +7,7 @@
  * 포즈: idle 서 있기 · study 공부 · game 게임·업무 · sleep 잠 · sad 시무룩 · walk 걷기 · run 달리기
  *       lift 역도 · kick 축구 · swing 야구 · shoot 농구 · swim 수영 */
 const W3_SETS=[
-  ['home','study',['study','cram','dormnight','jobprep','excel','budget','prep']],
+  ['home','study',['study','cram','dormnight','jobprep','excel','budget']],
   ['home','game',['game']],
   ['home','sleep',['rest','restday','period','lawnnap']],
   ['home','sad',['sad','hermit','runaway','sneakers','cheat','breakup','divorce','affair']],
@@ -77,7 +77,6 @@ const W3_SETS=[
   ['tarot','sit',['tarot']],
   ['blooddrive','sit',['blooddrive']],
   ['road','sit',['driving','newcar']],
-  ['dui_night','idle',['duiroad']],
   ['gamble','game',['gamble']],
   ['electionnight','idle',['electionnight']],
   ['school','study',['academy']],
@@ -111,14 +110,14 @@ const W3_SETS=[
   ['hunting_bar','idle',['hunting']],
   ['chairman','sit',['chairman']],['date_gallery','walk',['exhibition']],['club','sing',['concert']],['work_rap','sing',['rapbattle']],['work_writer','idle',['booksign']],['work_photo','idle',['photoshoot']],['work_atelier','idle',['work_atelier']],['work_writer','game',['work_writer']],['work_record','sing',['work_record']],['work_rap','sing',['work_rap']],
   ['school_booth','walk',['festival']],['campus_fair','walk',['clubfair','orientation']],['campus_fest','dance',['daedongje']],
-  ['stock_up','game',['stockup','stockbuy']],['stock_down','sad',['stockdown']],
+  ['stock_up','game',['stockup','stockbuy']],['stock_up','sad',['stockdown']],
   ['sf_range','aim',['sfrange']],['sf_yugyuk','run',['sfyugyuk','sfhell']],['sf_jump','idle',['sfjump']],['sf_survive','sit',['sfsurvive']],['sf_brief','idle',['sfbrief']],['sf_infiltrate','aim',['sfinfil']],['sf_battle','aim',['sfbattle']],['sf_ceremony','idle',['sfmedal']],
   ['sportsday','run',['sportsdayrun','sportsdayball']],['sportsday','wave',['sportsdaycheer']],['sportsday','idle',['sportsdayrest']],
   ['trip_stage','sing',['tripsing']],['trip_stage','dance',['tripdance']],['trip_stage','wave',['tripcheer']],['trip_room','wave',['triproom']],
   ['school_booth','idle',['festbooth']],['school_stage','dance',['feststage']],
   ['graduation','wave',['gradfamily']],['graduation','peace',['gradfriends']],['graduation','idle',['gradletter','gradalone']],
   ['chuseok','sit',['chuseok']],
-  ['car_drive','sit',['newcar','cardrive','carfine']],['driving_school','sit',['driving','licenseschool']],['car_fender','idle',['carfender']],['car_garage','idle',['cargarage']],
+  ['driving_school','sit',['driving','licenseschool']],
   ['delivery_run','run',['delivery','sidedelivery']],
   ['school_committee','idle',['schoolcommittee']],['school_service','walk',['schoolservice']],['school_suspend','sit',['schoolsuspend']],['anger_class','sit',['angerclass']],
   ['date_cafe','sit',['datecafe']],['date_book','sit',['datebook']],['date_river','walk',['dateriver']],['date_gallery2','gaze',['dategallery']],['date_picnic','sit',['datepicnic']],['date_tower2','gaze',['datetower']],
@@ -129,7 +128,6 @@ const W3_SETS=[
   ['home','sit',['drama','heartfelt']],
   ['home','idle',['hobbyart','hobbymusic','hobbyphoto','hobbycook']],
   ['fight_hit','punch',['hit']],['fight_stab','stab',['murder']],
-  ['moving','lift',['moveout']],
   ['petshop','idle',['petadopt']],
   ['volunteer','idle',['volunteer']],
   ['shop_cafe','sit',['confess']],
@@ -165,9 +163,8 @@ const JOB_PLACE={'의사':['clinic','sit'],'간호사':['hospital','idle'],'약�
   '기자':['work_news','game'],'아티스트':['work_studio','game'],'디자이너':['work_studio','game'],
   '개발자':['work_dev','game'],'엔지니어':['work_lab','game'],'연구원':['work_lab','game'],
   '금융인':['work_fin','game'],'회계사':['work_fin','game'],'프로게이머':['esports','game'],'축구선수':['stadium_soccer','kick'],'야구선수':['stadium_baseball','swing'],'농구선수':['arena_basketball','shoot'],'수영선수':['pool_meet','swim']};
-const TIER_PLACE={'대기업':['work_corp','game'],'외국계 기업':['work_corp','game'],'공기업·공공기관':['work_gov','idle'],'스타트업':['work_dev','game'],'계약직·프리랜서':['shop_cafe','game']};
 Object.assign(JOB_PLACE,typeof JOB_PLACE_EXTRA!=='undefined'?JOB_PLACE_EXTRA:{});
-const jobPlace=J=>JOB_PLACE[J.title]||TIER_PLACE[J.tier]||null;
+const jobPlace=J=>JOB_PLACE[J.title]||null;
 function world3dTargetRaw(sc){
   if(!S)return null;
   if(S.stage==='prison'){   // 수감 중: 독방과 운동장을 번갈아, 재판·조사 장면은 그대로
@@ -207,20 +204,20 @@ function world3dTargetRaw(sc){
   const army=S.stage==='army';
   if(!army){   // 학교급에 따라 교실이 다르다: 고등학교=야자실, 대학=강의실
     if(S.stage==='high'&&['study','nightstudy','cram'].includes(sc)){scene='school_high';pose='study'}
-    else if((S.stage==='univ'||S.stage==='grad')&&['lecture','teamproject','tutor'].includes(sc)){scene='lecture';pose='study'}
+    else if(S.stage==='univ'&&['lecture','teamproject','tutor'].includes(sc)){scene='lecture';pose='study'}
   }
   if(army){   // 군대에서는 집·교실이 아니라 생활관과 연병장에서 지낸다
     if(['home','school','pcbang','campus','office'].includes(scene)){scene='barracks';pose=pose==='sleep'?'sleep':pose==='study'?'study':'idle'}
   }else{
-    if(scene==='school'&&!(sch(S)||uni(S)||S.stage==='grad'))scene='home';
-    if(scene==='campus'&&!(uni(S)||S.stage==='grad'))scene='village';
+    if(scene==='school'&&!(sch(S)||uni(S)))scene='home';
+    if(scene==='campus'&&!uni(S))scene='village';
     if(['barracks','armyfield'].includes(scene))return null;
     if(scene==='office'&&S.stage!=='job')scene='home',pose=pose==='game'?'study':'idle';
   }
   if(S.crisis>0||S.dep>0){if(scene==='home'||scene==='school'||scene==='barracks'){scene=army?'barracks':'home';pose='sad'}}
   if(scene==='church'&&pose==='sit'&&clergy&&!cult)pose='preach';
   if(scene==='cult'&&cult)pose='preach';
-  if(['school_cafeteria','rooftop','teacher_office','science_lab','school_exam'].includes(scene)&&!(sch(S)||uni(S)||S.stage==='grad'||['dropM','dropH'].includes(S.stage))){scene=pose==='study'?'home':'village';if(scene==='village')pose='walk'}
+  if(['school_cafeteria','rooftop','teacher_office','science_lab','school_exam'].includes(scene)&&!(sch(S)||uni(S)||['dropM','dropH'].includes(S.stage))){scene=pose==='study'?'home':'village';if(scene==='village')pose='walk'}
   if(scene==='hospital'&&(S.crisis>0||S.dep>0)&&S.stage!=='job'){scene='hospital_ward';pose='sleep'}   // 위기·우울이면 입원 병실
   if(scene==='home'&&!army&&!['prison'].includes(S.stage)){   // 독립·결혼하면 집이 달라진다
     if(S.married)scene='home_newly';else if(['goshiwon','share','oneroom','jeonse'].includes(S.home))scene='home_'+S.home;

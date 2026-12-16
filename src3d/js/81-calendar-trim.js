@@ -8,8 +8,7 @@ CH.cl_sports_u={title:'🏃 단과대 체육대회',text:()=>'단과대 체육�
 CH.cl_sports_u.opts[0].label='🏃 과 대표 이어달리기로 뛴다';CH.cl_sports_u.opts[1].label='⚽ 과 대항 축구·피구에 나간다';CH.cl_sports_u.opts[3].label='🧃 그늘에서 동기와 구경한다';
 APPLY.cl_sports_u=APPLY.cl_sports;
 (function(){
-  const _cm=hookIn('calendarMoment');
-  _cm.wrap=function(a,L){
+  hookAround('calendarMoment','calendar-trim',_cm=>function(a,L){
     if(!S||S.pending||S.over||!S.name)return _cm.apply(this,arguments);
     const f=(S.cal=S.cal||{}),st=S.stage,y=S.year;f.done=f.done||{};
     const mn=monthNo();
@@ -36,5 +35,5 @@ APPLY.cl_sports_u=APPLY.cl_sports;
     if(S.pending==='cl_sports')f.done['sp'+st]=1;
     if(S.pending==='cl_festival')f.done['fe'+st]=1;
     return r;
-  };
+  });
 })();

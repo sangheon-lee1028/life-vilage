@@ -5,10 +5,9 @@
   let _va=V.act;
   Object.defineProperty(V,'act',{get(){return _va},set(x){_va=x;if(V._rec)V._rec.push(x)},configurable:true,enumerable:true});
   V.queue=[];
-  const _tick=hookIn('tick');
-  _tick.wrap=function(){
+  tickAround('scene-queue',function(next){
     V.queue=[];V._rec=[];
-    let r;try{r=_tick.apply(this,arguments)}finally{
+    let r;try{r=next()}finally{
       const seq=V._rec||[];V._rec=null;
       const q=[];for(const x of seq){if(x&&x!==q[q.length-1])q.push(x)}
       const main=(S.lastAct||null);
@@ -19,5 +18,5 @@
       }
     }
     return r;
-  };
+  });
 })();

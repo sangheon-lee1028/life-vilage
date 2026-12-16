@@ -125,8 +125,8 @@
     const k=GK('forest_fire',20,14,7,0x4a6a3a,0x8a6a5a,0x3a4a2a,'grass',{pos:[11,6.4,12],look:[0,1.6,-1.4]},{hemi:.6,sun:.3},0x6a4a3a);const {B,M,zb}=k;
     B(20,.06,14,0x3a4a2a,0,.04,0,{ns:true});
     for(const [x,z,s] of[[-7,-4,1.4],[-4,-5,1.1],[0,-5.2,1.5],[5,-4.6,1.3],[8,-3,1.2],[-8,0,1.2],[7.6,1.6,1.1]]){B(.4*s,3*s,.4*s,0x4a3422,x,1.5*s,z);for(let i=0;i<4;i++)M(new THREE.ConeGeometry((1.2-i*.22)*s,1.4*s,9),0x2a5a32,x,(2.2+i*.8)*s,z,0x0a1a0a)}
-    const fl=[];for(let i=0;i<16;i++){const x=-7+i*.9+Math.random(),z=-4.4+Math.random()*3.4;const m=M(new THREE.ConeGeometry(.5+Math.random()*.4,1.4+Math.random()*1.2,7),i%2?0xff7a1a:0xff4a1a,x,.8,z,0xff4a0a,.85);m.userData.ph=Math.random()*6;fl.push(m)}
-    const sm=[];for(let i=0;i<10;i++){const m=M(new THREE.SphereGeometry(1,10,8),0x4a4a4a,-6+i*1.4,4,-4+Math.random()*2,0,.4);m.userData.ph=Math.random();sm.push(m)}
+    const fl=[];for(let i=0;i<16;i++){const x=-7+i*.9+RND(),z=-4.4+RND()*3.4;const m=M(new THREE.ConeGeometry(.5+RND()*.4,1.4+RND()*1.2,7),i%2?0xff7a1a:0xff4a1a,x,.8,z,0xff4a0a,.85);m.userData.ph=RND()*6;fl.push(m)}
+    const sm=[];for(let i=0;i<10;i++){const m=M(new THREE.SphereGeometry(1,10,8),0x4a4a4a,-6+i*1.4,4,-4+RND()*2,0,.4);m.userData.ph=RND();sm.push(m)}
     const heli=new THREE.Group();heli.position.set(5.6,5.4,-.6);k.root.add(heli);const Hh=Bx(heli);Hh(1.8,.8,.8,0xd83a3a,0,0,0,{ns:true});Hh(1.6,.2,.2,0xd83a3a,1.6,.1,0,{ns:true});Hh(.1,.7,.1,0x2a2a2a,0,.6,0,{ns:true});const rot=Hh(3.8,.05,.2,0x2a2a2a,0,.95,0,{ns:true});Hh(.08,1,.08,0x2a2a2a,.2,-.8,0,{ns:true});Hh(.6,.3,.5,0x8a8a92,.2,-1.3,0,{ns:true});
     const l=k.lamp(-1,1.4,-3.6,0xff7a2a,1.2,18);
     k.walk([[-3,2],[3,2],[3,1.4],[-3,1.4]],.5,0,true,32,GKFIRE(0xd8a82a));k.npc(-2.2,3.4,0,'carry',true,36,GKFIRE(0xd8a82a));k.npc(2.6,3.2,0,'idle',false,28,GKFIRE(0xc83a3a));k.npc(-5.2,2.6,PI*.3,'idle',true,40,GKFIRE(0x3a3a42));
@@ -150,7 +150,7 @@
     B(.3,2.6,.3,0x4a3a2a,7.4,1.3,-4);for(let i=0;i<5;i++)B(.5,.12,.3,0x8a6a4a,7.4,1.8+i*.1,-3.6+i*.5,{ns:true});
     const boat=new THREE.Group();boat.position.set(.4,.6,1.4);k.root.add(boat);const Bb=Bx(boat);Bb(3.6,.5,1.5,0xe8603a,0,0,0,{ns:true});Bb(3.2,.2,1.1,0xf4f4f6,0,.3,0,{ns:true});Bb(.3,.4,.3,0x2a2a2a,1.6,.5,0,{ns:true});
     const lines=B(.06,.06,6,0xf4f4f6,-2,1.6,-1,{ns:true});
-    const rain=[];for(let i=0;i<110;i++){const m=glow(.02,.45,.02,0xc8d8f0,(Math.random()-.5)*18,Math.random()*5,(Math.random()-.5)*12,k.root);m.userData.s=.12+Math.random()*.1;rain.push(m)}
+    const rain=[];for(let i=0;i<110;i++){const m=glow(.02,.45,.02,0xc8d8f0,(RND()-.5)*18,RND()*5,(RND()-.5)*12,k.root);m.userData.s=.12+RND()*.1;rain.push(m)}
     k.o.tick=(T)=>{for(let i=0;i<pos.count;i++){pos.setZ(i,Math.sin(T*1.4+pos.getX(i)*.8+pos.getY(i)*.5)*.08)}pos.needsUpdate=true;boat.position.y=.62+Math.sin(T*1.6)*.06;boat.rotation.z=Math.sin(T*1.2)*.04;for(const m of rain){m.position.y-=m.userData.s*3;if(m.position.y<.5)m.position.y=5}};
     const R=GKFIRE(0xe8603a);addNpc(k.o,.2,1.4,PI*.5,{job:'소방관',pose:'idle',age:33,male:true,outfit:R,y:.62});addNpc(k.o,1.2,1.4,PI,{job:'소방관',pose:'carry',age:29,male:true,outfit:R,y:.62});addNpc(k.o,-.8,1.4,0,{pose:'idle',age:56,male:false,outfit:GKOUT(0xc8a8e8,0x4a4a5a),y:.62});
     k.walk([[-6.4,4.6],[6.4,4.6],[6.4,4.2],[-6.4,4.2]],.6,0,true,30,R);

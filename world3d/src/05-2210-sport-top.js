@@ -35,11 +35,11 @@
     return PEOPLE(k,l,{anim:anim||'cheer'})};
   const PAL1=[0xe8403a,0xf4f4f6,0x3a6ae8,0xf4d83a,0x3aa86a,0x2a2a3a];
   /* 불꽃놀이: 점 50개가 퍼졌다 떨어진다 */
-  const FW=(k,x,y,z,col,per,ph,R)=>{const N=50,pos=new Float32Array(N*3),dir=[];for(let i=0;i<N;i++){const a=Math.random()*PI*2,b=Math.acos(2*Math.random()-1);dir.push([Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)])}
+  const FW=(k,x,y,z,col,per,ph,R)=>{const N=50,pos=new Float32Array(N*3),dir=[];for(let i=0;i<N;i++){const a=RND()*PI*2,b=Math.acos(2*RND()-1);dir.push([Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)])}
     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));const mat=new THREE.PointsMaterial({color:col,size:1.1,transparent:true,opacity:1,depthWrite:false});const p=new THREE.Points(geo,mat);p.frustumCulled=false;k.root.add(p);
     k.ticks.push(T=>{const q=((T+ph)%per)/per;if(q>.8){p.visible=false;return}p.visible=true;const e=Math.min(1,q/.5);for(let i=0;i<N;i++){pos[i*3]=x+dir[i][0]*e*(R||7);pos[i*3+1]=y+dir[i][1]*e*(R||7)-q*q*5;pos[i*3+2]=z+dir[i][2]*e*(R||7)}geo.attributes.position.needsUpdate=true;mat.opacity=Math.max(0,1-q*1.25)})};
   /* 비: 선분이 떨어진다 */
-  const RAIN=(k,cx,cz,w,d,h,n)=>{const pos=new Float32Array(n*6),b=[];for(let i=0;i<n;i++)b.push([cx+(Math.random()-.5)*w,Math.random()*h,cz+(Math.random()-.5)*d,3+Math.random()*3]);
+  const RAIN=(k,cx,cz,w,d,h,n)=>{const pos=new Float32Array(n*6),b=[];for(let i=0;i<n;i++)b.push([cx+(RND()-.5)*w,RND()*h,cz+(RND()-.5)*d,3+RND()*3]);
     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));const l=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color:0xcfe0f4,transparent:true,opacity:.5}));l.frustumCulled=false;k.root.add(l);
     k.ticks.push(T=>{for(let i=0;i<n;i++){const q=b[i],y=((q[1]-T*q[3]*4)%h+h)%h;pos[i*6]=q[0];pos[i*6+1]=y;pos[i*6+2]=q[2];pos[i*6+3]=q[0]-.08;pos[i*6+4]=y+.7;pos[i*6+5]=q[2]}geo.attributes.position.needsUpdate=true})};
   const FLOODS=(k,pts,y,col)=>pts.forEach(([x,z])=>{k.B(.3,y,.3,0x6a6e76,x,y/2,z,{ns:true});G(k,2.4,1,.2,col||0xfff4d0,x,y+.4,z);GBEAM(k,x,y/2,z,col||0xfff0c8,y,3.2).rotation.x=0});

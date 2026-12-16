@@ -70,7 +70,7 @@
     k.npc(0,-4.4,0,'wave',false,54,DRESS(0x14141a));k.M(new THREE.CylinderGeometry(.08,.05,.3,8),0xffe8a0,.4,1.45,-4.1);
     const guests=[[-2.6,-3],[2.6,-3],[-4.4,-1],[4.4,-1],[-1.4,-1.2],[1.4,-1.2],[-6,1],[6,1],[-3,1.6],[3,1.6],[0,2.4]];guests.forEach(([x,z],i)=>k.npc(x,z,face(x,z,0,-4.4),i%2?'cheers':'wave',i%2===0,30+i*3,i%3===0?DRESS(PAL[(i+2)%8]):SUIT(0x14141a,PAL[i%8])));
     for(const [x,z] of[[-9,2],[9,2]]){B(1.2,.9,1.2,0xf4f4f6,x,.45,z);for(let j=0;j<5;j++)k.M(new THREE.CylinderGeometry(.06,.04,.24,8),0xffe8a0,x-.4+j*.2,1.02,z)}
-    const fw=[];for(let b=0;b<3;b++){const cx=-9+b*9,cy=12+(b%2)*1.5;for(let i=0;i<22;i++){const a=Math.random()*PI*2,e=Math.acos(2*Math.random()-1);fw.push([G(.22,.22,.22,PAL[(i+b*3)%8],cx,cy,-10,k.root),cx,cy,[Math.sin(e)*Math.cos(a),Math.sin(e)*Math.sin(a),Math.cos(e)*.3],b])}}
+    const fw=[];for(let b=0;b<3;b++){const cx=-9+b*9,cy=12+(b%2)*1.5;for(let i=0;i<22;i++){const a=RND()*PI*2,e=Math.acos(2*RND()-1);fw.push([G(.22,.22,.22,PAL[(i+b*3)%8],cx,cy,-10,k.root),cx,cy,[Math.sin(e)*Math.cos(a),Math.sin(e)*Math.sin(a),Math.cos(e)*.3],b])}}
     k.lamp(0,6,-3,0xffd8a0,1,22);
     k.ticks.push((T)=>{const on=Math.min(letters.length,Math.floor((T%14)/.6));letters.forEach((l,i)=>l.visible=i<on);tick.material.map.offset.x=(T*.03)%.5;fw.forEach(([m,cx,cy,d,b])=>{const u=(((T+b*1.3)%3.6)/3.6),v=Math.min(1,u/.7);m.visible=u<.85&&on>=letters.length;m.position.set(cx+d[0]*4.5*v,cy+d[1]*4.5*v-v*v*2,-10+d[2]*4.5*v)})});
     GFIN(k);

@@ -69,9 +69,7 @@ TMJ.forEach((T,lv)=>{
     applyFx({money:m,mental:-3,happy:-1});return `${o[3]} 그래도 촬영비는 받았다. (+${m}만원, 멘탈 -3)`}})
 });
 /* 매달: 스카우트·모델 제안 */
-const _looksStepTeen=hookIn('looksStep');
-_looksStepTeen.wrap=function(a,L){
-  _looksStepTeen(a,L);
+hookPost('looksStep','teen',function(a,L){
   if(!S||S.over||S.dead||S.pending||!S.look)return;
   S.athCool=Math.max(0,(S.athCool||0)-1);S.tmCool=Math.max(0,(S.tmCool||0)-1);S.mdlCool=Math.max(0,(S.mdlCool||0)-1);
   /* 장학생 매달 훈련 수당 */
@@ -85,7 +83,7 @@ _looksStepTeen.wrap=function(a,L){
   if(!S.model&&teenNow()&&!(S.tmCool>0)&&['A','S'].includes(S.look.grade)&&S.look.tier!=='fat'&&S.look.tier!=='obese'&&Math.random()<.08){S.pending='tm_scout';L('🏙️ 쇼핑 거리에서 누군가 명함을 내밀었다.','big');return}
   /* 모델 활동 */
   if(S.model&&!S.mdlCool&&age()<=24&&!['army','prison'].includes(S.stage)&&Math.random()<.12){S.pending='tm_job_'+S.model.lv;L(`📸 ${TMJ[S.model.lv].t} 일정이 잡혔다.`,'big')}
-};
+});
 /* '조금 더 생각해 볼게요'를 고르면 몇 달 뒤 다시 온다 */
 {const _a=APPLY.ath_offer.ask;APPLY.ath_offer.ask=()=>{S.athAsk=true;return _a()}}
 DEX.push(

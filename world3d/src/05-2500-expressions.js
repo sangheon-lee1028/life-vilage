@@ -6,7 +6,7 @@ const XSCENE={};
 const xadd=(spec,keys)=>keys.split(/\s+/).forEach(k=>{if(k)XSCENE[k]=spec.split('/')});
 
 /* ── 기쁜 자리 ── */
-xadd('h/h','banquet_hall familymeal birthdayparty petshop volunteer home_party date_cafe date_picnic bff_hang trip_stage trip_room school_booth school_stage graduation chuseok campus_fair club_band club_volunteer club_cook club_animal date_tower2 olympic_arena olympic_home macaron_shop tanghulu_shop dubaichoco_shop dujjonku_shop scholarship_hall apt_carry apt_elev apt_staff stream_booth music_show busking_street fan_meeting travel_kr travel_jp travel_cn travel_eu travel_eg travel_us travel_ru travel_br travel_au travel_g1_kr travel_g1_jp travel_g1_cn travel_g2_eu travel_g2_us travel_g2_au travel_g3_eg travel_g3_ru travel_g3_br karaoke restaurant club wedding home_newly nursery kidsroom daycare date_river date_gallery date_tower');
+xadd('h/h','banquet_hall familymeal birthdayparty petshop volunteer home_party date_cafe date_picnic bff_hang trip_stage trip_room school_booth school_stage graduation chuseok campus_fair club_band club_volunteer club_cook club_animal date_tower2 olympic_arena macaron_shop tanghulu_shop dubaichoco_shop dujjonku_shop scholarship_hall apt_carry stream_booth music_show busking_street fan_meeting travel_kr travel_jp travel_cn travel_eu travel_eg travel_us travel_ru travel_br travel_au travel_g1_kr travel_g1_jp travel_g1_cn travel_g2_eu travel_g2_us travel_g2_au travel_g3_eg travel_g3_ru travel_g3_br karaoke restaurant club wedding home_newly nursery kidsroom daycare date_river date_gallery ');
 xadd('h/h','sf_ceremony stock_up campus_fest work_photo work_creator office_crush beauty_salon cc_rap cc_idol cc_singer cc_fest chef_tv photo_wedding photo_celeb miss_stage tv_studio ocean_deck red_carpet everest_summit vineyard coffee_farm celeb_date celeb_wed tea_room sky_terrace wine_tasting champagne_caves intro_stage kennel herb_garden army_bbq aircraft_galley romance_set greenhouse orchard ambassador_residence worldcup_trophy hall_of_fame jersey_retire grand_pageant_final press_event circus_gala festival_palace master_homage own_museum psych_hospital dental_own dental_hq dental_hospital hanbang_own hanbang_hospital hanbang_director vet_own vet_center vet_group pharma_own pharma_chain pharma_company nursing_office mp_elected president_news fin_deal fin_ceo acc_partner acc_ceo');
 xadd('h/h','dev_launch_control startup_unicorn eng_lab_unveil eng_factory_rollout build_topping build_bridge build_tower_plaza hima_summit_flag hima_summit_photo hima_summit_sunrise crew_big_birthday crew_layover crew_hq_party art_solo_exhibit art_rep_party pol_inauguration pol_office principal_assembly principal_graduation principal_lunch cook_street_cart news_editor_party news_ceo_rooftop design_facade design_expo design_ceo_party creator_mega_studio creator_silver creator_gold creator_ceo piano_lounge_gig piano_open_air piano_symphony piano_award singer_audition singer_stadium singer_awards singer_walk_of_fame singer_olympic sport_talk_soccer sport_talk_baseball sport_talk_basketball sport_talk_swim barista_roastery barista_medal barista_expo barista_world barista_ceo gamer_variety gamer_mvp rap_festival rap_label rap_mural rap_rooftop idol_dome som_service som_contest som_harvest som_chateau hair_bridal hair_brand farm_weed farm_paddy farm_harvest farm_ranch farm_smart');
 xadd('h/h','kinder_sportsday kinder_graduation kinder_recital kinder_farm kinder_my_open kinder_christmas kinder_foundation kinder_union_entrance kinder_rainy kinder_lunch space_meal astro_celebrate space_station spaceship_return space_welcome space_call polar_pole polar_chief_party ocean_pilot_party law_judge_appoint med_chief_party psy_center_open dent_ribbon dent_network hanb_signboard vet_wildrelease vet_rescue_open pharm_100th pharm_launch nurse_pinning rap_club_show teacher_field_trip teacher_festival actor_hollywood_set actor_open_cinema singer_rooftop_live singer_beachfest police_chief_party fire_chief_party law_chief_party diplo_minister_party spy_director_party sport_legend_soccer sport_legend_baseball sport_legend_basketball sport_legend_swim art_rooftop art_cafe_show art_cosmos cr_room_live cr_camping cr_fanfest design_popup');
@@ -17,7 +17,7 @@ xadd('h/uh','magic_bar magic_tv magic_theater street_magic street_acrobat launch
 xadd('h/hhn','sportsday hunting_bar club_sports aircraft_cabin crew_big_service');
 xadd('h/hht','drink_pocha pocha');
 xadd('h/hn','campus school_cafeteria crew_big_safety crew_safety');
-xadd('h/n','living_game date_gallery2 work_record car_drive hair_shampoo nurse_nicu');
+xadd('h/n','living_game date_gallery2 work_record hair_shampoo nurse_nicu');
 xadd('h/hs','gamer_retire nco_retire ms_crown_pass dnt_kids film_awards art_master_tribute idol_10th idol_no1_trophy');
 
 /* ── 일터·공부: 차분한 자리 ── */
@@ -47,10 +47,10 @@ xadd('t/su','nrs_quake_camp');
 xadd('t/n','ill_appendix ill_flu ill_gastro ill_allergy ill_dental ill_pox ill_ear ill_chest ill_eye');
 xadd('t/s','ill_faint hospital_ward');
 xadd('t/ts','cult_camp cult_compound cult_basement');
-xadd('s/s','school_suspend prison prison_old prison_alone prison_letter prison_visit stock_down detention_visit ep_pol_empty memorial funeral');
+xadd('s/s','school_suspend prison prison_old prison_alone prison_letter prison_visit detention_visit ep_pol_empty memorial funeral');
 xadd('s/as','lockup');
 xadd('s/nna','school_committee');
-xadd('s/n','car_garage counsel_room counsel_school');
+xadd('s/n','counsel_room counsel_school');
 xadd('s/snh','psy_group');
 xadd('n/snh','counsel_circle');
 xadd('n/sn','counsel_idol');
@@ -94,7 +94,6 @@ xadd('u/utsh','dev_war_room');
 xadd('u/su','fin_crash vetn_night_er psy_er_night');
 xadd('u/s','covid_news');
 xadd('u/na','driving_school');
-xadd('u/a','car_fender');
 xadd('u/n','sf_jump g_centrifuge prison_escape gamble');
 xadd('u/nr','idol_eval');
 xadd('u/nt','cult_lasttrain');
@@ -124,7 +123,7 @@ xadd('h/h','hangang photobooth amuse boardcafe mall park playground waterpark da
 xadd('h/hu','cinema club_film');
 xadd('n/h','club_art blooddrive lobby esports stadium_soccer stadium_baseball arena_basketball pool_meet olympic_aquatics school_hall scout_gym work_set work_atelier gamer_coaching bb_clutch_bat bk_streetcourt design_moodboard hanm_herb_lesson design_clay');
 xadd('t/t','warehouse subway');
-xadd('t/n','barracks prison_study dui_night sf_range jet_flight_training sw_start_block kinder_nap teacher_trip_night spec_halo sf_rappel fire_station');
+xadd('t/n','barracks prison_study sf_range jet_flight_training sw_start_block kinder_nap teacher_trip_night spec_halo sf_rappel fire_station');
 xadd('n/nt','club_coding rooftop teacher_office som_study calm_room psy_case_conf');
 xadd('n/s','gravesite');
 xadd('u/h','alley nasa_neutral_buoyancy');

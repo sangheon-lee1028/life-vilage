@@ -150,14 +150,11 @@ CH.cl_week={title:'🌑 교단, 이번에는 무엇을 할까?',grid:2,text:s=>{
 APPLY.cl_week={pass:()=>'이번에는 아무 일도 벌이지 않고 지켜보기로 했다.'};
 for(const id of ['preach','collect','camp','counsel','care','train'])APPLY.cl_week[id]=()=>{if(S.lead)cultOps(id,(x,c)=>addLog(x,c));return null};
 (function(){
-  const _tk=hookIn('tick');
-  _tk.wrap=function(){
-    const r=_tk.apply(this,arguments);
+  tickStep('cult-ops',function(){
     try{
-      if(!S||S.over||S.dead||S.pending||!S.lead||['prison','army'].includes(S.stage))return r;
-      if(S.clCool>0){S.clCool--;return r}
+      if(!S||S.over||S.dead||S.pending||!S.lead||['prison','army'].includes(S.stage))return;
+      if(S.clCool>0){S.clCool--;return}
       if(Math.random()<.6){S.pending='cl_week';S.clCool=2}
     }catch(e){console.warn('[교단 선택]',e)}
-    return r;
-  };
+    });
 })();

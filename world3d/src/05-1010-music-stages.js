@@ -20,7 +20,7 @@
     /* 응원봉 관객 */
     crowd(o,22,-6,6,.6,4.6,PI,3);
     /* 꽃가루 */
-    const cf=[];for(let i=0;i<70;i++){const m=M(new THREE.BoxGeometry(.12,.02,.08),[0xff4fa8,0xffd23f,0x4fc8ff,0xffffff][i%4],(Math.random()-.5)*14,Math.random()*6,(Math.random()-.5)*8-1,0x222);m.userData.s=.4+Math.random()*.7;cf.push(m)}
+    const cf=[];for(let i=0;i<70;i++){const m=M(new THREE.BoxGeometry(.12,.02,.08),[0xff4fa8,0xffd23f,0x4fc8ff,0xffffff][i%4],(RND()-.5)*14,RND()*6,(RND()-.5)*8-1,0x222);m.userData.s=.4+RND()*.7;cf.push(m)}
     o.tick=(T)=>{bars.forEach((b,i)=>{try{b.material.color.setHSL(((T*.2+i*.1)%1),.9,.6)}catch(e){}});L[0].intensity=1+Math.sin(T*3)*.5;L[1].intensity=1+Math.cos(T*3)*.5;for(const m of cf){m.position.y-=.02*m.userData.s;m.rotation.x+=.05;if(m.position.y<.1)m.position.y=6}};
   })();
   /* 🎸 버스킹 거리: 밤 거리, 기타 케이스, 전구 줄, 구경하는 사람들 */

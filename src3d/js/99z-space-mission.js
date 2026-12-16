@@ -49,12 +49,10 @@
    gift:()=>{playEv('rt_space_call');S.spCall=1;S.spCallSeen=(S.spCallSeen||0)+1;applyFx({happy:9,social:7,money:-500});S.hist.push(`${S.year} 📞 조카에게 우주 기념품을 약속했다`);return '지구로 돌아가면 우주에서 쓰던 작은 배지를 꼭 가져가겠다고 새끼손가락을 걸었다. 화면 속 조카가 폴짝폴짝 뛰었다. (행복 +9, 인맥 +7, 돈 -500)'}};
   DEX.push({id:'space_aurora',cat:'특별한 순간',ico:'🌌',name:'궤도에서 본 오로라',rar:3,hint:'우주에 머무는 동안 정거장 창밖의 오로라를 보기',desc:'정거장 창밖에서 초록빛과 보랏빛 오로라가 일렁이는 모습을 보았다.',test:()=>!!S.spAurSeen});
   DEX.push({id:'space_call',cat:'특별한 순간',ico:'📞',name:'우주에서 건 영상통화',rar:2,hint:'우주에 머무는 동안 지구의 가족과 영상통화하기',desc:'정거장에서 지구의 가족과 영상통화를 했다.',test:()=>!!S.spCallSeen});
-  const _tk=hookIn('tick');
-  _tk.wrap=function(){
-    const r=_tk.apply(this,arguments);
+  tickStep('space-mission',function(){
     try{
-      if(!S||S.over||S.stage!=='job'||!S.job||S.job.title!=='NASA 연구원')return r;
-      const lv=rtOf('NASA 연구원').lv;if(lv<3){S.spaceOn=false;return r}
+      if(!S||S.over||S.stage!=='job'||!S.job||S.job.title!=='NASA 연구원')return;
+      const lv=rtOf('NASA 연구원').lv;if(lv<3){S.spaceOn=false;return}
       /* 우주에 있는 동안, 그리고 발사·귀환 장면이 지나가는 동안에는 일반 이벤트 선택창이 뜨지 않는다 */
       const showing=(S.spShow&&S.spShow.left>0)||(S.spQueue&&S.spQueue.length>0);
       if((S.spaceOn||showing)&&typeof S.pending==='string'&&!OKPEND.test(S.pending))S.pending=null;
@@ -63,30 +61,29 @@
           if(/^rt_nasa_(walk|ufo|grip\d)$/.test(S.pending)){V.act=S.pending;V.start=performance.now();V.until=V.start+7000}   // 블랙홀·UFO 이벤트는 그 장면 위에서
           else if(EVSCENE[S.pending])play(EVSCENE[S.pending])
           else if(!OKPEND.test(S.pending))enforce(lv>=4?SPACE4:SPACE3)}
-        return r}
+        return}
       /* 방금 정한 임무 장면(발사·귀환·귀환 축하)은 한 장면 분량 동안 그대로 보여 준다 */
-      if(S.spShow&&S.spShow.left>0){S.spShow.left--;play(S.spShow.key,S.spShow.ms);return r}
+      if(S.spShow&&S.spShow.left>0){S.spShow.left--;play(S.spShow.key,S.spShow.ms);return}
       S.spShow=null;
-      if(S.spQueue&&S.spQueue.length){const key=S.spQueue.shift();show(key);return r}
+      if(S.spQueue&&S.spQueue.length){const key=S.spQueue.shift();show(key);return}
       S.spCool=Math.max(0,(S.spCool||0)-1);
       if(S.spaceOn){
         S.spMonths=(S.spMonths||0)+1;
         /* 우주에 오래 있으면 가끔 복귀 선택창이 뜬다 */
         {const x=Math.random();
-         if(!S.spCool&&S.spMonths>=6&&x<.2){S.pending='rt_space_return';play('space_station');return r}
-         if(S.spMonths>=2&&!S.spAur&&x>=.2&&x<.34){S.pending='rt_space_aurora';play('space_aurora');return r}
-         if(S.spMonths>=3&&!S.spCall&&x>=.34&&x<.48){S.pending='rt_space_call';play('space_call');return r}}
+         if(!S.spCool&&S.spMonths>=6&&x<.2){S.pending='rt_space_return';play('space_station');return}
+         if(S.spMonths>=2&&!S.spAur&&x>=.2&&x<.34){S.pending='rt_space_aurora';play('space_aurora');return}
+         if(S.spMonths>=3&&!S.spCall&&x>=.34&&x<.48){S.pending='rt_space_call';play('space_call');return}}
         enforce(lv>=4?SPACE4:SPACE3);
       }else{
         S.spEarth=(S.spEarth||0)+1;
         if(!S.spLaunched){   // 처음 우주비행사가 되면 잠시 뒤 우주선에 오른다
           S.spWait=(S.spWait||0)+1;
-          if(S.spWait>=4){S.spLaunched=true;S.spaceOn=true;S.spMonths=0;S.spCool=3;S.spAur=0;S.spCall=0;S.hist.push(`${S.year} 🚀 우주선에 올라 우주로 떠났다`);show('spaceship_ascent');return r}
-        }else if(!S.spCool&&S.spEarth>=6&&Math.random()<.22){S.pending='rt_space_go';play('launch_pad');return r}
+          if(S.spWait>=4){S.spLaunched=true;S.spaceOn=true;S.spMonths=0;S.spCool=3;S.spAur=0;S.spCall=0;S.hist.push(`${S.year} 🚀 우주선에 올라 우주로 떠났다`);show('spaceship_ascent');return}
+        }else if(!S.spCool&&S.spEarth>=6&&Math.random()<.22){S.pending='rt_space_go';play('launch_pad');return}
         /* 지구에서는 평소처럼 지내되, 우주 장면만 나오지 않게 한다 */
         if(V.act&&SPACE_ONLY.includes(slSceneOf(V.act)))enforce(EARTH);
       }
     }catch(e){console.warn('space-mission',e)}
-    return r;
-  };
+    });
 })();

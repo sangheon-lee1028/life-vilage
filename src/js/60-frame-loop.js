@@ -30,12 +30,10 @@ function idleScene(){
   if(st==='job')return 'office';
   if(st==='biz'||st==='trainee')return 'startup';
   if(st==='hunt')return 'library';
-  if(st==='grad')return 'grad';
-  if(st==='prep')return S.prep&&S.prep.kind==='artist'?'artistRoom':'prep';
   if(st==='dropM'||st==='dropH'||st==='gap')return 'street';
   return 'room';
 }
-const SNAME={room:'🏠 집',school:'🏫 학교',campus:'🎓 캠퍼스',barracks:'🪖 부대',office:'🏢 회사',street:'🌆 거리',library:'📖 도서관',bullied:'😞 괴롭힘',cheat:'💔 충격',police:'🚔 경찰서',court:'⚖️ 재판',prison:'⛓️ 수감 생활',period:'🌙 힘든 날',grad:'🔬 대학원 연구실',prep:'📚 독서실',artistRoom:'🎨 연습실',guide:'🧳 여행 가이드',cabin:'✈️ 기내',startup:'🏪 가게',sad:'🌧️ 힘든 시기'};
+const SNAME={room:'🏠 집',school:'🏫 학교',campus:'🎓 캠퍼스',barracks:'🪖 부대',office:'🏢 회사',street:'🌆 거리',library:'📖 도서관',bullied:'😞 괴롭힘',cheat:'💔 충격',police:'🚔 경찰서',court:'⚖️ 재판',prison:'⛓️ 수감 생활',period:'🌙 힘든 날',guide:'🧳 여행 가이드',cabin:'✈️ 기내',startup:'🏪 가게',sad:'🌧️ 힘든 시기'};
 function drawFx(t){
   const f=V.fx;
   if(f==='luck'){for(let i=0;i<14;i++)star((i*37)%W,((t*40+i*23)%H))}

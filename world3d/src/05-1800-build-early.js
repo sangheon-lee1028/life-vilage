@@ -38,7 +38,7 @@
     k.npc(4.2,-2.6,-PI*.75,'preach',true,52,GKOUT(0xe8e4dc,0x3a3a42,{jacket:0x3a5a8a,cap:0xf4f4f6}));   // 교관
     for(let i=0;i<8;i++)B(.4,.5,.3,0xc8302a,8.8,.25,-5+i*.5).rotation.y=.1;
     k.sign('국가기술자격 실습장 · 안전모 착용',-1,5.2,zb+.08,6,.5,'#14141a','#ffd447',30);
-    k.ticks.push(T=>{for(let i=0;i<3;i++){const on=Math.sin(T*7+i*2)>-.2;const base=i*7;sparks[base].visible=on;wl[i]&&(wl[i].intensity=on?1.2+Math.random()*.8:0);
+    k.ticks.push(T=>{for(let i=0;i<3;i++){const on=Math.sin(T*7+i*2)>-.2;const base=i*7;sparks[base].visible=on;wl[i]&&(wl[i].intensity=on?1.2+RND()*.8:0);
       for(let j=1;j<7;j++){const s=sparks[base+j],u=((T*2.4+j/6)%1);s.visible=on;s.position.set(-6+i*3+Math.cos(j*1.1)*u*.6,1+u*.4-u*u*1.2,zb+1.2+Math.sin(j*1.1)*u*.4)}}});GFIN(k)});
 
   /* 1~2단계: 비 오는 밤 도로 긴급 출동 — 견인차 경광등, 바퀴 빠진 차, 삼각대, 빗줄기 */

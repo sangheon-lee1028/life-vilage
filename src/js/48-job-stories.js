@@ -54,7 +54,7 @@ function jobStoryStep(a,L){
   if(Math.random()>.22)return;
   const lvNow=typeof rtOf==='function'?rtOf(S.job.title).lv:0;
   const list=(JSTORY[S.job.title]||[]).filter(q=>!(S.jdone||[]).includes(q.id)&&!((JS_MINLV[q.id]||0)>lvNow)&&!(typeof jsCut==='function'&&jsCut(S.job.title,q.id)));/* ✂️ 뺀 이야기(48b-job-story-cut.js)는 나오지 않는다 */if(!list.length){S.jdone=[];return}
-  const q=pick(list);(S.jdone=S.jdone||[]).push(q.id);if(S.jdone.length>6)S.jdone.shift();
+  const q=pick(list);(S.jdone=S.jdone||[]).push(q.id);
   S.pending=q.id;S.jfCool=2;L(q.intro,'big');
 }
 /* ===================== 🚓 경찰관 ===================== */

@@ -55,8 +55,9 @@ function churchRoom(key,cathedral){
   for(let r=0;r<5;r++)for(const c of[-1,1]){const x=c*3.4,z=-1+r*2.2;B(4.2,.14,.9,0x7a5232,x,.55,z);B(4.2,.8,.14,0x7a5232,x,1,z+.45);for(const dx of[-1.9,1.9])B(.16,.5,.7,0x5a3a22,x+dx,.25,z,{ns:true});seats.push({x:x+(r%2?-.8:.8),z:z-.05,r,c})}
   const me=seats.find(s=>s.r===2&&s.c===-1);
   const o=regScene(key,{root,cx,seats,spots:{sit:{x:me.x,y:.1,z:me.z,yaw:Math.PI},stand:{x:me.x,y:0,z:me.z+1.6,yaw:Math.PI},pulpit:{x:0,y:.5,z:-D/2+2.9,yaw:0}},cam:{pos:[13.5,9,12.5],look:[0,1.6,.2]},env:{hemi:cathedral?.7:.85,sun:cathedral?.4:.5},bg:cathedral?0xcfc8bc:0xe9e2d2});
-  o.me=me;const l=new THREE.PointLight(cathedral?0xffd9a0:0xfff4e0,.7,34);l.position.set(0,5,1);root.add(l);
-  for(const s of seats){if(s===me)continue;if(Math.random()<.6)addNpc(o,s.x,s.z,Math.PI,{pose:Math.random()<.5?'pray':'sit',y:.1,age:Math.round(rand(16,60)),outfit:{top:pick1([0xe8e0d0,0x6a8ab8,0xb86a6a,0x7aa87a]),jacket:null,bottom:0x3a3a46,tie:null,skirt:false,ribbon:null,shoe:0x2a2a2a}})}
+  o.me=me;
+  const l=new THREE.PointLight(cathedral?0xffd9a0:0xfff4e0,.7,34);l.position.set(0,5,1);root.add(l);
+  for(const s of seats){if(s===me)continue;if(RND()<.6)addNpc(o,s.x,s.z,Math.PI,{pose:'sit',y:-.08,age:Math.round(rand(22,60)),outfit:{top:pick1([0xe8e0d0,0x6a8ab8,0xb86a6a,0x7aa87a]),jacket:null,bottom:0x3a3a46,tie:null,skirt:false,ribbon:null,shoe:0x2a2a2a}})}
   o.preacher=addNpc(o,0,-D/2+2.9,0,{pose:'preach',job:cathedral?null:'목사',y:.5,age:45,outfit:cathedral?{top:0xf2f2f2,jacket:0xf2f2f2,bottom:0xf2f2f2,tie:null,skirt:false,ribbon:null,shoe:0x222222}:ROBE_DARK});
   return o;
 }
@@ -101,9 +102,9 @@ churchRoom('church',false);churchRoom('cathedral',true);
   B(10,.7,3.4,0x6a5a8a,0,.35,-D/2+2);B(5,3.6,.2,0xf2f2f2,0,2.8,-D/2+.2);meshIn(root,cylOf(1.6,1.6,.1,24),0xffe9a0,0,4.6,-D/2+.35,false).rotation.x=Math.PI/2;glow(2.8,2.8,.06,0xe8d8ff,0,4.6,-D/2+.3,root);
   const seats=[];for(let r=0;r<4;r++)for(let c=-3;c<=3;c++){if(c===0)continue;const x=c*1.9,z=-1+r*2.2;B(1.4,.16,.9,0x4a4058,x,.5,z);seats.push({x,z:z+.1,r,c})}
   const me=seats.find(s=>s.r===2&&s.c===-1);
-  const o=regScene('cult',{root,cx,seats,spots:{sit:{x:me.x,y:.02,z:me.z,yaw:Math.PI},stand:{x:me.x,y:0,z:me.z+1.8,yaw:Math.PI},pulpit:{x:0,y:.7,z:-D/2+2.2,yaw:0}},cam:{pos:[13,9,11.5],look:[0,1.6,0]},env:{hemi:.35,sun:.12},bg:0x1a1626});
+  const o=regScene('cult',{root,cx,seats,spots:{sit:{x:me.x,y:.02,z:me.z,yaw:Math.PI},stand:{x:me.x,y:0,z:me.z+3.4,yaw:Math.PI},pulpit:{x:0,y:.7,z:-D/2+2.2,yaw:0}},cam:{pos:[13,9,11.5],look:[0,1.6,0]},env:{hemi:.35,sun:.12},bg:0x1a1626});
   o.me=me;
   for(const [c,i,x,z] of[[0xb48cff,1,-4,-2],[0xff7ad8,.9,4,-2],[0xffffff,.8,0,-5]]){const l=new THREE.PointLight(c,i,22);l.position.set(x,4.5,z);root.add(l)}
-  for(const s of seats){if(s===me)continue;if(Math.random()<.85)addNpc(o,s.x,s.z,Math.PI,{pose:'sit',y:.02,outfit:ROBE_WHITE,age:Math.round(rand(20,50)),male:Math.random()<.5})}
+  for(const s of seats){if(s===me)continue;if(RND()<.85)addNpc(o,s.x,s.z,Math.PI,{pose:'sit',y:.02,outfit:ROBE_WHITE,age:Math.round(rand(20,50)),male:RND()<.5})}
   o.preacher=addNpc(o,0,-D/2+2.2,0,{pose:'preach',job:'교주',y:.7,outfit:Object.assign({},ROBE_WHITE,{jacket:0xe8d8ff}),age:46});
 })();

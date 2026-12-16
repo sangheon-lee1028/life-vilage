@@ -15,7 +15,7 @@
   const DIVE=(c)=>({top:0x1a1a22,bottom:0x1a1a22,jacket:0x1a1a22,tie:null,skirt:false,ribbon:null,shoe:0x15151a,cap:null,dive:c||0xf4c02a});
   const mkSky=(root,stops,extra,y)=>{const m=canvasPlane(500,260,800,420,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);stops.forEach(([p,col])=>g.addColorStop(p,col));c.fillStyle=g;c.fillRect(0,0,w,h);if(extra)extra(c,w,h)},root,0,y||56,-112);m.material.fog=false;return m};
   const dome=(root,c)=>{const d=new THREE.Mesh(new THREE.SphereGeometry(130,24,16),new THREE.MeshBasicMaterial({color:c,side:THREE.BackSide,fog:false}));root.add(d);return d};
-  const snow=(root,n,xr,yh,zr,dir)=>{const ms=[];for(let i=0;i<n;i++)ms.push(G(.1,.1,.1,0xffffff,(Math.random()*2-1)*xr,Math.random()*yh,(Math.random()*2-1)*zr,root));return (T,sp)=>ms.forEach((m,i)=>{m.position.y-=.03+(i%3)*.012;m.position.x+=(dir||0)*(sp||1)+Math.sin(T+i)*.004;if(m.position.y<0)m.position.y=yh;if(m.position.x>xr)m.position.x=-xr})};
+  const snow=(root,n,xr,yh,zr,dir)=>{const ms=[];for(let i=0;i<n;i++)ms.push(G(.1,.1,.1,0xffffff,(RND()*2-1)*xr,RND()*yh,(RND()*2-1)*zr,root));return (T,sp)=>ms.forEach((m,i)=>{m.position.y-=.03+(i%3)*.012;m.position.x+=(dir||0)*(sp||1)+Math.sin(T+i)*.004;if(m.position.y<0)m.position.y=yh;if(m.position.x>xr)m.position.x=-xr})};
 
   /* ================= ❄️ 극지 3단계: 빙하 코어 시추 현장 ================= */
   (function(){

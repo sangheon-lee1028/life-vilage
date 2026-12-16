@@ -51,7 +51,9 @@ def w3d_js(out_split=False):
     # 지금 단계 +1 까지의 장면만 미리 만들고 나머지는 그 단계가 가까워지거나 필요할 때 만든다(w3dLazy).
     sp = os.path.join(ROOT, 'world3d', 'scene_stage.json')
     sstage = open(sp, encoding='utf-8').read().strip() if os.path.exists(sp) else '{}'
-    return head + "\n".join(parts) + "\nconst __W3DMAP=" + smap + ";\nconst __W3DSTAGE=" + sstage + ";\n" + DEFER_TAIL + mark('w3d-end') + "})();\n"
+    tp = os.path.join(ROOT, 'world3d', 'tidy_bake.json')   # 정리 규칙의 저장된 결과(tools/tidy_bake.js 로 만든다)
+    stidy = open(tp, encoding='utf-8').read().strip() if os.path.exists(tp) else '{}'
+    return head + "\n".join(parts) + "\nconst __W3TIDY=" + stidy + ";\nconst __W3DMAP=" + smap + ";\nconst __W3DSTAGE=" + sstage + ";\n" + DEFER_TAIL + mark('w3d-end') + "})();\n"
 
 import json, hashlib
 # ===== 🗺️ 3D 장면 지도 (world3d/scene_map.json) =====
@@ -66,6 +68,12 @@ def w3d_src_hashes():
     for f in sorted(glob.glob(os.path.join(W3D_SRC, '[0-9]*.js'))):
         out[os.path.basename(f)] = hashlib.md5(open(f, 'rb').read()).hexdigest()
     return out
+def tidy_bake_stale():
+    """정리 결과 저장본(world3d/tidy_bake.json)을 만든 뒤 바뀐 장면 파일 이름들. 저장본은 장면 좌표를 그대로 덮어쓰니, 장면을 고치면 다시 만들어야 한다"""
+    hp = os.path.join(ROOT, 'world3d', 'tidy_bake_src.json')
+    old = json.load(open(hp, encoding='utf-8')) if os.path.exists(hp) else {}
+    new = w3d_src_hashes()
+    return sorted(k for k in set(old) | set(new) if old.get(k) != new.get(k) and k[:2] in ('01', '02', '05', '08'))
 def scene_map_stale():
     """지도를 만든 뒤 바뀐(또는 새로 생긴·지운) 장면 파일 이름들"""
     hp = os.path.join(ROOT, 'world3d', 'scene_map_src.json')
@@ -181,7 +189,7 @@ function w3dLazy(e){if(!e.known||e.over||(!e.r.size&&!e.a.size))return false;
   return m>cur+1}
 function w3dWanted(e){const w=window.__w3dWant;if(!w)return false;for(const k of e.r)if(w.has(k))return true;return false}
 let W3CUR=null;
-function w3dRun(e){if(e.done)return;if(e.f.b!=null&&!w3dReady(e.f.b))return;   /* 덩어리가 아직 오는 중 */
+function w3dRun(e){if(e.done)return;if(e.f.b!=null&&!w3dReady(e.f.b))return;w3dSeed(e.n);   /* 덩어리가 아직 오는 중 */
   e.done=true;const prev=W3CUR,pp=W3POS;W3CUR=e;W3POS=e.fi;const t0=performance.now();try{e.f()}catch(err){console.warn('w3d defer',e.n,err)}
   /* 이 묶음이 만든 장면에 기다리던 꾸미기(aug)를 붙인다 */
   for(const k in W3AUGQ.q)if(k in SCENES_RAW){const q=W3AUGQ.q[k];delete W3AUGQ.q[k];for(const f of q){try{augApply(k,f)}catch(err){console.warn('w3d aug',k,err)}}}
@@ -239,6 +247,11 @@ window.__w3dAllNames=()=>{const s=new Set(Object.keys(SCENES_RAW));for(const m o
 window.__w3dChunks=()=>W3E.map(e=>({n:e.n,r:[...e.r],a:[...e.a],done:e.done,lazy:w3dLazy(e),over:e.over,known:e.known,ms:e.ms||0,at:e.at||0}));   /* 점검: 묶음마다 만든 장면·걸린 시간 */
 window.__w3dFlushAll=()=>w3dFlushAll();   /* 자동 점검: 모든 장면을 한 번에 만들어 본다 */
 window.__w3dStat=()=>({files:W3E.length,built:W3E.filter(e=>e.done).length,waiting:W3E.filter(e=>!e.done).length,scenes:Object.keys(SCENES_RAW).length});
+if(/[?&]w3dbake/.test(location.search))setTimeout(async()=>{try{   /* 개발 전용: 정리 결과 저장(tools/tidy_bake.js). 창 없이 헤드리스로도 돈다 */
+  try{W3D.coverStop()}catch(e){}window.__userPaused=false;
+  for(const f of['scene_audit','tidy_bake'])(0,eval)(await (await fetch('tools/'+f+'.js',{cache:'no-store'})).text());
+  const names=(await (await fetch('tools/_names.txt',{cache:'no-store'})).text()).trim().split(',');window.__w3dFlushAll();
+  for(let i=0;i<names.length;i+=10){await __bake(names.slice(i,i+10),'http://localhost:8799');document.title='bake '+(i+10)}document.title='bake DONE'}catch(e){document.title='bake ERR '+e.message}},6000);
 if(/[?&]w3dmap/.test(location.search)){
   document.addEventListener('DOMContentLoaded',()=>{
   /* 지도 만들기: 묶음을 차례로 실행하며 어떤 장면을 만들고(r) 건드리는지(a) 적는다 */
@@ -348,9 +361,9 @@ def assemble(title, css_files, body_file, js_dirs, outs):
                 for p in sorted(m['files'], key=lambda p: order.get(os.path.normcase(os.path.join(ROOT, p.split('::')[0])), 9999)):
                     pos = fpos.get(os.path.normcase(os.path.join(ROOT, p.split('::')[0])), 0)
                     if '::' in p:
-                        parts.append('/* ===== %s ===== */\n__FILEPOS=%d;\n%s\n' % (p, pos, picks[p.split('::')[0]]['mods'].get(mid, '')))
+                        parts.append('/* ===== %s ===== */\n__FILEPOS=%d;__FILENAME=%s;\n%s\n' % (p, pos, json.dumps(os.path.basename(p.split('::')[0])), picks[p.split('::')[0]]['mods'].get(mid, '')))
                     else:
-                        parts.append('/* ===== %s ===== */\n__FILEPOS=%d;\n%s\n' % (p, pos, rd(p)))
+                        parts.append('/* ===== %s ===== */\n__FILEPOS=%d;__FILENAME=%s;\n%s\n' % (p, pos, json.dumps(os.path.basename(p)), rd(p)))
                 code = ''.join(parts)
                 ver = hashlib.md5(code.encode('utf-8')).hexdigest()[:8]
                 with open(os.path.join(out_dir, mid + '.js'), 'w', encoding='utf-8', newline='\n') as f:
@@ -362,7 +375,7 @@ def assemble(title, css_files, body_file, js_dirs, outs):
             route_head = 'const __ROUTE_MODS=%s;\n' % json.dumps(meta, ensure_ascii=False)
             core_of = {os.path.normcase(os.path.join(ROOT, k)): v['core'] for k, v in picks.items()}
     src_of = lambda f: core_of.get(os.path.normcase(f)) if os.path.normcase(f) in core_of else open(f, encoding='utf-8').read()
-    js = ("window.__PT=[['start',performance.now()]];\n" if PROF else '') + 'var __FILEPOS=0;\n' + route_head + ''.join(mark(os.path.basename(f)) + '__FILEPOS=%d;\n' % fpos[os.path.normcase(f)] + src_of(f) for f in files) + w3d_js(title == '인생 마을') + mark('end')
+    js = ("window.__PT=[['start',performance.now()]];\n" if PROF else '') + 'var __FILEPOS=0,__FILENAME="";\n' + route_head + ''.join(mark(os.path.basename(f)) + '__FILEPOS=%d;__FILENAME=%s;\n' % (fpos[os.path.normcase(f)], json.dumps(os.path.basename(f))) + src_of(f) for f in files) + w3d_js(title == '인생 마을') + mark('end')
     # 게임 표지: 표지/ 의 그림 이름만 넣는다. 첫 화면은 그 가운데 하나를 3D 로 움직여 보여 준다(src/js/71-opening.js).
     # 그림 자체(3.3MB)는 페이지에 넣지 않는다 — 표지/*.jpg 는 눈으로 확인하는 용도로만 남긴다.
     if title == '인생 마을':
@@ -425,6 +438,9 @@ if __name__ == '__main__':
         print(f'[신의 관전] js {n}개 → index.html {a:,}자, publish-god-view.html {b:,}자')
     n, a, b = build_village()
     print(f'[인생 마을] js {n}개 → village.html {a:,}자, publish-village.html {b:,}자')
+    ts = tidy_bake_stale()
+    if ts and os.environ.get('NO_W3DMAP') != '1':
+        print(f'⚠ [정리 저장본] 장면 파일 {len(ts)}개가 저장본을 만든 뒤 바뀌었어요 ({", ".join(ts[:5])}{" …" if len(ts) > 5 else ""}). 게임이 옛 정리 결과를 쓸 수 있으니 저장본을 다시 만드세요: python tools/tidy_stamp.py --help')
     stale = scene_map_stale()
     if stale and os.environ.get('NO_W3DMAP') != '1':
         print(f'[장면 지도] 바뀐 장면 파일 {len(stale)}개 ({", ".join(stale[:5])}{" …" if len(stale) > 5 else ""}) → 지도를 다시 만들어요 (1~2분)')
@@ -435,3 +451,12 @@ if __name__ == '__main__':
             print(f'[인생 마을] 새 지도로 다시 빌드 → village.html {a:,}자, publish-village.html {b:,}자')
         else:
             print('[장면 지도] 자동으로 못 만들었어요. 바뀐 파일의 장면은 늘 미리 만들어지니 게임은 그대로 돌아가요 (조금 느릴 수 있음).')
+    # 빠른 자동 점검(tools/check.py --quick): 빌드가 끝나면 화면 없는 Chrome 으로 1~2분 돌려 오류·말이 안 되는 상황을 찾는다.
+    # 문제가 있으면 종료 번호 1. 건너뛰려면: NO_VERIFY=1 python build.py   (전체 점검은 그대로 사용자가 시킬 때만)
+    if os.environ.get('NO_VERIFY') != '1':
+        import subprocess
+        print('[빠른 점검] 시작…', flush=True)
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'check.py'), '--quick', '--no-build'], cwd=ROOT, env=dict(os.environ, PYTHONUTF8='1'))
+        if r.returncode:
+            print('[빠른 점검] ✗ 문제가 있어요. 위 목록을 보고 고친 뒤 다시 빌드하세요. (빌드 파일은 만들어져 있어요)')
+            sys.exit(1)

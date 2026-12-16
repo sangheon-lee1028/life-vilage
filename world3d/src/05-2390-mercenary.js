@@ -12,7 +12,7 @@
   const J=(of)=>{const o=of||DARKC();o._job=JOBN;return o};
   const W=(name,fn)=>{try{fn()}catch(e){console.warn('mercenary scene '+name,e)}};
   const N=(k,x,z,yaw,pose,i,of,y)=>addNpc(k.o,x,z,yaw,{pose:pose||'idle',male:i%5!==3,age:23+(i*7)%20,body:'fit',outfit:of||J(),y:y});
-  const enemy=()=>CAS([0x8a7a5a,0x6a6a72,0x5a4a3a][Math.floor(Math.random()*3)]);
+  const enemy=()=>CAS([0x8a7a5a,0x6a6a72,0x5a4a3a][Math.floor(RND()*3)]);
   const sph=(k,x,y,z,r,c)=>k.M(new THREE.SphereGeometry(r,14,10),c,x,y,z);
 
   /* ---------- 무기: 사람 손·어깨에 붙인다 ---------- */

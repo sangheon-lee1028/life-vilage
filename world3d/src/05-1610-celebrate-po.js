@@ -34,7 +34,7 @@
     for(let i=0;i<3;i++)k.flag(-8+i*2,-4.2,['#fff','#2a4a9a','#c83a3a'][i],['#c83a3a','#f4e8a8','#fff'][i],4);
     /* 사람들: 식탁에 앉아 건배 + 서서 환호, 가운데 새 기지 대장 */
     for(let i=0;i<6;i++){const x=-4+i*1.6;k.npc(x,-.9,0,'cheers',i%2===0,28+i*3,KNIT(PAL[i%8]));k.npc(x+.3,1.9,PI,'cheers',i%2===1,30+i*3,KNIT(PAL[(i+3)%8]))}
-    for(let i=0;i<4;i++)k.npc(-5.6+i*3.8,4.6,PI*(i%2?.9:1.1),i%2?'wave':'cheers',i%2===0,26+i*4,KNIT(PAL[(i+1)%8]));
+    for(let i=0;i<4;i++)k.npc(-5.6+i*3.8,i%2?4.6:4.2,PI*(i%2?.9:1.1),i%2?'wave':'cheers',i%2===0,26+i*4,KNIT(PAL[(i+1)%8]));
     k.npc(-2.4,-2.4,PI*.15,'wave',true,58,SUITF(0xe8403a));k.npc(2.2,-2.6,-PI*.2,'cheers',false,44,KNIT(0xe8608a));
     const plq=grp(k.root,-1.2,1.4,-1.4);const pq=Bx(plq);pq(1.2,.8,.1,0x8a6a3a,0,0,0);pq(1.0,.6,.04,0xf4e0a0,0,0,.06,{ns:true});
     const bl=[];for(let i=0;i<10;i++){const m=M(new THREE.SphereGeometry(.3,10,8),PAL[i%8],-6+i*1.3,4.4+(i%3)*.3,-3);B(.01,2.2,.01,0xcccccc,-6+i*1.3,3.2,-3,{ns:true});bl.push(m)}
@@ -74,7 +74,7 @@
     [[1.4,5.2,PI*1.1,'wave',0xff7a1a],[5.4,4.6,PI*.9,'cheers',0xff7a1a],[7.6,6.2,PI*.8,'wave',0xff7a1a],[-8.6,6.4,.2,'wave',0xff9a3a],[-6,7,-.1,'cheers',0xff7a1a],[10,5.4,PI,'wave',0xff7a1a],[2.8,7.2,PI*1.2,'wave',0xf4f4f6],[-10.2,5,.4,'wave',0xff7a1a]].forEach(([x,z,yw,po,c],i)=>addNpc(o,x,z,yw,{job:'해양 탐사원',tint:true,pose:po,y:po==='cheers'?undefined:.7,age:30+i*3,male:i%2===0,outfit:OR(c)}));
     addNpc(o,2.6,5.4,-PI*.4,{pose:'wave',y:.7,age:56,male:true,outfit:{top:0xf4f4f6,bottom:0x14234a,jacket:0x14234a,tie:0xe8c82a,skirt:false,ribbon:null,shoe:0x222,cap:0x14234a}});
     const gl=[];for(let i=0;i<7;i++){const g=grp(root,0,0,0),gb=Bx(g);gb(.5,.16,.14,0xf4f4f6,0,0,0,{ns:true});gb(.5,.04,.4,0xf4f4f6,0,.02,.2,{ns:true});gb(.5,.04,.4,0xf4f4f6,0,.02,-.2,{ns:true});gl.push({g,ph:i*1.1,r:6+i%3*2})}
-    const bl=[];for(let i=0;i<30;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.42,10,8),Lm(PAL[i%8]));m.position.set(-12+Math.random()*26,.6+Math.random()*9,1+Math.random()*7);m.userData.sp=.5+Math.random();root.add(m);bl.push(m)}
+    const bl=[];for(let i=0;i<30;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.42,10,8),Lm(PAL[i%8]));m.position.set(-12+RND()*26,.6+RND()*9,1+RND()*7);m.userData.sp=.5+RND();root.add(m);bl.push(m)}
     ticks.push((T,pose,me)=>{waves.forEach((w,i)=>{w.position.y=-.35+Math.sin(T*1.4+i)*.1;w.position.x+=.01;if(w.position.x>50)w.position.x=-50});prop.rotation.x=T*8;sub.position.y=2.8+Math.sin(T*.8)*.05;
       flg.forEach((f,i)=>f.rotation.y=Math.sin(T*4+i)*.5);gl.forEach(g=>{const a=T*.4+g.ph;g.g.position.set(Math.cos(a)*g.r-4,10+Math.sin(a*2)*1.4,-8+Math.sin(a)*3);g.g.rotation.y=-a;g.g.children[1].rotation.z=Math.sin(T*8+g.ph)*.5;g.g.children[2].rotation.z=-Math.sin(T*8+g.ph)*.5});
       bl.forEach(m=>{m.position.y+=.012*m.userData.sp;if(m.position.y>10.5)m.position.y=.6});

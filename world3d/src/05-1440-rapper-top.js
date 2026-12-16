@@ -87,7 +87,7 @@
     const crowd=[];for(let r=0;r<6;r++)for(let c=0;c<16;c++)crowd.push({x:-11+c*1.45+(r%2)*.5,z:-2+r*1.4,yaw:PI,top:PAL[(c+r*3)%8],bottom:0x14141a,ph:c*.3+r});PEOPLE(k,crowd,{anim:'cheer'});
     const far=[];for(const [x,z,y] of[[-16,-12,6],[16,-12,8],[-17,8,4],[17,8,6]])for(let i=0;i<12;i++)far.push({x:x-2+(i%4),y,z:z-1+Math.floor(i/4),yaw:face(x,z,0,-2),top:PAL[i%8],bottom:0x14141a,ph:i});PEOPLE(k,far,{anim:'cheer'});
     const lz=[];for(let i=0;i<16;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,60),new THREE.MeshBasicMaterial({color:[0xff3a8a,0x3ae8ff,0x7aff3a,0xffe23a][i%4]}));m.position.set(0,2,-7);k.root.add(m);lz.push(m)}
-    const fw=[];for(let b=0;b<4;b++){const cx=-16+b*11,cy=20+(b%2)*3;for(let i=0;i<20;i++){const a=Math.random()*PI*2,e=Math.acos(2*Math.random()-1);fw.push([G(.3,.3,.3,PAL[(i+b)%8],cx,cy,-16,k.root),cx,cy,[Math.sin(e)*Math.cos(a),Math.sin(e)*Math.sin(a),Math.cos(e)*.3],b])}}
+    const fw=[];for(let b=0;b<4;b++){const cx=-16+b*11,cy=20+(b%2)*3;for(let i=0;i<20;i++){const a=RND()*PI*2,e=Math.acos(2*RND()-1);fw.push([G(.3,.3,.3,PAL[(i+b)%8],cx,cy,-16,k.root),cx,cy,[Math.sin(e)*Math.cos(a),Math.sin(e)*Math.sin(a),Math.cos(e)*.3],b])}}
     k.ticks.push((T)=>{const u=(T%16)/16;heli.position.y=u<.4?12-u/.4*7:u<.7?5:5+(u-.7)/.3*10;heli.position.x=6+Math.sin(T*.5)*.6;rot.rotation.y=T*25;spot.rotation.z=Math.sin(T)*.2;lz.forEach((l,i)=>{l.rotation.y=(i/16)*PI*2+T*.6;l.rotation.x=-.3+Math.sin(T+i)*.2});fw.forEach(([m,cx,cy,d,b])=>{const v=(((T+b*.8)%3.6)/3.6),w=Math.min(1,v/.7);m.visible=v<.85;m.position.set(cx+d[0]*5*w,cy+d[1]*5*w-w*w*2.5,-16+d[2]*5*w)})});
     GFIN(k);
   })();

@@ -36,25 +36,20 @@ APPLY.sl_kid={
 
 /* 아이는 최대 2명: 더 이상 오지 않도록 막는다 */
 (function(){
-  const _ak=hookIn('addKid');
-  _ak.wrap=function(s){if(((s||S).kidsList||[]).length>=SL_KID_MAX)return;return _ak.apply(this,arguments)};
-  const _fu=hookIn('familyUpkeep');
-  _fu.wrap=function(){
+  hookAround('addKid','marry-kids',_ak=>function(s){if(((s||S).kidsList||[]).length>=SL_KID_MAX)return;return _ak.apply(this,arguments)});
+  hookAround('familyUpkeep','marry-kids-2',_fu=>function(){
     if(slKids()>=SL_KID_MAX){S.planT=0;S.adoptT=0}
     return _fu.apply(this,arguments);
-  };
-  const _tk=hookIn('tick');
-  _tk.wrap=function(){
-    const r=_tk.apply(this,arguments);
+  });
+  tickStep('marry-kids',function(){
     try{
-      if(slBusy())return r;
+      if(slBusy())return;
       if(S.marryT>0)S.marryT--;
       /* 아이: 결혼한 뒤, 2명까지 */
-      if(S.married&&!S.noKids&&slKids()<SL_KID_MAX&&!(S.planT>0)&&!(S.adoptT>0)&&!(S.waitT>0)&&!(S.kidAskT>0)&&Math.random()<.08){S.pending='sl_kid';S.kidAskT=6;return r}
+      if(S.married&&!S.noKids&&slKids()<SL_KID_MAX&&!(S.planT>0)&&!(S.adoptT>0)&&!(S.waitT>0)&&!(S.kidAskT>0)&&Math.random()<.08){S.pending='sl_kid';S.kidAskT=6;return}
       if(S.kidAskT>0)S.kidAskT--;
     }catch(e){console.warn('marry-kids',e)}
-    return r;
-  };
+    });
 })();
 DEX.push({id:'sl_married',cat:'가족',ico:'💍',name:'결혼',rar:2,hint:'연인과 평생을 약속하기',desc:'서로의 손을 꼭 잡고 가정을 이뤘다.',test:()=>!!(S&&S.married)});
 DEX.push({id:'sl_two_kids',cat:'가족',ico:'👨‍👩‍👧‍👦',name:'두 아이의 부모',rar:3,hint:'아이 둘을 가족으로 맞이하기',desc:'집 안이 두 아이의 웃음소리로 가득하다.',test:()=>!!(S&&(S.kidsList||[]).length>=2)});
@@ -71,13 +66,10 @@ for(const t of ['dog','cat','hamster'])APPLY.sl_pet[t]=()=>{
   S.slPetAsked=1;petAdopt(t)(S);applyFx({happy:6,mental:3});try{playD('petadopt')}catch(e){}
   return `${PET[t].ico} ${S.pet.name}${batch(S.pet.name)?'이':'가'} 우리 집 식구가 되었다. (행복 +6, 멘탈 +3)`};
 (function(){
-  const _tk=hookIn('tick');
-  _tk.wrap=function(){
-    const r=_tk.apply(this,arguments);
+  tickStep('marry-kids-2',function(){
     try{
       if(S&&!S.over&&!S.dead&&!S.pending&&S.stage==='middle'&&!S.slPetAsked&&!S.pet&&(S.stageT||0)>=1&&((S.stageT||0)>=7||Math.random()<.2)){
         S.pending='sl_pet';addLog('🐾 보호소 유리창 너머로 눈이 마주쳤다.','ev')}
     }catch(e){console.warn('pet-ask',e)}
-    return r;
-  };
+    });
 })();

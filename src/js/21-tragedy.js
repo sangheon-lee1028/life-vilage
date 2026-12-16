@@ -11,7 +11,7 @@ KEY.unshift(['selfend',/자살|스스로\s*(생|목숨)|목숨을?\s*끊|극단�
 /* ---------- 비극 칸 버튼 (항상 보인다. 못 하는 이유는 눌렀을 때 안내) ---------- */
 function tragedyRow(){
   if(S.stage==='prison')return '';
-  return '<button data-g="hitwho" class="qd">👊 사람 때리기</button><button data-g="killwho" class="qd">🔪 사람 죽이기</button><button data-x="dvhome" class="qd">🏚️ 가정폭력</button><button data-g="dark2" class="qd">🌑 어두운 길</button><button data-x="selfend" class="qd">🕯️ 자살하기</button>';
+  return '<button data-x="dvhome" class="qd">🏚️ 가정폭력</button><button data-g="dark2" class="qd">🌑 어두운 길</button><button data-x="selfend" class="qd">🕯️ 자살하기</button>';
 }
 /* ---------- 실행 ---------- */
 CH.dvRemorse={title:'🏚️ 그날 이후',text:s=>`집 안에는 무거운 침묵이 흘렀다. ${s.married?'배우자':'연인'}의 떨리는 어깨와 방 안쪽에서 숨죽인 기척이 머릿속을 떠나지 않는다. ${eun(s.name)} 어떻게 할까?`,opts:s=>[
@@ -25,16 +25,6 @@ APPLY.dvRemorse={
 };
 function tragedyAction(a,L,n){
   const play=sc=>{V.act=sc;V.start=performance.now();V.until=V.start+SCENE_MS};
-  if(a==='hit'&&S.lastDetailId&&HITT[S.lastDetailId]){hitTarget(S.lastDetailId,L);play('hit')}
-  else if(a==='hit'&&!['middle','high','army'].includes(S.stage)){
-    S.delinq=cl((S.delinq||0)+12);
-    if(!S.warned4){S.warned4=1;L('※ 사람을 때리는 것은 폭행죄·상해죄예요. 합의금, 전과, 징역으로 이어질 수 있고 피해자에게 오래 남는 상처를 줘요.','ev')}
-    const r=Math.random();
-    if(r<.35){L(`싸움이 커져 경찰이 출동했다. 피해자는 병원으로 옮겨졌다…`,'big');startCrime('assault')}
-    else if(r<.7){S.money=Math.max(0,S.money-80);S.felony=S.felony||false;applyFx({mental:-5,happy:-3});S.hist.push(`${S.year} 폭행 사건으로 합의`);L(`폭행 신고가 접수되어 합의를 봐야 했다. 합의금과 변호사 비용으로 돈이 나갔고 평판도 나빠졌다. (멘탈 -5, 행복 -3, -80만원)`,'big')}
-    else{applyFx({mental:-3,social:-3});L(`맞은 사람의 겁에 질린 표정이 오래 마음에 남았다. 아직 신고되지는 않았지만… (멘탈 -3, 인맥 -3)`,'ev')}
-    play('hit');
-  }
   if(a==='dvhome'){
     S.dvCount=(S.dvCount||0)+1;S.delinq=cl((S.delinq||0)+15);
     L('※ 가정폭력은 범죄예요. 피해자의 몸과 마음에 오래 남는 상처를 주고, 신고되면 접근금지·형사처벌·이혼으로 이어져요. 피해를 겪고 있다면 1366(여성긴급전화) 또는 112로 도움을 구할 수 있어요.','ev');
@@ -59,47 +49,3 @@ ES('angerclass',2,s=>civ(s)&&s.angerTx,s=>`분노 조절 상담에서 화가 치
 );
 for(let i=EVENTS.length-1;i>=0;i--)if(EVENTS[i].w===0)EVENTS.splice(i,1);
 
-/* ---------- 대상 고르기: 누구를 때릴지·누구에게 손댈지 (직접 묘사 없이 결과 위주) ---------- */
-const HITT={
- friend:{n:'친구·동급생',crime:.15,settle:.35,warn:'친구를 때리는 것은 폭행죄(학생이면 학교폭력)예요. 우정도 신뢰도 크게 잃어요.',fx:{social:-10,mental:-3}},
- stranger:{n:'낯선 사람',crime:.3,settle:.35,warn:'모르는 사람을 때리는 것도 폭행·상해죄예요. 합의와 처벌이 따를 수 있어요.',fx:{social:-2,mental:-2}},
- bully:{n:'나를 괴롭히던 사람',crime:.12,settle:.28,warn:'괴롭힘을 당했더라도 폭력은 법적 책임이 따라요. 신고와 상담이 더 안전한 길이에요.',fx:{mental:2}},
- boss:{n:'상사·직장 동료',crime:.4,settle:.4,warn:'직장 내 폭행은 해고와 형사처벌로 이어질 수 있어요.',fx:{social:-4,mental:-3},loseJob:true},
- teacher:{n:'선생님·교수님',crime:.3,settle:.4,warn:'교사·교수에 대한 폭행은 교권 침해로 무거운 징계와 처벌을 받아요.',fx:{social:-6,mental:-4},record:2},
- parent:{n:'부모님',crime:.35,settle:.2,warn:'가족에게 가한 폭력은 가정폭력으로 처벌될 수 있고, 가족과의 관계가 오래 얼어붙어요.',fx:{mental:-8,happy:-6,social:-4},rift:true}
-};
-function hitTarget(id,L){
-  const T=HITT[id];if(!T)return;
-  S.delinq=cl((S.delinq||0)+12);L('※ '+T.warn,'ev');
-  const r=Math.random();let hit=false;
-  if(r<T.crime){L(`${T.n}에게 크게 손을 댔고, 경찰이 출동했다. 피해자는 병원으로 옮겨졌다…`,'big');startCrime('assault');if(S.crime)S.crime.victim=id;hit=true}
-  else if(r<T.crime+T.settle){const m=ri(80,200);S.money=Math.max(0,S.money-m);applyFx({mental:-5,happy:-3});S.record=(S.record||0)+(T.record||(['middle','high'].includes(S.stage)?1:0));S.hist.push(`${S.year} ${T.n} 폭행 사건으로 합의`);L(`${T.n} 폭행 사실이 알려져 합의를 봐야 했다. 합의금과 평판의 대가가 컸다. (멘탈 -5, 행복 -3, -${m}만원)`,'big');hit=true}
-  else{applyFx({mental:-3});L(`${T.n}의 겁에 질린 표정이 오래 마음에 남았다. 아직 신고되지는 않았지만… (멘탈 -3)`,'ev')}
-  applyFx(T.fx);
-  if(hit&&!S.pending&&S.stage!=='prison'){S.hitId=id;S.pending='hitAfter'}   // 30-dark-moments.js: 때린 뒤의 선택
-  if(T.loseJob&&S.stage==='job'&&S.job&&S.job.tier!=='정치'&&(hit||Math.random()<.5)){S.job=null;S.stage='hunt';S.stageT=0;S.hist.push(`${S.year} 직장 내 폭행으로 해고되었다`);L('이 일로 회사에서 해고되었다. (멘탈 -6)','big');applyFx({mental:-6})}
-  if(T.record&&S.stage==='univ'){applyFx({grade:-6});L('학교에서 중징계를 받아 학업에도 큰 차질이 생겼다. (학업 -6)','ev')}
-  if(T.rift){S.parentRift=(S.parentRift||0)+1;S.hist.push(`${S.year} 가족과 크게 틀어졌다`);L('가족은 충격과 실망에 말을 잃었다. 집 안의 공기가 얼어붙었다.','ev')}
-}
-/* 죽이기 대상별 여파 (직접 묘사 없이 관계의 상실만) */
-const KILLT={stranger:'모르는 사람',bully:'나를 괴롭히던 사람',boss:'직장 사람',teacher:'선생님·교수님',friend:'친구',parent:'가족',partner:'연인·배우자'};
-function murderTrace(id,L){
-  const n=KILLT[id]||'누군가';
-  L(`그 사람은 ${n}${batch(n)?'이었다':'였다'}. 되돌릴 수 없는 일이 남았다.`,'ev');
-  if(id==='partner'){const was=S.married;S.married=false;S.partner=false;(S.kidsList||[]).forEach(k=>k.bond=Math.max(0,(k.bond||40)-40));S.hist.push(`${S.year} 가장 가까운 사람을 잃고 사건이 벌어졌다${was?'':''}`)}
-  if(id==='parent'){S.parentRift=(S.parentRift||0)+3;(S.kidsList||[]).forEach(k=>k.bond=Math.max(0,(k.bond||40)-20))}
-  if(id==='boss'&&S.job&&S.stage==='job'){S.job=null}
-  if(id==='friend'){S.social=cl(S.social-20)}
-}
-const whoLock=(ok,why)=>()=>ok()?null:why;
-DETAIL.hitwho={group:true,title:'👊 누구를 때릴까요? (폭력에는 큰 대가가 따라요)',opts:()=>[
- GOX('hit','🧑‍🤝‍🧑 친구·동급생','우정과 평판을 잃어요','friend'),
- GOX('hit','🚶 낯선 사람 (길거리 시비)','합의·처벌 위험','stranger'),
- GOX('hit','😡 나를 괴롭히던 사람','복수 · 그래도 법적 책임이 따라요','bully'),
- GOX('hit','💼 상사·직장 동료','해고·형사처벌 위험','boss',whoLock(()=>S.stage==='job'||S.stage==='biz','회사에 다닐 때만')),
- GOX('hit','🧑‍🏫 선생님·교수님','교권 침해 · 중징계','teacher',whoLock(()=>['middle','high','univ','grad'].includes(S.stage),'학교에 다닐 때만')),
- GOX('hit','👪 부모님·가족','가족과의 관계가 얼어붙어요','parent',whoLock(()=>S.stage!=='army','군대 안에서는 만날 수 없어요')),
- GOX('dvhome','💑 연인·배우자','가정폭력 · 접근금지·이혼·전과'),
- GOX('hit','🪖 선임·후임 (군대)','군 형사처벌·영창',null,whoLock(()=>S.stage==='army','군대에서만'))]};
-DETAIL.killwho={group:true,title:'🔪 누구에게? (돌이킬 수 없는 일이에요)',opts:()=>Object.keys(KILLT).map(k=>GOX('murder',{stranger:'🚶 모르는 사람',bully:'😡 나를 괴롭히던 사람',boss:'💼 상사·직장 사람',teacher:'🧑‍🏫 선생님·교수님',friend:'🧑‍🤝‍🧑 친구',parent:'👪 가족',partner:'💑 연인·배우자'}[k],'체포·재판·수감으로 인생이 무너져요',k,
-   k==='partner'?whoLock(()=>S.partner,'곁에 연인이 없어요'):k==='boss'?whoLock(()=>S.stage==='job'||S.stage==='biz','회사에 다닐 때만'):k==='teacher'?whoLock(()=>['middle','high','univ','grad'].includes(S.stage),'학교에 다닐 때만'):null))};

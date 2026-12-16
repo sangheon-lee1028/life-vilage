@@ -56,12 +56,12 @@ window.MINIGAMES=window.MINIGAMES||{};
     try{render();save&&save()}catch(e){}
     return res};
   /* 단계가 바뀌는 순간을 잡는다: 중학생 → 고등학생 = 공통1 */
-  const _tk=hookIn('tick');_tk.wrap=function(){
-    const st0=S&&S.stage;const r=_tk.apply(this,arguments);
+  tickAround('minigames',function(next){
+    const st0=S&&S.stage;const r=next();
     try{if(S&&!S.over&&st0==='middle'&&S.stage==='high'&&!(S.mgDone&&S.mgDone.c1)&&choose('c1'))S.mgDue='c1'}catch(e){}
     /* 처음 직장인이 되는 순간(대학·취업 준비·시험 준비 등 어디서 왔든) = 공통2 */
     try{if(S&&!S.over&&st0!=='job'&&S.stage==='job'&&!(S.mgDone&&S.mgDone.c2)&&choose('c2'))S.mgDue='c2'}catch(e){}
-    return r};
+    return r});
   /* 자동 진행이 부른다: 지금 해야 할 미니게임이 있으면 한다 */
   /* 직업 3→4단계(루트 lv 2→3)가 되는 순간 = 직업별 게임(t2) */
   /* 직업 이름표와 지금 단계(0부터): 지역의 왕은 조직 서열(tier 2~6 = 1~5단계), 나머지는 직업 루트 */

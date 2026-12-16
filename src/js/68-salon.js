@@ -34,7 +34,7 @@ function salonRender(){
     addLog(`💇 ${sChg?`${S.look.styleN} 스타일로 자르고 `:''}${cChg?`${S.look.hairN}으로 염색했다. `:''}거울 속에 새로운 내가 앉아 있었다. 스타일리스트가 "너무 잘 어울려요!"라며 웃었다. (${cost?`-${cost}만원, `:''}행복 +5, 인맥 +1)`,'big');
     SAL=null;playD('salon');save();render()};
 }
-{const _sc=hookIn('showChoice');_sc.wrap=function(){if(S&&S.pending==='salon_ui'&&!S.over){salonRender();return}_sc()}}
+{hookAround('showChoice','salon',_sc=>function(){if(S&&S.pending==='salon_ui'&&!S.over){salonRender();return}_sc()})}
 function salonStep(a,L){
   if(!(a==='salon'||S.salonLater)||!S.look||S.over)return;
   if(S.pending){S.salonLater=1;return}   // 다른 선택창이 먼저 떠 있으면 끝난 뒤에 이어서 미용실로 간다

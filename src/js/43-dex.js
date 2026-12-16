@@ -138,10 +138,10 @@ function dexDraw(){
    ${dexSel?dexDetail():`<div class="dxrow">${rc}</div><div class="dextabs">${tabs}</div><div class="dxrow"><input id="dxq" class="dxsearch" type="search" placeholder="🔍 이름 · 힌트 검색" value="${dexQ.replace(/"/g,'&quot;')}">${fl}</div><div class="dexgrid" id="dxgrid">${dexGrid()}</div>`}</div>`;
 }
 /* 화면 갱신 때마다 도감 확인 + 결과 화면에 이번 인생에서 새로 채운 칸 보여 주기 */
-(function(){const r=hookIn('render');r.wrap=function(){try{dexScan()}catch(e){}return r.apply(this,arguments)}})();
-(function(){const _s=hookIn('showEndingImage');_s.wrap=function(root,ids){try{dexScan();if(S&&!S.dexLife){S.dexLife=1;metaLoad().lives++;metaSave()}}catch(e){}_s.apply(this,arguments);try{
+(function(){hookAround('render','dex',r=>function(){try{dexScan()}catch(e){}return r.apply(this,arguments)})})();
+(function(){hookAround('showEndingImage','dex-2',_s=>function(root,ids){try{dexScan();if(S&&!S.dexLife){S.dexLife=1;metaLoad().lives++;metaSave()}}catch(e){}_s.apply(this,arguments);try{
   const nw=(S.dexNew||[]).map(id=>DEX.find(e=>e.id===id)).filter(Boolean),box=root.querySelector('.box'),h=root.querySelector('ul');if(!box||!h)return;
   const rec=dexLoad(),have=DEX.filter(e=>rec[e.id]).length,el=document.createElement('div');el.className='endalbum';
   el.innerHTML=`<b>📖 도감 ${have} / ${DEX.length}</b>${nw.length?`<div class="dexnew">${nw.map(e=>`<span style="--rc:${DEX_COLOR[e.rar]}">${e.ico} ${e.name}</span>`).join('')}</div><p class="hint">이번 인생에서 새로 채운 칸이에요.</p>`:'<p class="hint">이번 인생에서는 새로 채운 칸이 없어요. 다른 길도 걸어 보세요!</p>'}<button type="button" id="dexopen2" class="tb">📖 도감 열기</button>`;
-  box.insertBefore(el,h);const b=el.querySelector('#dexopen2');if(b)b.onclick=dexOpen;}catch(e){}}})();
+  box.insertBefore(el,h);const b=el.querySelector('#dexopen2');if(b)b.onclick=dexOpen;}catch(e){}})})();
 setTimeout(()=>{const b=document.getElementById('bDex');if(b)b.onclick=dexOpen},0);

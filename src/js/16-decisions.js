@@ -2,37 +2,30 @@
  * 15-life-actions.js 와 같은 방식(GO 패널 + 상황별 버튼 ctxBtns). 실행은 tick → decisionAction().
  * 장면은 76-scenes-decisions.js. 수치는 감으로 정한 값. */
 Object.assign(ACT,{
- leave:{n:'휴학',i:'⏸️',fx:{}},comeback:{n:'복학',i:'🎓',fx:{}},changemajor:{n:'전과·복수전공',i:'🔄',fx:{}},
- bizgrow:{n:'사업 확장',i:'📈',fx:{}},bizclose:{n:'폐업',i:'🔒',fx:{}},promote:{n:'승진 도전',i:'🏅',fx:{}},sidejob:{n:'부업',i:'💻',fx:{}},
- therapy:{n:'상담·치료',i:'🩺',fx:{}},reform:{n:'새 사람 되기',i:'🕊️',fx:{}},asset:{n:'면허·차·집',i:'🚗',fx:{}}
-});
+ 
+ bizgrow:{n:'사업 확장',i:'📈',fx:{}},bizclose:{n:'폐업',i:'🔒',fx:{}},promote:{n:'승진 도전',i:'🏅',fx:{}},
+ });
 Object.assign(SAY_OK,{
- leave:['잠깐 쉬어 갈까.','휴학… 해볼까.'],comeback:['이제 돌아가 볼게.'],changemajor:['나한테 맞는 길을 찾고 싶어.'],
- bizgrow:['한 단계 키워 보자!','승부를 걸어 볼까.'],bizclose:['…접어야 할 때인 것 같아.'],promote:['승진, 도전해 볼게.','한 번 해 보자.'],sidejob:['부업이라… 해 볼까.','통장이 더 두둑해지겠지.'],
- therapy:['…도움을 받아 볼게.','혼자 끙끙대지 않을게.','털어놓고 싶었어.'],reform:['이제 달라지고 싶어.','새로 시작해 볼게.'],asset:['하나씩 갖춰 가야지.','어른이 되는 거구나.']
-});
+ 
+ bizgrow:['한 단계 키워 보자!','승부를 걸어 볼까.'],bizclose:['…접어야 할 때인 것 같아.'],promote:['승진, 도전해 볼게.','한 번 해 보자.'],
+ });
 Object.assign(SAY_NO,{
- leave:['학교는 계속 다닐래.'],comeback:['조금 더 쉴래.'],changemajor:['지금 과가 그냥 좋아.'],bizgrow:['지금도 벅차.'],bizclose:['아직 포기 못 해.'],
- promote:['승진은 무슨… 지금도 힘들어.'],sidejob:['쉴 땐 쉬어야지.'],therapy:['괜찮아… 말하고 싶지 않아.'],reform:['…아직은.'],asset:['지금은 돈이 아까워.']
-});
+ bizgrow:['지금도 벅차.'],bizclose:['아직 포기 못 해.'],
+ promote:['승진은 무슨… 지금도 힘들어.'],});
 Object.assign(NARR,{
- leave:n=>`${ga(n)} 휴학을 결심했다.`,comeback:n=>`${ga(n)} 학교로 돌아갈 준비를 했다.`,changemajor:n=>`${ga(n)} 전공에 대해 다시 고민했다.`,
+ 
  bizgrow:n=>`${ga(n)} 가게를 키울 방법을 고민했다.`,bizclose:n=>`${ga(n)} 오래 고민 끝에 가게를 정리하기로 했다.`,promote:n=>`${ga(n)} 승진 심사를 앞두고 성과를 정리했다.`,
- sidejob:n=>`${ga(n)} 퇴근 후 쓸 수 있는 시간을 부업에 쏟기로 했다.`,therapy:n=>`${ga(n)} 용기를 내 도움을 구하기로 했다.`,
- reform:n=>`${ga(n)} 지난날을 돌아보며 달라지기로 마음먹었다.`,asset:n=>`${ga(n)} 어른이 되는 준비를 하나씩 해 나갔다.`
-});
+ 
+ });
 KEY.unshift(
- ['leave',/휴학/],['comeback',/복학/],['changemajor',/전과|복수\s*전공/],['bizclose',/폐업|가게\s*(문\s*)?(닫|접)/],
- ['bizgrow',/(가게|사업)\s*(확장|키워|넓혀)|2호점|분점|프랜차이즈/],['promote',/승진/],['sidejob',/부업|투잡|n잡/i],
- ['therapy',/상담|정신과|심리|우울증\s*치료|마음\s*치료/],['reform',/자수|속죄|새\s*사람|개과천선|손\s*(을\s*)?(떼|씻)|봉사/],['asset',/면허|운전|자동차|차\s*(사|구입|뽑)|전세|집\s*(사|구)/]);
+['bizclose',/폐업|가게\s*(문\s*)?(닫|접)/],
+ ['bizgrow',/(가게|사업)\s*(확장|키워|넓혀)|2호점|분점|프랜차이즈/],['promote',/승진/],['asset',/면허|운전|자동차|차\s*(사|구입|뽑)|전세|집\s*(사|구)/]);
 
 /* ---------- 패널 (GO 는 15-life-actions.js 에 정의) ---------- */
 const GOX=(act,label,desc,detail,lk)=>({...GO(act,label,desc,detail),lock:()=>invalid(act)||(lk?lk():null)});
-const SIDE={freelance:{n:'프리랜서 외주',pay:70,fx:{health:-1}},content:{n:'영상·블로그',pay:0,fx:{spec:1,happy:1}},delivery:{n:'배달 투잡',pay:55,fx:{health:-2}}};
 DETAIL.bizdec={group:true,title:'🏪 사업 결정',opts:()=>{const b=S.biz||{};const lk=id=>()=>{const o=CH.bizManage.opts(S).find(x=>x.id===id);return o&&o.lock?o.lock():null};
  return [GOX('bizgrow','🧑‍🍳 직원 고용','매출 +110, 인건비 60','hire',lk('hire')),GOX('bizgrow','📣 SNS·광고 홍보','-40만원 · 4계절 매출 ↑','sns',lk('sns')),GOX('bizgrow','🍽️ 신메뉴 개발','-30만원 · 매출 영구 ↑','menu',lk('menu')),
   GOX('bizgrow','🛵 배달앱 입점','음식점만','delivery',lk('delivery')),GOX('bizgrow','🏬 분점 확장','-400만원 · 크게 늘지만 부담도 ↑','expand',lk('expand')),GOX('bizgrow','🏙️ 그룹 설립 (재벌 루트)','-3000만원 · 3호점 이상 · 매출 폭발','group',lk('group')),GOX('bizclose','🔒 폐업하고 정리','설비·보증금을 회수하고 가게를 닫아요')]}};
-/* 직장 결정: 15-life-actions 의 퇴사·이직에 승진·부업을 합친다 */
 HOMES.jeonse={n:'전셋집',dep:0,rent:0};
 
 /* ---------- 실행 ---------- */
@@ -53,9 +46,6 @@ function decisionAction(a,L,n){
 /* tick 에서 호출: 휴학 중 효과, 부업 수입, 차 유지비, 상담·복학 후 시간 경과 */
 function decisionUpkeep(){
   ['promoCool','backT','closedT','therT','reformT','licT'].forEach(k=>{if(S[k]>0)S[k]--});
-  if(S.stage==='univ'&&S.onLeave>0){const k=S.leaveKind;if(k==='work')applyFx({money:80});else if(k==='rest')applyFx({mental:3,happy:2});else if(k==='study')applyFx({spec:2,money:-10})}
-  if(S.side&&S.stage==='job'){const sd=SIDE[S.side.kind];applyFx({...sd.fx,money:sd.kind==='content'||S.side.kind==='content'?ri(20,110):sd.pay});if(--S.side.left<=0){addLog(`💻 부업(${sd.n})을 정리했다. 한결 여유가 생겼다.`,'');S.side=null}}
-  else if(S.side&&S.stage!=='job')S.side=null;
   if(S.car&&!['army','prison'].includes(S.stage))applyFx({money:-(S.carKind==='new'?30:20),happy:1});
 }
 

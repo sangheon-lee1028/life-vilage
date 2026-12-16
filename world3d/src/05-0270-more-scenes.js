@@ -13,20 +13,6 @@
   addNpc(o,4.5,-2.4,-.6,{pose:'idle',age:20,outfit:{top:0x2a2a32,jacket:0x1a1a22,bottom:0x2a2a32,tie:null,skirt:false,ribbon:null,shoe:0x111}});
   o.tick=(T)=>{const f=Math.sin(T*13)>-.8;setC(lamp,f?0xfff2b0:0x6a5a30);l.intensity=f?.7:.2;cat.rotation.y=Math.sin(T*.7)*.4};
 })();
-(function(){   // 이삿날: 쌓인 박스와 이삿짐 트럭
-  const {root,cx}=newRoot(),B=Bx(root),W=11,D=9,H=4.4;
-  roomShell(root,W,D,H,0xd8c8a8,0xf4f0e6,0xc8bca0,'wood');
-  const cols=[0xc8a070,0xb88a58,0xd8b888];
-  for(let r=0;r<3;r++)for(let c=0;c<4;c++){B(1.2,.9,1.0,cols[(r+c)%3],-3.8+c*1.3,.45+(r>1?0:0),-3+r*.0+ (r*.0),{ns:false}).visible=r===0}
-  for(let i=0;i<10;i++)B(1.1,.9,.9,cols[i%3],-4+(i%5)*1.25,.45+Math.floor(i/5)*.9,-3.6);
-  B(1.1,.9,.9,cols[1],-1.2,2.2,-3.6);B(2.6,1.6,.4,0xe8dcc4,3,.8,-4);B(.14,1.4,.14,0x8a6a3a,3,.7,-3.7);   // 접힌 매트리스·분리된 가구
-  B(1.6,.1,1.2,0xfff0c0,-1,.06,1.6,{ns:true});B(.4,.04,.4,0xcc4a4a,-1,.12,1.6,{ns:true});   // 테이프
-  B(1.4,.5,.9,0x8a8a92,3,.25,2);B(.8,.6,.2,0xbfe8ff,3,.9,2);
-  const truck=new THREE.Group();truck.position.set(0,0,10);root.add(truck);box(7,3,3,0xf6f6f0,0,1.9,0,truck);box(1.8,2,2.8,0xcc4a3a,4.4,1.3,0,truck);box(.3,.5,2.9,0x222,-2.7,.4,0,truck,{ns:true});for(const x of[-2.4,2.4,4.4])for(const z of[-1.5,1.5])box(.8,.8,.3,0x111,x,.4,z,truck,{ns:true});
-  winAt(B,0,3,-D/2,3,2.4,0x9fd3f2);
-  const o=regScene('moving',{root,cx,spots:{stand:{x:1,y:0,z:1.4,yaw:Math.PI}},cam:{pos:[9,6.2,8],look:[0,1.2,-.4]},env:{hemi:.85,sun:.5},bg:0xeee8dc});
-  addNpc(o,-3,1.4,Math.PI,{pose:'lift',age:30,outfit:{top:0x2a5fa8,bottom:0x3a3f52,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:0x2a5fa8}});addNpc(o,4,.4,Math.PI,{pose:'idle',age:52,male:false});
-})();
 (function(){   // 펫숍·보호소: 유리 케이지 속 강아지·고양이·햄스터
   const {root,cx}=newRoot(),B=Bx(root),W=12,D=9,H=4.4;
   roomShell(root,W,D,H,0xf0e4d0,0xfff8ee,0xe8c8a0,'tile');

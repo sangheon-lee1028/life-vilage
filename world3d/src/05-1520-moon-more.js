@@ -9,7 +9,7 @@
   const L=(c)=>new THREE.MeshLambertMaterial({color:c});
   function lunarSky(root,ex,ey,ez){
     const dome=new THREE.Mesh(new THREE.SphereGeometry(170,24,16),new THREE.MeshBasicMaterial({color:0x000000,side:THREE.BackSide,fog:false}));root.add(dome);
-    for(let i=0;i<420;i++){const th=Math.random()*PI*2,ph=Math.acos(Math.random()*.92+.04),R=150;const st=glow(.9+Math.random()*.9,.9+Math.random()*.9,.5,[0xffffff,0xfff4d8,0xcfe0ff][i%3],Math.sin(ph)*Math.cos(th)*R,Math.cos(ph)*R,Math.sin(ph)*Math.sin(th)*R,root);st.lookAt(0,0,0)}
+    for(let i=0;i<420;i++){const th=RND()*PI*2,ph=Math.acos(RND()*.92+.04),R=150;const st=glow(.9+RND()*.9,.9+RND()*.9,.5,[0xffffff,0xfff4d8,0xcfe0ff][i%3],Math.sin(ph)*Math.cos(th)*R,Math.cos(ph)*R,Math.sin(ph)*Math.sin(th)*R,root);st.lookAt(0,0,0)}
     const cv=document.createElement('canvas');cv.width=512;cv.height=256;const c=cv.getContext('2d');c.fillStyle='#1f64c8';c.fillRect(0,0,512,256);c.fillStyle='#3a9a52';for(const [x,y,w,h] of[[60,70,110,70],[190,120,70,90],[320,60,130,60],[400,150,80,60],[250,40,50,30]]){c.beginPath();c.ellipse(x,y,w/2,h/2,.3,0,PI*2);c.fill()}c.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<22;i++){c.beginPath();c.ellipse((i*97)%512,(i*53)%256,40,9,0,0,PI*2);c.fill()}c.fillStyle='#f4f8ff';c.fillRect(0,0,512,16);c.fillRect(0,240,512,16);
     const tex=new THREE.CanvasTexture(cv);const earth=new THREE.Mesh(new THREE.SphereGeometry(7,28,18),new THREE.MeshBasicMaterial({map:tex,fog:false}));earth.position.set(ex,ey,ez);root.add(earth);
     const halo=new THREE.Mesh(new THREE.SphereGeometry(7.5,24,14),new THREE.MeshBasicMaterial({color:0x6ab0ff,transparent:true,opacity:.18,side:THREE.BackSide,fog:false}));halo.position.copy(earth.position);root.add(halo);

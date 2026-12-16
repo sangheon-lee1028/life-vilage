@@ -57,7 +57,7 @@
   const sky=(wd,ht,seed,dim)=>(c,w,h)=>{c.fillStyle='rgba(0,0,0,0)';c.clearRect(0,0,w,h);let x=0,s=seed;const r=()=>{s=(s*9301+49297)%233280;return s/233280};while(x<w){const bw=18+r()*40,bh=30+r()*(h-50);c.fillStyle=dim;c.fillRect(x,h-bh,bw,bh);for(let yy=h-bh+6;yy<h-4;yy+=9)for(let xx=x+4;xx<x+bw-4;xx+=8)if(r()<.45){c.fillStyle=['#ffe08a','#fff6d0','#8ad8ff','#ffb870'][Math.floor(r()*4)];c.fillRect(xx,yy,3,4)}x+=bw+2+r()*6}};
   canvasPlane(120,22,1200,220,sky(120,22,7,'#0f1224'),root,0,8,-46);canvasPlane(90,16,900,160,sky(90,16,19,'#14183a'),root,-6,5.6,-30);
   const cars=[];
-  for(let i=0;i<16;i++){const w=rand(1.6,3.4),h=rand(3,9),x=-24+i*3+rand(-.6,.6);B(w,h,2,i%3?0x14183a:0x1a1e44,x,h/2-1,-16,{ns:true});for(let k=0;k<Math.min(10,h*1.4);k++)if(Math.random()<.55)glow(.2,.22,.04,[0xffe08a,0xfff6d0,0x8ad8ff][k%3],x+rand(-w/2+.3,w/2-.3),k*.62-.4,-14.96,root)}
+  for(let i=0;i<16;i++){const w=rand(1.6,3.4),h=rand(3,9),x=-24+i*3+rand(-.6,.6);B(w,h,2,i%3?0x14183a:0x1a1e44,x,h/2-1,-16,{ns:true});for(let k=0;k<Math.min(10,h*1.4);k++)if(RND()<.55)glow(.2,.22,.04,[0xffe08a,0xfff6d0,0x8ad8ff][k%3],x+rand(-w/2+.3,w/2-.3),k*.62-.4,-14.96,root)}
   /* 강과 다리, 지나가는 차의 불빛 */
   B(80,.1,16,0x0c1430,0,-1.1,-9,{ns:true});B(40,.3,1.6,0x2a2e48,0,.3,-9,{ns:true});for(let i=0;i<14;i++){B(.14,1.4,.14,0x3a3e58,-18+i*2.8,.9,-9.7,{ns:true});glow(.22,.14,.22,0xffe0a0,-18+i*2.8,1.7,-9.7,root)}
   for(let i=0;i<10;i++){const m=glow(.3,.16,.16,i%2?0xfff0c0:0xff4a4a,0,.7,i%2?-8.6:-9.4,root);cars.push(m)}

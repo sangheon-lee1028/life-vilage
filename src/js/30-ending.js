@@ -11,16 +11,12 @@ function finish(){
     const PICON={'의사':'🩺','약사':'💊','간호사':'💉','변호사':'⚖️','공무원':'🏛️','회계사':'📊','기자':'📰','교사':'📚','체육교사':'🏅','아티스트':'🎤','개발자':'💻','엔지니어':'⚙️','연구원':'🔬','디자이너':'🎨','트레이너':'💪','강사':'🧑‍🏫','금융인':'💼','여행 가이드':'🧳','항공 승무원':'✈️'};
     const PLINE={'의사':'흰 가운을 입고 환자 앞에 섰다','약사':'동네 사람들의 건강을 지킨다','간호사':'3교대도 사명감으로 버틴다','변호사':'법정에서 약자의 편에 선다','공무원':'안정된 삶의 시작','회계사':'숫자로 회사를 지킨다','기자':'펜으로 세상을 기록한다','교사':'아이들 앞에 선 선생님','체육교사':'운동장이 곧 일터','아티스트':'드디어 무대 위에 섰다','개발자':'세상을 움직이는 코드를 쓴다','엔지니어':'만든 물건이 세상에 나간다','연구원':'연구실의 불빛이 미래를 밝힌다','디자이너':'아이디어를 형태로 만든다','트레이너':'건강한 몸을 만들어준다','강사':'지식을 나누는 사람','여행 가이드':'세계 곳곳을 안내하는 사람','항공 승무원':'하늘 위가 일터가 되었다'};
     Object.assign(PICON,EXTRA_PICON);Object.assign(PLINE,EXTRA_PLINE);Object.assign(PICON,{'화가':'🎨','소설가':'✍️','사진작가':'📷','가수':'🎤','래퍼':'🎧'});Object.assign(PLINE,{'화가':'붓끝에서 새로운 세상이 태어난다','소설가':'문장 하나로 누군가의 하루를 바꾼다','사진작가':'한 장면을 영원으로 남긴다','가수':'무대 위 스포트라이트 아래 노래한다','래퍼':'마이크 위에 자기 이야기를 뱉는다'});
-    const LINE={'대기업':'부모님이 현수막 거신 날','외국계 기업':'높은 연봉과 수평적 문화','공기업·공공기관':'안정적인 삶의 시작','중견기업':'균형 잡힌 사회인','중소기업':'작지만 단단하게','스타트업':'성장하는 청춘','계약직·프리랜서':'아직은 시작 단계'};
-    title=j.tier==='수행'?`🛕 ${tl} — 고요한 정진의 길을 걷고 있다`:j.tier==='종교'?(tl==='교주'?'🌑 사이비 교단의 교주 — 신도들의 삶 위에 선 위태로운 자리':`✝️ ${tl} — 소명을 따라 사람들을 섬기는 길`):j.tier==='프로'?`${(typeof PRO!=='undefined'&&PRO[j.kind]?PRO[j.kind].ico:'🏆')} ${tl} — 팬들의 함성 속에서 그라운드를 누비는 중`:j.tier==='정치'?`🏛️ ${tl} — ${tl==='국회의원'?'금배지를 달고 국정의 한복판에 섰다':'지역의 목소리를 전하는 정치인이 되었다'}`:`${PICON[tl]||'💼'} ${j.tier==='전문직'?'':j.tier+' '}${tl||'직장인'} — ${PLINE[tl]||LINE[j.tier]||'사회의 일원이 되었다'}`;
-  }else if(S.stage==='prep'&&S.prep){
-    title=S.prep.kind==='artist'?'🎭 무명 아티스트 — 무대를 꿈꾸며 아직 달리는 중':`📚 ${S.prep.title} 시험 준비생 — 합격을 향해 아직 도전 중`;
+    title=j.tier==='수행'?`🛕 ${tl} — 고요한 정진의 길을 걷고 있다`:j.tier==='종교'?(tl==='교주'?'🌑 사이비 교단의 교주 — 신도들의 삶 위에 선 위태로운 자리':`✝️ ${tl} — 소명을 따라 사람들을 섬기는 길`):j.tier==='정치'?`🏛️ ${tl} — ${tl==='국회의원'?'금배지를 달고 국정의 한복판에 섰다':'지역의 목소리를 전하는 정치인이 되었다'}`:`${PICON[tl]||'💼'} ${j.tier==='전문직'?'':j.tier+' '}${tl||'직장인'} — ${PLINE[tl]||'사회의 일원이 되었다'}`;
   }else if(S.stage==='prison'&&S.prison){
     title=`⛓️ ${prisonName(S.prison)}에서 맞이한 ${AGE_CAP}살 — 출소까지 ${S.prison.left}계절이 남았다`;
   }else if(S.stage==='trainee'&&S.trainee){
     title=`🍳 ${S.trainee.kind&&SHOPS[S.trainee.kind]?SHOPS[S.trainee.kind].n+' ':''}가게 수련생 — 언젠가 내 가게를 꿈꾸며`;
-  }else if(S.stage==='grad')title='🔬 대학원생 — 연구실의 불빛 아래서';
-  else if(S.stage==='univ')title='🎓 늦은 대학 생활 — 천천히 가는 중';
+  }else if(S.stage==='univ')title='🎓 늦은 대학 생활 — 천천히 가는 중';
   else if(S.stage==='army')title=`🪖 군 복무 중 — ${AGE_CAP}살의 가을은 길다`;
   else if(S.money>=800)title='💼 알바로 모은 종잣돈 — 작은 가게를 열 준비';
   else if(S.stage==='hunt')title='📝 아직 취업 준비 중 — 오늘도 이력서 한 줄';
@@ -29,7 +25,7 @@ function finish(){
   const e=$('end');e.hidden=false;
   e.innerHTML=`<div class="box"><div class="endimgwrap"></div><div style="font-size:42px">${S.male?'👨':'👩'}</div><h1>${S.full}, ${AGE_CAP}세</h1>
    <p><b>${title}</b></p><p>${sub}</p>
-   <p class="hint">${S.married?`💍 ${ag(S)}세에 일찍 가정을 꾸렸습니다.${S.kidsList&&S.kidsList.length?' 👶 '+S.kidsList.map(k=>k.name+'('+(S.year-k.born)+'세)').join(', ')+'.':(S.kids?' 👶 아이 '+S.kids+'명.':'')}`:S.partner?'💕 곁에 소중한 연인이 있습니다.':'연애 중은 아니에요.'} ${S.dream?`꿈: ${S.dream}`:''}${S.trips?`<br>🌏 해외여행 ${S.trips}회: ${Object.keys(S.visited||{}).map(k=>DEST[k].n).join(', ')}`:''}${(S.delinq||0)>=40||(S.record||0)>0?`<br>😈 한때 일탈의 길을 걸었습니다 (생활기록부 ${S.record||0}회)`:''}${S.felony?'<br>⛓️ 전과가 남았습니다.':''}${politicsEpilogue()?'<br>'+politicsEpilogue():''}<br>
+   <p class="hint">${S.married?`💍 ${ag(S)}세에 일찍 가정을 꾸렸습니다.${S.kidsList&&S.kidsList.length?' 👶 '+S.kidsList.map(k=>k.name+'('+(S.year-k.born)+'세)').join(', ')+'.':(S.kids?' 👶 아이 '+S.kids+'명.':'')}`:S.partner?'💕 곁에 소중한 연인이 있습니다.':'연애 중은 아니에요.'} ${S.dream?`꿈: ${S.dream}`:''}${S.trips?`<br>🌏 해외여행 ${S.trips}회: ${Object.keys(S.visited||{}).map(k=>DEST[k].n).join(', ')}`:''}${(S.delinq||0)>=40||(S.record||0)>0?`<br>😈 한때 일탈의 길을 걸었습니다 (생활기록부 ${S.record||0}회)`:''}${S.felony?'<br>⛓️ 전과가 남았습니다.':''}<br>
    학업 ${S.grade} · 체력 ${S.health} · 멘탈 ${S.mental} · 인맥 ${S.social} · 행복 ${S.happy} · 스펙 ${S.spec} · 자금 ${S.money}만원 · 신뢰 ${S.trust}</p>
    <ul>${S.hist.map(x=>`<li>${x}</li>`).join('')}</ul>
    <button class="primary" style="width:100%" onclick="location.reload()" id="again">새 인생 뽑기</button></div>`;

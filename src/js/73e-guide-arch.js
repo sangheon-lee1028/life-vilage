@@ -10,16 +10,10 @@ const NJ2=[
     EXTRA_PICON[title]=ico;EXTRA_PLINE[title]=line;JOB_PLACE_EXTRA[title]=place;
     const p={id,label,kind,title,seasons,need,diff,pay,bonus,hp,desc};
     (window.COMMON_PATHS=window.COMMON_PATHS||[]).push(p);
-    APPLY.career[id]=()=>applyPath(p);
     DEX.push({id:'job:'+title,cat:'직업',ico,name:title,rar,hint:desc.split(' · ')[0].replace(/^합격하면 /,'')+'를 걷는 길',desc:line+'.',test:()=>S.job&&S.job.title===title});
     EVENTS.push(ES('job_'+id,2.2,s=>s.stage==='job'&&s.job&&s.job.title===title,()=>ev[0],ev[1]));
     JXACT[title]='job_'+id;JOB_PLACE[title]=place;
   }
-  const o0=hookProp(CH.career,'opts');
-  o0.wrap=function(s){
-    const arr=o0(s),have=new Set(arr.map(x=>x.id)),gi=arr.findIndex(x=>x.id==='general');
-    const add=NJ2.map(j=>window.COMMON_PATHS.find(p=>p.id===j[1])).filter(p=>p&&!have.has(p.id)).map(p=>({id:p.id,label:p.label,desc:p.desc,lock:()=>lockPath(s,p)}));
-    if(add.length){if(gi>=0)arr.splice(gi,0,...add);else arr.push(...add)}return arr};
 })();
 ROUTES['여행 가이드']={ico:'🧳',stages:['여행 가이드(신입)','베테랑 투어 리더','트레킹·원정 가이드','히말라야 등반 가이드','에베레스트 등반 대장'],bonus:[0,30,90,220,450],branchLv:1,branchId:'rt_guide_field',need:[{spec:28,m:5,health:48},{spec:38,m:6,health:55},{spec:48,m:8,health:66},{spec:58,m:12,health:75}]};
 ROUTES['고고학자']={ico:'🏺',stages:['발굴 조사원','현장 책임 연구원','발굴 단장','국립박물관 학예관','세계적 고고학자'],bonus:[0,35,100,220,430],branchLv:1,branchId:'rt_arch_field',need:[{spec:48,m:6,health:48},{spec:58,m:8,health:50},{spec:68,m:10,health:50},{spec:78,m:14,health:48}]};

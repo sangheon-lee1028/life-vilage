@@ -41,7 +41,7 @@ const PRISONER_OUT={top:0x9a8a5a,jacket:null,bottom:0x8a7a4a,tie:null,skirt:fals
   const l=new THREE.PointLight(0xffe9c8,.8,34);l.position.set(0,5.4,.5);root.add(l);
   addNpc(o,0,-D/2+1.65,0,{job:'법조인',pose:'idle',y:1.2,age:52,outfit:JUDGE_OUT,male:true});
   addNpc(o,2.6,.15,Math.PI,{job:'법조인',pose:'sit',age:40,outfit:LAWYER_OUT,male:false});addNpc(o,-5,-3.3,.6,{job:'법조인',pose:'idle',y:0,age:44,outfit:LAWYER_OUT,male:true});
-  for(const s of seats){if(Math.random()<.6)addNpc(o,s.x,s.z,Math.PI,{pose:'sit',age:Math.round(rand(20,60))})}
+  for(const s of seats){if(RND()<.6)addNpc(o,s.x,s.z,Math.PI,{pose:'sit',age:Math.round(rand(20,60))})}
 })();
 
 /* ---- 교도소: 독방 ---- */

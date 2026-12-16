@@ -23,14 +23,6 @@
   B(2.4,.1,.5,0xe8d8d0,-5.2,1.6,-4.4);for(let i=0;i<5;i++)B(.2,.34,.2,[0xf0a0b0,0xffe0a0,0xbfe4ff,0xd8c8f4,0xffffff][i],-6+i*.45,1.8,-4.4,{ns:true});
   const L=new THREE.PointLight(0xfff4ea,.9,22);L.position.set(0,3.6,0);root.add(L);
 })();
-/* ---- 외모·체형 비교용 진열 장면(개발 확인용): 맨 뒷줄은 남자 A·B·C, 앞줄은 여자 A·B·C, 가운데는 체형 fit·normal·fat ---- */
-(function(){
-  const {root,B,o}=homeScene('face_lab',16,10,4.4,0xe8e4f0,0xf4f0fa,0xd0c8e0,'tile',null,{stand:{x:0,y:0,z:4,yaw:Math.PI}},{pos:[-2.5,1.9,3.2],look:[-2.5,1.55,-1]},{hemi:1,sun:.5},0xf0eef8);
-  const OUT=(t,b)=>({top:t,bottom:b||0x2a2a38,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xeee,cap:null});
-  const set=[[-5,-1.6,true,'A','normal'],[-3,-1.6,true,'B','normal'],[-1,-1.6,true,'C','normal'],[1,-1.6,true,'B','fit'],[3,-1.6,true,'B','fat'],[5,-1.6,true,'A','fit'],
-             [-5,1,false,'A','normal'],[-3,1,false,'B','normal'],[-1,1,false,'C','normal'],[1,1,false,'B','fit'],[3,1,false,'B','fat'],[5,1,false,'A','fit']];
-  set.forEach(([x,z,m,g,b],i)=>addNpc(o,x,z,0,{pose:'idle',male:m,age:20,grade:g,body:b,hair:m?0x2b1d14:0x3a2418,outfit:OUT([0x6a8ad8,0xe8a0b8,0x8ac8a0][i%3])}));
-})();
 /* ---- 💇 미용실: 거울 앞 의자에 앉아 머리를 맡긴다 ---- */
 (function(){
   const {root,B,o}=homeScene('beauty_salon',16,10,4.4,0xe8e0dc,0xfaf2f0,0xd8c4bc,'wood',null,{sit:{x:0,y:0,z:-.2,yaw:Math.PI},stand:{x:0,y:0,z:-.2,yaw:Math.PI}},{pos:[3.4,2.3,2.6],look:[0,1.5,-.5]},{hemi:.95,sun:.4},0xf8eeea);

@@ -6,21 +6,17 @@ SL_FAITH_CH('sl_faith','🙏 마음이 향하는 곳','교회 종소리와 절�
  ['🪷 절, 스님의 길','출가하여 수행하는 길이에요',()=>{S.slFaith='monk';S.hist.push(`${S.year} 🙏 스님의 길을 마음에 품었다`);applyFx({mental:4,happy:1});return '템플스테이에서 새벽 종소리를 들었다. 마음이 이상하리만치 고요해졌다. 스님의 길을 마음에 품었다. (멘탈 +4, 행복 +1)'}]]);
 /* 중학교 때 길을 정한다 */
 (function(){
-  const _cs=hookIn('clubStep');
-  _cs.wrap=function(a,L){
-    _cs.apply(this,arguments);
+  hookPost('clubStep','faith-path',function(a,L){
     try{
       if(S.stage==='middle'&&S.stageT>=5&&!S.slChoice&&!S.pending&&S.talent==='faith'){
         S.slChoice=1;S.pending='sl_faith';L('🙏 문득 마음이 향하는 곳이 있다.','big');
       }
     }catch(e){}
-  };
+  });
 })();
 /* 고등학교를 마치는 시점에 길이 갈린다 (군 재능의 입대는 93-army-enlist.js) */
 (function(){
-  const _ad=hookIn('advance');
-  _ad.wrap=function(L){
-    _ad.apply(this,arguments);
+  hookPost('advance','faith-path-2',function(L){
     try{
       const log=(t,c)=>addLog(t,c);
       if(S.pending==='after'&&S.stage==='high'&&!S.slEntered){
@@ -28,7 +24,7 @@ SL_FAITH_CH('sl_faith','🙏 마음이 향하는 곳','교회 종소리와 절�
           S.slEntered=1;S.pending=null;slFaithEnter(log);return}
       }
     }catch(e){console.warn('sl-path',e)}
-  };
+  });
 })();
 
 /* 믿음의 길: 고등학교를 마치면 곧장 들어가고, 시간이 지나면 자연스럽게 한 단계씩 올라간다 */
@@ -48,15 +44,13 @@ const SL_FAITH_STEPS={
   [4,24,()=>{const c=clS(S);c.step=5;c.t=0;setJob(S,'수행','큰스님',0);S.hist.push(`${S.year} 🪷 큰스님으로 모셔졌다`);applyFx({mental:8,happy:4});return '🪷 오랜 수행 끝에 사람들이 큰스님이라 부르기 시작했다. 법문을 들으러 먼 곳에서 찾아오는 사람들이 생겼다. (멘탈 +8, 행복 +4)'}]]
 };
 (function(){
-  const _cs=hookIn('clubStep');
-  _cs.wrap=function(a,L){
-    _cs.apply(this,arguments);
+  hookPost('clubStep','faith-path-3',function(a,L){
     try{
       if(S.talent!=='faith'||!S.slFaith||!S.job||!['종교','수행'].includes(S.job.tier))return;
       const c=clS(S);if(!c||!c.path)return;c.t=(c.t||0)+1;
       const st=(SL_FAITH_STEPS[c.path]||[]).find(x=>x[0]===c.step);
       if(st&&c.t>=st[1])L(st[2](),'big');
     }catch(e){}
-  };
+  });
 })();
 

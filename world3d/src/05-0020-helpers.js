@@ -15,11 +15,11 @@ const W3POSOF={};
 const WALKERS2=[];      // 장면 안에서 걸어 다니는 배경 인물 {p,o,path,d,sp,lane}
 let NEXT_CX=600;
 function newRoot(){const cx=NEXT_CX;NEXT_CX+=100;const root=new THREE.Group();root.position.x=cx;scene.add(root);root.visible=false;return {root,cx}}
-function regScene(key,o){o.pretty=PRETTY_SCENES.has(key)||key.indexOf('cv_')===0;SCENES[key]=o;return o}
+function regScene(key,o){o.key=key;o.float=/^(ocean_|nasa_neutral|film_space|space_|sf_jump|moon_|polar_icebreaker)/.test(key);o.pretty=PRETTY_SCENES.has(key)||key.indexOf('cv_')===0;SCENES[key]=o;return o}
 /* ✨ 아이돌 장면과 표지 장면에는 잘생기고 예쁜 사람만 나온다: 아이돌급 얼굴 · 날씬한 몸 · 안경/점/주근깨 없음(나이 · 옷 · 머리색은 그대로) */
 const PRETTY_SCENES=new Set(['star_practice','fan_meeting','dressing_room','variety_set','backstage','idol_eval','idol_mv','idol_dome','idol_un','idol_10th','idol_dorm','idol_rooftop','idol_no1_trophy','idol_airport']);
 function prettify(s){
-  const a=l=>l[Math.floor(Math.random()*l.length)];s.grade='S';s.body='fit';
+  const a=l=>l[Math.floor(RND()*l.length)];s.grade='S';s.body='fit';
   s.look=Object.assign({},s.look,{grade:'S',faceShape:a(['oval','oval','heart']),noseShape:a(['normal','button']),mouthShape:'smile',eyeShape:a(['big','big','round']),eyeTilt:'flat',eyeGap:'normal',browShape:a(['soft','straight','arched']),brow:'normal',ears:'normal',mole:null,glasses:false,freckles:false})}
 const Bx=(root)=>(w,h,d,c,x,y,z,opt)=>box(w,h,d,c,x,y,z,root,opt);
 const GROUND_KIND={0xa8b890:'grass',0xc9c3b4:'stone',0xbab2a2:'stone',0xe8c878:'sand',0x5a5a62:'asphalt',0xf4f8ff:'snow',0xf2d9a0:'sand',0x6ab85a:'grass',0x8a8a92:'asphalt',0x9aa88a:'grass'};
@@ -29,7 +29,9 @@ const coneG={},cylG={},sphG={};
 const coneOf=(r,h,n)=>{const k=r+'_'+h+'_'+n;return coneG[k]||(coneG[k]=new THREE.ConeGeometry(r,h,n||4))};
 const cylOf=(rt,rb,h,n)=>{const k=rt+'_'+rb+'_'+h+'_'+n;return cylG[k]||(cylG[k]=new THREE.CylinderGeometry(rt,rb,h,n||12))};
 const sphOf=(r)=>sphG[r]||(sphG[r]=new THREE.SphereGeometry(r,14,10));
-function treeIn(root,x,z,s,top,top2){s=s||1;const g=new THREE.Group();g.position.set(x,0,z);root.add(g);box(.5*s,2.2*s,.5*s,0x7a5230,0,1.1*s,0,g);box(2.4*s,1.6*s,2.4*s,top||topMat,0,2.6*s,0,g);box(1.6*s,1.2*s,1.6*s,top2||top2Mat,0,3.8*s,0,g);return g}
+/* 모든 장면이 함께 쓰는 나무: 잎 뭉치를 모은 둥근 나무 */
+const TREEG={};function treeClump(k){if(!TREEG[k]){let s=k?29:11;const R=()=>(s=(s*16807)%2147483647)/2147483647,r=k?.72:1.08,a=[[0,0,0,r*.82]];for(let i=0;i<(k?16:30);i++){const t=R()*6.283,u=Math.acos(2*R()-1),m=.75+R()*.35;a.push([Math.sin(u)*Math.cos(t)*r*m,Math.cos(u)*r*.78*m,Math.sin(u)*Math.sin(t)*r*m,r*(.2+R()*.18)])}TREEG[k]=clumpGeo(a)}return TREEG[k]}
+function treeIn(root,x,z,s,top,top2){s=s||1;const g=new THREE.Group();g.position.set(x,0,z);root.add(g);meshIn(g,cylOf(.2,.34,2.3,8),0x7a5230,0,1.15,0);const c=new THREE.Group();g.add(c);c.scale.setScalar(s);g.children[0].scale.setScalar(s);g.children[0].position.y=1.15*s;meshIn(c,treeClump(0),top||topMat,0,2.75,0).rotation.y=(x*7+z*3)%6.28;meshIn(c,treeClump(1),top2||top2Mat,.1,3.75,.05).rotation.y=(x*3+z*5)%6.28;return g}
 function palmIn(root,x,z,s){s=s||1;const g=new THREE.Group();g.position.set(x,0,z);root.add(g);box(.4*s,3.6*s,.4*s,0x8a6a3a,0,1.8*s,0,g);for(let i=0;i<4;i++){const a=i*Math.PI/2,l=box(.35*s,.12*s,2.2*s,0x3f9a4a,Math.sin(a)*1.0*s,3.7*s,Math.cos(a)*1.0*s,g);l.rotation.y=a;l.rotation.x=.25}return g}
 function pineIn(root,x,z,s,c,snow){s=s||1;const g=new THREE.Group();g.position.set(x,0,z);root.add(g);box(.4*s,1.2*s,.4*s,0x6a4a2a,0,.6*s,0,g);for(let i=0;i<3;i++)meshIn(g,coneOf(1.6*s-i*.4*s,1.8*s,6),c||0x2f6f3a,0,1.6*s+i*1.1*s,0);if(snow)meshIn(g,coneOf(.8*s,.9*s,6),0xffffff,0,4.4*s,0);return g}
 function lampIn(root,x,z){box(.18,3.4,.18,0x4a4a56,x,1.7,z,root);box(.5,.22,.22,0x4a4a56,x+.2,3.4,z,root);glow(.36,.14,.2,0xfff2b0,x+.3,3.28,z,root)}
@@ -48,25 +50,25 @@ function pathPos(path,d){
 }
 /* 배경 인물: 장면에 서 있거나(pose) 길을 걷는다 */
 const NPC_SKIN=[0xffdcc0,0xf6cfa8,0xeab88f,0xc99a6e],NPC_HAIR=[0x2b1d14,0x3a2418,0x151517,0x6a3d1e,0x8a5a2b,0x2c3856];
-const pick1=a=>a[Math.floor(Math.random()*a.length)];
+const pick1=a=>a[Math.floor(RND()*a.length)];
 /* ⚡ 성능: 장면 인물은 '처음 움직일 때(그 장면이 처음 보일 때)' 몸을 만든다.
  *  장면 수백 개의 인물 수천 명을 시작할 때 다 만들면 로딩이 수 초 걸리고 메모리도 크게 든다.
  *  위치·회전·크기는 바깥 그룹(p.g)에만 걸리므로, 몸을 나중에 그룹 안에 붙여도 똑같이 보인다. */
 function lazyPerson(spec,kid){
-  const g=new THREE.Group();g.rotation.order='YXZ';const p={g,lazy:true};
+  const g=new THREE.Group();g.rotation.order='YXZ';g.userData.person=1;const p={g,lazy:true};
   p.build=()=>{if(!p.lazy)return p;p.lazy=false;const r=buildPerson(spec);const sc=p.g.scale;if(sc.x===1&&sc.y===1&&sc.z===1)sc.copy(r.g.scale);   /* 누가 크기를 정해 두었으면(아이 등) 그 크기를 그대로 쓴다 — 예전과 같은 규칙 */
     while(r.g.children.length)p.g.add(r.g.children[0]);
     p.body=r.body;p.legs=r.legs;p.arms=r.arms;p.head=r.head;p.male=r.male;p.age=r.age;p.mask=r.mask;p.face=r.face;p.tilt=r.tilt;if(kid)kidify(p);blobShadow(p);return p};
   return p}
 function addNpc(o,x,z,yaw,opt){
-  opt=opt||{};const spec={male:opt.male!==undefined?opt.male:Math.random()<.5,age:opt.age||Math.round(rand(14,26)),look:opt.look||faceTraits(),body:opt.body||(()=>{const r=Math.random();return r<.16?'fat':r<.4?'fit':'normal'})(),grade:opt.grade||(()=>{const r=Math.random();return r<.22?'A':r<.78?'B':'C'})(),skin:pick1(NPC_SKIN),hair:opt.hair!==undefined?opt.hair:pick1(NPC_HAIR),outfit:opt.outfit||{top:pick1([0xe0a050,0x6a9a6a,0x8a6ad0,0xd06a6a,0x5a8de0,0xf0a8c0]),bottom:pick1([0x3a4256,0x5a6a98,0x4a4a56]),jacket:null,tie:null,skirt:false,ribbon:null}};
+  opt=opt||{};const spec={male:opt.male!==undefined?opt.male:RND()<.5,age:opt.age||Math.round(rand(14,26)),look:opt.look||faceTraits(),body:opt.body||(()=>{const r=RND();return r<.16?'fat':r<.4?'fit':'normal'})(),grade:opt.grade||(()=>{const r=RND();return r<.22?'A':r<.78?'B':'C'})(),skin:pick1(NPC_SKIN),hair:opt.hair!==undefined?opt.hair:pick1(NPC_HAIR),outfit:opt.outfit||{top:pick1([0xe0a050,0x6a9a6a,0x8a6ad0,0xd06a6a,0x5a8de0,0xf0a8c0]),bottom:pick1([0x3a4256,0x5a6a98,0x4a4a56]),jacket:null,tie:null,skirt:false,ribbon:null}};
   if(opt.job){spec.costume=opt.job;if(!opt.age)spec.age=Math.round(rand(24,34));spec.noProp=true;const of=opt.outfit;if(opt.tint&&of)spec.tint=of.jacket!=null?of.jacket:of.top}
   if(o.pretty)prettify(spec);
   const p=lazyPerson(spec,!!(opt.scale&&opt.scale<.7));
   if(opt.scale)p.g.scale.setScalar(opt.scale);scene.add(p.g);p.g.visible=false;
   if(opt.path){WALKERS2.push({p,o,path:opt.path,d:opt.d||rand(0,40),sp:opt.sp||1.6,lane:opt.lane||0,swim:!!opt.swim,y:opt.y,fr:opt.follow})}
   else{const pose=opt.pose||'idle',sit=['sit','study','game','cheers'].includes(pose),y=opt.y!==undefined?opt.y:(sit?.54-P_HIP*p.g.scale.x:0);
-    placePerson(p,o.cx+x,y,z,yaw||0,pose==='sleep');(o.npcs=o.npcs||[]).push({p,pose,off:Math.random()*9,fixed:true})}
+    placePerson(p,o.cx+x,y,z,yaw||0,pose==='sleep');(o.npcs=o.npcs||[]).push({p,pose,off:RND()*9,fixed:true})}
   return p}
 
 /* glow()/bas() 재질은 같은 색끼리 공유되므로, 색을 바꿔야 하는 메시는 처음 한 번 재질을 복제해서 쓴다 */

@@ -102,7 +102,7 @@
     for(let r=0;r<3;r++){B(5,.08,.5,0x5a3a22,-4.2,1.2+r*.9,zb+.3);for(let i=0;i<6;i++){M(new THREE.CylinderGeometry(.22,.26,.4,10),0x14141a,-6.2+i*.8,1.45+r*.9,zb+.3);M(new THREE.CylinderGeometry(.34,.34,.04,10),0x14141a,-6.2+i*.8,1.24+r*.9,zb+.3)}}
     B(1.4,1.4,.06,0xe8dcc0,2,2.6,zb+.1,{ns:true});canvasPlane(1.3,1.3,130,130,(c,cw,ch)=>{c.fillStyle='#e8dcc0';c.fillRect(0,0,cw,ch);c.strokeStyle='#3a5a8a';c.lineWidth=2;c.strokeRect(20,30,90,60);c.beginPath();c.moveTo(20,30);c.lineTo(50,10);c.lineTo(110,10);c.lineTo(110,30);c.stroke();c.moveTo(60,90);c.lineTo(60,120);c.stroke()},k.root,2,2.6,zb+.15);
     B(1,.8,.7,0xb8a078,-6.4,.4,1.6);B(1,.8,.7,0xb8a078,-5.2,.4,2);k.sign('주의: 칼날',-6.4,.9,1.96,.7,.3,'#c83a3a','#f4e8a8',12);B(.9,.7,.7,0x8a8a92,6.2,.35,1.4);for(let i=0;i<3;i++)B(.2,.3,.2,0xe8d8b8,6.2+(i-1)*.25,.85,1.4,{ns:true});
-    const sp=[];for(let i=0;i<14;i++){const m=glow(.07,.07,.07,0xfff0a0,-2.4+Math.random()*3,1.2+Math.random()*1,-2.6+(Math.random()-.5)*.6,k.root);m.userData.ph=Math.random()*6;sp.push(m)}
+    const sp=[];for(let i=0;i<14;i++){const m=glow(.07,.07,.07,0xfff0a0,-2.4+RND()*3,1.2+RND()*1,-2.6+(RND()-.5)*.6,k.root);m.userData.ph=RND()*6;sp.push(m)}
     k.lamp(-2.4,3,-2,0xffe0a0,1,10);
     k.npc(-2.4,-1.4,0,'idle',true,56,GKOUT(0x8a6a4a,0x3a2a1a,{jacket:0x8a6a4a}));k.npc(2.4,1.4,PI,'idle',false,28,GKOUT(0xe8d8b8,0x3a3a4a));
     k.o.tick=(T)=>{sp.forEach(m=>{m.position.y=1.2+((T*.6+m.userData.ph)%1)*1.6;m.visible=Math.sin(T*8+m.userData.ph)>-.4})};

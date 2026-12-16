@@ -34,9 +34,7 @@ APPLY.sl_debt={
 };
 /* 19살부터 가끔 한 판이 찾아오고, 빚이 커지면 위기가 온다 */
 (function(){
-  const _cs=hookIn('clubStep');
-  _cs.wrap=function(a,L){
-    _cs.apply(this,arguments);
+  hookPost('clubStep','gambling',function(a,L){
     try{
       return;   // 도박 갈래는 없앴다
       if(S.pending||S.over||S.dead||!S.gambleLike||['army','prison','middle','high'].includes(S.stage)||(S.year-2000)<19)return;
@@ -44,5 +42,5 @@ APPLY.sl_debt={
       if((S.debt||0)>=500&&q-(S.slDebtQ||-99)>=6&&Math.random()<.6){S.slDebtQ=q;S.pending='sl_debt';L('💸 독촉 문자가 연달아 도착했다. 더는 모른 척할 수 없다.','big');return}
       if(Math.random()<(S.gambling?.18:.09)){S.pending='sl_gamble';L('🎰 퇴근길에 친구가 "한 판 할래?"라고 물었다.','ev')}
     }catch(e){}
-  };
+  });
 })();

@@ -16,7 +16,6 @@ const NJ=[
     EXTRA_PICON[title]=ico;EXTRA_PLINE[title]=line;JOB_PLACE_EXTRA[title]=place;
     const p={id,label,kind,title,seasons,need,diff,pay,bonus,hp,desc};if(chk)p.chk=chk;
     (window.COMMON_PATHS=window.COMMON_PATHS||[]).push(p);
-    APPLY.career[id]=()=>applyPath(p);
     DEX.push({id:'job:'+title,cat:'직업',ico,name:title,rar,hint:desc.replace(/^합격하면 /,'').replace(/\.$/,'')+'를 걷는 길',desc:line+'.',test:()=>S.job&&S.job.title===title});
     const act='job_'+id;
     EVENTS.push(ES(act,2.2,s=>s.stage==='job'&&s.job&&s.job.title===title,()=>ev[0],ev[1]));
@@ -24,11 +23,6 @@ const NJ=[
     JXACT[title]=act;JOB_PLACE[title]=place;
   }
   const lp=lockPath;lockPath=function(s,p){if(p.chk){const r=p.chk(s);if(r)return r}return lp(s,p)};
-  const o0=hookProp(CH.career,'opts');
-  o0.wrap=function(s){
-    const arr=o0(s),have=new Set(arr.map(x=>x.id)),gi=arr.findIndex(x=>x.id==='general');
-    const add=NJ.map(j=>j[0]&&window.COMMON_PATHS.find(p=>p.id===j[1])).filter(p=>p&&!have.has(p.id)).map(p=>({id:p.id,label:p.label,desc:p.desc,lock:()=>lockPath(s,p)}));
-    if(add.length){if(gi>=0)arr.splice(gi,0,...add);else arr.push(...add)}return arr};
 })();
 /* 기존 공통 경로 중복 방지 */
 (function(){const seen=new Set();window.COMMON_PATHS=window.COMMON_PATHS.filter(p=>seen.has(p.id)?false:(seen.add(p.id),true))})();

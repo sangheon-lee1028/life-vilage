@@ -86,7 +86,7 @@ aug('travel_ru',(root,B,o,tick)=>{
 /* ---- 브라질: 해변 키오스크 · 서핑 · 컬러풀한 언덕 마을 · 케이블카 ---- */
 aug('travel_br',(root,B,o,tick)=>{
   welcomeSign(root,4,12,'BEM-VINDO','Welcome to Brazil','#1f7a3a');
-  for(let i=0;i<16;i++){const x=-20+(i%8)*5.4+rand(-.6,.6),z=-24+Math.floor(i/8)*5,h=2+Math.random()*2;box(3,h,3,[0xff6a8a,0xffd23f,0x4aa8e8,0x9be07a,0xff8f3a,0xb08aff][i%6],x,h/2+4.8,z,root)}   // 언덕 위 컬러풀한 집들
+  for(let i=0;i<16;i++){const x=-20+(i%8)*5.4+rand(-.6,.6),z=-24+Math.floor(i/8)*5,h=2+RND()*2;box(3,h,3,[0xff6a8a,0xffd23f,0x4aa8e8,0x9be07a,0xff8f3a,0xb08aff][i%6],x,h/2+4.8,z,root)}   // 언덕 위 컬러풀한 집들
   for(const [x,c] of[[-4,0xff6a8a],[-2.4,0xffd23f],[-.8,0x4aa8e8]]){box(.3,2.2,.9,c,x,1.1,6.6,root);box(.3,.2,.9,0xffffff,x,1.9,6.6,root,{ns:true})}   // 서프보드
   box(3,1.2,2,0xe0b04a,12,.6,8);box(3.4,.2,2.4,0xcc4a4a,12,1.9,8);box(.1,1.4,.1,0x777,10.6,1.2,8.9,root,{ns:true});box(.1,1.4,.1,0x777,13.4,1.2,8.9,root,{ns:true});   // 코코넛 키오스크
   const gondola=mover(root,g=>{box(1.4,1,1.1,0xff8f3a,0,0,0,g);box(1.2,.5,1.15,0xbfe8ff,0,.2,0,g,{ns:true});box(.05,3,.05,0x333,0,1.6,0,g,{ns:true})},(g,T)=>{const k=(T*.06)%1;g.position.set(-14+k*28,9+Math.sin(k*3)*.2-k*2.4,-12)},tick);

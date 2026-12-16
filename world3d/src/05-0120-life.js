@@ -53,7 +53,7 @@ const CASUAL2=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon
   B(4,.2,.6,0xe0b04a,0,.5,3);B(.5,.5,.5,0x666,0,.25,3);B(5,.5,5,0xe8d8a0,7,.25,3);B(.6,.6,.6,0xcc4a4a,6,.75,2.5,{ns:true});B(.6,.4,.6,0x4a7acc,7.5,.7,3.4,{ns:true});
   for(const [x,z,s] of[[-22,4,1.2],[22,-2,1.3],[-20,-14,1.1],[18,16,1.2]])treeIn(root,x,z,s);benchIn(root,-4,8,Math.PI);benchIn(root,10,-8,Math.PI/2);
   const o=regScene('playground',{root,cx,big:true,spots:{stand:{x:-1,y:0,z:6,yaw:Math.PI}},cam:{pos:[13,9,14],look:[0,1,-1]},env:{hemi:.88,sun:.85},bg:0xbfe4ff,path:[[-6,5],[8,5],[8,-1],[-6,-1]]});
-  addNpc(o,-1.6,1.4,0,{pose:'idle',scale:.55,age:13,male:false,outfit:{top:0xff8fb8,bottom:0x4a7acc,jacket:null,tie:null,skirt:true,ribbon:0xcc4a4a,shoe:0xf0f0f0}});addNpc(o,5.4,2.4,-1,{pose:'wave',scale:.5,age:13,outfit:{top:0xe0b04a,bottom:0x3a3a46,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x333}});
+  addNpc(o,-1.6,1.4,0,{pose:'idle',scale:.55,age:13,male:false,outfit:{top:0xff8fb8,bottom:0x4a7acc,jacket:null,tie:null,skirt:true,ribbon:0xcc4a4a,shoe:0xf0f0f0}});addNpc(o,5.2,2.4,-1,{pose:'wave',y:.5,scale:.5,age:13,outfit:{top:0xe0b04a,bottom:0x3a3a46,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x333}});
   addNpc(o,0,0,0,{path:[[-5,4.2],[7,4.2],[7,-.2],[-5,-.2]],sp:1.7,d:2,scale:.52,age:13});
   o.tick=(T)=>{swings.forEach((s,i)=>{s.position.z=-5+Math.sin(T*1.6+i)*.9})};
 })();
@@ -67,7 +67,7 @@ const CASUAL2=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon
   const me=seats.find(s=>s.r===1)||seats[0];
   const o=regScene('assembly',{root,cx,seats,spots:{sit:{x:me.x,y:0,z:me.z,yaw:Math.PI,h:.7+me.r*.3},pulpit:{x:0,y:.6,z:-D/2+2.1,yaw:0},stand:{x:0,y:0,z:1,yaw:Math.PI}},cam:{pos:[15,10,13],look:[0,1.8,-.6]},env:{hemi:.75,sun:.4},bg:0xd8cfbc});
   o.me=me;const l=new THREE.PointLight(0xfff0d8,.8,40);l.position.set(0,6.4,0);root.add(l);
-  for(const s of seats){if(s===me||Math.random()<.25)continue;addNpc(o,s.x,s.z,Math.PI,{pose:'sit',y:s.r*.3-.0,age:Math.round(rand(35,64)),male:Math.random()<.65,outfit:{top:0xffffff,jacket:pick1([0x2d3148,0x3a3f52,0x4a3a3a,0x2f4a5a]),bottom:0x2d3148,tie:pick1([0x7a1f2b,0x2a5fa8,0x2f8a4a]),skirt:false,ribbon:null,shoe:0x222}})}
+  for(const s of seats){if(s===me||RND()<.25)continue;addNpc(o,s.x,s.z,Math.PI,{pose:'sit',y:s.r*.3-.0,age:Math.round(rand(35,64)),male:RND()<.65,outfit:{top:0xffffff,jacket:pick1([0x2d3148,0x3a3f52,0x4a3a3a,0x2f4a5a]),bottom:0x2d3148,tie:pick1([0x7a1f2b,0x2a5fa8,0x2f8a4a]),skirt:false,ribbon:null,shoe:0x222}})}
 })();
 /* ---- 공항 터미널 ---- */
 (function(){
@@ -92,5 +92,5 @@ const CASUAL2=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon
   const me=seats.find(s=>s.r===1&&s.c===1);
   const o=regScene('library',{root,cx,seats,spots:{sit:{x:me.x,y:0,z:me.z,yaw:Math.PI},stand:{x:0,y:0,z:4.8,yaw:Math.PI}},cam:{pos:[12,8,9.5],look:[-.3,1.6,-.4]},env:{hemi:.72,sun:.42},bg:0xe8dcc4});
   o.me=me;const l=new THREE.PointLight(0xffe9c0,.7,30);l.position.set(0,5,1);root.add(l);
-  for(const s of seats){if(s===me||Math.random()<.3)continue;addNpc(o,s.x,s.z,Math.PI,{pose:'study',age:Math.round(rand(15,26)),male:Math.random()<.5})}
+  for(const s of seats){if(s===me||RND()<.3)continue;addNpc(o,s.x,s.z,Math.PI,{pose:'study',age:Math.round(rand(15,26)),male:RND()<.5})}
 })();

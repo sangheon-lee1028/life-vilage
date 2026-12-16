@@ -21,7 +21,7 @@
   const HELM=(m,c)=>{bx(m.g,.46,.2,.42,c||0xf4d23a,0,1.86,0)};
   const VEST=(m,c)=>{bx(m.g,.54,.5,.34,c||0xff8a2a,0,1.05,0);bx(m.g,.55,.07,.35,0xf4f4f6,0,1.0,0)};
   const WALK=(m,T,i,a)=>{m.lL.rotation.x=Math.sin(T*6+i)*(a||.5);m.lR.rotation.x=-Math.sin(T*6+i)*(a||.5)};
-  const BUBBLES=(k,cx,cz,w,d,h,n,col)=>{const b=[];for(let i=0;i<n;i++)b.push([cx+(Math.random()-.5)*w,Math.random(),cz+(Math.random()-.5)*d,.5+Math.random()*.8]);
+  const BUBBLES=(k,cx,cz,w,d,h,n,col)=>{const b=[];for(let i=0;i<n;i++)b.push([cx+(RND()-.5)*w,RND(),cz+(RND()-.5)*d,.5+RND()*.8]);
     const pos=new Float32Array(n*3),geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));const p=new THREE.Points(geo,new THREE.PointsMaterial({color:col||0xdff6ff,size:.6,transparent:true,opacity:.8,depthWrite:false}));p.frustumCulled=false;k.root.add(p);
     k.ticks.push(T=>{for(let i=0;i<n;i++){const q=b[i],t=(q[1]+T*.08*q[3])%1;pos[i*3]=q[0]+Math.sin(T*2+i)*.3;pos[i*3+1]=1+t*h;pos[i*3+2]=q[2]}geo.attributes.position.needsUpdate=true})};
   const SCREEN=(k,w,h,x,y,z,ry,fn,frame)=>{const cv=document.createElement('canvas');cv.width=320;cv.height=Math.round(320*h/w);const cx=cv.getContext('2d'),tex=new THREE.CanvasTexture(cv);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));m.position.set(x,y,z);m.rotation.y=ry||0;k.root.add(m);
@@ -30,7 +30,7 @@
   /* 공유 텍스처 모니터 : 코드 / 터미널 (여러 모니터가 한 텍스처 사용) */
   const SHAREDTEX=(fn)=>{const cv=document.createElement('canvas');cv.width=128;cv.height=80;const cx=cv.getContext('2d'),tex=new THREE.CanvasTexture(cv);const mat=new THREE.MeshBasicMaterial({map:tex});return{mat,draw:T=>{fn(cx,128,80,T);tex.needsUpdate=true}}};
   const CODEDRAW=(bg,cols)=>(c,w,h,T)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);for(let i=0;i<9;i++){const L=((Math.floor(T*2)+i)*7)%23;c.fillStyle=cols[(i+Math.floor(T))%cols.length];c.fillRect(6+(i%3)*8,6+i*8,10+L,4)}};
-  const FWK=(k,x,y,z,col,per,ph,R)=>{const N=44,pos=new Float32Array(N*3),dir=[];for(let i=0;i<N;i++){const a=Math.random()*PI*2,b=Math.acos(2*Math.random()-1);dir.push([Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)])}
+  const FWK=(k,x,y,z,col,per,ph,R)=>{const N=44,pos=new Float32Array(N*3),dir=[];for(let i=0;i<N;i++){const a=RND()*PI*2,b=Math.acos(2*RND()-1);dir.push([Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)])}
     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));const mat=new THREE.PointsMaterial({color:col,size:1.1,transparent:true,opacity:1,depthWrite:false});const p=new THREE.Points(geo,mat);p.frustumCulled=false;k.root.add(p);
     k.ticks.push(T=>{const q=((T+ph)%per)/per;if(q>.8){p.visible=false;return}p.visible=true;const e=Math.min(1,q/.5);for(let i=0;i<N;i++){pos[i*3]=x+dir[i][0]*e*(R||7);pos[i*3+1]=y+dir[i][1]*e*(R||7)-q*q*5;pos[i*3+2]=z+dir[i][2]*e*(R||7)}geo.attributes.position.needsUpdate=true;mat.opacity=Math.max(0,1-q*1.25)})};
   const TRUSS=(k,x,y,z,len,axis)=>{const g=new THREE.Group();g.position.set(x,y,z);k.root.add(g);if(axis==='z'){bx(g,.25,.25,len,0x9aa0aa,-.5,.5,0);bx(g,.25,.25,len,0x9aa0aa,.5,.5,0);bx(g,.25,.25,len,0x9aa0aa,0,-.4,0);for(let i=0;i<len/1.6;i++)bx(g,1,.1,.1,0x7a808a,0,.05,-len/2+i*1.6)}else{bx(g,len,.25,.25,0x9aa0aa,0,.5,-.5);bx(g,len,.25,.25,0x9aa0aa,0,.5,.5);bx(g,len,.25,.25,0x9aa0aa,0,-.4,0);for(let i=0;i<len/1.6;i++)bx(g,.1,.1,1,0x7a808a,-len/2+i*1.6,.05,0)}return g};
@@ -52,7 +52,7 @@
         bx(k.root,1.6,.08,.6,0x2a2a32,x,2.18,z+.1);G(k,1.5,.04,.5,[0xff4a8a,0x6ac8ff,0x6aff9a][c%3],x,2.24,z+.1);const mm=MAN(k,[0x3a4a6a,0x6a3a5a,0x2a5a4a,0xe8803a,0x3a3a3a][(c+r)%5],0x2a2a34,{hair:[0x14100c,0x6a3a1a,0xc8a838][c%3]});mm.g.position.set(x,.2,z+1.7);mm.g.rotation.y=PI;mm.g.scale.setScalar(.95);mans.push(mm);bx(k.root,.9,.14,.9,0x4a4a56,x,.9,z+1.7);
         if(c%2===0){bx(k.root,.34,.8,.34,[0x3aff6a,0xff4a8a,0x3a9aff][c%3],x+1.3,2.55,z-.3);bx(k.root,.5,.5,.5,0xf4f4f6,x-1.3,2.4,z+.2)}}}
     /* 뒤쪽 거대 LED 월 : 매트릭스 비 + 마감 타이머 */
-    const rain=[];for(let i=0;i<46;i++)rain.push({x:Math.random(),y:Math.random(),s:.5+Math.random()});
+    const rain=[];for(let i=0;i<46;i++)rain.push({x:RND(),y:RND(),s:.5+RND()});
     const wall=SCREEN(k,26,9,-10,9,-21.5,0,(c,w,h,T)=>{c.fillStyle='#02060a';c.fillRect(0,0,w,h);c.font='11px monospace';rain.forEach(q=>{const y=((q.y+T*.18*q.s)%1)*h;for(let j=0;j<6;j++){c.fillStyle='rgba(60,255,120,'+(1-j/6)*.8+')';c.fillText(String.fromCharCode(0x30a0+Math.floor(((q.x*97+j*13+Math.floor(T*4))%64))),q.x*w,y-j*11)}})});
     const clock=SCREEN(k,10,6,12,9,-21.5,0,(c,w,h,T)=>{c.fillStyle='#050a14';c.fillRect(0,0,w,h);c.fillStyle='#ff4a4a';c.font='bold 20px monospace';c.fillText('● HACKATHON 24H',12,32);const s=11500-Math.floor(T*3);c.fillStyle='#6aff9a';c.font='bold 52px monospace';c.fillText(String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'),12,96);c.fillStyle='#ffd23f';c.font='bold 17px sans-serif';c.fillText('1등 상금 1,000만원 · 제출 마감까지',12,h-14)});
     /* 스폰서 배너 + 안내 사인 */
@@ -99,7 +99,7 @@
     /* 기여 그래프 : 7행 x 40열 타일, 단계마다 높이도 변함 */
     const rows=7,cols2=40,N=rows*cols2,im=new THREE.InstancedMesh(new THREE.BoxGeometry(1.5,1,1.5),new THREE.MeshLambertMaterial({color:0xffffff}),N);im.frustumCulled=false;k.root.add(im);const col=new THREE.Color(),d=new THREE.Object3D(),lv=[];const shades=[0xebedf0,0x9be9a8,0x40c463,0x30a14e,0x216e39];
     const setT=i=>{const r=Math.floor(i/cols2),c=i%cols2,h=.25+lv[i]*.35;d.position.set(-30+c*1.62,h/2,-14+r*1.62);d.scale.set(1,h,1);d.updateMatrix();im.setMatrixAt(i,d.matrix);col.setHex(shades[lv[i]]);im.setColorAt(i,col)};
-    for(let i=0;i<N;i++){lv.push(Math.floor(Math.random()*5)*(Math.random()<.7?1:0));setT(i)}
+    for(let i=0;i<N;i++){lv.push(Math.floor(RND()*5)*(RND()<.7?1:0));setT(i)}
     for(let i=0;i<7;i++)k.sign(['월','화','수','목','금','토','일'][i],-32.4,.5,-14+i*1.62,1.2,.8,'#fff','#216e39',26).rotation.y=PI/2;for(let i=0;i<12;i++)k.sign((i+1)+'월',-30+i*5.3,.5,-16.2,2,.7,'#fff','#216e39',26);
     k.sign('1년치 커밋  ·  잔디 심기 365일',0,5.6,-20,30,2,'#fff','#216e39',34);
     /* 주변 : 나무 + 벤치 + 연못 + 꽃밭 */

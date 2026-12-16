@@ -16,7 +16,7 @@
   /* pw = 친구와 놀기 + 알바를 합친 칸. 집안에 따라 나눈다(95-school-life.js 와 같은 비율):
    * 잘사는 집 알바 10% · 적당한 집 50% · 못사는 집 90% */
   const WORK_SHARE={rich:.1,mid:.5,poor:.9};
-  const splitPW=q=>{if(!q||!q.pw)return q;const o={...q};delete o.pw;const w=Math.round(q.pw*(WORK_SHARE[S.family]??.5));o.work=(o.work||0)+w;o.play=(o.play||0)+q.pw-w;return o};
+  const splitPW=q=>{if(!q||!q.pw)return q;const o={...q};delete o.pw;const w=S.stage==='middle'?0:Math.round(q.pw*(WORK_SHARE[S.family]??.5));   /* 중학생은 알바를 못 한다 */o.work=(o.work||0)+w;o.play=(o.play||0)+q.pw-w;return o};
   /* 승진 단계마다: 일 장면 1~3단계 3개 · 4~5단계 4개 + 연애·가족(또는 친구·놀기) 3개.
    * 승진 길이 없는 직업은 1년 반을 한 단계로 쳐서 같은 규칙(y0~y2 → 3개, 그 뒤 4개) */
   const JOBQ=k=>{const lv=String(k||'').replace(/^job/,'').replace(/^y/,'');const w=(+lv||0)>=3?4:3;return S.lovePath==='friends'?{work:w,play:3}:{work:w,love:3}};
@@ -27,10 +27,9 @@
   ACT.groupstudy={n:'친구랑 공부',i:'👥',fx:{grade:3,social:2,mental:-1}};
   NARR.groupstudy=n=>pick([`${eun(n)} 친구들과 스터디카페에 모여 서로 모르는 문제를 물어봤다.`,`${ga(n)} 친구와 시험 범위를 나눠 요약 노트를 만들었다.`,`${eun(n)} 친구들과 문제를 내고 맞히며 공부했다. 웃다가 혼나기도 했다.`]);
   try{W3_MAP.groupstudy={scene:'study_cafe',pose:'study'}}catch(e){}
-  const _inv=hookIn('invalid');_inv.wrap=function(a){
+  invalidRule('같이공부-친구없음',function(a){
     if(a==='groupstudy')return (S&&['middle','high','univ'].includes(S.stage))?null:'같이 공부할 친구가 없어요.';
-    if(a==='leave'||a==='comeback')return '휴학은 없어요.';   // 휴학은 뺐다
-    return _inv.apply(this,arguments)};
+  });
 
   /* ---- 직장 생활 방향(처음 취업할 때 한 번) ---- */
   /* 결혼했든 안 했든 늘 묻는다. 처지에 맞게 말만 바꾼다 */
@@ -42,9 +41,9 @@
   /* ---- 종류 나누기 ---- */
   const ESS=[   // 꼭 필요한 이벤트 → [모양, 종류]
     [/_(w|l|end)$/,null],                                                                     // 이어지는 이야기(종류는 아래에서)
-    [/^(hs|sl_plan|after|admit|major|career|univ2|army|prepFail|sl_army|sl_faith|sl_aura|company|job_life)$/,'career'],
+    [/^(hs|sl_plan|after|admit|major|career|univ2|army|sl_army|sl_faith|sl_aura|job_life)$/,'career'],
     [/^cl_grad/,'school'],
-    [/^(rt|jd_|jgd_|j3_|jfn_|jt_|js_|md_|fm\d|sl_mu|sl_film|travelCareer|tm_job)/,'work'],
+    [/^(rt|jd_|jgd_|j3_|jfn_|jt_|js_|md_|fm\d|sl_mu|sl_film|tm_job)/,'work'],
     [/^(ath_|tm_scout|cb\d*_band)/,'school'],
     [/^sf_/,'work'],
     [/^case_/,'work'],                                                                        // 법조·경찰·소방 사건(73q·73s): 예전엔 '생활 사건'으로 떨어져 55개가 한 번도 못 나왔다                                                                          // 특수부대 훈련·작전 줄거리(40-special-forces): 군대 칸(5)이 다 차도 막지 않는다                                                  // 운동부 스카우트·길거리 캐스팅·밴드 데뷔 줄거리는 진로가 걸려 있어 막지 않는다(동아리 MT·모집 같은 cbg_ 는 막을 수 있다)
@@ -63,14 +62,14 @@
     [/^(cl_|lt_club|cb|ath_|tm_scout|sl_bbq)/,'school'],
     [/^(mt_hunt|mt_club)/,'drink'],
     [/^(mt_|jc_|sl_marry|hm_pick|lt_wedding)/,'love'],
-    [/^(dm_friend|dm_rank|dm_pay|dm_impulse|dm_show|era_|lt_trip|lt_bday|lt_phone|lt_secret|lt_rain|lt_pet|dm_walkmeet|dm_lonely)/,'play']];
+    [/^(dm_friend|dm_rank|dm_pay|dm_impulse|dm_show|lt_trip|lt_bday|lt_phone|lt_secret|lt_rain|lt_pet|dm_walkmeet|dm_lonely)/,'play']];
   /* 지금 직업의 이야기(JSTORY)와 직업 전용 이벤트(j…_ 로 시작: jp_ 경찰 · ja_ 배우 · jm_ 승무원 …)는 '일' 칸으로 센다.
    * 예전에는 위 목록에 없는 머리글자면 '생활 사건'으로 떨어졌는데, 직장 단계에는 생활 사건 칸이 0이라 이 이야기들이 한 번도 나오지 못했다. */
   const jobStory=k=>{try{return !!(S.job&&(JSTORY[S.job.title]||[]).some(q=>q.id===k))}catch(e){return false}};
   const evCat=k=>{if(S.stage==='job'&&jobStory(k))return 'work';
     let c=null;for(const [re,v] of ESS)if(re.test(k)&&v){c=v;break}if(!c)for(const [re,v] of CAT)if(re.test(k)){c=v;break}c=c||'life';
     if(c==='life'&&S.stage==='job'&&/^j[a-z0-9]*_/.test(k))c='work';
-    if(c==='life'&&/^lt_/.test(k))return lifeCat(k);
+    if(c==='life'&&/^(lt_|era_)/.test(k))return lifeCat(k);   /* 시대 이벤트(era_)도 직장에서 '연애·가족/친구·놀기' 칸을 쓴다: 예전엔 놀기 칸이 없어 직장 나이에 걸린 유행 이벤트가 거의 버려졌다 */
     if(S.stage==='job'){if(c==='family'||c==='drink')c=S.lovePath==='friends'?'play':'love';if(c==='study'||c==='fstudy'||c==='school'||c==='career')c='work'}
     return c};
   /* 🏘️ 생활 사건(이웃 할머니·로또·동창회·한강 치맥 …): 중·고·대학·직장에는 '생활 사건' 칸이 없어 거의 늘 버려졌다(360판에 210번 나오고 약 1,900번 버려짐).
@@ -124,7 +123,7 @@
   const dropNote=()=>{const l=S.log&&S.log[0]&&S.log[0].l;if(!l)return;for(let i=l.length-1;i>=0;i--)if(l[i].c==='ev'&&!/[+-]\s*\d/.test(l[i].t)){l.splice(i,1);return}};
   window.__qFilter=function(chain){
     if(!S.pending)return;const k=String(S.pending);
-    if(k==='job_life')return;
+    if(k==='job_life'||/^(cl_grad|sl_gradUniv)/.test(k))return;
     /* 고등학교 고르기는 중학교 장면으로 센다(중학교 졸업 무렵 나온다) */
     if(k==='hs'&&S.qb&&S.qb.middle){const m=S.qb.middle;m.used.career=(m.used.career||0)+1;m.n++;m.seen.hs=1;S.qEvStep=true;return}
     const b=book();if(!b)return;const q=quota(key());const c=evCat(k);
@@ -167,7 +166,7 @@
   /* ---- 칸 채우기에 쓰는 이벤트·행동 ---- */
   const EVFILL={school:{middle:['cl_sports','cl_trip','cl_festival','lt_club'],high:['cl_sports','cl_trip','cl_festival'],univ:['cl_sports_u','lt_club_univ'],army:['sl_bbq']},family:{middle:['cl_chuseok'],high:['cl_chuseok'],univ:['lt_parent']}   /* 대학생은 추석이 없다(81-calendar-trim) → 부모님의 전화 */,fstudy:{}};
   const ok=a=>{try{return ACT[a]&&!invalid(a)}catch(e){return false}};
-  const pickAct=c=>{const L={exercise:['exercise'],study:['study','jobprep'],fstudy:['groupstudy'],health:['exercise','rest'],play:['hangout','game','travel','amuse','concert','hobby','pool','shop'],drink:['drink','hunting','club'],
+  const pickAct=c=>{const L={exercise:['exercise'],study:['study','jobprep'],fstudy:['groupstudy'],health:['exercise','rest'],play:['hangout','game','travel','amuse','concert','hobby','pool','shop'],drink:['hunting','club'],
       love:S.married?['family','date']:S.partner?['date']:['confess','blind','gwating','date'],work:S.stage==='job'?['work']:['parttime','study','jobprep']}[c]||[];
     const c2=L.filter(ok).filter(a=>actCat(a)===c);if(!c2.length)return null;
     if(c==='love'&&!S.partner&&!S.married)return c2[0];
@@ -210,11 +209,11 @@
   /* '알아서'도 칸이 남은 종류에서만 고른다 */
   /* 뒤에 있는 파일들도 freeChoice 를 감싸므로, 모든 스크립트가 끝난 뒤 맨 바깥에서 감싼다 */
   setTimeout(()=>{
-  const _fc=hookIn('freeChoice');_fc.wrap=function(){
+  hookAround('freeChoice','scene-quota-2',_fc=>function(){
     let a=_fc.apply(this,arguments);
     try{if(window.__qOn()&&!__qAllow(a)){for(let i=0;i<25;i++){const b2=_fc.apply(this,arguments);if(__qAllow(b2)){a=b2;break}}
       if(!__qAllow(a)){const b=book(),q=quota(key());const cs=Object.keys(q).filter(c=>left(b,q,c)>0);for(const c of cs){const x=pickAct(c);if(x){a=x;break}}}}}catch(e){}
-    return a};
+    return a});
   },0);
 
   /* 잡힌 장면을 알려 주는 짧은 안내 */

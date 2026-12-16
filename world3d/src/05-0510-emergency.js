@@ -13,9 +13,9 @@ function emergencyTick(T,dt){
   if(!EMG.cur.length){
     EMG.t-=dt;if(EMG.t>0)return;
     const order=['police','ambulance','fire'],a=order[EMG.i++%3],list=[a];
-    if(Math.random()<.35)list.push(order[(EMG.i)%3]);   // 가끔 두 대가 함께 출동
-    const d0=Math.random()*EMG_LEN;
-    list.forEach((k,j)=>{EMG.cur.push({k,g:EMG.veh[k],d0:d0-j*9,tr:0,go:EMG_LEN*(1.1+Math.random()*.3)})});
+    if(RND()<.35)list.push(order[(EMG.i)%3]);   // 가끔 두 대가 함께 출동
+    const d0=RND()*EMG_LEN;
+    list.forEach((k,j)=>{EMG.cur.push({k,g:EMG.veh[k],d0:d0-j*9,tr:0,go:EMG_LEN*(1.1+RND()*.3)})});
   }
   for(const c of EMG.cur){
     c.tr+=(9+Math.min(4,c.tr*.5))*dt;   // 출발할 때 조금 빨라진다
@@ -24,5 +24,5 @@ function emergencyTick(T,dt){
     else{const q=loopPos(c.d0+c.tr),r=1.05;c.g.position.set(q.x+Math.cos(q.yaw)*r,0,q.z-Math.sin(q.yaw)*r);c.g.rotation.y=q.yaw-Math.PI/2;c.g.scale.setScalar(c.k==='fire'?.7:.8)}
     c.g.userData.flash(T);
   }
-  if(EMG.cur.every(c=>c.tr>=c.go)){for(const c of EMG.cur)c.g.visible=false;EMG.cur=[];EMG.t=14+Math.random()*16}
+  if(EMG.cur.every(c=>c.tr>=c.go)){for(const c of EMG.cur)c.g.visible=false;EMG.cur=[];EMG.t=14+RND()*16}
 }

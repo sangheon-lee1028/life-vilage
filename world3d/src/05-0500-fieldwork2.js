@@ -64,7 +64,7 @@
     for(let i=0;i<5;i++)B(.5,.4,.04,[0xffd8e0,0xd8f0ff,0xfff4b8,0xe0ffd8,0xffe0f8][i],-5.5,2.4+(i%2)*.0+.0,-3+i*.9,{ns:true});   // 쾌유 카드
     poster(root,-5.5,2.6,-.6,Math.PI/2,2,1,(c,w,h)=>{c.fillStyle='#fffbe8';c.fillRect(0,0,w,h);c.fillStyle='#d8362a';c.font="bold 20px 'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('면회 시간 14:00~20:00',w/2,40);c.fillStyle='#555';c.font="15px 'Malgun Gothic',sans-serif";c.fillText('조용히 해 주세요',w/2,72)});
     clock(root,B,-4,3.4,-4.4);
-    addNpc(o,2.8,1.15,0,{pose:'sleep',age:60,male:true,outfit:GOWN});
+    addNpc(o,2.8,.4,0,{pose:'sleep',y:1.03,age:60,male:true,outfit:GOWN});
     ticks.push(T=>{blip.position.x=-.85+((T*.6)%1)*.9;blip.position.y=1.8+(Math.sin(T*9)>.9?.15:0);mon.material.opacity=.92+Math.sin(T*6)*.05;mon.material.transparent=true;drops.forEach((d,i)=>{const k=(T*.8+i*.5)%1;d.position.set(-.8,2.9-k*1.3,-3.6);d.material.opacity=1-k;d.material.transparent=true})});
     walker(o,[[-4,3.6],[4.8,3.6],[4.8,2.9],[-4,2.9]],.9,0,NURSE(0xb8e0f0),false);
   });

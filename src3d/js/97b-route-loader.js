@@ -43,14 +43,13 @@
   window.__routeBusy=()=>busy>0;
   window.__routeStat=()=>({mods:Object.keys(MODS),loaded:Object.keys(done()),busy});
   /* 새 인생: 97-talent 가 재능을 정한 뒤(이 파일이 그 뒤에 감싼다) */
-  const _nl=hookIn('newLife');_nl.wrap=function(){const r=_nl.apply(this,arguments);try{routeEnsure()}catch(e){}return r};
+  hookPost('newLife','route-loader',function(){try{routeEnsure()}catch(e){}});
   /* 매달: 재능·직업이 바뀌었으면 */
   let key='';
-  const _tk=hookIn('tick');_tk.wrap=function(){const r=_tk.apply(this,arguments);try{const k=(S.talent||'')+'|'+((S.job&&S.job.title)||'')+'|'+(S.gang?1:0)+(S.cult?1:0)+(S.lead?1:0);if(k!==key){key=k;routeEnsure()}}catch(e){}return r};
+  tickStep('route-loader',function(){try{const k=(S.talent||'')+'|'+((S.job&&S.job.title)||'')+'|'+(S.gang?1:0)+(S.cult?1:0)+(S.lead?1:0);if(k!==key){key=k;routeEnsure()}}catch(e){}});
   /* 도감: 모든 묶음을 불러온 뒤 연다 */
   if(typeof dexOpen==='function'){
-    const _d=hookIn('dexOpen');
-    _d.wrap=function(){const t=this,a=arguments;routeLoadAll().then(()=>_d.apply(t,a))};
+    hookAround('dexOpen','route-loader-2',_d=>function(){const t=this,a=arguments;routeLoadAll().then(()=>_d.apply(t,a))});
     setTimeout(()=>{const b=document.getElementById('bDex');if(b)b.onclick=dexOpen},0);
   }
   /* 페이지를 열었을 때(이어하기) */

@@ -1,7 +1,7 @@
 /* ===== 학교 생활 장소: 급식실 · 강당(입학·졸업식) · 옥상 · 교무실 · 시험장 · 과학실 + 기존 교실 디테일 ===== */
 const UNI=(male,top)=>({top:top||0xf6f6f6,jacket:0x2a3358,bottom:male?0x4a4a56:0x2a3358,tie:male?0xcc3a3a:null,skirt:!male,ribbon:male?null:0xcc3a3a,shoe:0x222});
-const stuNpc=(o,x,z,yaw,pose,y)=>addNpc(o,x,z,yaw,{pose,y,age:Math.round(rand(14,18)),male:Math.random()<.5,outfit:null}) && 0;
-function uniNpc(o,x,z,yaw,pose,opt){const m=Math.random()<.5;return addNpc(o,x,z,yaw,Object.assign({pose,age:Math.round(rand(14,18)),male:m,outfit:UNI(m)},opt||{}))}
+const stuNpc=(o,x,z,yaw,pose,y)=>addNpc(o,x,z,yaw,{pose,y,age:Math.round(rand(14,18)),male:RND()<.5,outfit:null}) && 0;
+function uniNpc(o,x,z,yaw,pose,opt){const m=RND()<.5;return addNpc(o,x,z,yaw,Object.assign({pose,age:Math.round(rand(14,18)),male:m,outfit:UNI(m)},opt||{}))}
 /* ---- 급식실 ---- */
 (function(){
   const {root,cx}=newRoot(),B=Bx(root),W=18,D=12,H=5;
@@ -32,7 +32,7 @@ function uniNpc(o,x,z,yaw,pose,opt){const m=Math.random()<.5;return addNpc(o,x,z
   const o=regScene('school_hall',{root,cx,seats,spots:{sit:{x:me.x,y:0,z:me.z,yaw:Math.PI},stand:{x:me.x,y:0,z:me.z+1.4,yaw:Math.PI}},cam:{pos:[14,9,12.5],look:[0,1.8,-1]},env:{hemi:.8,sun:.4},bg:0xd8d0bc});
   const l=new THREE.PointLight(0xfff4e0,.7,40);l.position.set(0,6,0);root.add(l);o.me=me;
   addNpc(o,0,-D/2+2.4+.35,0,{job:'교사',pose:'preach',y:.7,age:55,male:true,outfit:{top:0xf0f0f0,jacket:0x3a3a46,bottom:0x3a3a46,tie:0x2a5fa8,skirt:false,ribbon:null,shoe:0x222}});
-  for(const s of seats){if(s===me||Math.random()<.2)continue;uniNpc(o,s.x,s.z,Math.PI,'sit',{y:0})}
+  for(const s of seats){if(s===me||RND()<.2)continue;uniNpc(o,s.x,s.z,Math.PI,'sit',{y:0})}
 })();
 /* ---- 옥상: 땡땡이 · 고백 · 노을 ---- */
 (function(){
@@ -71,12 +71,12 @@ function uniNpc(o,x,z,yaw,pose,opt){const m=Math.random()<.5;return addNpc(o,x,z
   canvasPlane(5,1.4,500,140,(c,w,h)=>{c.fillStyle='#14202a';c.fillRect(0,0,w,h);c.fillStyle='#ffd23f';c.font="bold 52px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('조용히! 시험 중',w/2,h/2)},root,-2.6,3.6,-D/2+.1);
   B(1.3,1.3,.1,0xf6f6f6,3.6,4.2,-D/2+.1,{ns:true});B(.06,.5,.04,0x222,3.6,4.3,-D/2+.16,{ns:true});B(.4,.05,.04,0x222,3.7,4.2,-D/2+.16,{ns:true});   // 시계
   B(2.4,1.2,1,0x6a5a42,-4,.6,-4.6);B(.5,.1,.6,0xf6f6f0,-3.6,1.3,-4.6,{ns:true});B(.4,.3,.3,0x333,-4.4,1.35,-4.6,{ns:true});   // 감독관 책상
-  const seats=[];for(let r=0;r<3;r++)for(let c=0;c<4;c++){const x=-4.8+c*3.2,z=-1.4+r*3.2;B(1.8,.1,1.2,0xe0d0a8,x,1.1,z);for(const dx of[-.8,.8])for(const dz of[-.5,.5])B(.1,1.05,.1,0x666,x+dx,.55,z+dz,{ns:true});B(.7,.05,.5,0xfafaf5,x-.2,1.17,z+.05,{ns:true});B(.3,.06,.06,0xcc4a4a,x+.4,1.17,z+.2,{ns:true});B(.4,.5,.4,0x8a8a92,x,.25,z+.9,{ns:true});seats.push({x,z:z+1.05,r,c})}
+  const seats=[];for(let r=0;r<3;r++)for(let c=0;c<4;c++){const x=-4.8+c*3.2,z=-1.4+r*3.2;B(1.8,.1,1.2,0xe0d0a8,x,1.1,z);for(const dx of[-.8,.8])for(const dz of[-.5,.5])B(.1,1.05,.1,0x666,x+dx,.55,z+dz,{ns:true});B(.7,.05,.5,0xfafaf5,x-.2,1.17,z+.05,{ns:true});B(.3,.06,.06,0xcc4a4a,x+.4,1.17,z+.2,{ns:true});schoolChair(root,x,z+1.05,0x7a8aa0);seats.push({x,z:z+1.05,r,c})}
   const me=seats.find(s=>s.r===1&&s.c===1);
   const o=regScene('school_exam',{root,cx,seats,spots:{sit:{x:me.x,y:0,z:me.z,yaw:Math.PI},stand:{x:0,y:0,z:4.5,yaw:Math.PI}},cam:{near:[10.5,6.6,7.4],pos:[12.5,8.4,10],look:[0,1.5,-.6]},env:{hemi:.8,sun:.3},bg:0xdfe4e6});o.me=me;
   const l=new THREE.PointLight(0xf4f8ff,.8,32);l.position.set(0,4.4,.5);root.add(l);
-  for(const s of seats){if(s===me)continue;uniNpc(o,s.x,s.z,Math.PI,'study',{y:0})}
-  addNpc(o,-2.8,-4.6,0,{job:'교사',pose:'idle',age:45,male:true,outfit:{top:0xf6f6f6,jacket:0x4a4a56,bottom:0x3a3a46,tie:0x2a5fa8,skirt:false,ribbon:null,shoe:0x222}});
+  for(const s of seats){if(s===me)continue;uniNpc(o,s.x,s.z,Math.PI,'study',{y:-.16})}
+  addNpc(o,-2.2,-4.6,0,{job:'교사',pose:'idle',age:45,male:true,outfit:{top:0xf6f6f6,jacket:0x4a4a56,bottom:0x3a3a46,tie:0x2a5fa8,skirt:false,ribbon:null,shoe:0x222}});
 })();
 /* ---- 과학실 ---- */
 (function(){
@@ -97,7 +97,6 @@ function uniNpc(o,x,z,yaw,pose,opt){const m=Math.random()<.5;return addNpc(o,x,z
 /* ---- 기존 교실 디테일 보강 ---- */
 LATE.push(()=>aug('school',(root,B,o,tick)=>{   // 시간표 · 급식 우유 상자 · 분리수거함 · 천장 형광등 · 흔들리는 커튼
   canvasPlane(2.2,2.4,220,240,(c,w,h)=>{c.fillStyle='#fffdf4';c.fillRect(0,0,w,h);c.fillStyle='#2a5fa8';c.fillRect(0,0,w,34);c.fillStyle='#fff';c.font="bold 22px 'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('1학년 3반 시간표',w/2,25);c.fillStyle='#333';c.font="17px 'Malgun Gothic',sans-serif";['국어  수학  영어','과학  사회  체육','음악  미술  기술','도덕  역사  자율'].forEach((t,i)=>c.fillText(t,w/2,64+i*34))},root,-5.5,3.6,-6.5+.2);
-  for(const x of[-4,0,4])glow(3.4,.12,.5,0xf4f8ff,x,5.3,-1,root);
   B(1.2,1,.8,0xe8eef4,7.4,.5,4.8);B(1.2,1,.8,0xcfe8d0,7.4,.5,3.8);B(1.2,1,.8,0xe8d8b0,7.4,.5,2.8);   // 분리수거함 3통
   B(1.4,.7,1.2,0xfafaf5,7.2,.35,-5.4);for(let i=0;i<6;i++)B(.4,.4,.5,0xfafaf5,6.7+(i%3)*.5,.8+Math.floor(i/3)*.4,-5.4,{ns:true});   // 우유 상자
 }));

@@ -38,12 +38,12 @@ function buildSchool(cx){
     B(.62,.03,.46,0xffffff,x+.15,1.19,z+.05,{ns:true});for(let l=0;l<4;l++)B(.5,.012,.02,0x9ab,x+.15,1.205,z-.1+l*.1,{ns:true});
     B(.5,.12,.18,[0xff8fb8,0x6ab8e8,0xb8e6a0][k%3],x+.7,1.22,z-.35,{ns:true});B(.05,.05,.35,0xf0c040,x+.1,1.22,z+.25,{ns:true});
     B(.5,.6,.2,bookCols[(k+2)%6],x+1.2,.5,z+.5,{ns:true});   // 책상 옆에 걸린 가방
-    chair(root,x,z+1.55,0xd9a84a,0xd9a84a);
+    schoolChair(root,x,z+1.7,0xd9a84a);   // 어른 몸 크기에 맞춘 학교 의자(04-home.js)
     seats.push({x,z:z+1.7,r,c});
   }
   const me=seats.find(s=>s.r===1&&s.c===1);
   const lights=[];const l=new THREE.PointLight(0xfff4e0,.7,34);l.position.set(0,5,1);root.add(l);lights.push(l);
-  const o={root,seats,spots:{sit:{x:me.x,y:0,z:me.z,yaw:Math.PI},stand:{x:0,y:0,z:4.2,yaw:Math.PI+.4}},cam:{pos:[13.5,8.6,10],look:[0,1.6,-.4]},env:{hemi:.78,sun:.55},lights,cx,me};
+  const o={root,seats,spots:{sit:{x:me.x,y:0,z:me.z,yaw:Math.PI},stand:{x:2.1,y:0,z:3.1,yaw:Math.PI+.4}},cam:{pos:[13.5,8.6,10],look:[0,1.6,-.4]},env:{hemi:.78,sun:.55},lights,cx,me};
   // 선생님: 칠판 앞에서 설명한다 (학생들을 마주 본다)
   o.teacher=addNpc(Object.assign(o,{cx}),-2.2,-4.6,0,{pose:'preach',age:26,male:false,outfit:{top:0xf4efe4,jacket:0x6a5a7a,bottom:0x3a3a46,skirt:true,tie:null,ribbon:null,shoe:0x2a2a2a}});
   o.teacher.g.scale.setScalar(1.02);

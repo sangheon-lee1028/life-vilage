@@ -7,23 +7,26 @@
 window.__afterChoiceMs=4000;
 (function(){
   /* 학교 행사·명절은 고르기 전부터 그 행사 장면을 보여 주고, 고른 뒤에도 장면은 그대로 두고 주인공 동작만 바꾼다 */
-  const EV_ACT={cl_sports:'sportsday',cl_sports_u:'sportsday',cl_trip:'ev:trip',cl_festival:'festival',cl_chuseok:'chuseok',cl_gradMid:'gradalone',cl_gradHigh:'gradalone'};
+  const EV_ACT={cl_sports:'sportsday',cl_sports_u:'sportsday',cl_trip:'ev:trip',cl_festival:'festival',cl_chuseok:'chuseok',cl_gradMid:'gradalone',cl_gradHigh:'gradalone',sl_gradUniv:'gradalone'};
   try{W3_MAP['ev:trip']={scene:'trip_stage',pose:'idle'}}catch(e){}
   /* 모든 갈림길: 고르기 전에 보여 줄 장면을 찾는다 — 정해 둔 장면 → 이벤트 장면표(EVK·LSCENE·EVSC) → 첫 선택지가 여는 장면 */
   /* 전용 장면이 없어 직전 화면 위에 뜨던 선택창: 내용에 맞는 3D 장면을 붙인다 [선택창 → 장면] */
   const SHOW={tm_job_0:'model_studio',tm_job_1:'model_studio',tm_scout:'model_street',
-    hs:'school',sl_plan:'teacher_office',after:'school',admit:'school',major:'campus',univ2:'campus',career:'graduation',
-    lt_club_univ:'campus_fair',job_life:'office',company:'meeting_room',travelCareer:'airport',
+    hs:'teacher_office',sl_plan:'teacher_office',after:'school_hall',major:'campus',univ2:'campus',career:'graduation',
+    lt_club_univ:'campus_fair',job_life:'office',
     era_covid:'covid_news',cl_stock_kind:'stock_up',
     dm_group:'studygroup',dm_allnight:'study_room',dm_slump:'library',dm_show:'work_studio',
     dm_offer:'shop_conv',dm_coworker:'shop_conv',dm_customer:'shop_conv',
-    tough:'rooftop',cultInvite:'park',lt_exam_help_l:'teacher_office',lt_pet_w:'vet_consult'};
+    tough:'rooftop',cultInvite:'park',lt_exam_help_l:'teacher_office',
+    /* 교실만 되풀이되던 학교 선택창은 내용에 맞는 다른 곳에서 */
+    lt_club:'campus_fair',lt_newkid:'school_hall',lt_newkid_w:'school_cafeteria',lt_newkid_l:'rooftop',lt_newkid_end:'playground',cbg_senior:'playground',lt_pet_w:'vet_consult'};
   /* 집에서 겪는 일은 활동 이름으로 잡아야 지금 사는 집이 나온다 */
-  Object.assign(EV_ACT,{cheat:'cheat',dm_lonely:'rest',army:'cheat',prepFail:'cheat',sl_dream:'cheat'});
+  Object.assign(EV_ACT,{cheat:'cheat',dm_lonely:'rest',army:'cheat',admit:'cheat'});
   try{for(const [k,sc] of Object.entries(SHOW)){const key='ev:'+sc;if(!W3_MAP[key])W3_MAP[key]={scene:sc,pose:typeof slPoseOf==='function'?slPoseOf(sc):'idle'};EV_ACT[k]=key}}catch(e){console.warn('ev-show',e)}
   const PARSED={};
   const fromApply=k=>{if(k in PARSED)return PARSED[k];let r=null;try{const a=APPLY[k];const fs=typeof a==='function'?[a]:a?Object.values(a):[];for(const f of fs){if(typeof f!=='function')continue;const m=/playD\('([^']+)'\)/.exec(f.toString());if(m){r=m[1];break}}}catch(e){}return PARSED[k]=r};
-  const evScene=k=>{try{return EV_ACT[k]||(typeof EVK!=='undefined'&&EVK[k]&&EVK[k][3])||(typeof LSCENE!=='undefined'&&LSCENE[k])||(window.EVSC&&EVSC[k]&&EVSC[k][0])||fromApply(k)||null}catch(e){return null}};
+  const evScene=k=>{try{if(window.__darkScene&&__darkScene[k])return __darkScene[k];if(k==='career'&&S&&S.year4>0&&W3_MAP['ev:campus'])return 'ev:campus';   // 4학년은 아직 졸업 전이다
+    return EV_ACT[k]||(typeof EVK!=='undefined'&&EVK[k]&&EVK[k][3])||(typeof LSCENE!=='undefined'&&LSCENE[k])||(window.EVSC&&EVSC[k]&&EVSC[k][0])||fromApply(k)||null}catch(e){return null}};
   window.__evScene=evScene;
   const CHAIN=/_(w|l|end)$/;
   function showEvScene(){const sc=evScene(S.pending);if(sc){V.act=sc;V.start=performance.now();V.until=V.start+120000;S.evSet=String(S.pending)}}
@@ -49,16 +52,16 @@ window.__afterChoiceMs=4000;
   const ESSENTIAL=/^(hs$|sl_|after$|admit$|major$|cl_grad|ath_|gg_|lt_newkid_|cult)/;
   const SCHOOL_EV={middle:{opt:9,gap:3},high:{opt:5,gap:5}};   // opt=필수 말고 나올 수 있는 횟수, gap=그 사이 최소 개월
   const JOB_EV={opt:2,gap:4};
-  const JOB_ESSENTIAL=/^(rt|jd_|jgd_|j3_|jc_|fm\d|company|travelCareer|gg_|police|trial|army|cheat|tempt|hd_|parenting)/;   // 승진·이직·사업·사건 줄거리는 막지 않는다
+  const JOB_ESSENTIAL=/^(rt|jd_|jgd_|j3_|jc_|fm\d|gg_|police|trial|army|cheat|tempt|hd_|parenting)/;   // 승진·이직·사업·사건 줄거리는 막지 않는다
   /* 승진 단계 열쇠: 승진 길이 없는 직업은 1년 반마다 한 단계로 친다 */
   const jobLvKey=inc=>{try{if(S.job&&typeof ROUTES!=='undefined'&&ROUTES[S.job.title])return rtOf(S.job.title).lv}catch(e){}if(inc)S.jobMc=(S.jobMc||0)+1;return 'y'+Math.floor((S.jobMc||0)/18)};
   window.__jobLvKey=()=>jobLvKey(false);
-  const _tk=hookIn('tick');_tk.wrap=function(){
+  tickAround('choice-hold',function(next){
     if(S&&S.heldEv){window.__releaseHeld(true);return}   // 맡아 둔 이벤트가 있으면 다음 달로 가기 전에 먼저 꺼낸다
     const pre=S&&S.pending;const sv=S?{a:V.act,s:V.start,u:V.until}:null;
     const cmd=!!(S&&S.nextDetail);   /* 아래 메뉴 버튼(교단 운영·정치·성형 등)으로 직접 시킨 일: 그 결과 선택창은 장면 개수 제한으로 막지 않는다 */
     window.__qLog0=(S&&S.log&&S.log[0])||null;window.__qLogN=window.__qLog0&&window.__qLog0.l?window.__qLog0.l.length:0;
-    const r=_tk.apply(this,arguments);
+    const r=next();
     try{
       if(S&&!S.over){
         if(S.evQuiet>0)S.evQuiet--;
@@ -86,9 +89,9 @@ window.__afterChoiceMs=4000;
         else if(S.pending)showEvScene();
       }
     }catch(e){}
-    return r};
+    return r});
   /* ② 결과 장면이 이벤트 장면과 같으면 결과를 위해 따로 기다리지 않는다 */
-  const _co=hookIn('chooseOption');_co.wrap=function(){
+  hookAround('chooseOption','choice-hold',_co=>function(){
     const ev=S&&String(S.pending),act0=V.act;const r=_co.apply(this,arguments);
     /* ⑧ 이어지는 이야기(2편·엔딩)는 바로 붙이지 않고 3~5달 뒤에 찾아오게 한다 */
     try{if(S.pending&&String(S.pending)!==ev&&CHAIN.test(String(S.pending))){(S.chainQs=S.chainQs||[]).push({id:String(S.pending),m:3+Math.floor(Math.random()*3)});S.pending=null}}catch(e){}
@@ -102,5 +105,5 @@ window.__afterChoiceMs=4000;
     try{window.__choiceDoneAt=performance.now();
       if(S.pending&&String(S.pending)!==ev&&window.__auto&&!S.heldEv){S.heldEv=String(S.pending);S.heldAt=0;S.pending=null}
       S.evQuiet=window.__EV_QUIET}catch(e){}
-    return r};
+    return r});
 })();

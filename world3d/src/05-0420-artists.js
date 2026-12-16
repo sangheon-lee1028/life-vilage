@@ -7,7 +7,7 @@ const artCanvas=(seed)=>(c,w,h)=>{c.fillStyle=['#f4e8d0','#d8e8f4','#f4d8e0','#e
   for(let i=0;i<5;i++){B(1.4,1,.08,0xf4f0e0,-5.5+i*2.2,3.4,-4.9);canvasPlane(1.3,.9,130,90,artCanvas(i+4),root,-5.5+i*2.2,3.4,-4.84)}
   for(const [x,z,c] of[[3.6,1.4,0xe0503a],[4.2,1.8,0x3a7ae0],[3.2,2.2,0xf0c030]]){B(.5,.5,.5,0xcfcfd4,x,.25,z,{ns:true});B(.4,.1,.4,c,x,.55,z,{ns:true})}
   B(2,.14,1,0x8a6a3a,4,1.1,-3.2);for(let i=0;i<5;i++)B(.12,.4,.12,[0xe0503a,0x3a7ae0,0xf0c030,0x3aa870,0x8a4ac0][i],3.4+i*.3,1.35,-3.2,{ns:true});
-  for(let i=0;i<8;i++){const sp=B(.4+Math.random()*.4,.02,.4,[0xe0503a,0x3a7ae0,0xf0c030,0x3aa870][i%4],-3+Math.sin(i*2)*3,.02,1+Math.cos(i*3)*2,{ns:true});sp.rotation.y=i}
+  for(let i=0;i<8;i++){const sp=B(.4+RND()*.4,.02,.4,[0xe0503a,0x3a7ae0,0xf0c030,0x3aa870][i%4],-3+Math.sin(i*2)*3,.02,1+Math.cos(i*3)*2,{ns:true});sp.rotation.y=i}
   addNpc(o,4.6,.6,-.9,{pose:'idle',age:32,male:false,outfit:CASUAL(0xf0f0f0,0x3a3f52)});
 })();
 (function(){   // ✍️ 소설가의 서재
@@ -17,7 +17,7 @@ const artCanvas=(seed)=>(c,w,h)=>{c.fillStyle=['#f4e8d0','#d8e8f4','#f4d8e0','#e
   B(.1,.6,.1,0x555,1.4,1.3,-1.7,{ns:true});glow(.4,.06,.4,0xffe8a0,1.4,1.62,-1.7,root);const l=new THREE.PointLight(0xffd890,.9,12);l.position.set(1.4,1.8,-1.2);root.add(l);
   for(const x of[-5.2,5.2]){B(.5,3.8,5.4,0x4a3018,x,1.9,-.6);for(let r=0;r<5;r++)for(let i=0;i<8;i++)B(.2,.6,.4,[0xcc4a4a,0x4a7acc,0xe0b04a,0x3add8a,0x8a8a8a][(i+r)%5],x*.96,.5+r*.7,-2.8+i*.62,{ns:true})}
   B(1.2,.9,.9,0x7a5a3a,0,.45,1.5);B(.9,.9,.12,0x6a3a22,0,1,1.9);   // 안락의자 느낌
-  B(.2,2.6,2,0x1a2a4a,0,2.6,-4.4,{ns:true});for(let i=0;i<30;i++)glow(.05,.5,.02,0xaac8ff,-.9+Math.random()*1.8,2.6+Math.random()*1.2,-4.34,root);   // 창밖 빗줄기
+  B(.2,2.6,2,0x1a2a4a,0,2.6,-4.4,{ns:true});for(let i=0;i<30;i++)glow(.05,.5,.02,0xaac8ff,-.9+RND()*1.8,2.6+RND()*1.2,-4.34,root);   // 창밖 빗줄기
   B(1,.4,.5,0x5a3a22,-3.4,.2,3);
 })();
 (function(){   // 📷 사진 스튜디오
@@ -53,7 +53,7 @@ const artCanvas=(seed)=>(c,w,h)=>{c.fillStyle=['#f4e8d0','#d8e8f4','#f4d8e0','#e
 (function(){   // 🏙️ 회장실
   const {root,B,o}=homeScene('chairman',16,11,5,0x3a2a22,0x4a3a30,0x2a1a14,'wood',null,{sit:{x:0,y:0,z:-2.6,yaw:0},stand:{x:0,y:0,z:-2.6,yaw:0}},{pos:[10,6.4,9.8],look:[0,1.6,-1]},{hemi:.55,sun:.2},0x0a0a18);
   B(14,3.8,.2,0x0a0f2a,0,2.5,-5.4,{ns:true}).material=new THREE.MeshLambertMaterial({color:0x1a2a5a,transparent:true,opacity:.5});
-  for(let i=0;i<36;i++){const h=rand(2,8);B(rand(.8,1.6),h,.6,0x15152a,-7+i*.4,h/2-1,-9,{ns:true});for(let k=0;k<Math.min(8,h*1.4);k++)if(Math.random()<.5)glow(.12,.14,.04,[0xffe08a,0xfff6d0,0x8ad8ff][k%3],-7+i*.4+rand(-.1,.1),.6+k*.7-.4,-8.65,root)}
+  for(let i=0;i<36;i++){const h=rand(2,8);B(rand(.8,1.6),h,.6,0x15152a,-7+i*.4,h/2-1,-9,{ns:true});for(let k=0;k<Math.min(8,h*1.4);k++)if(RND()<.5)glow(.12,.14,.04,[0xffe08a,0xfff6d0,0x8ad8ff][k%3],-7+i*.4+rand(-.1,.1),.6+k*.7-.4,-8.65,root)}
   B(4.4,.2,2,0x2a1a10,0,1.1,-3.8);B(4.2,.9,1.8,0x1a0e08,0,.5,-3.8);B(.8,.04,.5,0xfffdf0,-.6,1.22,-3.7,{ns:true});B(.14,.1,.14,0xd4af37,.9,1.28,-3.7,{ns:true});
   B(1.2,.16,1.2,0x7a1f1f,0,.5,-2.6);B(1.2,1.2,.2,0x7a1f1f,0,1.1,-2.0);   // 가죽 의자
   B(.2,2,6,0x5a3a22,-7.7,1,-1);for(let i=0;i<4;i++)B(.4,.3+i*.15,.4,[0xd4af37,0xcfcfd4,0x8aa8c8,0xe0b04a][i],-7.4,2.2+i*.3,-3+i*1.2,{ns:true});   // 사옥 모형 · 트로피

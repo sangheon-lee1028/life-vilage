@@ -192,7 +192,7 @@
     const wand=[];for(const x of[2,6]){const g=grp(k,x,0,4);k.npc(x,4,PI,'wave',true,33,GKOUT(0xe8e8ee,0x2a3a5a,{jacket:0xffa83a,cap:0xffa83a}));wand.push(G(.08,.9,.08,0xff6a1a,.5,1.6,0,g))}
     const van=grp(k,0,0,-16);const vb=Bx(van);vb(3.6,1.6,1.8,0xf4f4f6,0,1.1,0,{ns:true});vb(1.4,1.2,1.7,0xd83a3a,-1.8,.9,0,{ns:true});vb(.5,.5,.2,0x1a1a1a,-1.2,.3,.9,{ns:true});vb(.5,.5,.2,0x1a1a1a,1.2,.3,.9,{ns:true});
     for(let i=0;i<4;i++)k.flag(10+i*3,-3,['#fff','#2a4a9a','#c83a3a','#1a3a8a'][i],['#c83a3a','#f4e8a8','#fff','#d8b84a'][i],6);
-    const bl=[];for(let i=0;i<30;i++){const m=M(new THREE.SphereGeometry(.45,10,8),PAL[i%8],-13+Math.random()*26,Math.random()*10,4+Math.random()*9);m.userData.sp=.6+Math.random();bl.push(m)}
+    const bl=[];for(let i=0;i<30;i++){const m=M(new THREE.SphereGeometry(.45,10,8),PAL[i%8],-13+RND()*26,RND()*10,4+RND()*9);m.userData.sp=.6+RND();bl.push(m)}
     GCONF(k,{x:-6,z:6,w:16,d:14,h:12,n:200,pal:[0xffd23f,0xe8403a,0xffffff,0x3a6ae8]});k.lamp(0,10,0,0xfff8e8,.9,40);
     k.ticks.push((T)=>{beacon.visible=Math.sin(T*3)>0;wand.forEach((w,i)=>{w.rotation.z=Math.sin(T*6+i*2)*.9});van.position.x=((T*1.2+10)%44)-22;bl.forEach(m=>{m.position.y=(m.position.y+.014*m.userData.sp)%12})});
     GFIN(k);

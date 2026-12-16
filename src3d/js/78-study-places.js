@@ -10,8 +10,7 @@ const SL_GAME={game:['pcbang','living_game','stream_booth'],gamepc:['pcbang'],ga
 const SL_HOBBY={hobbyart:['work_atelier','idle'],hobbymusic:['practice_room','strum'],hobbyphoto:['work_photo','idle'],hobbycook:['work_kitchen','idle'],hobbywrite:['work_writer','study']};
 const slPickBy=(list)=>list[Math.abs(Math.floor((V&&V.start)||0))%list.length];
 (function(){
-  const _wt=hookIn('world3dTarget');
-  _wt.wrap=function(sc){
+  hookAround('world3dTarget','study-places',_wt=>function(sc){
     const t=_wt.apply(this,arguments);
     try{
       if(!t||!S)return t;
@@ -26,5 +25,5 @@ const slPickBy=(list)=>list[Math.abs(Math.floor((V&&V.start)||0))%list.length];
       if(SL_HOBBY[sc])return {...t,scene:SL_HOBBY[sc][0],pose:SL_HOBBY[sc][1]};
     }catch(e){console.warn('study-places',e)}
     return t;
-  };
+  });
 })();

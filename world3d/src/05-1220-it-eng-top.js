@@ -13,7 +13,7 @@
   const grp=(k,x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);k.root.add(g);return g};
   const cyl=(k,r1,r2,h,c,x,y,z,em,op)=>k.M(new THREE.CylinderGeometry(r1,r2,h,16),c,x,y,z,em,op);
   const car=(p,x,y,z,c)=>{const g=new THREE.Group();g.position.set(x,y,z);p.add(g);const b=Bx(g);b(2.2,.55,1.1,c,0,.45,0,{ns:true});b(1.1,.5,.95,c,-.1,.95,0,{ns:true});b(.9,.34,.97,0xbfe4ff,-.1,.95,0,{ns:true});for(const dx of[-.7,.7])for(const dz of[-.55,.55])b(.45,.45,.2,0x1a1a1a,dx,.22,dz,{ns:true});return g};
-  const FW=(k,cx,cy,cz,col,n,R,per,off)=>{const ps=[];for(let i=0;i<n;i++){const a=Math.random()*PI*2,e=Math.acos(2*Math.random()-1);ps.push({m:G(.22,.22,.22,col[i%col.length],cx,cy,cz,k.root),d:[Math.sin(e)*Math.cos(a),Math.sin(e)*Math.sin(a),Math.cos(e)*.3]})}
+  const FW=(k,cx,cy,cz,col,n,R,per,off)=>{const ps=[];for(let i=0;i<n;i++){const a=RND()*PI*2,e=Math.acos(2*RND()-1);ps.push({m:G(.22,.22,.22,col[i%col.length],cx,cy,cz,k.root),d:[Math.sin(e)*Math.cos(a),Math.sin(e)*Math.sin(a),Math.cos(e)*.3]})}
     k.ticks.push((T)=>{const t=(((T+off)%per)+per)%per/per;const u=Math.min(1,t/.7);for(const p of ps){if(t>.85){p.m.visible=false;continue}p.m.visible=true;p.m.position.set(cx+p.d[0]*R*u,cy+p.d[1]*R*u-u*u*2.2,cz+p.d[2]*R*u);const s=1-u*.7;p.m.scale.set(s,s,s)}})};
   const ROBOT=(k,x,z,col,ph,yaw)=>{const g=grp(k,x,0,z);if(yaw)g.rotation.y=yaw;const b=Bx(g);b(1.2,.4,1.2,0x2a2a32,0,.2,0);const j0=new THREE.Group();j0.position.y=.4;g.add(j0);Bx(j0)(.8,.6,.8,col,0,.3,0);const j1=new THREE.Group();j1.position.y=.6;j0.add(j1);Bx(j1)(.4,2,.4,col,0,1,0);const j2=new THREE.Group();j2.position.y=2;j1.add(j2);const b2=Bx(j2);b2(.35,.35,1.8,col,0,0,.8);b2(.5,.2,.5,0x2a2a32,0,0,1.8);
     k.ticks.push((T)=>{j0.rotation.y=Math.sin(T*.8+ph)*1.0;j1.rotation.x=.3+Math.sin(T*1.3+ph)*.4;j2.rotation.x=-.4+Math.sin(T*1.7+ph)*.5});return g};
@@ -195,7 +195,7 @@
     k.npc(0,4.8,0,'wave',true,54,SUIT(0x14142a,0xc83a3a));k.npc(2.4,4.9,0,'cheers',false,46,DRESS(0xe8608a));k.npc(-2.4,4.9,0,'cheers',true,58,SUIT(0x3a3a4a));k.npc(4.6,5,0,'wave',true,40,HELM(0xf4f4f6));k.npc(-4.6,5,0,'wave',false,36,HELM());
     for(let i=0;i<14;i++){const side=i%2?1:-1,x=side*(5.6+Math.floor(i/2)*1.2),z=2+Math.floor(i/2)*1.5-3;k.npc(x,z+4,face(x,z+4,0,2),i%3?'cheers':'wave',i%2===0,24+i*2,i%3===0?HELM([0xf4d83a,0xf4f4f6][i%2]):SUIT(0x2a2a3a,PAL[i%8]))}
     for(let i=0;i<5;i++)for(const s of[-1,1])k.flag(s*(7+i*2.6),-1.5-i*.4,['#fff','#2a4a9a','#c83a3a'][i%3],['#c83a3a','#f4e8a8','#fff'][i%3],6);
-    const bl=[];for(let i=0;i<40;i++){const m=M(new THREE.SphereGeometry(.5,10,8),PAL[i%8],-16+Math.random()*32,Math.random()*30,-2+Math.random()*10);m.userData.sp=.8+Math.random()*1.2;bl.push(m)}
+    const bl=[];for(let i=0;i<40;i++){const m=M(new THREE.SphereGeometry(.5,10,8),PAL[i%8],-16+RND()*32,RND()*30,-2+RND()*10);m.userData.sp=.8+RND()*1.2;bl.push(m)}
     GCONF(k,{x:0,z:3,w:24,d:12,h:14,n:200,pal:[0xffd23f,0xffffff,0xe8403a,0x3a6ae8]});
     k.ticks.push((T)=>{lamp.visible=Math.sin(T*3)>0;rib.visible=(T%10)<7;sc.rotation.z=Math.sin(T*3)*.25;jets.forEach((j,i)=>{const h=1.2+Math.abs(Math.sin(T*2.2+i*1.3))*2.2;j.scale.y=h/2;j.position.y=.6+h/2});bl.forEach((m)=>{m.position.y=(m.position.y+.012*m.userData.sp)%30})});
     GFIN(k);

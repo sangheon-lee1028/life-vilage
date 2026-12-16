@@ -5,7 +5,7 @@
     const {root,cx}=newRoot(),B=Bx(root);
     /* 칠흑의 하늘과 별 */
     const dome=new THREE.Mesh(new THREE.SphereGeometry(190,24,16),new THREE.MeshBasicMaterial({color:0x000002,side:THREE.BackSide,fog:false}));root.add(dome);
-    for(let i=0;i<460;i++){const th=Math.random()*Math.PI*2,ph=Math.acos(Math.random()*1.8-.9),R=160;glow(.8+Math.random()*.9,.8+Math.random()*.9,.5,[0xffffff,0xfff4d8,0xcfe0ff][i%3],Math.sin(ph)*Math.cos(th)*R,Math.cos(ph)*R,Math.sin(ph)*Math.sin(th)*R,root)}
+    for(let i=0;i<460;i++){const th=RND()*Math.PI*2,ph=Math.acos(RND()*1.8-.9),R=160;glow(.8+RND()*.9,.8+RND()*.9,.5,[0xffffff,0xfff4d8,0xcfe0ff][i%3],Math.sin(ph)*Math.cos(th)*R,Math.cos(ph)*R,Math.sin(ph)*Math.sin(th)*R,root)}
     /* 지구: 발아래의 푸른 행성 */
     const earth=meshIn(root,sphOf(26),0x2a6ac8,-8,-30,-34,false);for(const [x,y,z,s,c] of[[-14,-8,-9,9,0x3a9a5a],[6,-10,-9,7,0x3a9a5a],[-4,-4,-6,5,0x4aaa6a]]){const l=meshIn(root,sphOf(s),c,x,y,z-14,false);l.scale.set(1.6,.5,.4)}
     const cloud=new THREE.Mesh(sphOf(26.5),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.18,depthWrite:false}));cloud.position.copy(earth.position);root.add(cloud);

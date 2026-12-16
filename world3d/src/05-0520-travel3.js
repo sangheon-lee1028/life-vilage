@@ -20,7 +20,7 @@
     b(1.15,.12,1.3,0xcc3a3a,.15,2.78,0,{ns:true});b(1.15,.04,1.34,0xf4d03a,.15,2.84,0,{ns:true});for(const s of[1,-1])b(.1,.5,.1,0xf4d03a,.15,2.5,s*.66,{ns:true});
     const legs=[];for(const [lx,lz,ph] of[[.9,.38,0],[.9,-.38,Math.PI],[-.9,.38,Math.PI],[-.9,-.38,0]]){const lg=new THREE.Group();lg.position.set(lx,1.7,lz);g.add(lg);box(.34,.95,.34,col,0,-.45,0,lg);box(.26,.9,.26,dk,0,-1.1,0,lg);box(.34,.12,.46,0x4a3a2a,.04,-1.58,0,lg,{ns:true});legs.push([lg,ph])}
     g.userData.legs=legs;
-    if(rider){const p=buildPerson({male:Math.random()<.5,age:25,skin:NPC_SKIN[1],hair:NPC_HAIR[0],outfit:{top:0xf4f0d8,bottom:0xd8c090,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xaa8a5a,cap:0xf4f0d8}});p.g.scale.setScalar(.78);p.g.position.set(.15,2.4,0);p.g.rotation.y=Math.PI/2;g.add(p.g);g.userData.rider=p}
+    if(rider){const p=buildPerson({male:RND()<.5,age:25,skin:NPC_SKIN[1],hair:NPC_HAIR[0],outfit:{top:0xf4f0d8,bottom:0xd8c090,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xaa8a5a,cap:0xf4f0d8}});p.g.scale.setScalar(.78);p.g.position.set(.15,2.4,0);p.g.rotation.y=Math.PI/2;g.add(p.g);g.userData.rider=p}
     return g}
   const animCamel=(g,T,sp)=>{for(const [lg,ph] of g.userData.legs)lg.rotation.z=Math.sin(T*sp+ph)*.42;g.position.y=Math.abs(Math.sin(T*sp))*.07;if(g.userData.rider)poseTick(g.userData.rider,'sit',T)};
   /* ---------- 캥거루 · 판다 · 코알라 ---------- */

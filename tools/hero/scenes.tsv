@@ -94,7 +94,6 @@ fight_stab			!
 date_gallery2			빛과 색 · 특별전
 date_tower2			
 olympic_arena			PYEONGCHANG 2018 / 동계올림픽
-olympic_home			LIVE · 올림픽 / 쇼트트랙 결승
 macaron_shop			마카롱 / 수제 마카롱 · 커피 · 홍차 / 각 2,8
 tanghulu_shop			탕후루 / 과일 탕후루 · 수제 음료 / 꼬치 4,00
 dubaichoco_shop			두바이 초콜릿 / 두바이 초콜릿 · 핫초코 / 조각 7
@@ -105,10 +104,7 @@ scholarship_hall			체육 특기자 장학금 수여식 | 장 학 금 / 300만�
 model_street			FASHION | ☕ CAFE
 model_studio		미스코리아[3,4]	CONTACT SHEET
 teen_runway			YOUTH FASHION WEEK
-apt_corridor			12 ▲ | 1201호 | 1202호 | 1203호
 apt_carry			12 ▲ | 1201호 | 1202호 | 1203호
-apt_elev			12 ▲ | 1201호 | 1202호 | 1203호
-apt_staff			12 ▲ | 1201호 | 1202호 | 1203호
 study_room			독서실 | 정숙 | 열람실 이용 안내 / · 정숙 유지 / · 음식물 반입
 study_cafe			STUDY CAFE
 cram_school			f(x)=ax²+bx+c / x = (-b±√(b²-4 | ★ 합격 기원 · 끝까지 가자 ★ | 수학 전문 학원 | 이번 달 시간표 / 월 수학 / 영어 / 화 과학 / 
@@ -208,15 +204,11 @@ ill_eye			E / F P / T O Z / L P E D / P  | 결막염
 ill_checkup			MRI 촬영 중
 date_river			
 date_gallery			
-date_tower			
 hunting_bar			헌팅포차
 studygroup		목사[1]	이번 주 스터디 / 1. 개념 정리 발표 / 2. 모의
 jobfair			대기업 | IT·스타트업 | 금융 | 공공기관
 mbti			ENFP | INTJ | ISFJ | ESTP
 driving_school			운전면허 학원 | 연 수 중
-car_drive			
-car_fender			△
-car_garage			정비 · 점검
 sf_range		특수부대[1,2]	사 격 장
 sf_yugyuk			극 기 훈 련
 sf_jump		특수부대[1,2]	
@@ -226,7 +218,6 @@ sf_infiltrate		특수부대[2,3]
 sf_battle		특수부대[3,4]	
 sf_ceremony			무 공 훈 장 수 여 식
 stock_up			▲ +12.4%
-stock_down			▼ -12.7%
 campus_fest			○○대학교 | 중 앙 도 서 관 | 공과대학 | ○○ 대 학 교
 work_atelier		화가·사진작가[1]	전시 안내 / 월~일 10:00~18:00 / 입장 무 | 색상환 / 빨강 주황 노랑 / 초록 파랑 보라 | 작업 일정 / 스케치 / 채색 / 마감
 work_writer			
@@ -253,7 +244,6 @@ work_garage		건축·정비[1,2]
 work_carpentry		건축·정비[1,2]	
 work_interior		디자이너[1]	거실 평면도 A안 / 소파 · TV · 서재
 beauty_clinic			BEAUTY CLINIC | Before / After
-face_lab			
 beauty_salon		미용사[3]	HAIR COLOR
 fight_brawl		지역의 왕[4]	
 cc_rap			HIP·HOP LIVE / 래퍼 단독 공연
@@ -261,7 +251,6 @@ cc_idol			IDOL LIVE ♥ / 우리의 콘서트
 cc_singer			BAND LIVE / 밴드 단독 콘서트
 cc_fest			SUMMER FEST / 야외 음악 페스티벌 | FEST / LIVE
 drink_pocha			포장마차
-dui_night			포차 | 대리 | 딸꾹… 😵
 chef_contest			전국 요리 경연대회 결선
 chef_tv		요리[3]	ON AIR
 photo_wedding			Wedding Day

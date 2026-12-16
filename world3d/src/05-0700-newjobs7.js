@@ -8,7 +8,7 @@
     B(16,.3,12,0x3a3a46,0,.15,-1);B(16.2,.06,12.2,0x5a5a6a,0,.33,-1,{ns:true});
     B(16,1,.14,0x9fc8e8,0,.9,-7,{ns:true}).material.transparent=true;B(.14,1,12,0x9fc8e8,-8,.9,-1,{ns:true});B(.14,1,12,0x9fc8e8,8,.9,-1,{ns:true});
     const wins=[];
-    for(let i=0;i<14;i++){const h=8+((i*7)%16),x=-34+i*5.2,z=-24-((i*5)%10);B(4,h,4,[0x1e2236,0x262a42,0x1a1e30][i%3],x,h/2-2,z);for(let k=0;k<h*.8;k++)if(Math.random()<.55)wins.push(glow(.5,.5,.04,0xffe49a,x-1.4+(k%3)*1.2,1+Math.floor(k/3)*1.4,z+2.04,root))}
+    for(let i=0;i<14;i++){const h=8+((i*7)%16),x=-34+i*5.2,z=-24-((i*5)%10);B(4,h,4,[0x1e2236,0x262a42,0x1a1e30][i%3],x,h/2-2,z);for(let k=0;k<h*.8;k++)if(RND()<.55)wins.push(glow(.5,.5,.04,0xffe49a,x-1.4+(k%3)*1.2,1+Math.floor(k/3)*1.4,z+2.04,root))}
     glow(3,3,.2,0xfff4d0,18,22,-48,root);
     for(let i=0;i<60;i++)glow(.16,.16,.04,0xffffff,rand(-40,40),rand(14,40),-60,root);
     B(3,.1,3,0x2a2a34,0,1,-2.2);B(.2,.7,.2,0x2a2a34,0,.65,-2.2,{ns:true});B(3.1,.04,3.1,0xf4f0e8,0,1.07,-2.2,{ns:true});

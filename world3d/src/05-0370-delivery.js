@@ -18,11 +18,11 @@
   // 주문 폭주 말풍선
   const alert=canvasPlane(2.4,.8,300,100,(g,w,h)=>{g.fillStyle='#ff4a3a';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font="bold 40px 'Malgun Gothic',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText('🔔 주문 폭주!',w/2,h/2)},root,0,3,3);
   // 배달 가방 (주인공 등에)
-  const bag=new THREE.Group();root.add(bag);
+  const bag=new THREE.Group();bag.userData.carried=true;root.add(bag);   // 주인공이 메고 있는 가방: 검사에서 가구로 치지 않음
   const bx=(w,h,d,c,x,y,z)=>box(w,h,d,c,x,y,z,bag,{ns:true});
   bx(.7,.7,.5,0x2ad0c8,0,0,0);bx(.72,.12,.52,0x1aa8a0,0,.34,0);bx(.4,.25,.02,0xffffff,0,0,-.26);
   const path=[[-12,1],[12,1],[12,3.4],[-12,3.4]];
-  const o=regScene('delivery_run',{root,cx,big:true,spots:{stand:{x:-6,y:0,z:1,yaw:Math.PI/2}},cam:{pos:[2,5.4,12],look:[0,1.3,.4]},env:{hemi:.45,sun:.1},bg:0x2a2e44,path});
+  const o=regScene('delivery_run',{root,cx,big:true,spots:{stand:{x:-5.8,y:0,z:1,yaw:Math.PI/2}},cam:{pos:[2,5.4,12],look:[0,1.3,.4]},env:{hemi:.45,sun:.1},bg:0x2a2e44,path});
   const rain=new THREE.PointLight(0x8ab0ff,.5,40);rain.position.set(0,6,2);root.add(rain);
   o.tick=(T,pose,me)=>{
     drops.forEach((m,i)=>{m.position.y-=.45;m.position.x-=.05;if(m.position.y<0){m.position.y=9;m.position.x=rand(-14,14)}});

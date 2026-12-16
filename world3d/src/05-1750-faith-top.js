@@ -65,7 +65,7 @@
     const star=k.M(new THREE.OctahedronGeometry(.55),0xffe27a,tx,7.2,tz,0xffc82a);
     /* 왼쪽 큰 창: 눈 내리는 밤 */
     B(.2,5,6,0x2a2030,-11.9,4,0);B(.1,4.6,5.6,0x1a2a4a,-11.8,4,0,{ns:true});
-    const snow=[];for(let i=0;i<40;i++)snow.push(G(k,.06,.06,.06,0xffffff,-11.7,1.8+Math.random()*4.4,-2.6+Math.random()*5.2));
+    const snow=[];for(let i=0;i<40;i++)snow.push(G(k,.06,.06,.06,0xffffff,-11.7,1.8+RND()*4.4,-2.6+RND()*5.2));
     /* 화환 · 천장에 매달린 금빛 별 · 현수막 */
     for(const x of[-9,-3,3])CYL(k,.9,.9,.24,0x1f6a3a,x,6.6,zb+.2,0x06200e,24).rotation.x=PI/2;
     const hang=[];for(let i=0;i<9;i++){const x=-8+i*2,y=8-((i%3)*.6);B(.02,9-y,.02,0xd8c890,x,y+(9-y)/2,1,{ns:true});hang.push(k.M(new THREE.OctahedronGeometry(.3),0xffd84a,x,y,1,0xc89a2a))}
@@ -204,7 +204,7 @@
     const pts=[];for(let t=0;t<3;t++){B(8-t*1.6,.4,.6,0x5a564e,0,.2+t*.4,-2.8-t*.6);for(let i=0;i<10-t*2;i++)pts.push([-3.6+t*.8+i*.8,.4+t*.4,-2.8-t*.6])}CANDLES(k,pts,.3);
     /* 입구로 드는 빛줄기 + 떠도는 먼지 */
     const beam=GBEAM(k,0,4,6,0xfff0c8,12,1.8);beam.rotation.x=1.15;
-    const motes=[];for(let i=0;i<50;i++)motes.push({m:G(k,.04,.04,.04,0xfff4d8,(Math.random()-.5)*3,1+Math.random()*4,1+Math.random()*5),ph:i});
+    const motes=[];for(let i=0;i<50;i++)motes.push({m:G(k,.04,.04,.04,0xfff4d8,(RND()-.5)*3,1+RND()*4,1+RND()*5),ph:i});
     k.npc(-2.2,1.2,PI,'pray',true,62,GKOUT(0x8a8a7a,0x8a8a7a,{jacket:0xb8742a}));k.npc(2.2,1.2,PI,'pray',false,58,GKOUT(0x8a8a7a,0x8a8a7a,{jacket:0xb8742a}));
     const gl=LAMP(k,0xffc87a,1,16,0,2,-3);LAMP(k,0xfff0d8,.7,20,0,6,6);
     k.ticks.push(T=>{gl.intensity=.8+.25*Math.sin(T*3)+.1*Math.sin(T*7);halo.material.opacity=.45+.15*Math.sin(T*.8);hr.rotation.z=T*.1;

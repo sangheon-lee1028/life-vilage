@@ -55,7 +55,7 @@ const INM=(c,b)=>({top:c||0x9a8a5a,jacket:null,bottom:b||0x8a7a4a,tie:null,skirt
   for(let i=0;i<6;i++)B(.5,.02,16,0x6a6a72,-9+i*1.6,.05,-1,{ns:true});
   // 멀리 운동장: 사람들이 모여 놀고 있다 (작게)
   const o=regScene('prison_alone',{root,cx,spots:{sit:{x:-3,y:0,z:-6.2,yaw:0,h:.5},stand:{x:-3,y:0,z:-5,yaw:0}},cam:{pos:[3.5,6.5,2.5],look:[-3,.9,-6.5]},env:{hemi:.75,sun:.5},bg:0x8a9ab2});
-  for(const [x,z] of[[8,2],[10,.5],[9,3.6],[12,3],[-12,4],[-10,2.6]])addNpc(o,x,z,Math.random()*6,{pose:'idle',age:Math.round(rand(24,50)),male:true,outfit:INM()});
+  for(const [x,z] of[[8,2],[10,.5],[9,3.6],[12,3],[-12,4],[-10,2.6]])addNpc(o,x,z,RND()*6,{pose:'idle',age:Math.round(rand(24,50)),male:true,outfit:INM()});
   addNpc(o,13,-3,Math.PI,{pose:'idle',age:40,male:true,outfit:POLICE_OUT});
   const lamp=B(.5,.5,.5,0x555,0,0,0,{ns:true});lamp.visible=false;
   o.tick=(T)=>{};

@@ -28,7 +28,7 @@
     if(s===1){const t=i/N*PI*2,x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);return [cx+x*.45,cy+y*.45,cz,0xff4a7a]}
     if(s===2){const t=i/N*PI*2,r=(Math.floor(i/(N/10))%2)?3:7.5;const tt=Math.floor(i/(N/10))/10*PI*2,nx=Math.floor(i/(N/10))+1,t2=nx/10*PI*2,f=(i%(N/10))/(N/10),r2=(nx%2)?3:7.5;const x1=Math.sin(tt)*r,y1=Math.cos(tt)*r,x2=Math.sin(t2)*r2,y2=Math.cos(t2)*r2;return [cx+x1+(x2-x1)*f,cy+y1+(y2-y1)*f,cz,0xffe27a]}
     const a=i/N*PI*2*7,b=Math.acos(1-2*(i+.5)/N);return [cx+Math.sin(b)*Math.cos(a)*7,cy+Math.cos(b)*7,cz+Math.sin(b)*Math.sin(a)*7,(i%3)?0x3a8ae8:0x3aa86a]};
-  const fw=[];for(let b=0;b<6;b++){const t=b/6*PI*2,cx=Math.cos(t)*24,cz=Math.sin(t)*14-6,cy=18+(b%2)*3;for(let i=0;i<20;i++){const a=Math.random()*PI*2,e=Math.acos(2*Math.random()-1);fw.push([G(.3,.3,.3,PAL[(i+b)%8],cx,cy,cz,k.root),cx,cy,cz,[Math.sin(e)*Math.cos(a),Math.sin(e)*Math.sin(a),Math.cos(e)],b])}}
+  const fw=[];for(let b=0;b<6;b++){const t=b/6*PI*2,cx=Math.cos(t)*24,cz=Math.sin(t)*14-6,cy=18+(b%2)*3;for(let i=0;i<20;i++){const a=RND()*PI*2,e=Math.acos(2*RND()-1);fw.push([G(.3,.3,.3,PAL[(i+b)%8],cx,cy,cz,k.root),cx,cy,cz,[Math.sin(e)*Math.cos(a),Math.sin(e)*Math.sin(a),Math.cos(e)],b])}}
   const bm=[];for(let i=0;i<12;i++){const t=i/12*PI*2;bm.push(GBEAM(k,Math.cos(t)*26,26,Math.sin(t)*17-2,[0xffffff,0x6ad8ff,0xffe27a][i%3],30,2.4))}
   k.ticks.push((T)=>{
     const ph=T/7,s=Math.floor(ph)%4,u=Math.min(1,(ph%1)/.3),ns=(s+3)%4;dr.forEach((d,i)=>{const a=shape(ns,i),b=shape(s,i);d.position.set(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u);d.material.color.setHex(u>.5?b[3]:a[3])});

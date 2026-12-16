@@ -50,13 +50,11 @@ function villageFx(kind){
 /* 버튼 글씨를 짧게: 한 줄에 다 들어가도록 (선택창 안의 글씨는 그대로) */
 const SHORT_LABEL={'만남·고백':'만남','인생 결정':'결정','파혼·이혼':'이혼','가족 계획':'가족','직장 결정':'직장','사업 결정':'사업','휴학·전과':'휴학','상담·치료':'치료','새 사람 되기':'새출발','면허·차·집':'차·집','성직 루트':'성직','아이와 놀기':'아이와','친구와 놀기':'친구','종교 활동':'종교','교단 운영':'교단'};
 (function(){
-  const _rq=hookIn('renderQuick');
-  _rq.wrap=function(){
-    _rq.apply(this,arguments);
+  hookPost('renderQuick','village-mode',function(){
     document.querySelectorAll('#quick button').forEach(b=>{
       for(const k in SHORT_LABEL){if(b.textContent.includes(k)){b.textContent=b.textContent.replace(k,SHORT_LABEL[k]);break}}
     });
-  };
+  });
 })();
 
 /* 한 달이 지나가는 동안 다음 달 버튼을 잠깐 막고 진행 막대를 보여 준다 */

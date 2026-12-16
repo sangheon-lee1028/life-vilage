@@ -37,7 +37,6 @@
     if(T.things==='cooler'){B(.5,1.0,.5,0xe8e8ec,maxX-1.6,.5,minZ+.6);M(cyl(.18,.38,14),0x9fd8ff,maxX-1.6,1.2,minZ+.6,0x3a6a8a,.7)}
     if(T.things==='sanitizer'){B(.22,.34,.14,0xffffff,minX+.12,1.3,-1.0,{ns:true});B(.16,.08,.1,0x3a8ae8,minX+.12,1.5,-1.0,{ns:true});B(.4,.5,.4,0x6a7a8a,minX+.5,.25,.6,{ns:true})}
     /* 천장 조명 */
-    for(const fx of[-.28,.28])for(const fz of[-.2,.2])glow(2.0,.08,.45,0xfafcff,cxm+W*fx*1.2,H-.12,(minZ+maxZ)/2+(maxZ-minZ)*fz,root);
   });
 
   /* 일터 약 40곳 */

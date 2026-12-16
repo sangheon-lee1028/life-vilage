@@ -40,7 +40,7 @@
     for(let k=0;k<6;k++)M(cyl(.06,.1,8),[0xe83a3a,0xffd23f,0x3ad86a,0x3a8ae8,0xff8a3a,0xb82aff][k],-6.8+k*.45,1.14,-5.1);
     B(.9,1.7,.8,0xe8eef4,-3.0,.85,-5.4);glow(.7,1.4,.04,0x9ad8ff,-3.0,.9,-4.98,root);for(let r=0;r<4;r++)for(let c=0;c<3;c++)M(cyl(.07,.2,8),[0xe83a3a,0x3a8ae8,0xffd23f][c],-3.25+c*.25,.4+r*.35,-4.95);
     for(let i=0;i<3;i++)poster(-7.9,2.4+((i*3)%2)*.1,-3.6+i*2.4,1.4,1.9,(c,w,h)=>{const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,['#ff2a6a','#2a8aff','#ffd23f'][i]);g.addColorStop(1,'#14141f');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font="bold 34px sans-serif";c.textAlign='center';c.fillText(['FPS','MOBA','RPG'][i],w/2,60);c.fillStyle='#ffffff55';c.beginPath();c.arc(w/2,h*.6,40,0,PI*2);c.fill()},PI/2);
-    sign(0,4.6,-5.85,4.4,.8,'GAME ZONE · 1시간 1,000원','#14141f','#4fd8ff');
+    sign(0,4.3,-5.82,4.4,.8,'1시간 1,000원','#14141f','#4fd8ff');
     clock(-7.85,3.4,3.4,PI/2);
     plant(-7.3,-5.2,1.1);B(.5,.5,.5,0x2a2a32,-7.2,.25,5.0);glow(.3,.04,.3,0xff2aa8,-7.2,.53,5.0,root);
     for(let k=0;k<4;k++)beam(-6+k*4,.05,5.4,0x4fd8ff,0,0,0).visible=false;
@@ -67,8 +67,8 @@
     sign(-5.4,3.4,-1.0,2.6,.7,'KARAOKE','#14081c','#ff6ad8',PI/2);
     for(const dx of[-2.4,2.4]){B(.7,1.6,.6,0x14141a,dx,.8,-4.2);M(cyl(.22,.05,16),0x2a2a30,dx,1.1,-3.88).rotation.x=PI/2;M(cyl(.12,.05,12),0x2a2a30,dx,.5,-3.88).rotation.x=PI/2}
     for(const [x,c] of[[-3,0xff4fd8],[3,0x4fd8ff],[0,0xffd23f]])beam(x,2.0,-1.0,c,3.6,0,0);
-    B(1.4,.1,.8,0x3a2a4a,0,.55,1.1);for(const dx of[-.5,.5])B(.06,.5,.06,0x2a1a3a,dx,.28,1.1,{ns:true});
-    B(.4,.06,.3,0x3a8ae8,-.2,.62,1.0,{ns:true});M(cyl(.07,.12,10),0xf4ecdc,.3,.66,1.15);M(cyl(.07,.12,10),0xffd23f,.45,.66,.95);
+    B(1.4,.1,.8,0x3a2a4a,-2.4,.55,1.2);for(const dx of[-.5,.5])B(.06,.5,.06,0x2a1a3a,-2.4+dx,.28,1.2,{ns:true});
+    B(.4,.06,.3,0x3a8ae8,-2.6,.62,1.1,{ns:true});M(cyl(.07,.12,10),0xf4ecdc,-2.1,.66,1.25);M(cyl(.07,.12,10),0xffd23f,-1.95,.66,1.05);
     M(cyl(.18,.03,18),0xe8c070,-3.6,.9,3.4);M(cyl(.18,.03,18),0xe8c070,-3.3,.9,3.3);
     for(let k=0;k<6;k++)B(.1,.1,.1,[0xff4fd8,0x4fd8ff,0xffd23f,0x7aff9a,0xff8a3a,0x8a5aff][k],-4+k*1.5,.06,2.6+(k%2)*.8,{ns:true});
     B(.06,1.8,2.2,0x2a1a3a,-5.4,1.6,2.4);canvasPlane(2.0,1.6,300,240,(c,w,h)=>{c.fillStyle='#1a0e24';c.fillRect(0,0,w,h);c.fillStyle='#ffd23f';c.font="bold 24px 'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('인기곡 TOP 5',w/2,36);c.fillStyle='#fff';c.font="19px 'Malgun Gothic',sans-serif";['1. 벚꽃 엔딩','2. 밤편지','3. 사건의 지평선','4. Hype Boy','5. 첫눈처럼 너에게'].forEach((t,i)=>c.fillText(t,w/2,76+i*34))},root,-5.34,1.6,2.4,PI/2);

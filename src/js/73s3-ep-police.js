@@ -38,13 +38,11 @@
   chain('case_pol_teen','epPol','rt_ep_pol1','그런데 이 일은 여기서 끝나지 않았다.');
   /* 청소년 절도 신고는 이제 에피소드의 시작으로만 온다 */
   CASEPOOL['경찰관']=CASEPOOL['경찰관'].filter(c=>c.id!=='case_pol_teen');
-  const _rs=hookIn('routeStep');
-  _rs.wrap=function(a,L){
-    _rs.apply(this,arguments);
+  hookPost('routeStep','ep-police',function(a,L){
     try{
       if(S.over||S.dead||S.pending||S.stage!=='job'||!S.job||S.job.title!=='경찰관'||S.epPol||(rtOf(S.job.title).m||0)<2)return;
       S.pending='case_pol_teen';L('📞 편의점에서 신고가 들어왔다.','big');
     }catch(e){console.warn('episode',e)}
-  };
+  });
   DEX.push({id:'ep_pol',cat:'특별한 순간',ico:'🎒',name:'열다섯의 가방',rar:4,hint:'경찰관이 되어 아이들을 부리던 일당을 끝까지 붙잡기',desc:'소년이 놓고 간 캔커피를 한참 바라보았다.',test:()=>!!S.epPolWin});
 })();

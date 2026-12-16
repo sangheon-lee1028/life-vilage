@@ -215,7 +215,7 @@
       /* 아무도 가질 수 없는 직업 이름에 적은 설정 (이름이 바뀌었거나 빠진 직업의 남은 설정) */
       const R=new Set(SEEN_TITLES);(window.COMMON_PATHS||[]).forEach(p=>p.title&&R.add(p.title));
       if(P)for(const v of Object.values(P))(Array.isArray(v)?v:[]).forEach(p=>p&&p.title&&R.add(p.title));
-      Object.keys(ROUTES).forEach(k=>R.add(k));Object.keys(g('FA_TITLE')||{}).forEach(k=>R.add(k));(g('POLRANK')||[]).forEach(k=>R.add(k));
+      Object.keys(ROUTES).forEach(k=>R.add(k));Object.keys(g('FA_TITLE')||{}).forEach(k=>R.add(k));
       for(const n of ['CREW_PATH','GUIDE_PATH']){const p=g(n);if(p&&p.title)R.add(p.title)}   // 따로 정의된 진로(항공 승무원 등)
       ['교주','목사','스님','지역의 왕','일용직 노동자','아티스트'].forEach(k=>R.add(k));
       const deadBy={};

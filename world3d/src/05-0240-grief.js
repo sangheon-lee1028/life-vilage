@@ -33,7 +33,7 @@ const MOURN_NPC=(m)=>m?MOURN_M:MOURN_F;
   for(let i=0;i<14;i++)B(.06,1.1,.06,0xffd23f,-12+i*1.5,.55,-5.6,{ns:true});B(21,.14,.06,0xffd23f,-1.5,1.1,-5.6,{ns:true});B(21,.14,.06,0x15151c,-1.5,.8,-5.6,{ns:true});   // 통제선
   const sky=new THREE.PointLight(0xff2a2a,0,40);sky.position.set(2,3,-2);root.add(sky);const sky2=new THREE.PointLight(0x2a6aff,0,40);sky2.position.set(2,3,-2);root.add(sky2);
   const o=regScene('accident',{root,cx,spots:{stand:{x:-4,y:0,z:5,yaw:Math.PI}},cam:{pos:[11,6.6,12],look:[-1,1.2,0]},env:{hemi:.28,sun:.08},bg:0x0a0e1c});
-  for(const [x,z,ya] of[[-6,-3.6,0],[-2.6,-4.2,.3],[-12,-3.8,0]])addNpc(o,x,z,ya,{pose:'idle',age:Math.round(rand(22,50)),male:Math.random()<.5});
+  for(const [x,z,ya] of[[-6,-3.6,0],[-2.6,-4.2,.3],[-12,-3.8,0]])addNpc(o,x,z,ya,{pose:'idle',age:Math.round(rand(22,50)),male:RND()<.5});
   addNpc(o,-7.6,.6,.8,{pose:'idle',age:38,outfit:POLICE_OUT});addNpc(o,5.8,1.4,2.6,{pose:'idle',age:30,male:false,outfit:{top:0xf6f6f6,jacket:0xf0a030,bottom:0x3a3f52,tie:null,skirt:false,ribbon:null,shoe:0x222}});
   o.tick=(T)=>{const f=Math.floor(T*4)%2;amb.userData.flash(T);pol.userData.flash(T);sky.intensity=f?1.6:0;sky2.intensity=f?0:1.6};
 })();
@@ -42,7 +42,7 @@ const MOURN_NPC=(m)=>m?MOURN_M:MOURN_F;
   const {root,cx}=newRoot(),B=Bx(root);
   ground(root,56,42,0xb8b8b0,0,'stone');
   B(14,3.6,.3,0x6a6a72,0,1.8,-8);const cols=['#fff6a0','#ffd0e0','#cfe8ff','#d8ffd8'];
-  canvasPlane(13.4,3.2,1340,320,(c,w,h)=>{c.fillStyle='#3a3a44';c.fillRect(0,0,w,h);for(let i=0;i<110;i++){c.fillStyle=cols[i%4];c.save();c.translate(14+(i%22)*60,12+Math.floor(i/22)*58);c.rotate((Math.random()-.5)*.14);c.fillRect(0,0,46,46);c.fillStyle='#555';c.font='10px sans-serif';c.fillText('…',8,26);c.restore()}},root,0,1.9,-7.82);
+  canvasPlane(13.4,3.2,1340,320,(c,w,h)=>{c.fillStyle='#3a3a44';c.fillRect(0,0,w,h);for(let i=0;i<110;i++){c.fillStyle=cols[i%4];c.save();c.translate(14+(i%22)*60,12+Math.floor(i/22)*58);c.rotate((RND()-.5)*.14);c.fillRect(0,0,46,46);c.fillStyle='#555';c.font='10px sans-serif';c.fillText('…',8,26);c.restore()}},root,0,1.9,-7.82);
   // 분향소 천막 + 국화 헌화대
   B(10,.2,5,0xf4f4f0,0,3.8,-2.4);for(const [x,z] of[[-4.8,-4.8],[4.8,-4.8],[-4.8,0],[4.8,0]])B(.2,3.8,.2,0xcfcfd4,x,1.9,z,{ns:true});
   B(6,.7,1.6,0x2a2a32,0,.35,-3);for(let i=0;i<22;i++)meshIn(root,sphOf(.26),i%3?0xfdfdf8:0xf0e8a0,-2.7+(i%11)*.54,.95+Math.floor(i/11)*.3,-3.2+Math.floor(i/11)*.4,false);

@@ -45,6 +45,7 @@
     const trail=[];for(let i=0;i<22;i++)trail.push(G(.5,.5,.5,0xffffff,0,0,0,root));
     B(0,0,0,0,0,0,0);
     canvasPlane(7,.8,700,80,(c,w,h)=>{c.fillStyle='rgba(10,20,50,.78)';c.fillRect(0,0,w,h);c.fillStyle='#8fe8ff';c.font="bold 36px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('편대 비행 훈련 · 고도 12,000ft',w/2,h/2+2)},root,-5.2,8,-6);
+    box(.8,.12,.9,0x2a2f3a,0,3.14,-1.2,root);box(.8,.7,.12,0x2a2f3a,0,3.55,-0.7,root);   // 조종석(앉는 면 3.2)
     const o=regScene('jet_flight_training',{root,cx,spots:{stand:{x:0,y:3,z:-.5,yaw:PI},sit:{x:0,y:0,h:3.2,z:-1.2,yaw:PI}},cam:{pos:[3.2,5.6,13.5],look:[-2,3.5,-7]},env:{hemi:1.15,sun:1.2},bg:0x4a9ae8});
     ticks.push((T)=>{env.rotation.z=Math.sin(T*.35)*.14;cl.forEach(m=>{m.position.z+=.6;if(m.position.z>9)m.position.z=-95});fl0.scale.setScalar(.8+Math.abs(Math.sin(T*22))*.5);wm.forEach(w=>{w.g.position.y=w.y+Math.sin(T*1.1+w.i*2)*.25;w.g.rotation.z=Math.sin(T*.9+w.i)*.06;w.f.scale.setScalar(.8+Math.abs(Math.sin(T*20+w.i))*.5)});trail.forEach((t,i)=>{const u=(T*.9+i/22)%1,src=i%2?lead.position:wm[i%3].g.position,s=1-u;t.position.set(src.x,src.y,src.z+5+u*10);t.scale.setScalar(.4+u*.6);t.visible=true})});
     o.tick=(T)=>ticks.forEach(f=>f(T));

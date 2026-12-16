@@ -16,10 +16,10 @@
   const MAN=(k,top,bottom,o)=>{o=o||{};const g=new THREE.Group();k.root.add(g);bx(g,.5,.62,.3,top,0,1.05,0);bx(g,.36,.36,.34,o.skin||0xeab88f,0,1.55,0);bx(g,.4,.14,.36,o.hair||0x2b1d14,0,1.76,-.01);
     const pv=(x,y,w,h,c)=>{const p=new THREE.Group();p.position.set(x,y,0);g.add(p);bx(p,w,h,.2,c,0,-h/2,0);return p};
     const r={g,aL:pv(-.34,1.32,.15,.6,top),aR:pv(.34,1.32,.15,.6,top),lL:pv(-.13,.74,.2,.74,bottom),lR:pv(.13,.74,.2,.74,bottom)};if(o.scale)g.scale.setScalar(o.scale);return r};
-  const FW=(k,x,y,z,col,per,ph,R)=>{const N=50,pos=new Float32Array(N*3),dir=[];for(let i=0;i<N;i++){const a=Math.random()*PI*2,b=Math.acos(2*Math.random()-1);dir.push([Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)])}
+  const FW=(k,x,y,z,col,per,ph,R)=>{const N=50,pos=new Float32Array(N*3),dir=[];for(let i=0;i<N;i++){const a=RND()*PI*2,b=Math.acos(2*RND()-1);dir.push([Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)])}
     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));const mat=new THREE.PointsMaterial({color:col,size:1.1,transparent:true,opacity:1,depthWrite:false});const p=new THREE.Points(geo,mat);p.frustumCulled=false;k.root.add(p);
     k.ticks.push(T=>{const q=((T+ph)%per)/per;if(q>.8){p.visible=false;return}p.visible=true;const e=Math.min(1,q/.5);for(let i=0;i<N;i++){pos[i*3]=x+dir[i][0]*e*(R||7);pos[i*3+1]=y+dir[i][1]*e*(R||7)-q*q*5;pos[i*3+2]=z+dir[i][2]*e*(R||7)}geo.attributes.position.needsUpdate=true;mat.opacity=Math.max(0,1-q*1.25)})};
-  const RAIN=(k,cx,cz,w,d,h,n,slant)=>{const pos=new Float32Array(n*6),b=[];for(let i=0;i<n;i++)b.push([cx+(Math.random()-.5)*w,Math.random()*h,cz+(Math.random()-.5)*d,3+Math.random()*3]);
+  const RAIN=(k,cx,cz,w,d,h,n,slant)=>{const pos=new Float32Array(n*6),b=[];for(let i=0;i<n;i++)b.push([cx+(RND()-.5)*w,RND()*h,cz+(RND()-.5)*d,3+RND()*3]);
     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));const l=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color:0xcfe0f4,transparent:true,opacity:.5}));l.frustumCulled=false;k.root.add(l);
     k.ticks.push(T=>{for(let i=0;i<n;i++){const q=b[i],y=((q[1]-T*q[3]*4)%h+h)%h;pos[i*6]=q[0]+(slant||0)*y*.1;pos[i*6+1]=y;pos[i*6+2]=q[2];pos[i*6+3]=q[0]+(slant||0)*y*.1-(.08+(slant||0)*.12);pos[i*6+4]=y+.7;pos[i*6+5]=q[2]}geo.attributes.position.needsUpdate=true})};
   const TXT=(k,text,x,y,z,w,h,fg,bg,ry,fs)=>k.sign(text,x,y,z,w,h,fg,bg,fs,ry);

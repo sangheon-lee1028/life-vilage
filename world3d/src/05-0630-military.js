@@ -23,7 +23,7 @@
     B(7,.3,150,0x6a6a72,-18.5,.15,-30);B(7,.3,150,0x6a6a72,18.5,.15,-30);
     /* 양옆 건물과 가로등 */
     const winG=[];
-    for(const sx of[-1,1])for(let i=0;i<9;i++){const h=9+((i*7)%11),z=18-i*10.5,x=sx*(26+((i*3)%4));B(10,h,9,[0x2a2e40,0x30344a,0x262a3a,0x34384e][i%4],x,h/2,z);for(let k=0;k<h*.9;k++)if(Math.random()<.55)winG.push(glow(.9,.7,.05,0xffe49a,x-sx*5.04,1.6+k*1.05,z+((k*7)%7)-3,root))}
+    for(const sx of[-1,1])for(let i=0;i<9;i++){const h=9+((i*7)%11),z=18-i*10.5,x=sx*(26+((i*3)%4));B(10,h,9,[0x2a2e40,0x30344a,0x262a3a,0x34384e][i%4],x,h/2,z);for(let k=0;k<h*.9;k++)if(RND()<.55)winG.push(glow(.9,.7,.05,0xffe49a,x-sx*5.04,1.6+k*1.05,z+((k*7)%7)-3,root))}
     for(const sx of[-1,1])for(let i=0;i<12;i++){const z=22-i*9;B(.2,6.4,.2,0x4a4e58,sx*15.5,3.2,z,{ns:true});B(1.6,.18,.18,0x4a4e58,sx*14.8,6.4,z,{ns:true});glow(.5,.16,.3,0xfff0c0,sx*14,6.3,z,root)}
     for(const sx of[-1,1])for(let i=0;i<8;i++)treeIn(root,sx*17,16-i*13,1.1);
     /* 대로 끝의 청사 */
@@ -45,12 +45,14 @@
     /* 탐조등 빔과 헬기 */
     const beams=[];for(const x of[-16,16]){const m=new THREE.Mesh(new THREE.ConeGeometry(3.4,34,16,1,true),new THREE.MeshBasicMaterial({color:0xfff4c0,transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false}));m.position.set(x,15,-10);root.add(m);beams.push(m);glow(.6,.6,.6,0xfff4c0,x,.6,-10,root)}
     const heli=[];[[-8,22,-40],[9,24,-30]].forEach(([x,y,z])=>{const g=new THREE.Group();g.position.set(x,y,z);root.add(g);box(3.4,1.4,1.6,0x3a4a2a,0,0,0,g);box(3.2,.3,.3,0x3a4a2a,-3,.3,0,g,{ns:true});box(.1,1,.1,0x555,0,1,0,g,{ns:true});const rot=box(7.5,.06,.4,0x222,0,1.5,0,g,{ns:true});glow(.5,.3,.5,0xff3a3a,0,-.8,0,g);heli.push({g,rot,x,y,z})});
-    const o=regScene('coup_night',{root,cx,spots:{stand:{x:0,y:0,z:19,yaw:Math.PI},sit:{x:0,y:0,z:19,yaw:Math.PI}},cam:{pos:[0,10,36],look:[0,3.2,-18]},env:{hemi:.45,sun:.06},bg:0x060814});
+    const o=regScene('coup_night',{root,cx,spots:{stand:{x:0,y:0,z:27,yaw:Math.PI},sit:{x:0,y:0,z:27,yaw:Math.PI}},cam:{pos:[0,10,36],look:[0,3.2,-18]},env:{hemi:.45,sun:.06},bg:0x060814});
     const L1=new THREE.PointLight(0xfff4c0,1,80);L1.position.set(0,12,-20);root.add(L1);const L2=new THREE.PointLight(0xffb040,0,60);L2.position.set(0,3,-36);root.add(L2);
     /* 보병: 열다섯 줄에 가까운 대형 (가로 9명 × 세로 5줄 = 45명) — 소총을 앞으로 겨눈 자세 */
     const sold=[];
     for(let r=0;r<5;r++)for(let c=0;c<9;c++){
       const x=-13+c*3.25+(r%2?1.5:0)*(c<8?1:0),z=11+r*3.4;
+      if(r===2&&c===4)continue;   // 주인공이 서는 자리(x=0, z=17.8)
+      if(r%2?(c===2||c===5):(c===2||c===6))continue;   // 가로등·보루가 서 있는 자리(양쪽 x≈±5~6.5)는 비워 대열이 지나가며 끼지 않게
       addNpc(o,x,z,Math.PI,{pose:'aim',age:21+((c*5+r*3)%8),male:true,outfit:{top:0x3a4a2a,bottom:0x3a4a2a,jacket:0x3a4a2a,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:0x3a4a2a}});
       sold.push({p:o.npcs[o.npcs.length-1].p,x,z})}
     /* 구경하는 시민들(인도, 멀리서) */
@@ -72,7 +74,7 @@
   })();
   /* 🏛️ 국방부 장관 집무실 */
   (function(){
-    const {root,B,o}=homeScene('defense_office',16,10,4.6,0x6a5a4a,0xd8ccb8,0x4a3a2a,'wood',null,{sit:{x:0,y:0,z:-2.2,yaw:0},stand:{x:0,y:0,z:-2.2,yaw:0}},{pos:[5.6,3.8,7],look:[0,1.4,-1.6]},{hemi:.85,sun:.3},0xe8dcc8);
+    const {root,B,o}=homeScene('defense_office',16,10,4.6,0x6a5a4a,0xd8ccb8,0x4a3a2a,'wood',null,{sit:{x:0,y:0,z:-2.2,yaw:0},stand:{x:.45,y:0,z:-2.0,yaw:0}},{pos:[5.6,3.8,7],look:[0,1.4,-1.6]},{hemi:.85,sun:.3},0xe8dcc8);
     B(3.6,.14,1.6,0x4a2e1a,0,1.0,-3);B(3.8,.9,1.7,0x3a2414,0,.45,-3);B(.5,.3,.4,0x15151a,-.8,1.25,-3.1,{ns:true});B(.8,.04,.6,0xf4f0e0,.6,1.1,-3,{ns:true});B(.04,.3,.04,0x888,1.2,1.22,-3.2,{ns:true});
     for(const [x,c] of[[-2.4,0xcc3a3a],[2.4,0x2a4a8a]]){B(.06,3.4,.06,0x9a8a5a,x,1.7,-4.5,{ns:true});B(1.4,.9,.05,c,x+.7*(x<0?1:-1),3.2,-4.5,{ns:true})}   // 국기와 부대기
     canvasPlane(3.2,1.6,320,160,(c,w,h)=>{c.fillStyle='#1c3a2a';c.fillRect(0,0,w,h);c.strokeStyle='#4a8a5a';c.lineWidth=2;c.strokeRect(10,10,w-20,h-20);c.fillStyle='#ffd23f';c.font="bold 26px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('국방부 장관',w/2,h*.4);c.fillStyle='#fff';c.font="18px 'Malgun Gothic',sans-serif";c.fillText('MINISTER OF DEFENSE',w/2,h*.68)},root,0,3.2,-4.84);

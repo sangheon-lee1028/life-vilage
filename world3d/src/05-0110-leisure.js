@@ -26,7 +26,7 @@ const CASUAL=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:
   const disco=meshIn(root,sphOf(.5),0xe8e8f4,0,3.9,.5,false);disco.material=new THREE.MeshBasicMaterial({color:0xe8e8f4});
   for(const [c,x,z] of[[0xff4fd8,-3,-2],[0x4fd8ff,3,-2],[0xffd23f,0,1]]){const l=new THREE.PointLight(c,.9,16);l.position.set(x,3.6,z);root.add(l)}
   const o=regScene('karaoke',{root,cx,spots:{stand:{x:.2,y:0,z:1.1,yaw:0},sit:{x:-1.5,y:0,z:2.5,yaw:Math.PI}},cam:{pos:[9,6.4,8],look:[0,1.4,0]},env:{hemi:.32,sun:.1},bg:0x12091c});
-  addNpc(o,2,1.4,-.5,{pose:'idle',male:false,outfit:CASUAL(0xf0a8c0,0x4a4a56)});addNpc(o,1.4,2.5,Math.PI+.4,{pose:'sit'});
+  addNpc(o,2,1.4,-.5,{pose:'idle',male:false,outfit:CASUAL(0xf0a8c0,0x4a4a56)});addNpc(o,1.4,2.5,Math.PI+.4,{pose:'sit',y:0});
   o.tick=(T)=>{disco.rotation.y=T*.8};
 })();
 /* ---- 한강: 잔디 소풍 · 노을 · 다리 ---- */
@@ -101,7 +101,7 @@ const CASUAL=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:
   const me=seats.find(s=>s.r===2&&s.c===-1);
   const o=regScene('cinema',{root,cx,spots:{sit:{x:me.x,y:0,z:me.z,yaw:Math.PI,h:.55+me.y},stand:{x:0,y:0,z:D/2-1.5,yaw:Math.PI}},cam:{pos:[1.2,7.8,9.2],look:[-2.4,1,3.2]},env:{hemi:.3,sun:.1},bg:0x120a0e});
   const l=new THREE.PointLight(0x8ab8ff,.9,24);l.position.set(0,4.4,-3);root.add(l);
-  o.couple={side:1.6,back:0};for(const s of seats){if(s===me||(s.r===2&&s.c===-2))continue;if(Math.random()<.45)addNpc(o,s.x,s.z,Math.PI,{pose:'sit',y:s.y-.15,age:Math.round(rand(16,40))})}
+  o.couple={side:1.6,back:0};for(const s of seats){if(s===me||(s.r===2&&s.c===-2))continue;if(RND()<.45)addNpc(o,s.x,s.z,Math.PI,{pose:'sit',y:s.y-.15,age:Math.round(rand(16,40))})}
 })();
 /* ---- 레스토랑: 기념일 · 데이트 ---- */
 (function(){
@@ -136,7 +136,7 @@ const CASUAL=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:
   B(2.4,.7,.9,0x3a2a4a,-5.2,.35,3);B(.9,.7,2.4,0x3a2a4a,5.6,.35,1);for(const [x,z] of[[4.8,3.6],[-4.6,-1]]){B(.6,.12,.6,0x5a4a6a,x,1,z);B(.1,.95,.1,0x888,x,.5,z,{ns:true})}
   const o=regScene('club',{root,cx,spots:{stand:{x:0,y:0,z:1.6,yaw:Math.PI},dance:{x:0,y:0,z:1.6,yaw:Math.PI}},cam:{pos:[11,7.4,9],look:[0,1.4,-.2]},env:{hemi:.28,sun:.08},bg:0x0c0814});
   for(const [x,z,m] of[[-2,0,false],[2.2,.4,true],[-1.2,3.2,true],[3.2,2.6,false],[-3.4,1.6,false]])addNpc(o,x,z,Math.PI+(x*.1),{pose:'dance',male:m,age:Math.round(rand(20,28)),outfit:CASUAL(pick1([0x222222,0xcc2f6a,0x2a5fa8,0xe0b04a]),0x15151c)});
-  addNpc(o,0,-D/2+1.5,0,{pose:'dance',y:.8,age:26});
+  addNpc(o,0,-D/2+.85,0,{pose:'dance',y:.8,age:26});
   o.tick=(T)=>{lights.forEach((l,i)=>{l.intensity=.7+Math.abs(Math.sin(T*3+i))*1.2})};
 })();
 /* ---- 포장마차·헌팅포차 ---- */
@@ -149,5 +149,5 @@ const CASUAL=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:
     for(let k=0;k<6;k++)glow(.3,.3,.3,[0xffd23f,0xff4a4a,0xffffff][k%3],x-2.5+k,3.2,.6,root)}
   for(const x of[-14,14])lampIn(root,x,7);
   const o=regScene('pocha',{root,cx,big:true,spots:{sit:{x:-9.4,y:0,z:-1.1,yaw:Math.PI,h:.54},stand:{x:-4,y:0,z:3.4,yaw:Math.PI}},cam:{pos:[2,10,10],look:[-5,.8,-1]},env:{hemi:.4,sun:.18},bg:0x141a33});
-  for(const [x,z,m] of[[-6.6,-3,true],[-1.4,-1.3,false],[6.6,-2.4,true],[1.4,-1.3,true],[9.4,-1,false]])addNpc(o,x,z,Math.PI,{pose:'sit',male:m,age:Math.round(rand(21,30))});
+  for(const [x,z,m] of[[-6.6,-2.1,true],[-1.4,-.4,false],[6.6,-2.1,true],[1.4,-.4,true],[9.4,-.4,false]])addNpc(o,x,z,Math.PI,{pose:'sit',male:m,age:Math.round(rand(21,30))});
 })();

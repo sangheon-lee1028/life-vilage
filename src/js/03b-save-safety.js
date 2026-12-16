@@ -35,7 +35,7 @@ async function saveRepair(){
   for(const k of ['hist','log'])if(!Array.isArray(S[k])){S[k]=[];fix.push(`${k} 목록을 새로 만들었어요`)}
   for(const k of ['money','health','mental','happy','social','spec','grade'])if(k in S&&!(typeof S[k]==='number'&&isFinite(S[k]))){S[k]=k==='money'?0:50;fix.push(`${k} 값이 이상해 기본값으로 바꿨어요`)}
   if(S.job&&typeof S.job!=='object'){S.job=null;fix.push('직업 정보가 이상해 비웠어요')}
-  /* 직업 이름이 없는 건 정상이다(계약직·프리랜서는 title:null) — 건드리지 않는다 */
+  /* 직업 이름이 없는 건 정상이다(title:null) — 건드리지 않는다 */
   window.__saveFix=(window.__saveFix||[]).concat(fix);
   if(fix.length){console.info('[save] 불러온 판을 고쳤어요',fix);
     try{addLog('🔧 게임이 바뀌어 저장된 판의 일부를 맞춰 고쳤어요: '+fix.slice(0,3).join(' · ')+(fix.length>3?` 외 ${fix.length-3}개`:''),'')}catch(e){}

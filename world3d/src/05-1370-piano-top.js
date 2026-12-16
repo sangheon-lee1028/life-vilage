@@ -53,7 +53,7 @@
     const orch=[];for(let r=0;r<3;r++)for(let c=0;c<12;c++){const a=PI*(.15+.7*c/11),rad=5+r*1.4;orch.push({x:Math.cos(a+PI)*rad*-1,y:1,z:-6-Math.sin(a)*rad*.5+1,yaw:0,top:0x14141a,bottom:0x14141a})}PEOPLE(k,orch,{anim:'still'});
     const lawn=[];for(let r=0;r<8;r++)for(let c=0;c<22;c++)lawn.push({x:-21+c*2+(r%2),z:3+r*1.6,yaw:PI,top:PAL[(c*3+r*5)%8],bottom:[0x2a2a38,0x3a4256,0xf4f4f6][(c+r)%3],ph:c*.4+r});PEOPLE(k,lawn,{anim:'cheer'});
     for(let i=0;i<12;i++)B(2,.04,1.6,PAL[i%8],-20+i*3.6,.04,3.8+((i*3)%4)*3,{ns:true});
-    const fw=[];for(let b=0;b<4;b++){const cx=-15+b*10,cy=14+(b%2)*2;for(let i=0;i<26;i++){const a=Math.random()*PI*2,e=Math.acos(2*Math.random()-1);fw.push([G(.26,.26,.26,PAL[(i+b*2)%8],cx,cy,zb+4,k.root),cx,cy,[Math.sin(e)*Math.cos(a),Math.sin(e)*Math.sin(a),Math.cos(e)*.3],b])}}
+    const fw=[];for(let b=0;b<4;b++){const cx=-15+b*10,cy=14+(b%2)*2;for(let i=0;i<26;i++){const a=RND()*PI*2,e=Math.acos(2*RND()-1);fw.push([G(.26,.26,.26,PAL[(i+b*2)%8],cx,cy,zb+4,k.root),cx,cy,[Math.sin(e)*Math.cos(a),Math.sin(e)*Math.sin(a),Math.cos(e)*.3],b])}}
     k.sign('LAKESIDE CLASSIC FESTIVAL · 피아니스트 ○○○',0,12,-6.6,14,1.2,'#14141a','#f4f0e8',40);
     notes(k,16,0,3,-3,7,'#ffe27a');k.lamp(0,8,-4,0xffe0b0,1.6,30);
     k.ticks.push((T)=>fw.forEach(([m,cx,cy,d,b])=>{const u=(((T+b*.9)%3.6)/3.6),v=Math.min(1,u/.7);m.visible=u<.85;m.position.set(cx+d[0]*5*v,cy+d[1]*5*v-v*v*2.5,zb+4+d[2]*5*v)}));

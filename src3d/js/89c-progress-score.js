@@ -28,7 +28,7 @@
     let car=0,carTxt='';
     if(S.stage==='job'&&S.job){const R=typeof ROUTES!=='undefined'&&ROUTES[S.job.title];if(R){const lv=rtOf(S.job.title).lv;car=8+lv/(R.stages.length-1)*22;carTxt=`${S.job.title} · ${R.stages[lv]}`}else{car=12;carTxt=S.job.title||'직장인'}}
     else if(S.stage==='biz'&&S.biz){car=S.biz.group?30:14+Math.min(12,(S.biz.branches||1)*2);carTxt=`${S.biz.type||'가게'} 사장`}
-    else if(['univ','grad','hunt','prep','trainee','army'].includes(S.stage)){car=6;carTxt='준비 중'}
+    else if(['univ','hunt','trainee','army'].includes(S.stage)){car=6;carTxt='준비 중'}
     else if(S.stage==='prison'){car=0;carTxt='수감 중'}
     else{car=3;carTxt='방황 중'}
     parts.push(['커리어',car,30,carTxt]);
@@ -107,5 +107,5 @@ body.oping #promoHud,body.isheet #promoHud{visibility:hidden}
   /* ---------- 엔딩 화면에 인생 점수 ---------- */
   const box=ls=>`<div class="lsbox"><div style="display:flex;align-items:center;gap:14px"><div class="big" style="color:${GCOL[ls.grade]}">${ls.grade}</div><div><b>인생 점수 ${ls.score} / 100</b><br><span class="hint">S 90 · A 80 · B 65 · C 50 · D 35 · F 그 아래</span></div></div>
     <table>${ls.parts.map(x=>`<tr><td>${x[0]}</td><td>${x[3]}</td><td class="n">${x[1].toFixed(1)}${x[2]?' / '+x[2]:''}</td></tr>`).join('')}</table></div>`;
-  const _fin=hookIn('finish');_fin.wrap=function(){const r=_fin.apply(this,arguments);try{const ls=lifeScore();const b=document.querySelector('#end .box');if(ls&&b){const h=b.querySelector('h1');(h||b.firstChild).insertAdjacentHTML('afterend',box(ls));S.lifeScore=ls.score;S.lifeGrade=ls.grade;save()}}catch(e){}return r};
+  hookPost('finish','progress-score',function(){try{const ls=lifeScore();const b=document.querySelector('#end .box');if(ls&&b){const h=b.querySelector('h1');(h||b.firstChild).insertAdjacentHTML('afterend',box(ls));S.lifeScore=ls.score;S.lifeGrade=ls.grade;save()}}catch(e){}});
 })();

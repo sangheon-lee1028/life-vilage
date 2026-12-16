@@ -16,16 +16,6 @@
     for(let r=0;r<3;r++)for(let i=0;i<8;i++){const x=-9+i*2.6+((r*7)%3)*.2;addNpc(o,x,-7.4-r*1.4+.4,0,{pose:i%2?'wave':'clap',y:.9+r*.7,age:18+((i*5+r*3)%25),male:(i+r)%2===0,outfit:OUT([0xcc3a3a,0x3a6ac8,0xffffff,0xffd23f][(i+r)%4],0x2a2a38)})}
     o.tick=T=>flags.forEach((f,i)=>{f.rotation.y=Math.sin(T*3+i)*.25;f.position.y=4.6+Math.sin(T*2+i)*.04});
   })();
-  /* 📺 올림픽 응원 거실 */
-  (function(){
-    const {root,B,o}=homeScene('olympic_home',14,10,4.2,0xd8c8a8,0xf4ead6,0xb89a68,'wood',null,{sit:{x:-1.6,y:0,z:1.6,yaw:Math.PI},stand:{x:-1.6,y:0,z:1.6,yaw:Math.PI}},{pos:[5.6,3.8,6.8],look:[0,1.3,-1.4]},{hemi:.85,sun:.3},0xefe4cc);
-    B(5,2.4,.3,0x15151a,0,1.8,-4.4);canvasPlane(4.6,2,460,200,(c,w,h)=>{c.fillStyle='#bfe0ff';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.fillRect(0,h*.55,w,h*.45);c.fillStyle='#2a6aa8';c.beginPath();c.moveTo(60,h*.9);c.lineTo(160,h*.3);c.lineTo(260,h*.9);c.fill();c.fillStyle='#cc3a3a';c.fillRect(w-120,20,100,30);c.fillStyle='#fff';c.font="bold 22px 'Malgun Gothic',sans-serif";c.fillText('LIVE · 올림픽',w-114,42);c.fillStyle='#14305a';c.font="bold 26px 'Malgun Gothic',sans-serif";c.fillText('쇼트트랙 결승',20,h-18)},root,0,1.8,-4.24);   // TV
-    B(5,.5,1.4,0x8a5a3a,0,.25,-4);B(5,.9,1,0x6a8ab8,-.4,.45,.6);B(5,1.5,.3,0x6a8ab8,-.4,1,1.0,{ns:true});   // TV장·소파
-    B(2,.1,1.2,0x9a6a3a,0,.9,-1.2);for(let i=0;i<4;i++)B(.5,.3,.5,[0xe8a838,0xcc3a3a,0xf4f0d8,0x3a8a4a][i],-.7+i*.45,1.1,-1.2,{ns:true});   // 간식 상
-    for(const [x,c] of[[-5.8,0xcc3a3a],[-5.2,0x3a6ac8]]){B(.05,2,.05,0x888,x,1.4,-3.6,{ns:true});B(1.2,.8,.04,c,x+.6,2.1,-3.6,{ns:true})}   // 태극기·응원 깃발
-    const L=new THREE.PointLight(0xfff0d0,.9,22);L.position.set(0,3.4,0);root.add(L);
-    for(const [x,z,pose,m,col] of[[-.4,.6,'wave',true,0xcc3a3a],[1,.7,'wave',false,0x3a6ac8],[-2.6,.5,'idle',true,0xe8a838]])addNpc(o,x,z,Math.PI,{pose,age:22+(x>0?3:0),male:m,outfit:OUT(col,0x2a2a38),y:pose==='idle'?undefined:undefined});
-  })();
   /* 🍬 유행 디저트 가게: 따뜻한 갈색 카페 분위기 · 유리 진열장 · 칠판 메뉴(상품 그림) · 펜던트 조명
    * 가게마다 진열장 안 상품(마카롱 · 탕후루 · 두쫀쿠 · 두바이 초콜릿)과 칠판 그림이 다르다. */
   function dessertShop(key,sign,signCol,type){

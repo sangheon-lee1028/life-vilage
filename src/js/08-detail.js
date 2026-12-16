@@ -64,7 +64,6 @@ const DETAIL={
 /* 그룹 패널: 항목 하나가 곧 하나의 행동(act). 못 하는 행동은 invalid() 사유가 🔒로 뜬다. */
 const GOPT=(act,label,desc)=>({id:act,act:true,label,desc,lock:()=>invalid(act)});
 DETAIL.love={group:true,title:'💞 누구를 만날까요?',opts:()=>[GOPT('confess','💘 고백하기','마음을 전해요. 성공할지는 몰라요'),GOPT('blind','💝 소개팅','연인을 만날 기회 (19세~)'),GOPT('gwating','🎓 과팅','대학생 전용 단체 소개'),GOPT('club','🪩 클럽','행복·인맥 ↑, 체력 ↓ (19세~)'),GOPT('hunting','🍻 헌팅포차','새 인연을 찾아요 (19세~)'),GOPT('marry','💍 결혼하기','연인이 있고 18세 이상')]};
-DETAIL.dark={group:true,title:'🕶️ 일탈 (결과가 따라와요)',opts:()=>[GOPT('smoke','🚬 흡연','건강이 나빠져요'),GOPT('drink','🍺 음주','학업·건강 ↓'),GOPT('bully','😠 괴롭히기','학교·군대에서'),GOPT('hit','👊 때리기','학교·군대에서')]};
 const DFLAG={kr:'🇰🇷',jp:'🇯🇵',cn:'🇨🇳',eu:'🇪🇺',eg:'🇪🇬',us:'🇺🇸',ru:'🇷🇺',br:'🇧🇷',au:'🇦🇺'};
 const detailLocked=a=>(a==='parttime'&&S.stage==='job')||(S.stage==='army'&&!['study','exercise','rest','jobprep'].includes(a));
 const hasDetail=a=>!!DETAIL[a]&&!detailLocked(a);
@@ -107,14 +106,7 @@ function ctxBtns(){
   if(S.partner&&!S.married)out.push('<button data-a="breakup" class="qc">💔 이별</button>');
   if(S.married)out.push('<button data-a="divorce" class="qc">💔 파혼·이혼</button>');
   if(S.married&&S.year-2000>=19)out.push('<button data-g="plan" class="qc">👨‍👩‍👧 가족 계획</button>');
-  if(st==='job')out.push('<button data-g="career" class="qc">💼 직장 결정</button>');
   if(st==='biz'&&S.biz)out.push('<button data-g="bizdec" class="qc">🏪 사업 결정</button>');
-  if(S.year-2000>=19&&!S.married)out.push(`<button data-g="home" class="qc">🏠 ${S.home&&S.home!=='parents'?'이사':'독립'}</button>`);
-  if(st==='univ'){out.push('<button data-g="campus" class="qc">🎓 휴학·전과</button>');out.push('<button data-g="abroad" class="qc">🌏 유학</button>');if(!invalid('transfer'))out.push('<button data-a="transfer" class="qc">🔁 편입</button>')}
-  if(S.mental<=55||S.dep>0||S.crisis>0)out.push('<button data-g="therapy" class="qc">🩺 상담·치료</button>');
-  if(S.delinqRoute||(S.delinq||0)>=8||S.felony)out.push('<button data-g="reform" class="qc">🕊️ 새 사람 되기</button>');
-  if(S.year-2000>=19)out.push('<button data-g="asset" class="qc">🚗 면허·차·집</button>');
-  if(S.year-2000>=18)out.push('<button data-g="politics" class="qc">🏛️ 정치</button>');
   if(S.lead)out.push('<button data-g="cultlead" class="qd">🌑 교단 운영</button>');
   else if(S.year-2000>=19&&((S.cl&&S.cl.path)||(S.faith&&S.rel&&(S.rel[S.faith]||0)>=3&&S.faith!=='catholic')))out.push('<button data-g="clergy" class="qc">🕊️ 성직 루트</button>');
   return out.join('');
@@ -129,11 +121,9 @@ function renderQuick(){
   const act=a=>invalid(a)?'':`<button data-a="${a}">${ACT[a].i} ${ACT[a].n}</button>`;
   const grp=(g,label)=>{const D=DETAIL[g];return D&&D.opts().some(o=>!(o.lock&&o.lock(S)))?`<button data-g="${g}" class="qg">${label}</button>`:''};
   const rows=[
-    ['일상',['study','exercise','parttime','rest','game','jobprep','hobby','religion'].map(act).join('')],
+    ['일상',['study','exercise','parttime','rest','game','jobprep','hobby'].map(act).join('')],
     ['놀기·여행',['hangout','travel','date','shop','salon','concert'].map(act).join('')+(invalid('pet')?'':`<button data-a="pet">${S.pet?PET[S.pet.type].ico:'🐾'} 반려동물</button>`)],
-    ['만남·결정',grp('love','💞 만남·고백')+grp('life','🧭 인생 결정')+ctxBtns()+(kids?`<button data-a="family">${ACT.family.i} 아이와 놀기</button>`:'')],
-    ['프로',typeof proRow==='function'?proRow():''],
-    ['일탈',S.delinqRoute?grp('dark','🕶️ 일탈'):''],
+    ['만남·결정',grp('love','💞 만남·고백')+ctxBtns()+(kids?`<button data-a="family">${ACT.family.i} 아이와 놀기</button>`:'')],
     ['비극',tragedyRow()]
   ].filter(r=>r[1]);
   $('quick').innerHTML=rows.map(([l,h])=>`<div class="qrow"><span class="qlabel">${l}</span>${h}</div>`).join('');

@@ -20,4 +20,3 @@ function stockRoom(key,up,pose){
   if(up){for(let i=0;i<5;i++)B(.2,.2,.2,[0xff4a4a,0xffd23f][i%2],-2+i*1,3.2,-3.4,{ns:true})}
   return o}
 stockRoom('stock_up',true);
-stockRoom('stock_down',false);

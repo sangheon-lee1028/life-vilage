@@ -88,12 +88,10 @@ APPLY.rt_nasa_offer={
    applyFx({mental:-6,happy:-5});S.hist.push(`${S.year} NASA 지원에 도전했지만 탈락했다`);
    return '몇 주 뒤 정중한 불합격 메일이 왔다. "귀하의 역량은 훌륭하나 이번에는 함께하지 못합니다." 아쉬웠지만 도전했다는 사실이 마음에 남았다. 2~3년 뒤 다시 지원할 수 있다. (멘탈 -6, 행복 -5)'},
  no:()=>{S.nasaTried=S.year;return '"지금 있는 자리에서 충분하다"고 마음을 접었다. 가끔 밤하늘을 올려다볼 때면 마음 한쪽이 쿡 찔렸다.'}};
-const _routeStep0=hookIn('routeStep');
-_routeStep0.wrap=function(a,L){
-  _routeStep0(a,L);
+hookPost('routeStep','routes2',function(a,L){
   if(S.over||S.dead||S.pending||S.stage!=='job'||!S.job)return;
   if(NASA_FEEDER.includes(S.job.title)&&S.spec>=72&&S.grade>=65&&S.health>=55&&(!S.nasaTried||S.year-S.nasaTried>=3)&&Math.random()<.05){S.pending='rt_nasa_offer';L('🚀 NASA 채용 공고가 눈에 들어왔다.','big')}
-};
+});
 DEX.push(
  {id:'rt_tch5',cat:'직업',ico:'🏫',name:'교장 선생님',rar:4,hint:'교사 루트를 끝까지 걷기',desc:'교단에서 시작해 학교 전체를 책임지는 교장이 되었다.',test:()=>rtOf('교사').lv>=4},
  {id:'rt_tchstar',cat:'직업',ico:'📺',name:'스타 교사',rar:3,hint:'교사 루트에서 스타 강사·집필·장학사 기회 성공',desc:'교실을 넘어 더 많은 학생들에게 닿았다.',test:()=>rtOf('교사').lv>=4||(S.hist||[]).some(h=>/교사 루트: 교감/.test(h))},

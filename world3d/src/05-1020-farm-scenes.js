@@ -14,7 +14,7 @@
     B(15,.04,9.2,0xeaf6e6,0,4.35,0,{ns:true}).material=new THREE.MeshLambertMaterial({color:0xeaf6e6,transparent:true,opacity:.14});
     B(1.2,.6,.8,0xc89a5a,5.6,.3,3.2);B(1.2,.6,.8,0xc89a5a,5.6,.9,3.2);for(let i=0;i<6;i++)M(new THREE.SphereGeometry(.16,10,8),0xe8402a,5.2+(i%3)*.25,1.28,3+Math.floor(i/3)*.3,0x4a1008);
     B(.1,.1,8,0x2a6a3a,-5.2,.12,3.2,{ns:true});
-    const mist=[];for(let i=0;i<20;i++){const m=M(new THREE.SphereGeometry(.05,6,6),0xcfe8ff,-4+Math.random()*8,Math.random()*2,2.4+Math.random()*.8,0x4a6a8a,.6);m.userData.ph=Math.random()*6;mist.push(m)}
+    const mist=[];for(let i=0;i<20;i++){const m=M(new THREE.SphereGeometry(.05,6,6),0xcfe8ff,-4+RND()*8,RND()*2,2.4+RND()*.8,0x4a6a8a,.6);m.userData.ph=RND()*6;mist.push(m)}
     o.tick=(T)=>{for(const m of mist){m.position.y=((T*.5+m.userData.ph)%2);m.material.opacity=.6*(1-m.position.y/2)}};
     addNpc(o,-1.4,-.7,.3,{job:'농부',tint:true,pose:'water',age:48,male:true,outfit:FARM(0x6a8a4a)});addNpc(o,2.8,-1.2,PI*.5,{job:'농부',tint:true,pose:'idle',age:36,male:false,outfit:FARM(0xe8c8a0)});
   })();
@@ -28,7 +28,7 @@
     B(1.2,.6,.8,0xc89a5a,-5.6,.3,3.4);B(1.2,.6,.8,0xc89a5a,-5.6,.9,3.4);for(let i=0;i<6;i++)M(new THREE.SphereGeometry(.17,10,8),0xe83a3a,-5.9+(i%3)*.3,1.28,3.2+Math.floor(i/3)*.3,0x4a1010);
     B(2.4,.1,2,0xb8864a,7,2.2,-4,{ns:true});for(const [x,z] of[[5.9,-4.9],[8.1,-4.9],[5.9,-3.1],[8.1,-3.1]])B(.12,2.2,.12,0x8a6a3a,x,1.1,z,{ns:true});
     B(2,.5,1.8,0xc8a060,7,.5,-4,{ns:true});
-    const fall=[];for(let i=0;i<12;i++){const m=M(new THREE.SphereGeometry(.12,8,6),0xe83a3a,-3+Math.random()*6,0,-1+Math.random()*3,0x4a1010);m.userData.ph=Math.random()*6;fall.push(m)}
+    const fall=[];for(let i=0;i<12;i++){const m=M(new THREE.SphereGeometry(.12,8,6),0xe83a3a,-3+RND()*6,0,-1+RND()*3,0x4a1010);m.userData.ph=RND()*6;fall.push(m)}
     o.tick=(T)=>{for(const m of fall){const p=(T*.25+m.userData.ph)%1;m.position.y=3-p*2.7;m.visible=p<.95}};
     addNpc(o,-1.2,.6,.3,{job:'농부',tint:true,pose:'carry',age:52,male:true,outfit:FARM(0x7a9a5a)});addNpc(o,2.2,1.6,-.4,{job:'농부',tint:true,pose:'idle',age:30,male:false,outfit:FARM(0xf0d8a0)});
   })();

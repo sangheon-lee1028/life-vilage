@@ -31,7 +31,7 @@
     const sm=grp(root,17,0,4),smb=Bx(sm);smb(2.6,.8,1.1,0xc82a2a,0,.6,0);smb(1,.5,1,0x14141a,-.5,1.1,0);smb(.2,.2,1.4,0x2a2a30,.9,1,0);smb(2.4,.12,.5,0x2a2a30,0,.18,.7,{ns:true});smb(2.4,.12,.5,0x2a2a30,0,.18,-.7,{ns:true});
     const o=regScene('polar_aurora',{root,cx,spots:{stand:{x:2.4,y:0,z:5.4,yaw:PI*.95}},cam:{pos:[3,2.4,15],look:[0,11,-30]},env:{hemi:.85,sun:.15},bg:0x02040c});
     [[-2.4,6.4,PI*.95,'wave',0xe8403a],[6,6,PI*1.05,'idle',0xe8a82a],[9,4.4,PI*1.1,'wave',0x3a8ae8],[-5.4,3.4,PI*.9,'idle',0xe8403a],[0,8,PI,'wave',0x3aa86a]].forEach(([x,z,yw,po,c],i)=>addNpc(o,x,z,yw,{job:'극지 연구원',tint:true,pose:po,y:0,age:30+i*5,male:i%2===0,outfit:PARKA(c)}));
-    const sn=[];for(let i=0;i<70;i++)sn.push(G(.07,.07,.07,0xdfeaff,-16+Math.random()*34,Math.random()*12,-6+Math.random()*20,root));
+    const sn=[];for(let i=0;i<70;i++)sn.push(G(.07,.07,.07,0xdfeaff,-16+RND()*34,RND()*12,-6+RND()*20,root));
     let nr=0;
     ticks.push((T,pose,me)=>{st.t=T;if(T>=nr){ait.run();nr=T+.07}tel.rotation.y=Math.sin(T*.2)*.4;beam.material.opacity=.5+Math.sin(T*6)*.2;lg.intensity=.9+Math.sin(T*6)*.3;tl.intensity=.7+Math.sin(T*9)*.15;
       tri.forEach((g,i)=>g.rotation.y=Math.sin(T*.3+i)*.2);sn.forEach((m,i)=>{m.position.y-=.01+(i%3)*.004;m.position.x+=Math.sin(T+i)*.003;if(m.position.y<0)m.position.y=12});

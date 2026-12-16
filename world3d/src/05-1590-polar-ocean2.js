@@ -34,7 +34,7 @@
     const seal=grp(root,-14,0,-8),sbd=Bx(seal);sbd(2.4,.8,.9,0x8a8a92,0,.5,0);sbd(.6,.6,.6,0x8a8a92,1.3,.6,0);sbd(.5,.2,.1,0x6a6a72,-.9,.2,.5);
     const o=regScene('polar_icebreaker',{root,cx,spots:{stand:{x:2.4,y:3.4,z:2.0,yaw:PI*.9}},cam:{pos:[12,7.4,19],look:[1,4,-2]},env:{hemi:1.1,sun:.95},bg:0xcfe4f6});
     [[-8,1.2,.4,'carry',0xe8403a],[-4.6,2.0,-.3,'wave',0xe8a82a],[7.4,1.4,PI*1.1,'idle',0x3a8ae8],[9.8,.8,PI*.9,'wave',0xe8403a],[0,2.2,PI*.8,'idle',0xe8a82a]].forEach(([x,z,yw,po,c],i)=>addNpc(o,x,z,yw,{job:'극지 연구원',tint:true,pose:po,y:3.4,age:32+i*4,male:i%2===0,outfit:PARKA(c)}));
-    const sn=[];for(let i=0;i<90;i++)sn.push(G(.1,.1,.1,0xffffff,-18+Math.random()*36,Math.random()*12,-12+Math.random()*24,root));
+    const sn=[];for(let i=0;i<90;i++)sn.push(G(.1,.1,.1,0xffffff,-18+RND()*36,RND()*12,-12+RND()*24,root));
     const wake=[];for(let i=0;i<14;i++)wake.push(G(1.4,.12,.5,0xeaf6ff,-10+i*1.6,-.3,3.7,root));
     ticks.push((T,pose,me)=>{sh.position.y=Math.sin(T*.9)*.1;sh.rotation.z=Math.sin(T*.7)*.012;rad.rotation.y=T*1.4;
       arm.rotation.y=Math.sin(T*.25)*.25;ctd.position.y=-3-(Math.sin(T*.35)*.5+.5)*4.5;cab.scale.y=1+((Math.sin(T*.35)*.5+.5)*4.5)/3;cab.position.y=-1.5-((Math.sin(T*.35)*.5+.5)*4.5)/2;

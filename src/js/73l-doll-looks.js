@@ -36,12 +36,10 @@ function pmDo(k){
    text:n=>`${ga(n)} 프리미엄 성형 센터의 상담실에서 의사와 긴 상담을 했다. 3D 시뮬레이션 속 얼굴은 이미 인형 같았다.`,after:s=>{addLog(pmDo(k),'big')}}))];
 }
 /* S등급 효과: 스타 연락 확률 증가, 길거리 스카우트 */
-const _routeStepDoll=hookIn('routeStep');
-_routeStepDoll.wrap=function(a,L){
-  _routeStepDoll(a,L);
+hookPost('routeStep','doll-looks',function(a,L){
   if(S.over||S.dead||S.pending||!S.look||S.look.grade!=='S')return;
   if(CM_TITLES&&S.stage==='job'&&S.job&&CM_TITLES.includes(S.job.title)&&!S.celeb&&!S.partner&&!S.married&&!(S.cmCool>0)&&rtOf(S.job.title).lv>=1&&age()>=20&&Math.random()<.04){cmNew();S.pending='cm_contact';L('💌 화제의 스타에게서 개인 메시지가 도착했다.','big')}
-};
+});
 DEX.push({id:'looksS',cat:'특별한 순간',ico:'💎',name:'인형 같은 외모',rar:5,hint:'프리미엄 성형으로 외모를 S등급(인형·조각 같은 외모)까지 올리기',desc:'성형의 한계를 넘어, 인형처럼 흠잡을 데 없는 모습이 되었다.',test:()=>!!(S.look&&S.look.grade==='S')});
 /* 체형 도감: 운동 점수 80 이상(몸/몸매 엄청 좋음) */
 DEX.push({id:'bodyElite',cat:'특별한 순간',ico:'💪',name:'몸 엄청 좋음',rar:4,hint:'운동 점수를 80 이상으로 올리기 (운동·훈련을 꾸준히)',desc:'철저한 관리 끝에 사람들이 돌아볼 만큼 몸이 완성됐다.',test:()=>!!(S.look&&S.look.tier==='elite')});

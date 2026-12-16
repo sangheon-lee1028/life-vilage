@@ -40,7 +40,6 @@ const JOBS3=[
     const p={id,label,kind,title,seasons,need,diff,pay,bonus,hp,desc};
     if(maj==='*'){(window.COMMON_PATHS=window.COMMON_PATHS||[]).push(p)}
     else for(const m of maj.split('|')){if(PATHS[m]&&!PATHS[m].some(x=>x.id===id))PATHS[m].push(p)}
-    APPLY.career[id]=()=>applyPath(p);
     DEX.push({id:'job:'+title,cat:'직업',ico,name:title,rar,hint:desc.replace(/^합격하면 /,'').replace(/\.$/,'')+'를 걷는 길',desc:line+'.',test:()=>S.job&&S.job.title===title});
     const act='job_'+id;
     if(ev)EVENTS.push(ES(act,2.2,s=>s.stage==='job'&&s.job&&s.job.title===title,()=>ev[0],ev[1]));

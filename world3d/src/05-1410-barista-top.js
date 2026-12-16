@@ -98,7 +98,7 @@
     const q=[];for(let i=0;i<40;i++){const t=i/40,x=-16+((i%20)*1.6),z=i<20?-1:1.4;q.push({x,z,yaw:face(x,z,0,-6),top:PAL[i%8],bottom:[0x2a2a38,0x3a4256][i%2],ph:i*.5})}PEOPLE(k,q,{anim:'cheer'});
     for(let i=0;i<8;i++){const x=-14+i*4;k.npc(x,4,face(x,4,0,-5),'film',i%2===0,26+i*3,GKOUT(0x2a2a32,0x2a2a32))}
     for(const x of[-13,13])for(let i=0;i<5;i++)M(new THREE.SphereGeometry(.45,10,8),[0x5a3a22,0xf4e8d0,0xd8b84a][i%3],x+(i%2?.35:-.35),1.2+i*.45,-5);
-    const balloons=[];for(let i=0;i<30;i++){const m=M(new THREE.SphereGeometry(.4,8,6),[0x5a3a22,0xf4e8d0,0xd8b84a,0xc8281a][i%4],-12+Math.random()*24,Math.random()*14,-4+Math.random()*6);m.userData.sp=.6+Math.random();balloons.push(m)}
+    const balloons=[];for(let i=0;i<30;i++){const m=M(new THREE.SphereGeometry(.4,8,6),[0x5a3a22,0xf4e8d0,0xd8b84a,0xc8281a][i%4],-12+RND()*24,RND()*14,-4+RND()*6);m.userData.sp=.6+RND();balloons.push(m)}
     k.ticks.push((T)=>{const n=Math.floor((T*4)%(pins.length+20));pins.forEach((p,i)=>p.visible=i<n);balloons.forEach(m=>{m.position.y=(m.position.y+.012*m.userData.sp)%15})});
     GFIN(k);
   })();

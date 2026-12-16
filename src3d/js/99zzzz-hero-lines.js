@@ -71,6 +71,5 @@ function heroStep(sc){
   HERO.seen[k]=n+1;heroSay(lines[n%lines.length]);
 }
 (function(){
-  const _ws=hookIn('world3dSync');
-  _ws.wrap=function(sc){const r=_ws.apply(this,arguments);try{heroStep(sc)}catch(e){console.warn('hero-line',e)}return r};
+  hookPost('world3dSync','hero-lines',function(sc){try{heroStep(sc)}catch(e){console.warn('hero-line',e)}});
 })();

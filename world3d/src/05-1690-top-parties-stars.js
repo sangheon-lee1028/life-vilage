@@ -14,7 +14,7 @@
     if(sky)canvasPlane(380,200,760,400,sky,root,0,50,-74).material.fog=false;
     const o=regScene(key,{root,cx,big:true,spots:{stand:spot,sit:spot},cam,env,bg:bgc});
     const M=(g,c,x,y,z,em,op)=>{const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:c,emissive:em||0,transparent:op!=null,opacity:op!=null?op:1}));m.position.set(x,y,z);root.add(m);return m};
-    const k={root,B,o,M,ticks:[]};k.npc=(x,z,yaw,pose,male,age,outfit,y)=>addNpc(o,x,z,yaw||0,{pose:pose||'idle',age:age||28,male:male!==false,outfit:outfit||CAS(PAL[Math.floor(Math.random()*8)]),y});return k};
+    const k={root,B,o,M,ticks:[]};k.npc=(x,z,yaw,pose,male,age,outfit,y)=>addNpc(o,x,z,yaw||0,{pose:pose||'idle',age:age||28,male:male!==false,outfit:outfit||CAS(PAL[Math.floor(RND()*8)]),y});return k};
   const grp=(p,x,y,z)=>{const g=new THREE.Group();g.position.set(x||0,y||0,z||0);p.add(g);return g};
   const SPH=(k,r,c,x,y,z,em,op)=>k.M(sphOf(r),c,x,y,z,em,op);
   const SPOT=(k,x,y,z,c,op,r)=>{const m=new THREE.Mesh(new THREE.ConeGeometry(r||1.8,y,18,1,true),new THREE.MeshBasicMaterial({color:c||0xfff4d0,transparent:true,opacity:op||.12,depthWrite:false,side:THREE.DoubleSide}));m.position.set(x,y/2,z);k.root.add(m);return m};
@@ -162,7 +162,7 @@
     const st={t:0};canvasPlane(20,9,1200,540,(c,w,h)=>{c.fillStyle='#04040c';c.fillRect(0,0,w,h);for(let i=0;i<30;i++){const bh=(.2+.8*Math.abs(Math.sin(st.t*3+i*.6)*Math.cos(st.t*1.3+i*.2)))*h*.7;const g=c.createLinearGradient(0,h,0,h-bh);g.addColorStop(0,'#ff4a9a');g.addColorStop(1,'#6ac8ff');c.fillStyle=g;c.fillRect(20+i*39,h-30-bh,28,bh)}
       c.fillStyle='#fff';c.font="bold 70px 'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('SUMMER WAVE FESTIVAL',w/2,90)},k.root,0,7.4,-11.5);const scr=CPS[CPS.length-1];
     /* 드론 쇼: 흩어졌다가 하트로 모인다 */
-    const N=60,dr=[];for(let i=0;i<N;i++){const t=i/N*PI*2;const hx=16*Math.pow(Math.sin(t),3),hy=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);dr.push([glow(.3,.3,.3,i%2?0xff4a9a:0xff8ac8,0,0,0,k.root),hx*.55,hy*.55+19,(Math.random()-.5)*40,18+Math.random()*16,Math.random()])}
+    const N=60,dr=[];for(let i=0;i<N;i++){const t=i/N*PI*2;const hx=16*Math.pow(Math.sin(t),3),hy=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);dr.push([glow(.3,.3,.3,i%2?0xff4a9a:0xff8ac8,0,0,0,k.root),hx*.55,hy*.55+19,(RND()-.5)*40,18+RND()*16,RND()])}
     /* 바다 위 불꽃 */
     FW(k,-26,24,-40,4.4,0,0xff6a9a,30);FW(k,26,24,-40,4.6,1.5,0x6ac8ff,30);FW(k,-14,28,-44,5,2.7,0xf4d83a,30);FW(k,14,28,-44,4.8,3.6,0x6ae8a8,30);
     /* 응원봉 물결 관객 */

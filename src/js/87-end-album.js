@@ -19,4 +19,4 @@ async function buildEndAlbum(root){
   al.innerHTML=`<b>📷 살아온 장면들</b><div class="eagrid">${picks.map(p=>`<figure><img src="${bustUrl(p.u)}" alt="" loading="lazy"><figcaption>${p.y}년</figcaption></figure>`).join('')}</div>`;
   box.insertBefore(al,h);
 }
-(function(){const _s=hookIn('showEndingImage');_s.wrap=function(root,ids){_s.apply(this,arguments);buildEndAlbum(root)}})();
+(function(){hookPost('showEndingImage','end-album',function(root,ids){buildEndAlbum(root)})})();

@@ -40,12 +40,11 @@ RT('장교',3,'minister','🏛️ 국방부 장관 청문회','대통령이 나�
  ['🤝 문민통제 원칙과 헌법 수호를 분명히 약속한다','신뢰','mental','"군은 헌법과 국민에게 복종한다"는 약속에 청문회장이 조용해졌다. 여야가 모두 인정하며 임명이 확정됐다.','약속이 형식적이라는 지적이 있었다.'],
  ['😊 의원 한 명 한 명의 질문에 직접 눈을 맞추며 답한다','소통','social','진솔한 태도가 의원들의 마음을 움직였다. 임명동의안이 높은 표 차로 통과됐다.','질문이 길어져 답변 시간이 모자랐다.']],[.25,.25,.28],3);
 /* 진행 */
-const _rs2=hookIn('routeStep');
-_rs2.wrap=function(a,L){
+hookAround('routeStep','officer',_rs2=>function(a,L){
   // 복무를 마친 장교: 직업군인으로 남을지
   if(S.armyType==='officer'&&!S.officerDone&&S.stage!=='army'&&!S.pending&&!S.over&&!S.dead&&S.stage!=='prison'){S.officerDone=1;S.pending='rt_off_stay';L('🎖️ 복무 기간이 끝나 간다.','big');return}
   _rs2(a,L);
-};
+});
 DEX.push(
  {id:'rt_off0',cat:'직업',ico:'🎖️',name:'장기 복무 장교',rar:2,hint:'입대 때 장교로 지원하고 직업군인으로 남기',desc:'군복을 입고 지휘관의 길을 걷기 시작했다.',test:()=>!!(S.route&&S.route['장교'])},
  {id:'rt_off4',cat:'직업',ico:'⭐',name:'별을 단 장군',rar:4,hint:'장교 루트에서 장군이 되기',desc:'어깨에 별을 달고 수만 명을 지휘하게 되었다.',test:()=>rtOf('장교').lv>=3},

@@ -9,8 +9,7 @@
 const INT_KIND={club:'love',date:'love',blind:'love',hunting:'love',gwating:'love',concert:'love',parttime:'work',exercise:'sport',pool:'sport'};
 const INT_GAP={love:{partner:4,single:6},work:{any:3},sport:{like:3,lazy:6}};
 (function(){
-  const _fc=hookIn('freeChoice');
-  _fc.wrap=function(){
+  hookAround('freeChoice','interrupts',_fc=>function(){
     let a=_fc.apply(this,arguments);
     try{
       if(!S||!S.talent||['middle','high'].includes(S.stage))return a;
@@ -32,5 +31,5 @@ const INT_GAP={love:{partner:4,single:6},work:{any:3},sport:{like:3,lazy:6}};
       }
     }catch(e){console.warn('interrupts',e)}
     return a;
-  };
+  });
 })();

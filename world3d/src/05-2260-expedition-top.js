@@ -15,9 +15,9 @@
   const MAN=(k,top,bottom,o)=>{o=o||{};const g=new THREE.Group();k.root.add(g);bx(g,.5,.62,.3,top,0,1.05,0);bx(g,.36,.36,.34,o.skin||0xeab88f,0,1.55,0);bx(g,.4,.14,.36,o.hair||0x2b1d14,0,1.76,-.01);
     const pv=(x,y,w,h,c)=>{const p=new THREE.Group();p.position.set(x,y,0);g.add(p);bx(p,w,h,.2,c,0,-h/2,0);return p};
     const r={g,aL:pv(-.34,1.32,.15,.6,top),aR:pv(.34,1.32,.15,.6,top),lL:pv(-.13,.74,.2,.74,bottom),lR:pv(.13,.74,.2,.74,bottom)};if(o.scale)g.scale.setScalar(o.scale);return r};
-  const STARS=(k,n,y0,y1,R)=>{const pos=new Float32Array(n*3);for(let i=0;i<n;i++){const a=Math.random()*PI*2,h=y0+Math.random()*(y1-y0);pos[i*3]=Math.cos(a)*R*(.4+Math.random()*.6);pos[i*3+1]=h;pos[i*3+2]=-Math.abs(Math.sin(a))*R};
+  const STARS=(k,n,y0,y1,R)=>{const pos=new Float32Array(n*3);for(let i=0;i<n;i++){const a=RND()*PI*2,h=y0+RND()*(y1-y0);pos[i*3]=Math.cos(a)*R*(.4+RND()*.6);pos[i*3+1]=h;pos[i*3+2]=-Math.abs(Math.sin(a))*R};
     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));const p=new THREE.Points(geo,new THREE.PointsMaterial({color:0xffffff,size:1.4,transparent:true,opacity:.9,depthWrite:false}));p.frustumCulled=false;k.root.add(p);return p};
-  const BUBBLES=(k,cx,cz,w,d,h,n)=>{const b=[];for(let i=0;i<n;i++)b.push([cx+(Math.random()-.5)*w,Math.random(),cz+(Math.random()-.5)*d,.5+Math.random()*.8]);
+  const BUBBLES=(k,cx,cz,w,d,h,n)=>{const b=[];for(let i=0;i<n;i++)b.push([cx+(RND()-.5)*w,RND(),cz+(RND()-.5)*d,.5+RND()*.8]);
     const pos=new Float32Array(n*3),geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));const p=new THREE.Points(geo,new THREE.PointsMaterial({color:0xdff6ff,size:.7,transparent:true,opacity:.8,depthWrite:false}));p.frustumCulled=false;k.root.add(p);
     k.ticks.push(T=>{for(let i=0;i<n;i++){const q=b[i],t=(q[1]+T*.08*q[3])%1;pos[i*3]=q[0]+Math.sin(T*2+i)*.3;pos[i*3+1]=1+t*h;pos[i*3+2]=q[2]}geo.attributes.position.needsUpdate=true})};
 
@@ -94,7 +94,7 @@
       const deer=(x,y)=>{c.beginPath();c.moveTo(x,y);c.lineTo(x+40,y-5);c.lineTo(x+48,y-34);c.lineTo(x+60,y-42);c.moveTo(x+48,y-34);c.lineTo(x+40,y-52);c.moveTo(x+4,y);c.lineTo(x+2,y+30);c.moveTo(x+36,y-3);c.lineTo(x+36,y+30);c.stroke()};
       deer(470,150);deer(520,130);deer(430,100);
       c.beginPath();c.arc(560,60,10,0,7);c.moveTo(560,70);c.lineTo(560,110);c.moveTo(560,85);c.lineTo(540,100);c.moveTo(560,85);c.lineTo(588,70);c.moveTo(560,110);c.lineTo(545,140);c.moveTo(560,110);c.lineTo(575,140);c.stroke();
-      for(let i=0;i<1500;i++){c.fillStyle='rgba(60,56,46,'+(Math.random()*.12)+')';c.fillRect(Math.random()*w,Math.random()*h,3,3)}},k.root,0,8.5,-18.9,0);
+      for(let i=0;i<1500;i++){c.fillStyle='rgba(60,56,46,'+(RND()*.12)+')';c.fillRect(RND()*w,RND()*h,3,3)}},k.root,0,8.5,-18.9,0);
     /* 비계(발판) + 사다리 */
     for(const x of[-12,-2,8,16]){k.B(.25,13,.25,0x8a8e98,x,6.5,-17,{ns:true});}for(const y of[2.5,6.5,10.5])k.B(30,.25,1.6,0x6a4a2a,2,y,-17,{ns:true});for(const y of[1,4.5,8.5])k.B(30,.12,.12,0x8a8e98,2,y+.9,-16.2,{ns:true});
     /* 탁본 : 한지를 바위에 대고 먹 묻힌 솜방망이로 두드리기 */

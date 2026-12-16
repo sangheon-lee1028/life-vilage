@@ -90,8 +90,8 @@ const stool=(B,x,z,c)=>{B(.5,.12,.5,c,x,.7,z);B(.1,.65,.1,0x777,x,.34,z,{ns:true
   // 소파 코너 + 커피 테이블 + 식물 다수
   B(3.4,.6,1.2,0x7a8a6a,4.2,.3,3.6);B(3.4,.9,.3,0x7a8a6a,4.2,.8,4.1);B(1.4,.1,1,0x9a7a52,4.2,.55,2.2);
   for(const [x,z,h] of[[-6,2,1.4],[6.2,-1,1.8],[-6.2,5,1.2],[1.8,4.8,1.1]]){B(.7,.6,.7,0xb06a3a,x,.3,z);B(1,h,1,0x3f9a4a,x,.6+h/2,z)}
-  for(const [x,z] of[[-3.2,1.2],[-.4,2.4],[-4,4.4]]){B(1.2,.1,1.2,0xe8dcc4,x,.95,z);B(.12,.9,.12,0x6a4a2a,x,.48,z,{ns:true});B(.2,.2,.2,0xf6f6f6,x,1.12,z,{ns:true});chair(root,x-.4,z+1,0xcaa75a,0xcaa75a);chair(root,x+.4,z-1,0xcaa75a,0xcaa75a)}
-  addNpc(sc,-3.2,2.5,Math.PI,{pose:'game',age:24,male:false,y:0});addNpc(sc,-.4,1,0,{pose:'sit',age:27});addNpc(sc,4.2,3.9,Math.PI,{pose:'sit',age:22,male:false,y:.1});addNpc(sc,-1.4,-3.1,0,{job:'바리스타',pose:'idle',age:23,male:false,outfit:Object.assign(STAFF2(0x8a6a4a),{})});
+  for(const [x,z] of[[-3.2,1.2],[-.4,2.4],[-4,4.4]]){B(1.2,.1,1.2,0xe8dcc4,x,.95,z);B(.12,.9,.12,0x6a4a2a,x,.48,z,{ns:true});B(.2,.2,.2,0xf6f6f6,x,1.12,z,{ns:true});chair(root,x-.4,z+1,0xcaa75a,0xcaa75a);const g=new THREE.Group();g.position.set(x+.4,0,z-1);g.rotation.y=Math.PI;root.add(g);chair(g,0,0,0xcaa75a,0xcaa75a)}
+  addNpc(sc,-3.6,2.2,Math.PI,{pose:'sit',age:24,male:false});addNpc(sc,0,1.4,0,{pose:'sit',age:27});addNpc(sc,4.2,3.7,Math.PI,{pose:'sit',age:22,male:false,y:-.1});addNpc(sc,-1.4,-3.1,0,{job:'바리스타',pose:'idle',age:23,male:false,outfit:Object.assign(STAFF2(0x8a6a4a),{})});
 })();
 /* ---- 분식집: 개방형 조리대 + 철판 + 빨간 스툴 ---- */
 (function(){
@@ -130,6 +130,6 @@ const stool=(B,x,z,c)=>{B(.5,.12,.5,c,x,.7,z);B(.1,.65,.1,0x777,x,.34,z,{ns:true
   for(const z of[.6,2.6])B(3.2,1.8,.7,0xf4f6fa,10,.9,z);for(let r=0;r<4;r++)for(let c=0;c<7;c++){B(.36,.38,.5,[0xe0b04a,0xcc4a4a,0x4a7acc,0x3add8a][(r+c)%4],8.7+c*.43,.4+r*.42,.95,{ns:true});B(.36,.38,.5,[0x9a6acc,0xff8fb8,0xe0b04a][(r+c)%3],8.7+c*.43,.4+r*.42,2.95,{ns:true})}
   B(2.6,1,1.2,0xdfe6ee,10,.5,-4.2);glow(2.2,.05,.9,0xaee4ff,10,1.03,-4.2,root);
   B(3.4,.12,.7,0xb08a5a,9,1.3,6.1);for(let i=0;i<3;i++)stool(B,7.8+i*1.2,6.9,0x2f9a5a);B(.3,.3,.3,0xcc2f3f,8,1.5,6.1,{ns:true});B(.3,.3,.3,0xffd23f,9.4,1.5,6.1,{ns:true});
-  addNpc(sc,8,6.9,Math.PI,{pose:'sit',y:.15,age:24});addNpc(sc,-1.4,6.9,Math.PI,{pose:'sit',y:.15,age:19,male:true});addNpc(sc,9.6,-1,Math.PI,{pose:'idle',age:33,male:false});
-  addNpc(sc,-2,6.9,Math.PI,{pose:'sit',y:.15,age:21,male:false});addNpc(sc,3.4,1.6,1.2,{pose:'idle',age:30});addNpc(sc,-5.4,1,Math.PI,{pose:'idle',age:25,male:false});
+  addNpc(sc,7.8,6.9,Math.PI,{pose:'sit',y:.15,age:24});addNpc(sc,-1.4,6.9,Math.PI,{pose:'sit',y:.15,age:19,male:true});addNpc(sc,9.6,-1,Math.PI,{pose:'idle',age:33,male:false});
+  addNpc(sc,-2.4,6.9,Math.PI,{pose:'sit',y:.15,age:21,male:false});addNpc(sc,3.4,1.6,1.2,{pose:'idle',age:30});addNpc(sc,-5.4,1,Math.PI,{pose:'idle',age:25,male:false});
 })();

@@ -107,35 +107,3 @@ function openSeats(g,x,z){const bx=(w,h,d,c,px,py,pz)=>box(w,h,d,c,x+px,py,z+pz,
   addNpc(o,.6,.9,Math.PI,{pose:'sit',y:.62-.0,age:48,male:true,outfit:{top:0x4a6a9a,bottom:0x2a2a38,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222}});
   addNpc(o,8,6,Math.PI,{pose:'idle',age:30,male:false});
 })();
-(function(){   // 🛣️ 드라이브: 풍경이 뒤로 흘러간다
-  const {root,cx}=newRoot(),B=Bx(root);
-  ground(root,60,80,0x6ab85a,0,'grass');B(6,.05,80,0x3a3a44,0,.03,0,{ns:true});for(let i=0;i<20;i++)B(.2,.02,1.4,0xffe08a,0,.06,-35+i*4,{ns:true});
-  const sx=[];for(let i=0;i<16;i++){const side=i%2?1:-1,t=treeIn(root,side*(5+Math.random()*3),-30+i*4,1.1);sx.push(t)}
-  for(let i=0;i<6;i++){const m=lampIn(root,i%2?4:-4,-30+i*10)}
-  const sun=new THREE.Mesh(sphOf(4),new THREE.MeshBasicMaterial({color:0xffe0a0}));sun.position.set(10,8,-38);root.add(sun);
-  const g=new THREE.Group();root.add(g);carBody(g,0xe85a3a,0,0,0,true);openSeats(g,0,0);
-  const o=regScene('car_drive',{root,cx,big:true,spots:{sit:{x:-.6,y:0,z:.9,yaw:Math.PI,h:.62},stand:{x:-3,y:0,z:3,yaw:Math.PI}},cam:{pos:[4.6,3.2,-4.6],look:[-.2,1.4,.4]},env:{hemi:.9,sun:.8},bg:0xbfe4ff});
-  o.couple={side:-1.2,back:0};
-  o.tick=T=>{sx.forEach((t,i)=>{t.position.z=((i*4+T*12)%64)-32})};
-})();
-(function(){   // 💥 접촉사고
-  const {root,cx}=newRoot(),B=Bx(root);
-  ground(root,56,34,0x6a6a72,0,'asphalt');for(let i=0;i<12;i++)B(.2,.02,1.8,0xffe08a,-12+i*3,.03,0,{ns:true});
-  B(60,.2,.4,0x9a9aa2,0,.1,-7,{ns:true});for(const x of[-14,12])treeIn(root,x,-10,1,0x4a9a4a,0x3a8a3a);
-  const g=new THREE.Group();root.add(g);carBody(g,0xe85a3a,-1.2,2.4,Math.PI/2,false);carBody(g,0x3a6ac8,2.8,2.1,Math.PI/2+.08,false);
-  const h1=glow(.4,.4,.2,0xffb040,-1.2,1.5,5,root),h2=glow(.4,.4,.2,0xffb040,1.4,1.5,4.6,root);
-  signT(root,'△',0,.9,4.4,1.2,'#ff3a3a','#fff',0);
-  const o=regScene('car_fender',{root,cx,big:true,spots:{stand:{x:-2.6,y:0,z:.2,yaw:.5}},cam:{pos:[7,8.4,11.6],look:[.4,.8,1.6]},env:{hemi:.85,sun:.7},bg:0xcfdcea});
-  o.tick=T=>{const f=Math.sin(T*6)>0;setC(h1,f?0xffb040:0x503010);setC(h2,f?0x503010:0xffb040)};
-  addNpc(o,2,.2,-2.4,{pose:'wave',age:44,male:true,outfit:{top:0x6a7a8a,bottom:0x2a2a38,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222}});
-})();
-(function(){   // 🔧 정비소
-  const {root,B,o}=homeScene('car_garage',16,10,5,0x7a7a82,0xc8c8d0,0x5a5a62,'concrete',null,{stand:{x:-4.2,y:0,z:2.4,yaw:Math.PI/3}},{pos:[10.4,7,9.6],look:[0,1.4,-.6]},{hemi:.7,sun:.35},0x8a8a92);
-  const g=new THREE.Group();g.position.y=1.6;root.add(g);carBody(g,0x3a6ac8,0,-1,Math.PI/2,false);B(.3,1.6,.3,0x888,-2,.8,-1);B(.3,1.6,.3,0x888,2,.8,-1);
-  B(6,.2,.6,0xe0b030,0,.1,3.4,{ns:true}).visible=false;
-  B(.2,2.6,6,0x9a6a3a,-7.7,1.6,-.4);for(let r=0;r<3;r++)for(let i=0;i<6;i++)B(.2,.3,.6,[0xcc4a4a,0x4a7acc,0xe0b04a,0x888][(r+i)%4],-7.4,1+r*.8,-2.6+i*.9,{ns:true});
-  for(let i=0;i<4;i++)B(1,.35,1,0x15151c,5.6,.2+i*.36,-3.4+(i%2)*.1,{ns:true});
-  signT(root,'정비 · 점검',3.6,3.2,-4.9,3.4,'#c84a2a','#fff',0);
-  const lt=new THREE.PointLight(0xffffff,.9,24);lt.position.set(0,4.4,0);root.add(lt);
-  addNpc(o,-1.2,2.6,Math.PI,{pose:'idle',age:42,male:true,outfit:{top:0x3a5a8a,bottom:0x3a5a8a,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222}});
-})();

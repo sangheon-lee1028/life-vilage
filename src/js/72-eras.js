@@ -1,24 +1,24 @@
 /* ===== 🕰️ 시대 이벤트: 그 해에만 있었던 일들 =====
  * 2018 평창 동계올림픽(스포츠를 많이 본다) · 2020 코로나19(마스크, 여행 못 감, 비대면 수업, 집에 자주 있음)
  * 2018 마카롱 · 2023 탕후루 · 2024 두바이 초콜릿 · 2025 두쫀쿠 열풍  —  달력은 화면의 연도(dispYear)와 월(monthNo)을 기준으로 한다. */
-for(const [k,sc,po] of [['era_news','covid_news','sit'],['era_mac','macaron_shop','idle'],['era_arena','olympic_arena','idle'],['era_olyhome','olympic_home','sit'],['era_tang','tanghulu_shop','idle'],['era_dubai','dubaichoco_shop','idle'],['era_ddk','dujjonku_shop','idle']])W3_MAP[k]={scene:sc,pose:po};
+for(const [k,sc,po] of [['era_news','covid_news','sit'],['era_mac','macaron_shop','idle'],['era_arena','olympic_arena','idle'],['era_olyhome','home','sit'],['era_tang','tanghulu_shop','idle'],['era_dubai','dubaichoco_shop','idle'],['era_ddk','dujjonku_shop','idle']])W3_MAP[k]={scene:sc,pose:po};
 const eraY=()=>dispYear();
 const covid=()=>eraY()===2020;
 /* ---- 코로나19 (2020년 한 해): 여행·모임 금지, 비대면 수업 ---- */
-const _invalidEra=hookIn('invalid');
-_invalidEra.wrap=function(a){
+invalidRule('코로나-거리두기',function(a){
   if(S&&covid()&&!['army','prison'].includes(S.stage)){
     if(['travel','concert','abroad'].includes(a))return '코로나19로 거리두기 중이라 갈 수 없어… (2020년)';
     if(['club','hunting','gwating','blind'].includes(a))return '집합금지·거리두기 기간이야…';
   }
-  return _invalidEra(a);
-};
+});
 const eraScene=sc=>{
   if(S&&covid()&&['middle','high','univ'].includes(S.stage)&&['school','campus','dept','library','academy','classroom','entrance'].includes(sc))return 'online';   // 비대면 수업: 집에서 화면으로
   return sc};
 const COVID_LINES=['😷 마스크를 쓰고 외출했다. 안경에 김이 서려 한참을 닦았다.','📱 온라인 수업 화면 속 친구들의 얼굴이 네모 칸에 갇혀 있다. 카메라를 켜는 사람은 거의 없다.','🧴 손 소독제와 여분 마스크가 가방 속 필수품이 됐다.','📺 오늘도 뉴스는 확진자 수 이야기뿐이다.','🏠 집에서 보내는 시간이 길어졌다. 창밖을 멍하니 바라보는 날이 늘었다.','🍜 배달 음식과 홈카페가 일상이 됐다.','🧘 거실 한쪽에서 홈트를 따라 해 봤다. 이웃집 눈치도 봤다.','🎮 친구들과 만나는 대신 온라인 게임으로 안부를 묻는다.'];
 /* ---- 평창 올림픽(2018년 2월) 열기 ---- */
 const OLY_LINES=['🏅 올림픽 중계를 보며 소리를 질렀다. 쇼트트랙 결승은 심장이 터질 것 같았다.','🥌 컬링 경기가 이렇게 재밌을 줄이야! 규칙을 검색하며 응원했다.','⛷️ 스키점프와 스노보드의 아슬아슬한 순간에 숨을 멈췄다.','📺 종일 중계를 틀어 놓고 메달 소식을 기다렸다. 온 나라가 같은 화면을 본다.','🇰🇷 경기가 끝날 때마다 가족과 함께 박수를 쳤다.'];
+/* 유행한 기간 안에서만, 달마다 확률로 한 번 나온다 (두바이 초콜릿 2024.5~2025.4 · 두쫀쿠 2025.11~2026.5). 무조건 나오지는 않는다 */
+const eraWin=(y1,m1,y2,m2,p)=>{const v=eraY()*12+monthNo();return v>=y1*12+m1&&v<=y2*12+m2&&Math.random()<p};
 /* ---- 시대별 이벤트 정의 ---- */
 const ERA_EVENTS=[
  {id:'olympic',test:()=>eraY()===2018&&monthNo()===2,title:'🏅 평창 동계올림픽이 열렸다!',text:()=>'2018년 2월, 평창에서 동계올림픽이 열렸다. 온 나라가 쇼트트랙, 컬링, 스켈레톤, 아이스하키 이야기뿐이다. 어떻게 즐길까?',opts:[
@@ -38,12 +38,12 @@ const ERA_EVENTS=[
   ['🍓 친구들과 줄 서서 먹으러 간다','딸기·샤인머스켓 · -5만원',()=>{playD('era_tang');applyFx({money:-5,happy:7,social:3});S.hist.push(`${S.year} 🍓 탕후루를 먹으러 갔다`);return '한참 줄을 선 끝에 딸기 탕후루 하나를 받았다. 바삭, 소리와 함께 설탕이 깨졌다. 치아에 끈적하게 달라붙는 것까지 추억이었다. (행복 +7, 인맥 +3)'}],
   ['🏠 집에서 직접 만들어 본다','설탕 대소동',()=>{applyFx({money:-3,happy:5,spec:1});S.hist.push(`${S.year} 🍓 집에서 탕후루를 만들어 봤다`);return '설탕물을 졸이다 냄비에 눌어붙고 부엌이 난장판이 됐다. 그래도 한 꼬치는 성공했다. (행복 +5, 스펙 +1)'}],
   ['🙅 치아 건강이 걱정돼서 패스한다','건강 우선',()=>{applyFx({health:1,mental:1});return '"이가 상하면 큰일이야"라며 참았다. 친구들의 후기를 구경하는 것으로 만족했다. (체력 +1, 멘탈 +1)'}]]},
- {id:'dubaichoco',test:()=>eraY()===2024&&monthNo()>=11,title:'🍫 두바이 초콜릿 열풍',text:()=>'두바이 초콜릿이 화제다. 바삭한 카다이프와 피스타치오 크림, 한 입 베어 물면 와삭! 오픈 시간마다 가게 앞에 줄이 선다. 한번 먹어 볼까?',opts:[
+ {id:'dubaichoco',test:()=>eraWin(2024,5,2025,4,.06),title:'🍫 두바이 초콜릿 열풍',text:()=>'두바이 초콜릿이 화제다. 바삭한 카다이프와 피스타치오 크림, 한 입 베어 물면 와삭! 오픈 시간마다 가게 앞에 줄이 선다. 한번 먹어 볼까?',opts:[
   ['🍫 오픈런을 해서라도 먹으러 간다','품절 위험 · -12만원',()=>{if(Math.random()<.65){playD('era_dubai');applyFx({money:-12,happy:9,social:2});S.hist.push(`${S.year} 🍫 두바이 초콜릿을 먹었다`);return '새벽부터 줄을 서서 마지막 한 개를 손에 넣었다. 와삭! 피스타치오 크림이 입안에서 퍼졌다. 가격만큼 값어치가 있었다. (행복 +9, 인맥 +2)'}
      playD('era_dubai');applyFx({money:-3,happy:-1});return '기다림 끝에 "방금 품절됐어요"라는 말을 들었다. 허탈했지만 줄 선 사람들과 서로 웃었다. (행복 -1)'}],
   ['🏪 편의점에 들어오길 기다린다','느긋하게 · -6만원',()=>{applyFx({money:-6,happy:5});S.hist.push(`${S.year} 🍫 편의점 두바이 초콜릿을 먹었다`);return '몇 주 뒤 편의점 신상품으로 나온 초콜릿을 샀다. 줄이 없어서 오히려 마음 편히 먹었다. (행복 +5)'}],
   ['👩‍🍳 집에서 직접 만들어 본다','카다이프 대소동',()=>{applyFx({money:-4,happy:4,spec:1});S.hist.push(`${S.year} 🍫 집에서 두바이 초콜릿을 만들어 봤다`);return '카다이프를 볶고 크림을 만들고 초콜릿으로 감쌌다. 모양은 못났지만 맛은 꽤 그럴듯했다. (행복 +4, 스펙 +1)'}]]},
- {id:'dujjonku',test:()=>eraY()===2025&&monthNo()>=11,title:'🍪 두쫀쿠 열풍',text:()=>'이번에는 "두쫀쿠"(두바이 쫀득 쿠키)다. 겉은 쫀득, 속은 바삭한 카다이프와 피스타치오 크림. SNS 후기가 쏟아지고 가게마다 품절이다. 한번 먹으러 가 볼까?',opts:[
+ {id:'dujjonku',test:()=>eraWin(2025,11,2026,5,.10),title:'🍪 두쫀쿠 열풍',text:()=>'이번에는 "두쫀쿠"(두바이 쫀득 쿠키)다. 겉은 쫀득, 속은 바삭한 카다이프와 피스타치오 크림. SNS 후기가 쏟아지고 가게마다 품절이다. 한번 먹으러 가 볼까?',opts:[
   ['🍪 가게를 돌며 구하러 다닌다','줄 서기 · -10만원',()=>{if(Math.random()<.6){playD('era_ddk');applyFx({money:-10,happy:9,social:2});S.hist.push(`${S.year} 🍪 두쫀쿠를 먹었다`);return '세 번째 가게에서 마지막 두 개를 손에 넣었다. 쫀득하게 씹히다 바삭한 속이 터졌다. 사진을 찍고 나서야 한 입 베어 물었다. (행복 +9, 인맥 +2)'}
      playD('era_ddk');applyFx({money:-2,happy:-1});return '세 곳을 돌았지만 모두 품절이었다. 후기 영상만 보며 아쉬워했다. (행복 -1)'}],
   ['📦 온라인으로 예약 주문한다','기다림 · -9만원',()=>{applyFx({money:-9,happy:5});S.hist.push(`${S.year} 🍪 두쫀쿠를 예약 주문했다`);return '예약 주문 알림을 몇 주 기다린 끝에 택배 상자가 도착했다. 포장을 뜯는 순간이 가장 즐거웠다. (행복 +5)'}],

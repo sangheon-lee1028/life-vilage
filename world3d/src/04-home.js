@@ -12,6 +12,12 @@ function chair(root,x,z,seat,back){   // 앉는 사람이 -z 를 보고 앉는 �
   box(1,.12,1,seat,x,.46,z,root);box(1,.5,.1,back||seat,x,.82,z+.46,root);
   for(const dx of[-.4,.4])for(const dz of[-.4,.4])box(.1,.42,.1,0x333,x+dx,.21,z+dz,root,{ns:true});
 }
+function schoolChair(root,x,z,col){   // 어른 몸 크기에 맞춘 학교 의자(앉는 사람이 -z 를 본다). (x,z)는 앉는 면의 가운데, 앉는 면 높이 .54 = 기본 앉은 자세의 엉덩이 높이
+  col=col==null?0xd9a84a:col;
+  box(1.15,.12,1.05,col,x,.48,z,root);box(1.15,.62,.1,col,x,.9,z+.5,root);
+  for(const dx of[-.5,.5]){box(.08,.38,.08,0x5a5f68,x+dx,.73,z+.5,root,{ns:true});for(const dz of[-.42,.42])box(.08,.42,.08,0x5a5f68,x+dx,.21,z+dz,root,{ns:true})}
+  box(1.0,.05,.05,0x5a5f68,x,.24,z+.42,root,{ns:true});for(const dx of[-.5,.5])box(.05,.05,.84,0x5a5f68,x+dx,.24,z,root,{ns:true});   // 앞쪽엔 가로대가 없어 정강이가 겹치지 않는다
+}
 function bookRow(root,x0,y,z,n,dir,hh){const cols=[0xcc4a4a,0x4a7acc,0x4acc8a,0xccb64a,0x9a5acc,0xdd8a3a];for(let i=0;i<n;i++)box(.18,hh||.8,.5,cols[i%6],x0+i*.2*dir,y,z,root,{ns:true})}
 
 function buildHome(tier,cx){
@@ -44,7 +50,7 @@ function buildHome(tier,cx){
     B(.2,3.4,1.8,0x8a5a2b,-W/2+.1,1.7,3.4);   // 문
     // 천장 샹들리에 대신 은은한 바닥 조명
     L(0xfff0d0,.9,1,6.5,1,40);L(0xffd9a0,.5,-5,3,-4,18);
-    spots={sit:{x:-4.8,y:0,z:-3.75,yaw:Math.PI},bed:{x:4.6,y:1.14,z:-1.3},stand:{x:0,y:0,z:1.5,yaw:.5},door:{x:-6.4,z:3.4}};
+    spots={sit:{x:-4.8,y:0,z:-3.75,yaw:Math.PI},bed:{x:4.6,y:1.14,z:-3.9},stand:{x:0,y:0,z:1.5,yaw:.5},door:{x:-6.4,z:3.4}};
     cam={pos:[12.5,8.8,9.5],look:[-.2,1.6,-1.2]};env={hemi:.78,sun:.55};
   }else if(tier==='mid'){
     const W=13,D=11,H=5.2;const B=roomShell(root,W,D,H,0xd2a86a,0xefe3a8,0xd8cfae,'wood');
@@ -65,7 +71,7 @@ function buildHome(tier,cx){
     B(2.2,1.4,1.2,0xd9d2c0,5.4,.7,2.4);B(.9,.9,.5,0xc8c4b8,5.4,1.85,2.4);
     B(.2,3.2,1.6,0x8a5a2b,-W/2+.1,1.6,3);
     L(0xfff4dc,.8,1,5,1,34);
-    spots={sit:{x:-3.3,y:0,z:-3.25,yaw:Math.PI},bed:{x:3.7,y:.96,z:-.7},stand:{x:0,y:0,z:1.5,yaw:.5}};
+    spots={sit:{x:-3.3,y:0,z:-3.25,yaw:Math.PI},bed:{x:3.7,y:.96,z:-3.2},stand:{x:0,y:0,z:1.5,yaw:.5}};
     cam={pos:[11,7.8,8.6],look:[-.4,1.5,-1]};env={hemi:.72,sun:.5};
   }else{
     const W=9,D=8,H=4.6;const B=roomShell(root,W,D,H,0x8a7d6a,0xb5a789,0x7a6e58,'concrete');
@@ -93,7 +99,7 @@ function buildHome(tier,cx){
     B(.05,.05,W-.6,0x333,-W/2+.4,3.6,0,{ns:true});for(const [z,c] of[[-2.8,0xdd6a6a],[-1.4,0x6aa0dd],[0,0xd8d0a0],[1.6,0x9a7acc]])B(.08,.9,.7,c,-W/2+.4,3.1,z,{ns:true});
     B(.2,3.4,1.5,0x7a6a50,-W/2+.1,1.7,2.6);   // 합판 문
     L(0xffcf7a,.85,0,3.1,-.3,16);
-    spots={sit:{x:-2.2,y:0,z:-2.05,yaw:Math.PI},bed:{x:2.6,y:.5,z:.2},stand:{x:0,y:0,z:1.4,yaw:.5}};
+    spots={sit:{x:-2.2,y:0,z:-2.05,yaw:Math.PI},bed:{x:2.6,y:.5,z:-2.0},stand:{x:0,y:0,z:1.4,yaw:.5}};
     cam={pos:[8.8,6.6,7.4],look:[-.2,1.3,-.8]};env={hemi:.5,sun:.28};
   }
   return {root,spots,cam,env,lights,tier,cx};

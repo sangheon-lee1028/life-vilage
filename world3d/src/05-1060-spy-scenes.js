@@ -66,7 +66,7 @@
     B(.8,3.6,.8,0x4a3422,-5.4,1.8,-4);for(let i=0;i<6;i++)M(new THREE.SphereGeometry(1.5-i*.1,10,8),0x2a5a3a,-5.4+Math.sin(i*2)*1,3.6+i*.55,-4+Math.cos(i*2)*.8,0x0a1a0a);
     for(const [x,z] of[[5,-4.4],[6.4,-1],[-7,2]])k.plant(x,z,1.6);
     M(new THREE.CylinderGeometry(.9,.9,.06,16),0xc83a3a,-3.4,2.4,-.2).scale.set(1,.5,1);B(.04,1.8,.04,0x2a2a2a,-3.4,1.5,-.2,{ns:true});
-    const rain=[];for(let i=0;i<120;i++){const m=glow(.025,.5,.025,0xaac8f0,(Math.random()-.5)*15,Math.random()*6,(Math.random()-.5)*11,k.root);m.userData.s=.14+Math.random()*.1;rain.push(m)}
+    const rain=[];for(let i=0;i<120;i++){const m=glow(.025,.5,.025,0xaac8f0,(RND()-.5)*15,RND()*6,(RND()-.5)*11,k.root);m.userData.s=.14+RND()*.1;rain.push(m)}
     k.o.tick=(T)=>{for(const m of rain){m.position.y-=m.userData.s*3;if(m.position.y<0)m.position.y=6}};
     k.npc(-3.4,-.2,0,'idle',true,38,GKOUT(0x6a5a4a,0x3a3a3a,{jacket:0x6a5a4a}));k.npc(3.8,1.6,PI,'idle',false,31,GKOUT(0x2a2a34,0x1a1a22,{jacket:0x2a2a34}));
   })();

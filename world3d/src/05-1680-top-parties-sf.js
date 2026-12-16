@@ -11,12 +11,12 @@
     if(sky)canvasPlane(360,190,720,380,sky,root,0,46,-70).material.fog=false;
     const o=regScene(key,{root,cx,big:true,spots:{stand:spot,sit:spot},cam,env,bg:bgc});
     const M=(g,c,x,y,z,em,op)=>{const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:c,emissive:em||0,transparent:op!=null,opacity:op!=null?op:1}));m.position.set(x,y,z);root.add(m);return m};
-    const k={root,B,o,M,ticks:[]};k.npc=(x,z,yaw,pose,outfit,y)=>addNpc(o,x,z,yaw||0,{pose:pose||'aim',age:24+Math.floor(Math.random()*12),male:true,outfit,y});return k};
+    const k={root,B,o,M,ticks:[]};k.npc=(x,z,yaw,pose,outfit,y)=>addNpc(o,x,z,yaw||0,{pose:pose||'aim',age:24+Math.floor(RND()*12),male:true,outfit,y});return k};
   const grp=(p,x,y,z)=>{const g=new THREE.Group();g.position.set(x||0,y||0,z||0);p.add(g);return g};
   /* 적 실루엣 + 총구 섬광 */
   const sil=(k,x,y,z,col)=>{const g=grp(k.root,x,y,z),b=Bx(g);b(.6,1.5,.4,col||0x15151a,0,.9,0,{ns:true});b(.4,.4,.4,col||0x15151a,0,1.85,0,{ns:true});b(.12,.12,.9,0x0a0a0a,.3,1.35,.4,{ns:true});const f=glow(.3,.3,.3,0xffd060,.3,1.35,.9,g);return f};
   /* 예광탄: a 에서 b 로 날아가는 빛줄기 */
-  const TRACERS=(k,list,n,col)=>{const ts=[];for(let i=0;i<n;i++){const m=glow(.06,.06,1.2,col,0,0,0,k.root);ts.push([m,list[i%list.length],Math.random()])}
+  const TRACERS=(k,list,n,col)=>{const ts=[];for(let i=0;i<n;i++){const m=glow(.06,.06,1.2,col,0,0,0,k.root);ts.push([m,list[i%list.length],RND()])}
     k.ticks.push(T=>ts.forEach(([m,[a,b],o])=>{const u=(T*1.6+o)%1;m.position.set(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u);m.lookAt(b[0]+k.root.position.x,b[1],b[2]);m.visible=u<.92}))};
   /* 폭발: 커졌다 사라지는 불덩이 + 섬광 + 파편 */
   const BOOM=(k,x,y,z,period,offset,scale)=>{const s=scale||1,balls=[],deb=[];for(let i=0;i<7;i++)balls.push(k.M(sphOf(1),[0xffe07a,0xff9a2a,0xff5a1a,0x5a5a5a][i%4],x+(i%3-1)*.6*s,y+(i%2)*.5*s,z,[0xaa8a20,0xaa5000,0xaa2a00,0][i%4],.9));
@@ -35,7 +35,7 @@
     [[-14,-16,8,10],[-4,-20,10,13],[8,-17,8,9],[17,-14,6,11]].forEach(([x,z,w,h],j)=>{B(w,h,4,[0x6a625a,0x5a544e,0x726a60,0x645c54][j],x,h/2,z);B(w*.4,1.6,4.2,0x3a3632,x+w*.25,h-.5,z,{ns:true});
       for(let r=0;r<Math.floor(h/3);r++)for(let i=0;i<Math.floor(w/2.6);i++){const wx=x-w/2+1.4+i*2.6,wy=2+r*3;B(1.4,1.6,.1,0x1a1614,wx,wy,z+2.05,{ns:true});if((i+r+j)%2===0)flashes.push(sil(k,wx,wy-1.2,z+1.8,0x0e0c0c))}});
     /* 거리의 잔해와 불타는 차 */
-    for(let i=0;i<14;i++)B(1+Math.random()*1.6,.4+Math.random(),1+Math.random()*1.4,0x6a625a,-16+i*2.4,.4,-8+(i%3)*1.6).rotation.y=i;
+    for(let i=0;i<14;i++)B(1+RND()*1.6,.4+RND(),1+RND()*1.4,0x6a625a,-16+i*2.4,.4,-8+(i%3)*1.6).rotation.y=i;
     for(let i=0;i<8;i++)flashes.push(sil(k,-14+i*4,0,-9.6+(i%2)*.8,0x101010));
     const car=grp(k.root,6,0,-6),cb=Bx(car);cb(4,1,2,0x2a2a2a,0,.6,0);cb(2.2,.8,1.8,0x1a1a1a,-.2,1.4,0);car.rotation.y=.5;
     const fire=[];for(let i=0;i<5;i++)fire.push(M(new THREE.ConeGeometry(.5,1.6,5),[0xff6a1a,0xffb030][i%2],5+i*.5,2.2,-6+(i%2)*.4,[0xaa3000,0xaa6a00][i%2]));
@@ -110,7 +110,7 @@
     /* 정문 폭파 */
     BOOM(k,0,2,-9.6,5,0,1.6);SMOKE(k,[[0,3,-10],[-12,4.5,-18]],0x3a3e44,5);
     /* 눈 */
-    const sn=[];for(let i=0;i<120;i++)sn.push([box(.08,.08,.08,0xffffff,0,0,0,k.root,{ns:true}),Math.random()*40-20,Math.random()*16,Math.random()*30-22,Math.random()]);
+    const sn=[];for(let i=0;i<120;i++)sn.push([box(.08,.08,.08,0xffffff,0,0,0,k.root,{ns:true}),RND()*40-20,RND()*16,RND()*30-22,RND()]);
     canvasPlane(7,1.2,700,120,(c,w,h)=>{c.fillStyle='rgba(4,8,6,.85)';c.fillRect(0,0,w,h);c.strokeStyle='#c82a2a';c.lineWidth=5;c.strokeRect(4,4,w-8,h-8);c.fillStyle='#ff4a4a';c.font="bold 26px 'Malgun Gothic',sans-serif";c.fillText('■ TOP SECRET',18,36);c.fillStyle='#8aff9a';c.font="bold 40px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('기밀 임무 · 작전명 「새벽별」',w/2+40,h/2+12)},k.root,6,9.6,-6);
     const ml=new THREE.PointLight(0x8aaae0,1,60);ml.position.set(-6,14,6);k.root.add(ml);
     k.ticks.push(T=>{rot.rotation.y=T*16;hg.position.y=10.5+Math.sin(T*.8)*.2;

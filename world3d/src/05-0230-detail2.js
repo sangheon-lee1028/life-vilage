@@ -1,7 +1,7 @@
 /* ===== 직장 · 가게 · 집 · 병원 디테일 2차 보강: 움직이는 소품(김·연기·깜빡이는 화면)과 생활 소품 ===== */
 /* 위로 피어오르는 김·연기: 입자 n 개 */
 function steam(root,x,y,z,n,col,h,spread,size){
-  const m=[];for(let i=0;i<n;i++){const b=box(size||.16,size||.16,size||.16,col,x,y,z,root,{ns:true});b.userData.o=Math.random()*10;m.push(b)}
+  const m=[];for(let i=0;i<n;i++){const b=box(size||.16,size||.16,size||.16,col,x,y,z,root,{ns:true});b.userData.o=RND()*10;m.push(b)}
   return T=>{for(const b of m){const k=((T*.6+b.userData.o)%1);b.position.set(x+Math.sin(T*1.3+b.userData.o)*(spread||.25)*k,y+k*(h||1.6),z+Math.cos(T+b.userData.o)*(spread||.25)*k);b.scale.setScalar(.5+k*1.2)}}}
 /* 두 색을 오가는 화면(모니터·TV) */
 const flick=(m,a,b,per)=>T=>setC(m,Math.floor(T/(per||1))%2?a:b);
@@ -9,7 +9,7 @@ const homeAug=(tier,fn)=>LATE.push(()=>{const h=WORLD.home[tier];if(!h)return;co
 /* ======================= 직장 ======================= */
 aug('office',(root,B,o,tick)=>{   // 중견·중소기업 사무실
   B(1,1.4,.8,0xdfe6ee,7,.7,-5);B(.5,.5,.5,0x6ab8e8,7,1.7,-5,{ns:true});B(1.4,1,.9,0x4a4a52,5.4,.5,-5.2);const pr=glow(.9,.08,.6,0x7aff9a,5.4,1.05,-5.2,root);   // 정수기·복합기
-  canvasPlane(3,1.8,300,180,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.strokeStyle='#2a5fa8';c.lineWidth=4;c.beginPath();c.moveTo(20,150);for(let x=20;x<280;x+=20)c.lineTo(x,150-Math.random()*100);c.stroke();c.fillStyle='#333';c.font="bold 22px 'Malgun Gothic',sans-serif";c.fillText('이번 분기 목표 120%',20,34)},root,-6,3.4,-6.5+.1);
+  canvasPlane(3,1.8,300,180,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.strokeStyle='#2a5fa8';c.lineWidth=4;c.beginPath();c.moveTo(20,150);for(let x=20;x<280;x+=20)c.lineTo(x,150-RND()*100);c.stroke();c.fillStyle='#333';c.font="bold 22px 'Malgun Gothic',sans-serif";c.fillText('이번 분기 목표 120%',20,34)},root,-6,3.4,-6.5+.1);
   for(const [x,z,c] of[[-7.6,4,0x3f9a4a],[7.4,3,0x3f9a4a]]){B(.8,.7,.8,0xb06a3a,x,.35,z);B(1.2,1.6,1.2,c,x,1.5,z)}
   tick(T=>setC(pr,Math.sin(T*4)>.3?0x7aff9a:0x3a8a4a));
 });
@@ -47,7 +47,7 @@ aug('work_studio',(root,B,o,tick)=>{   // 도자기 물레 · 마네킹 · 물�
   const wheel=meshIn(root,cylOf(.7,.7,.16,16),0xd8c8a8,5.6,.95,-3);B(1.6,.9,1.4,0x8a6a4a,5.6,.45,-3);const pot=meshIn(root,cylOf(.28,.38,.7,12),0xc8784a,5.6,1.4,-3);
   tick(T=>{wheel.rotation.y=T*3;pot.rotation.y=T*3});
   B(.1,1.6,.1,0x6a4a2a,-6.6,.8,-2);meshIn(root,sphOf(.3),0xe8d8c0,-6.6,1.9,-2);B(.8,1.3,.4,0xf4a8c0,-6.6,1.2,-2,{ns:true});   // 드레스 마네킹
-  for(let i=0;i<14;i++)B(.5+Math.random()*.6,.02,.4+Math.random()*.5,[0xff6a8a,0x4a8ae8,0xffd23f,0x3add8a][i%4],-4+Math.random()*8,.04,.5+Math.random()*4,{ns:true});
+  for(let i=0;i<14;i++)B(.5+RND()*.6,.02,.4+RND()*.5,[0xff6a8a,0x4a8ae8,0xffd23f,0x3add8a][i%4],-4+RND()*8,.04,.5+RND()*4,{ns:true});
 });
 aug('work_lab',(root,B,o,tick)=>{   // 끓는 플라스크 · 원심분리기 · 경고 표지
   const fl=meshIn(root,cylOf(.2,.36,.6,10),0x4acc8a,-2.6,1.45,-2);tick(T=>{fl.scale.set(1,1+Math.sin(T*5)*.04,1)});tick(steam(root,-2.6,1.9,-2,6,0xd8f4e4,1.3,.25,.12));

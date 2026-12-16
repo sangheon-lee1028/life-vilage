@@ -39,15 +39,12 @@ for(const e of NU_EV){
 }
 DEX.push({id:'sl_nu_chore',cat:'직업',ico:'🩺',name:'병동의 하루',rar:1,hint:'간호사로 병동 회진·수액·잡일 겪기',desc:'환자의 숨소리와 수액 방울 소리로 하루가 지나갔다.',test:()=>!!(S&&S.nuChore)});
 (function(){
-  const _tk=hookIn('tick');
-  _tk.wrap=function(){
-    const r=_tk.apply(this,arguments);
+  tickStep('nurse-chores',function(){
     try{
-      if(!S||S.over||S.pending||S.stage!=='job'||!S.job||S.job.title!=='간호사')return r;
-      if(S.nuCool>0){S.nuCool--;return r}
-      if((S.nuN||0)>=9)return r;
+      if(!S||S.over||S.pending||S.stage!=='job'||!S.job||S.job.title!=='간호사')return;
+      if(S.nuCool>0){S.nuCool--;return}
+      if((S.nuN||0)>=9)return;
       if(Math.random()<.22){S.pending=NU_EV[Math.floor(Math.random()*NU_EV.length)].id;S.nuCool=2;S.nuN=(S.nuN||0)+1}
     }catch(e){console.warn('nurse-chores',e)}
-    return r;
-  };
+    });
 })();
