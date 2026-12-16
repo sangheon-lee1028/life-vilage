@@ -6,9 +6,9 @@ const P_SKIN=[0xffdcc0,0xf6cfa8,0xeab88f,0xc99a6e],P_HAIR=[0x2b1d14,0x3a2418,0x1
 function PEOPLE(k,list,o){
   o=o||{};const N=list.length;if(!N)return null;
   /* 이미 만들어 둔 '진짜 사람'(addNpc)으로 그린다. 수백 명이면 무거우니 장면당 최대 CAP 명만 고르게 남기고 나머지는 줄인다 */
-  if(k.o&&typeof addNpc==='function'&&!o.instanced){const CAP=o.cap||42,step=Math.max(1,Math.ceil(N/CAP)),pose=o.anim==='sit'?'sit':o.anim==='still'?'idle':'wave';let n=0;
+  if(k.o&&typeof addNpc==='function'&&!o.instanced){const left=Math.max(0,(o.cap||42)-(k.o.crowdN||0));if(left<=0)return ()=>{};const CAP=left,step=Math.max(1,Math.ceil(N/CAP))   /* 장면 전체 합계로 막는다: 여러 번 불러도 한 장면에 최대 42명(o.cap 으로 바꿈) */,pose=o.anim==='sit'?'sit':o.anim==='still'?'idle':'wave';let n=0;
     const flat=!list.some(p=>p.y),kc=flat?Math.max(.35,1/Math.sqrt(step)):1,fx=list.reduce((a,p)=>a+p.x,0)/N,fz=Math.min(...list.map(p=>p.z));   // 평평한 바닥 관중은 줄인 만큼 무대 앞 가운데로 모아 빽빽하게(듬성듬성 흩어져 보이지 않게)
-    list.forEach((p,i)=>{if(i%step)return;n++;p=Object.assign({},p,{x:fx+(p.x-fx)*kc,z:fz+(p.z-fz)*kc});addNpc(k.o,p.x,p.z,p.yaw||0,{pose,y:p.y,age:20+(i*7)%30,male:i%2===0,hair:p.hair,outfit:{top:p.top,bottom:p.bottom!=null?p.bottom:0x2a2a38,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:p.cap!=null?p.cap:null}})});
+    list.forEach((p,i)=>{if(i%step||(k.o.crowdN||0)>=(o.cap||42))return;n++;k.o.crowdN=(k.o.crowdN||0)+1;p=Object.assign({},p,{x:fx+(p.x-fx)*kc,z:fz+(p.z-fz)*kc});addNpc(k.o,p.x,p.z,p.yaw||0,{pose,y:p.y,age:20+(i*7)%30,male:i%2===0,hair:p.hair,outfit:{top:p.top,bottom:p.bottom!=null?p.bottom:0x2a2a38,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:p.cap!=null?p.cap:null}})});
     return ()=>{}}
   /* 상자 대신 둥근 모양: 둥근 머리·머리카락, 목, 둥근 몸통, 원통 팔다리, 손, 신발 (전부 인스턴스라 수백 명이어도 가볍다) */
   const mk=(g,n,basic)=>{const m=new THREE.InstancedMesh(g,basic?new THREE.MeshBasicMaterial({color:0xffffff}):new THREE.MeshLambertMaterial({color:0xffffff}),n);m.frustumCulled=false;k.root.add(m);return m};

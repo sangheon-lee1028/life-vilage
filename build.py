@@ -68,6 +68,12 @@ def w3d_src_hashes():
     for f in sorted(glob.glob(os.path.join(W3D_SRC, '[0-9]*.js'))):
         out[os.path.basename(f)] = hashlib.md5(open(f, 'rb').read()).hexdigest()
     return out
+def tidy_bake_stale():
+    """정리 결과 저장본(world3d/tidy_bake.json)을 만든 뒤 바뀐 장면 파일 이름들. 저장본은 장면 좌표를 그대로 덮어쓰니, 장면을 고치면 다시 만들어야 한다"""
+    hp = os.path.join(ROOT, 'world3d', 'tidy_bake_src.json')
+    old = json.load(open(hp, encoding='utf-8')) if os.path.exists(hp) else {}
+    new = w3d_src_hashes()
+    return sorted(k for k in set(old) | set(new) if old.get(k) != new.get(k) and k[:2] in ('01', '02', '05', '08'))
 def scene_map_stale():
     """지도를 만든 뒤 바뀐(또는 새로 생긴·지운) 장면 파일 이름들"""
     hp = os.path.join(ROOT, 'world3d', 'scene_map_src.json')
@@ -432,6 +438,9 @@ if __name__ == '__main__':
         print(f'[신의 관전] js {n}개 → index.html {a:,}자, publish-god-view.html {b:,}자')
     n, a, b = build_village()
     print(f'[인생 마을] js {n}개 → village.html {a:,}자, publish-village.html {b:,}자')
+    ts = tidy_bake_stale()
+    if ts and os.environ.get('NO_W3DMAP') != '1':
+        print(f'⚠ [정리 저장본] 장면 파일 {len(ts)}개가 저장본을 만든 뒤 바뀌었어요 ({", ".join(ts[:5])}{" …" if len(ts) > 5 else ""}). 게임이 옛 정리 결과를 쓸 수 있으니 저장본을 다시 만드세요: python tools/tidy_stamp.py --help')
     stale = scene_map_stale()
     if stale and os.environ.get('NO_W3DMAP') != '1':
         print(f'[장면 지도] 바뀐 장면 파일 {len(stale)}개 ({", ".join(stale[:5])}{" …" if len(stale) > 5 else ""}) → 지도를 다시 만들어요 (1~2분)')
