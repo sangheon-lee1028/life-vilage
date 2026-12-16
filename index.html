@@ -12486,6 +12486,15 @@ window.__afterChoiceMs=4000;
       }
     }catch(e){}
     return r});
+  /* 선택창은 어디서 생겼든 장면이 바뀌고(또는 방금 무언가를 누르고) 5초 뒤에만 보인다. 보인 뒤에 누르면 바로 처리된다 */
+  {const st=document.createElement('style');st.textContent='body.choicewait #choice{visibility:hidden;pointer-events:none}';document.head.appendChild(st);
+  let act=null,since=0,pend=null,showAt=0;
+  const gate=()=>{const now=performance.now();if(V.act!==act){act=V.act;since=now}
+    const p=S&&!S.over&&S.pending&&S.pending!=='salon_ui'&&!window.__noMonthPick?String(S.pending):null;
+    if(p!==pend){pend=p;showAt=p?Math.max(since,window.__choiceDoneAt||0)+window.__evPreviewMs:0}
+    document.body.classList.toggle('choicewait',!!p&&now<showAt)};
+  setInterval(gate,100);
+  setTimeout(()=>hookPost('render','choice-wait',gate),0)}   // 창이 그려지는 순간에도 바로 가린다(번쩍임 방지)
   /* ② 결과 장면이 이벤트 장면과 같으면 결과를 위해 따로 기다리지 않는다 */
   hookAround('chooseOption','choice-hold',_co=>function(){
     const ev=S&&String(S.pending);const r=_co.apply(this,arguments);
