@@ -119,9 +119,10 @@ function outfitKeyFor(scene,sc){
   try{
     const adult=(S.year-2000)>=19&&!['middle','high'].includes(S.stage);
     if(MODEL_SCENES.has(scene))return 'j:model';
-    const gangOn=S.gang&&S.gang.tier>=3;
-    if(gangOn)return 'j:gang';                                                   // 조직원·간부·지역왕은 늘 검은 옷
-    if((S.gang||S.delinqRoute)&&GANG_SCENES.test(scene))return 'j:thug';      // 일진·양아치가 패거리 장면에
+    /* 조직원(일진) 옷은 19살까지, 직장이 없을 때만. 직장을 얻은 뒤에는 그 직업 옷 */
+    const gangAge=(S.year-2000)<=19&&!(S.stage==='job'&&S.job);
+    if(gangAge&&S.gang&&S.gang.tier>=3)return 'j:gang';                       // 조직원·간부·지역왕의 검은 옷
+    if(gangAge&&(S.gang||S.delinqRoute)&&GANG_SCENES.test(scene))return 'j:thug';      // 일진·양아치가 패거리 장면에
     if(S.stage!=='job'||!S.job)return adult&&!['hunt','army','prison'].includes(S.stage)?'casual':'';   // 학생·대학생은 나이대로(교복·캐주얼), 취준생은 정장
     const J=S.job,title=J.title||'';
     const key=OUTFIT_OF_TITLE[title]||(J.tier&&/기업|공기업|공공|은행|사무|정규|계약/.test(J.tier)?'suit':null);
