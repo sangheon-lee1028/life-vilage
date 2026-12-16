@@ -71,7 +71,11 @@ window.MINIGAMES=window.MINIGAMES||{};
   function t2Key(){const i=t2Info();return i&&i.key}
   function t2Watch(){try{const i=t2Info();if(!i||S.over||(S.mgDone&&S.mgDone.t2)||!MG_LIST.t2[i.key])return;
     S.mgLv=S.mgLv||{};const p=S.mgLv[i.key];if(p!=null&&p<3&&i.lv>=3&&!S.mgDue&&choose('t2'))S.mgDue='t2';S.mgLv[i.key]=i.lv}catch(e){}}
-  window.__mgDue=()=>{t2Watch();return !!(S&&!S.over&&S.mgDue&&!S.pending)};
+  /* 단계는 tick 말고 선택창에서도 바뀐다(조직 가입·취업 선택 등): 아직 안 한 공통 게임이 있으면 지금 단계를 보고 띄운다 */
+  function stageWatch(){try{if(!S||S.over||S.mgDue)return;const d=S.mgDone||{};
+    if(S.stage==='high'&&!d.c1&&choose('c1'))S.mgDue='c1';
+    else if((S.stage==='job'||S.stage==='biz')&&!d.c2&&choose('c2'))S.mgDue='c2'}catch(e){}}
+  window.__mgDue=()=>{stageWatch();t2Watch();return !!(S&&!S.over&&S.mgDue&&!S.pending)};
   /* 개발용: 주소에 ?mg=c1a 를 붙이면 바로 그 게임을 해 본다 */
   try{const m=new URLSearchParams(location.search).get('mg');if(m)setTimeout(()=>{document.querySelectorAll('#opening').forEach(e=>e.remove());window.__runMinigame('test',{id:m,test:true}).then(r=>console.log('미니게임 결과',r))},1500)}catch(e){}
 })();

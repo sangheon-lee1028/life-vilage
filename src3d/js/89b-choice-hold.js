@@ -95,7 +95,7 @@ window.__afterChoiceMs=4000;
     }catch(e){}
     return r});
   /* 선택창은 어디서 생겼든 장면이 바뀌고(또는 방금 무언가를 누르고) 5초 뒤에만 보인다. 보인 뒤에 누르면 바로 처리된다 */
-  {const st=document.createElement('style');st.textContent='body.choicewait #choice{visibility:hidden;pointer-events:none}';document.head.appendChild(st);
+  {const st=document.createElement('style');st.textContent='body.choicewait #choice{visibility:hidden;pointer-events:none}body:has(#monthPick) #choice{display:none}';document.head.appendChild(st);
   let act=null,since=0,pend=null,showAt=0;
   const gate=()=>{const now=performance.now();if(V.act!==act){act=V.act;since=now}
     const p=S&&!S.over&&S.pending&&S.pending!=='salon_ui'&&!window.__noMonthPick?String(S.pending):null;
