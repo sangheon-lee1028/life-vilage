@@ -93,7 +93,7 @@
     for(const c of want.concat(['play','family','love','school']))if((q[c]||0)>0)return c;
     return want[0]}
   const isEss=k=>ESS.some(([re])=>re.test(k));
-  const ACTCAT={study:'study',jobprep:'study',groupstudy:'fstudy',exercise:'health',rest:'health',hangout:'play',game:'play',travel:'play',amuse:'play',pool:'play',shop:'play',hobby:'play',concert:'play',pet:'play',looks:'play',salon:'play',
+  const ACTCAT={mil_train:'health',mil_pt:'health',mil_rest:'health',mil_guard:'work',mil_gun:'work',mil_study:'work',study:'study',jobprep:'study',groupstudy:'fstudy',exercise:'health',rest:'health',hangout:'play',game:'play',travel:'play',amuse:'play',pool:'play',shop:'play',hobby:'play',concert:'play',pet:'play',looks:'play',salon:'play',
     date:'love',confess:'love',blind:'love',gwating:'love',marry:'love',familyplan:'love',family:'love',drink:'drink',club:'drink',hunting:'drink',parttime:'work',work:'work',sidejob:'work'};
   const actCat=a=>{let c=ACTCAT[a]||'life';const st=S.stage;
     if(a==='exercise'&&S.sportLike&&SPORT[st])return 'exercise';
