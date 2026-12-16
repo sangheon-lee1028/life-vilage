@@ -49,12 +49,6 @@ const DETAIL={
   {id:'tower',label:'🌃 야경 전망대',desc:'반짝이는 도시 보기',kw:/야경|전망대|별/,lock:s=>s.partner?null:'연인이 있어야 해요',sc:'datetower',fx:{happy:4,mental:2,money:-8},text:n=>`${ga(n)} 연인과 전망대에 올라 반짝이는 도시의 불빛을 한참 내려다봤다.`},
   {id:'bookcafe',label:'📚 북카페',desc:'조용히 책 읽기',kw:/북카페|책방|서점/,lock:s=>s.partner?null:'연인이 있어야 해요',sc:'datebook',fx:{mental:3,grade:1,money:-5},text:n=>`${ga(n)} 연인과 북카페에서 각자 책을 펴 놓고 가끔 눈이 마주쳐 웃었다.`},
   {id:'event',label:'🎂 기념일 이벤트',desc:'특별한 하루',kw:/기념일|이벤트|케이크/,lock:s=>s.partner?null:'연인이 있어야 해요',sc:'anniversary',fx:{happy:3,money:-10},text:n=>`${ga(n)} 연인에게 서툰 솜씨로 기념일을 챙겨 주었다.`}]},
- jobprep:{title:'📝 무엇으로 스펙을 쌓을까요?',opts:()=>[
-  {id:'toeic',sc:'prepexam',label:'🔤 어학·시험',desc:'스펙 +',kw:/토익|어학|영어\s*시험/,fx:{spec:1},text:n=>`${ga(n)} 어학 점수를 올리려 모의고사를 풀었다.`},
-  {id:'cert',sc:'prepcert',label:'📜 자격증',desc:'스펙 ++',kw:/자격증/,fx:{spec:2,grade:-1},text:n=>`${ga(n)} 자격증 기출문제를 반복해서 풀었다.`},
-  {id:'contest',sc:'prepcontest',label:'🏆 공모전·대회',desc:'인맥 +, 스펙 +',kw:/공모전|대회/,fx:{social:2,spec:1},text:n=>`${ga(n)} 공모전 팀을 꾸려 밤새 기획서를 썼다.`},
-  {id:'intern',sc:'prepintern',label:'🪪 대외활동·인턴',desc:'돈 +, 스펙 +',kw:/인턴|대외활동|서포터즈/,fx:{money:20,social:1,spec:1},text:n=>`${ga(n)} 대외활동에 참여해 현장 경험을 쌓았다.`},
-  {id:'portfolio',sc:'prepportfolio',label:'💼 포트폴리오',desc:'결과물 만들기',kw:/포트폴리오|프로젝트/,fx:{spec:2,mental:-1},text:n=>`${ga(n)} 포트폴리오를 한 장 한 장 다듬었다.`}]},
  game:{title:'🎮 어떤 게임을 할까요?',opts:()=>[
   {id:'pc',sc:'gamepc',label:'🖥️ PC 게임',desc:'랭크 도전',kw:/롤|pc\s*게임|랭크|피씨/i,fx:{happy:1},text:n=>`${ga(n)} 랭크 게임을 돌리다 해가 뜨는 걸 봤다.`},
   {id:'mobile',sc:'gamemobile',label:'📱 모바일 게임',desc:'틈틈이 가볍게',kw:/모바일|폰\s*게임/,fx:{mental:1,grade:1,health:1},text:n=>`${ga(n)} 침대에 누워 모바일 게임을 가볍게 즐겼다.`},

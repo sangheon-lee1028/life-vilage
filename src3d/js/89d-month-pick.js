@@ -53,11 +53,18 @@
   const STN={grade:'학업',health:'체력',mental:'멘탈',social:'인맥',happy:'행복',spec:'스펙',money:'만원'};
   const fxText=a=>{const f=(ACT[a]&&ACT[a].fx)||{};return Object.entries(f).filter(([k,v])=>v&&STN[k]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,4).map(([k,v])=>k==='money'?`${v>0?'+':''}${v}만원`:`${STN[k]} ${v>0?'+':''}${v}`).join(' · ')};
   const DESC={work:'일터에서 실력과 돈을 쌓아요'};
+  /* 여행·쇼핑·공연은 스무 살부터 */
+  const grown=()=>S.year-2000>=20;
+  invalidRule('여가-나이',function(a){if(['travel','shop','concert'].includes(a)&&S&&!grown())return '스무 살부터 할 수 있어요.'});
   function options(){
     const out=[],has=a=>out.includes(a),okq=a=>!window.__qAllow||__qAllow(a);   // 칸이 남은 종류만(89e)
     if(!invalid('work')&&okq('work'))out.push('work');
     if(!invalid('groupstudy')&&okq('groupstudy')&&Math.random()<.6)out.push('groupstudy');
-    for(let i=0;i<40&&out.length<3;i++){let a;try{a=freeChoice()}catch(e){a='rest'}if(a&&ACT[a]&&!has(a)&&!invalid(a)&&okq(a))out.push(a)}
+    /* 중·고등학생은 취미·게임, 스무 살부터는 여행·공연 카드가 가끔 낀다. 쇼핑은 드물게 */
+    const extra=(list,p)=>{const c=list.filter(a=>ACT[a]&&!has(a)&&!invalid(a)&&(grown()||okq(a)));if(c.length&&out.length<3&&Math.random()<p)out.push(c[Math.floor(Math.random()*c.length)])};
+    if(['middle','high'].includes(S.stage))extra(['hobby','game'],.7);
+    if(grown()){extra(['travel','concert'],.3);extra(['shop'],.08)}   /* 장면 칸과 상관없이 가끔(89e 에서 추가 장면으로 센다) */
+    for(let i=0;i<40&&out.length<3;i++){let a;try{a=freeChoice()}catch(e){a='rest'}if(a==='shop')continue;if(a&&ACT[a]&&!has(a)&&!invalid(a)&&okq(a))out.push(a)}
     for(const a of ['rest','study','groupstudy','exercise','hangout','date','work'])if(out.length<3&&!has(a)&&!invalid(a)&&okq(a))out.push(a);
     if((S.mental<30||S.health<30)&&!has('rest')&&!invalid('rest')&&okq('rest')&&out.length)out[out.length-1]='rest';
     return out.slice(0,3);
@@ -69,6 +76,8 @@
 #monthPick .mc{width:150px;padding:10px 10px;border-radius:14px;border:2px solid rgba(255,255,255,.2);background:rgba(20,20,36,.9);color:#fff;cursor:pointer;text-align:center;transition:transform .12s,border-color .12s}
 #monthPick .mc:hover{transform:translateY(-3px);border-color:#ffd23f}
 #monthPick .mc .ic{font-size:30px;line-height:1.1}#monthPick .mc b{display:block;font-size:14px;margin:2px 0}#monthPick .mc span{display:block;font-size:11px;opacity:.85;line-height:1.35}
+#monthPick .mc.sm{width:128px;padding:8px}#monthPick .mc.sm .ic{font-size:24px}
+#monthPick .row{max-width:min(720px,calc(100vw - 16px))}
 #monthPick .mc.work{border-color:rgba(122,224,138,.6)}
 #monthPick .auto{padding:4px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(14,14,26,.7);color:#fff;font-size:12px;cursor:pointer}
 @media (max-width:560px){#monthPick{bottom:110px}#monthPick .mc{width:104px;padding:8px 6px}#monthPick .mc .ic{font-size:24px}}`;
@@ -95,17 +104,46 @@
       if(el)el.remove();el=document.createElement('div');el.id='monthPick';
       const card=(a,ic,n,d,cls)=>`<button class="mc${cls||''}" data-a="${a}"><div class="ic">${ic}</div><b>${n}</b><span>${d}</span></button>`;
       /* 연애 안의 두 번째 선택 */
-      const dateMenu=()=>{el.innerHTML=`<h3>💞 연애 · 무엇을 할까?</h3><div class="row">${card('date','💑','데이트한다',fxText('date'))}${card('talk','💍','결혼 이야기를 꺼낸다','결혼할지 함께 정해요')}</div>`};
+      /* 두 번째 선택: 운동·친구·알바·연애는 무엇을 할지 고른다(공부·일에 집중은 바로 진행) */
+      const SUB={exercise:'🏃 어떤 운동을 할까?',hangout:'🍻 친구들과 뭘 할까?',parttime:'💼 무슨 알바를 할까?',hobby:'🎨 어떤 취미를 할까?',game:'🎮 어떤 게임을 할까?',shop:'🛍️ 무엇을 살까?',concert:'🎤 어떤 공연을 볼까?',travel:'✈️ 어디로 여행 갈까?',love:'💞 연애 · 무엇을 할까?',date:'💑 어디서 데이트할까?'};
+      const LOVE=['date','confess','blind','gwating','family','familyplan'];
+      let subItems=[];
+      const open_=m=>{const ok=o=>!(o.lock&&o.lock(S));subItems=[];
+        const add=(ic,n,d,v)=>subItems.push({ic,n,d,v});
+        const fromDetail=a=>{for(const o of DETAIL[a].opts()){if(!ok(o))continue;const ic=o.label.split(' ')[0],n=o.label.slice(ic.length+1);
+          add(ic,n,o.desc||'',o.act?{act:o.actId||o.id,det:o.detail||null,once:!['amuse','pool'].includes(o.actId||o.id)}:{act:a,det:o.id,sport:a==='exercise'?o.id:null,dest:a==='travel'?o.id:null})}};
+        try{
+          if(m==='love'){
+            if(S.partner&&!invalid('date'))add('💑','데이트한다','어디서 만날지 골라요',{next:'date'});
+            if(canMarry())add('💍','결혼 이야기를 꺼낸다','결혼할지 함께 정해요',{talk:1});
+            if(S.married){fromDetail('plan');if(!invalid('family'))add('👨‍👩‍👧','가족과 보내기',fxText('family'),{act:'family'})}
+            else for(const o of DETAIL.love.opts())if(ok(o)){const ic=o.label.split(' ')[0];add(ic,o.label.slice(ic.length+1),o.desc||'',{act:o.id,once:true})}
+          }else fromDetail(m);
+        }catch(e){console.warn('sub-menu',m,e)}
+        if(!subItems.length)return false;
+        el.innerHTML=`<h3>${SUB[m]}</h3><div class="row">${subItems.map((o,i)=>`<button class="mc sm" data-s="${i}"><div class="ic">${o.ic}</div><b>${o.n}</b><span>${o.d}</span></button>`).join('')}</div><button class="auto" data-back="1">← 뒤로</button>`;
+        return true};
+      const dateMenu=()=>open_('love');
       el.innerHTML=`<h3>📅 ${typeof dateLabel==='function'?dateLabel():''} · 이번에는 무엇을 할까?</h3><div class="row">${opts.map(a=>`<button class="mc${a==='work'?' work':''}" data-a="${a}"><div class="ic">${ACT[a].i}</div><b>${ACT[a].n}</b><span>${DESC[a]?DESC[a]+'<br>':''}${fxText(a)}</span></button>`).join('')}</div>${forced||mil?'':'<button class="auto" data-a="">🎲 알아서 (주인공 마음대로)</button>'}`;
+      const mainHTML=el.innerHTML;
       if(dateStep)dateMenu();
       /* 장면이 시작되고 5초 동안은 장면만 보여 준다. 카드는 그 뒤에 뜬다 */
       const wait=Math.max(0,Math.min(window.__pickDelayMs,(V.start||0)+window.__pickDelayMs-performance.now()));
       const me=el;if(wait>0){me.style.display='none';setTimeout(()=>{if(el===me)me.style.display=''},wait)}
       document.body.appendChild(el);
-      el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a||null;
-        if(a==='date'&&!el.querySelector('[data-a="talk"]')&&canMarry()){dateMenu();return}
+      el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+        window.__stepDetail=null;window.__stepOnce=false;
+        if(b.dataset.back){if(dateStep){open_('love')}else el.innerHTML=mainHTML;return}
+        if(b.dataset.s!==undefined){const v=subItems[+b.dataset.s].v;
+          if(v.next){open_(v.next);return}
+          el.remove();el=null;
+          if(v.talk){window.__stepAct=null;S.qEvOnly=true;S.heldEv='sl_marry';S.heldAt=0;res(null);return}
+          window.__stepAct=v.act;window.__stepOnce=!!v.once;
+          window.__stepDetail=v.det?{a:v.act,id:v.det,sport:v.sport||null,dest:v.dest||null}:null;res(v.act);return}
+        const a=b.dataset.a||null;
+        if(a&&LOVE.includes(a)&&mil!==true&&open_('love'))return;
+        if(a&&SUB[a]&&!mil&&open_(a))return;
         el.remove();el=null;
-        if(a==='talk'){window.__stepAct=null;S.qEvOnly=true;S.heldEv='sl_marry';S.heldAt=0;res(null);return}
         window.__stepAct=a;res(a)};
       /* 멈춤을 누르거나 다른 창이 끼어들면 닫힌다 */
       const watch=setInterval(()=>{if(!el){clearInterval(watch);return}if(!window.__auto||(S&&S.pending)||(S&&S.over)){clearInterval(watch);if(el){el.remove();el=null}res(null)}},300);

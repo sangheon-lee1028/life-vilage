@@ -8,8 +8,8 @@
 (function(){
   /* ---- 정해 둔 개수 ---- */
   const QUOTA={
-    middle:{study:1,fstudy:1,school:3,pw:1,love:1,career:1},                               // 8 (15세 중2 시작: 중학교 2년)
-    high:  {study:4,fstudy:2,school:4,pw:2,love:1,family:1,career:3,health:1},          // 18
+    middle:{study:1,fstudy:1,school:3,pw:1,play:1,love:1,career:1},                        // 9 (15세 중2 시작: 중학교 2년)
+    high:  {study:4,fstudy:2,school:4,pw:2,play:1,love:1,family:1,career:3,health:1},   // 19
     univ:  {fstudy:2,school:2,pw:5,drink:2,love:3,family:1,career:1},                   // 16
     army:  {work:2,school:1,play:1,health:1}                                             // 5
   };
@@ -180,7 +180,7 @@
     const k=key(),q=quota(k);
     /* 지난 걸음의 이번 달 장면을 센다. 자동 진행에서는 이벤트가 생겨도 이번 달 장면을 먼저 보여 주므로 함께 센다(89b ⑦).
      * 카드 대신 바로 띄운 이벤트 걸음(qEvOnly)만 이번 달 장면이 없다 */
-    if(S.qPrev===k&&!S.qEvOnly&&(window.__auto||!S.qEvStep)){const c=actCat(S.lastAct||'rest');use(b,c,c==='life'||c==='health')}   // 일탈 행동·지쳐서 쉰 달은 칸이 다 찼으면 '추가'로 센다
+    if(S.qPrev===k&&!S.qEvOnly&&(window.__auto||!S.qEvStep)){const c=actCat(S.lastAct||'rest');use(b,c,c==='life'||c==='health'||['travel','shop','concert'].includes(S.lastAct))}   // 일탈 행동·지쳐서 쉰 달은 칸이 다 찼으면 '추가'로 센다
     S.qPrev=k;S.qEvStep=false;S.qEvOnly=false;
     const isJob=k.startsWith('job');
     const sl=total(q)-shownN(b),need=sumLeft(b,q);
