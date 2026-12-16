@@ -656,7 +656,7 @@ let SCENE_MS=2400;
 /* ===== 유틸 ===== */
 let MAX_POWER=3;   // 한 번에 쓸 수 있는 신력. 인생 마을에서는 한 달에 1번
 let WHISPER_TAG='(신의 속삭임 없이) ',END_YEAR=2026,AGE_CAP=26,LIFE_YEARS=13,MIDDLE_LEN=12,UNIV_LEN=16,ARMY_YEAR=2021,ARMY_SEASONS=6;   /* 인생 마을 판이 13~30세로 바꾼다 */
-const START_YEAR=2013,SEASONS=['봄','여름','가을','겨울'];
+let START_YEAR=2013;const SEASONS=['봄','여름','가을','겨울'];
 const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
 const cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
 /* 문장 돌려 뽑기: 묶음을 다 쓰기 전에는 같은 것이 다시 나오지 않고, 새 묶음 첫 장도 방금 것과 다르다 */
@@ -972,7 +972,7 @@ function newLife(){
   S={male,name:g,full,year:START_YEAR,season:0,mo:0,stage:'middle',stageT:0,prev:null,armyLeft:0,
     grade:ri(35,60),health:ri(55,80),mental:ri(55,80),social:ri(35,65),happy:ri(50,75),spec:ri(0,8),money:30,
     docile:ri(15,80),trust:30,likes,dislikes,partner:false,married:false,kids:0,biz:null,dead:null,dep:0,crisis:0,cheered:false,recent:[],dream:null,tier:null,job:null,prog:0,
-    power:MAX_POWER,cmds:0,queued:null,inspired:false,flags:{},hist:[`2013 ${full}, 중학교 입학`],log:[],speech:null,over:false};
+    power:MAX_POWER,cmds:0,queued:null,inspired:false,flags:{},hist:[`${START_YEAR} ${full}, 중학교 입학`],log:[],speech:null,over:false};
   S.look=randomLook(male);
   const reg=pickRegion(),fb=FAM[pickFamily()];
   S.family=Object.keys(FAM).find(k=>FAM[k]===fb);S.region=reg.n;
@@ -983,7 +983,7 @@ function newLife(){
   S.traits=[...pairs].sort(()=>Math.random()-.5).slice(0,2).map(p=>pick(p));
   const TS={extro:{social:8},shy:{social:-8},diligent:{grade:5},lazy:{grade:-4},optimistic:{mental:6},sensitive:{mental:-6},adventurous:{happy:2},careful:{money:10}};
   for(const t of S.traits)for(const k in TS[t])S[k]=k==='money'?S[k]+TS[t][k]:cl(S[k]+TS[t][k]);
-  S.hist[0]=`2013 ${reg.n}에서 ${fb.hist} ${full}, 중학교 입학`;
+  S.hist[0]=`${START_YEAR} ${reg.n}에서 ${fb.hist} ${full}, 중학교 입학`;
   S.speech=`(교복이 크다…) 안녕, 나는 ${g}. ${reg.n}에서 태어났어. ${fb.say} 내 성격은 ${S.traits.map(t=>TRAITS[t].n).join(', ')}이래. 어디선가 누가 보고 있는 느낌이 들어.`;
   save();render();
 }
@@ -3519,7 +3519,7 @@ function render(){
   $('stats').innerHTML=STAT.map(([k,l])=>`<div class="st">${l} ${S[k]}<div class="bar"><i class="${S[k]>=70?'hi':S[k]<=25?'lo':''}" style="width:${S[k]}%"></i></div></div>`).join('');
   $('bubble').innerHTML=`<b>${S.name}</b>: ${S.speech||'…'}`;
   $('hist').innerHTML=S.hist.map(x=>`<li>${x}</li>`).join('');
-  const TOTM=(END_YEAR-START_YEAR)*12,done=Math.min(TOTM,((S.year-2013)*4+S.season)*3+(S.mo||0)),pct=Math.round(done/TOTM*100);
+  const TOTM=(END_YEAR-START_YEAR)*12,done=Math.min(TOTM,((S.year-START_YEAR)*4+S.season)*3+(S.mo||0)),pct=Math.round(done/TOTM*100);
   $('situ').innerHTML=`<div class="st">${AGE_CAP}세까지 ${done}/${TOTM}개월 (${pct}%)<div class="bar"><i style="width:${pct}%"></i></div></div>
     <p><b>${label()}</b> · ${S.year-2000}세</p>
     <p>${S.region||'?'} 출신 · ${fam().icon} ${fam().label}</p>
@@ -8476,7 +8476,7 @@ function openingScreen(had){
       const f=(typeof fam==='function')?fam():{icon:'🏠',n:''};
       const tr=(S.traits||[]).map(t=>(typeof TRAITS!=='undefined'&&TRAITS[t])?TRAITS[t].n:t).join(', ');
       root.innerHTML=`<div class="opdq"><div class="opq">이 아이를 키우시겠습니까?</div>
-        <div class="opcard"><div class="opname">${S.full} <small>${S.male?'남자아이':'여자아이'} · 13세</small></div>
+        <div class="opcard"><div class="opname">${S.full} <small>${S.male?'남자아이':'여자아이'} · ${S.year-2000}세</small></div>
         <div class="oprow"><span>🏘️ ${S.region||''}</span><span>${f.icon} ${f.n||'집안'}</span><span>🧠 ${tr}</span></div>
         <div class="oprow"><span>🪞 ${typeof lookText==='function'?lookText(S.look):''}</span></div>
         <p class="opsay">${S.speech||''}</p></div>
@@ -12443,7 +12443,7 @@ window.__afterChoiceMs=4000;
   const OPTIONAL=/^(lt_|dm_|tm_)/;
   window.__EV_QUIET=window.__EV_QUIET||6;   // 개월
   const ESSENTIAL=/^(hs$|sl_|after$|admit$|major$|cl_grad|ath_|gg_|lt_newkid_|cult)/;
-  const SCHOOL_EV={middle:{opt:9,gap:3},high:{opt:5,gap:5}};   // opt=필수 말고 나올 수 있는 횟수, gap=그 사이 최소 개월
+  const SCHOOL_EV={middle:{opt:5,gap:3},high:{opt:5,gap:5}};   // opt=필수 말고 나올 수 있는 횟수, gap=그 사이 최소 개월
   const JOB_EV={opt:2,gap:4};
   const JOB_ESSENTIAL=/^(rt|jd_|jgd_|j3_|jc_|fm\d|gg_|police|trial|army|cheat|tempt|hd_|parenting)/;   // 승진·이직·사업·사건 줄거리는 막지 않는다
   /* 승진 단계 열쇠: 승진 길이 없는 직업은 1년 반마다 한 단계로 친다 */
@@ -12576,8 +12576,7 @@ body.oping #promoHud,body.isheet #promoHud{visibility:hidden}
     if(!S||S.over)return null;
     const st=S.stage,T=S.stageT||0;
     if(st==='middle'){
-      if(S.year===2013&&T<4)return {ico:'🎒',lbl:'초등학교 6학년',goal:'중학교 입학',left:4-T,done:T,total:4};
-      const mt=Math.max(0,T-4),tot=Math.max(1,MIDDLE_LEN-4);return {ico:'🏫',lbl:`중학교 ${Math.min(3,Math.floor(mt/4)+1)}학년`,goal:'중학교 졸업',left:MIDDLE_LEN-T,done:mt,total:tot};
+      const mt=Math.max(0,T),tot=Math.max(1,MIDDLE_LEN);return {ico:'🏫',lbl:`중학교 ${Math.min(3,Math.floor(mt/4)+2)}학년`,goal:'중학교 졸업',left:MIDDLE_LEN-T,done:mt,total:tot};
     }
     if(st==='high')return {ico:'🏫',lbl:`고등학교 ${Math.min(3,Math.floor(T/4)+1)}학년`,goal:'고등학교 졸업',left:12-T,done:T,total:12};
     if(st==='univ'){const L=S.univLen||UNIV_LEN||16,u=S.univT||0;if(S.onLeave>0)return {ico:'⏸️',lbl:'대학교 휴학 중',goal:'복학',left:S.onLeave,done:0,total:S.onLeave};return {ico:'🎓',lbl:`대학교 ${Math.floor(u/4)+1}학년`,goal:L>8?'4학년(취업)':'대학 졸업',left:L-u,done:u,total:L}}
@@ -12709,7 +12708,7 @@ __FILEPOS=190;__FILENAME="89e-scene-quota.js";
 (function(){
   /* ---- 정해 둔 개수 ---- */
   const QUOTA={
-    middle:{study:2,fstudy:2,school:5,pw:3,love:1,family:1,career:1,health:1},          // 16 (공부 3→2 · 놀기·알바 4→3 · 운동·휴식 2→1 · 생활 사건 1→0)
+    middle:{study:1,fstudy:1,school:3,pw:1,love:1,career:1},                               // 8 (15세 중2 시작: 중학교 2년)
     high:  {study:4,fstudy:2,school:4,pw:2,love:1,family:1,career:3,health:1},          // 18
     univ:  {fstudy:2,school:2,pw:5,drink:2,love:3,family:1,career:1},                   // 16
     army:  {work:2,school:1,play:1,health:1}                                             // 5
@@ -13111,19 +13110,15 @@ __FILEPOS=194;__FILENAME="92-timeline.js";
 /* ===== ⏳ 13~30세 타임라인 (인생 마을 전용) =====
  *  13세 초등학교 6학년(첫 해) → 14~16 중학교 → 17~19 고등학교 → 20~22 대학교(4학년부터 일) · 남자는 21살에 군대 1년 → 30세에 인생이 끝난다.
  *  (군 재능은 20살에 먼저 입대하고 대학은 그 뒤에 다닌다. 군복무는 모두 1년이다.) */
-END_YEAR=2030;AGE_CAP=30;LIFE_YEARS=17;MIDDLE_LEN=16;UNIV_LEN=12;ARMY_YEAR=2021;ARMY_SEASONS=4;
-/* 첫 해(13세)는 초등학교 6학년 */
-(function(){const _l0=label0;label0=function(){if(S&&S.stage==='middle'&&S.year===2013)return '초등학교 6학년';return _l0.apply(this,arguments)}})();
+START_YEAR=2015;END_YEAR=2030;AGE_CAP=30;LIFE_YEARS=15;MIDDLE_LEN=8;UNIV_LEN=12;ARMY_YEAR=2021;ARMY_SEASONS=4;
+/* 15세 중학교 2학년에서 시작(초등학생 없음): 중학교 2년 → 고등학교 3년 → 대학교 … */
 (function(){
   hookPost('newLife','timeline',function(){
     try{
-      S.hist[0]=S.hist[0].replace('중학교 입학','초등학교 6학년');
-      if(S.speech)S.speech=S.speech.replace('(교복이 크다…)','(곧 중학생이 된다…)').replace(/어디선가[^.]*.?/,'');
+      S.hist[0]=S.hist[0].replace('중학교 입학','중학교 2학년');
+      if(S.speech)S.speech=S.speech.replace('(교복이 크다…)','(벌써 중학교 2학년이네…)').replace(/어디선가[^.]*.?/,'');
       save();render();
     }catch(e){}
-  });
-  hookPost('clubStep','timeline-2',function(a,L){
-    try{if(S.stage==='middle'&&S.year===2014&&!S.mid14){S.mid14=1;S.hist.push('2014 중학교 입학');L('🏫 교복을 입고 중학교에 입학했다. 새 교실, 새 친구들. 14살의 시작이다.','big')}}catch(e){}
   });
 })();
 /* 군복무는 모두 1년(4계절). 선택창과 결과 글에 남은 옛 기간 안내도 1년으로 바꾼다 */
@@ -13343,7 +13338,7 @@ function introSheet(){
       const tr=(S.traits||[]).map(x=>(typeof TRAITS!=='undefined'&&TRAITS[x])?TRAITS[x].ico+' '+TRAITS[x].n:x).join('  ');
       const gr=S.look?S.look.grade:'B',gname=({A:'잘생긴·예쁜 편',B:'평범한 얼굴',C:'평범보다 조금 아쉬운 얼굴',S:'눈에 띄는 외모'})[gr]||'평범한 얼굴';
       const vals=IS_STATS.map(s=>Math.max(0,Math.min(100,Math.round(S[s[0]]||0))));
-      ov.innerHTML=`<div class="isname"><b>${S.full}</b><span>${S.male?'남자':'여자'} · 13세 · ${S.region||''}</span></div>
+      ov.innerHTML=`<div class="isname"><b>${S.full}</b><span>${S.male?'남자':'여자'} · ${S.year-2000}세 · ${S.region||''}</span></div>
       <div class="ispanel"><div class="isq">이 아이를 키우시겠습니까?</div>
         ${t?`<div class="istalent"><span>${t.ico}</span><div><small>재능</small><b>${t.field}: ${t.name}</b></div></div>`:''}
         <div class="isinfo">
