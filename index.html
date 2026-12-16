@@ -530,7 +530,6 @@ body.chmode #auto{min-width:110px}
         <button class="primary" id="next">⏭ 한 달</button>
         <button class="primary" id="next3" title="세 달을 빠르게 넘겨요">⏩ 세 달</button>
         <button class="primary" id="next12" title="1년을 빠르게 넘겨요 (선택창이 뜨면 멈춰요)">⏩⏩ 1년</button>
-        <button class="primary" id="auto" title="선택창이 뜨면 기다렸다가 이어서 자동으로 넘겨요">▶ 자동 진행</button>
         <button id="fast" title="장면을 짧게 보여 줘요">⚡ 빠르게</button>
       </div>
       <div class="quick" id="quick"></div>
@@ -7165,9 +7164,9 @@ function frame(){
   const now=performance.now(),t=now/1000;
   if(V.queue&&V.queue.length&&V.act&&now>=V.until){const nx=V.queue.shift();V.act=nx;V.start=now;V.until=now+SCENE_MS}   // 대기열의 다음 장면
   let sc='room';
-  /* 직업을 얻기 전에는 활동 장면이 끝나도 교실·거리로 돌아가지 않고, 방금 한 그 자리에서 다음 선택지가 뜬다.
+  /* 활동 장면이 끝나도 교실·거리로 돌아가지 않고, 방금 한 그 자리에서 다음 선택지가 뜬다.
    * V.until=0 은 장면을 일부러 걷어 낸 것(표지·자기소개)이라 붙잡지 않는다 */
-  const stay=V.until>0&&(!['job','biz','trainee'].includes(S.stage)||!!S.pending||!!document.getElementById('monthPick'));   // 선택지가 떠 있는 동안에도 배경을 바꾸지 않는다
+  const stay=V.until>0;   // 새로 고르기 전에는 장면이 바뀌지 않는다(직장도 마찬가지)
   if(V.act&&now<V.until)sc=V.act;else if(S.crisis>0||S.dep>0)sc='sad';else sc=(stay&&V.act)||idleScene();
   if(S.stage==='prison'&&sc!=='court'&&sc!=='police'&&!/^pr_/.test(sc))sc='prison';
   const p=Math.min(1,Math.max(0,(now-V.start)/3600));
@@ -11553,12 +11552,12 @@ async function autoPlay(){
     if(S.pending){await sleep(150);continue}      // 선택창이 떠 있으면 고를 때까지 기다린다
     if(window.__mgDue&&window.__mgDue()){await window.__runMinigame(S.mgDue);continue}   // 단계가 바뀌는 순간의 미니게임(89f)
     /* 이 단계(학년·승진 단계)의 장면을 다 봤으면 남은 달은 장면 없이 빨리 넘긴다. 중요한 이벤트가 오면 멈춘다(89e __qSkip) */
-    if(window.__qSkip&&window.__qSkip()){const sv={a:V.act,s:V.start,u:V.until};S.qEvOnly=true;setBusy(true);
+    if(window.__noMonthPick&&window.__qSkip&&window.__qSkip()){const sv={a:V.act,s:V.start,u:V.until};S.qEvOnly=true;setBusy(true);
       for(let k=0;k<3;k++){if(!window.__qSkip())break;const tired=S.mental<30||S.health<30;if(!S.queued)S.queued=tired?'rest':(S.stage==='job'&&!invalid('work')?'work':null);tick();if(S.over||S.pending||S.heldEv)break;V.act=sv.a;V.start=sv.s;V.until=sv.u;V.queue=[]}
       if(window.__skipToast)window.__skipToast();await sleep(150);continue}
     {const hold=window.__afterChoiceMs||0,since=performance.now()-(window.__choiceDoneAt||-1e9);if(hold>0&&since<hold){await sleep(hold-since);continue}}   // 고른 직후에는 결과 장면을 잠깐 보여 주고 다음 달로(마을 판: __afterChoiceMs)
     window.__stepAct=null;if(window.__beforeStep){const w=window.__beforeStep();if(w){await w;if(!window.__auto||!S||S.over)break;if(S.pending||S.heldEv)continue}}   // 마을 판: 이번 걸음에 할 일을 먼저 고른다(89d-month-pick.js)
-    const cfg=window.__sceneCfg?window.__sceneCfg():null;SCENE_MS=cfg?cfg.scene:speedMs()[0];setBusy(true);const n2=cfg?cfg.tps:(window.__tps||1);for(let k=0;k<n2;k++){const sv={a:V.act,s:V.start,u:V.until,q:V.queue};if(window.__stepAct&&!S.queued&&!(typeof invalid==='function'&&invalid(window.__stepAct)))S.queued=window.__stepAct;tick();if(S.over||S.pending||S.heldEv)break;if(k<n2-1){V.act=sv.a;V.start=sv.s;V.until=sv.u;V.queue=sv.q}}if(!S.pending)V.queue=[];await sleep(cfg?cfg.wait:speedMs()[1])}}
+    const cfg=window.__sceneCfg?window.__sceneCfg():null;SCENE_MS=cfg?cfg.scene:speedMs()[0];setBusy(true);const n2=cfg?cfg.tps:(window.__tps||1);for(let k=0;k<n2;k++){const sv={a:V.act,s:V.start,u:V.until,q:V.queue};if(window.__stepAct&&!S.queued&&!(typeof invalid==='function'&&invalid(window.__stepAct)))S.queued=window.__stepAct;tick();if(S.over||S.pending||S.heldEv)break;if(k<n2-1){V.act=sv.a;V.start=sv.s;V.until=sv.u;V.queue=sv.q}}if(!S.pending)V.queue=[];if(S.nextForced&&!S.heldEv&&!S.pending&&!S.over){S.heldEv=S.nextForced;S.nextForced=null;S.heldAt=0}await sleep(cfg?cfg.wait:speedMs()[1])}}
   finally{window.__auto=false;try{window.__releaseHeld&&window.__releaseHeld(true)}catch(e){}SCENE_MS=old;if(btn)btn.textContent='▶ 자동 진행';try{render()}catch(e){}}
 }
 if($('next3'))$('next3').onclick=()=>watchMonths(3);
@@ -12430,6 +12429,10 @@ window.__afterChoiceMs=4000;
   window.__releaseHeld=function(now){
     if(!S||!S.heldEv||S.over)return false;
     const k=S.heldEv;
+    if(S.heldSame===k){   // 선택창에서 고른 데서 바로 이어지는 선택지: 장면을 바꾸지 않고 방금 본 결과 장면 위에 띄운다
+      S.pending=k;S.heldEv=null;S.heldAt=0;S.heldSame=null;S.evSet=String(k);window._lastChoice=S.pending;V.until=performance.now()+120000;V.queue=[];
+      try{render()}catch(e){}
+      return true}
     const seen=!S.heldAt&&V.act===evScene(k)&&performance.now()-V.start>=window.__evPreviewMs-500;   // 방금 5초 본 활동 장면이 곧 이벤트 장면이면 또 기다리지 않는다
     if(seen)now=true;
     if(!now&&!S.heldAt){S.heldAt=performance.now();const sc=evScene(k);if(sc){V.act=sc;V.start=performance.now();V.until=V.start+120000;V.queue=[]}return true}
@@ -12485,18 +12488,16 @@ window.__afterChoiceMs=4000;
     return r});
   /* ② 결과 장면이 이벤트 장면과 같으면 결과를 위해 따로 기다리지 않는다 */
   hookAround('chooseOption','choice-hold',_co=>function(){
-    const ev=S&&String(S.pending),act0=V.act;const r=_co.apply(this,arguments);
+    const ev=S&&String(S.pending);const r=_co.apply(this,arguments);
     /* ⑧ 이어지는 이야기(2편·엔딩)는 바로 붙이지 않고 3~5달 뒤에 찾아오게 한다 */
     try{if(S.pending&&String(S.pending)!==ev&&CHAIN.test(String(S.pending))){(S.chainQs=S.chainQs||[]).push({id:String(S.pending),m:3+Math.floor(Math.random()*3)});S.pending=null}}catch(e){}
     try{if(S.pending&&String(S.pending)!==ev&&window.__qOn&&__qOn())__qFilter(true)}catch(e){}   // 이어지는 이벤트도 장면 개수에 센다
     /* ⑨ 고른 뒤에는 늘 결과를 보여 줄 시간을 둔다(__afterChoiceMs). 고른 선택에서 바로 이어지는 선택지(신혼여행·회사 고르기 등)도
      *    곧바로 띄우지 않고 맡아 두었다가, 결과를 본 뒤 → 그 장면 3초 → 선택창 순서로 꺼낸다 */
-    /* 누르면 바로 넘어간다: 결과 장면이 새로 열리면 그 장면을 5초, 화면이 그대로면 기다리지 않고
-     * 카드 없이 다음 활동으로 간다(__skipPickOnce). 둘 다 '장면 5초 → 선택지' 순서가 된다 */
-    const settle=()=>{const same=V.act===act0;window.__afterChoiceMs=same?0:5000;window.__skipPickOnce=same};
-    try{settle();setTimeout(settle,0)}catch(e){}
+    /* 고른 뒤에는 결과 장면(없으면 보던 장면)을 5초 보여 주고, 그 장면 그대로 다음 선택지를 띄운다 */
+    window.__afterChoiceMs=5000;V.queue=[];
     try{window.__choiceDoneAt=performance.now();
-      if(S.pending&&String(S.pending)!==ev&&window.__auto&&!S.heldEv){S.heldEv=String(S.pending);S.heldAt=0;S.pending=null}
+      if(S.pending&&String(S.pending)!==ev&&window.__auto&&!S.heldEv){S.heldEv=String(S.pending);S.heldSame=S.heldEv;S.heldAt=0;S.pending=null}
       S.evQuiet=window.__EV_QUIET}catch(e){}
     return r});
 })();
@@ -12671,17 +12672,20 @@ __FILEPOS=189;__FILENAME="89d-month-pick.js";
   /* 자동 진행이 다음 걸음 전에 부른다. 고를 때까지 기다리는 Promise를 돌려준다 */
   window.__beforeStep=function(){
     /* 단계별 장면 개수(89e-scene-quota.js): 꼭 채워야 할 칸이면 카드 대신 그 장면이 잡힌다 */
-    let dateStep=false;
-    {const f=window.__qStep?window.__qStep():null;if(f){if(f.ev)return Promise.resolve(null);if(f.act){window.__stepAct=f.act;dateStep=f.act==='date'&&canMarry()&&!window.__noMonthPick;if(!dateStep){if(window.__mixToast&&!window.__noMonthPick)__mixToast(f.act);return null}}}}
+    /* 클릭 한 번에 장면 하나: 꼭 채울 행동·이벤트가 있어도 카드를 먼저 눌러야 넘어간다 */
+    let dateStep=false,forced=null;
+    {const f=window.__qStep?window.__qStep():null;if(f){
+      if(f.ev){if(window.__noMonthPick)return Promise.resolve(null);
+        if(S.heldEv){S.nextForced=S.heldEv;S.heldEv=null;S.heldAt=0;S.qEvOnly=false}}   // 고른 행동 장면을 먼저 보고, 그 뒤에 이 이벤트(90-init.js)
+      else if(f.act){window.__stepAct=f.act;dateStep=f.act==='date'&&canMarry()&&!window.__noMonthPick;forced=dateStep?null:f.act}}}
     if(!S||S.over||S.pending||window.__noMonthPick)return null;
-    if(window.__skipPickOnce){window.__skipPickOnce=false;return null}   // 방금 선택창에 답했다: 바로 다음 활동 장면으로(89b)
-    const opts=dateStep?[]:options();if(!dateStep&&!opts.length)return null;
+    let opts=dateStep?[]:forced?[forced]:options();if(!dateStep&&!opts.length)opts=['rest'];
     return new Promise(res=>{
       if(el)el.remove();el=document.createElement('div');el.id='monthPick';
       const card=(a,ic,n,d,cls)=>`<button class="mc${cls||''}" data-a="${a}"><div class="ic">${ic}</div><b>${n}</b><span>${d}</span></button>`;
       /* 연애 안의 두 번째 선택 */
       const dateMenu=()=>{el.innerHTML=`<h3>💞 연애 · 무엇을 할까?</h3><div class="row">${card('date','💑','데이트한다',fxText('date'))}${card('talk','💍','결혼 이야기를 꺼낸다','결혼할지 함께 정해요')}</div>`};
-      el.innerHTML=`<h3>📅 ${typeof dateLabel==='function'?dateLabel():''} · 이번에는 무엇을 할까?</h3><div class="row">${opts.map(a=>`<button class="mc${a==='work'?' work':''}" data-a="${a}"><div class="ic">${ACT[a].i}</div><b>${ACT[a].n}</b><span>${DESC[a]?DESC[a]+'<br>':''}${fxText(a)}</span></button>`).join('')}</div><button class="auto" data-a="">🎲 알아서 (주인공 마음대로)</button>`;
+      el.innerHTML=`<h3>📅 ${typeof dateLabel==='function'?dateLabel():''} · 이번에는 무엇을 할까?</h3><div class="row">${opts.map(a=>`<button class="mc${a==='work'?' work':''}" data-a="${a}"><div class="ic">${ACT[a].i}</div><b>${ACT[a].n}</b><span>${DESC[a]?DESC[a]+'<br>':''}${fxText(a)}</span></button>`).join('')}</div>${forced?'':'<button class="auto" data-a="">🎲 알아서 (주인공 마음대로)</button>'}`;
       if(dateStep)dateMenu();
       /* 장면이 시작되고 5초 동안은 장면만 보여 준다. 카드는 그 뒤에 뜬다 */
       const wait=Math.max(0,Math.min(window.__pickDelayMs,(V.start||0)+window.__pickDelayMs-performance.now()));
@@ -12690,7 +12694,7 @@ __FILEPOS=189;__FILENAME="89d-month-pick.js";
       el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a||null;
         if(a==='date'&&!el.querySelector('[data-a="talk"]')&&canMarry()){dateMenu();return}
         el.remove();el=null;
-        if(a==='talk'){window.__stepAct=null;S.qEvOnly=true;S.pending='sl_marry';V.act='proposal';V.start=performance.now();V.until=V.start+120000;V.queue=[];try{render()}catch(x){}res(null);return}
+        if(a==='talk'){window.__stepAct=null;S.qEvOnly=true;S.heldEv='sl_marry';S.heldAt=0;res(null);return}
         window.__stepAct=a;res(a)};
       /* 멈춤을 누르거나 다른 창이 끼어들면 닫힌다 */
       const watch=setInterval(()=>{if(!el){clearInterval(watch);return}if(!window.__auto||(S&&S.pending)||(S&&S.over)){clearInterval(watch);if(el){el.remove();el=null}res(null)}},300);
