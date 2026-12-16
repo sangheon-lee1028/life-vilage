@@ -333,6 +333,14 @@ body.isheet .topbar,body.isheet .panel,body.isheet #cap,body.isheet #fxlayer,bod
 .isinfo em{font-style:normal;opacity:.75;font-size:12.5px}.isinfo span{font-weight:700}
 
 .isgraph{flex-direction:column;align-items:stretch;gap:8px}.isgraph .isradar{align-self:center;width:170px;height:164px}.isbtns{padding-top:4px}
+/* 📏 자기소개 창은 화면 높이에 맞춰 줄어든다: 끌어서 내려 보지 않아도 한 화면에 다 보이게(높이 vh 기준) */
+.ispanel{gap:clamp(4px,1.2vh,12px);padding:clamp(10px,2.4vh,26px) 24px clamp(8px,1.8vh,22px)}
+.isq{font-size:clamp(15px,2.7vh,22px)}
+.istalent{padding:clamp(4px,.9vh,10px) 14px;gap:10px}.istalent span{font-size:clamp(20px,3.4vh,30px)}.istalent b{font-size:clamp(13px,1.9vh,16px)}
+.isinfo{gap:clamp(2px,.6vh,6px)}.isinfo div{padding:clamp(2px,.55vh,6px) 12px;font-size:clamp(11px,1.65vh,13.5px)}.isinfo em{font-size:clamp(10.5px,1.5vh,12.5px)}
+.isgraph{flex-direction:column;align-items:stretch;gap:clamp(2px,.8vh,8px)}.isgraph .isradar{align-self:center;width:clamp(78px,15vh,170px);height:clamp(74px,14.4vh,164px)}   /* 오각형은 막대 아래, 화면이 낮으면 작아진다 */
+.isbars{gap:clamp(3px,.9vh,8px)}.isbar{font-size:clamp(10.5px,1.5vh,12px)}.isbar>div{height:clamp(6px,1vh,9px)}
+.isbtns .opb{padding:clamp(7px,1.3vh,11px) 8px;font-size:clamp(12px,1.8vh,14px)}
 
 /* ▶ 선택형: 속삭임·신력·신의 힘·시간 넘기기 단추를 숨긴다 */
 body.chmode .power,body.chmode #bD,body.chmode .chat #msg,body.chmode #send,body.chmode #next,body.chmode #next3,body.chmode #next12,body.chmode #quick,body.chmode .clicks,body.chmode #hint,body.chmode #pick{display:none!important}
