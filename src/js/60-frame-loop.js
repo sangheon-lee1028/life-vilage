@@ -49,9 +49,9 @@ function frame(){
   const now=performance.now(),t=now/1000;
   if(V.queue&&V.queue.length&&V.act&&now>=V.until){const nx=V.queue.shift();V.act=nx;V.start=now;V.until=now+SCENE_MS}   // 대기열의 다음 장면
   let sc='room';
-  /* 직업을 얻기 전에는 활동 장면이 끝나도 교실·거리로 돌아가지 않고, 방금 한 그 자리에서 다음 선택지가 뜬다.
+  /* 활동 장면이 끝나도 교실·거리로 돌아가지 않고, 방금 한 그 자리에서 다음 선택지가 뜬다.
    * V.until=0 은 장면을 일부러 걷어 낸 것(표지·자기소개)이라 붙잡지 않는다 */
-  const stay=V.until>0&&(!['job','biz','trainee'].includes(S.stage)||!!S.pending||!!document.getElementById('monthPick'));   // 선택지가 떠 있는 동안에도 배경을 바꾸지 않는다
+  const stay=V.until>0;   // 새로 고르기 전에는 장면이 바뀌지 않는다(직장도 마찬가지)
   if(V.act&&now<V.until)sc=V.act;else if(S.crisis>0||S.dep>0)sc='sad';else sc=(stay&&V.act)||idleScene();
   if(S.stage==='prison'&&sc!=='court'&&sc!=='police'&&!/^pr_/.test(sc))sc='prison';
   const p=Math.min(1,Math.max(0,(now-V.start)/3600));

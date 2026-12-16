@@ -57,17 +57,20 @@
   /* 자동 진행이 다음 걸음 전에 부른다. 고를 때까지 기다리는 Promise를 돌려준다 */
   window.__beforeStep=function(){
     /* 단계별 장면 개수(89e-scene-quota.js): 꼭 채워야 할 칸이면 카드 대신 그 장면이 잡힌다 */
-    let dateStep=false;
-    {const f=window.__qStep?window.__qStep():null;if(f){if(f.ev)return Promise.resolve(null);if(f.act){window.__stepAct=f.act;dateStep=f.act==='date'&&canMarry()&&!window.__noMonthPick;if(!dateStep){if(window.__mixToast&&!window.__noMonthPick)__mixToast(f.act);return null}}}}
+    /* 클릭 한 번에 장면 하나: 꼭 채울 행동·이벤트가 있어도 카드를 먼저 눌러야 넘어간다 */
+    let dateStep=false,forced=null;
+    {const f=window.__qStep?window.__qStep():null;if(f){
+      if(f.ev){if(window.__noMonthPick)return Promise.resolve(null);
+        if(S.heldEv){S.nextForced=S.heldEv;S.heldEv=null;S.heldAt=0;S.qEvOnly=false}}   // 고른 행동 장면을 먼저 보고, 그 뒤에 이 이벤트(90-init.js)
+      else if(f.act){window.__stepAct=f.act;dateStep=f.act==='date'&&canMarry()&&!window.__noMonthPick;forced=dateStep?null:f.act}}}
     if(!S||S.over||S.pending||window.__noMonthPick)return null;
-    if(window.__skipPickOnce){window.__skipPickOnce=false;return null}   // 방금 선택창에 답했다: 바로 다음 활동 장면으로(89b)
-    const opts=dateStep?[]:options();if(!dateStep&&!opts.length)return null;
+    let opts=dateStep?[]:forced?[forced]:options();if(!dateStep&&!opts.length)opts=['rest'];
     return new Promise(res=>{
       if(el)el.remove();el=document.createElement('div');el.id='monthPick';
       const card=(a,ic,n,d,cls)=>`<button class="mc${cls||''}" data-a="${a}"><div class="ic">${ic}</div><b>${n}</b><span>${d}</span></button>`;
       /* 연애 안의 두 번째 선택 */
       const dateMenu=()=>{el.innerHTML=`<h3>💞 연애 · 무엇을 할까?</h3><div class="row">${card('date','💑','데이트한다',fxText('date'))}${card('talk','💍','결혼 이야기를 꺼낸다','결혼할지 함께 정해요')}</div>`};
-      el.innerHTML=`<h3>📅 ${typeof dateLabel==='function'?dateLabel():''} · 이번에는 무엇을 할까?</h3><div class="row">${opts.map(a=>`<button class="mc${a==='work'?' work':''}" data-a="${a}"><div class="ic">${ACT[a].i}</div><b>${ACT[a].n}</b><span>${DESC[a]?DESC[a]+'<br>':''}${fxText(a)}</span></button>`).join('')}</div><button class="auto" data-a="">🎲 알아서 (주인공 마음대로)</button>`;
+      el.innerHTML=`<h3>📅 ${typeof dateLabel==='function'?dateLabel():''} · 이번에는 무엇을 할까?</h3><div class="row">${opts.map(a=>`<button class="mc${a==='work'?' work':''}" data-a="${a}"><div class="ic">${ACT[a].i}</div><b>${ACT[a].n}</b><span>${DESC[a]?DESC[a]+'<br>':''}${fxText(a)}</span></button>`).join('')}</div>${forced?'':'<button class="auto" data-a="">🎲 알아서 (주인공 마음대로)</button>'}`;
       if(dateStep)dateMenu();
       /* 장면이 시작되고 5초 동안은 장면만 보여 준다. 카드는 그 뒤에 뜬다 */
       const wait=Math.max(0,Math.min(window.__pickDelayMs,(V.start||0)+window.__pickDelayMs-performance.now()));
@@ -76,7 +79,7 @@
       el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a||null;
         if(a==='date'&&!el.querySelector('[data-a="talk"]')&&canMarry()){dateMenu();return}
         el.remove();el=null;
-        if(a==='talk'){window.__stepAct=null;S.qEvOnly=true;S.pending='sl_marry';V.act='proposal';V.start=performance.now();V.until=V.start+120000;V.queue=[];try{render()}catch(x){}res(null);return}
+        if(a==='talk'){window.__stepAct=null;S.qEvOnly=true;S.heldEv='sl_marry';S.heldAt=0;res(null);return}
         window.__stepAct=a;res(a)};
       /* 멈춤을 누르거나 다른 창이 끼어들면 닫힌다 */
       const watch=setInterval(()=>{if(!el){clearInterval(watch);return}if(!window.__auto||(S&&S.pending)||(S&&S.over)){clearInterval(watch);if(el){el.remove();el=null}res(null)}},300);

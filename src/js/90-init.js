@@ -25,12 +25,12 @@ async function autoPlay(){
     if(S.pending){await sleep(150);continue}      // 선택창이 떠 있으면 고를 때까지 기다린다
     if(window.__mgDue&&window.__mgDue()){await window.__runMinigame(S.mgDue);continue}   // 단계가 바뀌는 순간의 미니게임(89f)
     /* 이 단계(학년·승진 단계)의 장면을 다 봤으면 남은 달은 장면 없이 빨리 넘긴다. 중요한 이벤트가 오면 멈춘다(89e __qSkip) */
-    if(window.__qSkip&&window.__qSkip()){const sv={a:V.act,s:V.start,u:V.until};S.qEvOnly=true;setBusy(true);
+    if(window.__noMonthPick&&window.__qSkip&&window.__qSkip()){const sv={a:V.act,s:V.start,u:V.until};S.qEvOnly=true;setBusy(true);
       for(let k=0;k<3;k++){if(!window.__qSkip())break;const tired=S.mental<30||S.health<30;if(!S.queued)S.queued=tired?'rest':(S.stage==='job'&&!invalid('work')?'work':null);tick();if(S.over||S.pending||S.heldEv)break;V.act=sv.a;V.start=sv.s;V.until=sv.u;V.queue=[]}
       if(window.__skipToast)window.__skipToast();await sleep(150);continue}
     {const hold=window.__afterChoiceMs||0,since=performance.now()-(window.__choiceDoneAt||-1e9);if(hold>0&&since<hold){await sleep(hold-since);continue}}   // 고른 직후에는 결과 장면을 잠깐 보여 주고 다음 달로(마을 판: __afterChoiceMs)
     window.__stepAct=null;if(window.__beforeStep){const w=window.__beforeStep();if(w){await w;if(!window.__auto||!S||S.over)break;if(S.pending||S.heldEv)continue}}   // 마을 판: 이번 걸음에 할 일을 먼저 고른다(89d-month-pick.js)
-    const cfg=window.__sceneCfg?window.__sceneCfg():null;SCENE_MS=cfg?cfg.scene:speedMs()[0];setBusy(true);const n2=cfg?cfg.tps:(window.__tps||1);for(let k=0;k<n2;k++){const sv={a:V.act,s:V.start,u:V.until,q:V.queue};if(window.__stepAct&&!S.queued&&!(typeof invalid==='function'&&invalid(window.__stepAct)))S.queued=window.__stepAct;tick();if(S.over||S.pending||S.heldEv)break;if(k<n2-1){V.act=sv.a;V.start=sv.s;V.until=sv.u;V.queue=sv.q}}if(!S.pending)V.queue=[];await sleep(cfg?cfg.wait:speedMs()[1])}}
+    const cfg=window.__sceneCfg?window.__sceneCfg():null;SCENE_MS=cfg?cfg.scene:speedMs()[0];setBusy(true);const n2=cfg?cfg.tps:(window.__tps||1);for(let k=0;k<n2;k++){const sv={a:V.act,s:V.start,u:V.until,q:V.queue};if(window.__stepAct&&!S.queued&&!(typeof invalid==='function'&&invalid(window.__stepAct)))S.queued=window.__stepAct;tick();if(S.over||S.pending||S.heldEv)break;if(k<n2-1){V.act=sv.a;V.start=sv.s;V.until=sv.u;V.queue=sv.q}}if(!S.pending)V.queue=[];if(S.nextForced&&!S.heldEv&&!S.pending&&!S.over){S.heldEv=S.nextForced;S.nextForced=null;S.heldAt=0}await sleep(cfg?cfg.wait:speedMs()[1])}}
   finally{window.__auto=false;try{window.__releaseHeld&&window.__releaseHeld(true)}catch(e){}SCENE_MS=old;if(btn)btn.textContent='▶ 자동 진행';try{render()}catch(e){}}
 }
 if($('next3'))$('next3').onclick=()=>watchMonths(3);
