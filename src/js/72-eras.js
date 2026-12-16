@@ -30,7 +30,7 @@ const ERA_EVENTS=[
   ['🧁 가게에서 예쁜 걸로 골라 먹는다','뚱카롱 · -6만원',()=>{playD('era_mac');applyFx({money:-6,happy:7,social:3});S.hist.push(`${S.year} 🧁 마카롱을 먹으러 갔다`);return '진열장 앞에서 한참을 고민한 끝에 딸기, 피스타치오, 얼그레이 세 개를 골랐다. 사진부터 찍고 한 입 베어 물자 바삭하고 달콤했다. (행복 +7, 인맥 +3)'}],
   ['🎁 친구에게 선물한다','예쁜 상자 · -8만원',()=>{playD('era_mac');applyFx({money:-8,happy:6,social:5});S.hist.push(`${S.year} 🧁 친구에게 마카롱을 선물했다`);return '리본이 달린 작은 상자에 마카롱을 담아 친구에게 건넸다. 친구가 "너무 예뻐서 못 먹겠다"며 웃었다. (행복 +6, 인맥 +5)'}],
   ['👩‍🍳 집에서 직접 구워 본다','깨진 꼬끄 대소동',()=>{applyFx({money:-4,happy:4,spec:1});S.hist.push(`${S.year} 🧁 집에서 마카롱을 구워 봤다`);return '머랭을 올리고 오븐을 지켜봤지만 꼬끄가 갈라지고 속이 비었다. 그래도 맛은 꽤 괜찮았다. (행복 +4, 스펙 +1)'}]]},
- {id:'covid',test:()=>covid()&&monthNo()>=3,title:'😷 신종 감염병이 퍼지고 있다',text:()=>'2020년. 신종 코로나바이러스 소식이 날마다 뉴스를 채운다. 마스크는 품절이고, 학교는 개학을 미뤘다. 앞으로 한동안 많은 것이 달라질 것 같다. 어떻게 시작할까?',opts:[
+ {id:'covid',test:()=>false,   /* 아래 eraStep 이 2020년 1월에 무조건 띄운다 */ title:'😷 신종 감염병이 퍼지고 있다',text:()=>'2020년. 신종 코로나바이러스 소식이 날마다 뉴스를 채운다. 마스크는 품절이고, 학교는 개학을 미뤘다. 앞으로 한동안 많은 것이 달라질 것 같다. 어떻게 시작할까?',opts:[
   ['😷 마스크를 사려고 줄을 선다','마스크 대란',()=>{applyFx({happy:-2,health:1});S.hist.push(`${S.year} 😷 코로나19로 마스크를 쓰는 시대가 시작됐다`);return '약국 앞에서 한 시간을 서서 마스크 두 장을 샀다. 이름과 번호를 적는 종이가 낯설었다. (행복 -2)'}],
   ['🏠 집에서 보낼 계획을 세운다','홈트·취미',()=>{applyFx({spec:2,mental:2});S.fit=cl((S.fit==null?50:S.fit)+4);S.hist.push(`${S.year} 😷 코로나19로 집에서 보내는 시간이 늘었다`);return '여행과 모임 대신 집에서 할 일을 정했다. 홈트, 독서, 새 취미. 의외로 시간이 알차게 흘렀다. (스펙 +2, 멘탈 +2)'}],
   ['📱 온라인 수업 환경부터 갖춘다','비대면 적응',()=>{applyFx({grade:2,mental:-1});S.hist.push(`${S.year} 😷 비대면 수업이 시작됐다`);return '웹캠과 헤드셋, 조용한 책상을 마련했다. 첫 온라인 수업, 화면 속에서 출석 체크 소리가 울렸다. (학업 +2, 멘탈 -1)'}]]},
@@ -54,8 +54,14 @@ for(const e of ERA_EVENTS){
   APPLY['era_'+e.id]={};e.opts.forEach((o,i)=>APPLY['era_'+e.id]['o'+i]=o[2]);
 }
 function eraStep(a,L){
-  if(!S||S.over||S.dead||['prison'].includes(S.stage))return;
+  if(!S||S.over||S.dead)return;
   S.eraDone=S.eraDone||{};
+  /* 코로나19 알림은 2020년 1월에 무조건: 이번 달이 지나면 2020년이 되는 때(2019년 12월)에 띄운다. 먼저 잡힌 선택창은 다음 달로 미룬다 */
+  const nv=eraY()*12+monthNo()+1;
+  if(!S.eraDone.covid&&nv===2020*12+1){
+    if(S.pending)(S.chainQs=S.chainQs||[]).push({id:String(S.pending),m:1});
+    S.eraDone.covid=1;S.pending='era_covid';playD('era_news');L(`🕰️ ${ERA_EVENTS.find(e=>e.id==='covid').title}`,'big');return}
+  if(S.stage==='prison')return;
   /* 한 번만 뜨는 시대 이벤트 */
   if(!S.pending){for(const e of ERA_EVENTS){if(!S.eraDone[e.id]&&e.test()){S.eraDone[e.id]=1;S.pending='era_'+e.id;if(e.id==='covid')playD('era_news');L(`🕰️ ${e.title}`,'big');return}}}
   /* 올림픽 열기: 몇 달 동안 쉬거나 놀 때 경기를 본다 */
@@ -63,7 +69,6 @@ function eraStep(a,L){
   /* 코로나: 집에서의 일상 */
   if(covid()){
     if(Math.random()<.4)L(pick(COVID_LINES),'');
-    if(Math.random()<.12){playD('era_news');L('📺 거실 TV에서 코로나19 특보가 이어졌다. 확진자 그래프가 하루하루 올라가는 걸 가족이 말없이 지켜봤다.','')}
     if(Math.random()<.3)applyFx({social:-1,happy:-1});
     if(!S.covidPos&&Math.random()<.1){S.covidPos=1;applyFx({health:-4,mental:-3});L('😷 확진 판정을 받았다. 일주일간 방 안에서 격리하며 문 앞에 놓인 도시락으로 끼니를 때웠다. 몸보다 마음이 더 갑갑했다. (체력 -4, 멘탈 -3)','big');S.hist.push(`${S.year} 😷 코로나19에 확진돼 격리했다`)}
     if(['rest','game','hobby'].includes(a))applyFx({mental:1})   // 집콕 취미는 마음을 조금 달래 준다
