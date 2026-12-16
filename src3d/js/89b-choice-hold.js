@@ -89,7 +89,7 @@ window.__afterChoiceMs=4000;
         }
         /* ⑦ 자동 진행 중에는 새 이벤트를 잠깐 맡아 둔다: 이번 달 장면(고른 카드)을 먼저 끝까지 보여 주고,
          *    그 뒤에 이벤트를 꺼낸다(90-init.js autoPlay → __releaseHeld) */
-        if(S.pending&&!pre&&window.__auto&&!S.heldEv){S.heldEv=String(S.pending);S.pending=null}
+        if(S.pending&&!pre&&window.__auto&&!S.heldEv){S.heldEv=String(S.pending);S.pending=null;try{render()}catch(e){}}
         else if(S.pending)showEvScene();
       }
     }catch(e){}
@@ -100,8 +100,10 @@ window.__afterChoiceMs=4000;
   const gate=()=>{const now=performance.now();if(V.act!==act){act=V.act;since=now}
     const p=S&&!S.over&&S.pending&&S.pending!=='salon_ui'&&!window.__noMonthPick?String(S.pending):null;
     if(p!==pend){pend=p;showAt=p?Math.max(since,window.__choiceDoneAt||0)+window.__evPreviewMs:0}
-    document.body.classList.toggle('choicewait',!!p&&now<showAt)};
+    /* 맡아 둔(아직 누를 수 없는) 이벤트의 창은 아예 가린다: tick() 이 창을 그린 뒤에 이벤트를 S.heldEv 로 옮기기 때문 */
+    document.body.classList.toggle('choicewait',!(S&&S.pending)||(!!p&&now<showAt))};
   setInterval(gate,100);
+  {const el=document.getElementById('choice');if(el)new MutationObserver(gate).observe(el,{childList:true,attributes:true})}   // 화면에 그려지기 전에 바로 가린다
   setTimeout(()=>hookPost('render','choice-wait',gate),0)}   // 창이 그려지는 순간에도 바로 가린다(번쩍임 방지)
   /* ② 결과 장면이 이벤트 장면과 같으면 결과를 위해 따로 기다리지 않는다 */
   hookAround('chooseOption','choice-hold',_co=>function(){
