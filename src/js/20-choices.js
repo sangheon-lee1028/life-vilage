@@ -34,8 +34,6 @@ const CH={
  army:{title:'🪖 입대! 어떤 복무를 선택할까?',text:s=>`${s.name}에게 입영통지서가 날아왔다. 복무 형태를 고를 수 있다.`,opts:[
   {id:'army',label:'육군 현역',desc:'정석 코스. 6계절 복무'},
   {id:'sf',label:'🦅 특수부대 지원 (특전사·수색)',desc:'혹독한 훈련과 실전 임무 · 8계절',lock:s=>s.health<70?'체력 70 이상 필요':null},
-  {id:'air',label:'공군·해군',desc:'조금 더 길지만 환경이 좋아요. 7계절'},
-  {id:'katusa',label:'카투사',desc:'영어와 스펙에 도움이 돼요',lock:s=>(s.grade<55||s.spec<8)?'학업 55 · 스펙 8 이상 필요':null},
   {id:'nco',label:'부사관 지원',desc:'복무가 길어지지만 월급이 높아요. 10계절'}]}
 };
 const APPLY={
