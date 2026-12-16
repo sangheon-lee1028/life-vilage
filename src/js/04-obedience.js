@@ -40,7 +40,7 @@ function freeChoice(){
   ['study','exercise','parttime','rest','hangout','travel','date','game','jobprep'].forEach(a=>add(a,S.likes.includes(a)?6:S.dislikes.includes(a)?1:3));
   if(S.mental<35)add('rest',10); if(S.health<35)add('rest',8); if(S.money<20)add('parttime',8);
   if(S.kidsList&&S.kidsList.length)add('family',4);
-  if(!['army','prison'].includes(st)){add('shop',2);add('hobby',2);add('concert',1);if(S.pet)add('pet',4)}
+  if(!['army','prison'].includes(st)){add('shop',1);add('hobby',2);add('concert',1);if(S.pet)add('pet',4)}
   if(hasT('diligent'))add('study',4);if(hasT('lazy')){add('rest',5);add('game',4)}if(hasT('extro'))add('hangout',4);if(hasT('shy')){add('game',3);add('rest',2)}if(hasT('adventurous')){add('travel',3);add('exercise',2)}if(hasT('careful'))add('parttime',2);
   add('amuse',2);add('pool',2);if(S.year-2000>=19){add('club',1);if(!S.partner){add('hunting',1);add('blind',2)}}if(st==='univ'&&!S.partner)add('gwating',3);
   if(['middle','high'].includes(st)){add('study',3)} if(st==='hunt')add('jobprep',6); 
