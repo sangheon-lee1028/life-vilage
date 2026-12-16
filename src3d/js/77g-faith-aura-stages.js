@@ -33,12 +33,14 @@ function w3dWantSync(){
     S.w3dSchoolGone=1;const keep=new Set(set);setTimeout(()=>{try{const r=window.__w3dRelease(keep);if(r&&r.length)console.info('[w3d] 학교 장면 비움',r.length,r)}catch(e){console.warn('w3d release',e)}},3000);
   }
 }
+/* 조직이 곧 직업일 때만 '지역의 왕'이다. 장기매매 브로커처럼 다른 직업이 있으면 학생 때 조직 기록이 남아 있어도 그 직업을 따른다 */
+function gangIsJob(){return !!(S&&S.gang&&S.gang.tier>=2&&(!S.job||S.job.title==='지역의 왕'))}
 function faRoute(){
   if(!S||S.over||!['job','gap'].includes(S.stage))return null;
   const J=S.job;
   if(J&&FA_TITLE[J.title]&&(J.tier==='종교'||J.tier==='수행'))return {key:J.tier==='수행'?'스님':'목사',st:FA_TITLE[J.title]};
   if(J&&J.title==='교주'&&S.lead)return {key:'교주',st:S.lead.rk||1};
-  if(S.gang&&S.gang.tier>=2)return {key:'지역의 왕',st:Math.max(1,Math.min(5,S.gang.tier-1))};
+  if(gangIsJob())return {key:'지역의 왕',st:Math.max(1,Math.min(5,S.gang.tier-1))};
   return null;
 }
 /* 4·5단계 전용 장면에서 주인공(목사·스님)의 자세 (world3d ...-faith-top.js) */
@@ -58,7 +60,7 @@ function faPose(key,sc,st){
     try{
       /* 교주·지역의 왕은 대학을 가지 않으므로 이 길에 들어선 해부터 2년마다 한 단계씩 오른다 */
       if(S&&!S.over&&['job','gap'].includes(S.stage)){
-        const cult=S.lead&&S.job&&S.job.title==='교주',gang=!cult&&S.gang&&S.gang.tier>=2;
+        const cult=S.lead&&S.job&&S.job.title==='교주',gang=!cult&&gangIsJob();
         if(cult||gang){
           if(S.faY0==null)S.faY0=S.year;S.faM=(S.year-S.faY0)*12;const st=Math.min(5,1+Math.floor((S.year-S.faY0)/2));
           if(cult){const ld=S.lead;if(!ld.rk)ld.rk=1;

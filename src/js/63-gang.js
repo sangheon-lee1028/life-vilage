@@ -17,7 +17,9 @@ const gRep=(n)=>{if(S.gang)S.gang.rep=cl(S.gang.rep+n)};
 const gHeat=(n)=>{if(S.gang)S.gang.heat=cl(S.gang.heat+n)};
 const gangWarn=()=>{if(!S.warnedGang){S.warnedGang=1;addLog('※ 이 길은 폭력과 범죄로 이어져요. 맞은 사람에게는 오래 남는 상처가 되고, 처벌·전과·가족과의 단절이 따라와요. 학교폭력은 117, 도움이 필요하면 112·1388로 연락할 수 있어요. (이 이야기에서는 장면을 흉내로만 보여 줘요)','ev')}};
 function gangJoin(tier,crew){S.gang={tier,rep:tier===1?10:30,heat:5,crew:crew||(tier===1?'우리 반 애들':'야간 조직')};S.delinqRoute=true;S.delinq=cl((S.delinq||0)+10);gangWarn();S.hist.push(`${S.year} ${GANG_ICO[tier]} ${GANG_T[tier]}(이)가 되었다`)}
-function gangRank(t,L){if(!S.gang||S.gang.tier>=t)return;S.gang.tier=t;S.hist.push(`${S.year} ${GANG_ICO[t]} ${GANG_T[t]}(으)로 올라섰다`);L(`${GANG_ICO[t]} 이제 나는 ${GANG_T[t]}(이)다. 걸음걸이를 보는 눈이 달라졌다.`,'big')}
+/* 다른 직업(장기매매 브로커 등)을 얻은 뒤에는 조직 서열이 더 오르지 않는다 */
+const gangSide=()=>!!(S.job&&S.job.title!=='지역의 왕');
+function gangRank(t,L){if(!S.gang||S.gang.tier>=t||gangSide())return;S.gang.tier=t;S.hist.push(`${S.year} ${GANG_ICO[t]} ${GANG_T[t]}(으)로 올라섰다`);L(`${GANG_ICO[t]} 이제 나는 ${GANG_T[t]}(이)다. 걸음걸이를 보는 눈이 달라졌다.`,'big')}
 /* 싸움 결과: 이기면 이름이 높아지고 주목도(heat)도 오른다. 질 수도 있고, 어느 쪽이든 마음에 남는다 */
 function fightRoll(base){const p=Math.max(.15,Math.min(.85,(base||.5)+(S.health-50)/220+((S.gang||{}).rep||0)/400));return Math.random()<p}
 const FIGHT_TXT=['주먹을 휘두르는 순간 상대가 비틀거렸다. 숨이 거칠게 올라왔다.','골목의 공기가 팽팽해졌다. 짧은 몸싸움 끝에 한쪽이 물러났다.','주먹이 오갔다. 끝나고 나서야 손이 떨리는 걸 알았다.'];
@@ -87,7 +89,7 @@ function gangStep(a,L){
   if(S._gb){const k=S._gb;S._gb=0;if(k===1||k===2)gangBust(L,k===2?'칼을 꺼냈다는 신고가 접수됐다.':'싸움이 신고됐다.');return}
   // 학생 일진은 어른이 되면 길이 갈린다
   if(g.tier<=2&&!gStudent()){S.gang={tier:3,rep:Math.max(30,g.rep-10),heat:g.heat,crew:'야간 조직'};S.hist.push(`${S.year} 졸업 후 조직과 이어졌다`);L('🕶️ 학교를 벗어나자 선배들이 조직 이야기를 꺼냈다. 어느새 나는 행동대원이 되어 있었다.','big');return}
-  if(g.tier<6&&g.rep>=[0,40,0,60,75,90][g.tier]&&Math.random()<.4){S.pending='gg_ladder';L(`${GANG_ICO[g.tier]} 이름이 퍼지자 윗선이 부른다.`,'ev');return}
+  if(!gangSide()&&g.tier<6&&g.rep>=[0,40,0,60,75,90][g.tier]&&Math.random()<.4){S.pending='gg_ladder';L(`${GANG_ICO[g.tier]} 이름이 퍼지자 윗선이 부른다.`,'ev');return}
   if(g.tier===2&&g.rep>=55&&gAge()>=19)return;
 
   if(g.heat>=85&&Math.random()<.5){gangBust(L,'오랜 주목도가 쌓여 결국 단속에 걸렸다.');return}

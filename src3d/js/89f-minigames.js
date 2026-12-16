@@ -65,7 +65,7 @@ window.MINIGAMES=window.MINIGAMES||{};
   /* 자동 진행이 부른다: 지금 해야 할 미니게임이 있으면 한다 */
   /* 직업 3→4단계(루트 lv 2→3)가 되는 순간 = 직업별 게임(t2) */
   /* 직업 이름표와 지금 단계(0부터): 지역의 왕은 조직 서열(tier 2~6 = 1~5단계), 나머지는 직업 루트 */
-  function t2Info(){if(!S)return null;if(S.gang&&S.gang.tier>=2)return{key:'지역의 왕',lv:Math.max(0,Math.min(4,S.gang.tier-2))};
+  function t2Info(){if(!S)return null;if(gangIsJob())return{key:'지역의 왕',lv:Math.max(0,Math.min(4,S.gang.tier-2))};
     if(S.job&&S.job.title==='교주'&&S.lead)return{key:'교주',lv:Math.max(0,Math.min(4,(S.lead.rk||1)-1))};   // 교주: 교단 서열(rk 1~5)
     const j=S.job&&S.job.title;if(j&&typeof rtOf==='function')return{key:j,lv:rtOf(j).lv};return null}
   function t2Key(){const i=t2Info();return i&&i.key}
