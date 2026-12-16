@@ -20,6 +20,11 @@ const slPickBy=(list)=>list[Math.abs(Math.floor((V&&V.start)||0))%list.length];
         else if(sc==='sl_self')pool=S.family==='poor'?['library','study_room']:['home_study','study_cafe'];
         return {...t,scene:slPickBy(pool),pose:'study'};
       }
+      if(sc==='groupstudy'){   // 친구랑 공부: 누를 때마다 다른 곳(스터디카페·도서관·독서실·학원, 대학생은 스터디 모임방도)을 돈다
+        const pool=S.stage==='univ'?['library','study_cafe','studygroup','study_room']:['study_cafe','library','study_room','cram_school'],st=Math.floor((V&&V.start)||0);
+        if(window.__gsS!==st){window.__gsS=st;window.__gsI=(window.__gsI==null?Math.abs(st)%pool.length:window.__gsI+1)}
+        return {...t,scene:pool[window.__gsI%pool.length],pose:'study'};
+      }
       if(SL_GAME[sc])return {...t,scene:slPickBy(SL_GAME[sc]),pose:'game'};
       if(sc==='hobby'){const k=Object.keys(SL_HOBBY);const h=SL_HOBBY[slPickBy(k)];return {...t,scene:h[0],pose:h[1]}}
       if(SL_HOBBY[sc])return {...t,scene:SL_HOBBY[sc][0],pose:SL_HOBBY[sc][1]};
