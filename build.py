@@ -51,7 +51,9 @@ def w3d_js(out_split=False):
     # 지금 단계 +1 까지의 장면만 미리 만들고 나머지는 그 단계가 가까워지거나 필요할 때 만든다(w3dLazy).
     sp = os.path.join(ROOT, 'world3d', 'scene_stage.json')
     sstage = open(sp, encoding='utf-8').read().strip() if os.path.exists(sp) else '{}'
-    return head + "\n".join(parts) + "\nconst __W3DMAP=" + smap + ";\nconst __W3DSTAGE=" + sstage + ";\n" + DEFER_TAIL + mark('w3d-end') + "})();\n"
+    tp = os.path.join(ROOT, 'world3d', 'tidy_bake.json')   # 정리 규칙의 저장된 결과(tools/tidy_bake.js 로 만든다)
+    stidy = open(tp, encoding='utf-8').read().strip() if os.path.exists(tp) else '{}'
+    return head + "\n".join(parts) + "\nconst __W3TIDY=" + stidy + ";\nconst __W3DMAP=" + smap + ";\nconst __W3DSTAGE=" + sstage + ";\n" + DEFER_TAIL + mark('w3d-end') + "})();\n"
 
 import json, hashlib
 # ===== 🗺️ 3D 장면 지도 (world3d/scene_map.json) =====
@@ -181,7 +183,7 @@ function w3dLazy(e){if(!e.known||e.over||(!e.r.size&&!e.a.size))return false;
   return m>cur+1}
 function w3dWanted(e){const w=window.__w3dWant;if(!w)return false;for(const k of e.r)if(w.has(k))return true;return false}
 let W3CUR=null;
-function w3dRun(e){if(e.done)return;if(e.f.b!=null&&!w3dReady(e.f.b))return;   /* 덩어리가 아직 오는 중 */
+function w3dRun(e){if(e.done)return;if(e.f.b!=null&&!w3dReady(e.f.b))return;w3dSeed(e.n);   /* 덩어리가 아직 오는 중 */
   e.done=true;const prev=W3CUR,pp=W3POS;W3CUR=e;W3POS=e.fi;const t0=performance.now();try{e.f()}catch(err){console.warn('w3d defer',e.n,err)}
   /* 이 묶음이 만든 장면에 기다리던 꾸미기(aug)를 붙인다 */
   for(const k in W3AUGQ.q)if(k in SCENES_RAW){const q=W3AUGQ.q[k];delete W3AUGQ.q[k];for(const f of q){try{augApply(k,f)}catch(err){console.warn('w3d aug',k,err)}}}
@@ -239,6 +241,11 @@ window.__w3dAllNames=()=>{const s=new Set(Object.keys(SCENES_RAW));for(const m o
 window.__w3dChunks=()=>W3E.map(e=>({n:e.n,r:[...e.r],a:[...e.a],done:e.done,lazy:w3dLazy(e),over:e.over,known:e.known,ms:e.ms||0,at:e.at||0}));   /* 점검: 묶음마다 만든 장면·걸린 시간 */
 window.__w3dFlushAll=()=>w3dFlushAll();   /* 자동 점검: 모든 장면을 한 번에 만들어 본다 */
 window.__w3dStat=()=>({files:W3E.length,built:W3E.filter(e=>e.done).length,waiting:W3E.filter(e=>!e.done).length,scenes:Object.keys(SCENES_RAW).length});
+if(/[?&]w3dbake/.test(location.search))setTimeout(async()=>{try{   /* 개발 전용: 정리 결과 저장(tools/tidy_bake.js). 창 없이 헤드리스로도 돈다 */
+  try{W3D.coverStop()}catch(e){}window.__userPaused=false;
+  for(const f of['scene_audit','tidy_bake'])(0,eval)(await (await fetch('tools/'+f+'.js',{cache:'no-store'})).text());
+  const names=(await (await fetch('tools/_names.txt',{cache:'no-store'})).text()).trim().split(',');window.__w3dFlushAll();
+  for(let i=0;i<names.length;i+=10){await __bake(names.slice(i,i+10),'http://localhost:8799');document.title='bake '+(i+10)}document.title='bake DONE'}catch(e){document.title='bake ERR '+e.message}},6000);
 if(/[?&]w3dmap/.test(location.search)){
   document.addEventListener('DOMContentLoaded',()=>{
   /* 지도 만들기: 묶음을 차례로 실행하며 어떤 장면을 만들고(r) 건드리는지(a) 적는다 */

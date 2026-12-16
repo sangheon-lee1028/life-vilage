@@ -53,7 +53,7 @@
     addNpc(o,3.8,1.4,PI,{pose:'wave',age:38,male:true,outfit:OUT(0x2a2a38,0x1a1a22)});addNpc(o,-2.6,.4,.5,{pose:'idle',age:24,male:false,outfit:OUT(0xe8e8ee,0x3a3a3a)});
     B(.5,.6,.5,0x2a2a2a,3.0,.3,1.4);
     /* 흩날리는 꽃잎 */
-    const pet=[];for(let i=0;i<50;i++){const m=M(new THREE.BoxGeometry(.1,.02,.07),0xffc8d8,(Math.random()-.5)*14,Math.random()*4.5,(Math.random()-.5)*8-1,0x3a1a24);m.userData.s=.3+Math.random()*.5;m.userData.ph=Math.random()*6;pet.push(m)}
+    const pet=[];for(let i=0;i<50;i++){const m=M(new THREE.BoxGeometry(.1,.02,.07),0xffc8d8,(RND()-.5)*14,RND()*4.5,(RND()-.5)*8-1,0x3a1a24);m.userData.s=.3+RND()*.5;m.userData.ph=RND()*6;pet.push(m)}
     o.tick=(T)=>{for(const m of pet){m.position.y-=.012*m.userData.s;m.position.x+=Math.sin(T*1.3+m.userData.ph)*.008;m.rotation.x+=.03;if(m.position.y<.1)m.position.y=4.6}};
   })();
 })();

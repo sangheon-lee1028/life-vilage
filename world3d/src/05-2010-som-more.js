@@ -18,7 +18,7 @@
   /* 와인병(누운/선 병) */
   const BOTTLE=(k,x,y,z,col,lying,enc)=>{const g=new THREE.Group();g.position.set(x,y,z);k.root.add(g);
     const b=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.42,10),new THREE.MeshLambertMaterial({color:col}));b.position.y=.21;g.add(b);const n=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,.2,8),new THREE.MeshLambertMaterial({color:col}));n.position.y=.52;g.add(n);const c=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.06,8),new THREE.MeshLambertMaterial({color:enc?0xc8a040:0xd8c8a0}));c.position.y=.64;g.add(c);
-    if(enc){for(let i=0;i<5;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.04+Math.random()*.03,6,5),new THREE.MeshLambertMaterial({color:[0xd8c8b0,0x8aa890,0xc87a6a][i%3]}));s.position.set((Math.random()-.5)*.12,.1+Math.random()*.4,(Math.random()-.5)*.12);g.add(s)}}
+    if(enc){for(let i=0;i<5;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.04+RND()*.03,6,5),new THREE.MeshLambertMaterial({color:[0xd8c8b0,0x8aa890,0xc87a6a][i%3]}));s.position.set((RND()-.5)*.12,.1+RND()*.4,(RND()-.5)*.12);g.add(s)}}
     if(lying)g.rotation.z=PI/2;return g};
 
   /* ===================== 👃 향 맞히기 훈련 (1단계) ===================== */

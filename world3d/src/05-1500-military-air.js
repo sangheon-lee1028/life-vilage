@@ -41,7 +41,7 @@
       /* 미사일 */
       const k=(p-3.5)/1.5;ms.visible=p>3.5&&p<5;
       if(ms.visible){const pos=lerp3(START,HIT,k);ms.position.set(pos.x,pos.y,pos.z);aim(ms,START,HIT)}
-      trail.forEach((t,i)=>{const kk=k-i*.05;const on=p>3.5&&p<6.4&&kk>0;t.visible=on;if(on){const kk2=Math.min(1,kk),pos=lerp3(START,HIT,kk2);t.position.set(pos.x,pos.y,pos.z+Math.random()*.05);const f=p<5?1:Math.max(0,1-(p-5)/1.4);t.scale.setScalar((.5+i*.07)*f+.01)}});
+      trail.forEach((t,i)=>{const kk=k-i*.05;const on=p>3.5&&p<6.4&&kk>0;t.visible=on;if(on){const kk2=Math.min(1,kk),pos=lerp3(START,HIT,kk2);t.position.set(pos.x,pos.y,pos.z+RND()*.05);const f=p<5?1:Math.max(0,1-(p-5)/1.4);t.scale.setScalar((.5+i*.07)*f+.01)}});
       /* 폭발 */
       const t=p-5;fx.position.set(HIT.x,HIT.y,HIT.z);
       fire.forEach((m,i)=>{const on=t>0&&t<1.8;m.visible=on;if(on){const s=Math.sin(Math.min(t/1.3,1)*PI/2)*(2.6-i*.3)*(1-Math.max(0,t-1.1)/1.2);m.scale.setScalar(Math.max(.01,s));m.position.set(Math.sin(i*2)*.5,Math.cos(i*3)*.4,0)}});
@@ -116,7 +116,7 @@
     k.sign('비행단장 취임을 축하합니다',0,11,-2,16,1.1,'#ffe27a','#1a2a4a',44);
     const fly=[];for(let i=0;i<3;i++){const g=grp(k.root,0,13,0);const j=sharpJet(g,0x7c848e);fly.push({g,j,i});}
     const trails=[];for(let i=0;i<3;i++)for(let n=0;n<14;n++)trails.push(G(.5,.5,.5,[0xe8283a,0xf4f4f4,0x2a5ad8][i],0,0,0,k.root));
-    const bl=[];for(let i=0;i<26;i++){const m=M(new THREE.SphereGeometry(.45,10,8),[0xe8403a,0x3a6ae8,0xf4f4f6,0xf4d83a][i%4],-14+Math.random()*28,Math.random()*10,3+Math.random()*10);m.userData.sp=.6+Math.random();bl.push(m)}
+    const bl=[];for(let i=0;i<26;i++){const m=M(new THREE.SphereGeometry(.45,10,8),[0xe8403a,0x3a6ae8,0xf4f4f6,0xf4d83a][i%4],-14+RND()*28,RND()*10,3+RND()*10);m.userData.sp=.6+RND();bl.push(m)}
     GCONF(k,{x:0,z:5,w:20,d:14,h:13,n:180,pal:[0x2a4a9a,0xffd23f,0xffffff,0xe8403a]});k.lamp(0,12,0,0xfff8e8,.9,50);
     k.ticks.push((T)=>{fly.forEach(({g,i})=>{const u=((T*.12+i*.012)%1),x=-34+u*68,off=[[0,0],[-3,-3],[-3,3]][i];g.position.set(x+off[0],13+Math.sin(T*.5)*.3,-3+off[1]);});trails.forEach((t,idx)=>{const i=Math.floor(idx/14),n=idx%14,f=fly[i];t.position.set(f.g.position.x-4.6-n*.9,f.g.position.y,f.g.position.z);t.scale.setScalar(.4+n*.09);t.visible=Math.abs(f.g.position.x)<36});bl.forEach(m=>{m.position.y=(m.position.y+.014*m.userData.sp)%13});park.forEach((p,i)=>p.eng.visible=false)});
     GFIN(k);

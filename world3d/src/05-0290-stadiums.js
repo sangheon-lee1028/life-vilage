@@ -95,6 +95,6 @@ const crowd=(B,x0,z0,n,rows,dx,dz,dy,cols,rot)=>{for(let r=0;r<rows;r++)for(let 
   o.swimPath=[[-11.4,myLane],[11.4,myLane]];o.swimY=.62;o.swimSp=3.4;
   [0,1,2,4,5,6,7].forEach((i,j)=>addNpc(o,0,0,0,{job:'수영선수·경기',path:[[-11.4,lanes[i]],[11.4,lanes[i]]],follow:[1.8,3.2,-.8,.6,-2,2.6,-1.4][j],swim:true,age:22,male:j%2===0,outfit:(j%2===0?{top:[0x2a5fa8,0xcc2f3f,0x2ad0a0,0xffd23f][j%4],bottom:[0x2a5fa8,0xcc2f3f,0x2ad0a0,0xffd23f][j%4],jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xeee}:swimOut(false))}));
   for(const [x,z,p] of[[-14,5,'idle'],[-14,-5.6,'idle']])addNpc(o,x,z,Math.PI/2,{pose:p,age:40,outfit:REF});
-  for(const [x,z] of[[-8,-9.6],[-4,-9.6],[0,-11],[4,-11],[8,-9.6],[-12,-12.4],[10,-12.4]])addNpc(o,x,z,0,{pose:'wave',age:Math.round(rand(16,40)),male:Math.random()<.5});
+  for(const [x,z] of[[-8,-9.6],[-4,-9.6],[0,-11],[4,-11],[8,-9.6],[-12,-12.4],[10,-12.4]])addNpc(o,x,z,0,{pose:'wave',age:Math.round(rand(16,40)),male:RND()<.5});
   o.tick=(T)=>{pool.position.y=.3+Math.sin(T*2)*.02};
 })();

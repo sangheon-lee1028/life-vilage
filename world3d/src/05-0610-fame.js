@@ -53,7 +53,7 @@
     const L=new THREE.PointLight(0xfff0e0,1.1,34);L.position.set(0,5.5,1);root.add(L);
     addNpc(o,-.8,-7.3,0,{pose:'idle',age:30,male:true,outfit:OUT(0x222,0x222,0x222)});addNpc(o,.8,-7.3,0,{pose:'idle',age:28,male:false,outfit:OUT(WHITE,WHITE,null,true)});   // 신랑·신부
     addNpc(o,0,-8.6,0,{pose:'idle',age:55,male:true,outfit:OUT(0x2a2a38,0x2a2a38,0x2a2a38)});
-    for(let r=0;r<5;r++)for(const s of[-1,1]){if(Math.random()<.2)continue;addNpc(o,s*3.9,-3.3+r*2.2,Math.PI,{pose:'clap',y:.45,age:25+r*6,male:(r+s)%2===0,outfit:OUT([0xe8a0b8,0x4a6a98,0xc8b080,0x6a8a6a,0x8a6aaa][r%5],0x2a2a38)});o.npcs[o.npcs.length-1].off=r*.9}
+    for(let r=0;r<5;r++)for(const s of[-1,1]){if(RND()<.2)continue;addNpc(o,s*3.9,-3.3+r*2.2,Math.PI,{pose:'clap',y:.45,age:25+r*6,male:(r+s)%2===0,outfit:OUT([0xe8a0b8,0x4a6a98,0xc8b080,0x6a8a6a,0x8a6aaa][r%5],0x2a2a38)});o.npcs[o.npcs.length-1].off=r*.9}
     const flash=glow(1.2,1.2,1.2,0xffffff,2.5,1.8,4.4,root);flash.visible=false;
     o.tick=T=>{const k=T%3.4;flash.visible=k<.07||(k>.5&&k<.56)};
   })();

@@ -23,7 +23,7 @@
     B(7,.3,150,0x6a6a72,-18.5,.15,-30);B(7,.3,150,0x6a6a72,18.5,.15,-30);
     /* 양옆 건물과 가로등 */
     const winG=[];
-    for(const sx of[-1,1])for(let i=0;i<9;i++){const h=9+((i*7)%11),z=18-i*10.5,x=sx*(26+((i*3)%4));B(10,h,9,[0x2a2e40,0x30344a,0x262a3a,0x34384e][i%4],x,h/2,z);for(let k=0;k<h*.9;k++)if(Math.random()<.55)winG.push(glow(.9,.7,.05,0xffe49a,x-sx*5.04,1.6+k*1.05,z+((k*7)%7)-3,root))}
+    for(const sx of[-1,1])for(let i=0;i<9;i++){const h=9+((i*7)%11),z=18-i*10.5,x=sx*(26+((i*3)%4));B(10,h,9,[0x2a2e40,0x30344a,0x262a3a,0x34384e][i%4],x,h/2,z);for(let k=0;k<h*.9;k++)if(RND()<.55)winG.push(glow(.9,.7,.05,0xffe49a,x-sx*5.04,1.6+k*1.05,z+((k*7)%7)-3,root))}
     for(const sx of[-1,1])for(let i=0;i<12;i++){const z=22-i*9;B(.2,6.4,.2,0x4a4e58,sx*15.5,3.2,z,{ns:true});B(1.6,.18,.18,0x4a4e58,sx*14.8,6.4,z,{ns:true});glow(.5,.16,.3,0xfff0c0,sx*14,6.3,z,root)}
     for(const sx of[-1,1])for(let i=0;i<8;i++)treeIn(root,sx*17,16-i*13,1.1);
     /* 대로 끝의 청사 */

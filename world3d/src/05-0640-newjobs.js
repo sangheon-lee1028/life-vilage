@@ -21,7 +21,7 @@
   (function(){
     const {root,cx}=newRoot(),B=Bx(root);
     ground(root,70,50,0x1c1c24,0,'asphalt');B(24,.05,3.2,0x2a2a34,0,.05,0,{ns:true});
-    for(let i=0;i<9;i++){const h=6+((i*7)%7);B(4.2,h,4,[0x2a2e40,0x30344a,0x262a3a][i%3],-17+i*4.4,h/2,-8);for(let k=0;k<h*.9;k++)if(Math.random()<.5)glow(.5,.5,.04,0xffe49a,-18.4+i*4.4+(k%3)*1.2,.8+Math.floor(k/3)*1.2,-5.95,root)}
+    for(let i=0;i<9;i++){const h=6+((i*7)%7);B(4.2,h,4,[0x2a2e40,0x30344a,0x262a3a][i%3],-17+i*4.4,h/2,-8);for(let k=0;k<h*.9;k++)if(RND()<.5)glow(.5,.5,.04,0xffe49a,-18.4+i*4.4+(k%3)*1.2,.8+Math.floor(k/3)*1.2,-5.95,root)}
     const neon=[0xff3a8a,0x3a8aff,0xffd23f,0x3aff9a],sg=[];
     ['BAR','호텔','24H','RAMEN'].forEach((t,i)=>{canvasPlane(2.6,.8,260,80,(c,w,h)=>{c.fillStyle='#12121a';c.fillRect(0,0,w,h);const col='#'+neon[i].toString(16).padStart(6,'0');c.fillStyle=col;c.shadowColor=col;c.shadowBlur=12;c.font="bold 38px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText(t,w/2,h/2)},root,-12+i*7.4,3.4,-5.9)});
     for(const x of[-12,-2,8])B(.14,5,.14,0x555a66,x,2.5,2.6,{ns:true});for(const x of[-12,-2,8])sg.push(glow(.6,.14,.3,0xfff2b0,x+.3,4.9,2.6,root));
@@ -64,13 +64,13 @@
     B(8,.14,1.6,0xdfe4e8,0,1,-2.6);B(8.2,.9,1.7,0xcfd6da,0,.5,-2.6);
     for(let i=0;i<7;i++){const m=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,1.8,12),new THREE.MeshLambertMaterial({color:0xd8f0ff,transparent:true,opacity:.7}));m.rotation.z=Math.PI/2;m.position.set(-2.2+(i%4)*1.6,1.3+Math.floor(i/4)*.3,-2.6);root.add(m)}   // 얼음 코어 샘플
     B(.5,.8,.4,0x3a3e48,3.2,1.5,-2.6,{ns:true});glow(.3,.2,.02,0x7bdcff,3.2,1.8,-2.4,root);   // 현미경
-    const win=canvasPlane(5,2.4,500,240,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2a3a5a');g.addColorStop(1,'#8aa0c0');c.fillStyle=g;c.fillRect(0,0,w,h);for(let i=0;i<160;i++){c.fillStyle='rgba(255,255,255,.7)';c.fillRect(Math.random()*w,Math.random()*h,3,2)}},root,-4,2.4,-4.4);
+    const win=canvasPlane(5,2.4,500,240,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2a3a5a');g.addColorStop(1,'#8aa0c0');c.fillStyle=g;c.fillRect(0,0,w,h);for(let i=0;i<160;i++){c.fillStyle='rgba(255,255,255,.7)';c.fillRect(RND()*w,RND()*h,3,2)}},root,-4,2.4,-4.4);
     const flakes=[];for(let i=0;i<40;i++)flakes.push(glow(.1,.1,.04,0xffffff,rand(-6.4,-1.6),rand(1.4,3.6),-4.32,root));
     B(2.4,1.4,.1,0x20242c,4.4,2.6,-4.4);canvasPlane(2.2,1.2,220,120,(c,w,h)=>{c.fillStyle='#04101a';c.fillRect(0,0,w,h);c.strokeStyle='#4aff8a';c.lineWidth=2;c.beginPath();for(let i=0;i<w;i+=3){const y=h*.6-Math.sin(i*.06)*20-i*.1;i?c.lineTo(i,y):c.moveTo(i,y)}c.stroke();c.fillStyle='#7bdcff';c.font="14px monospace";c.fillText('ICE CORE · CO2 ppm',10,20)},root,4.4,2.6,-4.33);
     const L=new THREE.PointLight(0xe8f4ff,.8,22);L.position.set(0,3.6,-1);root.add(L);
     const FUR=(c)=>({top:c,bottom:0x3a3a4a,jacket:c,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null});
     addNpc(o,-1,-1.2,0,{job:'극지 연구원',tint:true,pose:'idle',age:45,male:true,outfit:FUR(0xe8e0d0)});addNpc(o,2.4,-1.2,0,{job:'극지 연구원',tint:true,pose:'typing',age:32,male:false,outfit:FUR(0x3a8ae8)});
-    o.tick=T=>flakes.forEach((m,i)=>{m.position.y-=.03+(i%3)*.012;m.position.x+=.03+Math.sin(T+i)*.012;if(m.position.y<1.4||m.position.x>-1.6){m.position.y=3.6;m.position.x=-6.4+Math.random()*4}});
+    o.tick=T=>flakes.forEach((m,i)=>{m.position.y-=.03+(i%3)*.012;m.position.x+=.03+Math.sin(T+i)*.012;if(m.position.y<1.4||m.position.x>-1.6){m.position.y=3.6;m.position.x=-6.4+RND()*4}});
   })();
   /* ===== 🌊 잠수정 내부: 둥근 창으로 보이는 심해 ===== */
   (function(){
@@ -78,7 +78,7 @@
     ground(root,40,40,0x0a1424,0,'asphalt');
     B(10,.3,8,0x4a4e58,0,.15,0);B(.3,5,8,0x3a3e48,-5,2.6,0);B(10,5,.3,0x3a3e48,0,2.6,-4.4);
     /* 둥근 현창과 바다 */
-    const sea=canvasPlane(8,4.2,800,420,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0a3a6a');g.addColorStop(1,'#020a18');c.fillStyle=g;c.fillRect(0,0,w,h);for(let i=0;i<30;i++){c.fillStyle='rgba(120,200,255,.15)';c.beginPath();c.arc(Math.random()*w,Math.random()*h,2+Math.random()*3,0,7);c.fill()}},root,0,2.7,-4.2);
+    const sea=canvasPlane(8,4.2,800,420,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0a3a6a');g.addColorStop(1,'#020a18');c.fillStyle=g;c.fillRect(0,0,w,h);for(let i=0;i<30;i++){c.fillStyle='rgba(120,200,255,.15)';c.beginPath();c.arc(RND()*w,RND()*h,2+RND()*3,0,7);c.fill()}},root,0,2.7,-4.2);
     const fish=[];for(let i=0;i<14;i++){const g=new THREE.Group();g.position.set(rand(-3,3),rand(1,4.2),-4.1);root.add(g);box(.5,.2,.14,[0x6ad8ff,0x9affd8,0xffd8a0][i%3],0,0,0,g,{ns:true});box(.2,.2,.04,[0x6ad8ff,0x9affd8,0xffd8a0][i%3],-.34,0,0,g,{ns:true});fish.push({g,sp:.4+(i%5)*.15,y:g.position.y,ph:i})}
     const jel=[];for(let i=0;i<5;i++){const j=meshIn(root,sphOf(.4),[0xff8aff,0x8ad8ff,0xffe08a][i%3],-3+i*1.5,2+((i*3)%4)*.6,-3.9,false);j.scale.set(1,.7,1);j.material=j.material.clone();j.material.transparent=true;j.material.opacity=.6;jel.push(j)}
     /* 조종 패널 */
@@ -155,7 +155,7 @@
     const rl=[];for(let i=0;i<11;i++){rl.push(glow(.22,.22,.22,0xffe8a0,-1.75,.62,-3.4+i,root));rl.push(glow(.22,.22,.22,0xffe8a0,1.75,.62,-3.4+i,root))}
     B(17,6.4,.3,0x1a0e30,0,4,-8.7);
     canvasPlane(11,2.6,880,208,(c,w,h)=>{const g=c.createLinearGradient(0,0,w,0);g.addColorStop(0,'#4a1a7a');g.addColorStop(.5,'#c890f0');g.addColorStop(1,'#4a1a7a');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='#fff';c.shadowColor='#ffe8a0';c.shadowBlur=20;c.font="bold 80px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('MISS KOREA',w/2,h/2)},root,0,5.8,-8.5);
-    const stars=[];for(let i=0;i<60;i++)stars.push(glow(.16,.16,.04,[0xffffff,0xffe8a0,0xffb8f0][i%3],-8+Math.random()*16,1.4+Math.random()*3.2,-8.5,root));
+    const stars=[];for(let i=0;i<60;i++)stars.push(glow(.16,.16,.04,[0xffffff,0xffe8a0,0xffb8f0][i%3],-8+RND()*16,1.4+RND()*3.2,-8.5,root));
     B(.9,1.3,.9,0xf6f2fa,-6.4,1.25,-4.6);B(.7,.14,.7,0xf0d890,-6.4,1.97,-4.6,{ns:true});B(.5,.3,.5,0xffd23f,-6.4,2.2,-4.6,{ns:true});for(let i=0;i<5;i++)B(.1,.28,.1,0xffd23f,-6.65+i*.13,2.5,-4.6,{ns:true});glow(.9,.9,.9,0xfff4b0,-6.4,2.3,-4.4,root);   // 왕관 받침
     for(const x of[-7.6,7.6])for(let k=0;k<4;k++)B(.5,.5,.5,[0xff8ab0,0xffc0d8,0xffffff,0xff6a9a][k],x+(k%2)*.4,.9+Math.floor(k/2)*.4,-3.6,{ns:true});   // 꽃다발
     /* 심사석(오른쪽) · 객석(왼쪽과 뒤쪽) */

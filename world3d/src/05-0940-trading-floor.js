@@ -16,7 +16,7 @@
   const draw=(T)=>{
     const ph=T%22,crash=ph>15&&ph<21;
     if(T-last<.2)return;last=T;
-    const d=crash?-(18+Math.random()*10):(Math.sin(T*.9)*5+((Math.random()-.45)*9));
+    const d=crash?-(18+RND()*10):(Math.sin(T*.9)*5+((RND()-.45)*9));
     hist.push(hist[hist.length-1]+d);hist.shift();
     const W=cv.width,H=cv.height;cx2.fillStyle=crash?'#1a0608':'#060b14';cx2.fillRect(0,0,W,H);
     cx2.strokeStyle='rgba(120,160,220,.15)';cx2.lineWidth=1;for(let i=0;i<W;i+=46){cx2.beginPath();cx2.moveTo(i,40);cx2.lineTo(i,H-50);cx2.stroke()}for(let j=60;j<H-50;j+=46){cx2.beginPath();cx2.moveTo(0,j);cx2.lineTo(W,j);cx2.stroke()}

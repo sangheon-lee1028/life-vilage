@@ -33,7 +33,7 @@
   /* 현수막 + 풍선 + 헬륨 */
   B(.14,8,.14,0x6a4a2a,-17,4,-.2,{ns:true});B(.14,8,.14,0x6a4a2a,13,4,-.2,{ns:true});
   canvasPlane(29,1.8,1500,92,(c,w,h)=>{c.fillStyle='#1a3a8a';c.fillRect(0,0,w,h);c.fillStyle='#ffe27a';c.font="bold 56px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('우주비행사 임명을 축하합니다!',w/2,h/2+3)},k.root,-2,7.4,-.2);
-  const bl=[];for(let i=0;i<34;i++){const m=M(new THREE.SphereGeometry(.45,10,8),PAL[i%8],-18+Math.random()*34,1+Math.random()*9,-8+Math.random()*16);m.userData.sp=.5+Math.random();bl.push(m)}
+  const bl=[];for(let i=0;i<34;i++){const m=M(new THREE.SphereGeometry(.45,10,8),PAL[i%8],-18+RND()*34,1+RND()*9,-8+RND()*16);m.userData.sp=.5+RND();bl.push(m)}
   /* 축하 비행 3대 */
   const fly=[];for(let i=0;i<3;i++){const g=grp(k.root,0,13,-3);const j=sharpJet(g,0x7c848e);g.scale.setScalar(.9);fly.push({g,j,i})}
   const trails=[];for(let i=0;i<3;i++)for(let n=0;n<14;n++)trails.push(G(.5,.5,.5,[0xe8283a,0xf4f4f4,0x2a5ad8][i],0,0,0,k.root));

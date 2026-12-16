@@ -29,7 +29,7 @@ const WHITEC=(c)=>({top:c||0xf6f6f6,bottom:0x2a2a38,jacket:null,tie:null,skirt:f
 (function(){   // 🌾 농장 · 비닐하우스
   const {root,cx}=newRoot(),B=Bx(root);
   ground(root,56,40,0x7a5a3a,0,'sand');
-  for(let r=0;r<5;r++)B(26,.35,1.2,0x5a3a22,-1,.18,-10+r*2.2);for(let r=0;r<5;r++)for(let i=0;i<14;i++)B(.6,.6+Math.random()*.3,.6,[0x3f9a4a,0x4aaa3a,0xe85a3a,0x9a4aaa][r%4],-12+i*1.8,.55,-10+r*2.2,{ns:true});
+  for(let r=0;r<5;r++)B(26,.35,1.2,0x5a3a22,-1,.18,-10+r*2.2);for(let r=0;r<5;r++)for(let i=0;i<14;i++)B(.6,.6+RND()*.3,.6,[0x3f9a4a,0x4aaa3a,0xe85a3a,0x9a4aaa][r%4],-12+i*1.8,.55,-10+r*2.2,{ns:true});
   const ho=new THREE.Mesh(new THREE.CylinderGeometry(4,4,12,12,1,true,0,Math.PI),new THREE.MeshLambertMaterial({color:0xe8f4ff,transparent:true,opacity:.35,side:THREE.DoubleSide}));ho.rotation.z=Math.PI/2;ho.rotation.y=Math.PI/2;ho.position.set(12,0,-2);root.add(ho);
   B(5,.2,12,0x6a4a2a,12,.1,-2,{ns:true});B(.2,6,5,0x8a6a3a,-3,3,-16);B(14,.5,.4,0x8a6a3a,-4,.25,6);
   B(4,2.4,3.2,0xc8884a,-16,1.2,-14);B(4.4,.4,3.6,0x7a3a2a,-16,2.6,-14);B(1.2,1.2,2,0x3a6ac8,-8,.6,8);   // 창고 · 트랙터 몸통

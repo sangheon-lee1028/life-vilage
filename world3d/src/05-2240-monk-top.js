@@ -78,7 +78,7 @@
     const sweep=MANM(k,0x8a8a7a);bx(sweep.g,.08,2,.08,0x6a4a2a,.5,.9,.6).rotation.x=.4;sweep.g.position.set(-6,0,4);const wk=MANM(k,0x8a8a7a);
     k.npc(6,4,PI*.8,'sit',true,60,MONKJ());k.B(2.6,.3,2.6,0x8a2a1a,6,.2,4,{ns:true});addNpc(k.o,-14,6,PI*.9,{pose:'idle',age:28,male:true,outfit:MONK()});
     /* 눈송이 */
-    const N=500,pos=new Float32Array(N*3),b=[];for(let i=0;i<N;i++)b.push([(Math.random()-.5)*80,Math.random()*30,-30+Math.random()*60,.5+Math.random()]);const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));const snow=new THREE.Points(geo,new THREE.PointsMaterial({color:0xffffff,size:.28,transparent:true,opacity:.9,depthWrite:false}));snow.frustumCulled=false;k.root.add(snow);
+    const N=500,pos=new Float32Array(N*3),b=[];for(let i=0;i<N;i++)b.push([(RND()-.5)*80,RND()*30,-30+RND()*60,.5+RND()]);const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));const snow=new THREE.Points(geo,new THREE.PointsMaterial({color:0xffffff,size:.28,transparent:true,opacity:.9,depthWrite:false}));snow.frustumCulled=false;k.root.add(snow);
     /* 발자국 */
     for(let i=0;i<10;i++)k.B(.3,.02,.5,0xb8c0d0,-6+i*.7,.03,4-i*.8,{ns:true});
     k.ticks.push(T=>{for(let i=0;i<N;i++){const q=b[i];pos[i*3]=q[0]+Math.sin(T*.7+i)*1;pos[i*3+1]=((q[1]-T*q[3]*1.6)%30+30)%30;pos[i*3+2]=q[2]}geo.attributes.position.needsUpdate=true;

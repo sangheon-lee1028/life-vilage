@@ -48,7 +48,7 @@
     /* 하늘: 별과 큰 지구 */
     /* 칠흑 같은 하늘: 큰 검은 돔과 수백 개의 별 */
     {const dome=new THREE.Mesh(new THREE.SphereGeometry(170,24,16),new THREE.MeshBasicMaterial({color:0x000000,side:THREE.BackSide,fog:false}));root.add(dome);
-     for(let i=0;i<420;i++){const th=Math.random()*Math.PI*2,ph=Math.acos(Math.random()*.92+.04),R=150;const st=glow(.9+Math.random()*.9,.9+Math.random()*.9,.5,[0xffffff,0xfff4d8,0xcfe0ff][i%3],Math.sin(ph)*Math.cos(th)*R,Math.cos(ph)*R,Math.sin(ph)*Math.sin(th)*R,root);st.lookAt(0,0,0)}}
+     for(let i=0;i<420;i++){const th=RND()*Math.PI*2,ph=Math.acos(RND()*.92+.04),R=150;const st=glow(.9+RND()*.9,.9+RND()*.9,.5,[0xffffff,0xfff4d8,0xcfe0ff][i%3],Math.sin(ph)*Math.cos(th)*R,Math.cos(ph)*R,Math.sin(ph)*Math.sin(th)*R,root);st.lookAt(0,0,0)}}
     const earth=meshIn(root,sphOf(5),0x2a6ac8,-12,14,-32,false);for(const [x,y,z,c] of[[-14,15,-27,0x3a9a5a],[-9,12,-28,0x3a9a5a]]){const l=meshIn(root,sphOf(1.8),c,x,y,z,false);l.scale.set(1.6,1,.3)}
     for(const [x,y] of[[-11,16],[-14,13],[-8,14]]){const cl=B(2.6,.5,.2,0xf4f8ff,x,y,-27.5,{ns:true})}
     /* 달 착륙선 */

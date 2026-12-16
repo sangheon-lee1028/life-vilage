@@ -131,7 +131,7 @@ function sharpJet(parent,col,x,y,z){
     const lid=B(3,.1,1.6,0x15151a,-.6,2.4,-2.3,{ns:true});lid.rotation.x=-.6;B(1.2,.16,1.8,0xf4f4f4,-2.2,1.35,-1.6);B(.8,.1,.5,0x3a2412,-3,.9,-1.6);
     B(.9,.5,.04,0xf4f0e8,-2.5,2.2,-1.6,{ns:true});B(.14,.4,.14,0xe8c870,-4.8,1.1,-.8,{ns:true});B(.4,.5,.4,0xcc8a3a,-4.8,.5,-.8,{ns:true});   // 메트로놈
     for(let i=0;i<5;i++)B(.4,.02,.3,0xf4f0e8,-1+i*.4,1.55,.6+(i%2)*.2,{ns:true});
-    const win=canvasPlane(4,2.2,400,220,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0a0e2a');g.addColorStop(1,'#2a2a5a');c.fillStyle=g;c.fillRect(0,0,w,h);for(let i=0;i<80;i++){c.fillStyle='rgba(255,255,255,.8)';c.fillRect(Math.random()*w,Math.random()*h*.7,2,2)}c.fillStyle='#ffe8a0';c.beginPath();c.arc(320,50,22,0,7);c.fill()},root,2,2.2,-4.45);
+    const win=canvasPlane(4,2.2,400,220,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0a0e2a');g.addColorStop(1,'#2a2a5a');c.fillStyle=g;c.fillRect(0,0,w,h);for(let i=0;i<80;i++){c.fillStyle='rgba(255,255,255,.8)';c.fillRect(RND()*w,RND()*h*.7,2,2)}c.fillStyle='#ffe8a0';c.beginPath();c.arc(320,50,22,0,7);c.fill()},root,2,2.2,-4.45);
     const L=new THREE.PointLight(0xffd8a0,1,10);L.position.set(-1,3.2,-1);root.add(L);
     const nt=[];for(let i=0;i<6;i++)nt.push(glow(.16,.16,.04,0xffe8a0,-2.6+i*.5,2.6+(i%2)*.3,-1,root));
     o.tick=T=>{nt.forEach((m,i)=>{m.position.y=2.6+(i%2)*.3+Math.abs(Math.sin(T*1.4+i))*.5;m.position.x+=.008;if(m.position.x>1.5)m.position.x=-2.6});L.intensity=.9+Math.sin(T*3)*.06};

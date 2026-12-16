@@ -48,7 +48,7 @@
     for(let i=0;i<5;i++)treeIn(root,-18+i*9,-8.2,1.2,0x3a8a3a,0x2f7a30);for(let i=0;i<5;i++)lampIn(root,-16+i*8,-7);
     for(let i=0;i<3;i++){B(2,.2,.6,0x8a6a42,-8+i*7,.5,6,{ns:true});B(2,.5,.1,0x8a6a42,-8+i*7,.9,6.3,{ns:true})}
     const o=regScene('model_street',{root,cx,spots:{stand:{x:-.4,y:0,z:2,yaw:Math.PI*.9},sit:{x:-.4,y:0,z:2,yaw:Math.PI*.9}},cam:{pos:[2.6,2.3,10.5],look:[0,1.7,0]},env:{hemi:1.05,sun:.9},bg:0xb8dcf8});
-    addNpc(o,1.8,1.6,-Math.PI*.1,{pose:'wave',age:36,male:Math.random()<.5,outfit:{top:0xf4f0e8,bottom:0x2a2a32,jacket:0x2a2a32,tie:0xe8c870,skirt:false,ribbon:null,shoe:0x222,cap:null}});   // 에이전트
+    addNpc(o,1.8,1.6,-Math.PI*.1,{pose:'wave',age:36,male:RND()<.5,outfit:{top:0xf4f0e8,bottom:0x2a2a32,jacket:0x2a2a32,tie:0xe8c870,skirt:false,ribbon:null,shoe:0x222,cap:null}});   // 에이전트
     const PS=[[-8,0,.4],[-5,3,.9],[6,4,2.5],[9,0,2],[-12,4,.2],[12,3,2.8]];PS.forEach(([x,z,yaw],i)=>addNpc(o,x,z,yaw,{pose:i%2?'idle':'wave',age:20+i*4,male:i%2===0,outfit:CL([0xe8a0b8,0x6a8aa8,0xc8b080,0x8a6aaa,0x3a4a6a,0xcc3a3a][i%6])}));
     const bird=[];for(let i=0;i<8;i++){const g=new THREE.Group();root.add(g);box(.3,.12,.2,0x888,0,0,0,g,{ns:true});box(.5,.03,.2,0x999,0,.04,0,g,{ns:true});bird.push(g)}
     o.tick=T=>{wins.forEach((w,i)=>{if(i%6===0)setC(w,Math.sin(T*1.3+i)>-.4?0xfff0b0:0xc8b070)});bird.forEach((g,i)=>{const a=T*.6+i;g.position.set(Math.cos(a)*10-2,9+Math.sin(a*2)*.6,-4+Math.sin(a)*6);g.rotation.y=-a;g.rotation.z=Math.sin(T*8+i)*.4})};

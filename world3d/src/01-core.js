@@ -2,7 +2,10 @@
 const $=s=>document.querySelector(s);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
-const rand=(a,b)=>a+Math.random()*(b-a);
+/* 장면 만들 때 쓰는 난수: 덩어리마다 같은 씨앗으로 시작해서, 열 때마다 사람 수·자리·생김새가 늘 똑같다 */
+let __rs=1;const RND=()=>{__rs=(__rs*1664525+1013904223)>>>0;return __rs/4294967296};
+const w3dSeed=n=>{let h=2166136261;for(const c of String(n)){h=Math.imul(h^c.charCodeAt(0),16777619)>>>0}__rs=h||1};
+const rand=(a,b)=>a+RND()*(b-a);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 if(!window.THREE){const e=document.querySelector('#err');if(e)e.hidden=false;window.W3D=null;return}
 
@@ -107,7 +110,7 @@ function patternCanvas(kind,c){
   const cv=document.createElement('canvas');cv.width=cv.height=128;const x=cv.getContext('2d');
   const hex='#'+c.toString(16).padStart(6,'0');x.fillStyle=hex;x.fillRect(0,0,128,128);
   const dk=a=>{x.fillStyle='rgba(0,0,0,'+a+')'},lt=a=>{x.fillStyle='rgba(255,255,255,'+a+')'};
-  const R=(a,b,w,h)=>x.fillRect(a,b,w,h);const rnd=Math.random;
+  const R=(a,b,w,h)=>x.fillRect(a,b,w,h);const rnd=RND;
   if(kind==='wood'){for(let i=0;i<4;i++){const y=i*32;(i%2?lt(.05):dk(.05));R(0,y,128,32);dk(.28);R(0,y,128,2);for(let k=0;k<9;k++){dk(.06);R(rnd()*128,y+4+rnd()*24,10+rnd()*40,1)}dk(.22);R((i*53)%128,y,2,32)}}
   else if(kind==='tile'){for(let i=0;i<2;i++)for(let j=0;j<2;j++){((i+j)%2?lt(.05):dk(.03));R(i*64,j*64,64,64)}dk(.22);R(0,0,128,2);R(0,64,128,2);R(0,0,2,128);R(64,0,2,128);lt(.12);R(2,2,60,1)}
   else if(kind==='carpet'){for(let i=0;i<900;i++){(rnd()<.5?dk(.06):lt(.05));R(rnd()*128,rnd()*128,2,2)}}

@@ -49,7 +49,7 @@ function hanokBuild(root,B,x,z,w,d,ry){const g=new THREE.Group();g.position.set(
   for(let i=0;i<7;i++){const c=B(.04,rand(1,2.6),.02,0x5a5650,rand(-5,5),rand(1.4,3),-4.84,{ns:true});c.rotation.z=rand(-.5,.5)}
   B(1.6,.1,2,0x4a3020,-3,.5,-3);B(2.4,1.4,.5,0x3a3034,3.6,.7,-3.6);B(.9,2.4,.1,0x1a1a1a,-.4,1.2,-4.8,{ns:true});B(.8,2.3,.1,0x2a2a2a,.5,1.2,-4.8,{ns:true});
   const lamp=glow(.3,.3,.3,0xffe0a0,0,3.6,-.5,root);const pl=new THREE.PointLight(0xffd890,.8,12);pl.position.set(0,3.4,-.5);root.add(pl);const gl=new THREE.PointLight(0x30ff80,.4,10);gl.position.set(-3,1.4,-3);root.add(gl);
-  for(let i=0;i<10;i++){const m=box(rand(1.2,2.6),.05,rand(.6,1.4),0x9a9a9a,rand(-5,5),.1+Math.random()*.4,rand(-4,3),root,{ns:true});m.material=new THREE.MeshLambertMaterial({color:0xaaaaaa,transparent:true,opacity:.2})}
+  for(let i=0;i<10;i++){const m=box(rand(1.2,2.6),.05,rand(.6,1.4),0x9a9a9a,rand(-5,5),.1+RND()*.4,rand(-4,3),root,{ns:true});m.material=new THREE.MeshLambertMaterial({color:0xaaaaaa,transparent:true,opacity:.2})}
   B(.12,2.4,.12,0x222,-4.8,1.2,3.4,{ns:true});B(1.1,.9,.9,0x111,-4.8,2.6,3.6);glow(.34,.3,.02,0x2a4a2a,-4.8,2.6,3.14,root);B(.14,2.8,.14,0x333,4.8,1.4,3.2,{ns:true});B(1,.4,1,0xeeeeee,4.8,2.9,3,{ns:true});glow(.9,.3,.06,0xe8f4ff,4.8,2.9,2.45,root);
   o.tick=T=>{const f=Math.sin(T*17)*Math.sin(T*5.3)>.55;setC(lamp,f?0x302010:0xffe0a0);pl.intensity=f?.1:.9};
   addNpc(o,2.4,-1.8,Math.PI,{pose:'idle',age:24,male:false,hair:0x15151a,outfit:{top:0xf4f4f0,bottom:0xf4f4f0,jacket:null,tie:null,skirt:true,ribbon:null,shoe:0xf4f4f0}});addNpc(o,-3.6,3.2,2.6,{pose:'idle',age:44,male:true,outfit:CASUAL(0x2a2a38,0x15151c)});
@@ -57,7 +57,7 @@ function hanokBuild(root,B,x,z,w,d,ry){const g=new THREE.Group();g.position.set(
 (function(){   // 💥 액션 영화 세트
   const {root,cx}=newRoot(),B=Bx(root);
   ground(root,64,36,0x3a3a42,0,'asphalt');for(let i=0;i<10;i++)B(2,.02,.3,0xffe08a,-14+i*3,.03,0,{ns:true});
-  for(let i=0;i<7;i++){const h=rand(8,16);B(6,h,5,[0x4a4a58,0x5a4a4a,0x3a4a5a][i%3],-24+i*8,h/2,-12);for(let k=0;k<Math.floor(h/2.6);k++)for(let j=0;j<2;j++)glow(.9,.9,.06,Math.random()<.4?0xffe08a:0x2a3a4a,-25.4+i*8+j*2,1.8+k*2.4,-9.45,root)}
+  for(let i=0;i<7;i++){const h=rand(8,16);B(6,h,5,[0x4a4a58,0x5a4a4a,0x3a4a5a][i%3],-24+i*8,h/2,-12);for(let k=0;k<Math.floor(h/2.6);k++)for(let j=0;j<2;j++)glow(.9,.9,.06,RND()<.4?0xffe08a:0x2a3a4a,-25.4+i*8+j*2,1.8+k*2.4,-9.45,root)}
   const mk=(x,z,c,ry)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;root.add(g);box(4.2,.8,1.9,c,0,.6,0,g);box(2.2,.7,1.7,c,-.3,1.3,0,g);box(2,.5,1.6,0x9ec8e0,-.3,1.35,0,g,{ns:true});for(const [dx,dz] of[[-1.4,.95],[1.4,.95],[-1.4,-.95],[1.4,-.95]])box(.7,.7,.3,0x111,dx,.35,dz,g,{ns:true})};
   mk(-6,-3,0xd8362a,.4);mk(8,-5,0x3a6ac8,-1.2);mk(2,-8,0xe8b020,.2);
   const fl=glow(2.2,2.6,.3,0xff7a20,2,1.4,-8,root);const fp=new THREE.PointLight(0xff7a20,1.6,26);fp.position.set(2,2,-7);root.add(fp);

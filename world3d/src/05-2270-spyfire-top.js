@@ -55,8 +55,8 @@
     const cars=[[-4,-12,.3,0xc8283a],[4,-14,-.4,0x3a6ac8],[-2,-20,1.1,0xe8e8ec],[5,-24,.2,0x2a2a32],[-6,-28,-.8,0xe8b83a],[0,-32,.6,0x3aa86a],[3,-8,.8,0xf4f4f6]];cars.forEach((c,i)=>CAR(k,c[0],c[1],c[2],c[3],i>2));
     const truck=new THREE.Group();truck.position.set(0,1.6,-38);truck.rotation.z=.3;k.root.add(truck);bx(truck,5,3.2,10,0xe8e8ec,0,0,0);bx(truck,4.4,2.6,2.2,0xc8402a,0,-.2,6);
     /* 불길 : 애니메이션 원뿔 + 연기 구체 */
-    const flames=[];for(let i=0;i<46;i++){const m=k.M(new THREE.ConeGeometry(.7+Math.random()*.6,2.2,6),[0xff7a1a,0xffb02a,0xff4a1a][i%3],0,0,0,0xff6010,.88);flames.push(m)}
-    const smoke=[];for(let i=0;i<40;i++)smoke.push(SPH(k,1.6+Math.random()*1.2,0x2a2a30,0,0,0,0x050505,.55));
+    const flames=[];for(let i=0;i<46;i++){const m=k.M(new THREE.ConeGeometry(.7+RND()*.6,2.2,6),[0xff7a1a,0xffb02a,0xff4a1a][i%3],0,0,0,0xff6010,.88);flames.push(m)}
+    const smoke=[];for(let i=0;i<40;i++)smoke.push(SPH(k,1.6+RND()*1.2,0x2a2a30,0,0,0,0x050505,.55));
     G(k,26,.3,2,0xff6a20,0,10.2,-30);for(let i=0;i<4;i++)GBEAM(k,-6+i*4,9,-32,0xff8a3a,8,2.4).material.opacity=.16;
     /* 소방차 4대 : 경광등 점멸 + 사다리 + 호스 */
     const eng=[];for(let i=0;i<4;i++){const g=new THREE.Group();g.position.set(-7+i*4.6,0,20-i*1.2);g.rotation.y=PI;k.root.add(g);bx(g,3,2.6,8,0xd8283a,0,1.7,0);bx(g,2.6,2,2,0xd8283a,0,1.5,-4.8);bx(g,2.6,.5,.4,0xf4f4f6,0,2.9,-4.8);bx(g,.4,.5,6,0xc8c8d0,0,3.2,0);for(const z of[-3,3])for(const x of[-1.5,1.5])bx(g,.3,1,1,0x14141a,x,.5,z);const l1=G(k,.5,.3,.5,0xff3a3a,-.8,3.3,-4.8),l2=G(k,.5,.3,.5,0x3a6aff,.8,3.3,-4.8);eng.push([l1,l2])}

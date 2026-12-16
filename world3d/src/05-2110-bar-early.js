@@ -15,7 +15,7 @@
   const CUP=(k,x,y,z,top,foam)=>{const g=new THREE.Group();g.position.set(x,y,z);k.root.add(g);
     const m=new THREE.MeshLambertMaterial({color:0xf8f4ec});const c=new THREE.Mesh(new THREE.CylinderGeometry(.16,.11,.18,14),m);c.position.y=.09;g.add(c);const sa=new THREE.Mesh(new THREE.CylinderGeometry(.23,.23,.02,16),m);g.add(sa);
     const t=new THREE.Mesh(new THREE.CircleGeometry(.145,14),new THREE.MeshBasicMaterial({color:top||0x6a3c1e}));t.rotation.x=-PI/2;t.position.y=.185;g.add(t);
-    if(foam){const f=new THREE.Mesh(new THREE.CircleGeometry(.07+Math.random()*.05,10),new THREE.MeshBasicMaterial({color:0xf8ecd8}));f.rotation.x=-PI/2;f.position.set((Math.random()-.5)*.1,.188,(Math.random()-.5)*.1);g.add(f)}return g};
+    if(foam){const f=new THREE.Mesh(new THREE.CircleGeometry(.07+RND()*.05,10),new THREE.MeshBasicMaterial({color:0xf8ecd8}));f.rotation.x=-PI/2;f.position.set((RND()-.5)*.1,.188,(RND()-.5)*.1);g.add(f)}return g};
 
   /* ===================== 🥛 라떼아트 연습 (1단계) ===================== */
   W(()=>{const k=init(GK('bar_latte',16,12,5.4,0xb48a5a,0xf0e0c8,0x7a4a2a,'wood',{pos:[6.2,3.7,7.4],look:[-.6,1.3,-1.8]},{hemi:.9,sun:.45},0xf0e0c8,{x:.2,y:0,z:1.9,yaw:3.14}));const{B,M}=k;

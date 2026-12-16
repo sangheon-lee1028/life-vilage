@@ -1,7 +1,7 @@
 /* ===== 학교 생활 장소: 급식실 · 강당(입학·졸업식) · 옥상 · 교무실 · 시험장 · 과학실 + 기존 교실 디테일 ===== */
 const UNI=(male,top)=>({top:top||0xf6f6f6,jacket:0x2a3358,bottom:male?0x4a4a56:0x2a3358,tie:male?0xcc3a3a:null,skirt:!male,ribbon:male?null:0xcc3a3a,shoe:0x222});
-const stuNpc=(o,x,z,yaw,pose,y)=>addNpc(o,x,z,yaw,{pose,y,age:Math.round(rand(14,18)),male:Math.random()<.5,outfit:null}) && 0;
-function uniNpc(o,x,z,yaw,pose,opt){const m=Math.random()<.5;return addNpc(o,x,z,yaw,Object.assign({pose,age:Math.round(rand(14,18)),male:m,outfit:UNI(m)},opt||{}))}
+const stuNpc=(o,x,z,yaw,pose,y)=>addNpc(o,x,z,yaw,{pose,y,age:Math.round(rand(14,18)),male:RND()<.5,outfit:null}) && 0;
+function uniNpc(o,x,z,yaw,pose,opt){const m=RND()<.5;return addNpc(o,x,z,yaw,Object.assign({pose,age:Math.round(rand(14,18)),male:m,outfit:UNI(m)},opt||{}))}
 /* ---- 급식실 ---- */
 (function(){
   const {root,cx}=newRoot(),B=Bx(root),W=18,D=12,H=5;
@@ -32,7 +32,7 @@ function uniNpc(o,x,z,yaw,pose,opt){const m=Math.random()<.5;return addNpc(o,x,z
   const o=regScene('school_hall',{root,cx,seats,spots:{sit:{x:me.x,y:0,z:me.z,yaw:Math.PI},stand:{x:me.x,y:0,z:me.z+1.4,yaw:Math.PI}},cam:{pos:[14,9,12.5],look:[0,1.8,-1]},env:{hemi:.8,sun:.4},bg:0xd8d0bc});
   const l=new THREE.PointLight(0xfff4e0,.7,40);l.position.set(0,6,0);root.add(l);o.me=me;
   addNpc(o,0,-D/2+2.4+.35,0,{job:'교사',pose:'preach',y:.7,age:55,male:true,outfit:{top:0xf0f0f0,jacket:0x3a3a46,bottom:0x3a3a46,tie:0x2a5fa8,skirt:false,ribbon:null,shoe:0x222}});
-  for(const s of seats){if(s===me||Math.random()<.2)continue;uniNpc(o,s.x,s.z,Math.PI,'sit',{y:0})}
+  for(const s of seats){if(s===me||RND()<.2)continue;uniNpc(o,s.x,s.z,Math.PI,'sit',{y:0})}
 })();
 /* ---- 옥상: 땡땡이 · 고백 · 노을 ---- */
 (function(){

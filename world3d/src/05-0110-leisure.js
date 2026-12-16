@@ -101,7 +101,7 @@ const CASUAL=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:
   const me=seats.find(s=>s.r===2&&s.c===-1);
   const o=regScene('cinema',{root,cx,spots:{sit:{x:me.x,y:0,z:me.z,yaw:Math.PI,h:.55+me.y},stand:{x:0,y:0,z:D/2-1.5,yaw:Math.PI}},cam:{pos:[1.2,7.8,9.2],look:[-2.4,1,3.2]},env:{hemi:.3,sun:.1},bg:0x120a0e});
   const l=new THREE.PointLight(0x8ab8ff,.9,24);l.position.set(0,4.4,-3);root.add(l);
-  o.couple={side:1.6,back:0};for(const s of seats){if(s===me||(s.r===2&&s.c===-2))continue;if(Math.random()<.45)addNpc(o,s.x,s.z,Math.PI,{pose:'sit',y:s.y-.15,age:Math.round(rand(16,40))})}
+  o.couple={side:1.6,back:0};for(const s of seats){if(s===me||(s.r===2&&s.c===-2))continue;if(RND()<.45)addNpc(o,s.x,s.z,Math.PI,{pose:'sit',y:s.y-.15,age:Math.round(rand(16,40))})}
 })();
 /* ---- 레스토랑: 기념일 · 데이트 ---- */
 (function(){

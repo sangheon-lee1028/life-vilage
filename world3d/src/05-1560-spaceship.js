@@ -103,8 +103,8 @@
     /* 헬리콥터 2대 + 고무보트 */
     const heli=[];for(let i=0;i<2;i++){const g=new THREE.Group();g.position.set(-8+i*18,11+i*2,-12+i*4);root.add(g);const gb=Bx(g);gb(3,1.2,1.4,i?0xe8403a:0xf4f4f6,0,0,0,{ns:true});gb(3,.3,.3,i?0xe8403a:0xf4f4f6,-2.8,.3,0,{ns:true});const r=gb(6,.06,.3,0x2a2a2a,0,.9,0,{ns:true});heli.push([g,r])}
     const boat=new THREE.Group();boat.position.set(11,-.3,6);root.add(boat);const bb=Bx(boat);bb(4,.6,1.6,0xff8a2a,0,0,0,{ns:true});for(const x of[-1,1])bb(.7,.5,.7,0xcfd4dc,x,.5,0,{ns:true});
-    const bl=[];for(let i=0;i<26;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.42,10,8),new THREE.MeshLambertMaterial({color:[0xe8403a,0x3a6ae8,0xf4f4f6,0xf4d83a][i%4]}));m.position.set(-12+Math.random()*26,.6+Math.random()*9,-8+Math.random()*12);m.userData.sp=.5+Math.random();root.add(m);bl.push(m)}
-    const conf=[];for(let i=0;i<90;i++)conf.push(G(.14,.02,.1,[0xffd23f,0xe8403a,0x3a6ae8,0xffffff][i%4],-12+Math.random()*26,Math.random()*9,-7+Math.random()*12,root));
+    const bl=[];for(let i=0;i<26;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.42,10,8),new THREE.MeshLambertMaterial({color:[0xe8403a,0x3a6ae8,0xf4f4f6,0xf4d83a][i%4]}));m.position.set(-12+RND()*26,.6+RND()*9,-8+RND()*12);m.userData.sp=.5+RND();root.add(m);bl.push(m)}
+    const conf=[];for(let i=0;i<90;i++)conf.push(G(.14,.02,.1,[0xffd23f,0xe8403a,0x3a6ae8,0xffffff][i%4],-12+RND()*26,RND()*9,-7+RND()*12,root));
     ticks.push((T)=>{waves.forEach((w,i)=>{w.position.y=-.55+Math.sin(T*1.4+i)*.12;w.position.x+=.01;if(w.position.x>60)w.position.x=-60});fl.forEach((f,i)=>f.rotation.y=Math.sin(T*5+i)*.4);heli.forEach(([g,r],i)=>{r.rotation.y=T*30;g.position.y=11+i*2+Math.sin(T*.8+i)*.4});boat.position.y=-.3+Math.sin(T*1.6)*.15;boat.rotation.z=Math.sin(T*1.3)*.05;bl.forEach(m=>{m.position.y+=.012*m.userData.sp;if(m.position.y>11)m.position.y=.6});conf.forEach((m,i)=>{m.position.y-=.03+(i%4)*.01;m.rotation.y+=.1;if(m.position.y<.9)m.position.y=9});cap.position.y=Math.sin(T*1.2)*.05});
     o.tick=(T)=>ticks.forEach(f=>f(T));
   })();

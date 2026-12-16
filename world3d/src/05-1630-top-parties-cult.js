@@ -68,7 +68,7 @@
     const van=grp(k.root,9,0,-1),vb=Bx(van);vb(2.2,2.2,5,0x0e0e12,0,1.3,0);vb(2.24,.9,4,0x05050a,0,1.8,-.2,{ns:true});for(const [wx,wz] of[[-1,-1.6],[1,-1.6],[-1,1.6],[1,1.6]])vb(.3,.7,.7,0x050505,wx,.35,wz);
     k.npc(7.4,1.6,-PI*.6,'idle',true,40,BLACK());
     const lamp=new THREE.SpotLight(0xffd8a0,2,12,.6,.5);lamp.position.set(3,4,-1);lamp.target.position.set(3,0,-3);k.root.add(lamp);k.root.add(lamp.target);
-    const rain=[];for(let i=0;i<80;i++)rain.push([box(.02,.4,.02,0x8ab8e8,0,0,0,k.root,{ns:true}),Math.random()*22-11,Math.random()*6,Math.random()*14-8,Math.random()]);
+    const rain=[];for(let i=0;i<80;i++)rain.push([box(.02,.4,.02,0x8ab8e8,0,0,0,k.root,{ns:true}),RND()*22-11,RND()*6,RND()*14-8,RND()]);
     k.ticks.push(T=>rain.forEach(([m,x,y0,z,o])=>{const y=((y0-T*8*(.7+o))%6+6)%6;m.position.set(x,y,z)}));GFIN(k);
   });
 

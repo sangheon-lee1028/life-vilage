@@ -2,6 +2,7 @@
  *   (0,eval)(await (await fetch('tools/scene_audit.js')).text());
  *   await __audit(['장면이름', ...])      // 빈 객체 {} 가 나오면 통과
  * 장면 이름은 직접 적는다(늦게 만드는 장면은 W3D.scenes() 목록에 안 나온다). */
+window.__TIDY_LIVE=true;   /* 개발·검사 때는 정리 규칙을 직접 돌린다(게임은 저장된 결과만 쓴다) */
 window.__setup=()=>{if(window.__o)return;window.__o=W3D.sync;W3D.sync=()=>true;Object.defineProperty(window,'__titleOrbit',{get:()=>0,set:()=>{},configurable:true});
   const H=document.getElementById('stage3d');document.body.appendChild(H);H.style.cssText+=';position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:99999';window.dispatchEvent(new Event('resize'))};
 window.__go=async(k,pose)=>{__setup();const t={look:null,pet:null,act:'x',scene:k,pose:pose||'idle',label:'',outfitKey:'',mood:'',male:true,age:30,wealth:'mid',city:1,season:0,buddies:[]};__o(null);__o(t);

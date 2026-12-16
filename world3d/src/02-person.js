@@ -43,10 +43,10 @@ function shade(c,f){const r=Math.min(255,Math.round(((c>>16)&255)*f)),g=Math.min
 const lipC=(skin,top)=>top?shade(0xc06070,.88):shade(0xd27482,.88);
 /* 사람마다 얼굴이 다르다: 얼굴형 · 코 · 입 · 눈매 · 눈 간격 · 눈썹 · 귀 · 점 · 안경 · 주근깨 */
 function faceTraits(male){
-  const P=a=>a[Math.floor(Math.random()*a.length)];
+  const P=a=>a[Math.floor(RND()*a.length)];
   return {faceShape:P(['oval','oval','round','long','square','heart']),noseShape:P(['normal','normal','normal','button','long','wide','pointed']),mouthShape:P(['normal','normal','normal','wide','small','smile','pout','neutral']),
     eyeTilt:P(['flat','flat','flat','up','down']),eyeGap:P(['normal','normal','normal','wide','close']),browShape:P(['straight','arched','angry','soft','straight']),ears:P(['normal','normal','normal','normal','big','small']),
-    mole:Math.random()<.12?P(['l','r']):null,glasses:Math.random()<.15,frame:P([0x2a2a30,0xcc4a4a,0x2a5fa8,0xe8b04a]),freckles:Math.random()<.1,eyeShape:P(['round','round','narrow','big','sleepy']),brow:P(['thin','normal','normal','thick'])}}
+    mole:RND()<.12?P(['l','r']):null,glasses:RND()<.15,frame:P([0x2a2a30,0xcc4a4a,0x2a5fa8,0xe8b04a]),freckles:RND()<.1,eyeShape:P(['round','round','narrow','big','sleepy']),brow:P(['thin','normal','normal','thick'])}}
 /* 기본 머리색: 검정(짙은 차콜) · 갈색 · 진한 갈색 · 남색. 다른 색은 미용실에서 염색했을 때만 그대로 보인다 (장면에 따로 정한 어르신 흰머리 · 염색 인물은 유지) */
 const HAIR_BASE={black:0x2b282e,dark:0x45301f,brown:0x6e4a33,navy:0x2c3856};
 function naturalHair(c,dyed){if(dyed&&c!==0x15151a&&c!==0x2b1d14&&c!==0x5a3a22&&c!==0x2c3856)return c;const h={};new THREE.Color(c).getHSL(h);const d=h.h*360,L=h.l,S2=h.s;
@@ -732,15 +732,15 @@ function poseTick(p,pose,t){
     case'flinch':{const k=(t%2)/2,r=(k>.22&&k<.95)?Math.sin((k-.22)/.73*Math.PI):0;body.rotation.x=r*.5;body.position.z=-r*.3;head.rotation.x=r*.35;arms[0].rotation.x=-r*.9;arms[1].rotation.x=-r*.9;arms[0].rotation.z=-r*.3;arms[1].rotation.z=r*.3;legs[0].rotation.x=r*.3;legs[1].rotation.x=-r*.3;break}
     default:{arms[0].rotation.x=Math.sin(t*1.5)*.06;arms[1].rotation.x=-Math.sin(t*1.5)*.06;arms[0].rotation.z=-.04;arms[1].rotation.z=.04;head.rotation.y=Math.sin(t*.8)*.15;body.position.y=Math.abs(Math.sin(t*2))*.012;
       /* 🌱 살아 있는 것처럼: 가만히 서 있는 사람도 몇 초마다 작은 행동을 한다(둘러보기 · 머리 긁기 · 기지개 · 몸무게 옮기기) */
-      const c=(t*.11+(p.lifeSeed||(p.lifeSeed=Math.random()*7)))%4,u=k=>{const x=(c-k)/.25;return x>0&&x<1?Math.sin(x*Math.PI):0};
+      const c=(t*.11+(p.lifeSeed||(p.lifeSeed=RND()*7)))%4,u=k=>{const x=(c-k)/.25;return x>0&&x<1?Math.sin(x*Math.PI):0};
       head.rotation.y+=u(0)*Math.sin(t*2.2)*.6;
       const s=u(1);arms[1].rotation.x-=s*1.1;arms[1].rotation.z+=s*.12;head.rotation.x+=s*.12;
       const st=u(2);arms[0].rotation.x-=st*.9;arms[1].rotation.x-=st*.9;body.position.y+=st*.04;head.rotation.x-=st*.25;
       const w=u(3);body.rotation.z=w*.06*Math.sin(t*3);legs[0].rotation.x+=w*.12;break}
   }
   /* 🌱 앉아 있거나 자는 사람도 숨 쉬고 가끔 자세를 고친다 */
-  if(pose==='sit'){const c=(t*.09+(p.lifeSeed||(p.lifeSeed=Math.random()*7)))%3,x=(c-1)/.35,u=x>0&&x<1?Math.sin(x*Math.PI):0;body.rotation.x=-u*.12;arms[1].rotation.x-=u*.9;head.rotation.x-=u*.15;body.position.y+=Math.sin(t*1.7)*.006}
-  if(pose==='sleep'){const c=(t*.06+(p.lifeSeed||(p.lifeSeed=Math.random()*7)))%3,x=(c-1)/.4,u=x>0&&x<1?Math.sin(x*Math.PI):0;head.rotation.y=u*.5;arms[1].rotation.x=-u*.6}
+  if(pose==='sit'){const c=(t*.09+(p.lifeSeed||(p.lifeSeed=RND()*7)))%3,x=(c-1)/.35,u=x>0&&x<1?Math.sin(x*Math.PI):0;body.rotation.x=-u*.12;arms[1].rotation.x-=u*.9;head.rotation.x-=u*.15;body.position.y+=Math.sin(t*1.7)*.006}
+  if(pose==='sleep'){const c=(t*.06+(p.lifeSeed||(p.lifeSeed=RND()*7)))%3,x=(c-1)/.4,u=x>0&&x<1?Math.sin(x*Math.PI):0;head.rotation.y=u*.5;arms[1].rotation.x=-u*.6}
   /* 팔꿈치: 동작마다 굽힌다. 손에 도구가 보이는 팔은 도구가 손에서 떨어지지 않게 편 채로 둔다 */
   {const free=a=>!a.children.some((c,i)=>i>=a.userData.base&&c.visible&&!c.userData.batch),E=[0,0];
     const bend=(i,e,up)=>{if(free(arms[i])){E[i]=e;if(up)arms[i].rotation.x+=up}};

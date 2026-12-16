@@ -85,7 +85,7 @@
     for(let i=0;i<10;i++){const x=-12+i*2.7;k.npc(x,2.4+(i%2)*.6,face(x,2.4,0,-5),i%2?'film':'cheers',i%3===0,20+i*2,DRESS(PAL[i%8]))}
     const press=[];for(let i=0;i<8;i++){const x=-9+i*2.6;k.npc(x,6,face(x,6,0,-5),'film',i%2===0,30+i*3,GKOUT(0x2a2a32,0x2a2a32));press.push(G(.22,.22,.22,0xffffff,x,2.1,5.6,k.root))}
     for(const x of[-15,15])for(let i=0;i<6;i++)M(new THREE.SphereGeometry(.45,10,8),[0xd8789a,0xffffff,0xf4c8d8][i%3],x+(i%2?.35:-.35),1.2+i*.45,-4);
-    const bubbles=[];for(let i=0;i<40;i++){const m=M(new THREE.SphereGeometry(.2+Math.random()*.2,10,8),0xffe8f4,-6+Math.random()*12,Math.random()*9,-7+Math.random()*4,0,.45);m.userData.sp=.5+Math.random();bubbles.push(m)}
+    const bubbles=[];for(let i=0;i<40;i++){const m=M(new THREE.SphereGeometry(.2+RND()*.2,10,8),0xffe8f4,-6+RND()*12,RND()*9,-7+RND()*4,0,.45);m.userData.sp=.5+RND();bubbles.push(m)}
     k.ticks.push((T)=>{cap.rotation.y=T*.6;press.forEach((p,i)=>p.visible=Math.sin(T*8+i*2.3)>.85);bubbles.forEach(m=>{m.position.y=(m.position.y+.015*m.userData.sp)%10})});
     GFIN(k);
   })();
