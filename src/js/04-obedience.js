@@ -24,7 +24,7 @@ function invalid(a){
   if(a==='confess'&&S.partner)return '이미 연인이 있는데…?';
   if(a==='marry'){if(S.married)return '이미 결혼했는데?';if(!S.partner)return '결혼할 사람이 없는데…';if(S.year-2000<20)return '아직 결혼할 나이가 아니야. (20살부터)'}
   if(a==='startup')return '창업의 길은 없어졌어.';
-  if(st==='army'&&!['study','exercise','rest','jobprep','hangout','die','selfend'].includes(a))return '여긴 군대야… 그건 못 해.';
+  if(st==='army'&&!/^mil_/.test(a)&&!['study','exercise','rest','jobprep','hangout','die','selfend'].includes(a))return '여긴 군대야… 그건 못 해.';
   if(a==='jobprep'&&['middle','high'].includes(st)&&S.year<2018)return '스펙은 아직 이르지 않나?';
   return null;
 }
