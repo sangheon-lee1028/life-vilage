@@ -32,7 +32,7 @@ EVS('극지 연구원','기후 변화 강연','assembly||screen+crowd+board|기�
 EVS('극지 연구원','가족의 영상 편지','polar_lab|night|screen+heart+lamp|영상 편지');
 EVS('극지 연구원','영하 50도','polar_base||snow+smoke|영하 50도');
 EVS('극지 연구원','빙하 속도 측정','polar_base||board+cone+snow|빙하 측정');
-EVS('극지 연구원','대학 강의 초빙','assembly||board+books+crowd|특강');
+EVS('극지 연구원','대학 강의 초빙','lecture_courtyard||board+books+crowd|특강');
 EVS('극지 연구원','바다 얼음 위의 고래','ocean_deck||snow+sparkle+ship|고래');
 EVS('극지 연구원','극지 에세이','work_writer||books+desk+lamp|에세이');
 EVS('극지 연구원','첫 현장 실습','polar_base||team+cone+snow|현장 실습');
@@ -66,7 +66,7 @@ EVS('마술사','거리 공연 대박','alley||crowd+sparkle+lantern|거리 공�
 EVS('마술사','바 마술 한 판','magic_bar|night|spot+sparkle+chat|바 마술');
 EVS('마술사','방송 오디션','tv_studio||camera+spot+boss|방송 오디션');
 EVS('마술사','기업 행사 계약','work_corp||docs+boss+money|행사 계약');
-EVS('마술사','마술 클래스 개설','assembly||team+board+sparkle|마술 클래스');
+EVS('마술사','마술 클래스 개설','lecture_courtyard||team+board+sparkle|마술 클래스');
 EVS('마술사','마술 대회 출전','magic_stage||spot+clap+trophy|마술 대회');
 EVS('마술사','후배 마술사의 부탁','practice_room||team+lamp+sparkle|후배의 부탁');
 EVS('마술사','해외 초청 공연','concert_hall||flag+spot+flash|해외 공연');
@@ -90,7 +90,7 @@ EVS('미스코리아','방송 출연 제안','tv_studio||camera+boss+docs|방송
 EVS('미스코리아','뷰티 브랜드 모델','work_photo||camera+docs+money|브랜드 모델');
 EVS('미스코리아','영어 인터뷰','tv_studio||camera+chatbub+board|영어 인터뷰');
 EVS('미스코리아','동기 참가자와의 우정','star_practice||chat+heart+team|동기');
-EVS('미스코리아','장학재단 후원','work_corp||docs+boss+plant|장학 후원');
+EVS('미스코리아','장학재단 후원','coworking_loft||docs+boss+plant|장학 후원');
 EVS('미스코리아','인터뷰 연습','star_practice||boss+clock+chatbub|인터뷰 연습');
 EVS('미스코리아','아침 러닝과 식단','sport_run||sunrise+food|아침 러닝');
 EVS('미스코리아','입상 후 첫 방송','tv_studio||flash+camera+confetti|입상 후');
@@ -110,7 +110,7 @@ EVS('영화감독','비 오는 날의 촬영','film_set|dim|rain+camera+spot|우
 EVS('영화감독','🏆 영화제 초청','red_carpet||trophy+flash+carpet|영화제 본선');
 EVS('영화감독','투자 유치','rooftop_summit||docs+boss+money|투자 유치');
 EVS('영화감독','편집실의 밤','work_record|night|screen+clock+lamp|편집실');
-EVS('영화감독','시리즈 감독 제안','work_corp||boss+docs+screen|시리즈 제안');
+EVS('영화감독','시리즈 감독 제안','coworking_loft||boss+docs+screen|시리즈 제안');
 EVS('영화감독','관객과의 대화','cinema||crowd+spot+chatbub|관객과의 대화');
 EVS('영화감독','영화계의 거장','red_carpet||trophy+flash+spot|거장');
 EVS('영화감독','단편 영화 한 편','film_set||camera+lamp+team|단편 영화');
@@ -126,7 +126,7 @@ EVS('배우','첫 대본 리딩','work_set||team+docs+desk|대본 리딩');
 EVS('배우','감정신의 하루','film_set|dim|spot+camera|감정신');
 EVS('배우','드라마 주연 발탁','tv_studio||boss+confetti+camera|주연 발탁');
 EVS('배우','연기 대상 후보','red_carpet||trophy+flash+carpet|대상 후보');
-EVS('배우','영화 주연 제안','work_corp||docs+boss+star|주연 제안');
+EVS('배우','영화 주연 제안','coworking_loft||docs+boss+star|주연 제안');
 EVS('배우','광고 모델 계약','work_photo||camera+docs+money|광고 계약');
 EVS('배우','해외 작품 오디션','film_set||flag+boss+camera|해외 오디션');
 EVS('배우','연극 무대','club_theater||spot+crowd+lantern|연극 무대');

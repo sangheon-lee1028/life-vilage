@@ -17,7 +17,7 @@ EVS('치과의사','파노라마에서 발견한 것','dental_clinic|dim|screen+
 EVS('치과의사','교정 치료의 마지막 날','dental_clinic||heart+confetti+balloon|교정 마지막 날');
 EVS('치과의사','🌏 해외 의료 봉사','volunteer||crowd+crate+suitcase|의료 봉사');
 EVS('치과의사','첫 임플란트','dental_clinic||spot+team+lamp|첫 임플란트');
-EVS('치과의사','개원 결심','work_corp||docs+boss+plant|개원 결심');
+EVS('치과의사','개원 결심','coworking_loft||docs+boss+plant|개원 결심');
 EVS('치과의사','네트워크 확장','work_corp||board+screen+docs+money|네트워크 확장');
 EVS('치과의사','치과병원 설립','hospital||flag+carpet+clap|병원 설립');
 /* 🌿 한의사 */
@@ -26,7 +26,7 @@ EVS('한의사','약초를 자꾸 되묻는다','hanbang_clinic||books+chatbub+p
 EVS('한의사','한방병원장 취임','hospital||flag+clap+boss|한방병원장');
 EVS('한의사','보약 상담','hanbang_clinic||chat+food+lantern|보약 상담');
 EVS('한의사','만성 통증 환자','hanbang_clinic|dim|bed+lamp+heart|만성 통증');
-EVS('한의사','건강 프로그램 출연','tv_studio||camera+spot+board|건강 프로그램');
+EVS('한의사','건강 프로그램 출연','radio_booth||mic+spot+board|건강 프로그램');
 EVS('한의사','약초 산지 방문','vineyard||crate+plant+sunrise|약초 산지');
 EVS('한의사','환절기 감기','hanbang_clinic||lamp+bed+chatbub|환절기 감기');
 EVS('한의사','임산부 진료','hanbang_clinic||heart+lamp+bed|임산부 진료');
@@ -40,7 +40,7 @@ EVS('한의사','찜질과 뜸 체험','hanbang_clinic||smoke+lantern+bed|뜸 �
 EVS('한의사','양한방 협진 회의','hospital||team+board+docs|협진 회의');
 EVS('한의사','첫 침 치료','hanbang_clinic||lamp+spot+bed|첫 침 치료');
 EVS('한의사','한의원 개원','hanbang_clinic||balloon+clap+plant|한의원 개원');
-EVS('한의사','한방병원 진료과장','hospital||boss+docs+plant|진료과장');
+EVS('한의사','한방병원 진료과장','hospital_garden||boss+docs+plant|진료과장');
 EVS('한의사','한방병원장','hospital||flag+carpet+clap|한방병원장');
 /* 🐾 수의사 */
 EVS('수의사','새벽 응급 환자','vet|night|alarm+bed+moon|새벽 응급');
@@ -49,7 +49,7 @@ EVS('수의사','그룹 창립 기념','vet||balloon+confetti+flag|창립 기념
 EVS('수의사','한밤의 응급 수술','op_room|night|alarm+spot+team|응급 수술');
 EVS('수의사','보호자 이별 상담','vet|dim|lamp+heart+chat|이별 상담');
 EVS('수의사','야생동물 구조','park|dim|crate+plant+rain|야생동물 구조');
-EVS('수의사','동물 프로그램 출연','tv_studio||camera+heart+spot|동물 프로그램');
+EVS('수의사','동물 프로그램 출연','radio_booth||mic+heart+spot|동물 프로그램');
 EVS('수의사','신약 임상 협력','work_lab||screen+docs+server|임상 협력');
 EVS('수의사','고양이 중성화','vet||lamp+bed+team|중성화');
 EVS('수의사','토끼와 햄스터','vet||plant+heart+balloon|작은 환자');
@@ -70,7 +70,7 @@ EVS('정신과 의사','꿈에서 선생님을','counsel_room||chatbub+lamp+dust
 EVS('정신과 의사','병원장 취임','hospital||flag+clap+boss|병원장 취임');
 EVS('정신과 의사','위기 상담','counsel_room|dim|lamp+chat+rain|위기 상담');
 EVS('정신과 의사','놀이 치료','kidsroom||balloon+heart+crate|놀이 치료');
-EVS('정신과 의사','마음건강 프로그램','tv_studio||camera+spot+chat|마음건강');
+EVS('정신과 의사','마음건강 프로그램','radio_booth||mic+spot+chat|마음건강');
 EVS('정신과 의사','수면 클리닉','counsel_room|night|bed+moon+lamp|수면 클리닉');
 EVS('정신과 의사','전공의 교육','assembly||team+board+docs|전공의 교육');
 EVS('정신과 의사','번아웃 직장인','counsel_room|dim|stack+lamp+clock|번아웃');
@@ -84,7 +84,7 @@ EVS('정신과 의사','책 집필 제안','work_writer||books+desk+docs|집필'
 EVS('정신과 의사','의사도 지칠 때','counsel_room|night|lamp+rain+stack|지친 날');
 EVS('정신과 의사','🧠 첫 외래','counsel_room||lamp+chat+plant|첫 외래');
 EVS('정신과 의사','클리닉 개원','counsel_room||balloon+clap+plant|클리닉 개원');
-EVS('정신과 의사','정신건강센터장','hospital||boss+board+flag|센터장');
+EVS('정신과 의사','정신건강센터장','hospital_garden||boss+board+flag|센터장');
 EVS('정신과 의사','🏛️ 정신건강의학 병원장','hospital||flag+carpet+clap|병원장');
 /* 💊 약사 */
 EVS('약사','비슷한 이름의 약','pharmacy||docs+chatbub+lamp|이름이 비슷한 약');
@@ -100,7 +100,7 @@ EVS('약사','아이들 약 먹이기','pharmacy||balloon+heart+chat|아이 약 
 EVS('약사','유통기한 점검','pharmacy||stack+clock+board|유통기한');
 EVS('약사','건강 프로그램 출연','tv_studio||camera+spot+board|건강 프로그램');
 EVS('약사','영업사원의 제안','pharmacy||boss+docs+money|영업사원');
-EVS('약사','병원 약제부의 밤','hospital|night|lamp+clock+crate|약제부의 밤');
+EVS('약사','병원 약제부의 밤','hospital_garden|night|lamp+clock+crate|약제부의 밤');
 EVS('약사','신약 임상 협업','work_lab||screen+docs+server|임상 협업');
 EVS('약사','🌏 해외 학회','assembly||flag+screen+crowd|해외 학회');
 EVS('약사','동네 건강 교실','volunteer||crowd+board+heart|건강 교실');
@@ -135,13 +135,13 @@ EVS('기자','제보자가 지나치게','pocha|night|chatbub+lantern+phone|수�
 EVS('기자','언론사 대표 취임','work_news||flag+clap+carpet|대표 취임');
 EVS('기자','오보와 정정','work_news|dim|stack+alarm+chatbub|오보 정정');
 EVS('기자','재난 현장 취재','road|dim|rain+tape+alarm+press|재난 현장');
-EVS('기자','광고주의 압력','work_corp||boss+money+chatbub|광고주 압력');
+EVS('기자','광고주의 압력','coworking_loft||boss+money+chatbub|광고주 압력');
 EVS('기자','팩트체크','work_news||screen+board+stack|팩트체크');
 EVS('기자','유명 인사 인터뷰','press_conf||mic+camera+spot|인터뷰');
 EVS('기자','탐사 보도 시리즈','work_news|night|board+stack+lamp|탐사 보도');
-EVS('기자','앵커 제안','tv_studio||camera+spot+boss|앵커 제안');
+EVS('기자','앵커 제안','radio_booth||mic+spot+boss|앵커 제안');
 EVS('기자','해외 특파원','airport||flag+suitcase+camera|특파원');
-EVS('기자','명예훼손 소송','court||gavelbox+docs+chatbub|소송 위협');
+EVS('기자','명예훼손 소송','court_corridor||gavelbox+docs+chatbub|소송 위협');
 EVS('기자','후배 기자 교육','work_news||team+board+desk|후배 교육');
 EVS('기자','공익 보도상','red_carpet||trophy+flash+clap|공익 보도상');
 EVS('기자','🎙️ 첫 현장 취재','work_news||mic+camera+tape|첫 현장');
