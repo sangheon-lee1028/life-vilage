@@ -20,6 +20,8 @@
     ['20세 미만 결혼',s=>s.married&&age()<20],
     ['결혼 안 했는데 아이가 있음',s=>!s.married&&(s.kidsList||[]).length>0],
     ['이별·이혼 기록이 남음',s=>(s.hist||[]).some(h=>/이혼|파혼|연인과 이별|헤어졌|이별 통보|바람으로 이별|오해로 이별/.test(String(h)))],
+    ['결혼했는데 배우자 이름·모습이 정해지지 않음',s=>s.married&&(!s.mate||!s.mate.name||!s.mate.look||!s.partnerName)],
+    ['아이 모습(look)이 정해지지 않음',s=>(s.kidsList||[]).some(k=>!k.look||!k.look.skin)],
     ['가족 계획 시간이 이상함',s=>[s.planT,s.adoptT,s.waitT].some(v=>v!=null&&!(typeof v==='number'&&v>=0&&v<=12))],
   ];
   const R=window.__FAMILY={done:false,lives:0,reach:{married:0,kid1:0,kid2:0,kid3:0},hits:{},ex:{},errs:null};

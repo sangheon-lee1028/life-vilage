@@ -55,8 +55,8 @@ const pick1=a=>a[Math.floor(RND()*a.length)];
  *  장면 수백 개의 인물 수천 명을 시작할 때 다 만들면 로딩이 수 초 걸리고 메모리도 크게 든다.
  *  위치·회전·크기는 바깥 그룹(p.g)에만 걸리므로, 몸을 나중에 그룹 안에 붙여도 똑같이 보인다. */
 function lazyPerson(spec,kid){
-  const g=new THREE.Group();g.rotation.order='YXZ';g.userData.person=1;const p={g,lazy:true};
-  p.build=()=>{if(!p.lazy)return p;p.lazy=false;const r=buildPerson(spec);const sc=p.g.scale;if(sc.x===1&&sc.y===1&&sc.z===1)sc.copy(r.g.scale);   /* 누가 크기를 정해 두었으면(아이 등) 그 크기를 그대로 쓴다 — 예전과 같은 규칙 */
+  const g=new THREE.Group();g.rotation.order='YXZ';g.userData.person=1;const p={g,lazy:true,spec,kid:!!kid};   /* spec 은 밖에 둔다: 가족 자리는 나중에 정해진 모습으로 바꿔 그린다(reskinPerson) */
+  p.build=()=>{if(!p.lazy)return p;p.lazy=false;const r=buildPerson(p.spec);const sc=p.g.scale;if(sc.x===1&&sc.y===1&&sc.z===1)sc.copy(r.g.scale);   /* 누가 크기를 정해 두었으면(아이 등) 그 크기를 그대로 쓴다 — 예전과 같은 규칙 */
     while(r.g.children.length)p.g.add(r.g.children[0]);
     p.body=r.body;p.legs=r.legs;p.arms=r.arms;p.head=r.head;p.male=r.male;p.age=r.age;p.mask=r.mask;p.face=r.face;p.tilt=r.tilt;if(kid)kidify(p);blobShadow(p);return p};
   return p}
@@ -65,6 +65,7 @@ function addNpc(o,x,z,yaw,opt){
   if(opt.job){spec.costume=opt.job;if(!opt.age)spec.age=Math.round(rand(24,34));spec.noProp=true;const of=opt.outfit;if(opt.tint&&of)spec.tint=of.jacket!=null?of.jacket:of.top}
   if(o.pretty)prettify(spec);
   const p=lazyPerson(spec,!!(opt.scale&&opt.scale<.7));
+  if(opt.fam)(o.fam=o.fam||[]).push({p,role:opt.fam,idx:opt.famIdx||0});   // 배우자·우리 아이 자리
   if(opt.scale)p.g.scale.setScalar(opt.scale);scene.add(p.g);p.g.visible=false;
   if(opt.path){WALKERS2.push({p,o,path:opt.path,d:opt.d||rand(0,40),sp:opt.sp||1.6,lane:opt.lane||0,swim:!!opt.swim,y:opt.y,fr:opt.follow})}
   else{const pose=opt.pose||'idle',sit=['sit','study','game','cheers'].includes(pose),y=opt.y!==undefined?opt.y:(sit?.54-P_HIP*p.g.scale.x:0);

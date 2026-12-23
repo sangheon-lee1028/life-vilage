@@ -1,6 +1,6 @@
 /* ===== 아이 전용 장면 6곳: 아기방 · 놀이방 · 어린이집 · 가족 식사 · 생일 파티 · 운동회 ===== */
 const KID=(top,bottom,skirt)=>({top,bottom,jacket:null,tie:null,skirt:!!skirt,ribbon:skirt?0xcc4a6a:null,shoe:0xf0f0f0});
-const kidNpc=(o,x,z,yaw,pose,top,bottom,skirt,y)=>addNpc(o,x,z,yaw,{pose,scale:.5,age:13,male:!skirt,y:y,outfit:KID(top,bottom,skirt)});
+const kidNpc=(o,x,z,yaw,pose,top,bottom,skirt,y,famIdx)=>addNpc(o,x,z,yaw,Object.assign({pose,scale:.5,age:13,male:!skirt,y:y,outfit:KID(top,bottom,skirt)},famIdx!==undefined?{fam:'kid',famIdx}:{}));   // famIdx: 우리 집 아이 자리(0=첫째)
 const PARENT=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x333});
 /* ---- 아기방: 아기 침대 · 모빌 · 야간 조명 · 흔들의자 ---- */
 (function(){
@@ -19,7 +19,7 @@ const PARENT=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:
   const nl=glow(.26,.26,.26,0xffe09a,4,1.3,-3.4,root);B(.4,.5,.4,0xf4e8d8,4,.6,-3.4);
   const o=regScene('nursery',{root,cx,spots:{sit:{x:-2.6,y:0,z:1.95,yaw:Math.PI,h:.7},stand:{x:0,y:0,z:.6,yaw:.8}},cam:{pos:[7.8,5.6,6.4],look:[.4,1.2,-1.2]},env:{hemi:.6,sun:.3},bg:0xf4ece0});
   const l=new THREE.PointLight(0xffe0b0,.7,16);l.position.set(0,3,0);root.add(l);
-  addNpc(o,2,-1.8,0,{pose:'sleep',scale:.33,y:.9,age:13});
+  addNpc(o,2,-1.8,0,{pose:'sleep',scale:.33,y:.9,age:13,fam:'baby'});
   o.tick=(T)=>{mob.rotation.y=T*.5;nl.scale.setScalar(1+Math.sin(T*2)*.08)};
 })();
 /* ---- 놀이방: 매트 · 블록 · 그림 · 책 · 주방 놀이 ---- */
@@ -36,7 +36,7 @@ const PARENT=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:
   meshIn(root,sphOf(.7),0xff8fb8,4.4,.7,3.2);meshIn(root,sphOf(.55),0x8fd3ff,3.4,.55,3.8);
   const o=regScene('kidsroom',{root,cx,spots:{sit:{x:-3.4,y:0,z:1.6,yaw:Math.PI,h:.5},stand:{x:.6,y:0,z:1.6,yaw:Math.PI+.6}},cam:{pos:[9,6.2,7.8],look:[0,1.1,-.4]},env:{hemi:.85,sun:.5},bg:0xfff4e0});
   const l=new THREE.PointLight(0xfff4e0,.7,24);l.position.set(0,3.8,0);root.add(l);
-  kidNpc(o,-3.4,-.2,0,'study',0xffd23f,0x4a7acc,false,0);kidNpc(o,1.6,.2,Math.PI,'idle',0xff8fb8,0x4a7acc,true);kidNpc(o,3.2,-1.6,.6,'idle',0x8fd3ff,0x3a3f52,false);
+  kidNpc(o,-3.4,-.2,0,'study',0xffd23f,0x4a7acc,false,0,0);kidNpc(o,1.6,.2,Math.PI,'idle',0xff8fb8,0x4a7acc,true,undefined,1);kidNpc(o,3.2,-1.6,.6,'idle',0x8fd3ff,0x3a3f52,false);
 })();
 /* ---- 어린이집: 낮은 책상 · 벽화 · 사물함 · 선생님 ---- */
 (function(){
@@ -65,8 +65,8 @@ const PARENT=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:
   chair(root,-1.2,1.5+0,0x8a5a2b,0x8a5a2b);chair(root,1.2,1.5,0x8a5a2b,0x8a5a2b);
   const o=regScene('familymeal',{root,cx,spots:{sit:{x:-1.2,y:0,z:-1.55,yaw:0,h:.54},stand:{x:3,y:0,z:1.4,yaw:Math.PI}},cam:{pos:[8.4,6.6,8],look:[0,1.2,-.2]},env:{hemi:.85,sun:.5},bg:0xfff0dc});
   const l=new THREE.PointLight(0xffe0b0,.9,22);l.position.set(0,3.6,0);root.add(l);
-  addNpc(o,1.2,-1.55,0,{job:'어린이집 교사',pose:'sit',age:26,male:false,y:0,outfit:{top:0xf0a8c0,bottom:0x6a5a7a,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xeee}});
-  kidNpc(o,-1.2,1.55,Math.PI,'sit',0xffd23f,0x4a7acc,false,.2);kidNpc(o,1.2,1.55,Math.PI,'sit',0xff8fb8,0x4a7acc,true,.2);
+  addNpc(o,1.2,-1.55,0,{fam:'mate',pose:'sit',age:26,male:false,y:0,outfit:{top:0xf0a8c0,bottom:0x6a5a7a,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xeee}});
+  kidNpc(o,-1.2,1.55,Math.PI,'sit',0xffd23f,0x4a7acc,false,.2,0);kidNpc(o,1.2,1.55,Math.PI,'sit',0xff8fb8,0x4a7acc,true,.2,1);
 })();
 /* ---- 생일 파티: 케이크 · 풍선 · 축하 현수막 ---- */
 (function(){
@@ -80,8 +80,8 @@ const PARENT=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:
   const o=regScene('birthdayparty',{root,cx,spots:{stand:{x:0,y:0,z:1.5,yaw:Math.PI},sit:null},cam:{pos:[8.6,6.4,8],look:[0,1.4,-.4]},env:{hemi:.9,sun:.5},bg:0xfff0f4});
   const l=new THREE.PointLight(0xffe8d8,.9,22);l.position.set(0,3.6,0);root.add(l);
   const HAT=t=>({top:t,bottom:0x4a7acc,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xeee,cap:0xff8fb8});
-  addNpc(o,-1.8,-2,0,{pose:'idle',scale:.5,age:13,male:false,outfit:Object.assign(KID(0xff8fb8,0x4a7acc,true),{cap:0xffd23f})});
-  addNpc(o,1.8,-2,0,{pose:'wave',scale:.5,age:13,outfit:HAT(0xffd23f)});addNpc(o,3.6,.2,-1.4,{pose:'wave',age:27,male:false});addNpc(o,-3.6,.4,1.4,{pose:'wave',age:30});
+  addNpc(o,-1.9,1.3,Math.PI,{fam:'kid',famIdx:0,pose:'idle',scale:.5,age:13,male:false,outfit:Object.assign(KID(0xff8fb8,0x4a7acc,true),{cap:0xffd23f})});
+  addNpc(o,1.9,1.3,Math.PI,{fam:'kid',famIdx:1,pose:'wave',scale:.5,age:13,outfit:HAT(0xffd23f)});addNpc(o,3.6,.2,-1.4,{pose:'wave',age:27,male:false});addNpc(o,-3.6,.4,1.4,{pose:'wave',age:30});
   o.tick=(T)=>balloons.forEach((b,i)=>{b.position.y=3+((i*5)%3)*.35+Math.sin(T*1.3+i)*.12});
 })();
 /* ---- 운동회: 만국기 · 천막 · 줄다리기 · 달리기 트랙 ---- */

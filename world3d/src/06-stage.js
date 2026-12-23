@@ -62,12 +62,44 @@ const buddyOK=()=>(S.scene==='village'||S.scene.startsWith('travel_')||['park','
 function rebuildBuddies(t){
   buddies.forEach(b=>disposePerson(b.p));buddies=[];
   if(!t||!t.buddy)return;
-  const male=!t.male,sw=male?[0x4a6a98,0x2a2a32]:[0xf0a8c0,0x7a5a8a];
-  const p=buildPerson({male,age:Math.min(26,Math.max(16,t.age+1)),skin:SKIN_TONES[0],outfit:{top:sw[0],bottom:male?0x3a3f52:0x6a5a7a,jacket:null,tie:null,skirt:!male,ribbon:male?null:0xcc4a6a,shoe:0xf0f0f0}});
+  const male=!t.male,sw=male?[0x4a6a98,0x2a2a32]:[0xf0a8c0,0x7a5a8a],ML=t.mate&&t.mate.look;   // 배우자: 게임이 정해 준 이름·모습(없으면 예전처럼 무작위)
+  const p=buildPerson({male,age:Math.min(26,Math.max(16,t.age+1)),skin:ML?ML.skin:SKIN_TONES[0],hair:ML?ML.hair:undefined,look:ML||undefined,outfit:{top:sw[0],bottom:male?0x3a3f52:0x6a5a7a,jacket:null,tie:null,skirt:!male,ribbon:male?null:0xcc4a6a,shoe:0xf0f0f0}});
   scene.add(blobShadow(p).g);p.g.visible=false;buddies.push({p,side:1.45,back:0,off:Math.random()*5});
-  for(let i=0;i<Math.min(2,t.kids||0);i++){
-    const k=buildPerson({male:i%2===0,age:13,skin:SKIN_TONES[0],outfit:{top:[0xffd23f,0xff8fb8][i%2],bottom:0x4a7acc,jacket:null,tie:null,skirt:i%2===1,ribbon:i%2?0xcc4a4a:null,shoe:0xf0f0f0}});
-    k.g.scale.setScalar(.5);kidify(k);scene.add(blobShadow(k).g);k.g.visible=false;buddies.push({p:k,side:-1.2-i*.8,back:.5,off:Math.random()*5,kid:true});
+  const kis=(t.kidsInfo&&t.kidsInfo.length)?t.kidsInfo.slice(0,2):Array.from({length:Math.min(2,t.kids||0)},(_,i)=>({male:i%2===0,look:null,age:6}));
+  kis.forEach((ki,i)=>{
+    const KL=ki.look,km=!!ki.male;
+    const k=buildPerson({male:km,age:13,skin:KL?KL.skin:SKIN_TONES[0],hair:KL?KL.hair:undefined,look:KL||undefined,outfit:{top:[0xffd23f,0xff8fb8][i%2],bottom:0x4a7acc,jacket:null,tie:null,skirt:!km,ribbon:km?null:0xcc4a4a,shoe:0xf0f0f0}});
+    k.g.scale.setScalar(clamp(.36+.045*(ki.age||0),.36,.9));kidify(k);scene.add(blobShadow(k).g);k.g.visible=false;buddies.push({p:k,side:-1.2-i*.8,back:.5,off:Math.random()*5,kid:true});   // 아이는 나이만큼 자란 키로
+  });
+}
+/* ---- 가족 자리(배우자·우리 아이)는 게임이 정해 준 모습·나이로 바꿔 그린다 ----
+ *  장면 코드에서 addNpc(...,{fam:'mate'}) / {fam:'kid',famIdx:0} 으로 표시한 인물만 바꾼다. 우리 아이가 모자라면 그 자리는 비운다. */
+let famT=null;
+function reskinPerson(p,patch){
+  p.spec=Object.assign({},p.spec,patch);
+  if(p.lazy)return;
+  while(p.g.children.length)p.g.remove(p.g.children[0]);
+  p.kidded=0;p.lazy=true;p.build();
+}
+function applyFamily(t){
+  if(t)famT=t;else t=famT;if(!t)return;const o=sceneObj();if(!o||!o.fam)return;
+  for(const f of o.fam){
+    if(f.role==='mate'){
+      const ML=t.mate&&t.mate.look;if(!ML)continue;
+      const key='m|'+t.mate.name+'|'+ML.skin+'|'+ML.hair+'|'+t.age;
+      if(f.key!==key){f.key=key;const male=!t.male,sw=male?[0x4a6a98,0x2a2a32]:[0xf0a8c0,0x7a5a8a];
+        reskinPerson(f.p,{male,age:Math.min(26,Math.max(16,t.age+1)),skin:ML.skin,hair:ML.hair,look:ML,grade:ML.grade||'B',costume:undefined,outfit:{top:sw[0],bottom:male?0x3a3f52:0x6a5a7a,jacket:null,tie:null,skirt:!male,ribbon:male?null:0xcc4a6a,shoe:0xf0f0f0}})}
+    }else if(f.role==='kid'||f.role==='baby'){
+      if(S.act==='chuseok')continue;   // 명절의 아이들은 친척 아이일 수 있어 그대로 둔다
+      const kids=(t.kidsInfo||[]).slice().sort((x,y)=>y.age-x.age),baby=f.role==='baby',ki=baby?kids[kids.length-1]:kids[f.idx];   // 첫 자리는 큰아이, 아기 자리는 막내
+      if(!ki){if(baby||kids.length||S.act==='family')f.p.g.visible=false;continue}
+      const KL=ki.look,key='k|'+ki.male+'|'+ki.age+'|'+(KL?KL.skin+'/'+KL.hair:'');
+      if(f.key!==key){f.key=key;const km=!!ki.male,ofit=Object.assign({},f.p.spec.outfit,{skirt:!km,ribbon:km?null:0xcc4a4a});
+        reskinPerson(f.p,{male:km,skin:KL?KL.skin:f.p.spec.skin,hair:KL?KL.hair:f.p.spec.hair,look:KL||f.p.spec.look,outfit:ofit});
+        if(!baby){const sc=clamp(.36+.045*(ki.age||0),.36,.9);f.p.g.scale.setScalar(sc);
+          const n=(o.npcs||[]).find(q=>q.p===f.p);if(n&&['sit','study','game','cheers'].includes(n.pose))f.p.g.position.y=.54-P_HIP*sc}}
+      if(!f.p.g.visible&&o.root.visible)f.p.g.visible=true;
+    }
   }
 }
 /* ---- 반려동물: 주인공 곁을 따라다니는 진짜 동물 ---- */
@@ -354,7 +386,7 @@ function sync(t){
   const first=!wasActive;ACTIVE=true;wasActive=true;HOST.style.opacity='1';HOST.style.pointerEvents='auto';
   let dirty=false;const idk=[t.male,t.age,t.outfitKey||'',t.look?JSON.stringify(t.look):'',t.city||0].join('|');
   if(idk!==identKey){identKey=idk;S.city=t.city||0;S.male=t.male;S.age=t.age;S.look=t.look||null;S.outfit=outfitOf(t);rebuildMe();rebuildNpcs();dirty=true}
-  const bk=(t.buddy||'')+'|'+(t.kids||0)+'|'+t.male;if(bk!==bkey){bkey=bk;rebuildBuddies(t)}
+  const bk=(t.buddy||'')+'|'+(t.kids||0)+'|'+t.male+'|'+(t.mate?t.mate.name:'')+'|'+(t.kidsInfo||[]).map(k=>(k.male?'m':'f')+Math.min(10,k.age)).join(',');if(bk!==bkey){bkey=bk;rebuildBuddies(t)}
   const pk=t.pet?t.pet.type+':'+(t.pet.color||0):'';if(pk!==petKey){petKey=pk;rebuildPet(t)}
   S.petSick=!!(t.pet&&t.pet.sick);
   if((t.mood||'')!==S.mood){S.mood=t.mood||'';dirty=true}
@@ -365,6 +397,7 @@ function sync(t){
   else if(t.scene!==S.scene||t.pose!==S.pose)transitionTo(t.scene,t.pose,t.label,first);
   else if(t.label&&t.label!==S.label){S.label=t.label}
   applyExpr();   // 같은 장면에서 하는 일만 바뀌어도 표정이 따라간다
+  applyFamily(t);
   return true;
 }
 
@@ -506,7 +539,8 @@ function frame(now){
   updateActProps();
   {const cp=curO&&curO.couple,okc=cp&&buddies.length&&['sit','idle','walk','run','wave','peace','gaze','cheers'].includes(S.pose),ok=ACTIVE&&(okc||(!cp&&buddyOK()));
    const y=me.g.rotation.y,lx=Math.cos(y),lz=-Math.sin(y),fx=Math.sin(y),fz=Math.cos(y);
-   buddies.forEach((b,bi)=>{const show=ok&&(!okc||bi===0);b.p.g.visible=show;if(!show)return;const m=me.g.position,sd=okc?cp.side:b.side,bk=okc?cp.back:b.back;placePerson(b.p,m.x+lx*sd-fx*bk,okc?m.y:0,m.z+lz*sd-fz*bk,y+(okc&&cp.turn?Math.PI:0));poseTick(b.p,pose==='peace'?'peace':pose,T+b.off)});
+   buddies.forEach((b,bi)=>{const show=ok&&(!okc||bi===0)&&!(b.kid&&curO&&curO.fam&&curO.fam.some(f=>f.role==='kid'));   // 장면에 우리 아이 자리가 따로 있으면 곁에 따라다니는 아이는 숨긴다(두 번 나오지 않게)
+   b.p.g.visible=show;if(!show)return;const m=me.g.position,sd=okc?cp.side:b.side,bk=okc?cp.back:b.back;placePerson(b.p,m.x+lx*sd-fx*bk,okc?m.y:0,m.z+lz*sd-fz*bk,y+(okc&&cp.turn?Math.PI:0));poseTick(b.p,pose==='peace'?'peace':pose,T+b.off)});
    if(curO&&curO.coupleHide)curO.coupleHide.forEach(q=>{q.g.visible=!(ok&&okc)})}
   updatePet(dt,T,curO);
   for(const n of npcs){if(n.p.g.visible)poseTick(n.p,n.pose,T+n.off)}
