@@ -302,7 +302,6 @@ const GATE=(function(){
     mt_confess:s=>!!s.partner,
     mt_blind:s=>age()<19,mt_club:s=>age()<19,mt_hunt:s=>age()<19,
     mt_gwa:s=>s.stage!=='univ',
-    cheat:s=>!s.partner,
     career:s=>hasJob(s)&&s.stage!=='hunt',          // 이미 일하는 사람(의원·성직자 포함)에게 진로를 묻지 않는다
     after:s=>hasJob(s)&&s.stage!=='hunt',
     sl_plan:s=>hasJob(s)&&s.stage!=='hunt',

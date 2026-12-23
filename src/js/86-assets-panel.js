@@ -37,7 +37,7 @@ async function generateAsset(kind,id,prompt){
 const AGE_SCHOOL=/^(school|schoolbag|academy|cafeteria|nightstudy|entrance|fieldtrip|mockexam|cram|csatday|csatdone|hsgrad|record|counsel|exam|sprint|festival|election|handhold|crush|bullied|skipclass|hangul|sportstrain|techlab|playground|dropout|study)$/;
 const AGE_UNIV=/^(campus|campuscafe|campusdate|clubfair|clubroom|daedongje|dept|dorm|dormnight|gradecheck|gwating|labclass|lawnnap|lecture|leaveform|mt|orientation|profoffice|scholar|teamproject|tuition|tutor|univgrad|grad|airport|seminary|library)$/;
 const AGE_ARMY=/^(armyfair|armystudy|barracks|bootcamp|dischargecal|guardnight|mess|visit)$/;
-const AGE_JOB=/^(office|meeting|mentor|overtime|promotion|quitjob|teamdinner|excel|bonus|firstday|intern|interview|restday|leave|warehouse|delivery|sunsetwalk|subway|bizopen|bizclose|startup|marry|honeymoon|newlyhome|housework|jeonse|newcar|proposal|weddingguest|babycry|babyroom|bedtime|birthday|daycare|sportsday|kidcook|kiddraw|toyplay|storybook|bubbles|ballplay|family|divorce|assembly|campaign|election|electionnight|partyroom|voting|pulpit|ordination)$/;
+const AGE_JOB=/^(office|meeting|mentor|overtime|promotion|quitjob|teamdinner|excel|bonus|firstday|intern|interview|restday|leave|warehouse|delivery|sunsetwalk|subway|bizopen|bizclose|startup|marry|honeymoon|newlyhome|housework|jeonse|newcar|proposal|weddingguest|babycry|babyroom|bedtime|birthday|daycare|sportsday|kidcook|kiddraw|toyplay|storybook|bubbles|ballplay|family|assembly|campaign|election|electionnight|partyroom|voting|pulpit|ordination)$/;
 function ageHint(r){
   const id=r.base||r.id,sc=(r.fallback||'').trim();
   const key=/^ev_/.test(id)?sc:id.replace(/^(job_|tier_|ending_.*)/,m=>m);
