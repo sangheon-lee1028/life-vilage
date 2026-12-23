@@ -1,22 +1,16 @@
-/* ===== 상황별 인생 행동: 이별 · 파혼/이혼 · 퇴사 · 이직 · 독립 · 유학 · 편입 =====
+/* ===== 상황별 인생 행동: 퇴사 · 이직 · 독립 · 유학 · 편입 =====
  * 버튼은 지금 상황에 맞을 때만 나온다(renderQuick). 큰 결정은 ask 확인창을 거친다(issue).
  * 실행은 tick → lifeAction(). 장면은 75-scenes-life.js. */
 Object.assign(ACT,{
- breakup:{n:'이별',i:'💔',fx:{}},divorce:{n:'파혼·이혼',i:'💔',fx:{}},
  transfer:{n:'편입',i:'🔁',fx:{}}
 });
 Object.assign(SAY_OK,{
- breakup:['…이제 정리해야겠지.','더는 못 버티겠어.'],divorce:['…각자의 길을 가는 게 맞는 것 같아.','오래 고민했어.'],
- 
  transfer:['더 좋은 학교로 가 볼 거야.','편입 준비… 해 보자.']
 });
 Object.assign(SAY_NO,{
- breakup:['헤어지는 건 싫어.','아직 좋아해.'],divorce:['그건 안 돼…'],
  transfer:['지금 학교도 괜찮아.']
 });
 Object.assign(NARR,{
- breakup:n=>`${ga(n)} 오래 고민한 끝에 이별을 말하기로 했다.`,divorce:n=>`${ga(n)} 힘든 결심을 안고 배우자와 마주 앉았다.`,
- 
  transfer:n=>`${ga(n)} 더 나은 학교를 목표로 편입을 준비했다.`
 });
 /* 말 명령: '그만둬'가 자퇴로 먼저 잡히지 않게 맨 앞에 둔다 */

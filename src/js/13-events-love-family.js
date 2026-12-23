@@ -1,6 +1,6 @@
 /* ===== 구간별 추가 이벤트: 연애 · 결혼 · 육아 (장면은 72-scenes-love-family.js) ===== */
 /* 아이는 '낳기' 명령이 아니라 가족으로 찾아온다(kidsList). 결혼은 18세(2018년) 이후. 표현은 일상·감정 위주. */
-const dating=s=>s.partner&&!s.married&&civ(s)&&ag(s)>=14&&(s.cheatSeen||0)<2;
+const dating=s=>s.partner&&!s.married&&civ(s)&&ag(s)>=14;
 const wed=s=>s.married&&civ(s);
 const kidAny=s=>(s.kidsList||[]).length>0&&civ(s);
 const kn=(s,a,b)=>{const k=kidIn(s,a,b);return k?k.name:'아이'};
@@ -21,6 +21,10 @@ ES('housework',3,wed,s=>`둘이 나란히 저녁을 만들고 설거지를 나�
 ES('budget',2,s=>wed(s)&&s.money<=120,s=>`부부가 머리를 맞대고 가계부를 썼다. 빠듯하지만 같이 하니 덜 무섭다. (멘탈 -1, 인맥 +1, 스펙 +1)`,{mental:-1,spec:1}),
 ES('anniversary',2,wed,s=>`결혼기념일. 작은 케이크와 편지를 주고받았다. (행복 +8, -10만원)`,{happy:8,money:-10}),
 ES('couplefight',2,s=>wed(s)&&s.mental<=70,s=>`집안일 분담 문제로 크게 다퉜다. 서로 말없이 등을 돌렸다. (멘탈 -4, 행복 -4)`,{mental:-4,happy:-4}),
+ES('makeup',3,s=>wed(s)&&s.mental<=85,s=>`등을 돌리고 누웠다가, 먼저 "미안해" 하고 말을 꺼냈다. 배우자도 한참 뒤에 "나도"라고 답했다. (행복 +5, 멘탈 +4)`,{happy:5,mental:4}),
+ES('makeup',2.5,wed,s=>`다툰 다음 날 아침, 식탁 위에 말없이 놓인 따뜻한 국 한 그릇. 그것만으로 마음이 풀렸다. (행복 +5, 멘탈 +3)`,{happy:5,mental:3}),
+ES('makeup',2,s=>wed(s)&&s.kidsList&&s.kidsList.length>0,s=>`아이가 잠든 뒤 거실에서 마주 앉아 서로의 서운했던 점을 차분히 털어놓았다. 부모가 된다는 건 함께 배우는 일이다. (행복 +4, 멘탈 +4)`,{happy:4,mental:4}),
+ES('makeup',2,wed,s=>`사소한 일로 상한 마음을 두고 둘이 동네 밤길을 걸었다. 말없이 손을 잡자 서운함이 슬그머니 녹았다. (행복 +5, 멘탈 +3)`,{happy:5,mental:3}),
 ES('dateriver',2,wed,s=>`아이 없이 오랜만에 둘이서 산책을 나왔다. 처음 만났을 때 이야기를 꺼냈다. (행복 +6, 멘탈 +3)`,{happy:6,mental:3}),
 
 /* --- 육아 --- */

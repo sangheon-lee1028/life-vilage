@@ -266,14 +266,8 @@ E(2,trn,s=>`손님의 따뜻한 칭찬 한마디에 보람을 느꼈다. (행복
 E(2,trn,s=>`사장님과 가게 운영 이야기를 나누며 꿈이 구체적으로 그려졌다. (스펙 +3, 멘탈 +3)`,{spec:3,mental:3})
 );
 const EP=(...a)=>Object.assign(E(...a),{pr:true}), EPS=(sc,...a)=>Object.assign(E(...a),{pr:true,sc});
-const loverOK=s=>s.partner&&!s.married&&(s.cheatSeen||0)<2&&!(s.cheatPending>0)&&ag(s)>=16&&civ(s);
 const lv=s=>s.male?'여자친구':'남자친구';
 EVENTS.push(
-/* --- 연인의 바람 --- */
-ES('cheat',3,s=>false,s=>`${lv(s)}의 휴대폰에서 수상한 메시지를 봤다. 요즘 연락이 뜸했던 이유가…? (멘탈 -5)`,{mental:-5},s=>{s.cheatTrue=Math.random()<.65;s.cheatSeen=(s.cheatSeen||0)+1;s.pending='cheat'}),
-ES('cheat',2,s=>false,s=>`다른 사람과 나란히 걷는 ${lv(s)}를 우연히 목격했다. 심장이 쿵 내려앉았다. (멘탈 -6)`,{mental:-6},s=>{s.cheatTrue=Math.random()<.65;s.cheatSeen=(s.cheatSeen||0)+1;s.pending='cheat'}),
-E(5,s=>false,s=>`모른 척했지만 결국 진실이 드러났다. ${lv(s)}는 다른 사람을 만나고 있었다… 이별했다. (행복 -10, 멘탈 -8)`,{happy:-10,mental:-8},s=>{s.partner=false;s.cheatPending=0;s.hist.push(`${s.year} 연인의 바람으로 이별`)}),
-E(2,s=>s.cheated>0&&s.partner&&!s.married,s=>`용서했지만 가끔 불안이 밀려온다. 연락이 늦으면 마음이 조마조마하다. (멘탈 -3)`,{mental:-3}),
 /* --- 일탈 루트의 위험 --- */
 E(2,s=>s.delinqRoute&&civ(s)&&(s.delinq||0)>=30,s=>`경찰차가 지나가는 걸 보고 가슴이 철렁했다. (멘탈 -2)`,{mental:-2}),
 /* --- 감옥(소년원) 생활 --- */

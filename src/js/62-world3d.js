@@ -10,7 +10,7 @@ const W3_SETS=[
   ['home','study',['study','cram','dormnight','jobprep','excel','budget']],
   ['home','game',['game']],
   ['home','sleep',['rest','restday','period','lawnnap']],
-  ['home','sad',['sad','hermit','runaway','sneakers','cheat','breakup','divorce','affair']],
+  ['home','sad',['sad','hermit','runaway','sneakers','cheat','affair']],
   ['home','idle',['room','dorm','phone','drama','blackout','ramyeon','online','secondhand','housework','familytalk','babyroom','newlyhome','heartfelt','quarrel','couplefight','makeup','hobbyart','hobbycook','hobbymusic','hobbywrite','hobbyphoto','toyplay','kiddraw','kidcook','storybook','bedtime','babycry']],
   ['school','study',['school','exam','mockexam','nightstudy','lecture','labclass','profoffice','counsel','record','entrance','cafeteria','schoolbag','election','debate','bullied','skipclass','crush','handhold','csatday','csatdone','hsgrad','univgrad','campuscafe','teamproject','gradecheck','scholar','tuition','tutor','clubroom','techlab','seminary']],
   ['pcbang','game',['pcroom','pcjob']],
@@ -153,7 +153,7 @@ const W3_SETS=[
 if(typeof W3_EXTRA!=='undefined')W3_SETS.push(...W3_EXTRA);
 const W3_MAP=(()=>{const m={};for(const [scene,pose,names] of W3_SETS)for(const n of names)m[n]={scene,pose};return m})();
 const W3_SPORT={gym:['sport_gym','lift'],soccer:['sport_soccer','kick'],baseball:['sport_baseball','swing'],basketball:['sport_basketball','shoot'],swim:['sport_swim','swim'],run:['sport_run','run']};
-const W3_MOOD={murder:'dim',hit:'dim',police:'dim',court:'dim',prison:'dim',runaway:'night',duiroad:'night',gamble:'night',hermit:'dim',dvhome:'dim',cheat:'dim',affair:'dim',scamcall:'dim',bullied:'dim',sad:'dim',breakup:'dim',divorce:'dim',sneakers:'dim'};
+const W3_MOOD={murder:'dim',hit:'dim',police:'dim',court:'dim',prison:'dim',runaway:'night',duiroad:'night',gamble:'night',hermit:'dim',dvhome:'dim',cheat:'dim',affair:'dim',scamcall:'dim',bullied:'dim',sad:'dim',sneakers:'dim'};
 /* 직업·기업 형태에 따라 일터 3D 가 다르다: [장면, 자리에서의 포즈] */
 const JOB_PLACE={'의사':['clinic','sit'],'간호사':['hospital','idle'],'약사':['pharmacy','idle'],
   '교사':['school','idle'],'강사':['school','idle'],'체육교사':['sport_basketball','idle'],'트레이너':['sport_gym','idle'],

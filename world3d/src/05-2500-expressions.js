@@ -172,7 +172,7 @@ XEV.split(/\s+/).forEach(x=>{const [n,v]=x.split(':');if(!v)return;const [m,o]=v
 /* ── 하는 일(act)에 따른 주인공 표정: 장면 표정보다 먼저 ── */
 const XACT={};
 [['h','marry confess proposal anniversary csatdone visit dischargecal petadopt blind homeparty birthday gradfamily gradfriends gradletter hunting datecafe confess newcar stockup sfmedal'],
- ['s','breakup divorce sad dropout cheat bullied dvhome prison police court runaway funeral memorial heartfelt drama stockdown schoolsuspend hermit'],
+ ['s','sad dropout cheat bullied dvhome prison police court runaway funeral memorial heartfelt drama stockdown schoolsuspend hermit'],
  ['a','murder hit bully angerclass carfine sneakers'],['t','overtime moveout babycry duiroad snowwork sfsurvive'],['u','scam scamcall typhoon disappear vanish gamble carfender']
 ].forEach(([e,k])=>k.split(' ').forEach(a=>XACT[a]=e));
 

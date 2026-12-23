@@ -111,7 +111,6 @@ EVENTS.push(
  ES('overtime',2.4,s=>livingS(s)&&s.stage==='job',s=>'프로젝트 마감 주간이라 연속 야근. 집에 와서 씻을 힘도 없이 쓰러졌다. (체력 -8, 멘탈 -10)',{health:-8,mental:-10}),
  ES('phone',1.6,s=>livingS(s)&&s.stage==='job'&&s.money>=0,s=>'회사 사정이 어렵다며 구조조정 소문이 돌았다. 점심시간 식당이 유난히 조용했다. (멘탈 -6, 행복 -4)',{mental:-6,happy:-4},s=>{if(Math.random()<.35)s.pending='hd_layoff'}),
  ES('phone',1.6,s=>livingS(s)&&ag(s)>=17&&s.stage!=='job'&&s.stage!=='army',s=>'알바비가 석 달째 들어오지 않았다. 사장님은 연락을 피했다. (-60만원, 멘탈 -5)',{money:-60,mental:-5}),
- ES('breakup',2.4,s=>false,s=>'연락이 뜸해지더니 어느 날 "우리 여기까지 하자"는 메시지가 왔다. 읽고 또 읽어도 믿기지 않았다. (행복 -12, 멘탈 -10)',{happy:-12,mental:-10},s=>{s.partner=false;s.brkT=4;s.hist.push(`${s.year} 연인에게 이별 통보를 받았다`)}),
  ES('couplefight',2,s=>livingS(s)&&s.partner&&ag(s)>=16,s=>'사소한 말다툼이 크게 번져 한참 서로 말을 하지 않았다. 마음이 자꾸 가시처럼 걸린다. (행복 -6, 멘탈 -4)',{happy:-6,mental:-4}),
  ES('sad',1.4,s=>livingS(s)&&s.pet,s=>'반려동물이 시름시름 앓더니 끝내 무지개다리를 건넜다. 빈 밥그릇이 한참 그대로였다. (멘탈 -12, 행복 -10)',{mental:-12,happy:-10},s=>{if(s.pet)s.hist.push(`${s.year} 반려동물을 떠나보냈다`);s.pet=null}),
  ES('barracks',2,s=>s.stage==='army',s=>'훈련 중 무릎을 다쳐 며칠 의무대에 누워 있었다. 동기들의 걱정이 고맙고 미안했다. (체력 -8, 멘탈 -3)',{health:-8,mental:-3}),

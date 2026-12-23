@@ -3,7 +3,7 @@
  * 그림이 없는 장면은 그냥 건너뛴다. 그림을 폴더에 더 넣으면 다음 결과부터 자동으로 늘어난다. */
 const ALBUM_MAX=24;
 /* 사진첩에서 먼저 보여 줄 중요한 순간 (큰 사건·마음의 병) */
-const ALBUM_FIRST=['sfmedal','sfbattle','graduation','gradfamily','proposal','marry','honeymoon','chuseok','stockup','petadopt','newcar','funeral','gravesite','accident','memorial','depression','crisis','burnout','bullied','breakup','divorce','prison','court','police','runaway','hermit'];
+const ALBUM_FIRST=['sfmedal','sfbattle','graduation','gradfamily','proposal','marry','honeymoon','chuseok','stockup','petadopt','newcar','funeral','gravesite','accident','memorial','depression','crisis','burnout','bullied','prison','court','police','runaway','hermit'];
 async function buildEndAlbum(root){
   if(!S||S.dead||!root||!S.seen)return;
   const picks=[];
