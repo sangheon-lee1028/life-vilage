@@ -9,7 +9,7 @@
   ACT.work={n:'일에 집중',i:'💼',fx:{spec:3,money:40,mental:-2,happy:-1}};
   NARR.work=n=>{const t=(S&&S.job&&S.job.title)||'일';return pick([`${eun(n)} ${t} 일에 온 힘을 쏟았다. 야근도 마다하지 않았다.`,`${ga(n)} 이번에는 일에만 집중했다. 선배가 "요즘 달라졌네" 하고 웃었다.`,`${eun(n)} 맡은 일을 끝까지 파고들었다. 실력이 한 뼘 자랐다.`])};
   try{W3_MAP.work={scene:'home',pose:'idle'}}catch(e){}
-  invalidRule('일터-없음',function(a){if(a==='work'){return (S&&(S.stage==='job'||S.stage==='biz'))?null:'일하는 곳이 없어요.'}});
+  invalidRule('일터-없음',function(a){if(a==='work'){return (S&&(S.stage==='job'||S.stage==='biz'))?null:'일하는 곳이 없어요.'}},false,['work']);
   /* 일에 집중한 달은 승진 근무 개월이 한 번 더 쌓인다 */
   hookPost('routeStep','month-pick-2',function(a,L){try{if(a==='work'&&S.stage==='job'&&S.job&&ROUTES[S.job.title]){const t=S.job.title,o=rtOf(t);rtSet(t,{m:(o.m||0)+1})}}catch(e){}});
 
@@ -36,7 +36,7 @@
   for(const [k,m] of Object.entries(MIL)){
     ACT[k]={n:m.n,i:m.i,fx:m.fx};NARR[k]=n=>`${ga(n)} ${pick(m.t)}`;
     try{W3_MAP[k]={scene:m.sc[0],pose:slPoseOf(m.sc[0])}}catch(e){}}
-  invalidRule('군대-카드',function(a){if(MIL[a])return S&&S.stage==='army'?null:'군대에 있을 때만 할 수 있어요.'});
+  invalidRule('군대-카드',function(a){if(MIL[a])return S&&S.stage==='army'?null:'군대에 있을 때만 할 수 있어요.'},false,a=>!!MIL[a]);
   const milOpts=()=>Object.keys(MIL).map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1]);
   /* 군 복무 중 민간 이야기는 나오지 않게: 선택창은 군대·시대·사건 것만, 우연한 일은 군대 것만 */
   const MIL_EV=/^(army$|sl_bbq|sl_army|sf_|era_|gg_|police|trial|rt_off)/;

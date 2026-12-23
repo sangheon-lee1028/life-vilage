@@ -88,16 +88,23 @@ window.__tickOff=(name,off)=>{const x=__TS.find(y=>y.name===name);if(!x)return f
 /* ===== 🚫 행동을 막는 규칙(invalid) =====
  * invalid(a) 는 "이 행동을 지금 해도 되는가"를 묻는다(막으면 이유 글, 괜찮으면 null). 규칙 하나를 이렇게 등록한다:
  *     invalidRule('이름', a=>{ ...; return '막는 이유';  // 막음
- *                                 return null;        // 괜찮음(뒤 규칙은 안 봄)
- *                                 // 아무것도 안 돌려주면 다음 규칙으로 넘어감 });
+ *                                 // 아무것도 안 돌려주면(undefined) 다음 규칙으로 넘어감 });
  *     invalidRule('이름', a=>..., true);   // 마지막 인자 true: 다른 규칙·기본 검사가 다 괜찮다고 한 뒤에 본다(나이·상황 자격 검사처럼)
+ *  ⚠ 막는 게 아니라 "이 행동은 괜찮다"고 못 박고 싶을 때(뒤 규칙을 안 보게 할 때)만 null 을 돌려주는데,
+ *    그러면 다른 규칙이 전부 꺼진다. 그래서 null 을 돌려주는 규칙은 적용할 행동을 4번째 인자로 꼭 밝힌다:
+ *     invalidRule('이름', a=>..., false, ['work'])        // 이 행동일 때만 규칙을 부른다. 다른 행동은 그냥 지나간다
+ *     invalidRule('이름', a=>..., false, a=>!!MIL[a])     // 함수로 적어도 된다
+ *    밝히지 않고 null 을 돌려주면 그 행동은 지금처럼 동작하지만, 목록 window.__invalidNull 에 이름이 남고 콘솔에 경고가 한 번 뜬다
+ *    (tools/rules_check.js 가 이 목록이 비어 있는지 본다).
  * 순서는 hookIn 과 같다(파일 위치 순서, 바깥쪽 규칙이 먼저). 목록: __invalidRules() */
-const __IR=window.__IR=[];
-function invalidRule(name,fn,late){
+const __IR=window.__IR=[];window.__invalidNull={};
+function invalidRule(name,fn,late,acts){
   const h=hookIn('invalid',name);__IR.push({name,late:!!late,pos:typeof __FILEPOS!=='undefined'?+__FILEPOS||0:0,seq:hookIn.n,file:typeof __FILENAME!=='undefined'?__FILENAME:''});
+  const mine=a=>!acts||(typeof acts==='function'?acts(a):acts.includes(a));
+  const leak=(a,m)=>{if(m===null&&!acts){const L=window.__invalidNull;if(!L[name]){L[name]=[];console.warn('[invalid 규칙] '+name+' 이(가) null 을 돌려줘 뒤 규칙을 모두 건너뜁니다. 적용할 행동을 4번째 인자로 밝혀 주세요.')}if(!L[name].includes(a))L[name].push(a)}};
   h.wrap=function(a){
-    if(!late){const m=fn.call(this,a);if(m!==undefined)return m;return h.apply(this,arguments)}
-    const r=h.apply(this,arguments);if(r)return r;const m=fn.call(this,a);return m===undefined?r:m};
+    if(!late){if(!mine(a))return h.apply(this,arguments);const m=fn.call(this,a);leak(a,m);if(m!==undefined)return m;return h.apply(this,arguments)}
+    const r=h.apply(this,arguments);if(r)return r;if(!mine(a))return r;const m=fn.call(this,a);return m===undefined?r:m};
 }
 window.__invalidRules=()=>__IR.slice().sort((a,b)=>a.pos-b.pos||a.seq-b.seq).reverse().map(x=>x.name+(x.late?' (마지막)':'')+'  ← '+(x.file||x.pos));
 
