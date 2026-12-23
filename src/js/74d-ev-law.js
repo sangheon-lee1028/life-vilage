@@ -9,7 +9,7 @@ EVS('변호사','무료 법률 상담의 날','volunteer||crowd+desk+docs|무료
 EVS('변호사','언론 인터뷰','court_corridor||press+mic+flash|언론 인터뷰');
 EVS('변호사','밤샘 서면 작성','law_firm|night|stack+lamp+clock|밤샘 서면');
 EVS('변호사','전관 변호사 영입','work_law||boss+docs+money|영입 제안');
-EVS('변호사','해외 로펌 연수','airport||suitcase+flag+docs|해외 연수');
+EVS('변호사','해외 로펌 연수','harbor_pier||suitcase+flag+docs|해외 연수');
 EVS('변호사','로스쿨 특강','lecture_courtyard||crowd+board+books|로스쿨 특강');
 EVS('변호사','대형 사건 승소','court_corridor||confetti+press+flash|승소');
 EVS('변호사','가족과의 저녁','familymeal||food+heart+lantern|가족 저녁');
@@ -52,7 +52,7 @@ EVS('판사','세간의 이목','court_corridor||press+flash+crowd|세간의 이
 EVS('판사','법원장의 선택','supreme_court||flag+boss+docs|법원장');
 /* 🚓 경찰관 */
 EVS('경찰관','스토킹 신고','police|dim|lamp+phone+docs|스토킹 신고');
-EVS('경찰관','불꽃축제 안전 근무','park|night|crowd+cone+star|불꽃축제||police');
+EVS('경찰관','불꽃축제 안전 근무','night_market|night|crowd+cone+star|불꽃축제||police');
 EVS('경찰관','후배 순경','patrol||team+chat|후배 순경');
 EVS('경찰관','분실물이 아니었다','police||crate+chatbub+tape|분실물');
 EVS('경찰관','경찰청장 취임','police_hq||flag+clap+boss|청장 취임||police');
@@ -65,7 +65,7 @@ EVS('경찰관','시민 표창','police_hq||clap+trophy+flag|시민 표창||poli
 EVS('경찰관','경찰 체력 검정','sport_run||cone+clock+team|체력 검정||police');
 EVS('경찰관','사이버 범죄 수사','police_hq|night|server+screen+alarm|사이버 수사||police');
 EVS('경찰관','경찰대 특강','lecture_courtyard||crowd+board+flag|경찰대 특강||police');
-EVS('경찰관','인터폴 파견','airport||flag+suitcase+boss|인터폴||police');
+EVS('경찰관','인터폴 파견','harbor_pier||flag+suitcase+boss|인터폴||police');
 EVS('경찰관','야간 근무 동료들','police||food+team+lantern|야간 동료');
 EVS('경찰관','경찰서장 연말 인사','police_hq||boss+clap+flag|연말 인사||police');
 EVS('경찰관','첫 야간 순찰','patrol|night|moon+lamp|첫 순찰');
@@ -84,7 +84,7 @@ EVS('소방관','어린이 소방 안전교육','school_hall||crowd+balloon+boar
 EVS('소방관','화재 원인 감식','fire_scene||tape+board+smoke|화재 감식');
 EVS('소방관','산악 구조','everest_base||snow+team+crate|산악 구조||fire');
 EVS('소방관','소방 체력 훈련','fire_station||cone+clock+team|체력 훈련');
-EVS('소방관','해외 재난 구조대','airport||flag+suitcase+team|해외 구조대||fire');
+EVS('소방관','해외 재난 구조대','harbor_pier||flag+suitcase+team|해외 구조대||fire');
 EVS('소방관','길 터주기 캠페인','road||cone+crowd+alarm|길 터주기||fire');
 EVS('소방관','출동 후의 식사','fire_station|night|food+team+lantern|출동 후 식사');
 EVS('소방관','인명구조 포상','fire_station||clap+trophy+flag|포상');

@@ -1,20 +1,20 @@
 /* 🎬 이벤트 전용 장면 5: 치과의사 · 한의사 · 수의사 · 정신과 의사 · 약사 · 외교관 · 기자 · 개발자 */
 /* 🦷 치과의사 */
-EVS('치과의사','겁먹은 아이','dental_clinic||heart+balloon+lamp|겁먹은 아이');
-EVS('치과의사','입을 벌리지 않는다','dental_clinic||chatbub+plant+lamp|입을 벌려요');
+EVS('치과의사','겁먹은 아이','toy_dental||heart+balloon+lamp|겁먹은 아이');
+EVS('치과의사','입을 벌리지 않는다','toy_dental||chatbub+plant+lamp|입을 벌려요');
 EVS('치과의사','치과병원장','hospital||flag+clap+boss|병원장');
-EVS('치과의사','소아 환자의 첫 방문','dental_clinic||balloon+heart+chat|첫 방문');
+EVS('치과의사','소아 환자의 첫 방문','toy_dental||balloon+heart+chat|첫 방문');
 EVS('치과의사','고급 임플란트 상담','dental_clinic||docs+boss+money|임플란트 상담');
 EVS('치과의사','방송 건강 코너','tv_studio||camera+spot+board|건강 코너');
 EVS('치과의사','응급 외상 환자','er_ward|dim|alarm+bed+team|응급 외상');
 EVS('치과의사','치과 연수','planetarium_hall||crowd+screen+board|치과 연수');
-EVS('치과의사','치과 공포증','dental_clinic|dim|lamp+chatbub+alarm|공포증');
+EVS('치과의사','치과 공포증','toy_dental|dim|lamp+chatbub+alarm|공포증');
 EVS('치과의사','사랑니 발치','dental_clinic||lamp+bed+clock|발치');
-EVS('치과의사','틀니 어르신','dental_clinic||chat+heart+lamp|틀니 어르신');
+EVS('치과의사','틀니 어르신','toy_dental||chat+heart+lamp|틀니 어르신');
 EVS('치과의사','SNS 영상 제안','work_creator||camera+screen+phone|SNS 영상');
 EVS('치과의사','과잉 진료 유혹','gold_vault|dim|boss+money+docs+chatbub|과잉 진료 유혹');
 EVS('치과의사','파노라마에서 발견한 것','dental_clinic|dim|screen+lamp+chatbub|파노라마');
-EVS('치과의사','교정 치료의 마지막 날','dental_clinic||heart+confetti+balloon|교정 마지막 날');
+EVS('치과의사','교정 치료의 마지막 날','toy_dental||heart+confetti+balloon|교정 마지막 날');
 EVS('치과의사','🌏 해외 의료 봉사','volunteer||crowd+crate+suitcase|의료 봉사');
 EVS('치과의사','첫 임플란트','dental_clinic||spot+team+lamp|첫 임플란트');
 EVS('치과의사','개원 결심','coworking_loft||docs+boss+plant|개원 결심');
@@ -127,7 +127,7 @@ EVS('외교관','어선 억류 사건','ocean_deck|dim|ship+alarm+crowd|어선 �
 EVS('외교관','퇴임을 앞둔 선배','work_gov||boss+rays+lamp|퇴임 선배');
 EVS('외교관','🛂 첫 영사 업무','airport||desk+suitcase+chat|영사 업무');
 EVS('외교관','통상 협상 테이블','negotiation||flag+board+docs|통상 협상');
-EVS('외교관','재외국민 대피','airport|dim|crowd+suitcase+alarm|재외국민 대피');
+EVS('외교관','재외국민 대피','harbor_pier|dim|crowd+suitcase+alarm|재외국민 대피');
 EVS('외교관','정상회담 준비','negotiation||flag+press+carpet|정상회담 준비');
 /* 📰 기자 */
 EVS('기자','문 앞에서 거절','alley||chatbub+phone+lamp|취재 거절');
@@ -140,7 +140,7 @@ EVS('기자','팩트체크','archive_stacks||screen+board+stack|팩트체크');
 EVS('기자','유명 인사 인터뷰','press_conf||mic+camera+spot|인터뷰');
 EVS('기자','탐사 보도 시리즈','archive_stacks|night|board+stack+lamp|탐사 보도');
 EVS('기자','앵커 제안','radio_booth||mic+spot+boss|앵커 제안');
-EVS('기자','해외 특파원','airport||flag+suitcase+camera|특파원');
+EVS('기자','해외 특파원','harbor_pier||flag+suitcase+camera|특파원');
 EVS('기자','명예훼손 소송','court_corridor||gavelbox+docs+chatbub|소송 위협');
 EVS('기자','후배 기자 교육','work_news||team+board+desk|후배 교육');
 EVS('기자','공익 보도상','museum_gala||trophy+flash+clap|공익 보도상');
