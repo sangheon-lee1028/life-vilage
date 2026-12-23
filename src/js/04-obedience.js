@@ -10,9 +10,6 @@ function invalid(a){
   if((a==='bizgrow'||a==='bizclose')&&!(st==='biz'&&S.biz))return '운영하는 가게가 없는데…';
   if(a==='promote'){if(st!=='job')return '다니는 회사가 없는데…';if(S.promoCool>0)return '방금 도전했어. 조금 더 성과를 쌓자.'}
   if(a==='familyplan'){if(!S.married)return '결혼한 상태가 아니야. (결혼 후에 가족을 계획해요)';if(S.year-2000<19)return '아직 가족을 늘리기엔 일러… (19세부터)'}
-  if(a==='transfer'&&st!=='univ')return '대학생이 아닌데…';
-  if(a==='transfer'&&S.tier==='서울대')return '이미 가장 높은 대학에 다니고 있어.';
-  if(a==='transfer'&&(S.univT||0)<2)return '입학한 지 얼마 안 됐어. 조금 더 다니자.';
   if(st==='prison'&&!['study','exercise','rest','die','selfend','prlife'].includes(a))return '교도소(소년원)에서는 그건 못 해…';
   if(a==='prlife'&&st!=='prison')return '수감 중이 아니에요';
   if((a==='club'||a==='hunting'||a==='blind')&&S.year-2000<19)return '아직 성인이 아니야… (19세부터)';
