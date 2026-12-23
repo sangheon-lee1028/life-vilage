@@ -52,7 +52,6 @@ const DEX=[
  {id:'married',cat:'특별',ico:'💍',name:'결혼',rar:1,hint:'평생을 약속하기',desc:'평생을 함께할 사람과 결혼했다.',test:()=>!!S.married},
  {id:'parent',cat:'특별',ico:'👶',name:'부모가 되다',rar:1,hint:'새 생명을 맞이하기',desc:'아이를 품에 안았다.',test:()=>!!(S.kidsList&&S.kidsList.length)},
  {id:'pet',cat:'특별',ico:'🐶',name:'평생의 반려',rar:2,hint:'반려동물과 깊이 정 들기',desc:'반려동물과 서로에게 없어서는 안 될 사이가 되었다.',test:()=>!!(S.pet&&S.pet.bond>=80)},
- {id:'abroad',cat:'특별',ico:'🌏',name:'해외 유학·워홀',rar:2,hint:'대학생이 먼 곳으로 떠날 때',desc:'낯선 땅에서 새 세상을 배웠다.',test:()=>(S.hist||[]).some(h=>/교환학생|어학연수|워킹홀리데이/.test(h))},
  {id:'car',cat:'특별',ico:'🚗',name:'첫 차',rar:1,hint:'면허를 따고 차를 사면',desc:'내 이름으로 된 첫 차를 가졌다.',test:()=>!!S.car},
  {id:'mbti',cat:'특별',ico:'🧩',name:'MBTI 열풍의 주인공',rar:1,hint:'20살 무렵 유행하는 이야기',desc:'모두가 MBTI를 묻던 시절을 함께 지났다.',test:()=>!!(S.flags&&S.flags.mbtiFad)},
  {id:'bestfriend',cat:'특별',ico:'🤝',name:'평생 절친',rar:2,hint:'마음을 터놓는 친구가 생기면',desc:'평생 갈 절친이 생겼다.',test:()=>!!S.bff}

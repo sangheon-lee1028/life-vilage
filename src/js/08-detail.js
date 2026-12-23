@@ -87,7 +87,7 @@ function openPicker(a){
 }
 
 /* ---- 행동 버튼 영역: 묶음별로 보여 준다 ---- */
-/* 지금 상황에 맞을 때만 나오는 버튼: 연애 중=이별, 결혼=파혼·이혼, 직장=퇴사·이직, 성인=독립, 대학생=유학·편입 */
+/* 지금 상황에 맞을 때만 나오는 버튼: 연애 중=이별, 결혼=파혼·이혼, 직장=퇴사·이직, 성인=독립 */
 function ctxBtns(){
   const out=[],st=S.stage,live=!['army','prison'].includes(st);if(!live)return '';
   if(S.married&&S.year-2000>=19)out.push('<button data-g="plan" class="qc">👨‍👩‍👧 가족 계획</button>');

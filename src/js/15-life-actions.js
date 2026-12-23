@@ -1,43 +1,15 @@
-/* ===== 상황별 인생 행동: 퇴사 · 이직 · 독립 · 유학 · 편입 =====
+/* ===== 상황별 인생 행동: (퇴사·이직·독립·유학·편입은 마을 판에서 없앴다) =====
  * 버튼은 지금 상황에 맞을 때만 나온다(renderQuick). 큰 결정은 ask 확인창을 거친다(issue).
  * 실행은 tick → lifeAction(). 장면은 75-scenes-life.js. */
-Object.assign(ACT,{
- transfer:{n:'편입',i:'🔁',fx:{}}
-});
-Object.assign(SAY_OK,{
- transfer:['더 좋은 학교로 가 볼 거야.','편입 준비… 해 보자.']
-});
-Object.assign(SAY_NO,{
- transfer:['지금 학교도 괜찮아.']
-});
-Object.assign(NARR,{
- transfer:n=>`${ga(n)} 더 나은 학교를 목표로 편입을 준비했다.`
-});
-/* 말 명령: '그만둬'가 자퇴로 먼저 잡히지 않게 맨 앞에 둔다 */
-KEY.unshift(
- ['transfer',/편입|대학\s*(을\s*)?옮|학교\s*(를\s*)?옮/]);
-
 /* ---------- 패널 ---------- */
 const HOMES={goshiwon:{n:'고시원',dep:10,rent:10},share:{n:'쉐어하우스',dep:30,rent:15},oneroom:{n:'원룸',dep:80,rent:25},parents:{n:'본가',dep:0,rent:0}};
 const GO=(act,label,desc,detail)=>({id:detail?act+'_'+detail:act,act:true,actId:act,detail:detail||null,label,desc,lock:()=>invalid(act)});
 
 /* ---------- 실행 ---------- */
-function lifeAction(a,L,n){
-  const id=S.lastDetailId;S.lastDetailId=null;
-  if(a==='transfer'){
-    const cur=lvOf(S.tier),p=Math.max(.1,Math.min(.8,.15+(S.grade-55)/100+S.spec/250+(hasT('diligent')?.08:0)));
-    V.act='cram';V.start=performance.now();V.until=V.start+SCENE_MS;
-    if(Math.random()<p){
-      const up=TIERS.filter(t=>t.lv<cur).sort((x,y)=>y.lv-x.lv),to=(up.find(t=>t.lv===cur-1)||up[0]);
-      S.tier=to.n;if(!(S.univLen>8))S.univLen=UNIV_LEN;if(cur===5){S.univLen=Math.max(S.univLen,(S.univT||0)+8)}
-      applyFx({happy:10,mental:4,spec:3,social:-3});S.transferT=3;S.hist.push(`${S.year} ${to.n}로 편입`);
-      L(`편입에 합격했다! ${to.n}의 새 학생증을 받았다. 🎓 (행복 +10, 멘탈 +4, 스펙 +3, 인맥 -3)`,'big');V.act='univgrad';
-    }else{applyFx({mental:-5,happy:-4});L(`편입 시험에서 아쉽게 떨어졌다. 시간이 아까웠지만 다음을 기약했다. (멘탈 -5, 행복 -4)`,'big')}
-  }
-}
+function lifeAction(a,L,n){}   // 지금은 이 파일에서 따로 하는 행동이 없다(퇴사·이직·독립·유학·편입은 마을 판에서 없앴다). 호출하는 쪽을 그대로 두려고 빈 함수로 남겼다
 /* tick 에서 호출: 독립 월세와 이별·퇴사 후 시간 경과 */
 function lifeUpkeep(){
-  ['brkT','quitT','abroadT','transferT'].forEach(k=>{if(S[k]>0)S[k]--});
+  ['brkT','quitT'].forEach(k=>{if(S[k]>0)S[k]--});
   const h=S.home;if(h&&h!=='parents'&&!S.married&&!['army','prison'].includes(S.stage)){
     const H=HOMES[h];if(H){applyFx({money:-H.rent,happy:1});if(h==='goshiwon')applyFx({mental:-1});if(h==='share')S.social=cl(S.social+1)}}
 }
@@ -50,8 +22,6 @@ ES('tuition',2,s=>civ(s)&&(s.quitT||0)>0&&s.money<150,s=>`통장 잔고를 보�
 ES('dorm',3,s=>civ(s)&&s.home&&s.home!=='parents'&&!s.married,s=>`혼자 사는 방에서 라면을 끓였다. 조용하지만 이 자유가 좋다. (행복 +2, 멘탈 +1)`,{happy:2,mental:1}),
 ES('tuition',2,s=>civ(s)&&s.home&&s.home!=='parents'&&!s.married&&s.money<80,s=>`월세날이 다가오는데 통장이 비어 간다. 어른의 무게가 어깨에 얹혔다. (멘탈 -3)`,{mental:-3}),
 ES('housework',2,s=>civ(s)&&s.home==='share'&&!s.married,s=>`쉐어하우스 룸메이트들과 청소 당번을 두고 티격태격했지만 밤엔 같이 야식을 먹었다. (인맥 +3, 행복 +2)`,{social:3,happy:2}),
-ES('airport',2,s=>civ(s)&&(s.abroadT||0)>0,s=>`해외에서 만난 친구가 안부 메시지를 보내왔다. 그 도시가 문득 그리워졌다. (인맥 +3, 행복 +2)`,{social:3,happy:2}),
-ES('campus',2,s=>uni(s)&&(s.transferT||0)>0,s=>`새 학교 캠퍼스가 낯설어 강의실을 찾다 길을 헤맸다. 그래도 설렌다. (멘탈 -1, 행복 +2)`,{mental:-1,happy:2}),
 ES('firstday',2,s=>isJob(s)&&s.hist&&s.hist.some(h=>h.includes('이직 성공'))&&(s.stageT||0)<=2,s=>`새 회사에서 첫 출근. 이름표를 새로 달고 다시 막내가 됐지만 경력 덕에 금방 적응했다. (행복 +4, 스펙 +2)`,{happy:4,spec:2})
 );
 for(let i=EVENTS.length-1;i>=0;i--)if(EVENTS[i].w===0)EVENTS.splice(i,1);

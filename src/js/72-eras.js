@@ -7,7 +7,7 @@ const covid=()=>eraY()===2020;
 /* ---- 코로나19 (2020년 한 해): 여행·모임 금지, 비대면 수업 ---- */
 invalidRule('코로나-거리두기',function(a){
   if(S&&covid()&&!['army','prison'].includes(S.stage)){
-    if(['travel','concert','abroad'].includes(a))return '코로나19로 거리두기 중이라 갈 수 없어… (2020년)';
+    if(['travel','concert'].includes(a))return '코로나19로 거리두기 중이라 갈 수 없어… (2020년)';
     if(['club','hunting','gwating','blind'].includes(a))return '집합금지·거리두기 기간이야…';
   }
 });
