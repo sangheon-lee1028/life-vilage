@@ -85,9 +85,15 @@ DEX.push({id:'gang_line',cat:'어두운 길',ico:'☠️',name:'돌이킬 수 �
 tickStep('gang-leave-on-job',function(){
   try{
     if(!S||S.over||!S.gang||!S.job||S.job.title==='지역의 왕'||S.slAura==='gang')return;
+    if(/^gg_/.test(String(S.pending||'')))return;   // 조직 선택창이 떠 있으면 그걸 끝낸 뒤에 빠진다(안 그러면 고르는 순간 조직이 없어 오류). 다른 선택창은 상관없다
     const t=GANG_T[S.gang.tier]||'조직원';
     S.gang=null;
     S.hist.push(`${S.year} 🚪 ${t} 자리를 내려놓고 조직에서 발을 뺐다`);
     addLog(`🚪 새 일을 시작하면서 ${t} 자리를 내려놓고 조직에서 발을 뺐다. 예전 식구들의 연락이 한동안 이어졌지만, 이제 내 길은 따로 있다.`,'big');
   }catch(e){console.warn('gang-leave-on-job',e)}
+});
+
+/* 조직이 없는데 조직 선택창(gg_*)이 남아 있으면 치운다 — 조직에서 발을 뺀 달에 같은 달 사건이 이미 올라와 있던 경우(고르는 순간 S.gang 이 없어 오류) */
+tickStep('gang-orphan-pending',function(){
+  try{if(S&&!S.over&&!S.gang&&/^gg_/.test(String(S.pending||'')))S.pending=null}catch(e){console.warn('gang-orphan-pending',e)}
 });

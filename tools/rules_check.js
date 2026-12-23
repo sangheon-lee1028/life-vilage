@@ -36,7 +36,7 @@ window.__rulesCheck=async function(){
     const gangTest=(label,o,expect)=>seeded(()=>{
       set(Object.assign({stage:'job',gang:{tier:4,rep:60,heat:5,crew:'점검'},slAura:null,hist:[...S.hist]},o));age(26);
       S.pending=null;S.heldEv=null;
-      for(let i=0;i<3;i++){S.pending=null;S.heldEv=null;try{tick()}catch(e){fail.push(label+' 틱 오류: '+e.message);return}}
+      for(let i=0;i<15;i++){S.pending=null;S.heldEv=null;try{tick()}catch(e){fail.push(label+' 틱 오류: '+e.message);return}if(!expect&&!S.gang)break}   // 선택창이 뜬 달은 탈퇴를 미루니, 빠질 때까지 여러 달 돌린다
       t(label,()=>expect?(!!S.gang||(!!S.job&&S.slAura!=='gang')):!S.gang)});   // 유지돼야 하는 경우: 점검 도중 무작위로 새 직업이 생겼다면 탈퇴가 맞으니 통과로 본다
     gangTest('다른 직업을 얻으면 조직에서 빠져야 한다',{job:baseJob,slAura:null},false);
     gangTest('조직 길(slAura=gang)이면 직업 칸이 달라도 조직이 유지돼야 한다',{job:null,stage:'gap',slAura:'gang'},true);
