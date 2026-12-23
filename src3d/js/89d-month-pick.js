@@ -80,6 +80,8 @@
 #monthPick .row{max-width:min(720px,calc(100vw - 16px))}
 #monthPick .mc.work{border-color:rgba(122,224,138,.6)}
 #monthPick .auto{padding:4px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(14,14,26,.7);color:#fff;font-size:12px;cursor:pointer}
+@media (max-height:700px){#monthPick{bottom:84px;gap:5px}#monthPick .mc.sm{width:118px;padding:5px 6px}#monthPick .mc.sm .ic{font-size:18px}#monthPick .mc.sm b{font-size:13px;margin:0}#monthPick .mc.sm span{font-size:10px;line-height:1.25}}
+  #monthPick{max-height:calc(100vh - 150px);overflow-y:auto;padding:4px 6px}
 @media (max-width:560px){#monthPick{bottom:110px}#monthPick .mc{width:104px;padding:8px 6px}#monthPick .mc .ic{font-size:24px}}`;
   document.head.appendChild(st);
   let el=null;
