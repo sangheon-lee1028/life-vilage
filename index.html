@@ -475,6 +475,43 @@ body.chmode #auto{min-width:110px}
 #opening[data-cover="cover14"] .opcover{background-image:linear-gradient(180deg,#fffdf2 28%,#ffe9a0 50%,#d8a030 74%,#6a1018);filter:drop-shadow(0 4px 0 #1a0604) drop-shadow(0 0 26px rgba(255,190,70,.6))}
 #opening[data-cover="cover15"] .opcover{background-image:linear-gradient(180deg,#ffffff 28%,#ffe27a 48%,#ff8a1a 72%,#5a22b8);filter:drop-shadow(0 4px 0 #0e0420) drop-shadow(0 0 28px rgba(255,150,30,.6))}
 #opening[data-cover="cover16"] .opcover{background-image:linear-gradient(180deg,#fff8ea 28%,#f2d28a 48%,#c8485c 72%,#5a0e22);filter:drop-shadow(0 4px 0 #1a0408) drop-shadow(0 0 26px rgba(190,40,70,.6))}
+
+/* 🪪 자기소개 = RPG 상태창 틀 + 크림색·노란색 (위 규칙을 덮어쓴다) */
+#isheet .isname{display:none}
+#isheet .ispanel.stw{right:max(2.5vw,16px);top:50%;bottom:auto;transform:translateY(-50%);width:min(440px,44vw);height:min(93vh,780px);margin:0;padding:clamp(14px,3vh,30px) clamp(18px,2.2vw,30px) clamp(12px,2.2vh,22px);border-radius:14px;gap:0;overflow:hidden;color:#5a3516;font-family:'Noto Serif KR','Batang','Nanum Myeongjo',serif;
+  background:linear-gradient(165deg,#fffbf3,#ffeed8);
+  border:2px solid #f0b54a;box-shadow:0 0 0 3px #fff6e2,0 0 0 5px rgba(240,181,74,.85),0 18px 50px rgba(50,25,10,.45),inset 0 0 36px rgba(255,214,120,.35)}
+#isheet .ispanel.stw>*{margin-left:0}
+.stw .stc{position:absolute;width:clamp(46px,8vh,70px);height:clamp(46px,8vh,70px);color:#e0a22a;opacity:.95;pointer-events:none}
+.stw .stc.tl{left:3px;top:3px}.stw .stc.tr{right:3px;top:3px;transform:scaleX(-1)}.stw .stc.bl{left:3px;bottom:3px;transform:scaleY(-1)}.stw .stc.br{right:3px;bottom:3px;transform:scale(-1,-1)}
+.stw .sttop{position:absolute;left:50%;top:0;transform:translateX(-50%);width:clamp(90px,16vh,130px);height:clamp(22px,4vh,34px);color:#e0a22a;pointer-events:none}
+.stw .stt{text-align:center;font-size:clamp(20px,4vh,32px);font-weight:900;letter-spacing:.35em;text-indent:.35em;color:#5a3516;text-shadow:0 2px 0 rgba(255,214,120,.8);padding-top:clamp(2px,.8vh,8px)}
+.stw .stln{height:2px;margin:clamp(4px,1vh,10px) 0 clamp(6px,1.4vh,14px);background:linear-gradient(90deg,transparent,#e0a22a 25%,#e0a22a 75%,transparent)}
+.stw .stln.end{position:relative;margin:clamp(4px,1vh,10px) 0;background:linear-gradient(90deg,#e0a22a,rgba(224,162,42,.5))}
+.stw .stln.end::after{content:"";position:absolute;right:-2px;top:-4px;width:9px;height:9px;background:#f0b54a;transform:rotate(45deg)}
+.stw .strow{display:grid;grid-template-columns:1fr auto;gap:2px 14px;font-size:clamp(12.5px,2.15vh,18px);line-height:1.5}
+.stw .strow b{font-weight:800;color:#3d2208}.stw .strow .r{text-align:right}
+.stw .sttitle{font-size:clamp(12.5px,2.15vh,18px);line-height:1.5;margin-top:3px;padding:clamp(3px,.7vh,7px) 10px;border-radius:10px;background:linear-gradient(135deg,#ffe7a8,#ffd070);border:2px solid #e8a21e;box-shadow:0 2px 0 #c98a14}.stw .sttitle b{color:#3d2208}
+.stw .stbar{margin-top:clamp(3px,.8vh,8px)}
+.stw .stbar .l{font-size:clamp(13px,2.3vh,19px);font-weight:800;color:#3d2208;border-bottom:2px solid #e0a22a;display:inline-block;padding-right:6px}
+.stw .stbar .t{height:7px;margin-top:3px;background:#efdcc2;border-radius:4px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(80,40,10,.15)}
+.stw .stbar .t i{display:block;height:100%;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,#9be88e,#5cc86a)}
+.stw .stbar.mp .t i{background:linear-gradient(90deg,#d9b0ff,#b07aea)}
+.stw .stats{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2px,.6vh,6px) 18px;padding:0 4%;font-size:clamp(13px,2.3vh,19px)}
+.stw .stats div{display:flex;justify-content:space-between;align-items:center;gap:8px}.stw .stats em{font-style:normal;color:#8a6a48}.stw .stats b{color:#3d2208;font-variant-numeric:tabular-nums}
+.stw .stinfo{display:flex;flex-direction:column;gap:clamp(1px,.4vh,4px);padding:0 4%;font-size:clamp(12px,2vh,16.5px)}
+.stw .stinfo div{display:grid;grid-template-columns:4.2em 1fr;gap:6px}.stw .stinfo em{font-style:normal;color:#a07a50}.stw .stinfo span{color:#3d2208;font-weight:800}
+.stw .stradar{flex:1 1 0;min-height:60px;display:flex;align-items:center;justify-content:center}.stw .stradar .isradar{height:100%;max-height:300px;width:100%}
+.stw .stradar polygon[fill="none"]{stroke:rgba(120,80,40,.28)}.stw .stradar line{stroke:rgba(120,80,40,.2)}.stw .stradar text{fill:#7a5532;font-weight:700}
+.stw .stradar polygon[stroke="#f0c040"]{fill:rgba(255,170,40,.4);stroke:#e08a10}
+.stw .stpt{text-align:center;font-weight:800;margin-top:clamp(2px,.6vh,6px);font-size:clamp(12px,2vh,16.5px);color:#7a5532}
+.stw .isbtns{gap:10px;padding-top:clamp(5px,1.1vh,10px);margin-top:0;font-family:inherit}
+.stw .isbtns .opb{border-radius:14px;font-weight:800;font-family:inherit;padding:clamp(8px,1.6vh,13px) 8px;font-size:clamp(13px,1.9vh,16px);background:#fff;border:2px solid #e3c9a4;color:#7a5532;box-shadow:0 4px 0 #d8b88a;transition:transform .12s,filter .12s}
+.stw .isbtns .opb:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.stw .isbtns .opb.main{flex:1.5;background:linear-gradient(180deg,#7fdc6a,#43b84a);border-color:#2f9a3a;color:#fff;text-shadow:0 1px 0 rgba(0,70,10,.5);box-shadow:0 4px 0 #2a8a34,0 8px 16px rgba(30,110,30,.35)}
+.isname2{position:absolute;left:max(4vw,24px);bottom:6vh;padding:10px 26px 10px 20px;border-radius:18px;background:linear-gradient(135deg,#fff8ea,#ffe9c8);border:2px solid #f0b54a;color:#4a2f1a;box-shadow:0 8px 24px rgba(60,30,10,.35)}
+.isname2 b{display:block;font-size:clamp(20px,3.4vh,28px)}.isname2 span{font-size:clamp(11px,1.7vh,13.5px);color:#8a6a48;font-weight:600}
+@media (max-width:760px){#isheet .ispanel.stw{right:0;left:0;margin:0 auto;top:auto;bottom:8px;transform:none;width:calc(100% - 16px);height:78vh}}
 </style>
 <div id="app">
   <div id="stage3d"></div>
@@ -13417,18 +13454,26 @@ function introSheet(){
       const tr=(S.traits||[]).map(x=>(typeof TRAITS!=='undefined'&&TRAITS[x])?TRAITS[x].ico+' '+TRAITS[x].n:x).join('  ');
       const gr=S.look?S.look.grade:'B',gname=({A:'잘생긴·예쁜 편',B:'평범한 얼굴',C:'평범보다 조금 아쉬운 얼굴',S:'눈에 띄는 외모'})[gr]||'평범한 얼굴';
       const vals=IS_STATS.map(s=>Math.max(0,Math.min(100,Math.round(S[s[0]]||0))));
-      ov.innerHTML=`<div class="isname"><b>${S.full}</b><span>${S.male?'남자':'여자'} · ${S.year-2000}세 · ${S.region||''}</span></div>
-      <div class="ispanel"><div class="isq">이 아이를 키우시겠습니까?</div>
-        ${t?`<div class="istalent"><span>${t.ico}</span><div><small>재능</small><b>${t.field}: ${t.name}</b></div></div>`:''}
-        <div class="isinfo">
-          <div><em>🏠 집안</em><span>${f.label||f.n||"집안"}</span></div>
-          <div><em>🪞 외모</em><span>${gname}</span></div>
-          <div><em>🏃 운동</em><span>${S.sportLike?'운동을 좋아해요':'운동은 귀찮아요'}</span></div>
-          <div><em>🧠 성격</em><span>${tr}</span></div>
-          <div><em>🏘️ 지역</em><span>${S.region||''}</span></div></div>
-        <div class="isgraph"><div class="isbars">${IS_STATS.map((s,i)=>`<div class="isbar"><em>${s[1]}</em><div><i style="--c:${s[2]};width:0" data-w="${vals[i]}"></i></div><b>${vals[i]}</b></div>`).join('')}</div>${isRadar(vals)}</div>
+      const job=(S.job&&S.job.title)||'없음',V_=k=>vals[IS_STATS.findIndex(s=>s[0]===k)];
+      const orn='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 60V22C4 11 11 4 22 4H60"/><path d="M12 60V28C12 19 19 12 28 12H60" opacity=".55"/><path d="M22 22c8 0 12 4 12 10 0 5-4 8-8 7-4-1-4-6 0-6" /><circle cx="9" cy="9" r="3" fill="currentColor"/></svg>';
+      ov.innerHTML=`<div class="isname2"><b>${S.full}</b><span>${S.male?'남자':'여자'} · ${S.year-2000}세 · ${S.region||''}</span></div>
+      <div class="ispanel stw">
+        ${['tl','tr','bl','br'].map(c=>`<i class="stc ${c}">${orn}</i>`).join('')}
+        <svg class="sttop" viewBox="0 0 130 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 34C20 34 22 8 44 8c10 0 14 8 21 8s11-8 21-8c22 0 24 26 40 26" /><path d="M30 34c6-10 14-12 22-12 6 0 9 4 13 4s7-4 13-4c8 0 16 2 22 12" opacity=".6"/></svg>
+        <div class="stt">상태창</div><div class="stln"></div>
+        <div class="strow"><div>이름 : <b>${S.full}</b></div><div class="r">나이 : <b>${S.year-2000}</b></div>
+          <div>직업 : <b>${job}</b></div><div class="r">성별 : <b>${S.male?'남':'여'}</b></div></div>
+        ${t?`<div class="sttitle">재능 : <b>${t.ico} ${t.field}: ${t.name}</b></div>`:''}
+        <div class="stbar"><span class="l">체력 : ${vals[1]}</span><div class="t"><i data-w="${vals[1]}"></i></div></div>
+        <div class="stbar mp"><span class="l">멘탈 : ${vals[2]}</span><div class="t"><i data-w="${vals[2]}"></i></div></div>
+        <div class="stln end"></div>
+        <div class="stats"><div><em>학업 :</em><b>${vals[0]}</b></div><div><em>인맥 :</em><b>${vals[3]}</b></div><div><em>행복 :</em><b>${vals[4]}</b></div><div><em>지역 :</em><b>${S.region||'-'}</b></div></div>
+        <div class="stradar">${isRadar(vals)}</div>
+        <div class="stln end"></div>
+        <div class="stinfo"><div><em>집안 :</em><span>${f.label||f.n||"집안"}</span></div><div><em>외모 :</em><span>${gname}</span></div><div><em>운동 :</em><span>${S.sportLike?'운동을 좋아해요':'운동은 귀찮아요'}</span></div><div><em>성격 :</em><span>${tr}</span></div></div>
+        <div class="stpt">이 아이를 키우시겠습니까?</div>
         <div class="isbtns"><button class="opb main" id="isGo">🌱 이 아이로 시작</button><button class="opb" id="isRe">🔄 다른 아이 보기</button></div></div>`;
-      requestAnimationFrame(()=>requestAnimationFrame(()=>ov.querySelectorAll('.isbar i').forEach(e=>e.style.width=e.dataset.w+'%')));
+      requestAnimationFrame(()=>requestAnimationFrame(()=>ov.querySelectorAll('.isbar i,.stbar i').forEach(e=>e.style.width=e.dataset.w+'%')));
       ov.querySelector('#isGo').onclick=()=>{ov.remove();document.body.classList.remove('isheet');try{V.until=0;if(window.__resetView)window.__resetView()}catch(e){}resolve()};
       ov.querySelector('#isRe').onclick=()=>{newLife();play();draw()};
     };
@@ -19364,7 +19409,7 @@ function tBakeApply(o,d){const cx=o.cx||0,sp=o.spots||{};
   for(const a of d.a||[]){if(a.k==='s'){const g=tStool(a.h);g.position.set(a.x,a.y,a.z);o.root.add(g)}else tCush(o,a.x,a.y,a.z)}
   o.meshList=tMeshes(o);o.baked=1;o.tidied=1;o.tidyN=o.meshList.length}
 function tidyScene(o){
-  if(!o||!o.root||o.vx||!o.npcs&&!o.spots)return;
+  if(!o||!o.root||o.vx||o.noTidy||!o.npcs&&!o.spots)return;
   if(!window.__TIDY_LIVE){if(o.baked)return;const d=tBakeGet(o);if(d){tBakeApply(o,d);return}}   // 게임: 저장된 결과를 놓고 끝. 저장본이 없거나 장면이 달라졌으면 예전처럼 직접 계산한다
   if(!o.t0)o.t0={v:(o.npcs||[]).map(n=>[n.p.g.position.x,n.p.g.position.y,n.p.g.position.z,n.p.g.rotation.y,n.p.g.scale.x]),sit:o.spots&&o.spots.sit,stand:o.spots&&o.spots.stand};   // 저장용: 정리 전 모습const nm=tMeshes(o).length;if(o.tidied&&o.tidyN===nm)return;o.tidied=1;o.tidyN=nm;   // 소품이 나중에 더 붙으면(메시 수가 달라지면) 다시 정리한다
   if(o.key&&/^(ms_world_assembly|worldcup_trophy|theater_stage|bar_plaza|magic_theater|magic_cruise|nursing_office|som_harvest|design_finale|acro_firemarket)$/.test(o.key))o.stageUp=1;   // 사람이 무대·단상(1m 안팎) 속에 서 있던 장면: 넓고 평평한 높은 면 위로 올린다
@@ -19726,7 +19771,7 @@ function frame(now){
     const shaftO=mk(new THREE.BoxGeometry(.07,.34,.07),0x0a5a20,1.15);shaftO.position.y=.67;shaftO.renderOrder=999;
     g.add(coneO,shaftO,cone,shaft);scene.add(g);window.__meArrow=g}
   {const ar=window.__meArrow;
-   if(me&&me.g.visible&&!S.over&&!window.__titleOrbit){const gs=me.g.scale.y||1,dx=camera.position.x-me.g.position.x,dy=camera.position.y-me.g.position.y,dz=camera.position.z-me.g.position.z,dist=Math.sqrt(dx*dx+dy*dy+dz*dz),k=Math.max(.7,Math.min(3.2,dist/10));
+   if(me&&me.g.visible&&!S.over&&!window.__titleOrbit&&S.scene!=='intro_stage'){const gs=me.g.scale.y||1,dx=camera.position.x-me.g.position.x,dy=camera.position.y-me.g.position.y,dz=camera.position.z-me.g.position.z,dist=Math.sqrt(dx*dx+dy*dy+dz*dz),k=Math.max(.7,Math.min(3.2,dist/10));
      window.__meBB=window.__meBB||new THREE.Box3();const bb=window.__meBB.setFromObject(me.g);   // 누워 있거나 앉아 있어도 몸 위에 오도록 실제 높이를 잰다
      ar.visible=true;ar.scale.setScalar(k);ar.position.set((bb.min.x+bb.max.x)/2,bb.max.y+.25*k+Math.sin(T*4)*.1*k,(bb.min.z+bb.max.z)/2)}
    else ar.visible=false}
@@ -29406,17 +29451,40 @@ aug('boardcafe',(root,B,o,tick)=>{
 </script>
 <script type="text/plain" id="__w3d:307">
 (function(){
-/* ===== 🎬 자기소개 무대: 새 인생을 뽑을 때 왼쪽에 주인공의 모습을 보여 주는 작은 스튜디오 ===== */
+/* ===== 🎬 자기소개 무대: 새 인생을 뽑을 때 주인공이 서 있는 따뜻한 저녁 마을 언덕 ===== */
 (function(){
   const {root,cx}=newRoot(),B=Bx(root);
-  const floor=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.6,.3,40),new THREE.MeshStandardMaterial({color:0x3a3060,roughness:.8}));floor.position.set(0,-.15,0);floor.receiveShadow=true;root.add(floor);
-  const base=new THREE.Mesh(new THREE.CylinderGeometry(70,70,.2,40),new THREE.MeshBasicMaterial({color:0x120c24}));base.position.set(0,-.4,0);root.add(base);
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(3.2,.06,8,48),new THREE.MeshBasicMaterial({color:0xf0c040}));ring.rotation.x=Math.PI/2;ring.position.y=.02;root.add(ring);
-  canvasPlane(60,30,800,400,(c,w,h)=>{const g=c.createRadialGradient(w*.4,h*.55,20,w*.5,h*.5,w*.6);g.addColorStop(0,'#5a3f9a');g.addColorStop(.5,'#2a2050');g.addColorStop(1,'#0e0a1e');c.fillStyle=g;c.fillRect(0,0,w,h)},root,2,10,-9);
-  const sp=[];for(let i=0;i<40;i++)sp.push(glow(.08,.08,.08,[0xffe9a0,0xffffff,0x9ad8ff][i%3],rand(-9,12),rand(.5,9),rand(-6,-1),root));
-  for(const [c,x] of[[0xffe0b0,-2],[0xb0c8ff,5]]){const l=new THREE.PointLight(c,1.1,20);l.position.set(x,4,5);root.add(l)}
-  const sp2=new THREE.SpotLight(0xfff0d8,1.3,18,.6,.5);sp2.position.set(0,7,4);sp2.target.position.set(0,1,0);root.add(sp2);root.add(sp2.target);
-  regScene('intro_stage',{root,cx,spots:{stand:{x:0,y:0,z:0,yaw:.35},sit:{x:0,y:0,z:0,yaw:.35}},cam:{pos:[1.75,1.15,2.55],look:[1.1,.92,0]},env:{hemi:.9,sun:.5},bg:0x120c24,tick:T=>sp.forEach((m,i)=>{m.position.y+=Math.sin(T+i)*.002;m.visible=Math.sin(T*2+i*1.7)>-.5})});
+  const mat=(c,r)=>new THREE.MeshStandardMaterial({color:c,roughness:r==null?.9:r});
+  const add=(m,x,y,z)=>{m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;root.add(m);return m};
+  /* 하늘: 위는 푸른 저녁, 아래는 노을 */
+  canvasPlane(120,60,640,320,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#3d5a9e');g.addColorStop(.42,'#a58ac4');g.addColorStop(.7,'#ffa987');g.addColorStop(1,'#ffd9a3');c.fillStyle=g;c.fillRect(0,0,w,h);
+    c.fillStyle='rgba(255,246,220,.9)';c.beginPath();c.arc(w*.72,h*.62,h*.075,0,7);c.fill();
+    c.fillStyle='rgba(255,255,255,.22)';for(const [x,y,s] of [[.2,.3,1],[.45,.2,.8],[.8,.28,1.1],[.62,.42,.7]]){for(let i=0;i<4;i++){c.beginPath();c.ellipse(w*x+i*18*s,h*y+(i%2)*5,34*s,12*s,0,0,7);c.fill()}}
+  },root,2,16,-30);
+  /* 땅: 잔디 언덕 + 먼 언덕 */
+  add(new THREE.Mesh(new THREE.CylinderGeometry(70,70,.3,48),mat(0x5f9d58)),0,-.55,0);
+  for(const [x,z,sx,sy,c] of [[-16,-17,16,3.6,0x4e8a5a],[10,-21,20,4.6,0x447d56],[26,-15,13,3,0x56935a],[-34,-25,22,5.4,0x3d7253]])add(new THREE.Mesh(new THREE.SphereGeometry(1,24,12),mat(c)),x,-.4,z).scale.set(sx,sy,sx*.45);
+  /* 나무 */
+  const tree=(x,z,s,c)=>{const g=new THREE.Group();const t=new THREE.Mesh(new THREE.CylinderGeometry(.12,.17,1,8),mat(0x7a5638));t.position.y=.5;g.add(t);for(let i=0;i<3;i++){const k=new THREE.Mesh(new THREE.ConeGeometry(.95-i*.2,1.15,10),mat(c));k.position.y=1.25+i*.65;g.add(k)}g.scale.setScalar(s);g.position.set(x,-.4,z);g.traverse(m=>{m.castShadow=true});root.add(g)};
+  tree(-4.6,-4.2,1.3,0x3f8a4f);tree(-6.4,-2.2,1.05,0x4a9a58);tree(5.8,-4.8,1.5,0x3a804a);tree(7.6,-2.6,1.1,0x4a9a58);tree(-8.8,-6,1.7,0x347a47);tree(10.4,-6.5,1.6,0x347a47);
+  /* 무대 받침: 크림색 원판 + 금빛 띠 */
+  add(new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.65,.34,48),mat(0x8f6e48,.85)),0,-.17,0);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,.04,48),mat(0xa98a5e,.85)),0,.01,0);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.38,.05,10,64),new THREE.MeshBasicMaterial({color:0xffc94a}));ring.rotation.x=Math.PI/2;ring.position.y=.02;root.add(ring);
+  /* 아래에서 올라오는 빛줄기 */
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(1.7,2.1,6,36,1,true),new THREE.MeshBasicMaterial({color:0xfff0c8,transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false}));beam.position.y=3;root.add(beam);
+  /* 반딧불이 같은 빛 알갱이 */
+  const dot=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,248,210,1)');r.addColorStop(.35,'rgba(255,230,150,.55)');r.addColorStop(1,'rgba(255,230,150,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+  const sp=[];for(let i=0;i<34;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:dot,transparent:true,depthWrite:false,opacity:.9}));const sc=rand(.18,.5);s.scale.set(sc,sc,1);s.position.set(rand(-6,7),rand(.4,4.2),rand(-5,2.5));s.userData.b=s.position.y;s.userData.p=rand(0,6);root.add(s);sp.push(s)}
+  /* 조명: 따뜻한 앞빛 + 뒤쪽 푸른 테두리빛 */
+  const key=new THREE.SpotLight(0xfff0d8,.8,20,.7,.55);key.position.set(2.5,6,5);key.target.position.set(0,1,0);key.castShadow=true;root.add(key);root.add(key.target);
+  const rim=new THREE.PointLight(0x9ac4ff,1.1,16);rim.position.set(-3,3.2,-3);root.add(rim);
+  const warm=new THREE.PointLight(0xffb27a,.45,16);warm.position.set(4,2,3);root.add(warm);
+  regScene('intro_stage',{root,cx,noTidy:true,meshList:[],   /* 정리(끼임·앉기) 계산을 건너뛴다: 서 있는 무대라 걸상이 필요 없다 */
+    spots:{stand:{x:0,y:0,z:0,yaw:.28}},
+    /* 몸 전체가 보이게 멀리서, 주인공이 왼쪽 가운데에 오도록 오른쪽(카드 쪽)을 바라본다 */
+    cam:{pos:[1.4,1.05,3.7],look:[1.4,1.02,0]},env:{hemi:.75,sun:.4},bg:0xf2a97c,
+    tick:T=>{sp.forEach((m,i)=>{const u=m.userData;m.position.y=u.b+Math.sin(T*.8+u.p)*.25;m.position.x+=Math.sin(T*.5+u.p)*.003;m.material.opacity=.45+.45*Math.sin(T*1.6+u.p)});beam.material.opacity=.09+.03*Math.sin(T*1.3)}});
 })();
 
 })()
