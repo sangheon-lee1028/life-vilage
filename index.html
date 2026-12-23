@@ -17095,7 +17095,7 @@ function addNpc(o,x,z,yaw,opt){
   if(opt.job){spec.costume=opt.job;if(!opt.age)spec.age=Math.round(rand(24,34));spec.noProp=true;const of=opt.outfit;if(opt.tint&&of)spec.tint=of.jacket!=null?of.jacket:of.top}
   if(o.pretty)prettify(spec);
   const p=lazyPerson(spec,!!(opt.scale&&opt.scale<.7));
-  if(opt.fam)(o.fam=o.fam||[]).push({p,role:opt.fam,idx:opt.famIdx||0});   // 배우자·우리 아이 자리
+  if(opt.fam)(o.fam=o.fam||[]).push({p,role:opt.fam,idx:opt.famIdx||0,g:opt.famG});   // 배우자·우리 아이 자리
   if(opt.scale)p.g.scale.setScalar(opt.scale);scene.add(p.g);p.g.visible=false;
   if(opt.path){WALKERS2.push({p,o,path:opt.path,d:opt.d||rand(0,40),sp:opt.sp||1.6,lane:opt.lane||0,swim:!!opt.swim,y:opt.y,fr:opt.follow})}
   else{const pose=opt.pose||'idle',sit=['sit','study','game','cheers'].includes(pose),y=opt.y!==undefined?opt.y:(sit?.54-P_HIP*p.g.scale.x:0);
@@ -19349,9 +19349,10 @@ function applyFamily(t){
   for(const f of o.fam){
     if(f.role==='mate'){
       const ML=t.mate&&t.mate.look;if(!ML)continue;
+      if(f.g&&((f.g==='m')!==!t.male))continue;   // 남·여 한 쌍을 같이 둔 장면은 배우자 성별인 쪽만 바꾼다
       const key='m|'+t.mate.name+'|'+ML.skin+'|'+ML.hair+'|'+t.age;
       if(f.key!==key){f.key=key;const male=!t.male,sw=male?[0x4a6a98,0x2a2a32]:[0xf0a8c0,0x7a5a8a];
-        reskinPerson(f.p,{male,age:Math.min(26,Math.max(16,t.age+1)),skin:ML.skin,hair:ML.hair,look:ML,grade:ML.grade||'B',costume:undefined,outfit:{top:sw[0],bottom:male?0x3a3f52:0x6a5a7a,jacket:null,tie:null,skirt:!male,ribbon:male?null:0xcc4a6a,shoe:0xf0f0f0}})}
+        reskinPerson(f.p,{male,age:f.g?f.p.spec.age:Math.min(26,Math.max(16,t.age+1)),skin:ML.skin,hair:ML.hair,look:ML,grade:ML.grade||'B',costume:undefined,outfit:f.g?f.p.spec.outfit:{top:sw[0],bottom:male?0x3a3f52:0x6a5a7a,jacket:null,tie:null,skirt:!male,ribbon:male?null:0xcc4a6a,shoe:0xf0f0f0}})}
     }else if(f.role==='kid'||f.role==='baby'){
       if(S.act==='chuseok')continue;   // 명절의 아이들은 친척 아이일 수 있어 그대로 둔다
       const kids=(t.kidsInfo||[]).slice().sort((x,y)=>y.age-x.age),baby=f.role==='baby',ki=baby?kids[kids.length-1]:kids[f.idx];   // 첫 자리는 큰아이, 아기 자리는 막내
@@ -23349,7 +23350,7 @@ aug('sport_run',(root,B,o,tick)=>{   // 달리기: 결승 게이트 · 급수대
   for(const z of[-3.4,-1.4,.6])B(.12,3.2,1.5,[0xcfa070,0xa8c0d8,0xd8a8c0][Math.abs(Math.floor(z))%3],-7.4,1.6,z+.3);
   for(const [x,z,c] of[[-1.4,4.6,0x3f9a4a],[7,4,0x3f9a4a]]){B(.8,.7,.8,0xb06a3a,x,.35,z);B(1,1.3,1,c,x,1.3,z)}
   const l=new THREE.PointLight(0xfff0d0,.7,28);l.position.set(0,4.2,0);root.add(l);
-  addNpc(o,3.4,2.6,Math.PI,{pose:'sit',y:.35,age:24,male:false});addNpc(o,6,-3.1,0,{pose:'game',y:0,age:23});
+  addNpc(o,3.4,2.6,Math.PI,{pose:'sit',y:.35,age:24,male:false});addNpc(o,6.8,-3.0,Math.PI,{pose:'game',age:23});
 })();
 /* ---- 원룸: 침대 · 주방 일체 · 빨래 건조대 ---- */
 
@@ -28424,7 +28425,7 @@ stockRoom('stock_up',true);
     B(.1,3.6,.1,0x666,-7.7,1.8,-6.4,{ns:true});B(.1,3.6,.1,0x666,7.7,1.8,-6.4,{ns:true});B(.1,3.6,.1,0x666,-7.7,1.8,4.6,{ns:true});B(.1,3.6,.1,0x666,7.7,1.8,4.6,{ns:true});
     for(const [x,z] of[[-6.6,-5.6],[6.6,-5.6]]){meshIn(root,cylOf(.5,.4,.8,10),0x3a3a46,x,.7,z,false);for(let k=0;k<5;k++)meshIn(root,sphOf(.3),[0xff6a9a,0xffffff,0xb06aff][k%3],x+(k%2?.2:-.2),1.3+k*.05,z+(k%3-1)*.15,false)}
     const o=regScene('celeb_date',{root,cx,spots:{stand:{x:0,y:.33,z:-.3,yaw:Math.PI},sit:{x:0,y:.33,z:-.3,yaw:Math.PI}},cam:{pos:[4.4,2.8,5],look:[0,1.6,-2.6]},env:{hemi:.7,sun:.1},bg:0x080a14});
-    const pF=addNpc(o,0,-4.4,0,{pose:'cheers',y:.33,age:27,male:false,grade:'A',body:'fit',outfit:{top:0xe8a0b8,bottom:0xe8a0b8,jacket:null,tie:null,skirt:true,ribbon:0xffd23f,shoe:0xeee,cap:null}});const pM=addNpc(o,0,-4.4,0,{pose:'cheers',y:.33,age:28,male:true,grade:'A',body:'fit',outfit:{...SUIT}});
+    const pF=addNpc(o,0,-4.4,0,{fam:'mate',famG:'f',pose:'cheers',y:.33,age:27,male:false,grade:'A',body:'fit',outfit:{top:0xe8a0b8,bottom:0xe8a0b8,jacket:null,tie:null,skirt:true,ribbon:0xffd23f,shoe:0xeee,cap:null}});const pM=addNpc(o,0,-4.4,0,{fam:'mate',famG:'m',pose:'cheers',y:.33,age:28,male:true,grade:'A',body:'fit',outfit:{...SUIT}});
     const L=new THREE.PointLight(0xffb870,1.1,14);L.position.set(0,2.4,-2.2);root.add(L);const L2=new THREE.PointLight(0x6a8aff,.5,40);L2.position.set(0,10,-8);root.add(L2);
     o.tick=T=>{pF.g.visible=!!S.male;pM.g.visible=!S.male;cand.forEach((m,i)=>setC(m,Math.sin(T*9+i*2)>-.6?0xffd070:0xc89040));L.intensity=1+Math.sin(T*4)*.08;bulbs.forEach((m,i)=>setC(m,Math.sin(T*2+i)>-.7?(i%2?0xfff0b0:0xffd070):0x8a7a48));wins.forEach((w,i)=>{if(i%9===0)setC(w,Math.sin(T*1.3+i)>-.3?0xffe49a:0x40301a)})};
   })();
