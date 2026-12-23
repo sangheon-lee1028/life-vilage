@@ -29,7 +29,7 @@
   try{W3_MAP.groupstudy={scene:'study_cafe',pose:'study'}}catch(e){}
   invalidRule('같이공부-친구없음',function(a){
     if(a==='groupstudy')return (S&&['middle','high','univ'].includes(S.stage))?null:'같이 공부할 친구가 없어요.';
-  });
+  },false,['groupstudy']);
 
   /* ---- 직장 생활 방향(처음 취업할 때 한 번) ---- */
   /* 결혼했든 안 했든 늘 묻는다. 처지에 맞게 말만 바꾼다 */

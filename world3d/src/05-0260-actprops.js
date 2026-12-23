@@ -43,7 +43,7 @@ addP(['bizclose'],'shop',g=>{for(let i=0;i<7;i++)bk(g,.7,.5,.55,[0xb08a5a,0xcfb0
 const ACTG={};
 const DESK_Y={home_goshiwon:1.07,home_share:1.17,home_oneroom:1.17,home_jeonse:1.17,home_newly:1.17};
 function deskY(){if(S.scene==='home')return S.wealth==='rich'?1.27:S.wealth==='poor'?1.08:1.23;return DESK_Y[S.scene]||1.2}
-const SHOP_SC={bizsns:1.3,bizdelivery:1.35,bizclose:1.5};   /* 크게 놓으면 화면을 가리는 소품은 작게 */
+const SHOP_SC={bizsns:1.3,bizdelivery:1.35,bizclose:1.5,bizhire:1.55};   /* 크게 놓으면 화면을 가리는 소품은 작게 */
 function updateActProps(){
   const a=S.act,def=a&&ACTP[a],homeLike=S.scene==='home'||S.scene.startsWith('home_');
   for(const k in ACTG){ACTG[k].was=ACTG[k].g.visible;ACTG[k].g.visible=false}
