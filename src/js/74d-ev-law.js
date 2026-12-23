@@ -16,14 +16,14 @@ EVS('변호사','가족과의 저녁','familymeal||food+heart+lantern|가족 저
 EVS('변호사','첫 국선 변호','prison_visit|dim|lamp+docs|국선 변호');
 EVS('변호사','까다로운 의뢰인','law_firm|dim|boss+chatbub+alarm|까다로운 의뢰인');
 EVS('변호사','이길 수 없는 재판','court_corridor|dim|gavelbox+clock+crowd|불리한 재판');
-EVS('변호사','파트너 변호사의 선택','law_firm||boss+docs+flag|파트너');
+EVS('변호사','파트너 변호사의 선택','yacht_deck||boss+docs+flag|파트너');
 /* 🏛️ 검사 */
 EVS('검사','결정적 단서','police_hq||board+docs+lamp|결정적 단서');
 EVS('검사','증거가 너무 완벽','work_law|dim|stack+board+chatbub|완벽한 증거');
 EVS('검사','검찰총장 취임','supreme_court||flag+clap+carpet|검찰총장');
 EVS('검사','참고인 조사','police|dim|lamp+chat+docs|참고인 조사');
 EVS('검사','압수 수색 영장','work_law||docs+stack+gavelbox|영장 심사');
-EVS('검사','선도조건부','counsel_room||lamp+chat+heart|선도 조건');
+EVS('검사','선도조건부','lakeside_bench||lamp+chat+heart|선도 조건');
 EVS('검사','신임 검사 교육','lecture_courtyard||team+board+docs|신임 교육');
 EVS('검사','대형 경제 사건','work_fin||screen+stack+docs+money|경제 사건');
 EVS('검사','국회 법사위','work_gov||press+flag+boss|법사위');

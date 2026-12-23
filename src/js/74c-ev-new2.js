@@ -59,9 +59,9 @@ EVS('곡예사','서커스 단장','circus_tent||flag+spot+clap|서커스 단장
 EVS('곡예사','서커스 방송 출연','tv_studio||camera+spot+crowd|방송 출연');
 EVS('곡예사','야간 천막 연습','circus_tent|night|lamp+moon+dust|야간 연습');
 EVS('곡예사','파트너의 부상','circus_tent|dim|bed+lamp+heart|파트너 부상');
-EVS('곡예사','해외 투어 계약','coworking_loft||docs+boss+flag|투어 계약');
+EVS('곡예사','해외 투어 계약','yacht_deck||docs+boss+flag|투어 계약');
 EVS('곡예사','아이들을 위한 공연','circus_tent||balloon+crowd+confetti|아이들 공연');
-EVS('곡예사','영화 액션 자문','film_set||camera+crate+spot|액션 자문');
+EVS('곡예사','영화 액션 자문','drive_in_cinema||camera+crate+spot|액션 자문');
 EVS('곡예사','첫 공연 전날','circus_tent|night|clock+lantern|공연 전날');
 EVS('곡예사','광장 공연','park||crowd+lantern+sparkle|광장 공연');
 EVS('곡예사','정단원 오디션','circus_tent||boss+clock+spot|정단원 오디션');
@@ -69,7 +69,7 @@ EVS('곡예사','스타 곡예사','circus_tent||spot+flash+confetti|스타 곡�
 /* 🎤 가수 */
 EVS('가수','컨디션 난조','practice_room|dim|lamp+phone+chatbub|컨디션 난조');
 EVS('가수','사생 팬','alley|dim|moon+press+alarm|사생 팬');
-EVS('가수','마이크가 갑자기','concert_hall||alarm+spot+crowd|마이크 먹통');
+EVS('가수','마이크가 갑자기','festival_field||alarm+spot+crowd|마이크 먹통');
 EVS('가수','레전드의 무대','concert_hall||spot+boss+star|레전드');
 EVS('가수','라디오 라이브','work_record||mic+lamp+camera|라디오 라이브');
 EVS('가수','드라마 OST','work_record||screen+mic+docs|OST');
@@ -78,7 +78,7 @@ EVS('가수','작곡가 의뢰','work_record|night|desk+lamp+stack|작곡 의뢰
 EVS('가수','야외 페스티벌','cc_fest||crowd+flash+balloon|페스티벌');
 EVS('가수','첫 오디션 무대','music_show||spot+boss+clock|오디션 무대');
 EVS('가수','히트곡의 탄생','work_record||screen+star+confetti|히트곡');
-EVS('가수','단독 콘서트','concert_hall||neon+crowd+flash|단독 콘서트');
+EVS('가수','단독 콘서트','festival_field||neon+crowd+flash|단독 콘서트');
 EVS('가수','연말 시상식','red_carpet||trophy+confetti+flash|연말 시상식');
 /* 🎧 래퍼 */
 EVS('래퍼','디스전','cc_rap|dim|crowd+spot+chatbub|디스전');
@@ -86,23 +86,23 @@ EVS('래퍼','가사를 잊었다','cc_rap||alarm+spot+chatbub|가사 실종');
 EVS('래퍼','힙합 레전드','cc_rap||boss+spot+star|레전드');
 EVS('래퍼','가사 논란','work_rap|dim|phone+press+alarm|가사 논란');
 EVS('래퍼','페스티벌 헤드라이너','cc_fest||spot+crowd+flash|헤드라이너');
-EVS('래퍼','프로듀서와의 만남','work_rap||boss+screen+mic|프로듀서');
+EVS('래퍼','프로듀서와의 만남','yacht_deck||boss+screen+mic|프로듀서');
 EVS('래퍼','대학 특강','lecture_courtyard||crowd+board+mic|특강');
 EVS('래퍼','첫 랩 배틀','cc_rap||crowd+spot+clock|랩 배틀');
 EVS('래퍼','믹스테이프','work_rap|night|lamp+mic+stack|믹스테이프');
-EVS('래퍼','서바이벌 방송','tv_studio||camera+spot+crowd|서바이벌');
+EVS('래퍼','서바이벌 방송','tv_dressing||camera+spot+crowd|서바이벌');
 EVS('래퍼','내 레이블','work_corp||docs+boss+money+flag|레이블');
 /* 💫 아이돌 */
 EVS('아이돌','레전드 그룹','star_practice||boss+star+clap|레전드 그룹');
 EVS('아이돌','팬 사인회','mall||heart+crowd+camera|사인회');
-EVS('아이돌','예능 고정','tv_studio||camera+clap+confetti|예능 고정');
+EVS('아이돌','예능 고정','tv_dressing||camera+star+confetti|예능 고정');
 EVS('아이돌','화보와 광고','work_photo||camera+flash+spot|화보');
 EVS('아이돌','솔로 앨범','work_record||mic+lamp+star|솔로 앨범');
 EVS('아이돌','팬송 제작','work_record|night|heart+lamp+desk|팬송');
 EVS('아이돌','데뷔 조 평가','star_practice|dim|boss+clock+board|데뷔 조 평가');
 EVS('아이돌','음악방송 1위','music_show||trophy+confetti+flash|1위');
-EVS('아이돌','첫 단독 콘서트','concert_hall||neon+crowd+balloon|첫 콘서트');
-EVS('아이돌','월드 투어','concert_hall||flag+neon+flash+crowd|월드 투어');
+EVS('아이돌','첫 단독 콘서트','festival_field||neon+crowd+balloon|첫 콘서트');
+EVS('아이돌','월드 투어','festival_field||flag+neon+flash+crowd|월드 투어');
 /* ✈️ 전투기 조종사 */
 EVS('전투기 조종사','비행단장의 마지막 비행','jet_hangar||flag+boss+sunrise|마지막 비행');
 EVS('전투기 조종사','G포스 훈련','jet_cockpit|dim|alarm+tint:ff4a2a|G포스');
@@ -125,7 +125,7 @@ EVS('운동선수','레전드의 마지막 레이스','olympic_arena||crowd+spot
 EVS('운동선수','새벽 훈련','sport_gym|night|clock+moon+dust|새벽 훈련');
 EVS('운동선수','식단 관리의 계절','familymeal||food+board+plant|식단 관리');
 EVS('운동선수','가벼운 부상','hospital_garden||bed+chatbub+lamp|부상');
-EVS('운동선수','스폰서 계약','coworking_loft||docs+boss+money|스폰서');
+EVS('운동선수','스폰서 계약','yacht_deck||docs+boss+money|스폰서');
 EVS('운동선수','방송 인터뷰','radio_booth||mic+spot|인터뷰');
 EVS('운동선수','모교 특강','school_hall||crowd+board+balloon|모교 특강');
 EVS('운동선수','해외 전지훈련','airport||suitcase+flag+team|전지훈련');
@@ -144,7 +144,7 @@ EVS('피아니스트','새 피아노와의 만남','concert_hall||spot+sparkle+b
 EVS('피아니스트','음반 녹음','work_record||mic+lamp+screen|음반 녹음');
 EVS('피아니스트','클래식 방송','radio_booth||mic+spot|클래식 방송');
 EVS('피아니스트','어린 제자','practice_room||heart+lamp+chat|어린 제자');
-EVS('피아니스트','영화 음악 제안','film_set||camera+docs+boss|영화 음악');
+EVS('피아니스트','영화 음악 제안','drive_in_cinema||camera+docs+boss|영화 음악');
 EVS('피아니스트','심야 연습실','practice_room|night|moon+lamp+dust|심야 연습');
 EVS('피아니스트','마스터클래스','concert_hall||crowd+board+boss|마스터클래스');
 EVS('피아니스트','작곡 도전','practice_room||stack+lamp+desk|작곡');

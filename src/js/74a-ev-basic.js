@@ -39,7 +39,7 @@ EVS('교사','수학여행 인솔','trip_stage||crowd+suitcase+balloon|수학여
 EVS('교사','반 전체가 같은 질문','school_high||chatbub+crowd|질문 폭탄');
 EVS('교사','전체가 졸고 있다','school_high|dim|dust+clock|졸음 주의');
 EVS('교사','졸업식 날의 편지','graduation||balloon+confetti+heart|졸업식');
-EVS('교사','EBS 스타 강사','tv_studio||camera+spot|강사 섭외');
+EVS('교사','EBS 스타 강사','tv_dressing||camera+spot|강사 섭외');
 EVS('교사','교재 집필 제안','library||books+desk+docs|집필');
 EVS('교사','교육 혁신 공모전','school_stage||clap+trophy+flag|공모전');
 EVS('교사','첫 발표','school_stage||clap+spot|첫 발표');
@@ -59,7 +59,7 @@ EVS('크리에이터','대형 브랜드 협찬','rooftop_summit||docs+boss+money
 EVS('크리에이터','라이브 방송 사고','work_creator|dim|alarm+chatbub+camera|라이브 사고');
 EVS('크리에이터','굿즈 대박','mall||crate+money+balloon|굿즈');
 EVS('크리에이터','악플 폭풍','work_creator|dim|phone+chatbub+alarm|악플');
-EVS('크리에이터','해외 팬 미팅','concert_hall||flag+crowd+heart|해외 팬 미팅');
+EVS('크리에이터','해외 팬 미팅','festival_field||flag+crowd+heart|해외 팬 미팅');
 EVS('크리에이터','책 출간 제안','work_writer||books+desk+docs|책 출간');
 EVS('크리에이터','편집 마감 지옥','work_creator|night|clock+stack+screen|마감 D-1');
 EVS('크리에이터','AI 편집 툴','work_creator||server+screen|AI 편집');
