@@ -5,7 +5,7 @@ EVS('치과의사','입을 벌리지 않는다','toy_dental||chatbub+plant+lamp|
 EVS('치과의사','치과병원장','hospital||flag+clap+boss|병원장');
 EVS('치과의사','소아 환자의 첫 방문','toy_dental||balloon+heart+chat|첫 방문');
 EVS('치과의사','고급 임플란트 상담','dental_clinic||docs+boss+money|임플란트 상담');
-EVS('치과의사','방송 건강 코너','tv_studio||camera+spot+board|건강 코너');
+EVS('치과의사','방송 건강 코너','talk_show_set||camera+spot+board|건강 코너');
 EVS('치과의사','응급 외상 환자','er_ward|dim|alarm+bed+team|응급 외상');
 EVS('치과의사','치과 연수','planetarium_hall||crowd+screen+board|치과 연수');
 EVS('치과의사','치과 공포증','toy_dental|dim|lamp+chatbub+alarm|공포증');
@@ -98,7 +98,7 @@ EVS('약사','건강기능식품 유혹','greenhouse_hall|dim|boss+money+crate+c
 EVS('약사','조제 실수','pharmacy|dim|alarm+docs+clock|조제 실수');
 EVS('약사','아이들 약 먹이기','pharmacy||balloon+heart+chat|아이 약 먹이기');
 EVS('약사','유통기한 점검','hanok_yard||stack+clock+board|유통기한');
-EVS('약사','건강 프로그램 출연','tv_studio||camera+spot+board|건강 프로그램');
+EVS('약사','건강 프로그램 출연','talk_show_set||camera+spot+board|건강 프로그램');
 EVS('약사','영업사원의 제안','hanok_yard||boss+docs+money|영업사원');
 EVS('약사','병원 약제부의 밤','hospital_garden|night|lamp+clock+crate|약제부의 밤');
 EVS('약사','신약 임상 협업','work_lab||screen+docs+server|임상 협업');

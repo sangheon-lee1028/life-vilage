@@ -25,7 +25,7 @@ EVO('판사','법원장의 선택','lobby||flag+boss+docs|법원장');
 /* ✈️ 전투기 조종사 */
 EVO('전투기 조종사','비행단장의 마지막 비행','tarmac||flag+boss+sunrise|마지막 비행');
 EVO('전투기 조종사','가족의 면회','dining_car||heart+food+balloon|가족 면회');
-EVO('전투기 조종사','진급 심사','meeting_room||boss+board+clock|진급 심사');
+EVO('전투기 조종사','진급 심사','bunker_ops||boss+board+clock|진급 심사');
 EVO('전투기 조종사','재난 지원 비행','tarmac|dim|alarm+crate+smoke|재난 지원');
 EVO('전투기 조종사','신형 훈련기 시험','tarmac||spot+screen+boss|시험 비행');
 EVO('전투기 조종사','후배 교육','briefing_room||team+board+screen|후배 교육');
@@ -42,13 +42,13 @@ EVO('극지 연구원','가족의 영상 편지','cabin|night|screen+heart+lamp|
 EVO('극지 연구원','다큐멘터리 촬영','aurora_field||camera+flash+spot|다큐 촬영');
 /* 🌊 해양 탐사원 */
 EVO('해양 탐사원','해양 영상 콘텐츠','ocean_lab||camera+flash+screen|콘텐츠 계약');
-EVO('해양 탐사원','새 탐사 구역','meeting_room||board+docs+boss|탐사 제안');
+EVO('해양 탐사원','새 탐사 구역','bunker_ops||board+docs+boss|탐사 제안');
 EVO('해양 탐사원','출항 전야','harbor|dim|lantern+ship+moon|출항 전야');
 EVO('해양 탐사원','탐사팀장의 첫 원정','harbor||team+flag+ship|첫 원정');
 EVO('해양 탐사원','로봇 팔 고장','ocean_lab||alarm+smoke+server|로봇 팔');
 EVO('해양 탐사원','해저 광물 계약','lobby||docs+boss+money|광물 계약');
 /* 🎬 영화감독 */
-EVO('영화감독','캐스팅 고민','meeting_room||board+chat+docs|캐스팅');
+EVO('영화감독','캐스팅 고민','backlot_western||board+chat+docs|캐스팅');
 EVO('영화감독','엑스트라가','location_street||crowd+camera+chatbub|엑스트라');
 EVO('영화감독','촬영 첫날','location_street||camera+clap+balloon|촬영 첫날');
 EVO('영화감독','비 오는 날의 촬영','location_street|dim|rain+camera+spot|우천 촬영');
@@ -152,9 +152,9 @@ EVOC('fire_rookie','locker_room||team+board+cone|신입 소방관||fire');
 EVOC('fire_overtime','lounge|night|clock+lamp+food|연속 출동||fire');
 /* 🚓 경찰관 */
 EVO('경찰관','경찰 체력 검정','locker_room||cone+clock+team|체력 검정||police');
-EVO('경찰관','경찰서장 연말 인사','meeting_room||boss+clap+flag|연말 인사||police');
+EVO('경찰관','경찰서장 연말 인사','bunker_ops||boss+clap+flag|연말 인사||police');
 EVO('경찰관','시민 표창','lobby||clap+trophy+flag|시민 표창||police');
-EVO('경찰관','서장의 결단','meeting_room|dim|board+boss+clock|서장의 결단||police');
+EVO('경찰관','서장의 결단','bunker_ops|dim|board+boss+clock|서장의 결단||police');
 EVO('경찰관','치안감의 개혁','briefing_room||flag+board+boss|개혁||police');
 EVO('경찰관','강력계 첫 단서','interview_room|dim|board+tape+lamp|강력계||police');
 EVO('경찰관','야간 근무 동료들','last_train|night|food+team+lantern|야간 동료||police');
@@ -166,12 +166,12 @@ EVO('변호사','파트너 변호사의 선택','meeting_room||boss+docs+flag|�
 EVO('변호사','법무법인 대표','atrium_lift||flag+clap+boss|대표 취임');
 EVO('변호사','밤샘 서면 작성','last_train|night|stack+lamp+clock|밤샘 서면');
 EVO('변호사','증인 신문 준비','home_study|night|stack+lamp+board|증인 준비');
-EVO('변호사','까다로운 의뢰인','meeting_room|dim|boss+chatbub+alarm|까다로운 의뢰인');
+EVO('변호사','까다로운 의뢰인','bunker_ops|dim|boss+chatbub+alarm|까다로운 의뢰인');
 EVO('변호사','로스쿨 특강','seminar_hall||crowd+board+books|로스쿨 특강');
 EVOC('whistle_f','home_study|night|phone+alarm+lamp|압박 전화');
 EVO('검사','첫 사건 기록','archive_room||stack+lamp+desk|첫 기록');
 EVO('검사','기소냐 불기소냐','interview_room|dim|docs+clock+board|기소 여부');
-EVO('검사','거센 외압','meeting_room|dim|boss+phone+alarm|외압');
+EVO('검사','거센 외압','bunker_ops|dim|boss+phone+alarm|외압');
 EVO('검사','압수 수색 영장','archive_room||docs+stack+gavelbox|영장 심사');
 EVO('검사','증거가 너무 완벽','archive_room|dim|stack+board+chatbub|완벽한 증거');
 /* 🕵️ 정보요원 */
@@ -180,7 +180,7 @@ EVO('정보요원','암호 해독 마라톤','server_room|night|screen+clock+ser
 EVO('정보요원','퍼즐 같은 보고서','archive_room||board+stack+lamp|퍼즐 보고서');
 EVO('정보요원','신입 교육 담당','briefing_room||team+board+screen|신입 교육');
 EVO('정보요원','첫 임무 브리핑','briefing_room||board+boss+docs|브리핑');
-EVO('정보요원','내부 개혁 제안','meeting_room||board+boss+docs|개혁 제안');
+EVO('정보요원','내부 개혁 제안','bunker_ops||board+boss+docs|개혁 제안');
 /* 🌟 연예·방송 */
 EVO('배우','슬럼프','last_train|dim|lamp+stack+chatbub|슬럼프');
 EVO('배우','루머','conv_night|dim|press+phone+alarm|루머');
@@ -220,7 +220,7 @@ EVO('기자','팩트체크','press_room||screen+board+stack|팩트체크');
 EVO('기자','탐사 보도 시리즈','archive_room|night|board+stack+lamp|탐사 보도');
 EVO('기자','후배 기자 교육','press_room||team+board+desk|후배 교육');
 EVO('기자','특종의 기로','press_room|night|ticker+phone+clock|특종');
-EVO('기자','데스크의 선택','meeting_room||ticker+boss+stack|데스크');
+EVO('기자','데스크의 선택','bunker_ops||ticker+boss+stack|데스크');
 EVO('기자','독립 언론의 길','dining_car||flag+team+screen|독립 언론');
 EVO('기자','언론사 대표 취임','atrium_lift||flag+clap+carpet|대표 취임');
 EVO('기자','앵커 제안','tv_control||camera+boss+docs|앵커 제안');

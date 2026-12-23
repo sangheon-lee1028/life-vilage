@@ -9,7 +9,7 @@ EVS('정보요원','회고록 출판 제안','work_writer||books+desk+docs|회�
 EVS('정보요원','국제 공조 훈련','war_room||flag+screen+team|국제 공조');
 EVS('정보요원','새벽의 야식','pocha|night|food+lantern+moon|야식');
 EVS('정보요원','내부 개혁 제안','spy_hq||board+boss+docs|개혁 제안');
-EVS('정보요원','영화 자문 제안','film_set||camera+spot|영화 자문');
+EVS('정보요원','영화 자문 제안','backlot_western||camera+spot|영화 자문');
 EVS('정보요원','퍼즐 같은 보고서','spy_hq||board+stack+lamp|퍼즐 보고서');
 EVS('정보요원','접선 장소의 변경','subway|night|phone+chatbub|접선 변경');
 EVS('정보요원','신입 교육 담당','spy_hq||team+board+screen|신입 교육');
@@ -70,10 +70,10 @@ EVS('마술사','마술 클래스 개설','lecture_courtyard||team+board+sparkle
 EVS('마술사','마술 대회 출전','magic_stage||spot+clap+trophy|마술 대회');
 EVS('마술사','후배 마술사의 부탁','practice_room||team+lamp+sparkle|후배의 부탁');
 EVS('마술사','해외 초청 공연','festival_field||flag+spot+flash|해외 공연');
-EVS('마술사','토크쇼 게스트','tv_studio||camera+clap+star|토크쇼');
+EVS('마술사','토크쇼 게스트','talk_show_set||camera+clap+star|토크쇼');
 EVS('마술사','자선 공연','volunteer||crowd+balloon+heart|자선 공연');
 EVS('마술사','라이벌 마술사','magic_stage|dim|spot+crowd+chatbub|라이벌전');
-EVS('마술사','극장 상설 공연','concert_hall||spot+carpet+docs|상설 공연');
+EVS('마술사','극장 상설 공연','ruin_amphitheater||spot+carpet+docs|상설 공연');
 EVS('마술사','새 마술 개발','attic_studio|night|lamp+stack+sparkle|새 마술');
 EVS('마술사','거리에서의 첫 공연','night_market||crowd+sparkle+rays|첫 공연');
 EVS('마술사','바 공연 계약','magic_bar||docs+boss+lamp|바 계약');
@@ -88,7 +88,7 @@ EVS('미스코리아','한복 심사','miss_stage||spot+boss+lantern|한복 심�
 EVS('미스코리아','봉사활동 평가','volunteer||crowd+heart+balloon|봉사 평가');
 EVS('미스코리아','방송 출연 제안','tv_dressing||camera+boss+docs|방송 제안');
 EVS('미스코리아','뷰티 브랜드 모델','work_photo||camera+docs+money|브랜드 모델');
-EVS('미스코리아','영어 인터뷰','tv_studio||camera+chatbub+board|영어 인터뷰');
+EVS('미스코리아','영어 인터뷰','talk_show_set||camera+chatbub+board|영어 인터뷰');
 EVS('미스코리아','동기 참가자와의 우정','star_practice||chat+heart+team|동기');
 EVS('미스코리아','장학재단 후원','coworking_loft||docs+boss+plant|장학 후원');
 EVS('미스코리아','인터뷰 연습','star_practice||boss+clock+chatbub|인터뷰 연습');
@@ -103,10 +103,10 @@ EVS('미스코리아','방송인·모델로서의 도약','red_carpet||flash+car
 /* 🎬 영화감독 */
 EVS('영화감독','투자자의 압박','gold_vault|dim|boss+docs+money|투자자');
 EVS('영화감독','🎬 영화제 초청','drive_in_cinema||flash+flag|영화제 초청');
-EVS('영화감독','캐스팅 고민','film_set||board+chat+docs|캐스팅');
-EVS('영화감독','엑스트라가','film_set||crowd+camera+chatbub|엑스트라');
-EVS('영화감독','촬영 첫날','film_set||camera+clap+balloon|촬영 첫날');
-EVS('영화감독','비 오는 날의 촬영','film_set|dim|rain+camera+spot|우천 촬영');
+EVS('영화감독','캐스팅 고민','backlot_western||board+chat+docs|캐스팅');
+EVS('영화감독','엑스트라가','backlot_western||crowd+camera+chatbub|엑스트라');
+EVS('영화감독','촬영 첫날','backlot_western||camera+clap+balloon|촬영 첫날');
+EVS('영화감독','비 오는 날의 촬영','backlot_western|dim|rain+camera+spot|우천 촬영');
 EVS('영화감독','🏆 영화제 초청','museum_gala||trophy+flash+carpet|영화제 본선');
 EVS('영화감독','투자 유치','rooftop_summit||docs+boss+money|투자 유치');
 EVS('영화감독','편집실의 밤','work_record|night|screen+clock+lamp|편집실');
@@ -121,17 +121,17 @@ EVS('영화감독','영화제의 밤','drive_in_cinema|night|flash+trophy+lanter
 EVS('배우','슬럼프','attic_studio|dim|lamp+stack+chatbub|슬럼프');
 EVS('배우','루머','red_carpet|dim|press+phone+alarm|루머');
 EVS('배우','시상식 소감','museum_gala||trophy+spot+flash|시상식 소감');
-EVS('배우','대사를 잊어버렸다','film_set||camera+clock+chatbub|NG');
+EVS('배우','대사를 잊어버렸다','backlot_western||camera+clock+chatbub|NG');
 EVS('배우','첫 대본 리딩','work_set||team+docs+desk|대본 리딩');
-EVS('배우','감정신의 하루','film_set|dim|spot+camera|감정신');
+EVS('배우','감정신의 하루','backlot_western|dim|spot+camera|감정신');
 EVS('배우','드라마 주연 발탁','tv_dressing||boss+confetti+camera|주연 발탁');
 EVS('배우','연기 대상 후보','museum_gala||trophy+flash+carpet|대상 후보');
 EVS('배우','영화 주연 제안','coworking_loft||docs+boss+star|주연 제안');
 EVS('배우','광고 모델 계약','yacht_deck||camera+docs+money|광고 계약');
-EVS('배우','해외 작품 오디션','film_set||flag+boss+camera|해외 오디션');
+EVS('배우','해외 작품 오디션','backlot_western||flag+boss+camera|해외 오디션');
 EVS('배우','연극 무대','club_theater||spot+crowd+lantern|연극 무대');
 EVS('배우','국민 배우의 하루','drive_in_cinema||crowd+flash+star|국민 배우');
 EVS('배우','오디션 대기실','practice_room||chat+clock+lamp|대기실');
-EVS('배우','조연의 한 장면','film_set||camera+clap+spot|조연');
+EVS('배우','조연의 한 장면','backlot_western||camera+clap+spot|조연');
 EVS('배우','첫 주연','drive_in_cinema||spot+confetti+camera|첫 주연');
 EVS('배우','톱 배우의 선택','museum_gala|dim|spot+chatbub+star|톱 배우');

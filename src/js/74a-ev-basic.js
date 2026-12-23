@@ -36,21 +36,21 @@ EVS('간호사','수간호사의 첫 회의','work_corp||team+board+docs|첫 회
 /* 📚 교사 */
 EVS('교사','학부모 항의','school_high||boss+chatbub|학부모 상담');
 EVS('교사','수학여행 인솔','trip_stage||crowd+suitcase+balloon|수학여행');
-EVS('교사','반 전체가 같은 질문','school_high||chatbub+crowd|질문 폭탄');
-EVS('교사','전체가 졸고 있다','school_high|dim|dust+clock|졸음 주의');
+EVS('교사','반 전체가 같은 질문','field_trip_hill||chatbub+crowd|질문 폭탄');
+EVS('교사','전체가 졸고 있다','field_trip_hill|dim|dust+clock|졸음 주의');
 EVS('교사','졸업식 날의 편지','graduation||balloon+confetti+heart|졸업식');
 EVS('교사','EBS 스타 강사','tv_dressing||camera+spot|강사 섭외');
 EVS('교사','교재 집필 제안','library||books+desk+docs|집필');
 EVS('교사','교육 혁신 공모전','school_stage||clap+trophy+flag|공모전');
 EVS('교사','첫 발표','school_stage||clap+spot|첫 발표');
-EVS('교사','비 오는 날의 하교','school_high|dim|rain+lamp|비 오는 날');
+EVS('교사','비 오는 날의 하교','field_trip_hill|dim|rain+lamp|비 오는 날');
 EVS('교사','입시 컨설팅 창업','coworking_loft||docs+boss+money|창업 제안');
 EVS('교사','현장체험학습 대소동','work_zoo||crowd+balloon+suitcase|현장학습');
 EVS('교사','퇴임 교장 선생님','school_hall||boss+rays+plant|교장 선생님');
-EVS('교사','첫 공개수업','school_high||crowd+board+clock|공개수업');
-EVS('교사','우리 반 이야기','school_high||heart+team+rays|우리 반');
+EVS('교사','첫 공개수업','field_trip_hill||crowd+board+clock|공개수업');
+EVS('교사','우리 반 이야기','field_trip_hill||heart+team+rays|우리 반');
 EVS('교사','학교의 위기','school_hall|dim|alarm+crowd|학교의 위기');
-EVS('교사','스타 교사의 기회','tv_studio||flash+camera+star|스타 교사');
+EVS('교사','스타 교사의 기회','talk_show_set||flash+camera+star|스타 교사');
 /* 📹 크리에이터 */
 EVS('크리에이터','방송 사고','neon_stream_room||alarm+camera+chatbub|방송 사고');
 EVS('크리에이터','조회수 100만','neon_stream_room||screen+confetti+star|100만 뷰');
