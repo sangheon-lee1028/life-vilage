@@ -86,9 +86,10 @@ function applyFamily(t){
   for(const f of o.fam){
     if(f.role==='mate'){
       const ML=t.mate&&t.mate.look;if(!ML)continue;
+      if(f.g&&((f.g==='m')!==!t.male))continue;   // 남·여 한 쌍을 같이 둔 장면은 배우자 성별인 쪽만 바꾼다
       const key='m|'+t.mate.name+'|'+ML.skin+'|'+ML.hair+'|'+t.age;
       if(f.key!==key){f.key=key;const male=!t.male,sw=male?[0x4a6a98,0x2a2a32]:[0xf0a8c0,0x7a5a8a];
-        reskinPerson(f.p,{male,age:Math.min(26,Math.max(16,t.age+1)),skin:ML.skin,hair:ML.hair,look:ML,grade:ML.grade||'B',costume:undefined,outfit:{top:sw[0],bottom:male?0x3a3f52:0x6a5a7a,jacket:null,tie:null,skirt:!male,ribbon:male?null:0xcc4a6a,shoe:0xf0f0f0}})}
+        reskinPerson(f.p,{male,age:f.g?f.p.spec.age:Math.min(26,Math.max(16,t.age+1)),skin:ML.skin,hair:ML.hair,look:ML,grade:ML.grade||'B',costume:undefined,outfit:f.g?f.p.spec.outfit:{top:sw[0],bottom:male?0x3a3f52:0x6a5a7a,jacket:null,tie:null,skirt:!male,ribbon:male?null:0xcc4a6a,shoe:0xf0f0f0}})}
     }else if(f.role==='kid'||f.role==='baby'){
       if(S.act==='chuseok')continue;   // 명절의 아이들은 친척 아이일 수 있어 그대로 둔다
       const kids=(t.kidsInfo||[]).slice().sort((x,y)=>y.age-x.age),baby=f.role==='baby',ki=baby?kids[kids.length-1]:kids[f.idx];   // 첫 자리는 큰아이, 아기 자리는 막내

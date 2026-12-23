@@ -20,7 +20,7 @@
     B(.1,3.6,.1,0x666,-7.7,1.8,-6.4,{ns:true});B(.1,3.6,.1,0x666,7.7,1.8,-6.4,{ns:true});B(.1,3.6,.1,0x666,-7.7,1.8,4.6,{ns:true});B(.1,3.6,.1,0x666,7.7,1.8,4.6,{ns:true});
     for(const [x,z] of[[-6.6,-5.6],[6.6,-5.6]]){meshIn(root,cylOf(.5,.4,.8,10),0x3a3a46,x,.7,z,false);for(let k=0;k<5;k++)meshIn(root,sphOf(.3),[0xff6a9a,0xffffff,0xb06aff][k%3],x+(k%2?.2:-.2),1.3+k*.05,z+(k%3-1)*.15,false)}
     const o=regScene('celeb_date',{root,cx,spots:{stand:{x:0,y:.33,z:-.3,yaw:Math.PI},sit:{x:0,y:.33,z:-.3,yaw:Math.PI}},cam:{pos:[4.4,2.8,5],look:[0,1.6,-2.6]},env:{hemi:.7,sun:.1},bg:0x080a14});
-    const pF=addNpc(o,0,-4.4,0,{pose:'cheers',y:.33,age:27,male:false,grade:'A',body:'fit',outfit:{top:0xe8a0b8,bottom:0xe8a0b8,jacket:null,tie:null,skirt:true,ribbon:0xffd23f,shoe:0xeee,cap:null}});const pM=addNpc(o,0,-4.4,0,{pose:'cheers',y:.33,age:28,male:true,grade:'A',body:'fit',outfit:{...SUIT}});
+    const pF=addNpc(o,0,-4.4,0,{fam:'mate',famG:'f',pose:'cheers',y:.33,age:27,male:false,grade:'A',body:'fit',outfit:{top:0xe8a0b8,bottom:0xe8a0b8,jacket:null,tie:null,skirt:true,ribbon:0xffd23f,shoe:0xeee,cap:null}});const pM=addNpc(o,0,-4.4,0,{fam:'mate',famG:'m',pose:'cheers',y:.33,age:28,male:true,grade:'A',body:'fit',outfit:{...SUIT}});
     const L=new THREE.PointLight(0xffb870,1.1,14);L.position.set(0,2.4,-2.2);root.add(L);const L2=new THREE.PointLight(0x6a8aff,.5,40);L2.position.set(0,10,-8);root.add(L2);
     o.tick=T=>{pF.g.visible=!!S.male;pM.g.visible=!S.male;cand.forEach((m,i)=>setC(m,Math.sin(T*9+i*2)>-.6?0xffd070:0xc89040));L.intensity=1+Math.sin(T*4)*.08;bulbs.forEach((m,i)=>setC(m,Math.sin(T*2+i)>-.7?(i%2?0xfff0b0:0xffd070):0x8a7a48));wins.forEach((w,i)=>{if(i%9===0)setC(w,Math.sin(T*1.3+i)>-.3?0xffe49a:0x40301a)})};
   })();

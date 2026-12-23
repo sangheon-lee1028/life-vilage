@@ -12,11 +12,13 @@ window.__audit=async keys=>{
   const V=(x,y,z)=>new THREE.Vector3(x,y,z);
   for(const k of keys){
     const hp=(typeof slPoseOf==='function'&&slPoseOf(k))||'idle';await __go(k,hp);const o=W3D.scenes()[k];o.root.updateMatrixWorld(true);
-    const ms=[];o.root.traverse(m=>{if(m.isMesh&&m.visible&&!(m.parent&&m.parent.userData&&m.parent.userData.carried)&&!(m.material&&m.material.transparent&&m.material.opacity<.6))ms.push(m)});
+    /* 사건 변형 장면(ev…)은 소품만 따로 가지고 바탕 장면(base)의 가구·사람은 base 쪽에 있다: 둘을 함께 본다 */
+    const roots=[o.root];if(o.vx&&o.base&&o.base.root){o.base.root.updateMatrixWorld(true);roots.push(o.base.root)}
+    const ms=[];roots.forEach(rt=>rt.traverse(m=>{if(m.isMesh&&m.visible&&!(m.parent&&m.parent.userData&&m.parent.userData.carried)&&!(m.material&&m.material.transparent&&m.material.opacity<.6))ms.push(m)}));
     const cast=(x,y,z,d,far)=>{R.set(V(x,y,z),d);R.far=far;const h=R.intersectObjects(ms,false)[0];return h?h.distance:null};
     const bad=[],people=[];
     const me=W3D.props();
-    (o.npcs||[]).forEach((n,i)=>people.push({id:'n'+i,pose:n.pose,x:n.p.g.position.x,y:n.p.g.position.y,z:n.p.g.position.z,yaw:n.p.g.rotation.y,s:n.p.g.scale.x||1,vis:n.p.g.visible}));
+    ((o.vx&&o.base&&o.base.npcs?o.base.npcs.map(n=>({n,b:1})):[]).concat((o.npcs||[]).map(n=>({n}))).map(x=>x.n)).forEach((n,i)=>people.push({id:'n'+i,pose:n.pose,x:n.p.g.position.x,y:n.p.g.position.y,z:n.p.g.position.z,yaw:n.p.g.rotation.y,s:n.p.g.scale.x||1,vis:n.p.g.visible}));
     const sp=o.spots&&o.spots.stand;const heroes=[{id:'주인공',pose:hp,x:me.me[0],y:me.me[1],z:me.me[2],yaw:me.yaw,s:1}];
     const FLT=/^(ocean_|nasa_neutral|film_space|space_|sf_jump|moon_|polar_icebreaker)/.test(k);/* 물속·우주·달·흔들리는 배: 일부러 떠 있거나 물에 잠기는 장면 */
     for(const p of heroes.concat(people)){
