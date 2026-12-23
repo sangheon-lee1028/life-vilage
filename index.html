@@ -1167,7 +1167,6 @@ function invalid(a){
   if((a==='bizgrow'||a==='bizclose')&&!(st==='biz'&&S.biz))return '운영하는 가게가 없는데…';
   if(a==='promote'){if(st!=='job')return '다니는 회사가 없는데…';if(S.promoCool>0)return '방금 도전했어. 조금 더 성과를 쌓자.'}
   if(a==='familyplan'){if(!S.married)return '결혼한 상태가 아니야. (결혼 후에 가족을 계획해요)';if(S.year-2000<19)return '아직 가족을 늘리기엔 일러… (19세부터)'}
-  if(a==='breakup'||a==='divorce')return '그런 선택지는 없어. 한 번 맺은 인연은 끝까지 가는 거야.';   // 이별·이혼·사별 선택지는 없다
   if(a==='transfer'&&st!=='univ')return '대학생이 아닌데…';
   if(a==='transfer'&&S.tier==='서울대')return '이미 가장 높은 대학에 다니고 있어.';
   if(a==='transfer'&&(S.univT||0)<2)return '입학한 지 얼마 안 됐어. 조금 더 다니자.';
@@ -1246,9 +1245,7 @@ async function issue(r,text,detail){
 (다음 달에 실행되며, 끝난 뒤에도 직전으로 되돌릴 수 있어요)`)))return;
   if(r.action==='murder'&&!(await ask(`정말 ${S.name}이(가) 돌이킬 수 없는 중범죄를 저지르게 할까요?
 (체포·재판·수감으로 인생이 크게 무너집니다. 직전 달로 되돌릴 수는 있어요)`)))return;
-  const CONFIRM={breakup:`정말 ${S.name}이(가) 연인과 헤어지게 할까요?
-(행복과 멘탈이 크게 흔들려요. 직전 달로 되돌릴 수는 있어요)`,divorce:`정말 ${S.name}이(가) 결혼 생활을 정리하게 할까요?
-(큰 상처와 비용이 따르고 아이가 있으면 유대에도 영향이 있어요. 직전 달로 되돌릴 수는 있어요)`,quit:`정말 ${S.name}이(가) 회사를 그만두게 할까요?
+  const CONFIRM={quit:`정말 ${S.name}이(가) 회사를 그만두게 할까요?
 (월급이 끊겨요. 직전 달로 되돌릴 수는 있어요)`};
   CONFIRM.dvhome=`정말 ${S.name}이(가) 가족에게 폭력을 휘두르게 할까요?
 (가정폭력은 범죄이고 피해자에게 오래 남는 상처를 줘요. 체포·접근금지·이혼·전과로 이어질 수 있어요. 직전 달로 되돌릴 수는 있어요.)
@@ -1810,14 +1807,8 @@ E(2,trn,s=>`손님의 따뜻한 칭찬 한마디에 보람을 느꼈다. (행복
 E(2,trn,s=>`사장님과 가게 운영 이야기를 나누며 꿈이 구체적으로 그려졌다. (스펙 +3, 멘탈 +3)`,{spec:3,mental:3})
 );
 const EP=(...a)=>Object.assign(E(...a),{pr:true}), EPS=(sc,...a)=>Object.assign(E(...a),{pr:true,sc});
-const loverOK=s=>s.partner&&!s.married&&(s.cheatSeen||0)<2&&!(s.cheatPending>0)&&ag(s)>=16&&civ(s);
 const lv=s=>s.male?'여자친구':'남자친구';
 EVENTS.push(
-/* --- 연인의 바람 --- */
-ES('cheat',3,s=>false,s=>`${lv(s)}의 휴대폰에서 수상한 메시지를 봤다. 요즘 연락이 뜸했던 이유가…? (멘탈 -5)`,{mental:-5},s=>{s.cheatTrue=Math.random()<.65;s.cheatSeen=(s.cheatSeen||0)+1;s.pending='cheat'}),
-ES('cheat',2,s=>false,s=>`다른 사람과 나란히 걷는 ${lv(s)}를 우연히 목격했다. 심장이 쿵 내려앉았다. (멘탈 -6)`,{mental:-6},s=>{s.cheatTrue=Math.random()<.65;s.cheatSeen=(s.cheatSeen||0)+1;s.pending='cheat'}),
-E(5,s=>false,s=>`모른 척했지만 결국 진실이 드러났다. ${lv(s)}는 다른 사람을 만나고 있었다… 이별했다. (행복 -10, 멘탈 -8)`,{happy:-10,mental:-8},s=>{s.partner=false;s.cheatPending=0;s.hist.push(`${s.year} 연인의 바람으로 이별`)}),
-E(2,s=>s.cheated>0&&s.partner&&!s.married,s=>`용서했지만 가끔 불안이 밀려온다. 연락이 늦으면 마음이 조마조마하다. (멘탈 -3)`,{mental:-3}),
 /* --- 일탈 루트의 위험 --- */
 E(2,s=>s.delinqRoute&&civ(s)&&(s.delinq||0)>=30,s=>`경찰차가 지나가는 걸 보고 가슴이 철렁했다. (멘탈 -2)`,{mental:-2}),
 /* --- 감옥(소년원) 생활 --- */
@@ -2264,7 +2255,7 @@ for(let i=EVENTS.length-1;i>=0;i--)if(EVENTS[i].w===0)EVENTS.splice(i,1);
 __FILEPOS=17;__FILENAME="13-events-love-family.js";
 /* ===== 구간별 추가 이벤트: 연애 · 결혼 · 육아 (장면은 72-scenes-love-family.js) ===== */
 /* 아이는 '낳기' 명령이 아니라 가족으로 찾아온다(kidsList). 결혼은 18세(2018년) 이후. 표현은 일상·감정 위주. */
-const dating=s=>s.partner&&!s.married&&civ(s)&&ag(s)>=14&&(s.cheatSeen||0)<2;
+const dating=s=>s.partner&&!s.married&&civ(s)&&ag(s)>=14;
 const wed=s=>s.married&&civ(s);
 const kidAny=s=>(s.kidsList||[]).length>0&&civ(s);
 const kn=(s,a,b)=>{const k=kidIn(s,a,b);return k?k.name:'아이'};
@@ -2285,6 +2276,10 @@ ES('housework',3,wed,s=>`둘이 나란히 저녁을 만들고 설거지를 나�
 ES('budget',2,s=>wed(s)&&s.money<=120,s=>`부부가 머리를 맞대고 가계부를 썼다. 빠듯하지만 같이 하니 덜 무섭다. (멘탈 -1, 인맥 +1, 스펙 +1)`,{mental:-1,spec:1}),
 ES('anniversary',2,wed,s=>`결혼기념일. 작은 케이크와 편지를 주고받았다. (행복 +8, -10만원)`,{happy:8,money:-10}),
 ES('couplefight',2,s=>wed(s)&&s.mental<=70,s=>`집안일 분담 문제로 크게 다퉜다. 서로 말없이 등을 돌렸다. (멘탈 -4, 행복 -4)`,{mental:-4,happy:-4}),
+ES('makeup',3,s=>wed(s)&&s.mental<=85,s=>`등을 돌리고 누웠다가, 먼저 "미안해" 하고 말을 꺼냈다. 배우자도 한참 뒤에 "나도"라고 답했다. (행복 +5, 멘탈 +4)`,{happy:5,mental:4}),
+ES('makeup',2.5,wed,s=>`다툰 다음 날 아침, 식탁 위에 말없이 놓인 따뜻한 국 한 그릇. 그것만으로 마음이 풀렸다. (행복 +5, 멘탈 +3)`,{happy:5,mental:3}),
+ES('makeup',2,s=>wed(s)&&s.kidsList&&s.kidsList.length>0,s=>`아이가 잠든 뒤 거실에서 마주 앉아 서로의 서운했던 점을 차분히 털어놓았다. 부모가 된다는 건 함께 배우는 일이다. (행복 +4, 멘탈 +4)`,{happy:4,mental:4}),
+ES('makeup',2,wed,s=>`사소한 일로 상한 마음을 두고 둘이 동네 밤길을 걸었다. 말없이 손을 잡자 서운함이 슬그머니 녹았다. (행복 +5, 멘탈 +3)`,{happy:5,mental:3}),
 ES('dateriver',2,wed,s=>`아이 없이 오랜만에 둘이서 산책을 나왔다. 처음 만났을 때 이야기를 꺼냈다. (행복 +6, 멘탈 +3)`,{happy:6,mental:3}),
 
 /* --- 육아 --- */
@@ -2321,25 +2316,19 @@ ES('petplay',2,s=>petOK(s)&&s.pet.type==='cat',s=>`${s.pet.name}${batch(s.pet.na
 );
 for(let i=EVENTS.length-1;i>=0;i--)if(EVENTS[i].w===0)EVENTS.splice(i,1);
 __FILEPOS=19;__FILENAME="15-life-actions.js";
-/* ===== 상황별 인생 행동: 이별 · 파혼/이혼 · 퇴사 · 이직 · 독립 · 유학 · 편입 =====
+/* ===== 상황별 인생 행동: 퇴사 · 이직 · 독립 · 유학 · 편입 =====
  * 버튼은 지금 상황에 맞을 때만 나온다(renderQuick). 큰 결정은 ask 확인창을 거친다(issue).
  * 실행은 tick → lifeAction(). 장면은 75-scenes-life.js. */
 Object.assign(ACT,{
- breakup:{n:'이별',i:'💔',fx:{}},divorce:{n:'파혼·이혼',i:'💔',fx:{}},
  transfer:{n:'편입',i:'🔁',fx:{}}
 });
 Object.assign(SAY_OK,{
- breakup:['…이제 정리해야겠지.','더는 못 버티겠어.'],divorce:['…각자의 길을 가는 게 맞는 것 같아.','오래 고민했어.'],
- 
  transfer:['더 좋은 학교로 가 볼 거야.','편입 준비… 해 보자.']
 });
 Object.assign(SAY_NO,{
- breakup:['헤어지는 건 싫어.','아직 좋아해.'],divorce:['그건 안 돼…'],
  transfer:['지금 학교도 괜찮아.']
 });
 Object.assign(NARR,{
- breakup:n=>`${ga(n)} 오래 고민한 끝에 이별을 말하기로 했다.`,divorce:n=>`${ga(n)} 힘든 결심을 안고 배우자와 마주 앉았다.`,
- 
  transfer:n=>`${ga(n)} 더 나은 학교를 목표로 편입을 준비했다.`
 });
 /* 말 명령: '그만둬'가 자퇴로 먼저 잡히지 않게 맨 앞에 둔다 */
@@ -3919,7 +3908,6 @@ EVENTS.push(
  ES('overtime',2.4,s=>livingS(s)&&s.stage==='job',s=>'프로젝트 마감 주간이라 연속 야근. 집에 와서 씻을 힘도 없이 쓰러졌다. (체력 -8, 멘탈 -10)',{health:-8,mental:-10}),
  ES('phone',1.6,s=>livingS(s)&&s.stage==='job'&&s.money>=0,s=>'회사 사정이 어렵다며 구조조정 소문이 돌았다. 점심시간 식당이 유난히 조용했다. (멘탈 -6, 행복 -4)',{mental:-6,happy:-4},s=>{if(Math.random()<.35)s.pending='hd_layoff'}),
  ES('phone',1.6,s=>livingS(s)&&ag(s)>=17&&s.stage!=='job'&&s.stage!=='army',s=>'알바비가 석 달째 들어오지 않았다. 사장님은 연락을 피했다. (-60만원, 멘탈 -5)',{money:-60,mental:-5}),
- ES('breakup',2.4,s=>false,s=>'연락이 뜸해지더니 어느 날 "우리 여기까지 하자"는 메시지가 왔다. 읽고 또 읽어도 믿기지 않았다. (행복 -12, 멘탈 -10)',{happy:-12,mental:-10},s=>{s.partner=false;s.brkT=4;s.hist.push(`${s.year} 연인에게 이별 통보를 받았다`)}),
  ES('couplefight',2,s=>livingS(s)&&s.partner&&ag(s)>=16,s=>'사소한 말다툼이 크게 번져 한참 서로 말을 하지 않았다. 마음이 자꾸 가시처럼 걸린다. (행복 -6, 멘탈 -4)',{happy:-6,mental:-4}),
  ES('sad',1.4,s=>livingS(s)&&s.pet,s=>'반려동물이 시름시름 앓더니 끝내 무지개다리를 건넜다. 빈 밥그릇이 한참 그대로였다. (멘탈 -12, 행복 -10)',{mental:-12,happy:-10},s=>{if(s.pet)s.hist.push(`${s.year} 반려동물을 떠나보냈다`);s.pet=null}),
  ES('barracks',2,s=>s.stage==='army',s=>'훈련 중 무릎을 다쳐 며칠 의무대에 누워 있었다. 동기들의 걱정이 고맙고 미안했다. (체력 -8, 멘탈 -3)',{health:-8,mental:-3}),
@@ -7388,7 +7376,7 @@ const W3_SETS=[
   ['home','study',['study','cram','dormnight','jobprep','excel','budget']],
   ['home','game',['game']],
   ['home','sleep',['rest','restday','period','lawnnap']],
-  ['home','sad',['sad','hermit','runaway','sneakers','cheat','breakup','divorce','affair']],
+  ['home','sad',['sad','hermit','runaway','sneakers','cheat','affair']],
   ['home','idle',['room','dorm','phone','drama','blackout','ramyeon','online','secondhand','housework','familytalk','babyroom','newlyhome','heartfelt','quarrel','couplefight','makeup','hobbyart','hobbycook','hobbymusic','hobbywrite','hobbyphoto','toyplay','kiddraw','kidcook','storybook','bedtime','babycry']],
   ['school','study',['school','exam','mockexam','nightstudy','lecture','labclass','profoffice','counsel','record','entrance','cafeteria','schoolbag','election','debate','bullied','skipclass','crush','handhold','csatday','csatdone','hsgrad','univgrad','campuscafe','teamproject','gradecheck','scholar','tuition','tutor','clubroom','techlab','seminary']],
   ['pcbang','game',['pcroom','pcjob']],
@@ -7531,7 +7519,7 @@ const W3_SETS=[
 if(typeof W3_EXTRA!=='undefined')W3_SETS.push(...W3_EXTRA);
 const W3_MAP=(()=>{const m={};for(const [scene,pose,names] of W3_SETS)for(const n of names)m[n]={scene,pose};return m})();
 const W3_SPORT={gym:['sport_gym','lift'],soccer:['sport_soccer','kick'],baseball:['sport_baseball','swing'],basketball:['sport_basketball','shoot'],swim:['sport_swim','swim'],run:['sport_run','run']};
-const W3_MOOD={murder:'dim',hit:'dim',police:'dim',court:'dim',prison:'dim',runaway:'night',duiroad:'night',gamble:'night',hermit:'dim',dvhome:'dim',cheat:'dim',affair:'dim',scamcall:'dim',bullied:'dim',sad:'dim',breakup:'dim',divorce:'dim',sneakers:'dim'};
+const W3_MOOD={murder:'dim',hit:'dim',police:'dim',court:'dim',prison:'dim',runaway:'night',duiroad:'night',gamble:'night',hermit:'dim',dvhome:'dim',cheat:'dim',affair:'dim',scamcall:'dim',bullied:'dim',sad:'dim',sneakers:'dim'};
 /* 직업·기업 형태에 따라 일터 3D 가 다르다: [장면, 자리에서의 포즈] */
 const JOB_PLACE={'의사':['clinic','sit'],'간호사':['hospital','idle'],'약사':['pharmacy','idle'],
   '교사':['school','idle'],'강사':['school','idle'],'체육교사':['sport_basketball','idle'],'트레이너':['sport_gym','idle'],
@@ -10706,17 +10694,7 @@ __FILEPOS=147;__FILENAME="74z-evresolve.js";
   window.evResolveMore=resolve;
 })();
 __FILEPOS=148;__FILENAME="75-scenes-life.js";
-/* ===== 상황별 인생 행동 장면: 이별 · 이혼 · 퇴사 · 이직 면접 · 독립 (15-life-actions.js 가 사용) ===== */
-SC.breakup=t=>{R(0,0,W,108,'#1c2234');for(let i=0;i<26;i++)R((i*41)%190,(i*17)%34,1,1,Math.sin(t*2+i)>0?'#9ab':'#567');R(0,70,W,38,'#2a2e40');R(0,70,W,3,'#3a3f52');
-  for(let i=0;i<4;i++){R(20+i*50,30,2,44,'#555');R(14+i*50,28,14,4,'#ffe9a0');cx.globalAlpha=.12;R(10+i*50,32,22,40,'#ffe9a0');cx.globalAlpha=1}
-  rain(t,48);R(30,78,40,4,'#6a4a2a');R(34,82,3,14,'#4a2c1a');R(64,82,3,14,'#4a2c1a');
-  char(52,96,{pose:'sad',t,mood:-1});const x=120+((t*8)%60);char(x,102,{pose:'walk',t:t*.8,dir:1,l:SPS()});R(x-2,84,16,2,'#5a6a8a');R(x+2,82,8,3,'#5a6a8a');
-  R(86,62,10,8,'#e24a4a');R(90,60,2,12,'#222');R(88,66,6,2,'#222');if(Math.sin(t*3)>0){R(84,50,2,6,'#8fd0f5');R(100,46,2,6,'#8fd0f5')}};
-SC.divorce=t=>{R(0,0,W,72,'#e8e0d8');R(0,72,W,36,'#a89070');R(14,12,44,34,'#8a6a3e');R(17,15,38,28,'#9fb0c8');R(120,14,50,32,'#d8d0c4');R(124,18,20,12,'#bbb');R(150,18,16,12,'#c9a070');
-  R(70,76,60,4,'#7a5a3a');R(76,80,3,14,'#4a2c1a');R(122,80,3,14,'#4a2c1a');R(96,70,6,6,'#e0b24a');R(97,71,4,4,'#8a6a1a');R(106,72,8,5,'#fff');R(108,73,4,1,'#888');
-  for(let i=0;i<3;i++){R(150+(i%2)*14,86-i*10,16,10,'#c9a070');R(150+(i%2)*14,86-i*10,16,2,'#a8804a')}
-  char(46,100,{pose:'sad',t,mood:-1});char(150,100,{pose:'stand',t:t+.5,dir:-1,l:SPS(),mood:-1});if((S.kidsList||[]).length)kid(98,100,t,0,'wave');
-  cx.globalAlpha=.12;R(0,0,W,108,'#2a3060');cx.globalAlpha=1;if(Math.sin(t*4)>.5)R(48,70,1,6,'#8fd0f5')};
+/* ===== 상황별 인생 행동 장면: 퇴사 · 이직 면접 · 독립 (15-life-actions.js 가 사용) ===== */
 SC.quitjob=t=>{SC.office(t);cx.globalAlpha=.18;R(0,0,W,108,'#ffd070');cx.globalAlpha=1;R(86,62,26,20,'#c9a070');R(86,62,26,3,'#a8804a');R(92,56,6,8,'#3f8f4a');R(96,52,6,8,'#5ab05a');R(102,60,8,6,'#fff');
   char(100,104,{pose:'walk',t:t*.7,mood:1,l:{...look(),shirt:'#e8ecf4',tie:true}});for(let i=0;i<3;i++)char(24+i*28,104,{pose:'cheer',t:t*1.2+i*.4,l:[BOSS,FR[0],FR[1]][i]});R(150,66,18,22,'#fffdf4');R(153,70,12,2,'#d33');R(153,75,10,1,'#888');confetti(t,8);if(Math.sin(t*3)>0)star(120,50)};
 SC.interview=t=>{R(0,0,W,70,'#e3e8ef');R(0,70,W,38,'#8a8fa0');R(20,12,60,34,'#8ec9ee');R(130,14,40,28,'#fff');R(134,18,32,2,'#3a6ac8');R(134,24,24,2,'#d33');R(134,30,28,2,'#3a6ac8');
@@ -10727,7 +10705,7 @@ SC.moveout=t=>{R(0,0,W,72,'#f4ecd8');R(0,72,W,36,'#c9b08a');R(14,10,50,38,'#8a6a
   for(let i=0;i<5;i++){const x=70+(i%3)*22,y=94-Math.floor(i/3)*16;R(x,y-12,20,12,'#c9a070');R(x,y-12,20,3,'#a8804a');R(x+8,y-8,6,2,'#fff')}R(150,84,22,12,'#c9a070');R(150,84,22,3,'#a8804a');
   R(14,66,34,24,'#6a8ab8');R(14,62,34,6,'#8aaad8');char(40,104,{pose:'cheer',t:t*1.4,mood:1});R(46,80,3,3,'#e0b24a');R(48,79,2,1,'#ffe066');if(Math.sin(t*5)>0)star(52,76,'#ffe066');
   char(136,104,{pose:'stand',t:t+.5,dir:-1,l:MOMS});char(158,104,{pose:'stand',dir:-1,t:t+.9,l:DADS});heart(144,62-((t*10)%12),'#ff9ab0')};
-Object.assign(SNAME,{breakup:'💔 이별',divorce:'💔 이별 후',quitjob:'🚪 퇴사',interview:'🧑‍💼 이직 면접',moveout:'🏠 독립'});
+Object.assign(SNAME,{quitjob:'🚪 퇴사',interview:'🧑‍💼 이직 면접',moveout:'🏠 독립'});
 __FILEPOS=149;__FILENAME="76-scenes-decisions.js";
 /* ===== 결정 버튼 장면: 휴학 · 폐업·확장 · 상담 · 봉사 · 면허·차·집 (16-decisions.js 가 사용) ===== */
 const doc={hair:'#2b2b2b',shirt:'#ffffff',pants:'#e8f0f8',skin:'#f3c9a0',long:false};
@@ -11103,7 +11081,6 @@ bonus:'사무실에서 성과급 안내 메일을 보고 놀라며 웃는 주인
 bookshop:'오래된 헌책방. 천장까지 쌓인 책, 따뜻한 전구 불빛, 책을 고르는 주인공. 아늑하고 고요한 분위기.',
 bootcamp:'훈련소 연병장. 줄 맞춰 선 훈련병들과 먼지 이는 흙바닥, 푸른 하늘. 긴장되고 고된 분위기.',
 bowling:'볼링장. 반짝이는 레인과 핀, 공을 던지는 주인공과 환호하는 친구들. 네온 불빛, 즐거운 분위기.',
-breakup:'비 내리는 저녁 가로등 아래 서로 등을 돌린 두 사람(또는 홀로 우산 쓴 주인공). 쓸쓸하고 먹먹한 이별의 분위기.',
 bubbles:'공원에서 비눗방울을 불며 웃는 아이와 주인공. 햇빛에 반짝이는 무지개빛 방울, 맑고 평화로운 분위기.',
 budget:'밤 책상 위에 펼쳐진 가계부, 계산기, 영수증 더미를 보며 고민하는 주인공. 스탠드 불빛, 현실적인 분위기.',
 bullied:'학교 복도 구석에서 고개를 숙이고 혼자 서 있는 주인공과 멀리서 수군거리는 학생들의 그림자. 폭력 없이 외롭고 무거운 분위기.',
@@ -11143,7 +11120,6 @@ debate:'토론 대회 무대. 양쪽 연단에 서서 발언하는 학생들과 
 daycare:'어린이집 입구. 작은 가방을 멘 아이의 손을 잡고 선 주인공, 알록달록한 문 장식(글자 없음). 아침 햇살, 아쉽고 따뜻한 분위기.',
 delivery:'밤거리에서 오토바이로 음식 배달을 하는 주인공, 가방과 헬멧, 번지는 네온 불빛. 바쁘고 고단한 분위기.',
 dischargecal:'군 막사 침상에 앉아 전역 날짜를 달력에 하나씩 지우는 병사, 손바닥만 한 달력과 연필. 설레고 지루한 기다림의 분위기.',
-divorce:'텅 빈 거실의 식탁 위 서류 한 장과 놓인 반지, 혼자 남은 주인공의 뒷모습. 먹먹하고 쓸쓸한 분위기.',
 dorm:'좁은 자취방. 접이식 상, 작은 침대와 옷걸이, 창가 스탠드 불빛, 컵라면. 혼자 사는 아늑하고 약간 쓸쓸한 분위기.',
 dormnight:'새벽 자취방 책상에서 노트북과 과제 자료에 둘러싸여 밤샘하는 주인공, 쌓인 커피잔. 피곤하지만 집중한 분위기.',
 drama:'어두운 방 침대 위 이불을 두르고 노트북으로 드라마를 보며 간식을 먹는 주인공. 화면 빛, 편안한 휴식 분위기.',
@@ -11411,7 +11387,7 @@ async function generateAsset(kind,id,prompt){
 const AGE_SCHOOL=/^(school|schoolbag|academy|cafeteria|nightstudy|entrance|fieldtrip|mockexam|cram|csatday|csatdone|hsgrad|record|counsel|exam|sprint|festival|election|handhold|crush|bullied|skipclass|hangul|sportstrain|techlab|playground|dropout|study)$/;
 const AGE_UNIV=/^(campus|campuscafe|campusdate|clubfair|clubroom|daedongje|dept|dorm|dormnight|gradecheck|gwating|labclass|lawnnap|lecture|leaveform|mt|orientation|profoffice|scholar|teamproject|tuition|tutor|univgrad|grad|airport|seminary|library)$/;
 const AGE_ARMY=/^(armyfair|armystudy|barracks|bootcamp|dischargecal|guardnight|mess|visit)$/;
-const AGE_JOB=/^(office|meeting|mentor|overtime|promotion|quitjob|teamdinner|excel|bonus|firstday|intern|interview|restday|leave|warehouse|delivery|sunsetwalk|subway|bizopen|bizclose|startup|marry|honeymoon|newlyhome|housework|jeonse|newcar|proposal|weddingguest|babycry|babyroom|bedtime|birthday|daycare|sportsday|kidcook|kiddraw|toyplay|storybook|bubbles|ballplay|family|divorce|assembly|campaign|election|electionnight|partyroom|voting|pulpit|ordination)$/;
+const AGE_JOB=/^(office|meeting|mentor|overtime|promotion|quitjob|teamdinner|excel|bonus|firstday|intern|interview|restday|leave|warehouse|delivery|sunsetwalk|subway|bizopen|bizclose|startup|marry|honeymoon|newlyhome|housework|jeonse|newcar|proposal|weddingguest|babycry|babyroom|bedtime|birthday|daycare|sportsday|kidcook|kiddraw|toyplay|storybook|bubbles|ballplay|family|assembly|campaign|election|electionnight|partyroom|voting|pulpit|ordination)$/;
 function ageHint(r){
   const id=r.base||r.id,sc=(r.fallback||'').trim();
   const key=/^ev_/.test(id)?sc:id.replace(/^(job_|tier_|ending_.*)/,m=>m);
@@ -11547,7 +11523,7 @@ __FILEPOS=162;__FILENAME="87-end-album.js";
  * 그림이 없는 장면은 그냥 건너뛴다. 그림을 폴더에 더 넣으면 다음 결과부터 자동으로 늘어난다. */
 const ALBUM_MAX=24;
 /* 사진첩에서 먼저 보여 줄 중요한 순간 (큰 사건·마음의 병) */
-const ALBUM_FIRST=['sfmedal','sfbattle','graduation','gradfamily','proposal','marry','honeymoon','chuseok','stockup','petadopt','newcar','funeral','gravesite','accident','memorial','depression','crisis','burnout','bullied','breakup','divorce','prison','court','police','runaway','hermit'];
+const ALBUM_FIRST=['sfmedal','sfbattle','graduation','gradfamily','proposal','marry','honeymoon','chuseok','stockup','petadopt','newcar','funeral','gravesite','accident','memorial','depression','crisis','burnout','bullied','prison','court','police','runaway','hermit'];
 async function buildEndAlbum(root){
   if(!S||S.dead||!root||!S.seen)return;
   const picks=[];
@@ -13643,7 +13619,6 @@ const LP_RULES=[   /* [패턴, 이모지, 별(희귀도), 사진 후보 id(event
  [/첫 해외여행/,'🧳',2,[]],
  [/출소/,'🚪',3,['prison']],
  [/큰 교통사고|교통사고로 입원/,'🚑',3,['accident']],
- [/이혼$|이혼 /,'💔',3,['divorce']],
  [/를 떠나보냈다|가장 가까운 사람을 잃고/,'🕯️',3,['funeral','memorial']],
  [/교회를 개척|목사 안수/,'🙏',4,['church']],
  [/스님이 되|사미계|구족계/,'🙏',4,['temple']],
@@ -14891,7 +14866,6 @@ const GATE=(function(){
     mt_confess:s=>!!s.partner,
     mt_blind:s=>age()<19,mt_club:s=>age()<19,mt_hunt:s=>age()<19,
     mt_gwa:s=>s.stage!=='univ',
-    cheat:s=>!s.partner,
     career:s=>hasJob(s)&&s.stage!=='hunt',          // 이미 일하는 사람(의원·성직자 포함)에게 진로를 묻지 않는다
     after:s=>hasJob(s)&&s.stage!=='hunt',
     sl_plan:s=>hasJob(s)&&s.stage!=='hunt',
@@ -49206,7 +49180,7 @@ XEV.split(/\s+/).forEach(x=>{const [n,v]=x.split(':');if(!v)return;const [m,o]=v
 <script type="text/plain" id="__w3d:585">
 (function(){
 [['h','marry confess proposal anniversary csatdone visit dischargecal petadopt blind homeparty birthday gradfamily gradfriends gradletter hunting datecafe confess newcar stockup sfmedal'],
- ['s','breakup divorce sad dropout cheat bullied dvhome prison police court runaway funeral memorial heartfelt drama stockdown schoolsuspend hermit'],
+ ['s','sad dropout cheat bullied dvhome prison police court runaway funeral memorial heartfelt drama stockdown schoolsuspend hermit'],
  ['a','murder hit bully angerclass carfine sneakers'],['t','overtime moveout babycry duiroad snowwork sfsurvive'],['u','scam scamcall typhoon disappear vanish gamble carfender']
 ].forEach(([e,k])=>k.split(' ').forEach(a=>XACT[a]=e));
 
