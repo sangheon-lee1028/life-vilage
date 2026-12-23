@@ -12,7 +12,7 @@ const W3_SETS=[
   ['home','sleep',['rest','restday','period','lawnnap']],
   ['home','sad',['sad','hermit','runaway','sneakers','cheat','affair']],
   ['home','idle',['room','dorm','phone','drama','blackout','ramyeon','online','secondhand','housework','familytalk','babyroom','newlyhome','heartfelt','quarrel','couplefight','makeup','hobbyart','hobbycook','hobbymusic','hobbywrite','hobbyphoto','toyplay','kiddraw','kidcook','storybook','bedtime','babycry']],
-  ['school','study',['school','exam','mockexam','nightstudy','lecture','labclass','profoffice','counsel','record','entrance','cafeteria','schoolbag','election','debate','bullied','skipclass','crush','handhold','csatday','csatdone','hsgrad','univgrad','campuscafe','teamproject','gradecheck','scholar','tuition','tutor','clubroom','techlab','seminary']],
+  ['school','study',['school','exam','mockexam','nightstudy','lecture','labclass','profoffice','counsel','record','entrance','cafeteria','election','debate','bullied','skipclass','crush','handhold','csatday','csatdone','hsgrad','univgrad','campuscafe','teamproject','gradecheck','scholar','tuition','tutor','clubroom','techlab','seminary']],
   ['pcbang','game',['pcroom','pcjob']],
   ['office','game',['office','overtime','excel','intern','firstday','mentor']],
   ['office','idle',['meeting','promotion','bonus','quitjob','teamdinner','interview']],
@@ -60,18 +60,21 @@ const W3_SETS=[
   ['cinema','sit',['datecinema']],
   ['restaurant','sit',['anniversary','proposal','lunch','daterestaurant']],
   ['mall','walk',['shopmall','fangoods','fleamarket','xmas']],
-  ['club','dance',['club','busking','recital']],
+  ['club','dance',['club','busking']],
+  ['daycare','idle',['recital']],   // 아이 재롱잔치: 부모는 어린이집 교실에서 지켜본다(클럽에서 춤추지 않는다)
+  ['kidsroom','idle',['hangul']],   // 아이가 한글을 깨친 날: 아이 방에서
+  ['mall','idle',['schoolbag']],     // 입학 가방 사러 간 날: 도서관·교실에 앉아 있지 않는다
   ['drink_pocha','cheers',['drink']],
   ['pocha','sit',[]],
   ['smoke_alley','smoke',['smoke']],
   ['warehouse','lift',['warehouse','delivery','snowwork']],
-  ['wedding','idle',['weddingguest','honeymoon']],
+  ['wedding','idle',['weddingguest']],
   ['park','walk',['parkwalk','petwalk','petplay','petadopt','cherry','firstsnow','sunrise','newpath']],
   ['playground','idle',['playground','bubbles','ballplay','fieldtrip']],
   ['assembly','sit',['assembly','voting','partyroom']],
   ['assembly','preach',['campaign']],
   ['airport','walk',['airport','leave']],
-  ['library','study',['bookshop','hangul','library']],
+  ['library','study',['bookshop','library']],
   ['shop_cafe','sit',['datecafe']],
   ['subway','sit',['subway']],
   ['tarot','sit',['tarot']],
@@ -188,7 +191,8 @@ function world3dTargetRaw(sc){
     return (S.mo||0)===1?{scene:'prison_yard',pose:'walk',outfitKey:'prisoner',mood:''}:{scene:'prison',pose:'sit',outfitKey:'prisoner',mood:'dim'};
   }
   let scene,pose,vsc='',vof='';
-  if(sc==='travel'){scene='travel_'+((S.dest&&DEST[S.dest])?S.dest:'kr');pose='walk'}
+  if(sc==='honeymoon'){scene='travel_'+((S.hmDone&&DEST[S.hmDone])?S.hmDone:'jp');pose='walk'}   // 신혼여행: 결혼식장이 아니라 다녀온 나라에서 둘이 걷는다
+  else if(sc==='travel'){scene='travel_'+((S.dest&&DEST[S.dest])?S.dest:'kr');pose='walk'}
   else if(sc==='exercise'){const w=W3_SPORT[(S.sport&&SPORTS[S.sport])?S.sport:'run'];scene=w[0];pose=w[1]}
   else if(/^(startup|biz(open|close|hire|sns|menu|delivery))$/.test(sc)){
     const k=S.biz?kindOf(S.biz):(S.trainee&&S.trainee.kind)||'cafe',kk=SHOPS[k]?k:'cafe';
@@ -240,5 +244,5 @@ function world3dSync(sc){
   const t=world3dTarget(sc);
   if(!t){W3D.sync(null);return}
   if(!S.look)S.look=randomLook(S.male);
-  W3D.sync({look:S.look,pet:S.pet?{type:S.pet.type,color:S.pet.color||0,sick:!!S.pet.sick}:null,act:sc,scene:t.scene,pose:t.pose,label:'',outfitKey:t.outfitKey,mood:t.mood||'',male:!!S.male,age:Math.max(13,Math.min(AGE_CAP,S.year-2000)),wealth:S.family||'mid',city:(['서울','경기','인천'].includes(S.region)?2:['부산','대구','대전','광주','울산'].includes(S.region)?1:0),season:S.season||0,buddy:(S.married?'spouse':S.partner?'lover':''),kids:(S.kidsList||[]).length});
+  W3D.sync({look:S.look,pet:S.pet?{type:S.pet.type,color:S.pet.color||0,sick:!!S.pet.sick}:null,act:sc,scene:t.scene,pose:t.pose,label:'',outfitKey:t.outfitKey,mood:t.mood||'',male:!!S.male,age:Math.max(13,Math.min(AGE_CAP,S.year-2000)),wealth:S.family||'mid',city:(['서울','경기','인천'].includes(S.region)?2:['부산','대구','대전','광주','울산'].includes(S.region)?1:0),season:S.season||0,buddy:(S.married?'spouse':S.partner?'lover':''),kids:(S.kidsList||[]).length,mate:(typeof ensureFamilyLooks==='function'?(ensureFamilyLooks(),S.mate||null):null),kidsInfo:(S.kidsList||[]).map(k=>({male:!!k.male,look:k.look||null,age:Math.max(0,S.year-(k.born||S.year))}))});
 }

@@ -78,7 +78,7 @@ ES('familytalk',2,s=>civ(s)&&s.partner&&ag(s)>=22,s=>`연인의 부모님께 처
 ES('anniversary',2,s=>civ(s)&&s.partner,s=>`연인과 100일을 기념해 서로에게 편지를 썼다. 읽다가 둘 다 웃고 말았다. (행복 +6, 멘탈 +2)`,{happy:6,mental:2}),
 ES('couplefight',2,s=>civ(s)&&s.partner&&hasT('sensitive'),s=>`사소한 말투 하나 때문에 다퉜다. 밤새 뒤척이다 먼저 연락하자 상대도 같은 마음이었다는 걸 알았다. (멘탈 -2, 행복 +2)`,{mental:-2,happy:2}),
 ES('makeup',2,s=>civ(s)&&s.partner,s=>`싸우고 어색한 하루를 보낸 뒤, 그가 건넨 따뜻한 호떡 하나로 화해가 이루어졌다. (행복 +4)`,{happy:4}),
-ES('honeymoon',2,s=>civ(s)&&s.married,s=>`신혼 첫 주말, 거실에 모여 앉아 라면을 끓여 먹었다. 소박한 식탁이 둘만의 작은 세상 같았다. (행복 +5, 멘탈 +2)`,{happy:5,mental:2}),
+ES('newlyhome',2,s=>civ(s)&&s.married,s=>`신혼 첫 주말, 거실에 모여 앉아 라면을 끓여 먹었다. 소박한 식탁이 둘만의 작은 세상 같았다. (행복 +5, 멘탈 +2)`,{happy:5,mental:2}),
 ES('housework',2,s=>civ(s)&&s.married,s=>`집안일 분담표를 만들어 냉장고에 붙였다. 처음에는 티격태격했지만 지켜지는 날이 늘어 갔다. (행복 +3, 멘탈 +2)`,{happy:3,mental:2}),
 ES('heartfelt',2,s=>civ(s)&&ag(s)>=18,s=>`오래된 친구와 서먹했던 일을 마침내 털어놓았다. 생각보다 상대는 이미 이해하고 있었다. (멘탈 +4, 인맥 +2)`,{mental:4,social:2}),
 ES('weddingguest',2,s=>civ(s)&&ag(s)>=23,s=>`친한 친구의 청첩장을 받았다. 축하하는 마음과 약간의 쓸쓸함이 동시에 밀려와 묘한 하루가 되었다. (행복 +2, 멘탈 -1)`,{happy:2,mental:-1}),

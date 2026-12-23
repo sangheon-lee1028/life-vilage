@@ -54,7 +54,7 @@ const CASUAL2=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon
   B(4,.2,.6,0xe0b04a,0,.5,3);B(.5,.5,.5,0x666,0,.25,3);B(5,.5,5,0xe8d8a0,7,.25,3);B(.6,.6,.6,0xcc4a4a,6,.75,2.5,{ns:true});B(.6,.4,.6,0x4a7acc,7.5,.7,3.4,{ns:true});
   for(const [x,z,s] of[[-22,4,1.2],[22,-2,1.3],[-20,-14,1.1],[18,16,1.2]])treeIn(root,x,z,s);benchIn(root,-4,8,Math.PI);benchIn(root,10,-8,Math.PI/2);
   const o=regScene('playground',{root,cx,big:true,spots:{stand:{x:-1,y:0,z:6,yaw:Math.PI}},cam:{pos:[13,9,14],look:[0,1,-1]},env:{hemi:.88,sun:.85},bg:0xbfe4ff,path:[[-6,5],[8,5],[8,-1],[-6,-1]]});
-  addNpc(o,-1.6,1.4,0,{pose:'idle',scale:.55,age:13,male:false,outfit:{top:0xff8fb8,bottom:0x4a7acc,jacket:null,tie:null,skirt:true,ribbon:0xcc4a4a,shoe:0xf0f0f0}});addNpc(o,5.2,2.4,-1,{pose:'wave',y:.5,scale:.5,age:13,outfit:{top:0xe0b04a,bottom:0x3a3a46,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x333}});
+  addNpc(o,-1.6,1.4,0,{fam:'kid',famIdx:0,pose:'idle',scale:.55,age:13,male:false,outfit:{top:0xff8fb8,bottom:0x4a7acc,jacket:null,tie:null,skirt:true,ribbon:0xcc4a4a,shoe:0xf0f0f0}});addNpc(o,5.2,2.4,-1,{fam:'kid',famIdx:1,pose:'wave',y:.5,scale:.5,age:13,outfit:{top:0xe0b04a,bottom:0x3a3a46,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x333}});
   addNpc(o,0,0,0,{path:[[-5,4.2],[7,4.2],[7,-.2],[-5,-.2]],sp:1.7,d:2,scale:.52,age:13});
   o.tick=(T)=>{swings.forEach((s,i)=>{s.position.z=-5+Math.sin(T*1.6+i)*.9})};
 })();
