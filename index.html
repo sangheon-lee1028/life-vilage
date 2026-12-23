@@ -2800,17 +2800,6 @@ NARR.blind=n=>pick([`${ga(n)} 소개팅에 나갔다. 어색한 인사가 오갔
 NARR.gwating=n=>pick([`${ga(n)} 과 친구들과 함께 과팅에 나갔다. 🎓`,`${eun(n)} 3대3 과팅에서 게임을 하며 분위기를 풀었다. 🎓`]);
 NARR.steal=n=>`${eun(n)} 무리와 어울려 남의 물건에 손을 댔다. 🕶️ (범죄)`;
 NARR.murder=n=>`${ga(n)} 돌이킬 수 없는 선을 넘었다… ⛓️ (중범죄)`;
-CH.cheat={title:'💔 연인이 바람을 피우는 걸까?',text:s=>`${s.male?'여자친구':'남자친구'}의 행동이 수상하다. 어떻게 할까?`,opts:[
- {id:'confront',label:'직접 따져 묻는다',desc:'진실을 확인해요. 마음의 준비가 필요해요'},
- {id:'ignore',label:'모른 척하며 지켜본다',desc:'당장은 평화롭지만 마음이 곪을 수 있어요'},
- {id:'leave',label:'바로 이별을 통보한다',desc:'깔끔하게 끊어내요. 오해였다면 후회할 수도 있어요'},
- {id:'forgive',label:'믿어보기로 한다',desc:'사실이라면 상처가 남을 수 있어요'}]};
-APPLY.cheat={
- confront:()=>{if(S.cheatTrue){S.partner=false;applyFx({mental:-10,happy:-12});S.hist.push(`${S.year} 연인의 바람으로 이별`);return '따져 묻자 결국 인정했다… 이별했다. (행복 -12, 멘탈 -10)'}applyFx({mental:3,happy:2});return '오해였다. 서로 마음을 확인하고 더 가까워졌다. (멘탈 +3)'},
- ignore:()=>{S.cheatPending=2;applyFx({mental:-4});return '모른 척했다. 마음 한구석이 계속 불편하다. (멘탈 -4)'},
- leave:()=>{S.partner=false;if(S.cheatTrue){applyFx({mental:-6,happy:-6});S.hist.push(`${S.year} 연인의 바람으로 이별`);return '이별을 통보했다. 상처는 깊지만 후회는 없다. (행복 -6, 멘탈 -6)'}applyFx({mental:-6,happy:-10});S.hist.push(`${S.year} 오해로 이별`);return '알고 보니 오해였다… 이별을 통보한 걸 후회한다. (행복 -10)'},
- forgive:()=>{if(S.cheatTrue){S.cheated=(S.cheated||0)+1;applyFx({happy:-6,mental:-5});return '믿어보기로 했지만 마음에 균열이 생겼다. (행복 -6, 멘탈 -5)'}applyFx({happy:3,mental:2});return '믿어준 덕분에 오해가 풀렸다. (행복 +3)'}
-};
 /* ---- 가족: 결혼 후 아이 ---- */
 const KID_M=['하준','도현','이안','지호','민재','서진'],KID_F=['서아','지안','하윤','이서','수아','아린'];
 function addKid(s){
