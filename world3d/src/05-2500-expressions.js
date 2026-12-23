@@ -15,7 +15,8 @@ xadd('n/nh','rooftop_summit conv_night');xadd('n/n','atrium_lift');xadd('t/t','l
 xadd('n/nh','radio_booth coworking_loft');xadd('n/n','court_corridor');xadd('h/hn','hospital_garden lecture_courtyard');
 xadd('n/nh','yacht_deck tv_dressing');xadd('h/hn','festival_field drive_in_cinema');xadd('n/n','lakeside_bench');
 xadd('n/nh','hanok_yard farm_barn');xadd('t/t','hackathon_hall');xadd('h/hn','aurora_camp');xadd('n/nh','neon_stream_room');
-xadd('n/n','ryokan_room archive_stacks');xadd('h/nh','gold_vault museum_gala');xadd('n/nh','planetarium_hall');
+xadd('n/n','ryokan_room archive_stacks');xadd('h/hn','toy_dental night_market');xadd('n/n','harbor_pier');xadd('n/nh','attic_studio dining_car');
+xadd('h/nh','gold_vault museum_gala');xadd('n/nh','planetarium_hall');
 xadd('h/nh','teacher_suneung pl_dongne_meeting police_commissioner fire_chief_hq psych_center art_gallery pol_street summit_hall');
 xadd('h/hu','bowling magic_stage airshow circus_tent podium mbti magic_kids_party magic_cruise fin_ipo eng_rocket eng_fusion cr_droneshow acro_water_circus gamer_worlds gamer_arena bk_allstar_dunk sw_world_record acro_firemarket magic_cvs magic_mirror magic_vanish cr_domino_arena oc_tidepool');
 xadd('h/uh','magic_bar magic_tv magic_theater street_magic street_acrobat launch_pad ocean_whale polar_aurora eng_hyperloop vetn_elephant variety_set nba_finals arch_golden_tomb arch_lost_city arch_colossus crowning_ceremony');

@@ -3,15 +3,15 @@
 EVS('여행 가이드','갑작스러운 폭우','everest_base|dim|rain+crowd+suitcase|폭우');
 EVS('여행 가이드','관광객이 한 명 사라졌다','mall||crowd+chatbub+phone|실종 신고');
 EVS('여행 가이드','에베레스트 대장의 일상','everest_base||flag+team+snow|원정 대장');
-EVS('여행 가이드','공항의 소동','airport||suitcase+crowd+alarm|공항 소동');
-EVS('여행 가이드','인생 사진 투어','park||camera+crowd+sunrise|인생 사진');
+EVS('여행 가이드','공항의 소동','harbor_pier||suitcase+crowd+alarm|공항 소동');
+EVS('여행 가이드','인생 사진 투어','night_market||camera+crowd+sunrise|인생 사진');
 EVS('여행 가이드','투어 상품 기획','greenhouse_hall||board+docs+screen|상품 기획');
 EVS('여행 가이드','오로라 사냥 밤','aurora_camp|night|star+sparkle+tint:44ff88|오로라 사냥');
 EVS('여행 가이드','여행 다큐 제안','tv_studio||camera+boss+docs|다큐 제안');
 EVS('여행 가이드','셰르파와의 약속','everest_base||lantern+heart+snow|셰르파');
 EVS('여행 가이드','정상의 일출','everest_summit||sunrise+flag+snow|정상 일출');
 EVS('여행 가이드','셰르파 감사 행사','everest_base||food+lantern+clap|감사 행사');
-EVS('여행 가이드','첫 투어','park||crowd+flag+balloon|첫 투어');
+EVS('여행 가이드','첫 투어','night_market||crowd+flag+balloon|첫 투어');
 EVS('여행 가이드','폭우 속 일정','road|dim|rain+crowd+suitcase|우중 일정');
 EVS('여행 가이드','히말라야 트레킹','everest_base||snow+team+crate|트레킹');
 EVS('여행 가이드','에베레스트 원정','everest_summit||snow+flag+alarm|원정');
@@ -63,11 +63,11 @@ EVS('곡예사','해외 투어 계약','yacht_deck||docs+boss+flag|투어 계약
 EVS('곡예사','아이들을 위한 공연','circus_tent||balloon+crowd+confetti|아이들 공연');
 EVS('곡예사','영화 액션 자문','drive_in_cinema||camera+crate+spot|액션 자문');
 EVS('곡예사','첫 공연 전날','circus_tent|night|clock+lantern|공연 전날');
-EVS('곡예사','광장 공연','park||crowd+lantern+sparkle|광장 공연');
+EVS('곡예사','광장 공연','night_market||crowd+lantern+sparkle|광장 공연');
 EVS('곡예사','정단원 오디션','circus_tent||boss+clock+spot|정단원 오디션');
 EVS('곡예사','스타 곡예사','circus_tent||spot+flash+confetti|스타 곡예사');
 /* 🎤 가수 */
-EVS('가수','컨디션 난조','practice_room|dim|lamp+phone+chatbub|컨디션 난조');
+EVS('가수','컨디션 난조','attic_studio|dim|lamp+phone+chatbub|컨디션 난조');
 EVS('가수','사생 팬','alley|dim|moon+press+alarm|사생 팬');
 EVS('가수','마이크가 갑자기','festival_field||alarm+spot+crowd|마이크 먹통');
 EVS('가수','레전드의 무대','concert_hall||spot+boss+star|레전드');
@@ -128,7 +128,7 @@ EVS('운동선수','가벼운 부상','hospital_garden||bed+chatbub+lamp|부상'
 EVS('운동선수','스폰서 계약','yacht_deck||docs+boss+money|스폰서');
 EVS('운동선수','방송 인터뷰','radio_booth||mic+spot|인터뷰');
 EVS('운동선수','모교 특강','school_hall||crowd+board+balloon|모교 특강');
-EVS('운동선수','해외 전지훈련','airport||suitcase+flag+team|전지훈련');
+EVS('운동선수','해외 전지훈련','harbor_pier||suitcase+flag+team|전지훈련');
 EVS('운동선수','라이벌과의 재대결','stadium_soccer||crowd+spot+alarm|재대결');
 EVS('운동선수','팬들의 응원','arena_basketball||heart+crowd+balloon|응원');
 EVS('운동선수','개막식 기수','olympic_arena||flag+confetti+spot|개막식');
@@ -139,15 +139,15 @@ EVS('운동선수','세계선수권','olympic_arena||flag+crowd+flash|세계선�
 EVS('운동선수','올림픽 결승','olympic_arena||trophy+spot+flash+confetti|올림픽 결승');
 /* 🎹 피아니스트 */
 EVS('피아니스트','세계적 피아니스트의 앙코르','concert_hall||spot+clap+flash|앙코르');
-EVS('피아니스트','열두 시간 연습','practice_room|night|clock+lamp+stack|12시간');
+EVS('피아니스트','열두 시간 연습','attic_studio|night|clock+lamp+stack|12시간');
 EVS('피아니스트','새 피아노와의 만남','concert_hall||spot+sparkle+boss|새 피아노');
 EVS('피아니스트','음반 녹음','work_record||mic+lamp+screen|음반 녹음');
 EVS('피아니스트','클래식 방송','radio_booth||mic+spot|클래식 방송');
-EVS('피아니스트','어린 제자','practice_room||heart+lamp+chat|어린 제자');
+EVS('피아니스트','어린 제자','attic_studio||heart+lamp+chat|어린 제자');
 EVS('피아니스트','영화 음악 제안','drive_in_cinema||camera+docs+boss|영화 음악');
-EVS('피아니스트','심야 연습실','practice_room|night|moon+lamp+dust|심야 연습');
+EVS('피아니스트','심야 연습실','attic_studio|night|moon+lamp+dust|심야 연습');
 EVS('피아니스트','마스터클래스','concert_hall||crowd+board+boss|마스터클래스');
-EVS('피아니스트','작곡 도전','practice_room||stack+lamp+desk|작곡');
+EVS('피아니스트','작곡 도전','attic_studio||stack+lamp+desk|작곡');
 EVS('피아니스트','무대 공포','concert_hall|dim|spot+alarm+clock|무대 공포');
 EVS('피아니스트','음대 입시 실기','assembly||boss+clock+board|입시 실기');
 EVS('피아니스트','국제 피아노 콩쿠르','concert_hall||flag+boss+spot+clock|콩쿠르');

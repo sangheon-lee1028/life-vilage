@@ -24,7 +24,7 @@ EVO('판사','세간의 이목','corridor||press+flash+crowd|세간의 이목');
 EVO('판사','법원장의 선택','lobby||flag+boss+docs|법원장');
 /* ✈️ 전투기 조종사 */
 EVO('전투기 조종사','비행단장의 마지막 비행','tarmac||flag+boss+sunrise|마지막 비행');
-EVO('전투기 조종사','가족의 면회','lounge||heart+food+balloon|가족 면회');
+EVO('전투기 조종사','가족의 면회','dining_car||heart+food+balloon|가족 면회');
 EVO('전투기 조종사','진급 심사','meeting_room||boss+board+clock|진급 심사');
 EVO('전투기 조종사','재난 지원 비행','tarmac|dim|alarm+crate+smoke|재난 지원');
 EVO('전투기 조종사','신형 훈련기 시험','tarmac||spot+screen+boss|시험 비행');
@@ -86,10 +86,10 @@ EVO('피아니스트','심야 연습실','piano_studio|night|moon+lamp+dust|심�
 EVO('피아니스트','작곡 도전','piano_studio||stack+lamp+desk|작곡');
 EVO('피아니스트','마스터클래스','seminar_hall||crowd+board+boss|마스터클래스');
 /* ☕ 바리스타 */
-EVO('바리스타','라떼아트가 손님 얼굴','lounge||chat+heart+lamp|라떼아트');
+EVO('바리스타','라떼아트가 손님 얼굴','dining_car||chat+heart+lamp|라떼아트');
 EVO('바리스타','카페 브랜드 대표','atrium_lift||docs+boss+money|브랜드 대표');
 /* 🎧 래퍼 */
-EVO('래퍼','믹스테이프','home_study|night|lamp+mic+stack|믹스테이프');
+EVO('래퍼','믹스테이프','attic_studio|night|lamp+mic+stack|믹스테이프');
 EVO('래퍼','가사 논란','conv_night|dim|phone+press+alarm|가사 논란');
 EVO('래퍼','프로듀서와의 만남','ryokan_room||boss+screen+mic|프로듀서');
 EVO('래퍼','내 레이블','rooftop_summit||docs+boss+money+flag|레이블');
@@ -109,7 +109,7 @@ EVO('정신과 의사','전공의 교육','seminar_hall||team+board+docs|전공�
 EVO('정신과 의사','번아웃 직장인','last_train|dim|stack+lamp+clock|번아웃');
 EVO('정신과 의사','수험생 불안','waiting_room||books+clock+chatbub|수험생 불안');
 EVO('정신과 의사','노년의 외로움','tea_room||lamp+heart+plant|노년의 외로움');
-EVO('정신과 의사','게임 과몰입','lounge||screen+phone+chatbub|게임 과몰입');
+EVO('정신과 의사','게임 과몰입','dining_car||screen+phone+chatbub|게임 과몰입');
 EVO('정신과 의사','집단 상담 모임','greenhouse_hall||crowd+lamp+heart|집단 상담');
 EVO('정신과 의사','비밀 보장의 선','interview_room|dim|docs+boss+chatbub|비밀 보장');
 EVO('정신과 의사','의사도 지칠 때','sky_terrace|night|lamp+moon+stack|지친 날');
@@ -118,7 +118,7 @@ EVO('정신과 의사','클리닉 개원','atrium_lift||balloon+clap+plant|클�
 EVO('약사','갈색 봉투 정리','dispensary||crate+chat+heart|갈색 봉투');
 EVO('약사','조제 실수','dispensary|dim|alarm+docs+clock|조제 실수');
 EVO('약사','유통기한 점검','dispensary||stack+clock+board|유통기한');
-EVO('약사','영업사원의 제안','lounge||boss+docs+money|영업사원');
+EVO('약사','영업사원의 제안','dining_car||boss+docs+money|영업사원');
 EVO('약사','📝 의심스러운 처방전','dispensary||docs+chatbub+clock|의심스러운 처방전');
 EVO('약사','개국 결심','sky_terrace||docs+plant+balloon|개국 결심');
 /* 🦷 치과의사 */
@@ -187,16 +187,16 @@ EVO('배우','루머','conv_night|dim|press+phone+alarm|루머');
 EVO('배우','오디션 대기실','dressing_room||chat+clock+lamp|대기실');
 EVO('배우','첫 대본 리딩','ryokan_room||team+docs+desk|대본 리딩');
 EVO('배우','광고 모델 계약','ryokan_room||camera+docs+money|광고 계약');
-EVO('배우','영화 주연 제안','lounge||docs+boss+star|주연 제안');
+EVO('배우','영화 주연 제안','dining_car||docs+boss+star|주연 제안');
 EVO('가수','컨디션 난조','dressing_room|dim|lamp+phone+chatbub|컨디션 난조');
-EVO('가수','작곡가 의뢰','home_study|night|desk+lamp+stack|작곡 의뢰');
+EVO('가수','작곡가 의뢰','attic_studio|night|desk+lamp+stack|작곡 의뢰');
 EVO('가수','첫 오디션 무대','backstage||spot+boss+clock|오디션 무대');
-EVO('아이돌','팬송 제작','home_study|night|heart+lamp+desk|팬송');
+EVO('아이돌','팬송 제작','attic_studio|night|heart+lamp+desk|팬송');
 EVO('아이돌','데뷔 조 평가','dance_studio|dim|boss+clock+board|데뷔 조 평가');
 EVO('아이돌','레전드 그룹','dance_studio||boss+star+clap|레전드 그룹');
 EVO('미스코리아','거울 앞의 하루','dressing_room||lamp+sparkle+clock|거울 앞');
 EVO('미스코리아','인터뷰 연습','ryokan_room||boss+clock+chatbub|인터뷰 연습');
-EVO('미스코리아','본선 합숙','lounge||team+lamp+heart|본선 합숙');
+EVO('미스코리아','본선 합숙','dining_car||team+lamp+heart|본선 합숙');
 EVO('미스코리아','동기 참가자와의 우정','dressing_room||chat+heart+team|동기');
 EVO('미스코리아','장학재단 후원','lobby||docs+boss+plant|장학 후원');
 EVO('마술사','후배 마술사의 부탁','backstage||team+lamp+sparkle|후배의 부탁');
@@ -221,6 +221,6 @@ EVO('기자','탐사 보도 시리즈','archive_room|night|board+stack+lamp|탐�
 EVO('기자','후배 기자 교육','press_room||team+board+desk|후배 교육');
 EVO('기자','특종의 기로','press_room|night|ticker+phone+clock|특종');
 EVO('기자','데스크의 선택','meeting_room||ticker+boss+stack|데스크');
-EVO('기자','독립 언론의 길','lounge||flag+team+screen|독립 언론');
+EVO('기자','독립 언론의 길','dining_car||flag+team+screen|독립 언론');
 EVO('기자','언론사 대표 취임','atrium_lift||flag+clap+carpet|대표 취임');
 EVO('기자','앵커 제안','tv_control||camera+boss+docs|앵커 제안');
