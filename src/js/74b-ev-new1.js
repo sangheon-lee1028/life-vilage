@@ -28,7 +28,7 @@ EVS('극지 연구원','눈보라 속 고립','aurora_camp|dim|snow+alarm+smoke|
 EVS('극지 연구원','다큐멘터리 촬영','polar_base||camera+flash+spot|다큐 촬영');
 EVS('극지 연구원','한국 음식의 밤','polar_lab||food+lantern+team|한식의 밤');
 EVS('극지 연구원','위성 통신 장애','polar_lab|dim|server+alarm+screen|통신 장애');
-EVS('극지 연구원','기후 변화 강연','assembly||screen+crowd+board|기후 강연');
+EVS('극지 연구원','기후 변화 강연','planetarium_hall||screen+crowd+board|기후 강연');
 EVS('극지 연구원','가족의 영상 편지','polar_lab|night|screen+heart+lamp|영상 편지');
 EVS('극지 연구원','영하 50도','aurora_camp||snow+smoke|영하 50도');
 EVS('극지 연구원','빙하 속도 측정','polar_base||board+cone+snow|빙하 측정');
@@ -53,7 +53,7 @@ EVS('해양 탐사원','새 탐사 구역','yacht_deck||board+docs+boss|탐사 �
 EVS('해양 탐사원','출항 전야','ocean_deck|night|lantern+moon+ship|출항 전야');
 EVS('해양 탐사원','갑판 위의 일출','ocean_deck||sunrise+rays|일출');
 EVS('해양 탐사원','로봇 팔 고장','ocean_sub||alarm+smoke+server|로봇 팔');
-EVS('해양 탐사원','해저 광물 계약','work_corp||docs+boss+money|광물 계약');
+EVS('해양 탐사원','해저 광물 계약','gold_vault||docs+boss+money|광물 계약');
 EVS('해양 탐사원','해양 학교 방문','school_hall||crowd+board+balloon|학교 방문');
 EVS('해양 탐사원','첫 잠수 훈련','sport_swim||cone+team+board|잠수 훈련');
 EVS('해양 탐사원','난파선 발견','ocean_floor|dim|spot+crate+sparkle|난파선 발견');
@@ -101,18 +101,18 @@ EVS('미스코리아','본선 합숙','star_practice||team+lamp+heart|본선 합
 EVS('미스코리아','최종 심사 무대','miss_stage||spot+flash+confetti|최종 심사');
 EVS('미스코리아','방송인·모델로서의 도약','red_carpet||flash+carpet+star|도약');
 /* 🎬 영화감독 */
-EVS('영화감독','투자자의 압박','work_corp|dim|boss+docs+money|투자자');
+EVS('영화감독','투자자의 압박','gold_vault|dim|boss+docs+money|투자자');
 EVS('영화감독','🎬 영화제 초청','drive_in_cinema||flash+flag|영화제 초청');
 EVS('영화감독','캐스팅 고민','film_set||board+chat+docs|캐스팅');
 EVS('영화감독','엑스트라가','film_set||crowd+camera+chatbub|엑스트라');
 EVS('영화감독','촬영 첫날','film_set||camera+clap+balloon|촬영 첫날');
 EVS('영화감독','비 오는 날의 촬영','film_set|dim|rain+camera+spot|우천 촬영');
-EVS('영화감독','🏆 영화제 초청','red_carpet||trophy+flash+carpet|영화제 본선');
+EVS('영화감독','🏆 영화제 초청','museum_gala||trophy+flash+carpet|영화제 본선');
 EVS('영화감독','투자 유치','rooftop_summit||docs+boss+money|투자 유치');
 EVS('영화감독','편집실의 밤','work_record|night|screen+clock+lamp|편집실');
 EVS('영화감독','시리즈 감독 제안','yacht_deck||boss+docs+screen|시리즈 제안');
 EVS('영화감독','관객과의 대화','cinema||crowd+spot+chatbub|관객과의 대화');
-EVS('영화감독','영화계의 거장','red_carpet||trophy+flash+spot|거장');
+EVS('영화감독','영화계의 거장','museum_gala||trophy+flash+spot|거장');
 EVS('영화감독','단편 영화 한 편','drive_in_cinema||camera+lamp+team|단편 영화');
 EVS('영화감독','장편 데뷔작','drive_in_cinema||camera+crowd+spot|장편 데뷔');
 EVS('영화감독','흥행 감독의 선택','rooftop_summit||money+screen+boss|흥행 감독');
@@ -120,12 +120,12 @@ EVS('영화감독','영화제의 밤','drive_in_cinema|night|flash+trophy+lanter
 /* 🎭 배우 */
 EVS('배우','슬럼프','practice_room|dim|lamp+stack+chatbub|슬럼프');
 EVS('배우','루머','red_carpet|dim|press+phone+alarm|루머');
-EVS('배우','시상식 소감','red_carpet||trophy+spot+flash|시상식 소감');
+EVS('배우','시상식 소감','museum_gala||trophy+spot+flash|시상식 소감');
 EVS('배우','대사를 잊어버렸다','film_set||camera+clock+chatbub|NG');
 EVS('배우','첫 대본 리딩','work_set||team+docs+desk|대본 리딩');
 EVS('배우','감정신의 하루','film_set|dim|spot+camera|감정신');
 EVS('배우','드라마 주연 발탁','tv_dressing||boss+confetti+camera|주연 발탁');
-EVS('배우','연기 대상 후보','red_carpet||trophy+flash+carpet|대상 후보');
+EVS('배우','연기 대상 후보','museum_gala||trophy+flash+carpet|대상 후보');
 EVS('배우','영화 주연 제안','coworking_loft||docs+boss+star|주연 제안');
 EVS('배우','광고 모델 계약','yacht_deck||camera+docs+money|광고 계약');
 EVS('배우','해외 작품 오디션','film_set||flag+boss+camera|해외 오디션');
@@ -134,4 +134,4 @@ EVS('배우','국민 배우의 하루','drive_in_cinema||crowd+flash+star|국민
 EVS('배우','오디션 대기실','practice_room||chat+clock+lamp|대기실');
 EVS('배우','조연의 한 장면','film_set||camera+clap+spot|조연');
 EVS('배우','첫 주연','drive_in_cinema||spot+confetti+camera|첫 주연');
-EVS('배우','톱 배우의 선택','red_carpet|dim|spot+chatbub+star|톱 배우');
+EVS('배우','톱 배우의 선택','museum_gala|dim|spot+chatbub+star|톱 배우');
