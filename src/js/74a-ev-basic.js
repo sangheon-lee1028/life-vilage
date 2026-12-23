@@ -5,13 +5,13 @@ EVS('미용사','아무렇게나 해 주세요','beauty_salon||lamp+chatbub|"아
 EVS('미용사','10분만 더요','work_salon||clock+crowd|예약 만석');
 EVS('미용사','연예인 지명 예약','red_carpet||camera+flash+spot|비밀 유지');
 EVS('미용사','웨딩 시즌 대목','photo_wedding||balloon+confetti|웨딩 시즌');
-EVS('미용사','내 이름의 헤어 제품','work_corp||docs+boss+money|제품 개발');
+EVS('미용사','내 이름의 헤어 제품','coworking_loft||docs+boss+money|제품 개발');
 EVS('미용사','헤어 강의 채널','work_creator||camera+screen|강의 촬영');
 EVS('미용사','거울 앞의 눈물','beauty_salon|dim|lamp+sparkle|거울 앞');
 EVS('미용사','레인보우 염색','work_salon||neon+sparkle|레인보우');
 EVS('미용사','헤어 콘테스트','hair_show||spot+clap+trophy|콘테스트');
 EVS('미용사','첫 후배 인턴','work_salon||team+books|첫 후배');
-EVS('미용사','투자 제안','work_corp||docs+boss+money|투자 제안');
+EVS('미용사','투자 제안','coworking_loft||docs+boss+money|투자 제안');
 EVS('미용사','첫 커트 시험','work_salon||lamp+clock+chat|커트 시험');
 EVS('미용사','첫 단골 손님','work_salon||heart+chat|첫 단골');
 EVS('미용사','염색 사고','work_salon|dim|alarm+smoke|염색 사고');
@@ -19,7 +19,7 @@ EVS('미용사','헤어쇼 무대','hair_show||spot+flash+carpet|헤어쇼');
 /* 🩺 의사 */
 /* 💉 간호사 */
 EVS('간호사','야간 병동의 부탁','hospital_ward|night|lamp+bed|야간 병동');
-EVS('간호사','투약 실수','hospital|dim|alarm+clock|투약 확인');
+EVS('간호사','투약 실수','hospital_garden|dim|alarm+clock|투약 확인');
 EVS('간호사','환자의 보물 상자','hospital_ward||bed+lamp+heart|보물 상자');
 EVS('간호사','간호사님이 제일 좋아요','hospital_ward||heart+balloon+chat|감사');
 EVS('간호사','해외 간호사 면허','library||books+suitcase+desk|면허 시험');
@@ -29,7 +29,7 @@ EVS('간호사','방문간호 센터 제안','greenhouse_hall||docs+boss+plant|�
 EVS('간호사','병동 화재 대피 훈련','hospital_ward||smoke+alarm+cone|대피 훈련');
 EVS('간호사','간호 유튜브','work_creator||camera+screen+lamp|간호 강의');
 EVS('간호사','가족이 된 환자','familymeal||food+heart+lantern|가족이 된 환자');
-EVS('간호사','프리셉터와 첫 달','hospital||team+board|프리셉터');
+EVS('간호사','프리셉터와 첫 달','hospital_garden||team+board|프리셉터');
 EVS('간호사','3교대의 밤','hospital_ward|night|clock+lamp+dust|3교대');
 EVS('간호사','전문 간호사 과정','school_high||books+board+docs|전문 과정');
 EVS('간호사','수간호사의 첫 회의','work_corp||team+board+docs|첫 회의');
@@ -44,7 +44,7 @@ EVS('교사','교재 집필 제안','library||books+desk+docs|집필');
 EVS('교사','교육 혁신 공모전','school_stage||clap+trophy+flag|공모전');
 EVS('교사','첫 발표','school_stage||clap+spot|첫 발표');
 EVS('교사','비 오는 날의 하교','school_high|dim|rain+lamp|비 오는 날');
-EVS('교사','입시 컨설팅 창업','work_corp||docs+boss+money|창업 제안');
+EVS('교사','입시 컨설팅 창업','coworking_loft||docs+boss+money|창업 제안');
 EVS('교사','현장체험학습 대소동','work_zoo||crowd+balloon+suitcase|현장학습');
 EVS('교사','퇴임 교장 선생님','school_hall||boss+rays+plant|교장 선생님');
 EVS('교사','첫 공개수업','school_high||crowd+board+clock|공개수업');
