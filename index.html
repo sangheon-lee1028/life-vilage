@@ -12699,6 +12699,8 @@ __FILEPOS=189;__FILENAME="89d-month-pick.js";
 #monthPick .row{max-width:min(720px,calc(100vw - 16px))}
 #monthPick .mc.work{border-color:rgba(122,224,138,.6)}
 #monthPick .auto{padding:4px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(14,14,26,.7);color:#fff;font-size:12px;cursor:pointer}
+@media (max-height:700px){#monthPick{bottom:84px;gap:5px}#monthPick .mc.sm{width:118px;padding:5px 6px}#monthPick .mc.sm .ic{font-size:18px}#monthPick .mc.sm b{font-size:13px;margin:0}#monthPick .mc.sm span{font-size:10px;line-height:1.25}}
+  #monthPick{max-height:calc(100vh - 150px);overflow-y:auto;padding:4px 6px}
 @media (max-width:560px){#monthPick{bottom:110px}#monthPick .mc{width:104px;padding:8px 6px}#monthPick .mc .ic{font-size:24px}}`;
   document.head.appendChild(st);
   let el=null;
@@ -17640,6 +17642,7 @@ __W3DEFER.push(['05-0260-actprops.js#19',__w3dB(177),33]);
 const ACTG={};
 const DESK_Y={home_goshiwon:1.07,home_share:1.17,home_oneroom:1.17,home_jeonse:1.17,home_newly:1.17};
 function deskY(){if(S.scene==='home')return S.wealth==='rich'?1.27:S.wealth==='poor'?1.08:1.23;return DESK_Y[S.scene]||1.2}
+const SHOP_SC={bizsns:1.3,bizdelivery:1.35,bizclose:1.5};   /* 크게 놓으면 화면을 가리는 소품은 작게 */
 function updateActProps(){
   const a=S.act,def=a&&ACTP[a],homeLike=S.scene==='home'||S.scene.startsWith('home_');
   for(const k in ACTG){ACTG[k].was=ACTG[k].g.visible;ACTG[k].g.visible=false}
@@ -17652,7 +17655,7 @@ function updateActProps(){
     const d=DESK_AT[S.scene==='home'?'home:'+S.wealth:S.scene],h=S.scene==='home'?curHome():SCENES[S.scene],tb=def.mode==='table';
     if(d&&h){G.g.visible=true;G.g.scale.setScalar(tb?1:1.1);G.g.rotation.y=0;G.g.position.set(h.root.position.x+d[0],d[1],d[2]+(tb?.3:.1))}return}
   G.g.visible=true;G.g.rotation.y=y;
-  const rx=-Math.cos(y),rz=Math.sin(y);if(def.mode==='shop'){const dx=camera.position.x-m.x,dz=camera.position.z-m.z,dl=Math.hypot(dx,dz)||1;G.g.position.set(m.x+dx/dl*3.6,0,m.z+dz/dl*3.6);G.g.rotation.y=Math.atan2(dx,dz);G.g.scale.setScalar(1.9)}else if(def.mode==='desk'){G.g.position.set(m.x+fx*.5+rx*.8,deskY(),m.z+fz*.5+rz*.8);G.g.scale.setScalar(2.2);if(!G.was||G.rot===undefined)G.rot=Math.atan2(camera.position.x-G.g.position.x,camera.position.z-G.g.position.z);G.g.rotation.y=G.rot}else{G.g.position.set(m.x+fx*1.7,0,m.z+fz*1.7);G.g.scale.setScalar(1.9)}
+  const rx=-Math.cos(y),rz=Math.sin(y);if(def.mode==='shop'){const dx=camera.position.x-m.x,dz=camera.position.z-m.z,dl=Math.hypot(dx,dz)||1;G.g.position.set(m.x+dx/dl*3.6,0,m.z+dz/dl*3.6);G.g.rotation.y=Math.atan2(dx,dz);G.g.scale.setScalar(SHOP_SC[a]||1.9)}else if(def.mode==='desk'){G.g.position.set(m.x+fx*.5+rx*.8,deskY(),m.z+fz*.5+rz*.8);G.g.scale.setScalar(2.2);if(!G.was||G.rot===undefined)G.rot=Math.atan2(camera.position.x-G.g.position.x,camera.position.z-G.g.position.z);G.g.rotation.y=G.rot}else{G.g.position.set(m.x+fx*1.7,0,m.z+fz*1.7);G.g.scale.setScalar(1.9)}
   if(G.tick)G.tick(T);
 }
 
