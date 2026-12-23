@@ -4,7 +4,7 @@
  *  게임: PC방 · 거실 게임방 · 방송 부스 · 지하철(모바일)
  *  취미: 미술=화실 · 음악=연습실 · 사진=스튜디오 · 요리=주방 · 글쓰기=작업실
  * 한 장면이 보이는 동안은 같은 장소가 유지된다. (장면이 시작된 시각으로 장소를 고른다) */
-const SL_STUDY_ACTS=['study','studykor','studymath','studyeng','studysci','studysoc','studycode','cram','sl_academy','sl_self'];
+const SL_STUDY_ACTS=['study','cram','sl_academy','sl_self'];
 const SL_STUDY_PLACES={poor:['library','study_room'],rich:['cram_school','study_cafe'],mid:['library','study_room','study_cafe','cram_school']};
 const SL_GAME={game:['pcbang','living_game','stream_booth'],gamepc:['pcbang'],gameconsole:['living_game'],gamestream:['stream_booth'],gamemobile:['subway']};
 const SL_HOBBY={hobbyart:['work_atelier','idle'],hobbymusic:['practice_room','strum'],hobbyphoto:['work_photo','idle'],hobbycook:['work_kitchen','idle'],hobbywrite:['work_writer','study']};

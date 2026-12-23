@@ -49,7 +49,6 @@
   col('dates','🌹','데이트 마스터',3,'아홉 가지 데이트 코스를 모두 겪기','영화관부터 도서관까지, 아홉 번의 데이트가 추억이 되었다.',['datecinema','daterestaurant','dateriver','dategallery','datepicnic','datetower','datebook','datecafe','campusdate']);
   col('sf','🦅','특수부대 풀코스',3,'특수부대 훈련과 작전의 모든 단계 겪기','사격, 유격, 지옥 훈련, 강하, 침투, 훈장까지 모든 단계를 마쳤다.',['sfrange','sfyugyuk','sfhell','sfjump','sfsurvive','sfbrief','sfinfil','sfbattle','sfmedal']);
   col('hobby','🎨','취미 부자',2,'다섯 가지 취미 모두 즐기기','그림, 요리, 음악, 글쓰기, 사진까지 취미의 폭을 넓혔다.',['hobbyart','hobbycook','hobbymusic','hobbywrite','hobbyphoto']);
-  col('study','📚','공부의 달인',1,'여섯 과목 모두 공부해 보기','국어부터 코딩까지 모든 과목에 도전했다.',['studykor','studymath','studyeng','studysci','studysoc','studycode']);
   col('pet','🐾','동물 친구',1,'반려동물과 네 가지 시간을 보내기','입양, 산책, 놀이, 병원까지 동물 가족을 돌봤다.',['petadopt','petwalk','petplay','pethospital']);
   col('season','🍂','사계절 이벤트',2,'계절의 다섯 가지 풍경 겪기','벚꽃, 첫눈, 해돋이, 크리스마스, 추석을 모두 지나왔다.',['cherry','firstsnow','sunrise','xmas','chuseok']);
   col('campus','🏫','캠퍼스 라이프',2,'대학 생활의 일곱 장면 겪기','새내기 배움터부터 대동제까지 캠퍼스를 누볐다.',['orientation','clubfair','daedongje','mt','campusdate','studygroup','jobfair']);
