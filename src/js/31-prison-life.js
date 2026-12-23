@@ -29,7 +29,7 @@ DETAIL.prisonrisk={group:true,title:'🚨 위험한 선택 (추가 형량이 따
  GOX('prlife','🚪 탈옥 시도','거의 실패해요 · 독방과 큰 추가 형량','escape',()=>prOnly()||prFree())]};
 
 function prReadLetter(){
-  const bad=S.partner&&Math.random()<.25;prPlay('pr_letter');
+  const bad=false;prPlay('pr_letter');
   if(bad){S.partner=false;applyFx({mental:-8,happy:-6});return '✉️ 기다리던 편지가 왔다. "더는 기다릴 수 없을 것 같아"라는 한 줄에 눈앞이 흐려졌다. (멘탈 -8, 행복 -6, 이별)'}
   applyFx({happy:4,mental:3});(S.kidsList||[]).forEach(k=>k.bond=Math.min(100,(k.bond||40)+4));
   return '✉️ 가족의 편지가 왔다. 서툰 글씨의 안부와 "밥 잘 먹고 있어?"라는 한 줄을 몇 번이나 다시 읽었다. (행복 +4, 멘탈 +3)'}

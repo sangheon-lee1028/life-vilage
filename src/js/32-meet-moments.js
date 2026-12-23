@@ -11,7 +11,6 @@ function meetMomentStart(a,L,n){
   if(a==='club'){S.pending='mt_club';L('🪩 클럽 앞에 줄이 길다. 안에서 무엇을 할까?','ev');return true}
   if(a==='hunting'){S.pending='mt_hunt';L('🍻 포장마차 골목, 옆 테이블에서 말을 걸어왔다. 어떻게 할까?','ev');return true}
   if(a==='marry'){S.pending='mt_marry';L('💍 결혼을 결심했다. 어떤 결혼식을 올릴까?','ev');return true}
-  if(a==='breakup'){S.pending='mt_breakup';L('💔 이별을 생각하고 있다. 어떻게 전할까?','ev');return true}
     return false;
 }
 /* ---------- 고백 ---------- */
@@ -86,16 +85,3 @@ CH.mt_marry={title:'💍 어떤 결혼식을 올릴까?',text:s=>`가진 돈 ${s
  {id:'wait',label:'🚪 조금 더 준비하기로 한다',desc:'결혼은 미뤄요'}]};
 function weddingDo(k){const w=WED[k];S.married=true;loseMoney(w.c);applyFx({happy:w.h,social:w.s,mental:3});S.hist.push(`${S.year} 결혼 (${age()}세, ${w.n.replace(/^\S+\s/,'')})`);playD(w.sc);return w.m(S.name)}
 APPLY.mt_marry={grand:()=>weddingDo('grand'),small:()=>weddingDo('small'),paper:()=>weddingDo('paper'),wait:()=>{applyFx({mental:1});playD('anniversary');return '🚪 둘은 서로의 손을 잡고 "조금만 더 준비하자"고 약속했다. 반지는 서랍 속에 그대로 있다. (멘탈 +1)'}};
-/* ---------- 이별 ---------- */
-CH.mt_breakup={title:'💔 어떻게 이별을 전할까?',text:s=>'마음을 정했다면, 방식도 중요해요.',opts:[
- {id:'face',label:'🤝 만나서 솔직하게 말한다',desc:'아프지만 서로 정리할 수 있어요'},
- {id:'text',label:'📱 문자로 통보한다',desc:'도망치듯 끝나요 · 인맥에 소문이 나요'},
- {id:'pause',label:'⏸️ "시간을 갖자"고 한다',desc:'헤어지지는 않아요 · 서로 지쳐요'},
- {id:'stay',label:'🚪 다시 생각해 본다',desc:'이별을 접어 둬요'}]};
-function breakDo(how,fx,msg,sc){S.partner=false;S.brkT=4;applyFx(fx);S.hist.push(`${S.year} 연인과 이별 (${how})`);playD(sc);return msg}
-APPLY.mt_breakup={
- face:()=>breakDo('만나서 이야기했다',{happy:-9,mental:-6},'🤝 마주 앉아 어렵게 말을 꺼냈다. 상대는 울먹이다 "고마웠어"라고 말했다. 집에 오는 길에 한참을 걸었다. 💔 (행복 -9, 멘탈 -6)','datecafe'),
- text:()=>{applyFx({social:-4});return breakDo('문자로 통보했다',{happy:-6,mental:-7},'📱 긴 문자를 쓰다 지우다 결국 전송을 눌렀다. 답장은 오지 않았고 공통 친구들 사이로 소문이 돌았다. 💔 (행복 -6, 멘탈 -7, 인맥 -4)','phone')},
- pause:()=>{applyFx({mental:-2});S.pauseT=3;playD('hangang');if(Math.random()<.35){return breakDo('시간을 갖다 자연스럽게',{happy:-6,mental:-5},'⏸️ "시간을 갖자"던 말이 서서히 연락이 뜸한 사이로 바뀌었다. 어느새 서로 이별을 받아들였다. 💔 (행복 -6, 멘탈 -5)','breakup')}return '⏸️ 한동안 연락을 줄이고 각자의 시간을 보냈다. 생각은 정리됐지만 마음은 여전히 복잡하다. (멘탈 -2)'},
- stay:()=>{applyFx({mental:1});playD('sunsetwalk');return '🚪 하고 싶은 말을 삼켰다. 오늘은 그냥 손을 잡고 걸었다. (멘탈 +1)'}
-};

@@ -251,6 +251,7 @@ function meSeat(o){
 function place(){
   const o=sceneObj(),pose=S.pose;
   if(o&&o.preacher)o.preacher.g.visible=(pose!=='preach');
+  if(o&&o.vow){const mine=pose==='wave';o.groom.g.visible=!(mine&&S.male);o.bride.g.visible=!(mine&&!S.male)}   // 예식장: 내 결혼식이면 내 자리의 신랑/신부는 주인공
   if(S.scene==='village'){const q=loopPos(S.walkD);placePerson(me,q.x,0,q.z,q.yaw);return}
   const sp=o.spots,cx=o.cx;
   if((pose==='walk'||pose==='run')&&o.path){const q=pathPos(o.path,S.walkD);placePerson(me,cx+q.x,0,q.z,q.yaw);return}
@@ -258,7 +259,7 @@ function place(){
   if(pose==='swim'&&o.swimPath){const q=pathPos(o.swimPath,S.walkD);placePerson(me,cx+q.x,o.swimY||.62,q.z,q.yaw,'prone');return}
   if(pose==='swim'&&sp.swim){placePerson(me,cx+sp.swim.x,sp.swim.y,sp.swim.z,Math.PI/2,'prone');return}
   if((pose==='study'||pose==='game'||pose==='sit'||pose==='cheers'||pose==='read')&&sp.sit){placePerson(me,cx+sp.sit.x,sp.sit.h?sp.sit.h-P_HIP*me.g.scale.x:sitY(me),sp.sit.z,sp.sit.yaw);return}
-  const st=(pose==='kick'&&sp.kick)?sp.kick:(pose==='preach'&&sp.pulpit)?sp.pulpit:sp.stand;
+  const st=(pose==='wave'&&o.vow)?(S.male?o.vow.m:o.vow.f):(pose==='kick'&&sp.kick)?sp.kick:(pose==='preach'&&sp.pulpit)?sp.pulpit:sp.stand;
   placePerson(me,cx+st.x,st.y||0,st.z,st.yaw);
 }
 /* 마우스 왼쪽 버튼으로 끌면 화면이 돌고, 휠로 넓게/가까이 본다. 더블클릭하면 원래대로 */

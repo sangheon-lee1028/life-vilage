@@ -20,7 +20,7 @@ const EVENTS=[
  {w:2,ok:s=>s.stage==='job',t:s=>`회식이 길어졌다. 다음 날 숙취가 심했다. (인맥 +3, 체력 -3)`,f:{social:3,health:-3}},
  {w:2,ok:s=>s.stage==='job',t:s=>`상사에게 인정받았다. (스펙 +5, 행복 +4, +100만원)`,f:{spec:5,happy:4,money:100}},
  {w:3,ok:s=>s.partner,t:s=>`연인과 기념일을 챙겼다. (행복 +6, -30만원)`,f:{happy:6,money:-30}},
- {w:2,ok:s=>s.partner,t:s=>`연인과 크게 싸웠다. (행복 -5, 멘탈 -5)`,f:{happy:-5,mental:-5},after:s=>{if(!s.married&&Math.random()<.3){s.partner=false;addLog(`결국 둘은 헤어졌다… (행복 -8)`,'big');s.happy=cl(s.happy-8);s.hist.push(`${s.year} 이별`)}}},
+ {w:2,ok:s=>s.partner,t:s=>`연인과 크게 싸웠다. (행복 -5, 멘탈 -5)`,f:{happy:-5,mental:-5}},
  {w:1,ok:s=>true,t:s=>`집안 사정으로 갑자기 돈이 나갔다. (-50만원)`,f:{money:-50}},
 ];
 const YEAR_EVENTS=[

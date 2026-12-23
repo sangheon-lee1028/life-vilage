@@ -63,7 +63,7 @@ DETAIL.clergy={group:true,title:'🕊️ 성직 루트 (소명을 따라 걷는 
  GOX('clergy','✝️ 목사 안수','월급 400 · 전도사 4계절 뒤 · 24세부터','ordain',()=>age<24?'만 24세부터 받을 수 있어요':needStep('pastor',2,4)()),
  GOX('clergy','⛪ 교회 개척','-300만원 · 담임 목사 · 월급 550','plant',()=>S.money<300?'자금 300만원 필요':needStep('pastor',3,0)()),
  GOX('clergy','🙏 설교 준비·심방','정치적 자본 아닌 마음의 자본 ↑ · 멘탈 ↑','pduty',()=>clS(S).path==='pastor'?null:'목사 루트에서만'),
- GOX('clergy','🛕 출가 (승려 루트)','가정이 없을 때 · 불교를 열심히 다녀야 해요 · 19세부터','monkenter',()=>c.path?'이미 성직의 길을 걷고 있어요':(age<19?'만 19세부터 출가할 수 있어요':(S.married||(S.kidsList||[]).length?'가정이 있으면 출가하기 어려워요':faithOK('buddhist',3)()))),
+ GOX('clergy','🛕 출가 (승려 루트)','연인·가정이 없을 때 · 불교를 열심히 다녀야 해요 · 19세부터','monkenter',()=>c.path?'이미 성직의 길을 걷고 있어요':(age<19?'만 19세부터 출가할 수 있어요':(S.partner||S.married||(S.kidsList||[]).length?'연인이나 가정이 있으면 출가하기 어려워요':faithOK('buddhist',3)()))),
  GOX('clergy','📿 사미(니)계 수계','출가 2계절 뒤 · 정식 수행자의 첫걸음','novice',needStep('monk',1,2)),
  GOX('clergy','🪷 구족계 수계 (스님)','사미 5계절 뒤 · 20세부터','full',()=>age<20?'만 20세부터 받을 수 있어요':needStep('monk',2,5)()),
  GOX('clergy','🧘 안거 수행·정진','묵언과 참선 · 멘탈 ↑↑','zen',()=>clS(S).path==='monk'?null:'승려 루트에서만'),
