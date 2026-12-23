@@ -3111,7 +3111,6 @@ ES('dormnight',2,s=>(uni(s)||isJob(s))&&civ(s),s=>`마감 직전 노트북이 �
 ES('online',2,s=>civ(s)&&ag(s)>=16,s=>`다른 집 택배가 잘못 배달돼 주인을 찾아 건네줬다. 상자 안에는 누군가의 정성 어린 선물이 들어 있었다. (행복 +2)`,{happy:2}),
 ES('bonus',1,s=>civ(s)&&ag(s)>=19,s=>`호기심에 산 로또가 5등에 당첨됐다. 오천 원이지만 하루 종일 기분이 좋았다. (행복 +3, +1만원)`,{happy:3,money:1}),
 ES('lunch',2,s=>civ(s),s=>`단골 식당 사장님이 "학생(청년)이 잘 먹으니 좋다"며 반찬을 한가득 얹어 주셨다. 배도 마음도 든든했다. (행복 +3)`,{happy:3}),
-ES('street',2,s=>civ(s)&&(s.hist||[]).some(h=>h.includes('이별'))&&ag(s)>=17,s=>`길에서 옛 연인과 마주쳤다. 서로 어색하게 목례만 하고 지나갔다. 한동안 마음이 가라앉았다. (멘탈 -2)`,{mental:-2}),
 ES('subway',2,s=>civ(s),s=>`만원 지하철에서 어르신께 자리를 양보했다. 고맙다는 말 한마디에 하루가 따뜻해졌다. (행복 +2, 멘탈 +1)`,{happy:2,mental:1}),
 ES('phone',1,s=>civ(s)&&ag(s)>=14,s=>`라디오에 보낸 사연이 소개됐다. 내 이야기가 전파를 타고 흘러나오자 가슴이 두근거렸다. (행복 +4)`,{happy:4}),
 /* ===== 도전과 모험 ===== */
@@ -9181,7 +9180,7 @@ hookPost('routeStep','celeb-romance',function(a,L){
   if(S.over||S.dead||S.pending||S.stage!=='job'||!S.job)return;
   const t=S.job.title;if(!CM_TITLES.includes(t))return;
   S.cmCool=Math.max(0,(S.cmCool||0)-1);
-  if(S.celeb&&!S.partner&&S.celeb.stage!=='friend'&&S.celeb.stage!=='contact'){S.celeb=null;S.cmCool=12}   // 헤어졌다면 정리
+  if(S.celeb&&!S.partner&&S.celeb.stage!=='friend'&&S.celeb.stage!=='contact'){S.partner=true;if(S.celeb.stage==='married')S.married=true}   // 이별이 없는 판: 어떤 이유로든 연인 표시가 빠졌으면 되돌려 놓는다
   if(rtOf(t).lv<2)return;
   const c=S.celeb;
   if(!c){
