@@ -54,7 +54,8 @@
   const RND0=Math.random;
   const oneLife=async(seed,cfg)=>{
     Math.random=mulberry(seed);
-    try{newLife();S.talent=TALENTS[Math.floor(Math.random()*TALENTS.length)].id;try{await window.routeEnsure()}catch(e){}
+    try{newLife();{const tl=cfg.talents&&cfg.talents.length?cfg.talents:null;S.talent=tl?tl[Math.floor(Math.random()*tl.length)]:TALENTS[Math.floor(Math.random()*TALENTS.length)].id}   // cfg.talents: 이 재능들만 뽑는다(길 점검용)
+    try{await window.routeEnsure()}catch(e){}
       let lastKey='';
       let m=0;while(m++<cfg.maxMonths&&!S.over){let g=0;
         try{
@@ -67,9 +68,9 @@
               if(/^(career|after|sl_plan)$/.test(id)&&(S.stage==='job'||S.stage==='biz'))hit('선택창','일하는 사람에게 진로',id,`stage ${S.stage} job ${S.job&&S.job.title}`);
               if(/^mt_(blind|club|hunt)$/.test(id)&&a<19)hit('선택창','미성년 소개팅·클럽',id,`age ${a}`);
             }catch(e){}
-            try{chooseOption(ok[Math.floor(Math.random()*ok.length)])}catch(e){logErr(seed,'chooseOption',e);S.pending=null}
+            try{let ix=ok[Math.floor(Math.random()*ok.length)];if(cfg.pick){try{const w=cfg.pick(os,ok,id);if(w!=null&&ok.includes(w))ix=w}catch(e){}}chooseOption(ix)}catch(e){logErr(seed,'chooseOption',e);S.pending=null}
           }
-          const st0=S.stage;tick();R.ticks++;scan(st0);
+          const st0=S.stage;tick();R.ticks++;scan(st0);if(cfg.onTick)try{cfg.onTick(S)}catch(e){}
           /* 직업이나 길이 바뀌면 그 재능 묶음이 다 불러와질 때까지 기다린다(실제 게임은 사람이 누르는 사이에 불러와지지만, 이 도구는 쉬지 않고 돌아 아직 안 불러온 직업 코드를 부르는 가짜 오류가 난다) */
           {const k=(S.talent||'')+'|'+(S.job&&S.job.title)+'|'+(S.gang?1:0)+(S.cult?1:0)+(S.lead?1:0);if(k!==lastKey){lastKey=k;try{await window.routeEnsure()}catch(e){}}}
         }catch(e){logErr(seed,'tick',e);S.pending=null}
@@ -81,6 +82,7 @@
     if(!R.errSeeds[k])R.errSeeds[k]=[];if(R.errSeeds[k].length<3&&!R.errSeeds[k].some(x=>x.seed===seed))R.errSeeds[k].push({seed,stage:S&&S.stage,year:S&&S.year,talent:S&&S.talent,job:S&&S.job&&S.job.title,pending:S&&S.pending,stack:String(e&&e.stack).split('\n').slice(0,6).join(' | ')})};
   const stubs=()=>{window.__userPaused=true;window.__auto=false;try{W3D.coverStop()}catch(e){}
     for(const n of ['render','save','endLife','finish']){try{window.eval(`${n}=function(){${n==='endLife'||n==='finish'?'if(S)S.over=true;':''}}`)}catch(e){}}};
+  /* cfg 에 더 줄 수 있는 것(길 점검용, tools/route_audit.js 가 쓴다): talents=[재능id…] 이 재능만 뽑기, pick(옵션들,고를수있는번호들,선택창id)=번호 로 고르는 쪽을 정하기, onTick(S) 매 달 호출 */
   /* 한 판만 다시: __lifeReplay(씨앗)  → 그 판의 오류 기록(R.errSeeds)이 새로 쌓인다 */
   window.__lifeReplay=async function(seed){stubs();R.errs={};R.errSeeds={};await oneLife(seed,{maxMonths:900});return {errs:R.errs,seeds:R.errSeeds}};
   window.__life=async function(cfg){
