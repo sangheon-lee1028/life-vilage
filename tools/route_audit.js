@@ -1,4 +1,4 @@
-/* ===== 🛤️ 길별 자동 플레이: 조직·군대·결혼 길을 일부러 골라 여러 판 돌린다 =====
+/* ===== 🛤️ 길별 자동 플레이: 조직·군대·결혼·연예인·정치·목사·스님·감옥 길을 일부러 골라 여러 판 돌린다 =====
  * 쓰는 법(빌드한 게임을 미리보기로 연 뒤, 새 페이지에서 — 게임 시작 화면에서 바로 불러도 된다):
  *   (0,eval)(await (await fetch('tools/life_audit.js')).text());
  *   (0,eval)(await (await fetch('tools/route_audit.js')).text());
@@ -17,6 +17,11 @@
     '조직':{talents:null,pick:like(/함께 다니기|따라간다|조직|무리에 끼|아지트|스카우트/),reach:s=>!!s.gang||!!s.delinqRoute,note:'조직에 몸담음'},
     '군대':{talents:['army'],pick:like(/입대|육군|현역|특수부대|부사관|장교|군 /),reach:s=>s.stage==='army'||!!s.slArmy,note:'입대해 복무'},
     '결혼':{talents:null,pick:like(/결혼|청혼|프로포즈|예식|웨딩/),act:s=>{if(s.married)return null;const f=a=>!invalid(a)?a:null;return s.partner?f('marry'):(f('confess')||f('date'))},reach:s=>!!s.married,note:'결혼함'},
+    '연예인':{talents:['star'],pick:like(/오디션|연습생|데뷔|아이돌|배우|가수|스타/),reach:s=>!!s.celeb||(typeof CM_TITLES!=='undefined'&&!!s.job&&CM_TITLES.includes(s.job.title)),note:'연예계에서 활동'},
+    '정치':{talents:['law'],pick:like(/정치|의원|국회|출마|선거|당/),reach:s=>!!s.job&&/의원|정치|시장|장관|대통령|당대표/.test(String(s.job.title)),note:'정치인이 됨'},
+    '목사':{talents:['faith'],pick:like(/목사|교회/),reach:s=>!!s.job&&['신학생','전도사','목사','담임 목사','교단 총회장'].includes(s.job.title),note:'목사의 길'},
+    '스님':{talents:['faith'],pick:like(/스님|절/),reach:s=>!!s.job&&s.job.tier==='수행',note:'스님의 길'},
+    '감옥':{talents:null,pick:like(/조직|훔|범죄|함께 다니기/),act:s=>s.stage==='prison'?null:(typeof invalid==='function'&&!invalid('steal')?'steal':null),reach:s=>s.stage==='prison'||!!s.prisonT,note:'수감 생활'},
   };
   const R=window.__ROUTES={done:false,per:{}};
   window.__routes=async function(cfg){
