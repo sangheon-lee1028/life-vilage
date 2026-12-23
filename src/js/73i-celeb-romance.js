@@ -62,7 +62,7 @@ hookPost('routeStep','celeb-romance',function(a,L){
   if(S.over||S.dead||S.pending||S.stage!=='job'||!S.job)return;
   const t=S.job.title;if(!CM_TITLES.includes(t))return;
   S.cmCool=Math.max(0,(S.cmCool||0)-1);
-  if(S.celeb&&!S.partner&&S.celeb.stage!=='friend'&&S.celeb.stage!=='contact'){S.celeb=null;S.cmCool=12}   // 헤어졌다면 정리
+  if(S.celeb&&!S.partner&&S.celeb.stage!=='friend'&&S.celeb.stage!=='contact'){S.partner=true;if(S.celeb.stage==='married')S.married=true}   // 이별이 없는 판: 어떤 이유로든 연인 표시가 빠졌으면 되돌려 놓는다
   if(rtOf(t).lv<2)return;
   const c=S.celeb;
   if(!c){
