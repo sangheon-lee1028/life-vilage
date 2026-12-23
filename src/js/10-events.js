@@ -54,7 +54,7 @@ E(3,s=>s.social<=30,s=>`갑자기 밀려드는 외로움. 연락할 사람이 �
 E(2,s=>s.mental<=55,s=>`면접·시험·발표 앞에서 심장이 쿵쾅거리고 손이 떨렸다. (멘탈 -3)`,{mental:-3}),
 E(2,s=>civ(s),s=>`집안 분위기가 무거운 날들이 이어졌다. (멘탈 -4, 행복 -2)`,{mental:-4,happy:-2}),
 E(2,s=>civ(s),s=>`가까웠던 친구가 갑자기 연락을 끊었다. (인맥 -6, 멘탈 -4)`,{social:-6,mental:-4}),
-E(3,s=>s.partner&&!s.married&&s.happy<=60,s=>`연인에게 이별을 통보받았다. 며칠을 울었다. (행복 -10, 멘탈 -6)`,{happy:-10,mental:-6},s=>{s.partner=false;s.hist.push(`${s.year} 이별`)}),
+E(3,s=>false,s=>`연인에게 이별을 통보받았다. 며칠을 울었다. (행복 -10, 멘탈 -6)`,{happy:-10,mental:-6},s=>{s.partner=false;s.hist.push(`${s.year} 이별`)}),
 E(3,s=>s.spec<=15&&s.grade<=45&&ag(s)>=17,s=>`자존감이 바닥을 쳤다. 나만 뒤처진 것 같다. (멘탈 -5, 행복 -3)`,{mental:-5,happy:-3}),
 E(2,s=>s.mental<=50,s=>`하루종일 침대에서 못 일어났다. (멘탈 -3, 행복 -3)`,{mental:-3,happy:-3}),
 E(3,s=>civ(s)&&ag(s)>=16,s=>`SNS에서 남들의 화려한 일상을 보며 괜히 우울해졌다. (멘탈 -4, 행복 -3)`,{mental:-4,happy:-3}),
@@ -270,9 +270,9 @@ const loverOK=s=>s.partner&&!s.married&&(s.cheatSeen||0)<2&&!(s.cheatPending>0)&
 const lv=s=>s.male?'여자친구':'남자친구';
 EVENTS.push(
 /* --- 연인의 바람 --- */
-ES('cheat',3,loverOK,s=>`${lv(s)}의 휴대폰에서 수상한 메시지를 봤다. 요즘 연락이 뜸했던 이유가…? (멘탈 -5)`,{mental:-5},s=>{s.cheatTrue=Math.random()<.65;s.cheatSeen=(s.cheatSeen||0)+1;s.pending='cheat'}),
-ES('cheat',2,loverOK,s=>`다른 사람과 나란히 걷는 ${lv(s)}를 우연히 목격했다. 심장이 쿵 내려앉았다. (멘탈 -6)`,{mental:-6},s=>{s.cheatTrue=Math.random()<.65;s.cheatSeen=(s.cheatSeen||0)+1;s.pending='cheat'}),
-E(5,s=>s.cheatPending>0&&s.partner,s=>`모른 척했지만 결국 진실이 드러났다. ${lv(s)}는 다른 사람을 만나고 있었다… 이별했다. (행복 -10, 멘탈 -8)`,{happy:-10,mental:-8},s=>{s.partner=false;s.cheatPending=0;s.hist.push(`${s.year} 연인의 바람으로 이별`)}),
+ES('cheat',3,s=>false,s=>`${lv(s)}의 휴대폰에서 수상한 메시지를 봤다. 요즘 연락이 뜸했던 이유가…? (멘탈 -5)`,{mental:-5},s=>{s.cheatTrue=Math.random()<.65;s.cheatSeen=(s.cheatSeen||0)+1;s.pending='cheat'}),
+ES('cheat',2,s=>false,s=>`다른 사람과 나란히 걷는 ${lv(s)}를 우연히 목격했다. 심장이 쿵 내려앉았다. (멘탈 -6)`,{mental:-6},s=>{s.cheatTrue=Math.random()<.65;s.cheatSeen=(s.cheatSeen||0)+1;s.pending='cheat'}),
+E(5,s=>false,s=>`모른 척했지만 결국 진실이 드러났다. ${lv(s)}는 다른 사람을 만나고 있었다… 이별했다. (행복 -10, 멘탈 -8)`,{happy:-10,mental:-8},s=>{s.partner=false;s.cheatPending=0;s.hist.push(`${s.year} 연인의 바람으로 이별`)}),
 E(2,s=>s.cheated>0&&s.partner&&!s.married,s=>`용서했지만 가끔 불안이 밀려온다. 연락이 늦으면 마음이 조마조마하다. (멘탈 -3)`,{mental:-3}),
 /* --- 일탈 루트의 위험 --- */
 E(2,s=>s.delinqRoute&&civ(s)&&(s.delinq||0)>=30,s=>`경찰차가 지나가는 걸 보고 가슴이 철렁했다. (멘탈 -2)`,{mental:-2}),
@@ -430,9 +430,7 @@ function tick(){
         const who=S.married?'배우자':(S.male?'여자친구':'남자친구');
         S.sneak=(S.sneak||0)+1;L(`${who}에게 들켰다… 싸늘한 침묵이 흘렀다. (행복 -8, 멘탈 -6)`,'big');applyFx({happy:-8,mental:-6});
         if(S.sneak>=2){
-          S.partner=false;
-          if(S.married){S.married=false;S.hist.push(`${S.year} 이혼`)}else S.hist.push(`${S.year} 신뢰가 무너져 헤어졌다`);
-          L(`신뢰가 무너져 결국 ${S.married===false&&S.kids?'이혼했다':'헤어졌다'}… (행복 -10)`,'big');applyFx({happy:-10});S.sneak=0;
+          L('신뢰에 금이 갔다… 그래도 곁을 지켜 주었다. (행복 -10)','big');applyFx({happy:-10});S.sneak=0;
         }
       }
     }

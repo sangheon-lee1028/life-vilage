@@ -21,8 +21,6 @@ Object.assign(NARR,{
 });
 /* 말 명령: '그만둬'가 자퇴로 먼저 잡히지 않게 맨 앞에 둔다 */
 KEY.unshift(
- ['divorce',/이혼|파혼|갈라서|갈라지/],
- ['breakup',/이별|헤어져|헤어지|차\s*버려|연애\s*(끝|그만)/],
  ['transfer',/편입|대학\s*(을\s*)?옮|학교\s*(를\s*)?옮/]);
 
 /* ---------- 패널 ---------- */
@@ -32,17 +30,6 @@ const GO=(act,label,desc,detail)=>({id:detail?act+'_'+detail:act,act:true,actId:
 /* ---------- 실행 ---------- */
 function lifeAction(a,L,n){
   const id=S.lastDetailId;S.lastDetailId=null;
-  if(a==='breakup'&&!meetMomentStart(a,L,n)){
-    S.partner=false;S.brkT=4;applyFx({happy:-10,mental:-8});S.hist.push(`${S.year} 연인과 이별`);
-    L(`이별을 전했다. 서로 한참 말이 없었다. 💔 (행복 -10, 멘탈 -8)`,'big');V.act='breakup';V.start=performance.now();V.until=V.start+SCENE_MS;
-  }
-  if(a==='divorce'){
-    const kids=(S.kidsList||[]).length;S.married=false;S.partner=false;S.brkT=6;
-    applyFx({happy:-12,mental:-12,money:-100});(S.kidsList||[]).forEach(k=>k.bond=cl((k.bond||40)-12));
-    S.hist.push(`${S.year} ${kids?'이혼':'파혼'}`);
-    L(`${kids?'이혼 서류에 도장을 찍었다. 아이를 생각하면 마음이 무겁다':'결혼 생활을 정리했다. 함께한 시간이 스쳐 갔다'}… (행복 -12, 멘탈 -12, -100만원${kids?', 아이와의 유대 -12':''})`,'big');
-    V.act='divorce';V.start=performance.now();V.until=V.start+SCENE_MS;
-  }
   if(a==='transfer'){
     const cur=lvOf(S.tier),p=Math.max(.1,Math.min(.8,.15+(S.grade-55)/100+S.spec/250+(hasT('diligent')?.08:0)));
     V.act='cram';V.start=performance.now();V.until=V.start+SCENE_MS;

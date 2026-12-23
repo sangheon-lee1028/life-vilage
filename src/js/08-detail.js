@@ -90,8 +90,6 @@ function openPicker(a){
 /* 지금 상황에 맞을 때만 나오는 버튼: 연애 중=이별, 결혼=파혼·이혼, 직장=퇴사·이직, 성인=독립, 대학생=유학·편입 */
 function ctxBtns(){
   const out=[],st=S.stage,live=!['army','prison'].includes(st);if(!live)return '';
-  if(S.partner&&!S.married)out.push('<button data-a="breakup" class="qc">💔 이별</button>');
-  if(S.married)out.push('<button data-a="divorce" class="qc">💔 파혼·이혼</button>');
   if(S.married&&S.year-2000>=19)out.push('<button data-g="plan" class="qc">👨‍👩‍👧 가족 계획</button>');
   if(st==='biz'&&S.biz)out.push('<button data-g="bizdec" class="qc">🏪 사업 결정</button>');
   if(S.lead)out.push('<button data-g="cultlead" class="qd">🌑 교단 운영</button>');

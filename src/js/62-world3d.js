@@ -131,7 +131,7 @@ const W3_SETS=[
   ['petshop','idle',['petadopt']],
   ['volunteer','idle',['volunteer']],
   ['shop_cafe','sit',['confess']],
-  ['wedding','idle',['marry']],
+  ['wedding','wave',['marry']],
   ['school','idle',['dropout']],
   ['home','sit',['scam']],
   ['subway','sit',['vanish']],

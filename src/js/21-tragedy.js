@@ -30,11 +30,11 @@ function tragedyAction(a,L,n){
     L('※ 가정폭력은 범죄예요. 피해자의 몸과 마음에 오래 남는 상처를 주고, 신고되면 접근금지·형사처벌·이혼으로 이어져요. 피해를 겪고 있다면 1366(여성긴급전화) 또는 112로 도움을 구할 수 있어요.','ev');
     const kids=(S.kidsList||[]).length,r=Math.random(),rep=.5+.12*(S.dvCount-1);
     (S.kidsList||[]).forEach(k=>k.bond=Math.max(0,(k.bond||40)-15));
-    if(r<.2*Math.min(2,S.dvCount)){L('이웃의 신고로 경찰이 출동했다. 상황은 걷잡을 수 없이 번졌고, 결국 형사 사건이 되었다…','big');S.married=false;S.partner=false;startCrime('assault');S.hist.push(`${S.year} 가정폭력으로 형사 사건에 휘말렸다`)}
+    if(r<.2*Math.min(2,S.dvCount)){L('이웃의 신고로 경찰이 출동했다. 상황은 걷잡을 수 없이 번졌고, 결국 형사 사건이 되었다…','big');startCrime('assault');S.hist.push(`${S.year} 가정폭력으로 형사 사건에 휘말렸다`)}
     else if(r<rep){
-      const was=S.married;S.married=false;S.partner=false;S.brkT=6;S.money=Math.max(0,S.money-150);S.felony=true;S.crimeRec=(S.crimeRec||0)+1;applyFx({mental:-10,happy:-10});
-      S.hist.push(`${S.year} 가정폭력으로 접근금지 처분을 받았다${was?' (이혼)':''}`);
-      L(`${was?'배우자':'연인'}가 경찰에 도움을 요청했다. 접근금지 처분이 내려졌고 ${was?'결혼 생활은 끝났다':'관계는 끝났다'}. 전과가 남고 합의금과 비용이 나갔다. 아이가 있다면 아이와의 유대도 크게 무너졌다. (멘탈 -10, 행복 -10, -150만원)`,'big');
+      const was=S.married;S.money=Math.max(0,S.money-150);S.felony=true;S.crimeRec=(S.crimeRec||0)+1;applyFx({mental:-10,happy:-10});
+      S.hist.push(`${S.year} 가정폭력으로 접근금지 처분을 받았다`);
+      L(`${was?'배우자':'연인'}가 경찰에 도움을 요청했다. 접근금지 처분이 내려졌고 관계에 깊은 금이 갔다. 전과가 남고 합의금과 비용이 나갔다. 아이가 있다면 아이와의 유대도 크게 무너졌다. (멘탈 -10, 행복 -10, -150만원)`,'big');
     }
     else{applyFx({mental:-6,happy:-4});L(`상대는 아무에게도 말하지 못한 채 눈을 피했다. 방 한쪽에서는 아이의 숨죽인 기척이 느껴졌다. 신고되지는 않았지만 집 안은 두려움으로 얼어붙었다. (멘탈 -6, 행복 -4, 아이와의 유대 -15)`,'big');if(!S.pending&&S.partner)S.pending='dvRemorse'}
     play('dvhome');

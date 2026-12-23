@@ -20,6 +20,8 @@ SL_FAITH_CH('sl_faith','🙏 마음이 향하는 곳','교회 종소리와 절�
     try{
       const log=(t,c)=>addLog(t,c);
       if(S.pending==='after'&&S.stage==='high'&&!S.slEntered){
+        if(S.talent==='faith'&&S.slFaith==='monk'&&(S.partner||S.married)){   // 연인이나 가정이 있으면 출가하지 않는다: 이별 없이 목사의 길로 바꾼다
+          S.slFaith='pastor';S.hist.push(`${S.year} 🙏 소중한 사람 곁에 남기로 하고 출가 대신 목사의 길을 택했다`);log('🙏 소중한 사람을 두고 떠날 수는 없었다. 출가 대신, 사람들 곁에 서는 목사의 길을 걷기로 했다.','big')}
         if(S.talent==='faith'&&S.slFaith){
           S.slEntered=1;S.pending=null;slFaithEnter(log);return}
       }
@@ -54,3 +56,9 @@ const SL_FAITH_STEPS={
   });
 })();
 
+/* 스님의 길을 걷는 동안에는 연애·결혼이 막힌다(이별이 없는 판이라 인연을 만들었다 끊는 일이 없게) */
+invalidRule('수행자-인연',function(a){
+  if(!S||!(S.slFaith==='monk'||(S.job&&S.job.tier==='수행')))return;
+  if(a==='marry')return '출가한 몸이라 결혼할 수 없어.';
+  if(a==='date'||a==='confess'||a==='blind'||a==='club'||a==='hunting'||a==='gwating')return '수행하는 동안에는 세속의 인연을 만들지 않기로 했어.';
+},false,['marry','date','confess','blind','club','hunting','gwating']);

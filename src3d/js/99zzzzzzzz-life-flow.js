@@ -300,7 +300,6 @@ const GATE=(function(){
     sl_marry:s=>age()<20||s.married||!s.partner,
     mt_marry:s=>age()<20||s.married||!s.partner,
     mt_confess:s=>!!s.partner,
-    mt_breakup:s=>!s.partner||!!s.married,
     mt_blind:s=>age()<19,mt_club:s=>age()<19,mt_hunt:s=>age()<19,
     mt_gwa:s=>s.stage!=='univ',
     cheat:s=>!s.partner,

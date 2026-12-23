@@ -20,9 +20,10 @@ const CASUAL2=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon
   B(8,.5,3,0x9a7a52,0,.25,-D/2+1.8);B(6,3.6,.3,0xfff8f0,0,2.6,-D/2+.3);for(let i=0;i<10;i++){B(.6,.6,.6,[0xff8fb8,0xfff0f4,0xffd0e0][i%3],-3+i*.65,.8+(i%2)*.4,-D/2+.8,{ns:true});B(.6,.6,.6,[0xfff0f4,0xff8fb8,0xffd0e0][i%3],-3+i*.65,4.4+(i%2)*.2,-D/2+.6,{ns:true})}
   for(const s of[-1,1])for(let r=0;r<5;r++){const x=s*3.6,z=-.8+r*1.7;B(4,.14,.8,0xe8dcc0,x,.55,z);B(4,.7,.14,0xe8dcc0,x,.95,z+.4);for(const dx of[-1.8,1.8])B(.14,.5,.6,0xb8a888,x+dx,.25,z,{ns:true});for(let k=0;k<3;k++)B(.4,.4,.4,[0xff8fb8,0xfff0f4][k%2],x-1.3+k*1.3,.8,z-.1,{ns:true})}
   const o=regScene('wedding',{root,cx,spots:{stand:{x:0,y:0,z:D/2-2,yaw:Math.PI},pulpit:{x:-1.4,y:.5,z:-D/2+2.6,yaw:0}},cam:{pos:[13,9,12.5],look:[0,1.6,-.4]},env:{hemi:.85,sun:.55},bg:0xf6eee6});
+  o.vow={m:{x:-1.2,y:.5,z:-D/2+2.6,yaw:0},f:{x:.9,y:.5,z:-D/2+2.6,yaw:0}};   // 주인공이 직접 결혼하는 장면(wave 자세): 주인공 성별과 같은 쪽 신랑·신부 자리에 서고 그쪽 NPC 는 숨긴다
   const l=new THREE.PointLight(0xfff0e0,.8,34);l.position.set(0,5.6,.5);root.add(l);
-  addNpc(o,.9,-D/2+2.6,0,{pose:'idle',y:.5,male:false,age:26,outfit:{top:0xffffff,jacket:0xffffff,bottom:0xffffff,skirt:true,tie:null,ribbon:null,shoe:0xf0f0f0}});
-  addNpc(o,-1.2,-D/2+2.6,0,{pose:'idle',y:.5,age:28,outfit:{top:0xffffff,jacket:0x1a1a22,bottom:0x1a1a22,tie:0xffffff,skirt:false,ribbon:null,shoe:0x15151c}});
+  o.bride=addNpc(o,.9,-D/2+2.6,0,{pose:'idle',y:.5,male:false,age:26,outfit:{top:0xffffff,jacket:0xffffff,bottom:0xffffff,skirt:true,tie:null,ribbon:null,shoe:0xf0f0f0}});
+  o.groom=addNpc(o,-1.2,-D/2+2.6,0,{pose:'idle',y:.5,age:28,outfit:{top:0xffffff,jacket:0x1a1a22,bottom:0x1a1a22,tie:0xffffff,skirt:false,ribbon:null,shoe:0x15151c}});
   addNpc(o,0,-D/2+1.5,0,{pose:'idle',y:.5,age:50,male:true,outfit:{top:0xf6f6f6,jacket:0x4a3a5a,bottom:0x3a3a46,tie:0x7a1f2b,skirt:false,ribbon:null,shoe:0x222}});
   for(const [x,z,m] of[[-3.6,.9,false],[3.6,.9,true],[-3.6,2.6,true],[3.6,4.3,false],[-3.6,4.3,false]])addNpc(o,x,z,Math.PI,{pose:'sit',y:0,male:m,age:Math.round(rand(24,60)),outfit:{top:pick1([0xd9a0b8,0x6a8ab8,0xb86a6a,0x7aa87a]),jacket:0x3a3a46,bottom:0x3a3a46,tie:null,skirt:false,ribbon:null,shoe:0x222}});
 })();
