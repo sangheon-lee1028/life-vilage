@@ -22,18 +22,26 @@ function introSheet(){
       const tr=(S.traits||[]).map(x=>(typeof TRAITS!=='undefined'&&TRAITS[x])?TRAITS[x].ico+' '+TRAITS[x].n:x).join('  ');
       const gr=S.look?S.look.grade:'B',gname=({A:'잘생긴·예쁜 편',B:'평범한 얼굴',C:'평범보다 조금 아쉬운 얼굴',S:'눈에 띄는 외모'})[gr]||'평범한 얼굴';
       const vals=IS_STATS.map(s=>Math.max(0,Math.min(100,Math.round(S[s[0]]||0))));
-      ov.innerHTML=`<div class="isname"><b>${S.full}</b><span>${S.male?'남자':'여자'} · ${S.year-2000}세 · ${S.region||''}</span></div>
-      <div class="ispanel"><div class="isq">이 아이를 키우시겠습니까?</div>
-        ${t?`<div class="istalent"><span>${t.ico}</span><div><small>재능</small><b>${t.field}: ${t.name}</b></div></div>`:''}
-        <div class="isinfo">
-          <div><em>🏠 집안</em><span>${f.label||f.n||"집안"}</span></div>
-          <div><em>🪞 외모</em><span>${gname}</span></div>
-          <div><em>🏃 운동</em><span>${S.sportLike?'운동을 좋아해요':'운동은 귀찮아요'}</span></div>
-          <div><em>🧠 성격</em><span>${tr}</span></div>
-          <div><em>🏘️ 지역</em><span>${S.region||''}</span></div></div>
-        <div class="isgraph"><div class="isbars">${IS_STATS.map((s,i)=>`<div class="isbar"><em>${s[1]}</em><div><i style="--c:${s[2]};width:0" data-w="${vals[i]}"></i></div><b>${vals[i]}</b></div>`).join('')}</div>${isRadar(vals)}</div>
+      const job=(S.job&&S.job.title)||'없음',V_=k=>vals[IS_STATS.findIndex(s=>s[0]===k)];
+      const orn='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 60V22C4 11 11 4 22 4H60"/><path d="M12 60V28C12 19 19 12 28 12H60" opacity=".55"/><path d="M22 22c8 0 12 4 12 10 0 5-4 8-8 7-4-1-4-6 0-6" /><circle cx="9" cy="9" r="3" fill="currentColor"/></svg>';
+      ov.innerHTML=`<div class="isname2"><b>${S.full}</b><span>${S.male?'남자':'여자'} · ${S.year-2000}세 · ${S.region||''}</span></div>
+      <div class="ispanel stw">
+        ${['tl','tr','bl','br'].map(c=>`<i class="stc ${c}">${orn}</i>`).join('')}
+        <svg class="sttop" viewBox="0 0 130 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 34C20 34 22 8 44 8c10 0 14 8 21 8s11-8 21-8c22 0 24 26 40 26" /><path d="M30 34c6-10 14-12 22-12 6 0 9 4 13 4s7-4 13-4c8 0 16 2 22 12" opacity=".6"/></svg>
+        <div class="stt">상태창</div><div class="stln"></div>
+        <div class="strow"><div>이름 : <b>${S.full}</b></div><div class="r">나이 : <b>${S.year-2000}</b></div>
+          <div>직업 : <b>${job}</b></div><div class="r">성별 : <b>${S.male?'남':'여'}</b></div></div>
+        ${t?`<div class="sttitle">재능 : <b>${t.ico} ${t.field}: ${t.name}</b></div>`:''}
+        <div class="stbar"><span class="l">체력 : ${vals[1]}</span><div class="t"><i data-w="${vals[1]}"></i></div></div>
+        <div class="stbar mp"><span class="l">멘탈 : ${vals[2]}</span><div class="t"><i data-w="${vals[2]}"></i></div></div>
+        <div class="stln end"></div>
+        <div class="stats"><div><em>학업 :</em><b>${vals[0]}</b></div><div><em>인맥 :</em><b>${vals[3]}</b></div><div><em>행복 :</em><b>${vals[4]}</b></div><div><em>지역 :</em><b>${S.region||'-'}</b></div></div>
+        <div class="stradar">${isRadar(vals)}</div>
+        <div class="stln end"></div>
+        <div class="stinfo"><div><em>집안 :</em><span>${f.label||f.n||"집안"}</span></div><div><em>외모 :</em><span>${gname}</span></div><div><em>운동 :</em><span>${S.sportLike?'운동을 좋아해요':'운동은 귀찮아요'}</span></div><div><em>성격 :</em><span>${tr}</span></div></div>
+        <div class="stpt">이 아이를 키우시겠습니까?</div>
         <div class="isbtns"><button class="opb main" id="isGo">🌱 이 아이로 시작</button><button class="opb" id="isRe">🔄 다른 아이 보기</button></div></div>`;
-      requestAnimationFrame(()=>requestAnimationFrame(()=>ov.querySelectorAll('.isbar i').forEach(e=>e.style.width=e.dataset.w+'%')));
+      requestAnimationFrame(()=>requestAnimationFrame(()=>ov.querySelectorAll('.isbar i,.stbar i').forEach(e=>e.style.width=e.dataset.w+'%')));
       ov.querySelector('#isGo').onclick=()=>{ov.remove();document.body.classList.remove('isheet');try{V.until=0;if(window.__resetView)window.__resetView()}catch(e){}resolve()};
       ov.querySelector('#isRe').onclick=()=>{newLife();play();draw()};
     };

@@ -178,7 +178,7 @@ function tBakeApply(o,d){const cx=o.cx||0,sp=o.spots||{};
   for(const a of d.a||[]){if(a.k==='s'){const g=tStool(a.h);g.position.set(a.x,a.y,a.z);o.root.add(g)}else tCush(o,a.x,a.y,a.z)}
   o.meshList=tMeshes(o);o.baked=1;o.tidied=1;o.tidyN=o.meshList.length}
 function tidyScene(o){
-  if(!o||!o.root||o.vx||!o.npcs&&!o.spots)return;
+  if(!o||!o.root||o.vx||o.noTidy||!o.npcs&&!o.spots)return;
   if(!window.__TIDY_LIVE){if(o.baked)return;const d=tBakeGet(o);if(d){tBakeApply(o,d);return}}   // 게임: 저장된 결과를 놓고 끝. 저장본이 없거나 장면이 달라졌으면 예전처럼 직접 계산한다
   if(!o.t0)o.t0={v:(o.npcs||[]).map(n=>[n.p.g.position.x,n.p.g.position.y,n.p.g.position.z,n.p.g.rotation.y,n.p.g.scale.x]),sit:o.spots&&o.spots.sit,stand:o.spots&&o.spots.stand};   // 저장용: 정리 전 모습const nm=tMeshes(o).length;if(o.tidied&&o.tidyN===nm)return;o.tidied=1;o.tidyN=nm;   // 소품이 나중에 더 붙으면(메시 수가 달라지면) 다시 정리한다
   if(o.key&&/^(ms_world_assembly|worldcup_trophy|theater_stage|bar_plaza|magic_theater|magic_cruise|nursing_office|som_harvest|design_finale|acro_firemarket)$/.test(o.key))o.stageUp=1;   // 사람이 무대·단상(1m 안팎) 속에 서 있던 장면: 넓고 평평한 높은 면 위로 올린다
@@ -540,7 +540,7 @@ function frame(now){
     const shaftO=mk(new THREE.BoxGeometry(.07,.34,.07),0x0a5a20,1.15);shaftO.position.y=.67;shaftO.renderOrder=999;
     g.add(coneO,shaftO,cone,shaft);scene.add(g);window.__meArrow=g}
   {const ar=window.__meArrow;
-   if(me&&me.g.visible&&!S.over&&!window.__titleOrbit){const gs=me.g.scale.y||1,dx=camera.position.x-me.g.position.x,dy=camera.position.y-me.g.position.y,dz=camera.position.z-me.g.position.z,dist=Math.sqrt(dx*dx+dy*dy+dz*dz),k=Math.max(.7,Math.min(3.2,dist/10));
+   if(me&&me.g.visible&&!S.over&&!window.__titleOrbit&&S.scene!=='intro_stage'){const gs=me.g.scale.y||1,dx=camera.position.x-me.g.position.x,dy=camera.position.y-me.g.position.y,dz=camera.position.z-me.g.position.z,dist=Math.sqrt(dx*dx+dy*dy+dz*dz),k=Math.max(.7,Math.min(3.2,dist/10));
      window.__meBB=window.__meBB||new THREE.Box3();const bb=window.__meBB.setFromObject(me.g);   // 누워 있거나 앉아 있어도 몸 위에 오도록 실제 높이를 잰다
      ar.visible=true;ar.scale.setScalar(k);ar.position.set((bb.min.x+bb.max.x)/2,bb.max.y+.25*k+Math.sin(T*4)*.1*k,(bb.min.z+bb.max.z)/2)}
    else ar.visible=false}

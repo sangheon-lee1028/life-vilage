@@ -377,3 +377,40 @@ body.chmode #auto{min-width:110px}
 #opening[data-cover="cover14"] .opcover{background-image:linear-gradient(180deg,#fffdf2 28%,#ffe9a0 50%,#d8a030 74%,#6a1018);filter:drop-shadow(0 4px 0 #1a0604) drop-shadow(0 0 26px rgba(255,190,70,.6))}
 #opening[data-cover="cover15"] .opcover{background-image:linear-gradient(180deg,#ffffff 28%,#ffe27a 48%,#ff8a1a 72%,#5a22b8);filter:drop-shadow(0 4px 0 #0e0420) drop-shadow(0 0 28px rgba(255,150,30,.6))}
 #opening[data-cover="cover16"] .opcover{background-image:linear-gradient(180deg,#fff8ea 28%,#f2d28a 48%,#c8485c 72%,#5a0e22);filter:drop-shadow(0 4px 0 #1a0408) drop-shadow(0 0 26px rgba(190,40,70,.6))}
+
+/* 🪪 자기소개 = RPG 상태창 틀 + 크림색·노란색 (위 규칙을 덮어쓴다) */
+#isheet .isname{display:none}
+#isheet .ispanel.stw{right:max(2.5vw,16px);top:50%;bottom:auto;transform:translateY(-50%);width:min(440px,44vw);height:min(93vh,780px);margin:0;padding:clamp(14px,3vh,30px) clamp(18px,2.2vw,30px) clamp(12px,2.2vh,22px);border-radius:14px;gap:0;overflow:hidden;color:#5a3516;font-family:'Noto Serif KR','Batang','Nanum Myeongjo',serif;
+  background:linear-gradient(165deg,#fffbf3,#ffeed8);
+  border:2px solid #f0b54a;box-shadow:0 0 0 3px #fff6e2,0 0 0 5px rgba(240,181,74,.85),0 18px 50px rgba(50,25,10,.45),inset 0 0 36px rgba(255,214,120,.35)}
+#isheet .ispanel.stw>*{margin-left:0}
+.stw .stc{position:absolute;width:clamp(46px,8vh,70px);height:clamp(46px,8vh,70px);color:#e0a22a;opacity:.95;pointer-events:none}
+.stw .stc.tl{left:3px;top:3px}.stw .stc.tr{right:3px;top:3px;transform:scaleX(-1)}.stw .stc.bl{left:3px;bottom:3px;transform:scaleY(-1)}.stw .stc.br{right:3px;bottom:3px;transform:scale(-1,-1)}
+.stw .sttop{position:absolute;left:50%;top:0;transform:translateX(-50%);width:clamp(90px,16vh,130px);height:clamp(22px,4vh,34px);color:#e0a22a;pointer-events:none}
+.stw .stt{text-align:center;font-size:clamp(20px,4vh,32px);font-weight:900;letter-spacing:.35em;text-indent:.35em;color:#5a3516;text-shadow:0 2px 0 rgba(255,214,120,.8);padding-top:clamp(2px,.8vh,8px)}
+.stw .stln{height:2px;margin:clamp(4px,1vh,10px) 0 clamp(6px,1.4vh,14px);background:linear-gradient(90deg,transparent,#e0a22a 25%,#e0a22a 75%,transparent)}
+.stw .stln.end{position:relative;margin:clamp(4px,1vh,10px) 0;background:linear-gradient(90deg,#e0a22a,rgba(224,162,42,.5))}
+.stw .stln.end::after{content:"";position:absolute;right:-2px;top:-4px;width:9px;height:9px;background:#f0b54a;transform:rotate(45deg)}
+.stw .strow{display:grid;grid-template-columns:1fr auto;gap:2px 14px;font-size:clamp(12.5px,2.15vh,18px);line-height:1.5}
+.stw .strow b{font-weight:800;color:#3d2208}.stw .strow .r{text-align:right}
+.stw .sttitle{font-size:clamp(12.5px,2.15vh,18px);line-height:1.5;margin-top:3px;padding:clamp(3px,.7vh,7px) 10px;border-radius:10px;background:linear-gradient(135deg,#ffe7a8,#ffd070);border:2px solid #e8a21e;box-shadow:0 2px 0 #c98a14}.stw .sttitle b{color:#3d2208}
+.stw .stbar{margin-top:clamp(3px,.8vh,8px)}
+.stw .stbar .l{font-size:clamp(13px,2.3vh,19px);font-weight:800;color:#3d2208;border-bottom:2px solid #e0a22a;display:inline-block;padding-right:6px}
+.stw .stbar .t{height:7px;margin-top:3px;background:#efdcc2;border-radius:4px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(80,40,10,.15)}
+.stw .stbar .t i{display:block;height:100%;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,#9be88e,#5cc86a)}
+.stw .stbar.mp .t i{background:linear-gradient(90deg,#d9b0ff,#b07aea)}
+.stw .stats{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2px,.6vh,6px) 18px;padding:0 4%;font-size:clamp(13px,2.3vh,19px)}
+.stw .stats div{display:flex;justify-content:space-between;align-items:center;gap:8px}.stw .stats em{font-style:normal;color:#8a6a48}.stw .stats b{color:#3d2208;font-variant-numeric:tabular-nums}
+.stw .stinfo{display:flex;flex-direction:column;gap:clamp(1px,.4vh,4px);padding:0 4%;font-size:clamp(12px,2vh,16.5px)}
+.stw .stinfo div{display:grid;grid-template-columns:4.2em 1fr;gap:6px}.stw .stinfo em{font-style:normal;color:#a07a50}.stw .stinfo span{color:#3d2208;font-weight:800}
+.stw .stradar{flex:1 1 0;min-height:60px;display:flex;align-items:center;justify-content:center}.stw .stradar .isradar{height:100%;max-height:300px;width:100%}
+.stw .stradar polygon[fill="none"]{stroke:rgba(120,80,40,.28)}.stw .stradar line{stroke:rgba(120,80,40,.2)}.stw .stradar text{fill:#7a5532;font-weight:700}
+.stw .stradar polygon[stroke="#f0c040"]{fill:rgba(255,170,40,.4);stroke:#e08a10}
+.stw .stpt{text-align:center;font-weight:800;margin-top:clamp(2px,.6vh,6px);font-size:clamp(12px,2vh,16.5px);color:#7a5532}
+.stw .isbtns{gap:10px;padding-top:clamp(5px,1.1vh,10px);margin-top:0;font-family:inherit}
+.stw .isbtns .opb{border-radius:14px;font-weight:800;font-family:inherit;padding:clamp(8px,1.6vh,13px) 8px;font-size:clamp(13px,1.9vh,16px);background:#fff;border:2px solid #e3c9a4;color:#7a5532;box-shadow:0 4px 0 #d8b88a;transition:transform .12s,filter .12s}
+.stw .isbtns .opb:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.stw .isbtns .opb.main{flex:1.5;background:linear-gradient(180deg,#7fdc6a,#43b84a);border-color:#2f9a3a;color:#fff;text-shadow:0 1px 0 rgba(0,70,10,.5);box-shadow:0 4px 0 #2a8a34,0 8px 16px rgba(30,110,30,.35)}
+.isname2{position:absolute;left:max(4vw,24px);bottom:6vh;padding:10px 26px 10px 20px;border-radius:18px;background:linear-gradient(135deg,#fff8ea,#ffe9c8);border:2px solid #f0b54a;color:#4a2f1a;box-shadow:0 8px 24px rgba(60,30,10,.35)}
+.isname2 b{display:block;font-size:clamp(20px,3.4vh,28px)}.isname2 span{font-size:clamp(11px,1.7vh,13.5px);color:#8a6a48;font-weight:600}
+@media (max-width:760px){#isheet .ispanel.stw{right:0;left:0;margin:0 auto;top:auto;bottom:8px;transform:none;width:calc(100% - 16px);height:78vh}}
