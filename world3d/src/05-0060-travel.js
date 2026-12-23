@@ -43,7 +43,7 @@ travelZone('travel_cn',0xc9c3b4,0xd8e4ee,(root,B,o)=>{
   for(const x of[-5,-1.7,1.7,5])box(.9,6,.9,0xc0392b,x,3,0,gate);box(11.6,.8,1.4,0xc0392b,0,6.2,0,gate);box(12.6,.5,2.2,0xd9a83a,0,6.9,0,gate);box(8,.6,1.6,0xd9a83a,0,7.6,0,gate);box(4,.5,1.4,0xd9a83a,0,8.2,0,gate);
   for(let i=0;i<4;i++){box(5-i*.8,1.5,5-i*.8,0xc0392b,16,1+i*2.1,-8,root);box(6-i*.8,.4,6-i*.8,0x2f3a2a,16,2.1+i*2.1,-8,root)}meshIn(root,coneOf(1.6,2,4),0xd9a83a,16,9.6,-8);
   for(let i=0;i<14;i++){const x=-14+i*2.1;box(.06,.8,.06,0x6a2a1a,x,5,4,root,{ns:true});glow(.9,1.1,.9,0xe0302a,x,4.3,4,root)}B(30,.08,.08,0x6a2a1a,0,5.4,4,{ns:true});
-  for(const x of[-4,4]){B(1.4,1,1,0x9a9a90,x,.5,6);B(1,1.1,.9,0xb0b0a4,x,1.5,6.1);B(.7,.5,.7,0xb0b0a4,x,2.3,6.2)}
+  for(const x of[-10,10]){B(1.4,1,1,0x9a9a90,x,.5,6);B(1,1.1,.9,0xb0b0a4,x,1.5,6.1);B(.7,.5,.7,0xb0b0a4,x,2.3,6.2)}
   for(const [x,z] of[[-14,-2],[14,6],[-15,8]])pineIn(root,x,z,1.2);
   addNpc(o,0,0,0,{path:[[-10,3.4],[10,3.4],[10,.4],[-10,.4]],sp:1.4,d:3});addNpc(o,6,2,-1.2,{male:false});
 });
@@ -98,7 +98,7 @@ travelZone('travel_br',0xf2d9a0,0xbfe4ff,(root,B,o)=>{
   const st=new THREE.Group();st.position.set(0,5,-17);st.scale.setScalar(1.5);root.add(st);box(1.5,3.4,1,0xf4f4f0,0,1.7,0,st);box(9,.7,.8,0xf4f4f0,0,3,0,st);box(1.1,1.1,1,0xf4f4f0,0,4,0,st);
   for(const [x,z] of[[-12,2],[13,3],[-5,-2],[9,-3],[-14,-6]])palmIn(root,x,z,1.2);
   for(const [x,z,c] of[[-6,7,0xcc4a4a],[2,9,0x4a7acc],[8,6.5,0xe0b04a],[-2,5.8,0x3add8a]]){B(.1,2,.1,0x555,x,1,z,{ns:true});meshIn(root,coneOf(1.8,.9,10),c,x,2.1,z);B(1.8,.12,.7,0xf6f6e0,x+.2,.1,z+1.2,{ns:true})}
-  addNpc(o,0,0,0,{path:[[-9,6],[9,6],[9,2],[-9,2]],sp:1.3,d:2});addNpc(o,-4,6.4,.5,{male:false});addNpc(o,5,4.2,-1,{});
+  addNpc(o,0,0,0,{path:[[-9,6],[9,6],[9,2],[-9,2]],sp:1.3,d:2});addNpc(o,-7.5,6.8,.5,{male:false});addNpc(o,5,4.2,-1,{});
 },[[-8,6],[8,6],[8,1.5],[-8,1.5]],{pos:[14,10,18],look:[0,3,-1]});
 /* 호주: 항구 + 조개껍질 모양 오페라하우스 */
 travelZone('travel_au',0x6ab85a,0xbfe4ff,(root,B,o)=>{

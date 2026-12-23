@@ -151,7 +151,7 @@
     lmBridge(root,40,-26,40);
     const cab=simpleCar(0xffd23f,'taxi');root.add(cab);ticks.push(T=>{cab.position.set(20+((T*5)%46),0,10.4);cab.rotation.y=0});
     const cab2=simpleCar(0xffd23f,'taxi');root.add(cab2);ticks.push(T=>{cab2.position.set(70-((T*5.5)%90),0,12);cab2.rotation.y=Math.PI});
-    npcs(o,[[-36,7,.4,'film',true,WP(0xe8402a)],[-28,7,-.3,'film',false,SK(0x2a5fa8)],[30,7,Math.PI,'strum',true,WP(0x2a2a38)],[38,6,.5,'wave',false,SK(0xf4d03a)]]);
+    npcs(o,[[-36,7,.4,'film',true,WP(0xe8402a)],[-28,8.4,-.3,'film',false,SK(0x2a5fa8)],[30,7,Math.PI,'strum',true,WP(0x2a2a38)],[38,6,.5,'wave',false,SK(0xf4d03a)]]);
     walkers(o,[[[[24,5],[50,5],[50,1],[24,1]],2.4,0,true,WP(0x3a8a4a,0x2a2a38)],[[[26,6],[50,6],[50,2],[26,2]],1.2,5,false,SK(0xe8a8c0)],[[[-46,6],[-24,6],[-24,0],[-46,0]],1.2,2,true,WP(0x2a5fa8)]]);
   });
   /* ===== 🇷🇺 러시아 ===== */
