@@ -66,4 +66,4 @@ EVS('크리에이터','AI 편집 툴','neon_stream_room||server+screen|AI 편집
 EVS('크리에이터','첫 영상 업로드','neon_stream_room||camera+lamp|첫 업로드');
 EVS('크리에이터','터진 영상','neon_stream_room||screen+confetti+flash|터진 영상');
 EVS('크리에이터','실버 버튼','neon_stream_room||trophy+sparkle|실버 버튼');
-EVS('크리에이터','골드 버튼','red_carpet||trophy+flash+confetti|골드 버튼');
+EVS('크리에이터','골드 버튼','museum_gala||trophy+flash+confetti|골드 버튼');

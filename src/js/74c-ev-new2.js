@@ -16,7 +16,7 @@ EVS('여행 가이드','폭우 속 일정','road|dim|rain+crowd+suitcase|우중 
 EVS('여행 가이드','히말라야 트레킹','everest_base||snow+team+crate|트레킹');
 EVS('여행 가이드','에베레스트 원정','everest_summit||snow+flag+alarm|원정');
 /* 🏺 고고학자 */
-EVS('고고학자','세계적 고고학자의 강연','assembly||screen+crowd+boss|특별 강연');
+EVS('고고학자','세계적 고고학자의 강연','planetarium_hall||screen+crowd+boss|특별 강연');
 EVS('고고학자','탐사 지도의 단서','dig_lab||board+stack+lamp|지도의 단서');
 EVS('고고학자','도굴범과의 협상','alley|dim|moon+boss+crate|도굴범');
 EVS('고고학자','탄소연대측정','dig_lab||screen+server+docs|연대 측정');
@@ -43,7 +43,7 @@ EVS('소믈리에','와이너리 제안','vineyard||docs+boss+money|와이너리
 /* ☕ 바리스타 */
 EVS('바리스타','바쁜 아침','shop_cafe||crowd+clock+sunrise|오픈 러시');
 EVS('바리스타','라떼아트가 손님 얼굴','shop_cafe||chat+heart+lamp|라떼아트');
-EVS('바리스타','카페 브랜드 대표','work_corp||docs+boss+money|브랜드 대표');
+EVS('바리스타','카페 브랜드 대표','gold_vault||docs+boss+money|브랜드 대표');
 EVS('바리스타','신메뉴 대박','shop_cafe||crowd+confetti+star|신메뉴');
 EVS('바리스타','로스팅 실험','coffee_farm||smoke+crate+lamp|로스팅');
 EVS('바리스타','농장의 위기','coffee_farm|dim|rain+alarm+crate|농장 위기');
@@ -79,7 +79,7 @@ EVS('가수','야외 페스티벌','cc_fest||crowd+flash+balloon|페스티벌');
 EVS('가수','첫 오디션 무대','music_show||spot+boss+clock|오디션 무대');
 EVS('가수','히트곡의 탄생','work_record||screen+star+confetti|히트곡');
 EVS('가수','단독 콘서트','festival_field||neon+crowd+flash|단독 콘서트');
-EVS('가수','연말 시상식','red_carpet||trophy+confetti+flash|연말 시상식');
+EVS('가수','연말 시상식','museum_gala||trophy+confetti+flash|연말 시상식');
 /* 🎧 래퍼 */
 EVS('래퍼','디스전','cc_rap|dim|crowd+spot+chatbub|디스전');
 EVS('래퍼','가사를 잊었다','cc_rap||alarm+spot+chatbub|가사 실종');
@@ -91,7 +91,7 @@ EVS('래퍼','대학 특강','lecture_courtyard||crowd+board+mic|특강');
 EVS('래퍼','첫 랩 배틀','cc_rap||crowd+spot+clock|랩 배틀');
 EVS('래퍼','믹스테이프','work_rap|night|lamp+mic+stack|믹스테이프');
 EVS('래퍼','서바이벌 방송','tv_dressing||camera+spot+crowd|서바이벌');
-EVS('래퍼','내 레이블','work_corp||docs+boss+money+flag|레이블');
+EVS('래퍼','내 레이블','gold_vault||docs+boss+money+flag|레이블');
 /* 💫 아이돌 */
 EVS('아이돌','레전드 그룹','star_practice||boss+star+clap|레전드 그룹');
 EVS('아이돌','팬 사인회','mall||heart+crowd+camera|사인회');

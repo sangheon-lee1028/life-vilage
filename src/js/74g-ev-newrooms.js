@@ -13,12 +13,12 @@ EVO('개발자','새벽 장애','server_room|night|alarm+server+screen|새벽 �
 EVO('개발자','출시냐 기술 부채냐','rooftop_summit||board+boss+clock|출시 vs 부채');
 EVO('개발자','창업 제안','sky_terrace||boss+docs+star|창업 제안');
 /* 🔨 판사 */
-EVO('판사','판결문 고민','home_study|night|stack+lamp+desk|판결문');
+EVO('판사','판결문 고민','archive_stacks|night|stack+lamp+desk|판결문');
 EVO('판사','조정 성공','meeting_room||clap+heart+docs|조정');
 EVO('판사','판결 후 항의 전화','corridor||phone+chatbub+alarm|항의 전화');
 EVO('판사','양형 연구회','seminar_hall||team+board+docs|양형 연구');
 EVO('판사','로스쿨 특강','seminar_hall||crowd+board+books|특강');
-EVO('판사','야간 영장 심사','home_study|night|docs+lamp+moon|야간 영장');
+EVO('판사','야간 영장 심사','archive_stacks|night|docs+lamp+moon|야간 영장');
 EVO('판사','어려운 판결','home_study|dim|gavelbox+heart+docs|어려운 판결');
 EVO('판사','세간의 이목','corridor||press+flash+crowd|세간의 이목');
 EVO('판사','법원장의 선택','lobby||flag+boss+docs|법원장');
@@ -54,14 +54,14 @@ EVO('영화감독','촬영 첫날','location_street||camera+clap+balloon|촬영 
 EVO('영화감독','비 오는 날의 촬영','location_street|dim|rain+camera+spot|우천 촬영');
 EVO('영화감독','단편 영화 한 편','home_study|night|camera+lamp+team|단편 영화');
 EVO('영화감독','관객과의 대화','screening_room||crowd+spot+chatbub|관객과의 대화');
-EVO('영화감독','시리즈 감독 제안','meeting_room||boss+docs+screen|시리즈 제안');
+EVO('영화감독','시리즈 감독 제안','ryokan_room||boss+docs+screen|시리즈 제안');
 /* 🏺 고고학자 */
 EVO('고고학자','탐사 지도의 단서','archive_room||board+stack+lamp|지도의 단서');
 EVO('고고학자','국립박물관 학예관','lobby||boss+docs+plant|학예관 제안');
 EVO('고고학자','세계적 고고학자의 강연','seminar_hall||screen+crowd+boss|특별 강연');
 /* 🎪 곡예사 */
 EVO('곡예사','파트너의 부상','physio_room|dim|bed+lamp+heart|파트너 부상');
-EVO('곡예사','해외 투어 계약','meeting_room||docs+boss+flag|투어 계약');
+EVO('곡예사','해외 투어 계약','ryokan_room||docs+boss+flag|투어 계약');
 EVO('곡예사','첫 공연 전날','backstage|night|clock+lantern|공연 전날');
 EVO('곡예사','정단원 오디션','dance_studio||boss+clock+spot|정단원 오디션');
 EVO('곡예사','야간 천막 연습','dance_studio|night|lamp+moon+dust|야간 연습');
@@ -91,7 +91,7 @@ EVO('바리스타','카페 브랜드 대표','atrium_lift||docs+boss+money|브�
 /* 🎧 래퍼 */
 EVO('래퍼','믹스테이프','home_study|night|lamp+mic+stack|믹스테이프');
 EVO('래퍼','가사 논란','conv_night|dim|phone+press+alarm|가사 논란');
-EVO('래퍼','프로듀서와의 만남','meeting_room||boss+screen+mic|프로듀서');
+EVO('래퍼','프로듀서와의 만남','ryokan_room||boss+screen+mic|프로듀서');
 EVO('래퍼','내 레이블','rooftop_summit||docs+boss+money+flag|레이블');
 /* 💉 간호사 */
 EVO('간호사','간호사님이 제일 좋아요','waiting_room||heart+balloon+chat|감사');
@@ -185,8 +185,8 @@ EVO('정보요원','내부 개혁 제안','meeting_room||board+boss+docs|개혁 
 EVO('배우','슬럼프','last_train|dim|lamp+stack+chatbub|슬럼프');
 EVO('배우','루머','conv_night|dim|press+phone+alarm|루머');
 EVO('배우','오디션 대기실','dressing_room||chat+clock+lamp|대기실');
-EVO('배우','첫 대본 리딩','meeting_room||team+docs+desk|대본 리딩');
-EVO('배우','광고 모델 계약','meeting_room||camera+docs+money|광고 계약');
+EVO('배우','첫 대본 리딩','ryokan_room||team+docs+desk|대본 리딩');
+EVO('배우','광고 모델 계약','ryokan_room||camera+docs+money|광고 계약');
 EVO('배우','영화 주연 제안','lounge||docs+boss+star|주연 제안');
 EVO('가수','컨디션 난조','dressing_room|dim|lamp+phone+chatbub|컨디션 난조');
 EVO('가수','작곡가 의뢰','home_study|night|desk+lamp+stack|작곡 의뢰');
@@ -195,17 +195,17 @@ EVO('아이돌','팬송 제작','home_study|night|heart+lamp+desk|팬송');
 EVO('아이돌','데뷔 조 평가','dance_studio|dim|boss+clock+board|데뷔 조 평가');
 EVO('아이돌','레전드 그룹','dance_studio||boss+star+clap|레전드 그룹');
 EVO('미스코리아','거울 앞의 하루','dressing_room||lamp+sparkle+clock|거울 앞');
-EVO('미스코리아','인터뷰 연습','meeting_room||boss+clock+chatbub|인터뷰 연습');
+EVO('미스코리아','인터뷰 연습','ryokan_room||boss+clock+chatbub|인터뷰 연습');
 EVO('미스코리아','본선 합숙','lounge||team+lamp+heart|본선 합숙');
 EVO('미스코리아','동기 참가자와의 우정','dressing_room||chat+heart+team|동기');
 EVO('미스코리아','장학재단 후원','lobby||docs+boss+plant|장학 후원');
 EVO('마술사','후배 마술사의 부탁','backstage||team+lamp+sparkle|후배의 부탁');
 EVO('마술사','새 마술 개발','greenhouse_hall|night|lamp+stack+sparkle|새 마술');
 EVO('마술사','라이벌 마술사','backstage|dim|spot+crowd+chatbub|라이벌전');
-EVO('마술사','기업 행사 계약','meeting_room||docs+boss+money|행사 계약');
+EVO('마술사','기업 행사 계약','ryokan_room||docs+boss+money|행사 계약');
 EVO('마술사','마술 클래스 개설','dance_studio||team+board+sparkle|마술 클래스');
 EVO('운동선수','가벼운 부상','physio_room||bed+chatbub+lamp|부상');
-EVO('운동선수','스폰서 계약','meeting_room||docs+boss+money|스폰서');
+EVO('운동선수','스폰서 계약','ryokan_room||docs+boss+money|스폰서');
 EVO('운동선수','국가대표 선발전','locker_room||boss+board+clock|선발전');
 /* 🌐 외교관 · 📰 기자 */
 EVO('외교관','비자 인터뷰','atrium_lift||desk+chat+docs|비자 인터뷰');
