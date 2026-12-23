@@ -5,7 +5,7 @@ EVS('여행 가이드','관광객이 한 명 사라졌다','mall||crowd+chatbub+
 EVS('여행 가이드','에베레스트 대장의 일상','everest_base||flag+team+snow|원정 대장');
 EVS('여행 가이드','공항의 소동','airport||suitcase+crowd+alarm|공항 소동');
 EVS('여행 가이드','인생 사진 투어','park||camera+crowd+sunrise|인생 사진');
-EVS('여행 가이드','투어 상품 기획','work_corp||board+docs+screen|상품 기획');
+EVS('여행 가이드','투어 상품 기획','greenhouse_hall||board+docs+screen|상품 기획');
 EVS('여행 가이드','오로라 사냥 밤','polar_base|night|star+sparkle+tint:44ff88|오로라 사냥');
 EVS('여행 가이드','여행 다큐 제안','tv_studio||camera+boss+docs|다큐 제안');
 EVS('여행 가이드','셰르파와의 약속','everest_base||lantern+heart+snow|셰르파');

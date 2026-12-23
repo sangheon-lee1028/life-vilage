@@ -108,14 +108,14 @@ EVS('영화감독','엑스트라가','film_set||crowd+camera+chatbub|엑스트�
 EVS('영화감독','촬영 첫날','film_set||camera+clap+balloon|촬영 첫날');
 EVS('영화감독','비 오는 날의 촬영','film_set|dim|rain+camera+spot|우천 촬영');
 EVS('영화감독','🏆 영화제 초청','red_carpet||trophy+flash+carpet|영화제 본선');
-EVS('영화감독','투자 유치','work_corp||docs+boss+money|투자 유치');
+EVS('영화감독','투자 유치','rooftop_summit||docs+boss+money|투자 유치');
 EVS('영화감독','편집실의 밤','work_record|night|screen+clock+lamp|편집실');
 EVS('영화감독','시리즈 감독 제안','work_corp||boss+docs+screen|시리즈 제안');
 EVS('영화감독','관객과의 대화','cinema||crowd+spot+chatbub|관객과의 대화');
 EVS('영화감독','영화계의 거장','red_carpet||trophy+flash+spot|거장');
 EVS('영화감독','단편 영화 한 편','film_set||camera+lamp+team|단편 영화');
 EVS('영화감독','장편 데뷔작','film_set||camera+crowd+spot|장편 데뷔');
-EVS('영화감독','흥행 감독의 선택','work_corp||money+screen+boss|흥행 감독');
+EVS('영화감독','흥행 감독의 선택','rooftop_summit||money+screen+boss|흥행 감독');
 EVS('영화감독','영화제의 밤','red_carpet|night|flash+trophy+lantern|영화제의 밤');
 /* 🎭 배우 */
 EVS('배우','슬럼프','practice_room|dim|lamp+stack+chatbub|슬럼프');
