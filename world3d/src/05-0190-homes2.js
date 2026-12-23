@@ -34,7 +34,7 @@ const winAt=(B,x,y,z,w,h,c)=>{B(w,h,.2,0xffffff,x,y,z);B(w-.4,h-.4,.1,c||0x9fd3f
   for(const z of[-3.4,-1.4,.6])B(.12,3.2,1.5,[0xcfa070,0xa8c0d8,0xd8a8c0][Math.abs(Math.floor(z))%3],-7.4,1.6,z+.3);
   for(const [x,z,c] of[[-1.4,4.6,0x3f9a4a],[7,4,0x3f9a4a]]){B(.8,.7,.8,0xb06a3a,x,.35,z);B(1,1.3,1,c,x,1.3,z)}
   const l=new THREE.PointLight(0xfff0d0,.7,28);l.position.set(0,4.2,0);root.add(l);
-  addNpc(o,3.4,2.6,Math.PI,{pose:'sit',y:.35,age:24,male:false});addNpc(o,6,-3.1,0,{pose:'game',y:0,age:23});
+  addNpc(o,3.4,2.6,Math.PI,{pose:'sit',y:.35,age:24,male:false});addNpc(o,6.8,-3.0,Math.PI,{pose:'game',age:23});
 })();
 /* ---- 원룸: 침대 · 주방 일체 · 빨래 건조대 ---- */
 (function(){

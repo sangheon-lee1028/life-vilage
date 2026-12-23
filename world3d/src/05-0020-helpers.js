@@ -65,7 +65,7 @@ function addNpc(o,x,z,yaw,opt){
   if(opt.job){spec.costume=opt.job;if(!opt.age)spec.age=Math.round(rand(24,34));spec.noProp=true;const of=opt.outfit;if(opt.tint&&of)spec.tint=of.jacket!=null?of.jacket:of.top}
   if(o.pretty)prettify(spec);
   const p=lazyPerson(spec,!!(opt.scale&&opt.scale<.7));
-  if(opt.fam)(o.fam=o.fam||[]).push({p,role:opt.fam,idx:opt.famIdx||0});   // 배우자·우리 아이 자리
+  if(opt.fam)(o.fam=o.fam||[]).push({p,role:opt.fam,idx:opt.famIdx||0,g:opt.famG});   // 배우자·우리 아이 자리
   if(opt.scale)p.g.scale.setScalar(opt.scale);scene.add(p.g);p.g.visible=false;
   if(opt.path){WALKERS2.push({p,o,path:opt.path,d:opt.d||rand(0,40),sp:opt.sp||1.6,lane:opt.lane||0,swim:!!opt.swim,y:opt.y,fr:opt.follow})}
   else{const pose=opt.pose||'idle',sit=['sit','study','game','cheers'].includes(pose),y=opt.y!==undefined?opt.y:(sit?.54-P_HIP*p.g.scale.x:0);
