@@ -1,5 +1,5 @@
 /* ===== 활동 소품: 같은 '집'이어도 공부 과목·게임·취미에 따라 주인공 앞에 전혀 다른 물건이 놓인다 =====
- * 게임이 알려 주는 act(예: studycode, hobbyart, gameconsole)에 맞는 소품 묶음을 주인공 앞에 보여 준다.
+ * 게임이 알려 주는 act(예: study, drama, gameconsole)에 맞는 소품 묶음을 주인공 앞에 보여 준다.
  * mode: 'desk' = 책상 위(앉은 자세), 'stand' = 바닥에 놓인 큰 가구·도구(선 자세) */
 const ACTP={};
 function addP(keys,mode,build){for(const k of keys)ACTP[k]={mode,build}}
@@ -51,7 +51,9 @@ function updateActProps(){
   let G=ACTG[a];if(!G){const g=new THREE.Group();scene.add(g);const r=def.build(g);G={g,tick:r&&r.tick};ACTG[a]=G}
   const y=me.g.rotation.y,fx=Math.sin(y),fz=Math.cos(y),m=me.g.position;
   if(def.mode==='shop'){if(!(S.scene.startsWith('shop_')||S.scene==='pcbang'))return;}
-  if(def.mode==='table'){const d=DESK_AT[S.scene==='home'?'home:'+S.wealth:S.scene],h=S.scene==='home'?curHome():SCENES[S.scene];if(d&&h){G.g.visible=true;G.g.scale.setScalar(1);G.g.rotation.y=0;G.g.position.set(h.root.position.x+d[0],d[1],d[2]+.3)}return}
+  if(def.mode==='table'||def.mode==='desk'){   /* 책상 위: 집마다 정해 둔 책상 자리에 놓는다(소품이 공중에 뜨지 않게) */
+    const d=DESK_AT[S.scene==='home'?'home:'+S.wealth:S.scene],h=S.scene==='home'?curHome():SCENES[S.scene],tb=def.mode==='table';
+    if(d&&h){G.g.visible=true;G.g.scale.setScalar(tb?1:1.1);G.g.rotation.y=0;G.g.position.set(h.root.position.x+d[0],d[1],d[2]+(tb?.3:.1))}return}
   G.g.visible=true;G.g.rotation.y=y;
   const rx=-Math.cos(y),rz=Math.sin(y);if(def.mode==='shop'){const dx=camera.position.x-m.x,dz=camera.position.z-m.z,dl=Math.hypot(dx,dz)||1;G.g.position.set(m.x+dx/dl*3.6,0,m.z+dz/dl*3.6);G.g.rotation.y=Math.atan2(dx,dz);G.g.scale.setScalar(1.9)}else if(def.mode==='desk'){G.g.position.set(m.x+fx*.5+rx*.8,deskY(),m.z+fz*.5+rz*.8);G.g.scale.setScalar(2.2);if(!G.was||G.rot===undefined)G.rot=Math.atan2(camera.position.x-G.g.position.x,camera.position.z-G.g.position.z);G.g.rotation.y=G.rot}else{G.g.position.set(m.x+fx*1.7,0,m.z+fz*1.7);G.g.scale.setScalar(1.9)}
   if(G.tick)G.tick(T);

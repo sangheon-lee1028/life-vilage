@@ -129,6 +129,14 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(b))); self.send_header("Cache-Control", "no-store")
         self.end_headers(); self.wfile.write(b)
 
+    def _page(self, f):
+        """화면(html)을 보낼 때 '이 서버에는 그림 도우미·AI 가 있다'는 표시를 머리에 넣는다.
+        게임이 /api/status 를 따로 물어보지 않아도 되므로, 서버 없이 열 때 404 가 나지 않는다."""
+        b = f.read_bytes()
+        flag = ('<script>window.__LIFE_SRV=' + json.dumps({"ai": bool(KEY), "gemini": bool(GKEY), "assets": True}) + ';</script>').encode()
+        i = b.find(b"<head>")
+        return b[:i + 6] + flag + b[i + 6:] if i >= 0 else flag + b
+
     def do_GET(self):
         path = urlsplit(self.path).path
         if path == "/api/status":
@@ -138,9 +146,9 @@ class H(BaseHTTPRequestHandler):
         if path.startswith("/assets/"):
             return self._asset(path)
         if path in ("/needed-photos.html", "/village.html"):
-            return self._send(200, (ROOT / path.lstrip("/")).read_bytes(), "text/html; charset=utf-8")
+            return self._send(200, self._page(ROOT / path.lstrip("/")), "text/html; charset=utf-8")
         if path in ("/", "/index.html"):
-            return self._send(200, (ROOT / "index.html").read_bytes(), "text/html; charset=utf-8")
+            return self._send(200, self._page(ROOT / "index.html"), "text/html; charset=utf-8")
         self._send(404, "not found", "text/plain")
 
     def _asset(self, path):

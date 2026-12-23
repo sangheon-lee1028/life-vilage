@@ -49,7 +49,7 @@ function ask(msg){
 }
 $('restart').onclick=async()=>{if(await ask('지금 인생을 버리고 새로 뽑을까요?')){try{localStorage.removeItem('god_life_v1')}catch(e){}$('end').hidden=true;newLife()}};
 (async()=>{
-  if(location.hostname==='localhost'||location.hostname==='127.0.0.1'){try{const r=await fetch('/api/status',{signal:AbortSignal.timeout(2500)});AI_ON=r.ok&&(await r.json()).ai===true}catch(e){AI_ON=false}}else AI_ON=false;
+  AI_ON=!!(window.__LIFE_SRV&&window.__LIFE_SRV.ai===true);   /* server.py 가 넣어 준 표시(없으면 AI 꺼짐) */
   const had=load();
   /* 이어하기: 재능별 게임 코드 묶음(97b)이 필요하면 먼저 불러온다 — 그 묶음의 선택창에서 멈춰 있던 판을 그리다 멈추지 않게 */
   let resume=null;

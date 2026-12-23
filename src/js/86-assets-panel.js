@@ -5,7 +5,8 @@
 const GEMINI_STYLE='한국을 배경으로 한 인생 시뮬레이션 게임의 일러스트. 따뜻한 감성의 2D 일러스트(약간 도트·픽셀 게임 감성이 섞인 부드러운 그림), 선명한 색감, 단순한 면 처리, 얇은 외곽선, 2.5~3등신의 귀여운 캐릭터, 모든 장면에서 같은 그림체. 16:9 가로 비율. 그림 안에 글자·숫자·로고·워터마크를 넣지 말 것. 실제 브랜드·실존 인물·실제 종교/정당의 이름과 상징은 쓰지 말 것. 폭력·자해·범죄는 직접 보여 주지 말고 분위기·실루엣·소품으로만 표현할 것.';
 const assetSrv={ok:false,gemini:false};
 const ASSET_PRESENT=new Map();                       /* 'kind/id' -> 확장자 (서버가 알려 준 현재 파일들) */
-async function assetStatus(){try{const j=await (await fetch('/api/status',{cache:'no-store'})).json();assetSrv.ok=j&&j.assets===true;assetSrv.gemini=!!(j&&j.gemini)}catch(e){assetSrv.ok=false}return assetSrv}
+/* python server.py 가 화면을 보낼 때 window.__LIFE_SRV 표시를 넣어 준다. 표시가 없으면 서버가 없는 것이라 따로 묻지 않는다(404 방지) */
+async function assetStatus(){const j=window.__LIFE_SRV;assetSrv.ok=!!(j&&j.assets===true);assetSrv.gemini=!!(j&&j.gemini);return assetSrv}
 function resetAsset(key){const [kind,...r]=key.split('/'),id=r.join('/');for(const e of assetExts()){const u=assetUrl(kind,id,e);ASSET_STATE.delete(u);ASSET_WARNED.delete(u);ASSET_BUST.set(u,Date.now())}ASSET_WARNED.delete(assetUrl(kind,id))}
 async function syncAssets(first){
   if(!assetSrv.ok)return false;
