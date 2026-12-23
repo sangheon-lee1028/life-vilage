@@ -21,24 +21,24 @@ EVS('정보요원','작전관의 결단','war_room|dim|alarm+screen+clock|결단
 EVS('정보요원','해외 거점장','airport||suitcase+flag+boss|해외 거점');
 /* 🧊 극지 연구원 */
 EVS('극지 연구원','극지 연구소장','polar_lab||flag+board+clap|연구소장');
-EVS('극지 연구원','오로라가 열린 밤','polar_base|night|star+sparkle+tint:44ff88|오로라');
-EVS('극지 연구원','펭귄 개체 수','polar_base||snow+board|펭귄 조사');
-EVS('극지 연구원','빙하 시추 성공','polar_base||confetti+crate+snow|시추 성공');
-EVS('극지 연구원','눈보라 속 고립','polar_base|dim|snow+alarm+smoke|눈보라');
+EVS('극지 연구원','오로라가 열린 밤','aurora_camp|night|star+sparkle+tint:44ff88|오로라');
+EVS('극지 연구원','펭귄 개체 수','aurora_camp||snow+board|펭귄 조사');
+EVS('극지 연구원','빙하 시추 성공','aurora_camp||confetti+crate+snow|시추 성공');
+EVS('극지 연구원','눈보라 속 고립','aurora_camp|dim|snow+alarm+smoke|눈보라');
 EVS('극지 연구원','다큐멘터리 촬영','polar_base||camera+flash+spot|다큐 촬영');
 EVS('극지 연구원','한국 음식의 밤','polar_lab||food+lantern+team|한식의 밤');
 EVS('극지 연구원','위성 통신 장애','polar_lab|dim|server+alarm+screen|통신 장애');
 EVS('극지 연구원','기후 변화 강연','assembly||screen+crowd+board|기후 강연');
 EVS('극지 연구원','가족의 영상 편지','polar_lab|night|screen+heart+lamp|영상 편지');
-EVS('극지 연구원','영하 50도','polar_base||snow+smoke|영하 50도');
+EVS('극지 연구원','영하 50도','aurora_camp||snow+smoke|영하 50도');
 EVS('극지 연구원','빙하 속도 측정','polar_base||board+cone+snow|빙하 측정');
 EVS('극지 연구원','대학 강의 초빙','lecture_courtyard||board+books+crowd|특강');
 EVS('극지 연구원','바다 얼음 위의 고래','ocean_deck||snow+sparkle+ship|고래');
 EVS('극지 연구원','극지 에세이','work_writer||books+desk+lamp|에세이');
 EVS('극지 연구원','첫 현장 실습','polar_base||team+cone+snow|현장 실습');
-EVS('극지 연구원','기나긴 겨울밤','polar_base|night|moon+snow+lamp|극야');
+EVS('극지 연구원','기나긴 겨울밤','aurora_camp|night|moon+snow+lamp|극야');
 EVS('극지 연구원','얼음 코어의 발견','polar_lab||spot+crate+sparkle|얼음 코어');
-EVS('극지 연구원','기지 대장','polar_base||flag+clap+snow|기지 대장');
+EVS('극지 연구원','기지 대장','aurora_camp||flag+clap+snow|기지 대장');
 /* 🌊 해양 탐사원 */
 EVS('해양 탐사원','해양 탐사 대장','ocean_deck||flag+clap+ship|탐사 대장');
 EVS('해양 탐사원','빛나는 심해 생물','ocean_sub|night|sparkle+tint:44ffcc|심해 생물');
