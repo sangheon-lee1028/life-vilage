@@ -49,7 +49,7 @@ EVS('해양 탐사원','산호 복원','ocean_floor||sparkle+plant+heart|산호 
 EVS('해양 탐사원','고래와의 만남','ocean_sub||sparkle+star|고래');
 EVS('해양 탐사원','해양 영상 콘텐츠','ocean_deck||camera+flash+screen|콘텐츠 계약');
 EVS('해양 탐사원','심해의 고요','ocean_sub|night|dust+sparkle|심해의 고요');
-EVS('해양 탐사원','새 탐사 구역','ocean_deck||board+docs+boss|탐사 제안');
+EVS('해양 탐사원','새 탐사 구역','yacht_deck||board+docs+boss|탐사 제안');
 EVS('해양 탐사원','출항 전야','ocean_deck|night|lantern+moon+ship|출항 전야');
 EVS('해양 탐사원','갑판 위의 일출','ocean_deck||sunrise+rays|일출');
 EVS('해양 탐사원','로봇 팔 고장','ocean_sub||alarm+smoke+server|로봇 팔');
@@ -64,12 +64,12 @@ EVS('마술사','월드 투어','magic_stage||flag+spot+crowd|월드 투어');
 EVS('마술사','생일 파티 공연','birthdayparty||balloon+confetti+spot|생일 공연');
 EVS('마술사','거리 공연 대박','alley||crowd+sparkle+lantern|거리 공연');
 EVS('마술사','바 마술 한 판','magic_bar|night|spot+sparkle+chat|바 마술');
-EVS('마술사','방송 오디션','tv_studio||camera+spot+boss|방송 오디션');
-EVS('마술사','기업 행사 계약','work_corp||docs+boss+money|행사 계약');
+EVS('마술사','방송 오디션','tv_dressing||camera+spot+boss|방송 오디션');
+EVS('마술사','기업 행사 계약','yacht_deck||docs+boss+money|행사 계약');
 EVS('마술사','마술 클래스 개설','lecture_courtyard||team+board+sparkle|마술 클래스');
 EVS('마술사','마술 대회 출전','magic_stage||spot+clap+trophy|마술 대회');
 EVS('마술사','후배 마술사의 부탁','practice_room||team+lamp+sparkle|후배의 부탁');
-EVS('마술사','해외 초청 공연','concert_hall||flag+spot+flash|해외 공연');
+EVS('마술사','해외 초청 공연','festival_field||flag+spot+flash|해외 공연');
 EVS('마술사','토크쇼 게스트','tv_studio||camera+clap+star|토크쇼');
 EVS('마술사','자선 공연','volunteer||crowd+balloon+heart|자선 공연');
 EVS('마술사','라이벌 마술사','magic_stage|dim|spot+crowd+chatbub|라이벌전');
@@ -78,7 +78,7 @@ EVS('마술사','새 마술 개발','practice_room|night|lamp+stack+sparkle|새 
 EVS('마술사','거리에서의 첫 공연','park||crowd+sparkle+rays|첫 공연');
 EVS('마술사','바 공연 계약','magic_bar||docs+boss+lamp|바 계약');
 EVS('마술사','무대 마술 오디션','magic_stage||spot+boss+clock|오디션');
-EVS('마술사','TV 스타 마술사','tv_studio||flash+camera+confetti|TV 스타');
+EVS('마술사','TV 스타 마술사','tv_dressing||flash+camera+confetti|TV 스타');
 /* 🌟 연예인 */
 /* 👑 미스코리아 */
 EVS('미스코리아','글로벌 대회 대표','miss_stage||flag+spot+flash|글로벌 대회');
@@ -86,14 +86,14 @@ EVS('미스코리아','거울 앞의 하루','beauty_salon||lamp+sparkle+clock|�
 EVS('미스코리아','프로필 촬영','work_photo||camera+flash+spot|프로필 촬영');
 EVS('미스코리아','한복 심사','miss_stage||spot+boss+lantern|한복 심사');
 EVS('미스코리아','봉사활동 평가','volunteer||crowd+heart+balloon|봉사 평가');
-EVS('미스코리아','방송 출연 제안','tv_studio||camera+boss+docs|방송 제안');
+EVS('미스코리아','방송 출연 제안','tv_dressing||camera+boss+docs|방송 제안');
 EVS('미스코리아','뷰티 브랜드 모델','work_photo||camera+docs+money|브랜드 모델');
 EVS('미스코리아','영어 인터뷰','tv_studio||camera+chatbub+board|영어 인터뷰');
 EVS('미스코리아','동기 참가자와의 우정','star_practice||chat+heart+team|동기');
 EVS('미스코리아','장학재단 후원','coworking_loft||docs+boss+plant|장학 후원');
 EVS('미스코리아','인터뷰 연습','star_practice||boss+clock+chatbub|인터뷰 연습');
 EVS('미스코리아','아침 러닝과 식단','sport_run||sunrise+food|아침 러닝');
-EVS('미스코리아','입상 후 첫 방송','tv_studio||flash+camera+confetti|입상 후');
+EVS('미스코리아','입상 후 첫 방송','tv_dressing||flash+camera+confetti|입상 후');
 EVS('미스코리아','보석 브랜드 모델','work_photo||spot+sparkle+camera|보석 모델');
 EVS('미스코리아','장학생 선발','scholarship_hall||clap+boss+trophy|장학생 선발');
 EVS('미스코리아','지역 예선 무대','miss_stage||spot+crowd+clap|지역 예선');
@@ -102,7 +102,7 @@ EVS('미스코리아','최종 심사 무대','miss_stage||spot+flash+confetti|�
 EVS('미스코리아','방송인·모델로서의 도약','red_carpet||flash+carpet+star|도약');
 /* 🎬 영화감독 */
 EVS('영화감독','투자자의 압박','work_corp|dim|boss+docs+money|투자자');
-EVS('영화감독','🎬 영화제 초청','red_carpet||flash+flag|영화제 초청');
+EVS('영화감독','🎬 영화제 초청','drive_in_cinema||flash+flag|영화제 초청');
 EVS('영화감독','캐스팅 고민','film_set||board+chat+docs|캐스팅');
 EVS('영화감독','엑스트라가','film_set||crowd+camera+chatbub|엑스트라');
 EVS('영화감독','촬영 첫날','film_set||camera+clap+balloon|촬영 첫날');
@@ -110,13 +110,13 @@ EVS('영화감독','비 오는 날의 촬영','film_set|dim|rain+camera+spot|우
 EVS('영화감독','🏆 영화제 초청','red_carpet||trophy+flash+carpet|영화제 본선');
 EVS('영화감독','투자 유치','rooftop_summit||docs+boss+money|투자 유치');
 EVS('영화감독','편집실의 밤','work_record|night|screen+clock+lamp|편집실');
-EVS('영화감독','시리즈 감독 제안','coworking_loft||boss+docs+screen|시리즈 제안');
+EVS('영화감독','시리즈 감독 제안','yacht_deck||boss+docs+screen|시리즈 제안');
 EVS('영화감독','관객과의 대화','cinema||crowd+spot+chatbub|관객과의 대화');
 EVS('영화감독','영화계의 거장','red_carpet||trophy+flash+spot|거장');
-EVS('영화감독','단편 영화 한 편','film_set||camera+lamp+team|단편 영화');
-EVS('영화감독','장편 데뷔작','film_set||camera+crowd+spot|장편 데뷔');
+EVS('영화감독','단편 영화 한 편','drive_in_cinema||camera+lamp+team|단편 영화');
+EVS('영화감독','장편 데뷔작','drive_in_cinema||camera+crowd+spot|장편 데뷔');
 EVS('영화감독','흥행 감독의 선택','rooftop_summit||money+screen+boss|흥행 감독');
-EVS('영화감독','영화제의 밤','red_carpet|night|flash+trophy+lantern|영화제의 밤');
+EVS('영화감독','영화제의 밤','drive_in_cinema|night|flash+trophy+lantern|영화제의 밤');
 /* 🎭 배우 */
 EVS('배우','슬럼프','practice_room|dim|lamp+stack+chatbub|슬럼프');
 EVS('배우','루머','red_carpet|dim|press+phone+alarm|루머');
@@ -124,14 +124,14 @@ EVS('배우','시상식 소감','red_carpet||trophy+spot+flash|시상식 소감'
 EVS('배우','대사를 잊어버렸다','film_set||camera+clock+chatbub|NG');
 EVS('배우','첫 대본 리딩','work_set||team+docs+desk|대본 리딩');
 EVS('배우','감정신의 하루','film_set|dim|spot+camera|감정신');
-EVS('배우','드라마 주연 발탁','tv_studio||boss+confetti+camera|주연 발탁');
+EVS('배우','드라마 주연 발탁','tv_dressing||boss+confetti+camera|주연 발탁');
 EVS('배우','연기 대상 후보','red_carpet||trophy+flash+carpet|대상 후보');
 EVS('배우','영화 주연 제안','coworking_loft||docs+boss+star|주연 제안');
-EVS('배우','광고 모델 계약','work_photo||camera+docs+money|광고 계약');
+EVS('배우','광고 모델 계약','yacht_deck||camera+docs+money|광고 계약');
 EVS('배우','해외 작품 오디션','film_set||flag+boss+camera|해외 오디션');
 EVS('배우','연극 무대','club_theater||spot+crowd+lantern|연극 무대');
-EVS('배우','국민 배우의 하루','red_carpet||crowd+flash+star|국민 배우');
+EVS('배우','국민 배우의 하루','drive_in_cinema||crowd+flash+star|국민 배우');
 EVS('배우','오디션 대기실','practice_room||chat+clock+lamp|대기실');
 EVS('배우','조연의 한 장면','film_set||camera+clap+spot|조연');
-EVS('배우','첫 주연','film_set||spot+confetti+camera|첫 주연');
+EVS('배우','첫 주연','drive_in_cinema||spot+confetti+camera|첫 주연');
 EVS('배우','톱 배우의 선택','red_carpet|dim|spot+chatbub+star|톱 배우');
