@@ -231,15 +231,6 @@ function openShop(mode){
   return `${sp.ico} ${eul(sp.n)} 열었다! 이제 사장님이다. (-${cost}만원${disc?', 수련 경력 인정':''})`;
 }
 APPLY.shopMode={solo:()=>openShop('solo'),franchise:()=>openShop('franchise')};
-CH.shopLearn={title:'🍳 어떤 가게에서 일을 배울까?',text:s=>'대학 대신 장사의 길을 택했다. 일을 배울 가게를 골라야 한다.',opts:Object.keys(SHOPS).map(k=>({id:k,label:`${SHOPS[k].ico} ${SHOPS[k].n}`,desc:SHOPS[k].desc}))};
-APPLY.shopLearn={};for(const k of Object.keys(SHOPS))APPLY.shopLearn[k]=()=>{S.trainee.kind=k;S.hist.push(`${S.year} ${SHOPS[k].n}에서 일을 배우기 시작`);return `${SHOPS[k].ico} ${SHOPS[k].n}에서 일을 배우기 시작했다. 월급을 모아 내 가게를 꿈꾼다.`};
-CH.traineeDone={title:'🎓 장사 수련을 마쳤다',text:s=>`${eun(s.name)} 이제 가게 운영을 어느 정도 배웠다. 어떻게 할까?`,opts:[
- {id:'open',label:'독립해서 내 가게를 연다',desc:'수련 경력으로 창업 비용이 30% 줄고 시작 레벨이 올라요'},
- {id:'more',label:'조금 더 배운다',desc:'기술과 자금을 더 쌓아요'}]};
-APPLY.traineeDone={
- open:()=>{S.bizPick=S.trainee.kind;S.pending='shopMode';return '독립을 결심했다. 어떤 방식으로 시작할까?'},
- more:()=>{S.trainee.skill=6;applyFx({spec:2});return '조금 더 배우기로 했다. 서두르지 않기로 했다.'}
-};
 CH.bizManage={title:'🏪 가게 운영 회의',text:s=>`${s.biz?s.biz.type:'가게'} 운영 ${Math.floor((s.biz?s.biz.t:0)/4)}년 차. 이번에 힘을 쏟을 곳은?`,opts:s=>{const b=s.biz||{};return [
  {id:'hire',label:'직원 고용',desc:'계절당 인건비 60만원, 매출 +110. 사장님의 멘탈이 편해져요',lock:()=>(b.staff||0)>=3?'직원은 최대 3명':null},
  {id:'sns',label:'SNS·광고 홍보',desc:'-40만원. 4계절 동안 매출이 올라요',lock:()=>s.money<40?'자금 40만원 필요':null},
@@ -337,13 +328,6 @@ function verdict(){
   return `${juv?'소년원 송치':'징역'} ${years}계절(약 ${(years/4).toFixed(1)}년)을 선고받았다… ${juv?'소년원':'교도소'}의 문이 닫혔다. (멘탈 -12, 행복 -12)`;
 }
 APPLY.trial={attend:()=>verdict()};
-CH.tempt={title:'😈 무리의 제안',text:s=>`무리가 돈이 되는 "큰 건"을 제안했다. ${eun(s.name)} 어떻게 할까?`,opts:[
- {id:'join',label:'함께 훔친다',desc:'돈이 되지만 경찰에 잡힐 위험이 커요'},
- {id:'refuse',label:'거절하고 발을 뺀다',desc:'위험한 일에서 한 발 물러나요'}]};
-APPLY.tempt={
- join:()=>{const g=ri(60,140);S.money+=g;S.delinq=cl((S.delinq||0)+8);if(Math.random()<.5){startCrime('theft');return `남의 물건에 손을 댔다. (+${g}만원)`}return `무사히 넘어갔다. (+${g}만원) 하지만 불안이 가시지 않는다.`},
- refuse:()=>{S.delinq=Math.max(0,(S.delinq||0)-5);applyFx({mental:2});return '거절했다. 무리의 눈초리가 따가웠지만 마음은 편했다. (일탈 지수 -5)'}
-};
 function showChoice(){
   const el=$('choice');
   if(!S||!S.pending||S.over){el.hidden=true;window._lastChoice=null;return}

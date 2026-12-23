@@ -472,11 +472,6 @@ function tick(){
       S.stage='gap';S.stageT=0;S.prog=0;S.prison=null;S.milCase=false;applyFx({mental:5,happy:6});S.hist.push(`${S.year} 출소`);
     }
   }
-  if(S.stage==='trainee'&&S.trainee){
-    const tr=S.trainee;applyFx({money:140,health:-2,mental:-1,spec:1});tr.skill+=3+((a==='study'||a==='jobprep')?2:0);
-    const sp=SHOPS[tr.kind]||SHOPS.cafe;
-    if(tr.skill>=12&&S.money>=Math.round(sp.cost*.7)&&!S.pending)S.pending='traineeDone';
-  }
   /* 일탈·괴롭힘 후속 */
   if(S.bulliedT>0){
     S.bulliedT--;
