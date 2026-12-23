@@ -799,16 +799,23 @@ window.__tickOff=(name,off)=>{const x=__TS.find(y=>y.name===name);if(!x)return f
 /* ===== 🚫 행동을 막는 규칙(invalid) =====
  * invalid(a) 는 "이 행동을 지금 해도 되는가"를 묻는다(막으면 이유 글, 괜찮으면 null). 규칙 하나를 이렇게 등록한다:
  *     invalidRule('이름', a=>{ ...; return '막는 이유';  // 막음
- *                                 return null;        // 괜찮음(뒤 규칙은 안 봄)
- *                                 // 아무것도 안 돌려주면 다음 규칙으로 넘어감 });
+ *                                 // 아무것도 안 돌려주면(undefined) 다음 규칙으로 넘어감 });
  *     invalidRule('이름', a=>..., true);   // 마지막 인자 true: 다른 규칙·기본 검사가 다 괜찮다고 한 뒤에 본다(나이·상황 자격 검사처럼)
+ *  ⚠ 막는 게 아니라 "이 행동은 괜찮다"고 못 박고 싶을 때(뒤 규칙을 안 보게 할 때)만 null 을 돌려주는데,
+ *    그러면 다른 규칙이 전부 꺼진다. 그래서 null 을 돌려주는 규칙은 적용할 행동을 4번째 인자로 꼭 밝힌다:
+ *     invalidRule('이름', a=>..., false, ['work'])        // 이 행동일 때만 규칙을 부른다. 다른 행동은 그냥 지나간다
+ *     invalidRule('이름', a=>..., false, a=>!!MIL[a])     // 함수로 적어도 된다
+ *    밝히지 않고 null 을 돌려주면 그 행동은 지금처럼 동작하지만, 목록 window.__invalidNull 에 이름이 남고 콘솔에 경고가 한 번 뜬다
+ *    (tools/rules_check.js 가 이 목록이 비어 있는지 본다).
  * 순서는 hookIn 과 같다(파일 위치 순서, 바깥쪽 규칙이 먼저). 목록: __invalidRules() */
-const __IR=window.__IR=[];
-function invalidRule(name,fn,late){
+const __IR=window.__IR=[];window.__invalidNull={};
+function invalidRule(name,fn,late,acts){
   const h=hookIn('invalid',name);__IR.push({name,late:!!late,pos:typeof __FILEPOS!=='undefined'?+__FILEPOS||0:0,seq:hookIn.n,file:typeof __FILENAME!=='undefined'?__FILENAME:''});
+  const mine=a=>!acts||(typeof acts==='function'?acts(a):acts.includes(a));
+  const leak=(a,m)=>{if(m===null&&!acts){const L=window.__invalidNull;if(!L[name]){L[name]=[];console.warn('[invalid 규칙] '+name+' 이(가) null 을 돌려줘 뒤 규칙을 모두 건너뜁니다. 적용할 행동을 4번째 인자로 밝혀 주세요.')}if(!L[name].includes(a))L[name].push(a)}};
   h.wrap=function(a){
-    if(!late){const m=fn.call(this,a);if(m!==undefined)return m;return h.apply(this,arguments)}
-    const r=h.apply(this,arguments);if(r)return r;const m=fn.call(this,a);return m===undefined?r:m};
+    if(!late){if(!mine(a))return h.apply(this,arguments);const m=fn.call(this,a);leak(a,m);if(m!==undefined)return m;return h.apply(this,arguments)}
+    const r=h.apply(this,arguments);if(r)return r;if(!mine(a))return r;const m=fn.call(this,a);return m===undefined?r:m};
 }
 window.__invalidRules=()=>__IR.slice().sort((a,b)=>a.pos-b.pos||a.seq-b.seq).reverse().map(x=>x.name+(x.late?' (마지막)':'')+'  ← '+(x.file||x.pos));
 
@@ -12665,7 +12672,7 @@ __FILEPOS=189;__FILENAME="89d-month-pick.js";
   ACT.work={n:'일에 집중',i:'💼',fx:{spec:3,money:40,mental:-2,happy:-1}};
   NARR.work=n=>{const t=(S&&S.job&&S.job.title)||'일';return pick([`${eun(n)} ${t} 일에 온 힘을 쏟았다. 야근도 마다하지 않았다.`,`${ga(n)} 이번에는 일에만 집중했다. 선배가 "요즘 달라졌네" 하고 웃었다.`,`${eun(n)} 맡은 일을 끝까지 파고들었다. 실력이 한 뼘 자랐다.`])};
   try{W3_MAP.work={scene:'home',pose:'idle'}}catch(e){}
-  invalidRule('일터-없음',function(a){if(a==='work'){return (S&&(S.stage==='job'||S.stage==='biz'))?null:'일하는 곳이 없어요.'}});
+  invalidRule('일터-없음',function(a){if(a==='work'){return (S&&(S.stage==='job'||S.stage==='biz'))?null:'일하는 곳이 없어요.'}},false,['work']);
   /* 일에 집중한 달은 승진 근무 개월이 한 번 더 쌓인다 */
   hookPost('routeStep','month-pick-2',function(a,L){try{if(a==='work'&&S.stage==='job'&&S.job&&ROUTES[S.job.title]){const t=S.job.title,o=rtOf(t);rtSet(t,{m:(o.m||0)+1})}}catch(e){}});
 
@@ -12692,7 +12699,7 @@ __FILEPOS=189;__FILENAME="89d-month-pick.js";
   for(const [k,m] of Object.entries(MIL)){
     ACT[k]={n:m.n,i:m.i,fx:m.fx};NARR[k]=n=>`${ga(n)} ${pick(m.t)}`;
     try{W3_MAP[k]={scene:m.sc[0],pose:slPoseOf(m.sc[0])}}catch(e){}}
-  invalidRule('군대-카드',function(a){if(MIL[a])return S&&S.stage==='army'?null:'군대에 있을 때만 할 수 있어요.'});
+  invalidRule('군대-카드',function(a){if(MIL[a])return S&&S.stage==='army'?null:'군대에 있을 때만 할 수 있어요.'},false,a=>!!MIL[a]);
   const milOpts=()=>Object.keys(MIL).map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1]);
   /* 군 복무 중 민간 이야기는 나오지 않게: 선택창은 군대·시대·사건 것만, 우연한 일은 군대 것만 */
   const MIL_EV=/^(army$|sl_bbq|sl_army|sf_|era_|gg_|police|trial|rt_off)/;
@@ -12840,7 +12847,7 @@ __FILEPOS=190;__FILENAME="89e-scene-quota.js";
   try{W3_MAP.groupstudy={scene:'study_cafe',pose:'study'}}catch(e){}
   invalidRule('같이공부-친구없음',function(a){
     if(a==='groupstudy')return (S&&['middle','high','univ'].includes(S.stage))?null:'같이 공부할 친구가 없어요.';
-  });
+  },false,['groupstudy']);
 
   /* ---- 직장 생활 방향(처음 취업할 때 한 번) ---- */
   /* 결혼했든 안 했든 늘 묻는다. 처지에 맞게 말만 바꾼다 */
@@ -17687,7 +17694,7 @@ __W3DEFER.push(['05-0260-actprops.js#19',__w3dB(177),33]);
 const ACTG={};
 const DESK_Y={home_goshiwon:1.07,home_share:1.17,home_oneroom:1.17,home_jeonse:1.17,home_newly:1.17};
 function deskY(){if(S.scene==='home')return S.wealth==='rich'?1.27:S.wealth==='poor'?1.08:1.23;return DESK_Y[S.scene]||1.2}
-const SHOP_SC={bizsns:1.3,bizdelivery:1.35,bizclose:1.5};   /* 크게 놓으면 화면을 가리는 소품은 작게 */
+const SHOP_SC={bizsns:1.3,bizdelivery:1.35,bizclose:1.5,bizhire:1.55};   /* 크게 놓으면 화면을 가리는 소품은 작게 */
 function updateActProps(){
   const a=S.act,def=a&&ACTP[a],homeLike=S.scene==='home'||S.scene.startsWith('home_');
   for(const k in ACTG){ACTG[k].was=ACTG[k].g.visible;ACTG[k].g.visible=false}
