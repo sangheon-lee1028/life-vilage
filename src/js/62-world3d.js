@@ -123,7 +123,7 @@ const W3_SETS=[
   ['date_cafe','sit',['datecafe']],['date_book','sit',['datebook']],['date_river','walk',['dateriver']],['date_gallery2','gaze',['dategallery']],['date_picnic','sit',['datepicnic']],['date_tower2','gaze',['datetower']],
   ['studygroup','sit',['studygroup']],['jobfair','walk',['jobfair']],['mbti','sit',['mbti']],['bff_hang','sit',['bffhang']],
   ['shop_cafe','sit',['blind']],
-  ['home','study',['studykor','studymath','studyeng','studysci','studysoc','studycode','hobbywrite']],
+  ['home','study',['hobbywrite']],
   ['home','game',['gamepc','gamestream','gameconsole','gamemobile','secondhand','online']],
   ['home','sit',['drama','heartfelt']],
   ['home','idle',['hobbyart','hobbymusic','hobbyphoto','hobbycook']],

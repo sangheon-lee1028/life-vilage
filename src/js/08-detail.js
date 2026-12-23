@@ -17,13 +17,6 @@ const DETAIL={
   {id:'warehouse',label:'📦 택배 상하차',desc:'돈 많이, 체력 --',kw:/택배|상하차|물류/,fx:{money:110,health:-4,mental:-1},sc:'warehouse',text:n=>`${ga(n)} 물류센터에서 밤새 박스를 날랐다. 몸은 천근만근이지만 일당이 두둑하다.`},
   {id:'tutor',label:'📘 과외·학원 조교',desc:'돈 +, 학업 + (학업 60 이상)',kw:/과외|조교|학원\s*알바/,lock:s=>s.grade<60?'학업 60 이상 필요':null,fx:{money:90,grade:2,spec:1,health:2},sc:'tutor',text:n=>`${ga(n)} 아이에게 문제 풀이를 가르쳤다. 설명하다 보니 내 공부도 됐다.`},
   {id:'pcjob',label:'🖥️ PC방',desc:'한가해서 게임도 구경',kw:/피시방\s*알바|PC방\s*알바|pc방\s*알바/i,fx:{happy:2,grade:-1},sc:'pcjob',text:n=>`${ga(n)} PC방 카운터에서 라면을 끓여 주며 밤을 지켰다. 손님 게임 구경이 쏠쏠했다.`}]},
- study:{title:'📚 무엇을 공부할까요?',opts:()=>[
-  {id:'kor',sc:'studykor',label:'📖 국어·독서',desc:'멘탈 +',kw:/국어|독서|책/,fx:{mental:2},text:n=>`${ga(n)} 지문을 꼼꼼히 읽으며 국어와 독서에 집중했다.`},
-  {id:'math',sc:'studymath',label:'➗ 수학',desc:'학업 +, 멘탈 -',kw:/수학|미적|문제\s*풀/,fx:{grade:1,mental:-1},text:n=>`${ga(n)} 수학 문제집을 붙잡고 씨름했다. 한 문제에 삼십 분이 걸렸다.`},
-  {id:'eng',sc:'studyeng',label:'🔤 영어',desc:'스펙 +',kw:/영어|토익|단어/,fx:{spec:1},text:n=>`${ga(n)} 영어 단어를 외우고 리스닝을 반복했다.`},
-  {id:'sci',sc:'studysci',label:'🔬 과학·탐구',desc:'스펙 +',kw:/과학|물리|화학|생물|탐구/,fx:{spec:1},text:n=>`${ga(n)} 과학 실험 노트를 정리하며 개념을 되짚었다.`},
-  {id:'soc',sc:'studysoc',label:'🌏 사회·역사',desc:'균형 있게',kw:/사회|역사|한국사/,fx:{mental:1},text:n=>`${ga(n)} 연표를 만들며 사회와 역사를 공부했다.`},
-  {id:'code',sc:'studycode',label:'💻 코딩·자격증',desc:'스펙 ++, 학업 -',kw:/코딩|자격증|프로그래밍/,fx:{spec:2,grade:-2},text:n=>`${ga(n)} 코딩 연습과 자격증 공부에 빠졌다. 결과물이 눈에 보여 뿌듯하다.`}]},
  hangout:{title:'🍻 친구들과 뭘 할까요?',opts:()=>[
   {id:'pcroom',label:'🖥️ PC방',desc:'게임 + 라면',kw:/피시방|PC방|pc방|피씨방/i,fx:{happy:2,health:-1,grade:-1},sc:'pcroom',text:n=>`${ga(n)} 친구들과 PC방에서 팀 게임을 했다. 라면 국물까지 마셨다.`},
   {id:'bowling',label:'🎳 볼링',desc:'웃음 +, 인맥 +',kw:/볼링/,fx:{happy:2,social:1,money:-10},sc:'bowling',text:n=>`${ga(n)} 친구들과 볼링장에 갔다. 거터가 나도 서로 놀리며 웃었다.`},
