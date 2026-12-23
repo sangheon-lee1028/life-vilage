@@ -1167,9 +1167,6 @@ function invalid(a){
   if((a==='bizgrow'||a==='bizclose')&&!(st==='biz'&&S.biz))return '운영하는 가게가 없는데…';
   if(a==='promote'){if(st!=='job')return '다니는 회사가 없는데…';if(S.promoCool>0)return '방금 도전했어. 조금 더 성과를 쌓자.'}
   if(a==='familyplan'){if(!S.married)return '결혼한 상태가 아니야. (결혼 후에 가족을 계획해요)';if(S.year-2000<19)return '아직 가족을 늘리기엔 일러… (19세부터)'}
-  if(a==='transfer'&&st!=='univ')return '대학생이 아닌데…';
-  if(a==='transfer'&&S.tier==='서울대')return '이미 가장 높은 대학에 다니고 있어.';
-  if(a==='transfer'&&(S.univT||0)<2)return '입학한 지 얼마 안 됐어. 조금 더 다니자.';
   if(st==='prison'&&!['study','exercise','rest','die','selfend','prlife'].includes(a))return '교도소(소년원)에서는 그건 못 해…';
   if(a==='prlife'&&st!=='prison')return '수감 중이 아니에요';
   if((a==='club'||a==='hunting'||a==='blind')&&S.year-2000<19)return '아직 성인이 아니야… (19세부터)';
@@ -1431,7 +1428,7 @@ function openPicker(a){
 }
 
 /* ---- 행동 버튼 영역: 묶음별로 보여 준다 ---- */
-/* 지금 상황에 맞을 때만 나오는 버튼: 연애 중=이별, 결혼=파혼·이혼, 직장=퇴사·이직, 성인=독립, 대학생=유학·편입 */
+/* 지금 상황에 맞을 때만 나오는 버튼: 연애 중=이별, 결혼=파혼·이혼, 직장=퇴사·이직, 성인=독립 */
 function ctxBtns(){
   const out=[],st=S.stage,live=!['army','prison'].includes(st);if(!live)return '';
   if(S.married&&S.year-2000>=19)out.push('<button data-g="plan" class="qc">👨‍👩‍👧 가족 계획</button>');
@@ -2316,46 +2313,18 @@ ES('petplay',2,s=>petOK(s)&&s.pet.type==='cat',s=>`${s.pet.name}${batch(s.pet.na
 );
 for(let i=EVENTS.length-1;i>=0;i--)if(EVENTS[i].w===0)EVENTS.splice(i,1);
 __FILEPOS=19;__FILENAME="15-life-actions.js";
-/* ===== 상황별 인생 행동: 퇴사 · 이직 · 독립 · 유학 · 편입 =====
+/* ===== 상황별 인생 행동: (퇴사·이직·독립·유학·편입은 마을 판에서 없앴다) =====
  * 버튼은 지금 상황에 맞을 때만 나온다(renderQuick). 큰 결정은 ask 확인창을 거친다(issue).
  * 실행은 tick → lifeAction(). 장면은 75-scenes-life.js. */
-Object.assign(ACT,{
- transfer:{n:'편입',i:'🔁',fx:{}}
-});
-Object.assign(SAY_OK,{
- transfer:['더 좋은 학교로 가 볼 거야.','편입 준비… 해 보자.']
-});
-Object.assign(SAY_NO,{
- transfer:['지금 학교도 괜찮아.']
-});
-Object.assign(NARR,{
- transfer:n=>`${ga(n)} 더 나은 학교를 목표로 편입을 준비했다.`
-});
-/* 말 명령: '그만둬'가 자퇴로 먼저 잡히지 않게 맨 앞에 둔다 */
-KEY.unshift(
- ['transfer',/편입|대학\s*(을\s*)?옮|학교\s*(를\s*)?옮/]);
-
 /* ---------- 패널 ---------- */
 const HOMES={goshiwon:{n:'고시원',dep:10,rent:10},share:{n:'쉐어하우스',dep:30,rent:15},oneroom:{n:'원룸',dep:80,rent:25},parents:{n:'본가',dep:0,rent:0}};
 const GO=(act,label,desc,detail)=>({id:detail?act+'_'+detail:act,act:true,actId:act,detail:detail||null,label,desc,lock:()=>invalid(act)});
 
 /* ---------- 실행 ---------- */
-function lifeAction(a,L,n){
-  const id=S.lastDetailId;S.lastDetailId=null;
-  if(a==='transfer'){
-    const cur=lvOf(S.tier),p=Math.max(.1,Math.min(.8,.15+(S.grade-55)/100+S.spec/250+(hasT('diligent')?.08:0)));
-    V.act='cram';V.start=performance.now();V.until=V.start+SCENE_MS;
-    if(Math.random()<p){
-      const up=TIERS.filter(t=>t.lv<cur).sort((x,y)=>y.lv-x.lv),to=(up.find(t=>t.lv===cur-1)||up[0]);
-      S.tier=to.n;if(!(S.univLen>8))S.univLen=UNIV_LEN;if(cur===5){S.univLen=Math.max(S.univLen,(S.univT||0)+8)}
-      applyFx({happy:10,mental:4,spec:3,social:-3});S.transferT=3;S.hist.push(`${S.year} ${to.n}로 편입`);
-      L(`편입에 합격했다! ${to.n}의 새 학생증을 받았다. 🎓 (행복 +10, 멘탈 +4, 스펙 +3, 인맥 -3)`,'big');V.act='univgrad';
-    }else{applyFx({mental:-5,happy:-4});L(`편입 시험에서 아쉽게 떨어졌다. 시간이 아까웠지만 다음을 기약했다. (멘탈 -5, 행복 -4)`,'big')}
-  }
-}
+function lifeAction(a,L,n){}   // 지금은 이 파일에서 따로 하는 행동이 없다(퇴사·이직·독립·유학·편입은 마을 판에서 없앴다). 호출하는 쪽을 그대로 두려고 빈 함수로 남겼다
 /* tick 에서 호출: 독립 월세와 이별·퇴사 후 시간 경과 */
 function lifeUpkeep(){
-  ['brkT','quitT','abroadT','transferT'].forEach(k=>{if(S[k]>0)S[k]--});
+  ['brkT','quitT'].forEach(k=>{if(S[k]>0)S[k]--});
   const h=S.home;if(h&&h!=='parents'&&!S.married&&!['army','prison'].includes(S.stage)){
     const H=HOMES[h];if(H){applyFx({money:-H.rent,happy:1});if(h==='goshiwon')applyFx({mental:-1});if(h==='share')S.social=cl(S.social+1)}}
 }
@@ -2368,8 +2337,6 @@ ES('tuition',2,s=>civ(s)&&(s.quitT||0)>0&&s.money<150,s=>`통장 잔고를 보�
 ES('dorm',3,s=>civ(s)&&s.home&&s.home!=='parents'&&!s.married,s=>`혼자 사는 방에서 라면을 끓였다. 조용하지만 이 자유가 좋다. (행복 +2, 멘탈 +1)`,{happy:2,mental:1}),
 ES('tuition',2,s=>civ(s)&&s.home&&s.home!=='parents'&&!s.married&&s.money<80,s=>`월세날이 다가오는데 통장이 비어 간다. 어른의 무게가 어깨에 얹혔다. (멘탈 -3)`,{mental:-3}),
 ES('housework',2,s=>civ(s)&&s.home==='share'&&!s.married,s=>`쉐어하우스 룸메이트들과 청소 당번을 두고 티격태격했지만 밤엔 같이 야식을 먹었다. (인맥 +3, 행복 +2)`,{social:3,happy:2}),
-ES('airport',2,s=>civ(s)&&(s.abroadT||0)>0,s=>`해외에서 만난 친구가 안부 메시지를 보내왔다. 그 도시가 문득 그리워졌다. (인맥 +3, 행복 +2)`,{social:3,happy:2}),
-ES('campus',2,s=>uni(s)&&(s.transferT||0)>0,s=>`새 학교 캠퍼스가 낯설어 강의실을 찾다 길을 헤맸다. 그래도 설렌다. (멘탈 -1, 행복 +2)`,{mental:-1,happy:2}),
 ES('firstday',2,s=>isJob(s)&&s.hist&&s.hist.some(h=>h.includes('이직 성공'))&&(s.stageT||0)<=2,s=>`새 회사에서 첫 출근. 이름표를 새로 달고 다시 막내가 됐지만 경력 덕에 금방 적응했다. (행복 +4, 스펙 +2)`,{happy:4,spec:2})
 );
 for(let i=EVENTS.length-1;i>=0;i--)if(EVENTS[i].w===0)EVENTS.splice(i,1);
@@ -4827,7 +4794,6 @@ const DEX=[
  {id:'married',cat:'특별',ico:'💍',name:'결혼',rar:1,hint:'평생을 약속하기',desc:'평생을 함께할 사람과 결혼했다.',test:()=>!!S.married},
  {id:'parent',cat:'특별',ico:'👶',name:'부모가 되다',rar:1,hint:'새 생명을 맞이하기',desc:'아이를 품에 안았다.',test:()=>!!(S.kidsList&&S.kidsList.length)},
  {id:'pet',cat:'특별',ico:'🐶',name:'평생의 반려',rar:2,hint:'반려동물과 깊이 정 들기',desc:'반려동물과 서로에게 없어서는 안 될 사이가 되었다.',test:()=>!!(S.pet&&S.pet.bond>=80)},
- {id:'abroad',cat:'특별',ico:'🌏',name:'해외 유학·워홀',rar:2,hint:'대학생이 먼 곳으로 떠날 때',desc:'낯선 땅에서 새 세상을 배웠다.',test:()=>(S.hist||[]).some(h=>/교환학생|어학연수|워킹홀리데이/.test(h))},
  {id:'car',cat:'특별',ico:'🚗',name:'첫 차',rar:1,hint:'면허를 따고 차를 사면',desc:'내 이름으로 된 첫 차를 가졌다.',test:()=>!!S.car},
  {id:'mbti',cat:'특별',ico:'🧩',name:'MBTI 열풍의 주인공',rar:1,hint:'20살 무렵 유행하는 이야기',desc:'모두가 MBTI를 묻던 시절을 함께 지났다.',test:()=>!!(S.flags&&S.flags.mbtiFad)},
  {id:'bestfriend',cat:'특별',ico:'🤝',name:'평생 절친',rar:2,hint:'마음을 터놓는 친구가 생기면',desc:'평생 갈 절친이 생겼다.',test:()=>!!S.bff}
@@ -8629,7 +8595,7 @@ const covid=()=>eraY()===2020;
 /* ---- 코로나19 (2020년 한 해): 여행·모임 금지, 비대면 수업 ---- */
 invalidRule('코로나-거리두기',function(a){
   if(S&&covid()&&!['army','prison'].includes(S.stage)){
-    if(['travel','concert','abroad'].includes(a))return '코로나19로 거리두기 중이라 갈 수 없어… (2020년)';
+    if(['travel','concert'].includes(a))return '코로나19로 거리두기 중이라 갈 수 없어… (2020년)';
     if(['club','hunting','gwating','blind'].includes(a))return '집합금지·거리두기 기간이야…';
   }
 });
