@@ -78,3 +78,16 @@ APPLY.gg_do.target=()=>{S.pending='gg_target';return '눈에 거슬리는 사람
 {const _o=CH.gg_boss.opts;CH.gg_boss.opts=()=>[..._o(),{id:'target',label:'😠 눈엣가시를 처리한다',desc:'말 · 주먹 · 칼 · 돌이킬 수 없는 선 · 큰 대가가 따라요'}]}
 APPLY.gg_boss.target=()=>{S.pending='gg_target';return '눈에 거슬리는 사람 하나를 어떻게 할지 정해야 했다.'};
 DEX.push({id:'gang_line',cat:'어두운 길',ico:'☠️',name:'돌이킬 수 없는 선',rar:2,hint:'조직 길에서 되돌릴 수 없는 선택을 하기',desc:'한 번 넘은 선은 돌아갈 수 없었다. 모든 것이 그 순간에 멈췄다.',test:()=>!!(S&&S.ggLine)});
+
+/* 다른 직업(회사원·장기매매 브로커 등)을 얻으면 조직에서 발을 뺀다.
+ * 조직원인 채로 직업까지 가지면 지역의 왕·직업 두 길이 겹쳐 서열이 오르고 조직 선택창이 계속 뜬다.
+ * (직업 없이 조직만 걷는 지역의 왕 길은 그대로 이어진다) */
+tickStep('gang-leave-on-job',function(){
+  try{
+    if(!S||S.over||!S.gang||!S.job||S.job.title==='지역의 왕'||S.slAura==='gang')return;
+    const t=GANG_T[S.gang.tier]||'조직원';
+    S.gang=null;
+    S.hist.push(`${S.year} 🚪 ${t} 자리를 내려놓고 조직에서 발을 뺐다`);
+    addLog(`🚪 새 일을 시작하면서 ${t} 자리를 내려놓고 조직에서 발을 뺐다. 예전 식구들의 연락이 한동안 이어졌지만, 이제 내 길은 따로 있다.`,'big');
+  }catch(e){console.warn('gang-leave-on-job',e)}
+});
