@@ -82,7 +82,7 @@ EVS('소방관','🐈 고양이 구조','park||plant+crowd+heart|고양이 구�
 EVS('소방관','침수 현장 구조','road|dim|rain+cone+alarm|침수||fire');
 EVS('소방관','어린이 소방 안전교육','school_gym||crowd+balloon+board|안전교육||fire');
 EVS('소방관','화재 원인 감식','fire_scene||tape+board+smoke|화재 감식');
-EVS('소방관','산악 구조','everest_base||snow+team+crate|산악 구조||fire');
+EVS('소방관','산악 구조','glacier_crossing||snow+team+crate|산악 구조||fire');
 EVS('소방관','소방 체력 훈련','firehouse_pole||cone+clock+team|체력 훈련');
 EVS('소방관','해외 재난 구조대','harbor_pier||flag+suitcase+team|해외 구조대||fire');
 EVS('소방관','길 터주기 캠페인','road||cone+crowd+alarm|길 터주기||fire');

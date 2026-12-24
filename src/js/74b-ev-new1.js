@@ -41,14 +41,14 @@ EVS('극지 연구원','얼음 코어의 발견','polar_lab||spot+crate+sparkle|
 EVS('극지 연구원','기지 대장','polar_base||flag+clap+snow|기지 대장');
 /* 🌊 해양 탐사원 */
 EVS('해양 탐사원','해양 탐사 대장','expedition_hold||flag+clap+ship|탐사 대장');
-EVS('해양 탐사원','빛나는 심해 생물','ocean_sub|night|sparkle+tint:44ffcc|심해 생물');
+EVS('해양 탐사원','빛나는 심해 생물','undersea_dome|night|sparkle+tint:44ffcc|심해 생물');
 EVS('해양 탐사원','난파선의 보물','ocean_floor||crate+sparkle+spot|난파선 보물');
 EVS('해양 탐사원','열수 분출구','ocean_floor|dim|smoke+tint:ff6a2a|열수 분출구');
 EVS('해양 탐사원','센서 이상','ocean_sub|dim|alarm+screen|센서 이상');
 EVS('해양 탐사원','산호 복원','ocean_floor||sparkle+plant+heart|산호 복원');
-EVS('해양 탐사원','고래와의 만남','ocean_sub||sparkle+star|고래');
+EVS('해양 탐사원','고래와의 만남','undersea_dome||sparkle+star|고래');
 EVS('해양 탐사원','해양 영상 콘텐츠','expedition_hold||camera+flash+screen|콘텐츠 계약');
-EVS('해양 탐사원','심해의 고요','ocean_sub|night|dust+sparkle|심해의 고요');
+EVS('해양 탐사원','심해의 고요','undersea_dome|night|dust+sparkle|심해의 고요');
 EVS('해양 탐사원','새 탐사 구역','yacht_deck||board+docs+boss|탐사 제안');
 EVS('해양 탐사원','출항 전야','expedition_hold|night|lantern+moon+ship|출항 전야');
 EVS('해양 탐사원','갑판 위의 일출','lighthouse_cliff||sunrise+rays|일출');
@@ -57,7 +57,7 @@ EVS('해양 탐사원','해저 광물 계약','gold_vault||docs+boss+money|광�
 EVS('해양 탐사원','해양 학교 방문','school_hall||crowd+board+balloon|학교 방문');
 EVS('해양 탐사원','첫 잠수 훈련','sport_swim||cone+team+board|잠수 훈련');
 EVS('해양 탐사원','난파선 발견','ocean_floor|dim|spot+crate+sparkle|난파선 발견');
-EVS('해양 탐사원','잠수정 조종 자격','ocean_sub||clock+board+docs|조종 자격');
+EVS('해양 탐사원','잠수정 조종 자격','undersea_dome||clock+board+docs|조종 자격');
 EVS('해양 탐사원','탐사팀장의 첫 원정','expedition_hold||team+flag+ship|첫 원정');
 /* 🎩 마술사 */
 EVS('마술사','월드 투어','magic_stage||flag+spot+crowd|월드 투어');
