@@ -16,20 +16,20 @@ EVO('개발자','창업 제안','sky_terrace||boss+docs+star|창업 제안');
 EVO('판사','판결문 고민','archive_stacks|night|stack+lamp+desk|판결문');
 EVO('판사','조정 성공','meeting_room||clap+heart+docs|조정');
 EVO('판사','판결 후 항의 전화','corridor||phone+chatbub+alarm|항의 전화');
-EVO('판사','양형 연구회','seminar_hall||team+board+docs|양형 연구');
+EVO('판사','양형 연구회','reading_hall||team+board+docs|양형 연구');
 EVO('판사','로스쿨 특강','seminar_hall||crowd+board+books|특강');
 EVO('판사','야간 영장 심사','archive_stacks|night|docs+lamp+moon|야간 영장');
 EVO('판사','어려운 판결','rain_study|dim|gavelbox+heart+docs|어려운 판결');
 EVO('판사','세간의 이목','corridor||press+flash+crowd|세간의 이목');
-EVO('판사','법원장의 선택','lobby||flag+boss+docs|법원장');
+EVO('판사','법원장의 선택','grand_hotel_lobby||flag+boss+docs|법원장');
 /* ✈️ 전투기 조종사 */
-EVO('전투기 조종사','비행단장의 마지막 비행','tarmac||flag+boss+sunrise|마지막 비행');
+EVO('전투기 조종사','비행단장의 마지막 비행','control_tower||flag+boss+sunrise|마지막 비행');
 EVO('전투기 조종사','가족의 면회','dining_car||heart+food+balloon|가족 면회');
 EVO('전투기 조종사','진급 심사','bunker_ops||boss+board+clock|진급 심사');
-EVO('전투기 조종사','재난 지원 비행','tarmac|dim|alarm+crate+smoke|재난 지원');
-EVO('전투기 조종사','신형 훈련기 시험','tarmac||spot+screen+boss|시험 비행');
+EVO('전투기 조종사','재난 지원 비행','control_tower|dim|alarm+crate+smoke|재난 지원');
+EVO('전투기 조종사','신형 훈련기 시험','control_tower||spot+screen+boss|시험 비행');
 EVO('전투기 조종사','후배 교육','briefing_room||team+board+screen|후배 교육');
-EVO('전투기 조종사','긴급 대기 출격','tarmac|dim|alarm+cone+smoke|긴급 출격');
+EVO('전투기 조종사','긴급 대기 출격','control_tower|dim|alarm+cone+smoke|긴급 출격');
 /* 🧊 극지 연구원 */
 EVO('극지 연구원','오로라가 열린 밤','aurora_field||star+sparkle+tint:44ff88|오로라');
 EVO('극지 연구원','빙하 시추 성공','ice_cave||confetti+crate|시추 성공');
@@ -46,7 +46,7 @@ EVO('해양 탐사원','새 탐사 구역','bunker_ops||board+docs+boss|탐사 �
 EVO('해양 탐사원','출항 전야','harbor|dim|lantern+ship+moon|출항 전야');
 EVO('해양 탐사원','탐사팀장의 첫 원정','harbor||team+flag+ship|첫 원정');
 EVO('해양 탐사원','로봇 팔 고장','ocean_lab||alarm+smoke+server|로봇 팔');
-EVO('해양 탐사원','해저 광물 계약','lobby||docs+boss+money|광물 계약');
+EVO('해양 탐사원','해저 광물 계약','grand_hotel_lobby||docs+boss+money|광물 계약');
 /* 🎬 영화감독 */
 EVO('영화감독','캐스팅 고민','backlot_western||board+chat+docs|캐스팅');
 EVO('영화감독','엑스트라가','location_street||crowd+camera+chatbub|엑스트라');
@@ -57,14 +57,14 @@ EVO('영화감독','관객과의 대화','screening_room||crowd+spot+chatbub|관
 EVO('영화감독','시리즈 감독 제안','ryokan_room||boss+docs+screen|시리즈 제안');
 /* 🏺 고고학자 */
 EVO('고고학자','탐사 지도의 단서','archive_room||board+stack+lamp|지도의 단서');
-EVO('고고학자','국립박물관 학예관','lobby||boss+docs+plant|학예관 제안');
+EVO('고고학자','국립박물관 학예관','grand_hotel_lobby||boss+docs+plant|학예관 제안');
 EVO('고고학자','세계적 고고학자의 강연','seminar_hall||screen+crowd+boss|특별 강연');
 /* 🎪 곡예사 */
 EVO('곡예사','파트너의 부상','physio_room|dim|bed+lamp+heart|파트너 부상');
 EVO('곡예사','해외 투어 계약','ryokan_room||docs+boss+flag|투어 계약');
-EVO('곡예사','첫 공연 전날','backstage|night|clock+lantern|공연 전날');
-EVO('곡예사','정단원 오디션','dance_studio||boss+clock+spot|정단원 오디션');
-EVO('곡예사','야간 천막 연습','dance_studio|night|lamp+moon+dust|야간 연습');
+EVO('곡예사','첫 공연 전날','trapeze_loft|night|clock+lantern|공연 전날');
+EVO('곡예사','정단원 오디션','trapeze_loft||boss+clock+spot|정단원 오디션');
+EVO('곡예사','야간 천막 연습','trapeze_loft|night|lamp+moon+dust|야간 연습');
 /* 🍷 소믈리에 */
 EVO('소믈리에','와인 시음회','wine_tasting||crowd+food+lantern|시음회');
 EVO('소믈리에','첫 블라인드','wine_tasting||board+clock+team|블라인드');
@@ -101,7 +101,7 @@ EVO('간호사','수간호사의 첫 회의','meeting_room||team+board+docs|첫 
 EVO('간호사','병동 화재 대피 훈련','corridor||smoke+alarm+cone|대피 훈련');
 /* 💇 미용사 */
 EVO('미용사','첫 후배 인턴','conv_night||team+books|첫 후배');
-EVO('미용사','염색 사고','dressing_room|dim|alarm+smoke|염색 사고');
+EVO('미용사','염색 사고','barber_vintage|dim|alarm+smoke|염색 사고');
 EVO('미용사','레인보우 염색','dressing_room||neon+sparkle|레인보우');
 /* 🧠 정신과 의사 */
 EVO('정신과 의사','새벽 전화','last_train|night|phone+moon+lamp|새벽 전화');
@@ -123,7 +123,7 @@ EVO('약사','📝 의심스러운 처방전','dispensary||docs+chatbub+clock|�
 EVO('약사','개국 결심','sky_terrace||docs+plant+balloon|개국 결심');
 /* 🦷 치과의사 */
 EVO('치과의사','소아 환자의 첫 방문','waiting_room||balloon+heart+chat|첫 방문');
-EVO('치과의사','고급 임플란트 상담','lobby||docs+boss+money|임플란트 상담');
+EVO('치과의사','고급 임플란트 상담','grand_hotel_lobby||docs+boss+money|임플란트 상담');
 EVO('치과의사','틀니 어르신','waiting_room||chat+heart+lamp|틀니 어르신');
 EVO('치과의사','개원 결심','sky_terrace||docs+boss+plant|개원 결심');
 /* 🌿 한의사 */
@@ -169,15 +169,15 @@ EVO('변호사','증인 신문 준비','rain_study|night|stack+lamp+board|증인
 EVO('변호사','까다로운 의뢰인','bunker_ops|dim|boss+chatbub+alarm|까다로운 의뢰인');
 EVO('변호사','로스쿨 특강','seminar_hall||crowd+board+books|로스쿨 특강');
 EVOC('whistle_f','home_study|night|phone+alarm+lamp|압박 전화');
-EVO('검사','첫 사건 기록','archive_room||stack+lamp+desk|첫 기록');
+EVO('검사','첫 사건 기록','evidence_room||stack+lamp+desk|첫 기록');
 EVO('검사','기소냐 불기소냐','interview_room|dim|docs+clock+board|기소 여부');
 EVO('검사','거센 외압','bunker_ops|dim|boss+phone+alarm|외압');
-EVO('검사','압수 수색 영장','archive_room||docs+stack+gavelbox|영장 심사');
-EVO('검사','증거가 너무 완벽','archive_room|dim|stack+board+chatbub|완벽한 증거');
+EVO('검사','압수 수색 영장','evidence_room||docs+stack+gavelbox|영장 심사');
+EVO('검사','증거가 너무 완벽','evidence_room|dim|stack+board+chatbub|완벽한 증거');
 /* 🕵️ 정보요원 */
-EVO('정보요원','도청 방지 점검','server_room|dim|phone+alarm+screen|도청 점검');
-EVO('정보요원','암호 해독 마라톤','server_room|night|screen+clock+server|암호 해독');
-EVO('정보요원','퍼즐 같은 보고서','archive_room||board+stack+lamp|퍼즐 보고서');
+EVO('정보요원','도청 방지 점검','safehouse_cipher|dim|phone+alarm+screen|도청 점검');
+EVO('정보요원','암호 해독 마라톤','safehouse_cipher|night|screen+clock+server|암호 해독');
+EVO('정보요원','퍼즐 같은 보고서','safehouse_cipher||board+stack+lamp|퍼즐 보고서');
 EVO('정보요원','신입 교육 담당','briefing_room||team+board+screen|신입 교육');
 EVO('정보요원','첫 임무 브리핑','briefing_room||board+boss+docs|브리핑');
 EVO('정보요원','내부 개혁 제안','bunker_ops||board+boss+docs|개혁 제안');
@@ -198,7 +198,7 @@ EVO('미스코리아','거울 앞의 하루','dressing_room||lamp+sparkle+clock|
 EVO('미스코리아','인터뷰 연습','ryokan_room||boss+clock+chatbub|인터뷰 연습');
 EVO('미스코리아','본선 합숙','dining_car||team+lamp+heart|본선 합숙');
 EVO('미스코리아','동기 참가자와의 우정','dressing_room||chat+heart+team|동기');
-EVO('미스코리아','장학재단 후원','lobby||docs+boss+plant|장학 후원');
+EVO('미스코리아','장학재단 후원','grand_hotel_lobby||docs+boss+plant|장학 후원');
 EVO('마술사','후배 마술사의 부탁','backstage||team+lamp+sparkle|후배의 부탁');
 EVO('마술사','새 마술 개발','greenhouse_hall|night|lamp+stack+sparkle|새 마술');
 EVO('마술사','라이벌 마술사','backstage|dim|spot+crowd+chatbub|라이벌전');
@@ -209,7 +209,7 @@ EVO('운동선수','스폰서 계약','ryokan_room||docs+boss+money|스폰서');
 EVO('운동선수','국가대표 선발전','locker_room||boss+board+clock|선발전');
 /* 🌐 외교관 · 📰 기자 */
 EVO('외교관','비자 인터뷰','atrium_lift||desk+chat+docs|비자 인터뷰');
-EVO('외교관','선물의 경계','lobby||crate+boss+chatbub|선물의 경계');
+EVO('외교관','선물의 경계','grand_hotel_lobby||crate+boss+chatbub|선물의 경계');
 EVO('외교관','퇴임을 앞둔 선배','home_study||boss+rays+lamp|퇴임 선배');
 EVO('외교관','외교부 장관 취임','banquet_hall||flag+clap+carpet|장관 취임');
 EVO('외교관','한식 만찬','banquet_hall||food+flag+lantern|한식 만찬');

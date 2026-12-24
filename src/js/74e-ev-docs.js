@@ -4,7 +4,7 @@ EVS('치과의사','겁먹은 아이','toy_dental||heart+balloon+lamp|겁먹은 
 EVS('치과의사','입을 벌리지 않는다','toy_dental||chatbub+plant+lamp|입을 벌려요');
 EVS('치과의사','치과병원장','director_suite||flag+clap+boss|병원장');
 EVS('치과의사','소아 환자의 첫 방문','toy_dental||balloon+heart+chat|첫 방문');
-EVS('치과의사','고급 임플란트 상담','dental_clinic||docs+boss+money|임플란트 상담');
+EVS('치과의사','고급 임플란트 상담','grand_hotel_lobby||docs+boss+money|임플란트 상담');
 EVS('치과의사','방송 건강 코너','talk_show_set||camera+spot+board|건강 코너');
 EVS('치과의사','응급 외상 환자','er_ward|dim|alarm+bed+team|응급 외상');
 EVS('치과의사','치과 연수','planetarium_hall||crowd+screen+board|치과 연수');
@@ -43,7 +43,7 @@ EVS('한의사','한의원 개원','hanok_yard||balloon+clap+plant|한의원 개
 EVS('한의사','한방병원 진료과장','hospital_garden||boss+docs+plant|진료과장');
 EVS('한의사','한방병원장','director_suite||flag+carpet+clap|한방병원장');
 /* 🐾 수의사 */
-EVS('수의사','새벽 응급 환자','vet|night|alarm+bed+moon|새벽 응급');
+EVS('수의사','새벽 응급 환자','ambulance_bay|night|alarm+bed+moon|새벽 응급');
 EVS('수의사','진료를 즐긴다','farm_barn||heart+chatbub+lamp|진료 즐김');
 EVS('수의사','그룹 창립 기념','farm_barn||balloon+confetti+flag|창립 기념');
 EVS('수의사','한밤의 응급 수술','op_room|night|alarm+spot+team|응급 수술');
@@ -80,7 +80,7 @@ EVS('정신과 의사','게임 과몰입','counsel_room||screen+phone+chatbub|�
 EVS('정신과 의사','집단 상담 모임','counsel_room||crowd+lamp+heart|집단 상담');
 EVS('정신과 의사','비밀 보장의 선','counsel_room|dim|docs+boss+chatbub|비밀 보장');
 EVS('정신과 의사','입원 병동 라운딩','hospital_ward||team+lamp+bed|병동 라운딩');
-EVS('정신과 의사','책 집필 제안','work_writer||books+desk+docs|집필');
+EVS('정신과 의사','책 집필 제안','reading_hall||books+desk+docs|집필');
 EVS('정신과 의사','의사도 지칠 때','lakeside_bench|night|lamp+rain+stack|지친 날');
 EVS('정신과 의사','🧠 첫 외래','counsel_room||lamp+chat+plant|첫 외래');
 EVS('정신과 의사','클리닉 개원','counsel_room||balloon+clap+plant|클리닉 개원');
@@ -118,7 +118,7 @@ EVS('외교관','비자 인터뷰','work_gov||desk+chat+docs|비자 인터뷰');
 EVS('외교관','인권 문제의 선택','negotiation|dim|flag+docs+chatbub|인권 문제');
 EVS('외교관','환경 협약 협상','negotiation||plant+flag+board|환경 협약');
 EVS('외교관','유엔 총회 연설','press_conf||flag+spot+crowd|유엔 총회');
-EVS('외교관','선물의 경계','work_gov||crate+boss+chatbub|선물의 경계');
+EVS('외교관','선물의 경계','grand_hotel_lobby||crate+boss+chatbub|선물의 경계');
 EVS('외교관','공공외교 행사','school_hall||flag+crowd+balloon|공공외교');
 EVS('외교관','대사관 파티의 정보전','restaurant|night|chat+lantern+food|대사관 파티');
 EVS('외교관','후배 외교관 교육','planetarium_hall||team+flag+board|후배 교육');

@@ -16,7 +16,8 @@ xadd('n/nh','radio_booth coworking_loft');xadd('n/n','court_corridor');xadd('h/h
 xadd('n/nh','yacht_deck tv_dressing');xadd('h/hn','festival_field drive_in_cinema');xadd('n/n','lakeside_bench');
 xadd('n/nh','hanok_yard farm_barn');xadd('t/t','hackathon_hall');xadd('h/hn','aurora_camp');xadd('n/nh','neon_stream_room');
 xadd('n/n','ryokan_room archive_stacks');xadd('h/hn','toy_dental night_market');xadd('n/n','harbor_pier');xadd('n/nh','attic_studio dining_car');
-xadd('t/t','bunker_ops');xadd('h/hn','ruin_amphitheater backlot_western');xadd('h/h','field_trip_hill');xadd('h/h','tape_studio rain_study');xadd('h/hn','carrier_deck');xadd('t/t','night_precinct');xadd('h/nh','director_suite');
+xadd('t/t','bunker_ops');xadd('h/hn','ruin_amphitheater backlot_western');xadd('h/h','field_trip_hill');xadd('h/h','tape_studio rain_study');xadd('h/hn','carrier_deck');xadd('t/t','night_precinct');xadd('h/nh','grand_hotel_lobby reading_hall barber_vintage');xadd('t/t','ambulance_bay evidence_room safehouse_cipher');xadd('h/hn','control_tower trapeze_loft');xadd('h/h','expedition_hold firehouse_pole');
+xadd('h/nh','director_suite');
 xadd('h/nh','talk_show_set');
 xadd('h/nh','gold_vault museum_gala');xadd('n/nh','planetarium_hall');
 xadd('h/nh','teacher_suneung pl_dongne_meeting police_commissioner fire_chief_hq psych_center art_gallery pol_street summit_hall');

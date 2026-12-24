@@ -61,13 +61,13 @@ function vxFree(C,p0,offs,prop){
   const okAll=(x,z)=>{const g=ok(x,z);if(g==null)return null;if(offs)for(const [dx,dz] of offs)if(ok(x+dx,z+dz)==null)return null;return g};
   {const g=okAll(p0.x,p0.z);if(g!=null)best={x:p0.x,z:p0.z,y:g};
   else out:for(let r=.5;r<=7;r+=.5)for(let i=0;i<20;i++){const a=i*Math.PI/10+r,x=p0.x+Math.cos(a)*r,z=p0.z+Math.sin(a)*r,g2=okAll(x,z);if(g2!=null){best={x,z,y:g2};break out}}}
-  if(!best){C.o.vxMiss=(C.o.vxMiss||0)+1;best=p0}
+  if(!best){C.o.vxMiss=(C.o.vxMiss||0)+1;if(prop)return null;best=p0}
   if(!prop)C.taken.push({x:best.x,z:best.z});return best}
 /* 큰 소품(서류 탁자·상자 등)도 바탕 가구·인물과 겹치지 않는 자리에 첫 프레임에 만든다 */
 const VX_PROPS={docs:[2.7,-.4,[[.7,0],[-.7,0],[0,.35],[0,-.35]]],food:[2.8,-.4,[[.8,0],[-.8,0],[0,.4],[0,-.4]]],desk:[0,-1.8,[[.9,0],[-.9,0],[0,.35],[0,-.35]]],crate:[3.6,2.2,[[.8,0],[0,.6]]],trophy:[3,-.2,[[.5,0],[-.5,0]]],gavelbox:[3.2,-.4,[[.5,0],[-.5,0]]],bed:[3.4,1.2,[[0,1.0],[0,-1.0]]],
  tape:[-3.4,-1.6,[[1.7,0],[3.4,0],[5.1,0],[6.8,0]]],stack:[-3.4,.2,[[-.7,.5],[-1.4,1.0]]],plant:[4.8,.8,[[-9.6,0]]]};   // [옆, 앞뒤, 같이 비어 있어야 할 다른 점들(옆,앞뒤)]
 function vxLate(){for(const nm in VX_PROPS){const orig=VKITS[nm],[a,b,offs]=VX_PROPS[nm];if(!orig)continue;
-  VKITS[nm]=C=>{(C.laters||(C.laters=[])).push(()=>{const p0=C.W(a,b),w=offs.map(([la,de])=>[C.r.x*la+C.f.x*de,C.r.z*la+C.f.z*de]),p=vxFree(C,p0,w,true),dx=p.x-p0.x,dz=p.z-p0.z,Cf=Object.create(C);Cf.W=(u,v)=>{const q=C.W(u,v);return {x:q.x+dx,z:q.z+dz}};orig(Cf)});C.o.vxHas=true}}}
+  VKITS[nm]=C=>{(C.laters||(C.laters=[])).push(()=>{const p0=C.W(a,b),w=offs.map(([la,de])=>[C.r.x*la+C.f.x*de,C.r.z*la+C.f.z*de]),p=vxFree(C,p0,w,true);if(!p)return;const dx=p.x-p0.x,dz=p.z-p0.z,Cf=Object.create(C);Cf.W=(u,v)=>{const q=C.W(u,v);return {x:q.x+dx,z:q.z+dz}};orig(Cf)});C.o.vxHas=true}}}
 /* 덤 인물은 일단 놓고, 바탕 장면이 다 만들어진 첫 화면 프레임에 빈자리로 옮긴다(처음 들어갈 땐 바탕 가구가 아직 없을 수 있다) */
 function vxNpc(C,p0,yaw,opt){const person=addNpc(C.o,p0.x,p0.z,yaw,opt);C.o.vxHas=true;(C.pend||(C.pend=[])).push({person,p0});return person}
 function vxSettle(C){const cx=C.o.base.cx||0;C.taken=[];for(const q of C.pend||[]){const b=vxFree(C,q.p0);q.person.g.position.set(cx+b.x,b.y!=null?b.y:0,b.z)}}
@@ -106,7 +106,7 @@ const VKITS={
  money:C=>{const g=C.g,ms=[];for(let i=0;i<20;i++){const p=C.W(C.rnd()*8-4,C.rnd()*6-1);ms.push(vxBit(g,.4,.015,.2,0x5ac878,p.x,C.rnd()*5,p.z))}C.tick(T=>ms.forEach((m,i)=>{m.position.y-=.03;m.rotation.set(T*1.4+i,T+i,T*.6);if(m.position.y<.2)m.position.y=5.5}))},
  balloon:C=>{const g=C.g;for(let i=0;i<7;i++){const p=C.W(-4+i*1.3,3.6+(i%3)*.7);if(Math.hypot(p.x-C.st.x,p.z-C.st.z)<1.3)continue;box(.02,1.8,.02,0xcccccc,p.x,1.8,p.z,g,{ns:true});glow(.5,.62,.5,VX_COL[i%8],p.x,3,p.z,g)}},
  lantern:C=>{const g=C.g;for(let i=0;i<6;i++){const p=C.W(-5+i*2,2+(i%2)*1.5);box(.02,.8,.02,0x333,p.x,6.2,p.z,g,{ns:true});glow(.5,.65,.5,0xff9a3a,p.x,5.5,p.z,g)}},
- tape:C=>{const g=C.g;for(const s of[-1,1]){const p=C.W(s*3.4,-1.6);box(.08,1.2,.08,0x555,p.x,.6,p.z,g,{ns:true})}const a=C.W(-3.4,-1.6),b=C.W(3.4,-1.6);box(Math.abs(b.x-a.x)+.02,.14,Math.abs(b.z-a.z)+.02,0xffd23f,(a.x+b.x)/2,1,(a.z+b.z)/2,g,{ns:true})},
+ tape:C=>{const g=C.g;for(const s of[-1,1]){const p=C.W(s*3.4,-1.6);box(.08,1.2,.08,0x555,p.x,.6,p.z,g,{ns:true})}const a=C.W(-3.4,-1.6),b=C.W(3.4,-1.6);const tm=box(Math.hypot(b.x-a.x,b.z-a.z),.14,.05,0xffd23f,(a.x+b.x)/2,1,(a.z+b.z)/2,g,{ns:true});if(tm)tm.rotation.y=-Math.atan2(b.z-a.z,b.x-a.x)},
  cone:C=>{const g=C.g;for(let i=0;i<4;i++){const p=C.W(-3.6+i*2.4,-1.4);meshIn(g,coneOf(.32,.8,10),0xff7a1a,p.x,.4,p.z,false);box(.5,.04,.5,0x222,p.x,.02,p.z,g,{ns:true})}},
  plant:C=>{const g=C.g;for(const a of[-4.8,4.8]){const p=C.W(a,.8);box(.7,.7,.7,0xb06a3a,p.x,.35,p.z,g);box(.9,1.1,.9,0x3f9a4a,p.x,1.2,p.z,g)}},
  clock:C=>{const g=C.g,p=C.W(3.4,4.6);canvasPlane(1.8,1.8,180,180,(c,w,h)=>{c.fillStyle='#f4f0e8';c.beginPath();c.arc(90,90,84,0,7);c.fill();c.strokeStyle='#222';c.lineWidth=5;c.stroke();c.beginPath();c.moveTo(90,90);c.lineTo(90,34);c.moveTo(90,90);c.lineTo(126,100);c.stroke();c.fillStyle='#c33';c.fillRect(86,14,8,16)},g,p.x,4.2,p.z,C.faceCamY);vxFrame(g,1.8,1.8,p.x,4.2,p.z,C.faceCamY,0xd8d0c0,.16)},

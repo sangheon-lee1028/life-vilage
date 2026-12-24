@@ -1,21 +1,21 @@
 /* 🎬 이벤트 전용 장면 2: 정보요원 · 극지 · 해양 · 마술사 · 연예인 · 미스코리아 · 영화감독 · 배우 */
 /* 🕵️ 정보요원 */
 EVS('정보요원','정보기관 국장','spy_hq||flag+boss+clap|국장 취임');
-EVS('정보요원','도청 방지 점검','spy_hq|dim|server+phone+alarm|도청 점검');
+EVS('정보요원','도청 방지 점검','safehouse_cipher|dim|server+phone+alarm|도청 점검');
 EVS('정보요원','위장 신분 연습','shop_cafe||chat+plant|위장 신분');
-EVS('정보요원','암호 해독 마라톤','spy_hq|night|screen+clock+server|암호 해독');
+EVS('정보요원','암호 해독 마라톤','safehouse_cipher|night|screen+clock+server|암호 해독');
 EVS('정보요원','미행 훈련','alley|dim|moon+smoke|미행 훈련');
-EVS('정보요원','회고록 출판 제안','work_writer||books+desk+docs|회고록');
+EVS('정보요원','회고록 출판 제안','reading_hall||books+desk+docs|회고록');
 EVS('정보요원','국제 공조 훈련','war_room||flag+screen+team|국제 공조');
 EVS('정보요원','새벽의 야식','pocha|night|food+lantern+moon|야식');
 EVS('정보요원','내부 개혁 제안','spy_hq||board+boss+docs|개혁 제안');
 EVS('정보요원','영화 자문 제안','backlot_western||camera+spot|영화 자문');
-EVS('정보요원','퍼즐 같은 보고서','spy_hq||board+stack+lamp|퍼즐 보고서');
+EVS('정보요원','퍼즐 같은 보고서','safehouse_cipher||board+stack+lamp|퍼즐 보고서');
 EVS('정보요원','접선 장소의 변경','subway|night|phone+chatbub|접선 변경');
 EVS('정보요원','신입 교육 담당','spy_hq||team+board+screen|신입 교육');
 EVS('정보요원','민간 보안 강연','work_corp||crowd+screen+spot|보안 강연');
 EVS('정보요원','작전 후의 하루','park||sunrise+dust|작전 후');
-EVS('정보요원','첫 임무 브리핑','spy_hq||board+boss+docs|브리핑');
+EVS('정보요원','첫 임무 브리핑','safehouse_cipher||board+boss+docs|브리핑');
 EVS('정보요원','비 오는 밤의 접선','alley|dim|rain+moon|비 오는 밤');
 EVS('정보요원','작전관의 결단','war_room|dim|alarm+screen+clock|결단');
 EVS('정보요원','해외 거점장','harbor_pier||suitcase+flag+boss|해외 거점');
@@ -34,23 +34,23 @@ EVS('극지 연구원','영하 50도','aurora_camp||snow+smoke|영하 50도');
 EVS('극지 연구원','빙하 속도 측정','polar_base||board+cone+snow|빙하 측정');
 EVS('극지 연구원','대학 강의 초빙','lecture_courtyard||board+books+crowd|특강');
 EVS('극지 연구원','바다 얼음 위의 고래','ocean_deck||snow+sparkle+ship|고래');
-EVS('극지 연구원','극지 에세이','work_writer||books+desk+lamp|에세이');
+EVS('극지 연구원','극지 에세이','reading_hall||books+desk+lamp|에세이');
 EVS('극지 연구원','첫 현장 실습','polar_base||team+cone+snow|현장 실습');
 EVS('극지 연구원','기나긴 겨울밤','aurora_camp|night|moon+snow+lamp|극야');
 EVS('극지 연구원','얼음 코어의 발견','polar_lab||spot+crate+sparkle|얼음 코어');
 EVS('극지 연구원','기지 대장','aurora_camp||flag+clap+snow|기지 대장');
 /* 🌊 해양 탐사원 */
-EVS('해양 탐사원','해양 탐사 대장','ocean_deck||flag+clap+ship|탐사 대장');
+EVS('해양 탐사원','해양 탐사 대장','expedition_hold||flag+clap+ship|탐사 대장');
 EVS('해양 탐사원','빛나는 심해 생물','ocean_sub|night|sparkle+tint:44ffcc|심해 생물');
 EVS('해양 탐사원','난파선의 보물','ocean_floor||crate+sparkle+spot|난파선 보물');
 EVS('해양 탐사원','열수 분출구','ocean_floor|dim|smoke+tint:ff6a2a|열수 분출구');
 EVS('해양 탐사원','센서 이상','ocean_sub|dim|alarm+screen|센서 이상');
 EVS('해양 탐사원','산호 복원','ocean_floor||sparkle+plant+heart|산호 복원');
 EVS('해양 탐사원','고래와의 만남','ocean_sub||sparkle+star|고래');
-EVS('해양 탐사원','해양 영상 콘텐츠','ocean_deck||camera+flash+screen|콘텐츠 계약');
+EVS('해양 탐사원','해양 영상 콘텐츠','expedition_hold||camera+flash+screen|콘텐츠 계약');
 EVS('해양 탐사원','심해의 고요','ocean_sub|night|dust+sparkle|심해의 고요');
 EVS('해양 탐사원','새 탐사 구역','yacht_deck||board+docs+boss|탐사 제안');
-EVS('해양 탐사원','출항 전야','ocean_deck|night|lantern+moon+ship|출항 전야');
+EVS('해양 탐사원','출항 전야','expedition_hold|night|lantern+moon+ship|출항 전야');
 EVS('해양 탐사원','갑판 위의 일출','ocean_deck||sunrise+rays|일출');
 EVS('해양 탐사원','로봇 팔 고장','ocean_sub||alarm+smoke+server|로봇 팔');
 EVS('해양 탐사원','해저 광물 계약','gold_vault||docs+boss+money|광물 계약');
@@ -58,7 +58,7 @@ EVS('해양 탐사원','해양 학교 방문','school_hall||crowd+board+balloon|
 EVS('해양 탐사원','첫 잠수 훈련','sport_swim||cone+team+board|잠수 훈련');
 EVS('해양 탐사원','난파선 발견','ocean_floor|dim|spot+crate+sparkle|난파선 발견');
 EVS('해양 탐사원','잠수정 조종 자격','ocean_sub||clock+board+docs|조종 자격');
-EVS('해양 탐사원','탐사팀장의 첫 원정','ocean_deck||team+flag+ship|첫 원정');
+EVS('해양 탐사원','탐사팀장의 첫 원정','expedition_hold||team+flag+ship|첫 원정');
 /* 🎩 마술사 */
 EVS('마술사','월드 투어','magic_stage||flag+spot+crowd|월드 투어');
 EVS('마술사','생일 파티 공연','birthdayparty||balloon+confetti+spot|생일 공연');
