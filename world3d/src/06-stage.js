@@ -210,6 +210,29 @@ function tBakeApply(o,d){const cx=o.cx||0,sp=o.spots||{};
   if(d.si&&!al){if(d.sn||!sp.sit)sp.sit=Object.assign({},sp.sit||{},d.si);else Object.assign(sp.sit,d.si)}
   for(const a of d.a||[]){if(a.k==='s'){const g=tStool(a.h);g.position.set(a.x,a.y,a.z);o.root.add(g)}else tCush(o,a.x,a.y,a.z)}
   o.meshList=tMeshes(o);o.baked=1;o.tidied=1;o.tidyN=o.meshList.length}
+/* 🌍 바닥 맞춤: 야외 장면의 바닥이 물건에 비해 너무 크면(허허벌판) 물건·카메라 주변으로 줄인다. 큰 물건이 있으면 줄이지 않는다. */
+function fitGround(o){
+  try{
+    if(!o||!o.root||o.gFit)return;o.gFit=1;
+    const root=o.root;root.updateMatrixWorld(true);
+    let gm=null;root.traverse(m=>{if(m.isMesh&&m.geometry&&m.geometry.parameters&&m.geometry.type==='BoxGeometry'){const q=m.geometry.parameters;if(q.height===1&&q.width>=44&&q.depth>=34&&(!gm||q.width*q.depth>gm.geometry.parameters.width*gm.geometry.parameters.depth))gm=m}});
+    if(!gm)return;
+    const q=gm.geometry.parameters,box=new THREE.Box3(),tmp=new THREE.Box3();
+    root.traverse(m=>{if(m===gm||!m.isMesh||!m.visible||(m.userData&&m.userData.fx))return;const mt=Array.isArray(m.material)?m.material[0]:m.material;if(mt&&mt.fog===false)return;tmp.setFromObject(m);if(tmp.isEmpty())return;if(tmp.min.y>30)return;box.union(tmp)});
+    const inv=new THREE.Matrix4().copy(root.matrixWorld).invert();
+    const addP=(x,y,z)=>box.expandByPoint(new THREE.Vector3(x,y,z).applyMatrix4(root.matrixWorld));
+    const c=o.cam;if(c){if(c.pos)addP(c.pos[0],0,c.pos[2]);if(c.look)addP(c.look[0],0,c.look[2])}
+    const sp=o.spots||{};for(const k of['stand','sit'])if(sp[k])addP(sp[k].x,0,sp[k].z);
+    if(box.isEmpty())return;
+    const lo=box.min.clone().applyMatrix4(inv),hi=box.max.clone().applyMatrix4(inv);
+    const x0=Math.min(lo.x,hi.x)-12,x1=Math.max(lo.x,hi.x)+12,z0=Math.min(lo.z,hi.z)-22,z1=Math.max(lo.z,hi.z)+8;
+    const nw=Math.max(40,Math.min(q.width,x1-x0)),nd=Math.max(34,Math.min(q.depth,z1-z0));
+    if(nw>q.width*.88&&nd>q.depth*.88)return;
+    const ncx=Math.max(-q.width/2+nw/2,Math.min(q.width/2-nw/2,(x0+x1)/2)),ncz=Math.max(-q.depth/2+nd/2,Math.min(q.depth/2-nd/2,(z0+z1)/2));
+    gm.geometry=geo(nw,1,nd);gm.position.x=ncx;gm.position.z=ncz;
+    const mt=gm.material;if(mt&&mt.map){const m2=mt.clone();m2.map=mt.map.clone();m2.map.needsUpdate=true;m2.map.repeat.set(mt.map.repeat.x*nw/q.width,mt.map.repeat.y*nd/q.depth);m2.userData=Object.assign({},mt.userData);gm.material=m2}
+  }catch(e){console.warn('fitGround',e)}
+}
 function tidyScene(o){
   if(!o||!o.root||o.vx||o.noTidy||!o.npcs&&!o.spots)return;
   if(!window.__TIDY_LIVE){if(o.baked)return;const d=tBakeGet(o);if(d){tBakeApply(o,d);return}}   // 게임: 저장된 결과를 놓고 끝. 저장본이 없거나 장면이 달라졌으면 예전처럼 직접 계산한다
@@ -346,7 +369,7 @@ function aimCamera(snap){
 const PLACE_N=new Proxy({village:'마을',home:'집',school:'학교',pcbang:'PC방',office:'회사',campus:'대학교',barracks:'생활관',armyfield:'연병장',sport_gym:'헬스장',sport_soccer:'축구장',sport_baseball:'야구장',sport_basketball:'농구장',sport_swim:'수영장',sport_run:'강변 트랙',travel_kr:'한옥마을',travel_jp:'일본',travel_cn:'중국',travel_eu:'유럽',travel_eg:'이집트',travel_us:'미국',travel_ru:'러시아',travel_br:'브라질',travel_au:'호주'},{get:(t,k)=>t[k]||k});
 function caption(){if(hooks.onChange)hooks.onChange(S)}
 function refresh(snap){
-  showScene();applySeason();{const o=S.scene==='village'?null:sceneObj();if(o){dressScene(o.root,o);if(o.vx&&o.base)dressScene(o.base.root,o.base)}else if(S.scene==='village')dressScene(S.city?city:village);if(o&&!o.follow)tidyScene(o.vx?o.base:o);tidyKit(o);place();meSeat(o)}applyExpr();aimCamera(snap);caption();
+  showScene();applySeason();{const o=S.scene==='village'?null:sceneObj();if(o){dressScene(o.root,o);if(o.vx&&o.base)dressScene(o.base.root,o.base)}else if(S.scene==='village')dressScene(S.city?city:village);if(o&&!o.follow){tidyScene(o.vx?o.base:o);fitGround(o.vx?o.base:o)}tidyKit(o);place();meSeat(o)}applyExpr();aimCamera(snap);caption();
 }
 
 

@@ -57,10 +57,10 @@ EVS('바리스타','월드 바리스타','cafe_champ||flag+spot+trophy+confetti|
 /* 🎪 곡예사 */
 EVS('곡예사','서커스 단장','circus_tent||flag+spot+clap|서커스 단장');
 EVS('곡예사','서커스 방송 출연','circus_tent||camera+spot+crowd|방송 출연');
-EVS('곡예사','야간 천막 연습','trapeze_loft|night|lamp+moon+dust|야간 연습');
-EVS('곡예사','파트너의 부상','trapeze_loft|dim|bed+lamp+heart|파트너 부상');
+EVS('곡예사','야간 천막 연습','caravan_camp|night|lamp+moon+dust|야간 연습');
+EVS('곡예사','파트너의 부상','caravan_camp|dim|bed+lamp+heart|파트너 부상');
 EVS('곡예사','해외 투어 계약','circus_tent||docs+boss+flag|투어 계약');
-EVS('곡예사','아이들을 위한 공연','trapeze_loft||balloon+crowd+confetti|아이들 공연');
+EVS('곡예사','아이들을 위한 공연','caravan_camp||balloon+crowd+confetti|아이들 공연');
 EVS('곡예사','영화 액션 자문','work_set||camera+crate+spot|액션 자문');
 EVS('곡예사','첫 공연 전날','trapeze_loft|night|clock+lantern|공연 전날');
 EVS('곡예사','광장 공연','night_market||crowd+lantern+sparkle|광장 공연');
