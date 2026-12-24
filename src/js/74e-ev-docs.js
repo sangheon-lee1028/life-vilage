@@ -2,7 +2,7 @@
 /* 🦷 치과의사 */
 EVS('치과의사','겁먹은 아이','toy_dental||heart+balloon+lamp|겁먹은 아이');
 EVS('치과의사','입을 벌리지 않는다','toy_dental||chatbub+plant+lamp|입을 벌려요');
-EVS('치과의사','치과병원장','hospital||flag+clap+boss|병원장');
+EVS('치과의사','치과병원장','director_suite||flag+clap+boss|병원장');
 EVS('치과의사','소아 환자의 첫 방문','toy_dental||balloon+heart+chat|첫 방문');
 EVS('치과의사','고급 임플란트 상담','dental_clinic||docs+boss+money|임플란트 상담');
 EVS('치과의사','방송 건강 코너','talk_show_set||camera+spot+board|건강 코너');
@@ -19,11 +19,11 @@ EVS('치과의사','🌏 해외 의료 봉사','volunteer||crowd+crate+suitcase|
 EVS('치과의사','첫 임플란트','dental_clinic||spot+team+lamp|첫 임플란트');
 EVS('치과의사','개원 결심','coworking_loft||docs+boss+plant|개원 결심');
 EVS('치과의사','네트워크 확장','work_corp||board+screen+docs+money|네트워크 확장');
-EVS('치과의사','치과병원 설립','hospital||flag+carpet+clap|병원 설립');
+EVS('치과의사','치과병원 설립','director_suite||flag+carpet+clap|병원 설립');
 /* 🌿 한의사 */
 EVS('한의사','침 놓는 날','hanbang_clinic||lamp+bed+plant|침 치료');
 EVS('한의사','약초를 자꾸 되묻는다','hanok_yard||books+chatbub+plant|약초 문답');
-EVS('한의사','한방병원장 취임','hospital||flag+clap+boss|한방병원장');
+EVS('한의사','한방병원장 취임','director_suite||flag+clap+boss|한방병원장');
 EVS('한의사','보약 상담','hanok_yard||chat+food+lantern|보약 상담');
 EVS('한의사','만성 통증 환자','hanbang_clinic|dim|bed+lamp+heart|만성 통증');
 EVS('한의사','건강 프로그램 출연','radio_booth||mic+spot+board|건강 프로그램');
@@ -41,7 +41,7 @@ EVS('한의사','양한방 협진 회의','hospital||team+board+docs|협진 회�
 EVS('한의사','첫 침 치료','hanbang_clinic||lamp+spot+bed|첫 침 치료');
 EVS('한의사','한의원 개원','hanok_yard||balloon+clap+plant|한의원 개원');
 EVS('한의사','한방병원 진료과장','hospital_garden||boss+docs+plant|진료과장');
-EVS('한의사','한방병원장','hospital||flag+carpet+clap|한방병원장');
+EVS('한의사','한방병원장','director_suite||flag+carpet+clap|한방병원장');
 /* 🐾 수의사 */
 EVS('수의사','새벽 응급 환자','vet|night|alarm+bed+moon|새벽 응급');
 EVS('수의사','진료를 즐긴다','farm_barn||heart+chatbub+lamp|진료 즐김');
@@ -67,7 +67,7 @@ EVS('수의사','동물병원 그룹 대표','atrium_lift||flag+boss+money|그�
 /* 🧠 정신과 의사 */
 EVS('정신과 의사','새벽 전화','lakeside_bench|night|phone+moon+lamp|새벽 전화');
 EVS('정신과 의사','꿈에서 선생님을','lakeside_bench||chatbub+lamp+dust|꿈 이야기');
-EVS('정신과 의사','병원장 취임','hospital||flag+clap+boss|병원장 취임');
+EVS('정신과 의사','병원장 취임','director_suite||flag+clap+boss|병원장 취임');
 EVS('정신과 의사','위기 상담','lakeside_bench|dim|lamp+chat+rain|위기 상담');
 EVS('정신과 의사','놀이 치료','kidsroom||balloon+heart+crate|놀이 치료');
 EVS('정신과 의사','마음건강 프로그램','radio_booth||mic+spot+chat|마음건강');
@@ -85,7 +85,7 @@ EVS('정신과 의사','의사도 지칠 때','lakeside_bench|night|lamp+rain+st
 EVS('정신과 의사','🧠 첫 외래','counsel_room||lamp+chat+plant|첫 외래');
 EVS('정신과 의사','클리닉 개원','counsel_room||balloon+clap+plant|클리닉 개원');
 EVS('정신과 의사','정신건강센터장','hospital_garden||boss+board+flag|센터장');
-EVS('정신과 의사','🏛️ 정신건강의학 병원장','hospital||flag+carpet+clap|병원장');
+EVS('정신과 의사','🏛️ 정신건강의학 병원장','director_suite||flag+carpet+clap|병원장');
 /* 💊 약사 */
 EVS('약사','비슷한 이름의 약','pharmacy||docs+chatbub+lamp|이름이 비슷한 약');
 EVS('약사','약 이름을 전혀','hanok_yard||chat+chatbub+plant|무슨 약이죠?');

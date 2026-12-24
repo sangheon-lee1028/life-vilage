@@ -71,13 +71,13 @@ EVS('가수','컨디션 난조','attic_studio|dim|lamp+phone+chatbub|컨디션 �
 EVS('가수','사생 팬','alley|dim|moon+press+alarm|사생 팬');
 EVS('가수','마이크가 갑자기','festival_field||alarm+spot+crowd|마이크 먹통');
 EVS('가수','레전드의 무대','ruin_amphitheater||spot+boss+star|레전드');
-EVS('가수','라디오 라이브','work_record||mic+lamp+camera|라디오 라이브');
-EVS('가수','드라마 OST','work_record||screen+mic+docs|OST');
+EVS('가수','라디오 라이브','tape_studio||mic+lamp+camera|라디오 라이브');
+EVS('가수','드라마 OST','tape_studio||screen+mic+docs|OST');
 EVS('가수','오케스트라 협연','ruin_amphitheater||spot+carpet+clap|협연');
-EVS('가수','작곡가 의뢰','work_record|night|desk+lamp+stack|작곡 의뢰');
+EVS('가수','작곡가 의뢰','tape_studio|night|desk+lamp+stack|작곡 의뢰');
 EVS('가수','야외 페스티벌','cc_fest||crowd+flash+balloon|페스티벌');
 EVS('가수','첫 오디션 무대','music_show||spot+boss+clock|오디션 무대');
-EVS('가수','히트곡의 탄생','work_record||screen+star+confetti|히트곡');
+EVS('가수','히트곡의 탄생','tape_studio||screen+star+confetti|히트곡');
 EVS('가수','단독 콘서트','festival_field||neon+crowd+flash|단독 콘서트');
 EVS('가수','연말 시상식','museum_gala||trophy+confetti+flash|연말 시상식');
 /* 🎧 래퍼 */
@@ -97,14 +97,14 @@ EVS('아이돌','레전드 그룹','star_practice||boss+star+clap|레전드 그�
 EVS('아이돌','팬 사인회','mall||heart+crowd+camera|사인회');
 EVS('아이돌','예능 고정','tv_dressing||camera+star+confetti|예능 고정');
 EVS('아이돌','화보와 광고','work_photo||camera+flash+spot|화보');
-EVS('아이돌','솔로 앨범','work_record||mic+lamp+star|솔로 앨범');
+EVS('아이돌','솔로 앨범','tape_studio||mic+lamp+star|솔로 앨범');
 EVS('아이돌','팬송 제작','work_record|night|heart+lamp+desk|팬송');
 EVS('아이돌','데뷔 조 평가','star_practice|dim|boss+clock+board|데뷔 조 평가');
 EVS('아이돌','음악방송 1위','music_show||trophy+confetti+flash|1위');
 EVS('아이돌','첫 단독 콘서트','festival_field||neon+crowd+balloon|첫 콘서트');
 EVS('아이돌','월드 투어','festival_field||flag+neon+flash+crowd|월드 투어');
 /* ✈️ 전투기 조종사 */
-EVS('전투기 조종사','비행단장의 마지막 비행','jet_hangar||flag+boss+sunrise|마지막 비행');
+EVS('전투기 조종사','비행단장의 마지막 비행','carrier_deck||flag+boss+sunrise|마지막 비행');
 EVS('전투기 조종사','G포스 훈련','jet_cockpit|dim|alarm+tint:ff4a2a|G포스');
 EVS('전투기 조종사','야간 비행 훈련','jet_cockpit|night|star+moon|야간 비행');
 EVS('전투기 조종사','기체 이상 경고','jet_cockpit||alarm+smoke|이상 경고');
@@ -112,12 +112,12 @@ EVS('전투기 조종사','해외 연합 훈련','airshow||flag+crowd+sunrise|�
 EVS('전투기 조종사','방송 다큐 출연','jet_hangar||camera+spot+flash|다큐');
 EVS('전투기 조종사','가족의 면회','jet_hangar||heart+food+balloon|가족 면회');
 EVS('전투기 조종사','진급 심사','jet_hangar||boss+board+clock|진급 심사');
-EVS('전투기 조종사','재난 지원 비행','jet_hangar|dim|alarm+crate+smoke|재난 지원');
-EVS('전투기 조종사','신형 훈련기 시험','jet_hangar||spot+screen+boss|시험 비행');
-EVS('전투기 조종사','후배 교육','jet_hangar||team+board+screen|후배 교육');
+EVS('전투기 조종사','재난 지원 비행','carrier_deck|dim|alarm+crate+smoke|재난 지원');
+EVS('전투기 조종사','신형 훈련기 시험','carrier_deck||spot+screen+boss|시험 비행');
+EVS('전투기 조종사','후배 교육','carrier_deck||team+board+screen|후배 교육');
 EVS('전투기 조종사','하늘 위의 일출','jet_cockpit||sunrise+rays|일출');
 EVS('전투기 조종사','첫 단독 비행','jet_cockpit||clock+sparkle|단독 비행');
-EVS('전투기 조종사','긴급 대기 출격','jet_hangar|night|alarm+cone+smoke|긴급 출격');
+EVS('전투기 조종사','긴급 대기 출격','carrier_deck|night|alarm+cone+smoke|긴급 출격');
 EVS('전투기 조종사','편대 리더의 결정','jet_cockpit||screen+team|편대 리더');
 EVS('전투기 조종사','국제 에어쇼','airshow||flag+crowd+confetti|에어쇼');
 /* 🏅 운동선수 */
@@ -141,7 +141,7 @@ EVS('운동선수','올림픽 결승','olympic_arena||trophy+spot+flash+confetti
 EVS('피아니스트','세계적 피아니스트의 앙코르','ruin_amphitheater||spot+clap+flash|앙코르');
 EVS('피아니스트','열두 시간 연습','attic_studio|night|clock+lamp+stack|12시간');
 EVS('피아니스트','새 피아노와의 만남','concert_hall||spot+sparkle+boss|새 피아노');
-EVS('피아니스트','음반 녹음','work_record||mic+lamp+screen|음반 녹음');
+EVS('피아니스트','음반 녹음','tape_studio||mic+lamp+screen|음반 녹음');
 EVS('피아니스트','클래식 방송','radio_booth||mic+spot|클래식 방송');
 EVS('피아니스트','어린 제자','attic_studio||heart+lamp+chat|어린 제자');
 EVS('피아니스트','영화 음악 제안','drive_in_cinema||camera+docs+boss|영화 음악');
