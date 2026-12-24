@@ -17,7 +17,8 @@ xadd('n/nh','yacht_deck tv_dressing');xadd('h/hn','festival_field drive_in_cinem
 xadd('n/nh','hanok_yard farm_barn');xadd('t/t','hackathon_hall');xadd('h/hn','aurora_camp');xadd('n/nh','neon_stream_room');
 xadd('n/n','ryokan_room archive_stacks');xadd('h/hn','toy_dental night_market');xadd('n/n','harbor_pier');xadd('n/nh','attic_studio dining_car');
 xadd('t/t','bunker_ops');xadd('h/hn','ruin_amphitheater backlot_western');xadd('h/h','field_trip_hill');xadd('h/h','tape_studio rain_study');xadd('h/hn','carrier_deck');xadd('t/t','night_precinct');xadd('t/t','skyline_boardroom night_pharmacy');xadd('h/h','award_afterparty herbal_pavilion');xadd('t/t','newsroom_floor handson_lab');xadd('h/hn','ice_core_camp');xadd('h/h','bridge_dusk vinyl_plant');
-xadd('h/h','garage_startup ocean_kids_clinic');xadd('t/t','embassy_hall');xadd('h/hn','courthouse_steps');xadd('h/nh','laundromat_night');
+xadd('h/h','garage_startup ocean_kids_clinic');xadd('t/t','embassy_hall');xadd('h/hn','courthouse_steps');xadd('t/t','grading_bay data_center_aisle curtain_bay_room private_dining_salon');xadd('h/h','audition_blackbox opening_ceremony_site beauty_color_studio conservatory_piano');xadd('h/hn','illusion_prop_shop training_tower_yard');xadd('h/nh','cabin_study_fireplace school_pet_garden');
+xadd('h/nh','laundromat_night');
 xadd('h/nh','glacier_crossing arena_tunnel bean_roastery');xadd('t/t','undersea_dome');xadd('h/hn','flight_gear_room');
 xadd('h/nh','tiered_lecture_hall');xadd('t/t','nurse_station_night dusk_courtroom');
 xadd('h/nh','caravan_camp mobile_vet_truck');xadd('h/hn','checkpoint_road');

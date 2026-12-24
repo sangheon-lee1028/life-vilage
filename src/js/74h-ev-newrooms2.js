@@ -3,7 +3,7 @@
 EVO('판사','판결문 고민','reading_hall|night|stack+lamp+desk|판결문');
 EVO('판사','어려운 판결','deliberation_room|dim|gavelbox+heart+docs|어려운 판결');
 EVO('판사','헌법 쟁점 재판','deliberation_room||board+docs+gavelbox|헌법 쟁점');
-EVO('판사','양형 연구회','reading_hall||team+board+docs|양형 연구');
+EVO('판사','양형 연구회','cabin_study_fireplace||team+board+docs|양형 연구');
 EVO('판사','세간의 이목','justice_plaza||press+flash+crowd|세간의 이목');
 EVO('판사','법원장의 선택','justice_plaza||flag+boss+docs|법원장');
 EVO('판사','대법관 취임','justice_plaza||flag+clap+carpet|대법관 취임');
@@ -33,9 +33,9 @@ EVO('영화감독','영화계의 거장','greenscreen_stage||trophy+flash+spot|�
 /* 🎹 피아니스트: 조율실 · 오케스트라 리허설 */
 EVO('피아니스트','새 피아노와의 만남','piano_workshop||sparkle+boss+lamp|새 피아노');
 EVO('피아니스트','작곡 도전','piano_workshop|night|stack+lamp+desk|작곡');
-EVO('피아니스트','어린 제자','piano_workshop||heart+lamp+chat|어린 제자');
+EVO('피아니스트','어린 제자','conservatory_piano||heart+lamp+chat|어린 제자');
 EVO('피아니스트','🎻 오케스트라 협연','orchestra_rehearsal||clap+spot+crowd|협연');
-EVO('피아니스트','무대 공포','orchestra_rehearsal|dim|spot+alarm+clock|무대 공포');
+EVO('피아니스트','무대 공포','conservatory_piano|dim|spot+alarm+clock|무대 공포');
 EVO('피아니스트','국제 피아노 콩쿠르','orchestra_rehearsal||flag+boss+clock|콩쿠르');
 /* 🏺 고고학자: 고분 내부 · 발굴 캠프 */
 EVO('고고학자','봉인된 문','cave_tomb|dim|spot+smoke+sparkle|봉인된 문');

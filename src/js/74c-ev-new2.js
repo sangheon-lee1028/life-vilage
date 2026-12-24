@@ -36,7 +36,7 @@ EVS('소믈리에','포도 수확철 초대','vineyard||crate+sunrise+team|수�
 EVS('소믈리에','오래된 병 한 병','wine_cellar|dim|spot+dust+sparkle|오래된 병');
 EVS('소믈리에','와인 칼럼 연재','work_writer||books+desk+lamp|칼럼');
 EVS('소믈리에','해외 와인 연수','vineyard||flag+suitcase+rays|해외 연수');
-EVS('소믈리에','첫 블라인드','wine_cellar||board+clock+team|블라인드');
+EVS('소믈리에','첫 블라인드','private_dining_salon||board+clock+team|블라인드');
 EVS('소믈리에','코스 페어링','restaurant||food+lantern+chat|페어링');
 EVS('소믈리에','마스터 소믈리에 시험','wine_cellar||boss+clock+docs|마스터 시험');
 EVS('소믈리에','와이너리 제안','vineyard||docs+boss+money|와이너리');
@@ -93,7 +93,7 @@ EVS('래퍼','믹스테이프','work_rap|night|lamp+mic+stack|믹스테이프');
 EVS('래퍼','서바이벌 방송','work_rap||camera+spot+crowd|서바이벌');
 EVS('래퍼','내 레이블','work_record||docs+boss+money+flag|레이블');
 /* 💫 아이돌 */
-EVS('아이돌','레전드 그룹','star_practice||boss+star+clap|레전드 그룹');
+EVS('아이돌','레전드 그룹','audition_blackbox||boss+star+clap|레전드 그룹');
 EVS('아이돌','팬 사인회','mall||heart+crowd+camera|사인회');
 EVS('아이돌','예능 고정','music_show||camera+star+confetti|예능 고정');
 EVS('아이돌','화보와 광고','work_photo||camera+flash+spot|화보');
@@ -124,7 +124,7 @@ EVS('전투기 조종사','국제 에어쇼','airshow||flag+crowd+confetti|에�
 EVS('운동선수','레전드의 마지막 레이스','olympic_arena||crowd+spot+star|마지막 레이스');
 EVS('운동선수','새벽 훈련','sport_gym|night|clock+moon+dust|새벽 훈련');
 EVS('운동선수','식단 관리의 계절','familymeal||food+board+plant|식단 관리');
-EVS('운동선수','가벼운 부상','hospital_garden||bed+chatbub+lamp|부상');
+EVS('운동선수','가벼운 부상','curtain_bay_room||bed+chatbub+lamp|부상');
 EVS('운동선수','스폰서 계약','arena_basketball||docs+boss+money|스폰서');
 EVS('운동선수','방송 인터뷰','sport_gym||mic+spot|인터뷰');
 EVS('운동선수','모교 특강','school_gym||crowd+board+balloon|모교 특강');
@@ -142,8 +142,8 @@ EVS('피아니스트','세계적 피아니스트의 앙코르','ruin_amphitheate
 EVS('피아니스트','열두 시간 연습','practice_room|night|clock+lamp+stack|12시간');
 EVS('피아니스트','새 피아노와의 만남','concert_hall||spot+sparkle+boss|새 피아노');
 EVS('피아니스트','음반 녹음','vinyl_plant||mic+lamp+screen|음반 녹음');
-EVS('피아니스트','클래식 방송','piano_workshop||mic+spot|클래식 방송');
-EVS('피아니스트','어린 제자','piano_workshop||heart+lamp+chat|어린 제자');
+EVS('피아니스트','클래식 방송','conservatory_piano||mic+spot|클래식 방송');
+EVS('피아니스트','어린 제자','conservatory_piano||heart+lamp+chat|어린 제자');
 EVS('피아니스트','영화 음악 제안','orchestra_rehearsal||camera+docs+boss|영화 음악');
 EVS('피아니스트','심야 연습실','practice_room|night|moon+lamp+dust|심야 연습');
 EVS('피아니스트','마스터클래스','concert_hall||crowd+board+boss|마스터클래스');
