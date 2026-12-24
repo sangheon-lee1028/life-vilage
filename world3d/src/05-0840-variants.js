@@ -37,15 +37,50 @@ function vxFrame(g,w,h,x,y,z,ry,col,deep){
   return f}
 /* 흩날리는 조각: 세 방향으로 구르는 작은 3D 조각 */
 function vxBit(g,w,h,d,col,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:col}));m.position.set(x,y,z);m.castShadow=false;g.add(m);return m}
+/* 🧍 군중·기자 같은 덤 인물이 가구 속에 끼지 않게, 놓으려는 자리 둘레에서 비어 있는 자리를 찾는다
+ * (바탕 장면 가구와 소품을 사선으로 쏴서 본다: tools/scene_audit.js 의 '끼임' 검사와 같은 방식) */
+const vxRay=new THREE.Raycaster();vxRay.layers.enableAll();const vxV=(x,y,z)=>new THREE.Vector3(x,y,z);
+function vxFree(C,p0,offs,prop){
+  const o=C.o,b=o.base,cx=b.cx||0,st=C.st;
+  const roots=[o.root,b.root].filter(Boolean);roots.forEach(r=>r.updateMatrixWorld(true));
+  const ms=[];roots.forEach(rt=>rt.traverse(m=>{if(m.isMesh&&m.visible&&!m.userData.fx&&!(m.material&&m.material.transparent&&m.material.opacity<.6)&&!(m.parent&&m.parent.userData&&m.parent.userData.carried))ms.push(m)}));
+  const cast=(x,y,z,d,far)=>{vxRay.set(vxV(x,y,z),d);vxRay.far=far;const h=vxRay.intersectObjects(ms,false)[0];return h?h.distance:null};
+  const others=[];(b.npcs||[]).forEach(n=>others.push({x:n.p.g.position.x-cx,z:n.p.g.position.z}));(C.taken||(C.taken=[])).forEach(q=>others.push(q));
+  /* 바닥 높이: 위에서 내려 쏴 닿는 면. 둘레 네 곳이 같은 높이일 때만 '서 있을 수 있는 넓은 면'(무대 단 등)으로 본다 */
+  const ground=(x,z)=>{const wx=cx+x;const c0=cast(wx,3,z,vxV(0,-1,0),3.4);if(c0==null)return null;const g0=3-c0;if(g0>.7)return null;
+    for(const [dx,dz] of[[.35,0],[-.35,0],[0,.35],[0,-.35]]){const d=cast(wx+dx,3,z+dz,vxV(0,-1,0),3.4);if(d==null||Math.abs((3-d)-g0)>.04)return null}return g0};
+  const ok=(x,z)=>{
+    if(Math.hypot(x-st.x,z-st.z)<(prop?1.5:1.0))return null;
+    for(const q of others)if(Math.hypot(x-q.x,z-q.z)<.75)return null;
+    const gy=ground(x,z);if(gy==null)return null;const wx=cx+x;
+    for(const h of[.45,.85,1.25]){let n=0;for(let i=0;i<8;i++){const a=i*Math.PI/4;if(cast(wx,gy+h,z,vxV(Math.cos(a),0,Math.sin(a)),.3)!=null)n++}if(n>=1)return null}
+    const dn=cast(wx,gy+1.3,z,vxV(0,-1,0),1.0);if(dn!=null&&1.3-dn>.25)return null;
+    const up=cast(wx,gy+.2,z,vxV(0,1,0),2.0);if(up!=null)return null;
+    return gy};
+  let best=null;
+  const okAll=(x,z)=>{const g=ok(x,z);if(g==null)return null;if(offs)for(const [dx,dz] of offs)if(ok(x+dx,z+dz)==null)return null;return g};
+  {const g=okAll(p0.x,p0.z);if(g!=null)best={x:p0.x,z:p0.z,y:g};
+  else out:for(let r=.5;r<=7;r+=.5)for(let i=0;i<20;i++){const a=i*Math.PI/10+r,x=p0.x+Math.cos(a)*r,z=p0.z+Math.sin(a)*r,g2=okAll(x,z);if(g2!=null){best={x,z,y:g2};break out}}}
+  if(!best){C.o.vxMiss=(C.o.vxMiss||0)+1;best=p0}
+  if(!prop)C.taken.push({x:best.x,z:best.z});return best}
+/* 큰 소품(서류 탁자·상자 등)도 바탕 가구·인물과 겹치지 않는 자리에 첫 프레임에 만든다 */
+const VX_PROPS={docs:[2.7,-.4,[[.7,0],[-.7,0],[0,.35],[0,-.35]]],food:[2.8,-.4,[[.8,0],[-.8,0],[0,.4],[0,-.4]]],desk:[0,-1.8,[[.9,0],[-.9,0],[0,.35],[0,-.35]]],crate:[3.6,2.2,[[.8,0],[0,.6]]],trophy:[3,-.2,[[.5,0],[-.5,0]]],gavelbox:[3.2,-.4,[[.5,0],[-.5,0]]],bed:[3.4,1.2,[[0,1.0],[0,-1.0]]],
+ tape:[-3.4,-1.6,[[1.7,0],[3.4,0],[5.1,0],[6.8,0]]],stack:[-3.4,.2,[[-.7,.5],[-1.4,1.0]]],plant:[4.8,.8,[[-9.6,0]]]};   // [옆, 앞뒤, 같이 비어 있어야 할 다른 점들(옆,앞뒤)]
+function vxLate(){for(const nm in VX_PROPS){const orig=VKITS[nm],[a,b,offs]=VX_PROPS[nm];if(!orig)continue;
+  VKITS[nm]=C=>{(C.laters||(C.laters=[])).push(()=>{const p0=C.W(a,b),w=offs.map(([la,de])=>[C.r.x*la+C.f.x*de,C.r.z*la+C.f.z*de]),p=vxFree(C,p0,w,true),dx=p.x-p0.x,dz=p.z-p0.z,Cf=Object.create(C);Cf.W=(u,v)=>{const q=C.W(u,v);return {x:q.x+dx,z:q.z+dz}};orig(Cf)});C.o.vxHas=true}}}
+/* 덤 인물은 일단 놓고, 바탕 장면이 다 만들어진 첫 화면 프레임에 빈자리로 옮긴다(처음 들어갈 땐 바탕 가구가 아직 없을 수 있다) */
+function vxNpc(C,p0,yaw,opt){const person=addNpc(C.o,p0.x,p0.z,yaw,opt);C.o.vxHas=true;(C.pend||(C.pend=[])).push({person,p0});return person}
+function vxSettle(C){const cx=C.o.base.cx||0;C.taken=[];for(const q of C.pend||[]){const b=vxFree(C,q.p0);q.person.g.position.set(cx+b.x,b.y!=null?b.y:0,b.z)}}
+const VX_FX=new Set(['flash','press','rain','snow','fire','smoke','confetti','heart','star','money','dust','rays','sparkle','balloon','lantern','moon','sunrise']);   // 날리거나 떠다니는 장식(검사에서 가구로 치지 않는다)
 const VKITS={
  docs:C=>{const p=C.W(2.7,-.4),g=C.g;box(1.7,.1,.9,0x8a6a45,p.x,.95,p.z,g);for(const dx of[-.7,.7])for(const dz of[-.35,.35])box(.08,.95,.08,0x5a4028,p.x+dx,.47,p.z+dz,g,{ns:true});for(let i=0;i<4;i++)box(.5,.05+i*.04,.4,0xf4f4f0,p.x-.55+i*.28,1.03,p.z+(i%2?.12:-.12),g,{ns:true});box(.6,.04,.4,0x333,p.x+.5,1.02,p.z,g,{ns:true});box(.55,.4,.04,0x222,p.x+.5,1.24,p.z+.2,g,{ns:true});glow(.5,.32,.02,0x7bdcff,p.x+.5,1.24,p.z+.17,g)},
  flash:C=>{const g=C.g,ms=[];for(let i=0;i<7;i++){const p=C.W(-4.5+i*1.5,4.6+(i%2)*1.2);const m=glow(.5,.5,.5,0xffffff,p.x,1.9+(i%3)*.4,p.z,g);m.visible=false;ms.push(m)}C.tick(T=>ms.forEach((m,i)=>m.visible=Math.sin(T*8+i*2.9)>.88))},
- crowd:C=>{for(let i=0;i<6;i++){const a=-4.2+i*1.7,p=C.W(a,3.4+(i%2)*1.1);addNpc(C.o,p.x,p.z,C.faceCam-a*.06,{pose:i%3===0?'wave':'idle',age:20+((i*7)%30),male:i%2===0,outfit:vxOut(VX_COL[(i+C.seed)%8])})}},
- clap:C=>{for(let i=0;i<5;i++){const a=-3.6+i*1.8,p=C.W(a,3.2+(i%2)*1.0);addNpc(C.o,p.x,p.z,C.faceCam-a*.06,{pose:'cheers',age:24+i*4,male:i%2===1,outfit:vxOut(VX_COL[(i*3+C.seed)%8])})}},
- press:C=>{const g=C.g,ms=[];for(let i=0;i<5;i++){const a=-4+i*2,p=C.W(a,3.6+(i%2)*.9);addNpc(C.o,p.x,p.z,C.faceCam-a*.06,{pose:'film',age:26+i*3,male:i%2===0,outfit:vxOut(VX_COL[(i+C.seed)%8])});const m=glow(.45,.45,.45,0xffffff,p.x,2.1,p.z-.4,g);m.visible=false;ms.push(m)}C.tick(T=>ms.forEach((m,i)=>m.visible=Math.sin(T*9+i*2.3)>.86))},
- chat:C=>{const a=C.W(-3.2,1.6),b=C.W(-2.2,1.7);addNpc(C.o,a.x,a.z,Math.atan2(C.r.x,C.r.z),{pose:'idle',age:36,male:true,outfit:vxSuit(0x3a3e4a)});addNpc(C.o,b.x,b.z,Math.atan2(-C.r.x,-C.r.z),{pose:'wave',age:32,male:false,outfit:vxSuit(0x6a4a5a,0xffd23f)})},
- boss:C=>{const p=C.W(-2.6,-1.2);addNpc(C.o,p.x,p.z,Math.atan2(C.f.x,C.f.z),{pose:'idle',age:52,male:true,outfit:vxSuit(0x22262e,0x3a3a3a)})},
- team:C=>{for(let i=0;i<3;i++){const p=C.W(-3.6+i*1.3,2.4+i*.4);addNpc(C.o,p.x,p.z,C.faceCam,{pose:i===1?'typing':'idle',age:27+i*4,male:i!==1,outfit:vxOut(VX_COL[(i*2+C.seed)%8])})}},
+ crowd:C=>{for(let i=0;i<6;i++){const a=-4.2+i*1.7,p=C.W(a,3.4+(i%2)*1.1);vxNpc(C,p,C.faceCam-a*.06,{y:p.y,pose:i%3===0?'wave':'idle',age:20+((i*7)%30),male:i%2===0,outfit:vxOut(VX_COL[(i+C.seed)%8])})}},
+ clap:C=>{for(let i=0;i<5;i++){const a=-3.6+i*1.8,p=C.W(a,3.2+(i%2)*1.0);vxNpc(C,p,C.faceCam-a*.06,{y:p.y,pose:'clap',age:24+i*4,male:i%2===1,outfit:vxOut(VX_COL[(i*3+C.seed)%8])})}},
+ press:C=>{const g=C.g,ms=[];for(let i=0;i<5;i++){const a=-4+i*2,p=C.W(a,3.6+(i%2)*.9);vxNpc(C,p,C.faceCam-a*.06,{y:p.y,pose:'film',age:26+i*3,male:i%2===0,outfit:vxOut(VX_COL[(i+C.seed)%8])});const m=glow(.45,.45,.45,0xffffff,p.x,2.1,p.z-.4,g);m.visible=false;ms.push(m)}C.tick(T=>ms.forEach((m,i)=>m.visible=Math.sin(T*9+i*2.3)>.86))},
+ chat:C=>{const a=C.W(-3.2,1.6),b=C.W(-2.2,1.7);vxNpc(C,a,Math.atan2(C.r.x,C.r.z),{y:a.y,pose:'idle',age:36,male:true,outfit:vxSuit(0x3a3e4a)});vxNpc(C,b,Math.atan2(-C.r.x,-C.r.z),{y:b.y,pose:'wave',age:32,male:false,outfit:vxSuit(0x6a4a5a,0xffd23f)})},
+ boss:C=>{const p=C.W(-2.6,-1.2);vxNpc(C,p,Math.atan2(C.f.x,C.f.z),{y:p.y,pose:'idle',age:52,male:true,outfit:vxSuit(0x22262e,0x3a3a3a)})},
+ team:C=>{for(let i=0;i<3;i++){const p=C.W(-3.6+i*1.3,2.4+i*.4);vxNpc(C,p,C.faceCam,{y:p.y,pose:i===1?'typing':'idle',age:27+i*4,male:i!==1,outfit:vxOut(VX_COL[(i*2+C.seed)%8])})}},
  mic:C=>{const g=C.g;for(const a of[-2.2,2.2]){const p=C.W(a,-.2);box(.05,1.5,.05,0x333,p.x,.75,p.z,g,{ns:true});box(.2,.14,.2,0x15151a,p.x,1.55,p.z,g,{ns:true});glow(.05,.05,.05,0xff3a3a,p.x,1.55,p.z+.1,g)}},
  rain:C=>{const g=C.g,ms=[];for(let i=0;i<70;i++){const p=C.W(C.rnd()*16-8,C.rnd()*14-5);const m=glow(.018,.55,.018,0xcfe2ff,p.x,C.rnd()*9,p.z,g);m.rotation.z=.14;m.material.transparent=true;m.material.opacity=.55;ms.push(m)}C.tick(T=>ms.forEach(m=>{m.position.y-=.34;m.position.x-=.045;if(m.position.y<0){m.position.y=9;m.position.x+=.4}}));C.tint(0x6a88c0,.5,3.2)},
  snow:C=>{const g=C.g,ms=[];for(let i=0;i<60;i++){const p=C.W(C.rnd()*16-8,C.rnd()*14-5);const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.06+C.rnd()*.04,0),new THREE.MeshLambertMaterial({color:0xffffff,emissive:0x8a9ab0}));m.position.set(p.x,C.rnd()*8,p.z);g.add(m);ms.push(m)}C.tick(T=>ms.forEach((m,i)=>{m.rotation.x=T+i;m.position.y-=.05;m.position.x+=Math.sin(T+i)*.01;if(m.position.y<0)m.position.y=8}))},
@@ -55,7 +90,7 @@ const VKITS={
  spot:C=>{const g=C.g,p=C.W(0,0),l=new THREE.PointLight(0xfff4d8,1.6,12);l.position.set(p.x,6,p.z);g.add(l);const cone=new THREE.Mesh(new THREE.ConeGeometry(2.2,6,18,1,true),new THREE.MeshBasicMaterial({color:0xfff4d0,transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false}));cone.position.set(p.x,3.1,p.z);g.add(cone)},
  flag:C=>{const g=C.g,cs=[[0xcc3a3a,0xffffff],[0x3a8ae8,0xffffff]];[-1,1].forEach((s,i)=>{const p=C.W(s*5,3.2);box(.1,4.2,.1,0xdddddd,p.x,2.1,p.z,g,{ns:true});box(1.5,.95,.05,cs[i][0],p.x+s*-.8,3.7,p.z,g,{ns:true});box(1.5,.2,.06,cs[i][1],p.x+s*-.8,3.7,p.z+.01,g,{ns:true})})},
  board:C=>{const g=C.g,p=C.W(-3.6,1.2);box(.08,2,.08,0x666,p.x-1,1,p.z,g,{ns:true});box(.08,2,.08,0x666,p.x+1,1,p.z,g,{ns:true});canvasPlane(2.4,1.5,240,150,(c,w,h)=>{c.fillStyle='#f6f6f2';c.fillRect(0,0,w,h);c.strokeStyle='#2a5aaa';c.lineWidth=4;c.beginPath();c.moveTo(20,120);c.lineTo(70,80);c.lineTo(110,95);c.lineTo(170,40);c.lineTo(220,25);c.stroke();c.fillStyle='#c33';c.fillRect(30,20,60,8);c.fillRect(30,36,100,6)},g,p.x,2.1,p.z+.05,C.faceCamY);vxFrame(g,2.4,1.5,p.x,2.1,p.z+.05,C.faceCamY,0x6a6a72,.08)},
- screen:C=>{const g=C.g,p=C.W(0,4.6);canvasPlane(6,3,420,210,(c,w,h)=>{c.fillStyle='#07101f';c.fillRect(0,0,w,h);const gr=c.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#4a8aff');gr.addColorStop(1,'#ff4a9a');c.fillStyle=gr;for(let i=0;i<12;i++){const bh=20+i*9+Math.sin(i*1.7)*22;c.fillRect(24+i*32,h-30-bh,20,bh)}c.fillStyle='#8fe0ff';c.font='bold 24px sans-serif';c.fillText('▲ 128%',26,36)},g,p.x,3.2,p.z,C.faceCamY);vxFrame(g,6,3,p.x,3.2,p.z,C.faceCamY,0x15151a,.3)},
+ screen:C=>{const g=C.g,p=C.W(0,4.6);canvasPlane(6,3,420,210,(c,w,h)=>{c.fillStyle='#07101f';c.fillRect(0,0,w,h);const gr=c.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#4a8aff');gr.addColorStop(1,'#ff4a9a');c.fillStyle=gr;for(let i=0;i<12;i++){const bh=20+i*9+Math.sin(i*1.7)*22;c.fillRect(24+i*32,h-30-bh,20,bh)}c.fillStyle='#8fe0ff';c.font='bold 24px sans-serif';c.fillText('▲ 128%',26,36)},g,p.x,4.2,p.z,C.faceCamY);vxFrame(g,6,3,p.x,4.2,p.z,C.faceCamY,0x15151a,.3)},
  server:C=>{const g=C.g,ms=[];for(let i=0;i<4;i++){const p=C.W(-5.2+i*1.15,4.4);box(1,2.6,.9,0x23262e,p.x,1.3,p.z,g);for(let k=0;k<6;k++)ms.push(glow(.12,.1,.04,[0x4aff8a,0xffd23f,0x4ab8ff][k%3],p.x-.3+(k%3)*.3,.7+Math.floor(k/3)*.8,p.z-.46,g))}C.tick(T=>ms.forEach((m,i)=>m.visible=Math.sin(T*5+i*1.9)>-.5))},
  phone:C=>{const g=C.g,p=C.W(-2.8,-.2);box(.4,.06,.7,0x15151a,p.x,.98,p.z,g,{ns:true});const m=glow(.3,.04,.55,0x7bdcff,p.x,1.02,p.z,g);C.tick(T=>{m.visible=Math.sin(T*10)>-.2;p.x})},
  lamp:C=>{const g=C.g,p=C.W(-2.4,.8);box(.4,.06,.4,0x3a3a42,p.x,.03,p.z,g,{ns:true});box(.05,1.7,.05,0x3a3a42,p.x,.9,p.z,g,{ns:true});glow(.5,.22,.5,0xffe8b0,p.x,1.8,p.z,g);const l=new THREE.PointLight(0xffd890,1.1,10);l.position.set(p.x,1.7,p.z);g.add(l)},
@@ -69,7 +104,7 @@ const VKITS={
  carpet:C=>{const g=C.g,p=C.W(0,-2.4);box(2.6,.04,8,0xaa1a2a,p.x,.02,p.z+3,g,{ns:true});for(const s of[-1,1])for(let i=0;i<3;i++){const q=C.W(s*1.5,-2+i*2.4);box(.08,1,.08,0xd8b050,q.x,.5,q.z,g,{ns:true})}},
  trophy:C=>{const g=C.g,p=C.W(3,-.2);box(1.2,.9,1,0xd8d0b8,p.x,.45,p.z,g);box(.28,.4,.28,0xffd23f,p.x,1.15,p.z,g);box(.5,.3,.5,0xffd23f,p.x,1.5,p.z,g);glow(.1,.1,.1,0xffffff,p.x+.2,1.6,p.z+.2,g)},
  money:C=>{const g=C.g,ms=[];for(let i=0;i<20;i++){const p=C.W(C.rnd()*8-4,C.rnd()*6-1);ms.push(vxBit(g,.4,.015,.2,0x5ac878,p.x,C.rnd()*5,p.z))}C.tick(T=>ms.forEach((m,i)=>{m.position.y-=.03;m.rotation.set(T*1.4+i,T+i,T*.6);if(m.position.y<.2)m.position.y=5.5}))},
- balloon:C=>{const g=C.g;for(let i=0;i<7;i++){const p=C.W(-4+i*1.3,3.6+(i%3)*.7);box(.02,1.8,.02,0xcccccc,p.x,1.8,p.z,g,{ns:true});glow(.5,.62,.5,VX_COL[i%8],p.x,3,p.z,g)}},
+ balloon:C=>{const g=C.g;for(let i=0;i<7;i++){const p=C.W(-4+i*1.3,3.6+(i%3)*.7);if(Math.hypot(p.x-C.st.x,p.z-C.st.z)<1.3)continue;box(.02,1.8,.02,0xcccccc,p.x,1.8,p.z,g,{ns:true});glow(.5,.62,.5,VX_COL[i%8],p.x,3,p.z,g)}},
  lantern:C=>{const g=C.g;for(let i=0;i<6;i++){const p=C.W(-5+i*2,2+(i%2)*1.5);box(.02,.8,.02,0x333,p.x,6.2,p.z,g,{ns:true});glow(.5,.65,.5,0xff9a3a,p.x,5.5,p.z,g)}},
  tape:C=>{const g=C.g;for(const s of[-1,1]){const p=C.W(s*3.4,-1.6);box(.08,1.2,.08,0x555,p.x,.6,p.z,g,{ns:true})}const a=C.W(-3.4,-1.6),b=C.W(3.4,-1.6);box(Math.abs(b.x-a.x)+.02,.14,Math.abs(b.z-a.z)+.02,0xffd23f,(a.x+b.x)/2,1,(a.z+b.z)/2,g,{ns:true})},
  cone:C=>{const g=C.g;for(let i=0;i<4;i++){const p=C.W(-3.6+i*2.4,-1.4);meshIn(g,coneOf(.32,.8,10),0xff7a1a,p.x,.4,p.z,false);box(.5,.04,.5,0x222,p.x,.02,p.z,g,{ns:true})}},
@@ -97,6 +132,7 @@ const VKITS={
  empty:C=>{C.o.empty=true},
  night:C=>{C.o.mood='night'}
 };
+vxLate();
 /* 가운데 위쪽에 걸리는 작은 안내 팻말(이벤트마다 다른 문구) */
 /* 팻말 설명글: 짧은 이름표(EVS 의 팻말) → [제목, 장면 설명 한 줄]. 표에 없으면 이름표만 건다 */
 const VX_DESC={
@@ -206,12 +242,12 @@ function vxBuild(o){
   const cdx=b.cam.look[0]-b.cam.pos[0],cdz=b.cam.look[2]-b.cam.pos[2],cl=Math.hypot(cdx,cdz)||1,f={x:cdx/cl,z:cdz/cl},r={x:-f.z,z:f.x};
   const seed=vxHash(o.key),rng=vxRng(seed),ticks=[];
   const C={o,g,f,r,seed:seed%8,rnd:rng,faceCam:Math.atan2(-f.x,-f.z),faceCamY:Math.atan2(-f.x,-f.z),
-    W:(a,bb)=>({x:st.x+r.x*a+f.x*bb,z:st.z+r.z*a+f.z*bb}),tick:fn=>ticks.push(fn),
+    st,W:(a,bb)=>({x:st.x+r.x*a+f.x*bb,z:st.z+r.z*a+f.z*bb}),tick:fn=>ticks.push(fn),
     tint:(col,k,h)=>{const l=new THREE.PointLight(col,k,16);l.position.set(st.x,h||3,st.z);g.add(l)}};
   g.position.x=b.cx;scene.add(g);o.npcs=[];o.empty=false;o.mood=null;
-  for(const k of o.kits){const nm=k.split(':')[0],arg=k.split(':')[1];try{if(nm==='tint')C.tint(parseInt(arg,16),1.1,3);else if(VKITS[nm])VKITS[nm](C)}catch(e){console.warn('kit',nm,e.message)}}
+  for(const k of o.kits){const nm=k.split(':')[0],arg=k.split(':')[1],n0=g.children.length;try{if(nm==='tint')C.tint(parseInt(arg,16),1.1,3);else if(VKITS[nm])VKITS[nm](C)}catch(e){console.warn('kit',nm,e.message)}if(VX_FX.has(nm))for(let i=n0;i<g.children.length;i++)g.children[i].userData.fx=1}
   try{vxSign(C,o.sign)}catch(e){}
-  o.tick=(T,pose,me)=>{if(b.tick)b.tick(T,pose,me);for(let i=0;i<ticks.length;i++)ticks[i](T,pose,me)};
+  o.tick=(T,pose,me)=>{if(C.laters){const L=C.laters;C.laters=null;L.forEach(f=>{try{f()}catch(e){console.warn('later',e.message)}});C.fr=0}if(C.o.vxHas){C.fr=(C.fr||0)+1;C.o.vxFr=C.fr;if(C.pend&&C.pend.length&&(C.fr===1||C.fr===30||C.fr===150))vxSettle(C)}if(b.tick)b.tick(T,pose,me);for(let i=0;i<ticks.length;i++)ticks[i](T,pose,me)};
   o.built=true;
 }
 function vxDispose(o){
