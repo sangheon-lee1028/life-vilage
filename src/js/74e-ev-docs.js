@@ -7,7 +7,7 @@ EVS('치과의사','소아 환자의 첫 방문','toy_dental||balloon+heart+chat
 EVS('치과의사','고급 임플란트 상담','dental_clinic||docs+boss+money|임플란트 상담');
 EVS('치과의사','방송 건강 코너','radio_booth||camera+spot+board|건강 코너');
 EVS('치과의사','응급 외상 환자','er_ward|dim|alarm+bed+team|응급 외상');
-EVS('치과의사','치과 연수','seminar_hall||crowd+screen+board|치과 연수');
+EVS('치과의사','치과 연수','handson_lab||crowd+screen+board|치과 연수');
 EVS('치과의사','치과 공포증','toy_dental|dim|lamp+chatbub+alarm|공포증');
 EVS('치과의사','사랑니 발치','dental_clinic||lamp+bed+clock|발치');
 EVS('치과의사','틀니 어르신','toy_dental||chat+heart+lamp|틀니 어르신');
@@ -17,7 +17,7 @@ EVS('치과의사','파노라마에서 발견한 것','dental_clinic|dim|screen+
 EVS('치과의사','교정 치료의 마지막 날','toy_dental||heart+confetti+balloon|교정 마지막 날');
 EVS('치과의사','🌏 해외 의료 봉사','volunteer||crowd+crate+suitcase|의료 봉사');
 EVS('치과의사','첫 임플란트','dental_clinic||spot+team+lamp|첫 임플란트');
-EVS('치과의사','개원 결심','sky_terrace||docs+boss+plant|개원 결심');
+EVS('치과의사','개원 결심','bridge_dusk||docs+boss+plant|개원 결심');
 EVS('치과의사','네트워크 확장','work_corp||board+screen+docs+money|네트워크 확장');
 EVS('치과의사','치과병원 설립','director_suite||flag+carpet+clap|병원 설립');
 /* 🌿 한의사 */
@@ -58,7 +58,7 @@ EVS('수의사','말과 목장','work_farm||plant+crate+sunrise|목장');
 EVS('수의사','유기견 보호소','volunteer||heart+crate+crowd|보호소');
 EVS('수의사','유전병 상담','mobile_vet_truck||screen+board+lamp|유전병 상담');
 EVS('수의사','직원 교육의 날','farm_barn||team+board+clap|직원 교육');
-EVS('수의사','해외 학회','seminar_hall||flag+screen+crowd|해외 학회');
+EVS('수의사','해외 학회','handson_lab||flag+screen+crowd|해외 학회');
 EVS('수의사','오래된 단골의 부탁','kennel|dim|heart+lamp+chat|단골의 부탁');
 EVS('수의사','🐾 첫 진료','mobile_vet_truck||lamp+heart+team|첫 진료');
 EVS('수의사','동물병원 개원','vet||balloon+clap+plant|개원');
@@ -72,8 +72,8 @@ EVS('정신과 의사','위기 상담','counsel_room|dim|lamp+chat+rain|위기 �
 EVS('정신과 의사','놀이 치료','kidsroom||balloon+heart+crate|놀이 치료');
 EVS('정신과 의사','마음건강 프로그램','counsel_room||mic+spot+chat|마음건강');
 EVS('정신과 의사','수면 클리닉','dream_clinic|night|bed+moon+lamp|수면 클리닉');
-EVS('정신과 의사','전공의 교육','seminar_hall||team+board+docs|전공의 교육');
-EVS('정신과 의사','번아웃 직장인','sky_terrace|dim|stack+lamp+clock|번아웃');
+EVS('정신과 의사','전공의 교육','handson_lab||team+board+docs|전공의 교육');
+EVS('정신과 의사','번아웃 직장인','bridge_dusk|dim|stack+lamp+clock|번아웃');
 EVS('정신과 의사','수험생 불안','dream_clinic||books+clock+chatbub|수험생 불안');
 EVS('정신과 의사','노년의 외로움','hospital_ward||lamp+heart+plant|노년의 외로움');
 EVS('정신과 의사','게임 과몰입','dream_clinic||screen+phone+chatbub|게임 과몰입');
@@ -102,7 +102,7 @@ EVS('약사','건강 프로그램 출연','radio_booth||camera+spot+board|건강
 EVS('약사','영업사원의 제안','hanok_yard||boss+docs+money|영업사원');
 EVS('약사','병원 약제부의 밤','hospital_garden|night|lamp+clock+crate|약제부의 밤');
 EVS('약사','신약 임상 협업','work_lab||screen+docs+server|임상 협업');
-EVS('약사','🌏 해외 학회','seminar_hall||flag+screen+crowd|해외 학회');
+EVS('약사','🌏 해외 학회','handson_lab||flag+screen+crowd|해외 학회');
 EVS('약사','동네 건강 교실','volunteer||crowd+board+heart|건강 교실');
 EVS('약사','📝 의심스러운 처방전','night_pharmacy||docs+chatbub+clock|의심스러운 처방전');
 EVS('약사','개국 결심','hanok_yard||docs+plant+balloon|개국 결심');
@@ -146,7 +146,7 @@ EVS('기자','후배 기자 교육','work_news||team+board+desk|후배 교육');
 EVS('기자','공익 보도상','press_conf||trophy+flash+clap|공익 보도상');
 EVS('기자','🎙️ 첫 현장 취재','live_van||mic+camera+tape|첫 현장');
 EVS('기자','특종의 기로','live_van|night|ticker+phone+clock|특종');
-EVS('기자','데스크의 선택','press_room||ticker+boss+stack|데스크');
+EVS('기자','데스크의 선택','newsroom_floor||ticker+boss+stack|데스크');
 EVS('기자','독립 언론의 길','live_van||flag+team+screen|독립 언론');
 /* 💻 개발자 */
 EVS('개발자','마감 vs 품질','hackathon_hall|night|clock+stack+screen|마감 D-1');

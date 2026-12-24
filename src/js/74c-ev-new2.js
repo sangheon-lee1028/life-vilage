@@ -72,12 +72,12 @@ EVS('가수','사생 팬','pojangmacha|dim|moon+press+alarm|사생 팬');
 EVS('가수','마이크가 갑자기','arena_tunnel||alarm+spot+crowd|마이크 먹통');
 EVS('가수','레전드의 무대','music_show||spot+boss+star|레전드');
 EVS('가수','라디오 라이브','tape_studio||mic+lamp+camera|라디오 라이브');
-EVS('가수','드라마 OST','tape_studio||screen+mic+docs|OST');
+EVS('가수','드라마 OST','vinyl_plant||screen+mic+docs|OST');
 EVS('가수','오케스트라 협연','orchestra_rehearsal||spot+carpet+clap|협연');
 EVS('가수','작곡가 의뢰','tape_studio|night|desk+lamp+stack|작곡 의뢰');
 EVS('가수','야외 페스티벌','cc_fest||crowd+flash+balloon|페스티벌');
 EVS('가수','첫 오디션 무대','music_show||spot+boss+clock|오디션 무대');
-EVS('가수','히트곡의 탄생','tape_studio||screen+star+confetti|히트곡');
+EVS('가수','히트곡의 탄생','vinyl_plant||screen+star+confetti|히트곡');
 EVS('가수','단독 콘서트','arena_tunnel||neon+crowd+flash|단독 콘서트');
 EVS('가수','연말 시상식','award_afterparty||trophy+confetti+flash|연말 시상식');
 /* 🎧 래퍼 */
@@ -97,7 +97,7 @@ EVS('아이돌','레전드 그룹','star_practice||boss+star+clap|레전드 그�
 EVS('아이돌','팬 사인회','mall||heart+crowd+camera|사인회');
 EVS('아이돌','예능 고정','music_show||camera+star+confetti|예능 고정');
 EVS('아이돌','화보와 광고','work_photo||camera+flash+spot|화보');
-EVS('아이돌','솔로 앨범','tape_studio||mic+lamp+star|솔로 앨범');
+EVS('아이돌','솔로 앨범','vinyl_plant||mic+lamp+star|솔로 앨범');
 EVS('아이돌','팬송 제작','work_record|night|heart+lamp+desk|팬송');
 EVS('아이돌','데뷔 조 평가','star_practice|dim|boss+clock+board|데뷔 조 평가');
 EVS('아이돌','음악방송 1위','music_show||trophy+confetti+flash|1위');
@@ -141,7 +141,7 @@ EVS('운동선수','올림픽 결승','olympic_arena||trophy+spot+flash+confetti
 EVS('피아니스트','세계적 피아니스트의 앙코르','ruin_amphitheater||spot+clap+flash|앙코르');
 EVS('피아니스트','열두 시간 연습','practice_room|night|clock+lamp+stack|12시간');
 EVS('피아니스트','새 피아노와의 만남','concert_hall||spot+sparkle+boss|새 피아노');
-EVS('피아니스트','음반 녹음','tape_studio||mic+lamp+screen|음반 녹음');
+EVS('피아니스트','음반 녹음','vinyl_plant||mic+lamp+screen|음반 녹음');
 EVS('피아니스트','클래식 방송','piano_workshop||mic+spot|클래식 방송');
 EVS('피아니스트','어린 제자','piano_workshop||heart+lamp+chat|어린 제자');
 EVS('피아니스트','영화 음악 제안','orchestra_rehearsal||camera+docs+boss|영화 음악');
