@@ -6,7 +6,7 @@ EVO('개발자','오픈소스 기여','rain_study|night|screen+lamp+star|오픈�
 EVO('개발자','개인정보 유출 사고','server_room|dim|alarm+screen|유출 사고');
 EVO('개발자','면접관이 된 날','meeting_room||board+boss+clock|면접');
 EVO('개발자','사이드 프로젝트 대박','rain_study||phone+confetti+screen|다운로드 5만');
-EVO('개발자','AI와 일자리','seminar_hall||screen+crowd+chatbub|AI 시대');
+EVO('개발자','AI와 일자리','poster_session||screen+crowd+chatbub|AI 시대');
 EVO('개발자','번아웃 신호','sky_terrace|night|lamp+moon+clock|번아웃');
 EVO('개발자','스톡옵션 행사','rooftop_summit||money+docs+screen|스톡옵션');
 EVO('개발자','새벽 장애','server_room|night|alarm+server+screen|새벽 장애');
@@ -17,7 +17,7 @@ EVO('판사','판결문 고민','archive_stacks|night|stack+lamp+desk|판결문'
 EVO('판사','조정 성공','meeting_room||clap+heart+docs|조정');
 EVO('판사','판결 후 항의 전화','corridor||phone+chatbub+alarm|항의 전화');
 EVO('판사','양형 연구회','reading_hall||team+board+docs|양형 연구');
-EVO('판사','로스쿨 특강','seminar_hall||crowd+board+books|특강');
+EVO('판사','로스쿨 특강','poster_session||crowd+board+books|특강');
 EVO('판사','야간 영장 심사','archive_stacks|night|docs+lamp+moon|야간 영장');
 EVO('판사','어려운 판결','rain_study|dim|gavelbox+heart+docs|어려운 판결');
 EVO('판사','세간의 이목','corridor||press+flash+crowd|세간의 이목');
@@ -58,7 +58,7 @@ EVO('영화감독','시리즈 감독 제안','ryokan_room||boss+docs+screen|시�
 /* 🏺 고고학자 */
 EVO('고고학자','탐사 지도의 단서','archive_room||board+stack+lamp|지도의 단서');
 EVO('고고학자','국립박물관 학예관','grand_hotel_lobby||boss+docs+plant|학예관 제안');
-EVO('고고학자','세계적 고고학자의 강연','seminar_hall||screen+crowd+boss|특별 강연');
+EVO('고고학자','세계적 고고학자의 강연','poster_session||screen+crowd+boss|특별 강연');
 /* 🎪 곡예사 */
 EVO('곡예사','파트너의 부상','physio_room|dim|bed+lamp+heart|파트너 부상');
 EVO('곡예사','해외 투어 계약','ryokan_room||docs+boss+flag|투어 계약');
@@ -94,7 +94,7 @@ EVO('래퍼','가사 논란','conv_night|dim|phone+press+alarm|가사 논란');
 EVO('래퍼','프로듀서와의 만남','ryokan_room||boss+screen+mic|프로듀서');
 EVO('래퍼','내 레이블','rooftop_summit||docs+boss+money+flag|레이블');
 /* 💉 간호사 */
-EVO('간호사','간호사님이 제일 좋아요','waiting_room||heart+balloon+chat|감사');
+EVO('간호사','간호사님이 제일 좋아요','night_bench_hall||heart+balloon+chat|감사');
 EVO('간호사','3교대의 밤','last_train|night|clock+lamp+dust|3교대');
 EVO('간호사','프리셉터와 첫 달','corridor||team+chat|프리셉터');
 EVO('간호사','수간호사의 첫 회의','meeting_room||team+board+docs|첫 회의');
@@ -105,7 +105,7 @@ EVO('미용사','염색 사고','barber_vintage|dim|alarm+smoke|염색 사고');
 EVO('미용사','레인보우 염색','dressing_room||neon+sparkle|레인보우');
 /* 🧠 정신과 의사 */
 EVO('정신과 의사','새벽 전화','last_train|night|phone+moon+lamp|새벽 전화');
-EVO('정신과 의사','전공의 교육','seminar_hall||team+board+docs|전공의 교육');
+EVO('정신과 의사','전공의 교육','poster_session||team+board+docs|전공의 교육');
 EVO('정신과 의사','번아웃 직장인','last_train|dim|stack+lamp+clock|번아웃');
 EVO('정신과 의사','수험생 불안','waiting_room||books+clock+chatbub|수험생 불안');
 EVO('정신과 의사','노년의 외로움','tea_room||lamp+heart+plant|노년의 외로움');
@@ -124,7 +124,7 @@ EVO('약사','개국 결심','sky_terrace||docs+plant+balloon|개국 결심');
 /* 🦷 치과의사 */
 EVO('치과의사','소아 환자의 첫 방문','waiting_room||balloon+heart+chat|첫 방문');
 EVO('치과의사','고급 임플란트 상담','grand_hotel_lobby||docs+boss+money|임플란트 상담');
-EVO('치과의사','틀니 어르신','waiting_room||chat+heart+lamp|틀니 어르신');
+EVO('치과의사','틀니 어르신','night_bench_hall||chat+heart+lamp|틀니 어르신');
 EVO('치과의사','개원 결심','sky_terrace||docs+boss+plant|개원 결심');
 /* 🌿 한의사 */
 EVO('한의사','보약 상담','tea_room||chat+food+lantern|보약 상담');
@@ -137,11 +137,11 @@ EVO('한의사','찜질과 뜸 체험','tea_room||smoke+lantern+bed|뜸 체험')
 EVO('한의사','운동선수 재활','physio_room||team+bed+clock|선수 재활');
 EVO('한의사','한의원 개원','atrium_lift||balloon+clap+plant|한의원 개원');
 /* 🐾 수의사 */
-EVO('수의사','보호자 이별 상담','waiting_room|dim|lamp+heart+chat|이별 상담');
+EVO('수의사','보호자 이별 상담','night_bench_hall|dim|lamp+heart+chat|이별 상담');
 EVO('수의사','토끼와 햄스터','kennel||plant+heart+balloon|작은 환자');
 EVO('수의사','비싼 치료비','lobby|dim|docs+money+chatbub|치료비');
 EVO('수의사','직원 교육의 날','greenhouse_hall||team+board+clap|직원 교육');
-EVO('수의사','오래된 단골의 부탁','waiting_room|dim|heart+lamp+chat|단골의 부탁');
+EVO('수의사','오래된 단골의 부탁','night_bench_hall|dim|heart+lamp+chat|단골의 부탁');
 EVO('수의사','유전병 상담','greenhouse_hall||screen+board+lamp|유전병 상담');
 EVO('수의사','유기견 보호소','kennel||heart+crate+crowd|보호소');
 /* 🚒 소방관 */

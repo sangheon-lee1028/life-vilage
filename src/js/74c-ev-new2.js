@@ -22,12 +22,12 @@ EVS('고고학자','도굴범과의 협상','alley|dim|moon+boss+crate|도굴범
 EVS('고고학자','탄소연대측정','dig_lab||screen+server+docs|연대 측정');
 EVS('고고학자','발굴 다큐 제작','dig_site||camera+flash+spot|발굴 다큐');
 EVS('고고학자','특별전 개막','date_gallery||carpet+clap+spot|특별전');
-EVS('고고학자','라이다 탐사','dig_site||screen+cone+server|라이다');
+EVS('고고학자','라이다 탐사','cave_dig||screen+cone+server|라이다');
 EVS('고고학자','현장 견학 온 아이들','dig_site||crowd+balloon+cone|견학');
-EVS('고고학자','첫 발굴','dig_site||crate+cone+team|첫 발굴');
-EVS('고고학자','봉인된 문','dig_site|dim|spot+smoke+sparkle|봉인된 문');
+EVS('고고학자','첫 발굴','cave_dig||crate+cone+team|첫 발굴');
+EVS('고고학자','봉인된 문','cave_dig|dim|spot+smoke+sparkle|봉인된 문');
 EVS('고고학자','국립박물관 학예관','date_gallery||boss+docs+plant|학예관 제안');
-EVS('고고학자','잃어버린 왕국','dig_site||spot+sparkle+star+confetti|잃어버린 왕국');
+EVS('고고학자','잃어버린 왕국','cave_dig||spot+sparkle+star+confetti|잃어버린 왕국');
 /* 🍷 소믈리에 */
 EVS('소믈리에','마스터의 와인','wine_cellar||lamp+boss+trophy|마스터');
 EVS('소믈리에','VIP 룸의 한 병','restaurant|dim|food+lantern+boss|VIP 룸');
@@ -68,7 +68,7 @@ EVS('곡예사','정단원 오디션','trapeze_loft||boss+clock+spot|정단원 �
 EVS('곡예사','스타 곡예사','circus_tent||spot+flash+confetti|스타 곡예사');
 /* 🎤 가수 */
 EVS('가수','컨디션 난조','attic_studio|dim|lamp+phone+chatbub|컨디션 난조');
-EVS('가수','사생 팬','alley|dim|moon+press+alarm|사생 팬');
+EVS('가수','사생 팬','pojangmacha|dim|moon+press+alarm|사생 팬');
 EVS('가수','마이크가 갑자기','festival_field||alarm+spot+crowd|마이크 먹통');
 EVS('가수','레전드의 무대','ruin_amphitheater||spot+boss+star|레전드');
 EVS('가수','라디오 라이브','tape_studio||mic+lamp+camera|라디오 라이브');
@@ -127,7 +127,7 @@ EVS('운동선수','식단 관리의 계절','familymeal||food+board+plant|식�
 EVS('운동선수','가벼운 부상','hospital_garden||bed+chatbub+lamp|부상');
 EVS('운동선수','스폰서 계약','yacht_deck||docs+boss+money|스폰서');
 EVS('운동선수','방송 인터뷰','radio_booth||mic+spot|인터뷰');
-EVS('운동선수','모교 특강','school_hall||crowd+board+balloon|모교 특강');
+EVS('운동선수','모교 특강','school_gym||crowd+board+balloon|모교 특강');
 EVS('운동선수','해외 전지훈련','harbor_pier||suitcase+flag+team|전지훈련');
 EVS('운동선수','라이벌과의 재대결','stadium_soccer||crowd+spot+alarm|재대결');
 EVS('운동선수','팬들의 응원','arena_basketball||heart+crowd+balloon|응원');

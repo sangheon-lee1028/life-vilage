@@ -16,7 +16,7 @@ EVS('정보요원','신입 교육 담당','spy_hq||team+board+screen|신입 교�
 EVS('정보요원','민간 보안 강연','work_corp||crowd+screen+spot|보안 강연');
 EVS('정보요원','작전 후의 하루','park||sunrise+dust|작전 후');
 EVS('정보요원','첫 임무 브리핑','safehouse_cipher||board+boss+docs|브리핑');
-EVS('정보요원','비 오는 밤의 접선','alley|dim|rain+moon|비 오는 밤');
+EVS('정보요원','비 오는 밤의 접선','pojangmacha|dim|rain+moon|비 오는 밤');
 EVS('정보요원','작전관의 결단','war_room|dim|alarm+screen+clock|결단');
 EVS('정보요원','해외 거점장','harbor_pier||suitcase+flag+boss|해외 거점');
 /* 🧊 극지 연구원 */
@@ -33,7 +33,7 @@ EVS('극지 연구원','가족의 영상 편지','polar_lab|night|screen+heart+l
 EVS('극지 연구원','영하 50도','aurora_camp||snow+smoke|영하 50도');
 EVS('극지 연구원','빙하 속도 측정','polar_base||board+cone+snow|빙하 측정');
 EVS('극지 연구원','대학 강의 초빙','lecture_courtyard||board+books+crowd|특강');
-EVS('극지 연구원','바다 얼음 위의 고래','ocean_deck||snow+sparkle+ship|고래');
+EVS('극지 연구원','바다 얼음 위의 고래','lighthouse_cliff||snow+sparkle+ship|고래');
 EVS('극지 연구원','극지 에세이','reading_hall||books+desk+lamp|에세이');
 EVS('극지 연구원','첫 현장 실습','polar_base||team+cone+snow|현장 실습');
 EVS('극지 연구원','기나긴 겨울밤','aurora_camp|night|moon+snow+lamp|극야');
@@ -51,7 +51,7 @@ EVS('해양 탐사원','해양 영상 콘텐츠','expedition_hold||camera+flash+
 EVS('해양 탐사원','심해의 고요','ocean_sub|night|dust+sparkle|심해의 고요');
 EVS('해양 탐사원','새 탐사 구역','yacht_deck||board+docs+boss|탐사 제안');
 EVS('해양 탐사원','출항 전야','expedition_hold|night|lantern+moon+ship|출항 전야');
-EVS('해양 탐사원','갑판 위의 일출','ocean_deck||sunrise+rays|일출');
+EVS('해양 탐사원','갑판 위의 일출','lighthouse_cliff||sunrise+rays|일출');
 EVS('해양 탐사원','로봇 팔 고장','ocean_sub||alarm+smoke+server|로봇 팔');
 EVS('해양 탐사원','해저 광물 계약','gold_vault||docs+boss+money|광물 계약');
 EVS('해양 탐사원','해양 학교 방문','school_hall||crowd+board+balloon|학교 방문');
@@ -62,7 +62,7 @@ EVS('해양 탐사원','탐사팀장의 첫 원정','expedition_hold||team+flag+
 /* 🎩 마술사 */
 EVS('마술사','월드 투어','magic_stage||flag+spot+crowd|월드 투어');
 EVS('마술사','생일 파티 공연','birthdayparty||balloon+confetti+spot|생일 공연');
-EVS('마술사','거리 공연 대박','alley||crowd+sparkle+lantern|거리 공연');
+EVS('마술사','거리 공연 대박','pojangmacha||crowd+sparkle+lantern|거리 공연');
 EVS('마술사','바 마술 한 판','magic_bar|night|spot+sparkle+chat|바 마술');
 EVS('마술사','방송 오디션','tv_dressing||camera+spot+boss|방송 오디션');
 EVS('마술사','기업 행사 계약','yacht_deck||docs+boss+money|행사 계약');
