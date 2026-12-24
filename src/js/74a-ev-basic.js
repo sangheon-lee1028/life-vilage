@@ -23,7 +23,7 @@ EVS('간호사','투약 실수','hospital_garden|dim|alarm+clock|투약 확인')
 EVS('간호사','환자의 보물 상자','hospital_ward||bed+lamp+heart|보물 상자');
 EVS('간호사','간호사님이 제일 좋아요','hospital_ward||heart+balloon+chat|감사');
 EVS('간호사','해외 간호사 면허','library||books+suitcase+desk|면허 시험');
-EVS('간호사','병동 아이디어 상','conv_night||clap+trophy+star|아이디어 상');
+EVS('간호사','병동 아이디어 상','laundromat_night||clap+trophy+star|아이디어 상');
 EVS('간호사','새벽 세 시의 대화','nurse_station_night|night|bed+moon+lamp|새벽 3시');
 EVS('간호사','방문간호 센터 제안','greenhouse_hall||docs+boss+plant|방문간호');
 EVS('간호사','병동 화재 대피 훈련','nurse_station_night||smoke+alarm+cone|대피 훈련');

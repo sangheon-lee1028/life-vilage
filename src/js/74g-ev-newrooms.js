@@ -8,7 +8,7 @@ EVO('개발자','면접관이 된 날','meeting_room||board+boss+clock|면접');
 EVO('개발자','사이드 프로젝트 대박','rain_study||phone+confetti+screen|다운로드 5만');
 EVO('개발자','AI와 일자리','poster_session||screen+crowd+chatbub|AI 시대');
 EVO('개발자','번아웃 신호','bridge_dusk|night|lamp+moon+clock|번아웃');
-EVO('개발자','스톡옵션 행사','demo_day||money+docs+screen|스톡옵션');
+EVO('개발자','스톡옵션 행사','garage_startup||money+docs+screen|스톡옵션');
 EVO('개발자','새벽 장애','server_room|night|alarm+server+screen|새벽 장애');
 EVO('개발자','출시냐 기술 부채냐','server_room||board+boss+clock|출시 vs 부채');
 EVO('개발자','창업 제안','bridge_dusk||boss+docs+star|창업 제안');
@@ -90,7 +90,7 @@ EVO('바리스타','라떼아트가 손님 얼굴','dining_car||chat+heart+lamp|
 EVO('바리스타','카페 브랜드 대표','cafe_champ||docs+boss+money|브랜드 대표');
 /* 🎧 래퍼 */
 EVO('래퍼','믹스테이프','work_rap|night|lamp+mic+stack|믹스테이프');
-EVO('래퍼','가사 논란','conv_night|dim|phone+press+alarm|가사 논란');
+EVO('래퍼','가사 논란','laundromat_night|dim|phone+press+alarm|가사 논란');
 EVO('래퍼','프로듀서와의 만남','work_record||boss+screen+mic|프로듀서');
 EVO('래퍼','내 레이블','work_record||docs+boss+money+flag|레이블');
 /* 💉 간호사 */
@@ -100,7 +100,7 @@ EVO('간호사','프리셉터와 첫 달','corridor||team+chat|프리셉터');
 EVO('간호사','수간호사의 첫 회의','meeting_room||team+board+docs|첫 회의');
 EVO('간호사','병동 화재 대피 훈련','corridor||smoke+alarm+cone|대피 훈련');
 /* 💇 미용사 */
-EVO('미용사','첫 후배 인턴','conv_night||team+books|첫 후배');
+EVO('미용사','첫 후배 인턴','laundromat_night||team+books|첫 후배');
 EVO('미용사','염색 사고','barber_vintage|dim|alarm+smoke|염색 사고');
 EVO('미용사','레인보우 염색','dressing_room||neon+sparkle|레인보우');
 /* 🧠 정신과 의사 */
@@ -145,7 +145,7 @@ EVO('수의사','오래된 단골의 부탁','night_bench_hall|dim|heart+lamp+ch
 EVO('수의사','유전병 상담','mobile_vet_truck||screen+board+lamp|유전병 상담');
 EVO('수의사','유기견 보호소','kennel||heart+crate+crowd|보호소');
 /* 🚒 소방관 */
-EVO('소방관','출동 후의 식사','conv_night|night|food+team+lantern|출동 후 식사||fire');
+EVO('소방관','출동 후의 식사','laundromat_night|night|food+team+lantern|출동 후 식사||fire');
 EVO('소방관','소방 체력 훈련','locker_room||cone+clock+team|체력 훈련||fire');
 EVO('소방관','국가 재난 대응','briefing_room||flag+screen+alarm|재난 대응||fire');
 EVOC('fire_rookie','locker_room||team+board+cone|신입 소방관||fire');
