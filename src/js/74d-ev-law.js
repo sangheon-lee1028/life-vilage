@@ -2,13 +2,13 @@
 /* ⚖️ 변호사 */
 EVS('변호사','반대신문','court||crowd+gavelbox+spot|반대신문');
 EVS('변호사','판사님을 닮았다','law_firm||chat+docs+chatbub|상담');
-EVS('변호사','법무법인 대표','work_law||flag+clap+boss|대표 취임');
+EVS('변호사','법무법인 대표','skyline_boardroom||flag+clap+boss|대표 취임');
 EVS('변호사','증인 신문 준비','law_firm|night|stack+lamp+board|증인 준비');
-EVS('변호사','대형 M&A 자문','work_law||docs+boss+screen+money|M&A 자문');
+EVS('변호사','대형 M&A 자문','skyline_boardroom||docs+boss+screen+money|M&A 자문');
 EVS('변호사','무료 법률 상담의 날','volunteer||crowd+desk+docs|무료 상담');
 EVS('변호사','언론 인터뷰','court_corridor||press+mic+flash|언론 인터뷰');
 EVS('변호사','밤샘 서면 작성','law_firm|night|stack+lamp+clock|밤샘 서면');
-EVS('변호사','전관 변호사 영입','work_law||boss+docs+money|영입 제안');
+EVS('변호사','전관 변호사 영입','skyline_boardroom||boss+docs+money|영입 제안');
 EVS('변호사','해외 로펌 연수','work_law||suitcase+flag+docs|해외 연수');
 EVS('변호사','로스쿨 특강','assembly||crowd+board+books|로스쿨 특강');
 EVS('변호사','대형 사건 승소','court_corridor||confetti+press+flash|승소');
@@ -16,7 +16,7 @@ EVS('변호사','가족과의 저녁','familymeal||food+heart+lantern|가족 저
 EVS('변호사','첫 국선 변호','prison_visit|dim|lamp+docs|국선 변호');
 EVS('변호사','까다로운 의뢰인','law_firm|dim|boss+chatbub+alarm|까다로운 의뢰인');
 EVS('변호사','이길 수 없는 재판','court_corridor|dim|gavelbox+clock+crowd|불리한 재판');
-EVS('변호사','파트너 변호사의 선택','work_law||boss+docs+flag|파트너');
+EVS('변호사','파트너 변호사의 선택','skyline_boardroom||boss+docs+flag|파트너');
 /* 🏛️ 검사 */
 EVS('검사','결정적 단서','night_precinct||board+docs+lamp|결정적 단서');
 EVS('검사','증거가 너무 완벽','archive_stacks|dim|stack+board+chatbub|완벽한 증거');
@@ -56,7 +56,7 @@ EVS('경찰관','불꽃축제 안전 근무','night_market|night|crowd+cone+star
 EVS('경찰관','후배 순경','patrol||team+chat|후배 순경');
 EVS('경찰관','분실물이 아니었다','evidence_room||crate+chatbub+tape|분실물');
 EVS('경찰관','경찰청장 취임','night_precinct||flag+clap+boss|청장 취임||police');
-EVS('경찰관','112 신고','patrol|night|alarm+phone+moon|112 신고');
+EVS('경찰관','112 신고','checkpoint_road|night|alarm+phone+moon|112 신고');
 EVS('경찰관','보이스피싱 막기','police||phone+chatbub+alarm|보이스피싱');
 EVS('경찰관','교통 단속 시비','road||cone+alarm+chatbub|교통 단속||police');
 EVS('경찰관','나무 위의 고양이','park||plant+crowd+heart|고양이 구조||police');
@@ -68,8 +68,8 @@ EVS('경찰관','경찰대 특강','assembly||crowd+board+flag|경찰대 특강|
 EVS('경찰관','인터폴 파견','spy_hq||flag+suitcase+boss|인터폴||police');
 EVS('경찰관','야간 근무 동료들','police||food+team+lantern|야간 동료');
 EVS('경찰관','경찰서장 연말 인사','patrol||boss+clap+flag|연말 인사||police');
-EVS('경찰관','첫 야간 순찰','patrol|night|moon+lamp|첫 순찰');
-EVS('경찰관','실종 아동 수색','patrol|dim|team+tape+alarm|아동 수색');
+EVS('경찰관','첫 야간 순찰','checkpoint_road|night|moon+lamp|첫 순찰');
+EVS('경찰관','실종 아동 수색','checkpoint_road|dim|team+tape+alarm|아동 수색');
 EVS('경찰관','대형 인파 안전관리','mall||crowd+cone+alarm|인파 관리||police');
 EVS('경찰관','서장의 결단','police_hq|dim|board+boss+clock|서장의 결단||police');
 EVS('경찰관','치안감의 개혁','night_precinct||flag+board+boss|개혁||police');

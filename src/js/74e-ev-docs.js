@@ -51,16 +51,16 @@ EVS('수의사','보호자 이별 상담','farm_barn|dim|lamp+heart+chat|이별 
 EVS('수의사','야생동물 구조','park|dim|crate+plant+rain|야생동물 구조');
 EVS('수의사','동물 프로그램 출연','kennel||mic+heart+spot|동물 프로그램');
 EVS('수의사','신약 임상 협력','work_lab||screen+docs+server|임상 협력');
-EVS('수의사','고양이 중성화','vet||lamp+bed+team|중성화');
+EVS('수의사','고양이 중성화','mobile_vet_truck||lamp+bed+team|중성화');
 EVS('수의사','토끼와 햄스터','kennel||plant+heart+balloon|작은 환자');
 EVS('수의사','비싼 치료비','waiting_room|dim|docs+money+chatbub|치료비');
 EVS('수의사','말과 목장','work_farm||plant+crate+sunrise|목장');
 EVS('수의사','유기견 보호소','volunteer||heart+crate+crowd|보호소');
-EVS('수의사','유전병 상담','vet||screen+board+lamp|유전병 상담');
+EVS('수의사','유전병 상담','mobile_vet_truck||screen+board+lamp|유전병 상담');
 EVS('수의사','직원 교육의 날','farm_barn||team+board+clap|직원 교육');
 EVS('수의사','해외 학회','seminar_hall||flag+screen+crowd|해외 학회');
 EVS('수의사','오래된 단골의 부탁','kennel|dim|heart+lamp+chat|단골의 부탁');
-EVS('수의사','🐾 첫 진료','vet||lamp+heart+team|첫 진료');
+EVS('수의사','🐾 첫 진료','mobile_vet_truck||lamp+heart+team|첫 진료');
 EVS('수의사','동물병원 개원','vet||balloon+clap+plant|개원');
 EVS('수의사','동물의료센터 설립','hospital||flag+carpet+clap|센터 설립');
 EVS('수의사','동물병원 그룹 대표','vet||flag+boss+money|그룹 대표');
@@ -87,7 +87,7 @@ EVS('정신과 의사','클리닉 개원','counsel_room||balloon+clap+plant|클�
 EVS('정신과 의사','정신건강센터장','hospital_garden||boss+board+flag|센터장');
 EVS('정신과 의사','🏛️ 정신건강의학 병원장','director_suite||flag+carpet+clap|병원장');
 /* 💊 약사 */
-EVS('약사','비슷한 이름의 약','pharmacy||docs+chatbub+lamp|이름이 비슷한 약');
+EVS('약사','비슷한 이름의 약','night_pharmacy||docs+chatbub+lamp|이름이 비슷한 약');
 EVS('약사','약 이름을 전혀','work_lab||chat+chatbub+plant|무슨 약이죠?');
 EVS('약사','제약회사 대표 취임','work_fin||flag+clap+boss|대표 취임');
 EVS('약사','복약지도의 순간','pharmacy||chat+heart+lamp|복약지도');
@@ -97,14 +97,14 @@ EVS('약사','마스크 5부제','pharmacy||crowd+clock+cone|마스크 5부제')
 EVS('약사','건강기능식품 유혹','dispensary|dim|boss+money+crate+chatbub|건기식 유혹');
 EVS('약사','조제 실수','work_lab|dim|alarm+docs+clock|조제 실수');
 EVS('약사','아이들 약 먹이기','kidsroom||balloon+heart+chat|아이 약 먹이기');
-EVS('약사','유통기한 점검','pharmacy||stack+clock+board|유통기한');
+EVS('약사','유통기한 점검','night_pharmacy||stack+clock+board|유통기한');
 EVS('약사','건강 프로그램 출연','radio_booth||camera+spot+board|건강 프로그램');
 EVS('약사','영업사원의 제안','hanok_yard||boss+docs+money|영업사원');
 EVS('약사','병원 약제부의 밤','hospital_garden|night|lamp+clock+crate|약제부의 밤');
 EVS('약사','신약 임상 협업','work_lab||screen+docs+server|임상 협업');
 EVS('약사','🌏 해외 학회','seminar_hall||flag+screen+crowd|해외 학회');
 EVS('약사','동네 건강 교실','volunteer||crowd+board+heart|건강 교실');
-EVS('약사','📝 의심스러운 처방전','pharmacy||docs+chatbub+clock|의심스러운 처방전');
+EVS('약사','📝 의심스러운 처방전','night_pharmacy||docs+chatbub+clock|의심스러운 처방전');
 EVS('약사','개국 결심','hanok_yard||docs+plant+balloon|개국 결심');
 EVS('약사','약국 체인 제안','rooftop_summit||board+docs+money|체인 제안');
 EVS('약사','제약회사 임원 제안','work_fin||boss+flag+money|임원 제안');

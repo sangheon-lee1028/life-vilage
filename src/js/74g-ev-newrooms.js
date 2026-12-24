@@ -64,7 +64,7 @@ EVO('곡예사','파트너의 부상','physio_room|dim|bed+lamp+heart|파트너 
 EVO('곡예사','해외 투어 계약','circus_tent||docs+boss+flag|투어 계약');
 EVO('곡예사','첫 공연 전날','trapeze_loft|night|clock+lantern|공연 전날');
 EVO('곡예사','정단원 오디션','trapeze_loft||boss+clock+spot|정단원 오디션');
-EVO('곡예사','야간 천막 연습','trapeze_loft|night|lamp+moon+dust|야간 연습');
+EVO('곡예사','야간 천막 연습','caravan_camp|night|lamp+moon+dust|야간 연습');
 /* 🍷 소믈리에 */
 EVO('소믈리에','와인 시음회','wine_tasting||crowd+food+lantern|시음회');
 EVO('소믈리에','첫 블라인드','wine_tasting||board+clock+team|블라인드');
@@ -117,7 +117,7 @@ EVO('정신과 의사','클리닉 개원','counsel_room||balloon+clap+plant|클�
 /* 💊 약사 */
 EVO('약사','갈색 봉투 정리','dispensary||crate+chat+heart|갈색 봉투');
 EVO('약사','조제 실수','dispensary|dim|alarm+docs+clock|조제 실수');
-EVO('약사','유통기한 점검','pharmacy||stack+clock+board|유통기한');
+EVO('약사','유통기한 점검','night_pharmacy||stack+clock+board|유통기한');
 EVO('약사','영업사원의 제안','dining_car||boss+docs+money|영업사원');
 EVO('약사','📝 의심스러운 처방전','dispensary||docs+chatbub+clock|의심스러운 처방전');
 EVO('약사','개국 결심','sky_terrace||docs+plant+balloon|개국 결심');
@@ -142,7 +142,7 @@ EVO('수의사','토끼와 햄스터','kennel||plant+heart+balloon|작은 환자
 EVO('수의사','비싼 치료비','lobby|dim|docs+money+chatbub|치료비');
 EVO('수의사','직원 교육의 날','kennel||team+board+clap|직원 교육');
 EVO('수의사','오래된 단골의 부탁','night_bench_hall|dim|heart+lamp+chat|단골의 부탁');
-EVO('수의사','유전병 상담','vet||screen+board+lamp|유전병 상담');
+EVO('수의사','유전병 상담','mobile_vet_truck||screen+board+lamp|유전병 상담');
 EVO('수의사','유기견 보호소','kennel||heart+crate+crowd|보호소');
 /* 🚒 소방관 */
 EVO('소방관','출동 후의 식사','conv_night|night|food+team+lantern|출동 후 식사||fire');
@@ -157,13 +157,13 @@ EVO('경찰관','시민 표창','lobby||clap+trophy+flag|시민 표창||police')
 EVO('경찰관','서장의 결단','police_hq|dim|board+boss+clock|서장의 결단||police');
 EVO('경찰관','치안감의 개혁','briefing_room||flag+board+boss|개혁||police');
 EVO('경찰관','강력계 첫 단서','interview_room|dim|board+tape+lamp|강력계||police');
-EVO('경찰관','야간 근무 동료들','patrol|night|food+team+lantern|야간 동료||police');
+EVO('경찰관','야간 근무 동료들','checkpoint_road|night|food+team+lantern|야간 동료||police');
 EVOC('pol_cctv','archive_room||screen+docs+lamp|CCTV 열람||police');
 EVOC('pol_colleague','interview_room|dim|chat+docs+alarm|규정 위반||police');
 EVOC('pol_teen','interview_room||chat+docs+heart|청소년 절도||police');
 /* ⚖️ 변호사 · 🏛️ 검사 */
 EVO('변호사','파트너 변호사의 선택','meeting_room||boss+docs+flag|파트너');
-EVO('변호사','법무법인 대표','work_law||flag+clap+boss|대표 취임');
+EVO('변호사','법무법인 대표','skyline_boardroom||flag+clap+boss|대표 취임');
 EVO('변호사','밤샘 서면 작성','home_study|night|stack+lamp+clock|밤샘 서면');
 EVO('변호사','증인 신문 준비','rain_study|night|stack+lamp+board|증인 준비');
 EVO('변호사','까다로운 의뢰인','work_law|dim|boss+chatbub+alarm|까다로운 의뢰인');

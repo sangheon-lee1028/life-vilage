@@ -12,6 +12,8 @@
   const cyl=(g,rt,rb,h,c,x,y,z)=>mesh(g,new THREE.CylinderGeometry(rt,rb,h,14),c,x,y,z);
   const label=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
 
+  const pines=(k,n,seed,x0,x1,z0,z1,c1,c2)=>{for(let i=0;i<n;i++){const x=x0+rnd(seed+i)*(x1-x0),z=z0+rnd(seed+i+40)*(z1-z0),h=2.4+rnd(seed+i+80)*2.2,g=grp(k.root,x,0,z);cyl(g,.16,.22,h*.35,0x5a3a22,0,h*.17,0);for(let j=0;j<3;j++)mesh(g,new THREE.ConeGeometry(1.2-j*.3,h*.5,8),c1||0x1f4a2a,0,h*.35+j*h*.22,0)}};
+
   /* ============ 🗼 절벽 등대 ============ */
   W('lighthouse_cliff',()=>{
     const sky=(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2a2a5a');g.addColorStop(.55,'#e88a6a');g.addColorStop(1,'#ffd09a');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='#ffe8b0';c.beginPath();c.arc(w*.72,h*.7,34,0,7);c.fill();c.fillStyle='#3a5a8a';c.fillRect(0,h*.78,w,h*.22);c.fillStyle='rgba(255,232,176,.5)';for(let i=0;i<10;i++)c.fillRect(w*.72-40+rnd(i)*20,h*.8+i*5,50-i*3,2)};
@@ -31,6 +33,7 @@
     k.npc(3.6,-3.2,PI,'sit',true,60,out(0x6a5a8a,0x2a2a32));
     /* 갈매기 */
     const gs=[];for(let i=0;i<4;i++){const m=glow(.5,.04,.2,0xf4f4f4,0,0,0,root);gs.push(m)}k.ticks.push(T=>gs.forEach((m,i)=>{m.position.set(Math.cos(T*.4+i*1.6)*8,8+Math.sin(T*.9+i)*.8+i*.4,-12+Math.sin(T*.4+i*1.6)*3);m.rotation.z=Math.sin(T*6+i)*.4}));
+    pines(k,6,11,-18,-11,-8,3,0x2a5a3a);pines(k,6,31,11,18,-6,3,0x2a5a3a);
     k.o.snapSit=1;run(k,0x3a5a8a);
   });
 
