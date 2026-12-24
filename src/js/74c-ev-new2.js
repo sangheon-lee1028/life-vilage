@@ -2,18 +2,18 @@
 /* 🧳 여행 가이드 */
 EVS('여행 가이드','갑작스러운 폭우','everest_base|dim|rain+crowd+suitcase|폭우');
 EVS('여행 가이드','관광객이 한 명 사라졌다','mall||crowd+chatbub+phone|실종 신고');
-EVS('여행 가이드','에베레스트 대장의 일상','everest_base||flag+team+snow|원정 대장');
+EVS('여행 가이드','에베레스트 대장의 일상','glacier_crossing||flag+team+snow|원정 대장');
 EVS('여행 가이드','공항의 소동','airport||suitcase+crowd+alarm|공항 소동');
 EVS('여행 가이드','인생 사진 투어','night_market||camera+crowd+sunrise|인생 사진');
 EVS('여행 가이드','투어 상품 기획','greenhouse_hall||board+docs+screen|상품 기획');
 EVS('여행 가이드','오로라 사냥 밤','aurora_camp|night|star+sparkle+tint:44ff88|오로라 사냥');
 EVS('여행 가이드','여행 다큐 제안','trip_stage||camera+boss+docs|다큐 제안');
-EVS('여행 가이드','셰르파와의 약속','everest_base||lantern+heart+snow|셰르파');
+EVS('여행 가이드','셰르파와의 약속','glacier_crossing||lantern+heart+snow|셰르파');
 EVS('여행 가이드','정상의 일출','everest_summit||sunrise+flag+snow|정상 일출');
 EVS('여행 가이드','셰르파 감사 행사','everest_base||food+lantern+clap|감사 행사');
 EVS('여행 가이드','첫 투어','night_market||crowd+flag+balloon|첫 투어');
 EVS('여행 가이드','폭우 속 일정','road|dim|rain+crowd+suitcase|우중 일정');
-EVS('여행 가이드','히말라야 트레킹','everest_base||snow+team+crate|트레킹');
+EVS('여행 가이드','히말라야 트레킹','glacier_crossing||snow+team+crate|트레킹');
 EVS('여행 가이드','에베레스트 원정','everest_summit||snow+flag+alarm|원정');
 /* 🏺 고고학자 */
 EVS('고고학자','세계적 고고학자의 강연','planetarium_hall||screen+crowd+boss|특별 강연');
@@ -41,15 +41,15 @@ EVS('소믈리에','코스 페어링','restaurant||food+lantern+chat|페어링')
 EVS('소믈리에','마스터 소믈리에 시험','wine_cellar||boss+clock+docs|마스터 시험');
 EVS('소믈리에','와이너리 제안','vineyard||docs+boss+money|와이너리');
 /* ☕ 바리스타 */
-EVS('바리스타','바쁜 아침','shop_cafe||crowd+clock+sunrise|오픈 러시');
-EVS('바리스타','라떼아트가 손님 얼굴','shop_cafe||chat+heart+lamp|라떼아트');
+EVS('바리스타','바쁜 아침','bean_roastery||crowd+clock+sunrise|오픈 러시');
+EVS('바리스타','라떼아트가 손님 얼굴','bean_roastery||chat+heart+lamp|라떼아트');
 EVS('바리스타','카페 브랜드 대표','gold_vault||docs+boss+money|브랜드 대표');
-EVS('바리스타','신메뉴 대박','shop_cafe||crowd+confetti+star|신메뉴');
+EVS('바리스타','신메뉴 대박','bean_roastery||crowd+confetti+star|신메뉴');
 EVS('바리스타','로스팅 실험','coffee_farm||smoke+crate+lamp|로스팅');
 EVS('바리스타','농장의 위기','coffee_farm|dim|rain+alarm+crate|농장 위기');
 EVS('바리스타','방송 출연','radio_booth||mic+spot+flash|방송 출연');
 EVS('바리스타','바리스타 아카데미','cafe_champ||team+board+lamp|아카데미');
-EVS('바리스타','심야 카페 이벤트','shop_cafe|night|lantern+crowd+moon|심야 카페');
+EVS('바리스타','심야 카페 이벤트','bean_roastery|night|lantern+crowd+moon|심야 카페');
 EVS('바리스타','첫 하트 라떼','shop_cafe||heart+lamp+sparkle|첫 하트');
 EVS('바리스타','지역 대회','cafe_champ||spot+clap+trophy|지역 대회');
 EVS('바리스타','산지 방문','coffee_farm||sunrise+crate+team|산지 방문');
@@ -69,7 +69,7 @@ EVS('곡예사','스타 곡예사','circus_tent||spot+flash+confetti|스타 곡�
 /* 🎤 가수 */
 EVS('가수','컨디션 난조','work_record|dim|lamp+phone+chatbub|컨디션 난조');
 EVS('가수','사생 팬','pojangmacha|dim|moon+press+alarm|사생 팬');
-EVS('가수','마이크가 갑자기','festival_field||alarm+spot+crowd|마이크 먹통');
+EVS('가수','마이크가 갑자기','arena_tunnel||alarm+spot+crowd|마이크 먹통');
 EVS('가수','레전드의 무대','music_show||spot+boss+star|레전드');
 EVS('가수','라디오 라이브','tape_studio||mic+lamp+camera|라디오 라이브');
 EVS('가수','드라마 OST','tape_studio||screen+mic+docs|OST');
@@ -78,7 +78,7 @@ EVS('가수','작곡가 의뢰','tape_studio|night|desk+lamp+stack|작곡 의뢰
 EVS('가수','야외 페스티벌','cc_fest||crowd+flash+balloon|페스티벌');
 EVS('가수','첫 오디션 무대','music_show||spot+boss+clock|오디션 무대');
 EVS('가수','히트곡의 탄생','tape_studio||screen+star+confetti|히트곡');
-EVS('가수','단독 콘서트','festival_field||neon+crowd+flash|단독 콘서트');
+EVS('가수','단독 콘서트','arena_tunnel||neon+crowd+flash|단독 콘서트');
 EVS('가수','연말 시상식','award_afterparty||trophy+confetti+flash|연말 시상식');
 /* 🎧 래퍼 */
 EVS('래퍼','디스전','cc_rap|dim|crowd+spot+chatbub|디스전');
@@ -101,13 +101,13 @@ EVS('아이돌','솔로 앨범','tape_studio||mic+lamp+star|솔로 앨범');
 EVS('아이돌','팬송 제작','work_record|night|heart+lamp+desk|팬송');
 EVS('아이돌','데뷔 조 평가','star_practice|dim|boss+clock+board|데뷔 조 평가');
 EVS('아이돌','음악방송 1위','music_show||trophy+confetti+flash|1위');
-EVS('아이돌','첫 단독 콘서트','festival_field||neon+crowd+balloon|첫 콘서트');
-EVS('아이돌','월드 투어','festival_field||flag+neon+flash+crowd|월드 투어');
+EVS('아이돌','첫 단독 콘서트','arena_tunnel||neon+crowd+balloon|첫 콘서트');
+EVS('아이돌','월드 투어','arena_tunnel||flag+neon+flash+crowd|월드 투어');
 /* ✈️ 전투기 조종사 */
 EVS('전투기 조종사','비행단장의 마지막 비행','carrier_deck||flag+boss+sunrise|마지막 비행');
-EVS('전투기 조종사','G포스 훈련','jet_cockpit|dim|alarm+tint:ff4a2a|G포스');
+EVS('전투기 조종사','G포스 훈련','flight_gear_room|dim|alarm+tint:ff4a2a|G포스');
 EVS('전투기 조종사','야간 비행 훈련','jet_cockpit|night|star+moon|야간 비행');
-EVS('전투기 조종사','기체 이상 경고','jet_cockpit||alarm+smoke|이상 경고');
+EVS('전투기 조종사','기체 이상 경고','flight_gear_room||alarm+smoke|이상 경고');
 EVS('전투기 조종사','해외 연합 훈련','airshow||flag+crowd+sunrise|연합 훈련');
 EVS('전투기 조종사','방송 다큐 출연','jet_hangar||camera+spot+flash|다큐');
 EVS('전투기 조종사','가족의 면회','jet_hangar||heart+food+balloon|가족 면회');
@@ -116,9 +116,9 @@ EVS('전투기 조종사','재난 지원 비행','carrier_deck|dim|alarm+crate+s
 EVS('전투기 조종사','신형 훈련기 시험','carrier_deck||spot+screen+boss|시험 비행');
 EVS('전투기 조종사','후배 교육','carrier_deck||team+board+screen|후배 교육');
 EVS('전투기 조종사','하늘 위의 일출','jet_cockpit||sunrise+rays|일출');
-EVS('전투기 조종사','첫 단독 비행','jet_cockpit||clock+sparkle|단독 비행');
+EVS('전투기 조종사','첫 단독 비행','flight_gear_room||clock+sparkle|단독 비행');
 EVS('전투기 조종사','긴급 대기 출격','carrier_deck|night|alarm+cone+smoke|긴급 출격');
-EVS('전투기 조종사','편대 리더의 결정','jet_cockpit||screen+team|편대 리더');
+EVS('전투기 조종사','편대 리더의 결정','flight_gear_room||screen+team|편대 리더');
 EVS('전투기 조종사','국제 에어쇼','airshow||flag+crowd+confetti|에어쇼');
 /* 🏅 운동선수 */
 EVS('운동선수','레전드의 마지막 레이스','olympic_arena||crowd+spot+star|마지막 레이스');
