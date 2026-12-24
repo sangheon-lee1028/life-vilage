@@ -79,7 +79,7 @@ EVS('가수','야외 페스티벌','cc_fest||crowd+flash+balloon|페스티벌');
 EVS('가수','첫 오디션 무대','music_show||spot+boss+clock|오디션 무대');
 EVS('가수','히트곡의 탄생','tape_studio||screen+star+confetti|히트곡');
 EVS('가수','단독 콘서트','festival_field||neon+crowd+flash|단독 콘서트');
-EVS('가수','연말 시상식','red_carpet||trophy+confetti+flash|연말 시상식');
+EVS('가수','연말 시상식','award_afterparty||trophy+confetti+flash|연말 시상식');
 /* 🎧 래퍼 */
 EVS('래퍼','디스전','cc_rap|dim|crowd+spot+chatbub|디스전');
 EVS('래퍼','가사를 잊었다','cc_rap||alarm+spot+chatbub|가사 실종');
@@ -87,7 +87,7 @@ EVS('래퍼','힙합 레전드','cc_rap||boss+spot+star|레전드');
 EVS('래퍼','가사 논란','work_rap|dim|phone+press+alarm|가사 논란');
 EVS('래퍼','페스티벌 헤드라이너','cc_fest||spot+crowd+flash|헤드라이너');
 EVS('래퍼','프로듀서와의 만남','yacht_deck||boss+screen+mic|프로듀서');
-EVS('래퍼','대학 특강','assembly||crowd+board+mic|특강');
+EVS('래퍼','대학 특강','tiered_lecture_hall||crowd+board+mic|특강');
 EVS('래퍼','첫 랩 배틀','cc_rap||crowd+spot+clock|랩 배틀');
 EVS('래퍼','믹스테이프','work_rap|night|lamp+mic+stack|믹스테이프');
 EVS('래퍼','서바이벌 방송','work_rap||camera+spot+crowd|서바이벌');

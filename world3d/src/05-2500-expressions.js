@@ -16,7 +16,8 @@ xadd('n/nh','radio_booth coworking_loft');xadd('n/n','court_corridor');xadd('h/h
 xadd('n/nh','yacht_deck tv_dressing');xadd('h/hn','festival_field drive_in_cinema');xadd('n/n','lakeside_bench');
 xadd('n/nh','hanok_yard farm_barn');xadd('t/t','hackathon_hall');xadd('h/hn','aurora_camp');xadd('n/nh','neon_stream_room');
 xadd('n/n','ryokan_room archive_stacks');xadd('h/hn','toy_dental night_market');xadd('n/n','harbor_pier');xadd('n/nh','attic_studio dining_car');
-xadd('t/t','bunker_ops');xadd('h/hn','ruin_amphitheater backlot_western');xadd('h/h','field_trip_hill');xadd('h/h','tape_studio rain_study');xadd('h/hn','carrier_deck');xadd('t/t','night_precinct');xadd('t/t','skyline_boardroom night_pharmacy');xadd('h/nh','caravan_camp mobile_vet_truck');xadd('h/hn','checkpoint_road');
+xadd('t/t','bunker_ops');xadd('h/hn','ruin_amphitheater backlot_western');xadd('h/h','field_trip_hill');xadd('h/h','tape_studio rain_study');xadd('h/hn','carrier_deck');xadd('t/t','night_precinct');xadd('t/t','skyline_boardroom night_pharmacy');xadd('h/h','award_afterparty herbal_pavilion');xadd('h/nh','tiered_lecture_hall');xadd('t/t','nurse_station_night dusk_courtroom');
+xadd('h/nh','caravan_camp mobile_vet_truck');xadd('h/hn','checkpoint_road');
 xadd('h/nh','lighthouse_cliff poster_session herb_apothecary school_gym');xadd('t/t','dream_clinic live_van cave_dig');xadd('h/hn','night_bench_hall pojangmacha');xadd('h/h','treaty_signing');
 xadd('h/nh','grand_hotel_lobby reading_hall barber_vintage');xadd('t/t','ambulance_bay evidence_room safehouse_cipher');xadd('h/hn','control_tower trapeze_loft');xadd('h/h','expedition_hold firehouse_pole');
 xadd('h/nh','director_suite');
