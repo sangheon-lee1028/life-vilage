@@ -18,7 +18,7 @@ EVS('정보요원','작전 후의 하루','park||sunrise+dust|작전 후');
 EVS('정보요원','첫 임무 브리핑','safehouse_cipher||board+boss+docs|브리핑');
 EVS('정보요원','비 오는 밤의 접선','pojangmacha|dim|rain+moon|비 오는 밤');
 EVS('정보요원','작전관의 결단','war_room|dim|alarm+screen+clock|결단');
-EVS('정보요원','해외 거점장','spy_hq||suitcase+flag+boss|해외 거점');
+EVS('정보요원','해외 거점장','data_center_aisle||suitcase+flag+boss|해외 거점');
 /* 🧊 극지 연구원 */
 EVS('극지 연구원','극지 연구소장','polar_lab||flag+board+clap|연구소장');
 EVS('극지 연구원','오로라가 열린 밤','aurora_camp|night|star+sparkle+tint:44ff88|오로라');
@@ -26,7 +26,7 @@ EVS('극지 연구원','펭귄 개체 수','ice_core_camp||snow+board|펭귄 조
 EVS('극지 연구원','빙하 시추 성공','ice_cave||confetti+crate+snow|시추 성공');
 EVS('극지 연구원','눈보라 속 고립','ice_core_camp|dim|snow+alarm+smoke|눈보라');
 EVS('극지 연구원','다큐멘터리 촬영','polar_base||camera+flash+spot|다큐 촬영');
-EVS('극지 연구원','한국 음식의 밤','polar_lab||food+lantern+team|한식의 밤');
+EVS('극지 연구원','한국 음식의 밤','private_dining_salon||food+lantern+team|한식의 밤');
 EVS('극지 연구원','위성 통신 장애','polar_lab|dim|server+alarm+screen|통신 장애');
 EVS('극지 연구원','기후 변화 강연','planetarium_hall||screen+crowd+board|기후 강연');
 EVS('극지 연구원','가족의 영상 편지','polar_lab|night|screen+heart+lamp|영상 편지');
@@ -70,12 +70,12 @@ EVS('마술사','마술 클래스 개설','lecture_courtyard||team+board+sparkle
 EVS('마술사','마술 대회 출전','magic_stage||spot+clap+trophy|마술 대회');
 EVS('마술사','후배 마술사의 부탁','practice_room||team+lamp+sparkle|후배의 부탁');
 EVS('마술사','해외 초청 공연','festival_field||flag+spot+flash|해외 공연');
-EVS('마술사','토크쇼 게스트','magic_bar||camera+clap+star|토크쇼');
-EVS('마술사','자선 공연','volunteer||crowd+balloon+heart|자선 공연');
+EVS('마술사','토크쇼 게스트','illusion_prop_shop||camera+clap+star|토크쇼');
+EVS('마술사','자선 공연','illusion_prop_shop||crowd+balloon+heart|자선 공연');
 EVS('마술사','라이벌 마술사','magic_stage|dim|spot+crowd+chatbub|라이벌전');
 EVS('마술사','극장 상설 공연','ruin_amphitheater||spot+carpet+docs|상설 공연');
 EVS('마술사','새 마술 개발','magic_bar|night|lamp+stack+sparkle|새 마술');
-EVS('마술사','거리에서의 첫 공연','night_market||crowd+sparkle+rays|첫 공연');
+EVS('마술사','거리에서의 첫 공연','illusion_prop_shop||crowd+sparkle+rays|첫 공연');
 EVS('마술사','바 공연 계약','magic_bar||docs+boss+lamp|바 계약');
 EVS('마술사','무대 마술 오디션','magic_stage||spot+boss+clock|오디션');
 EVS('마술사','TV 스타 마술사','magic_bar||flash+camera+confetti|TV 스타');
@@ -109,8 +109,8 @@ EVS('영화감독','촬영 첫날','work_set||camera+clap+balloon|촬영 첫날'
 EVS('영화감독','비 오는 날의 촬영','location_street|dim|rain+camera+spot|우천 촬영');
 EVS('영화감독','🏆 영화제 초청','cc_fest||trophy+flash+carpet|영화제 본선');
 EVS('영화감독','투자 유치','work_fin||docs+boss+money|투자 유치');
-EVS('영화감독','편집실의 밤','work_record|night|screen+clock+lamp|편집실');
-EVS('영화감독','시리즈 감독 제안','screening_room||boss+docs+screen|시리즈 제안');
+EVS('영화감독','편집실의 밤','grading_bay|night|screen+clock+lamp|편집실');
+EVS('영화감독','시리즈 감독 제안','grading_bay||boss+docs+screen|시리즈 제안');
 EVS('영화감독','관객과의 대화','cinema||crowd+spot+chatbub|관객과의 대화');
 EVS('영화감독','영화계의 거장','museum_gala||trophy+flash+spot|거장');
 EVS('영화감독','단편 영화 한 편','screening_room||camera+lamp+team|단편 영화');
@@ -128,7 +128,7 @@ EVS('배우','드라마 주연 발탁','tv_dressing||boss+confetti+camera|주연
 EVS('배우','연기 대상 후보','award_afterparty||trophy+flash+carpet|대상 후보');
 EVS('배우','영화 주연 제안','coworking_loft||docs+boss+star|주연 제안');
 EVS('배우','광고 모델 계약','yacht_deck||camera+docs+money|광고 계약');
-EVS('배우','해외 작품 오디션','interview_room||flag+boss+camera|해외 오디션');
+EVS('배우','해외 작품 오디션','audition_blackbox||flag+boss+camera|해외 오디션');
 EVS('배우','연극 무대','club_theater||spot+crowd+lantern|연극 무대');
 EVS('배우','국민 배우의 하루','drive_in_cinema||crowd+flash+star|국민 배우');
 EVS('배우','오디션 대기실','practice_room||chat+clock+lamp|대기실');

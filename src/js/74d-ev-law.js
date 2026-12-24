@@ -29,7 +29,7 @@ EVS('검사','대형 경제 사건','work_fin||screen+stack+docs+money|경제 �
 EVS('검사','국회 법사위','work_gov||press+flag+boss|법사위');
 EVS('검사','국제 공조 수사','war_room||flag+screen+team|국제 공조');
 EVS('검사','수사팀 회식','pocha|night|food+lantern+team|수사팀 회식');
-EVS('검사','과학수사 협업','work_lab||screen+board+server|과학수사');
+EVS('검사','과학수사 협업','data_center_aisle||screen+board+server|과학수사');
 EVS('검사','첫 사건 기록','archive_stacks||stack+lamp+desk|첫 기록');
 EVS('검사','기소냐 불기소냐','police_hq|dim|docs+clock+board|기소 여부');
 EVS('검사','거센 외압','work_law|dim|boss+phone+alarm|외압');
@@ -63,7 +63,7 @@ EVS('경찰관','나무 위의 고양이','park||plant+crowd+heart|고양이 구
 EVS('경찰관','강력계 첫 단서','night_precinct|dim|board+tape+lamp|강력계||police');
 EVS('경찰관','시민 표창','police_hq||clap+trophy+flag|시민 표창||police');
 EVS('경찰관','경찰 체력 검정','sport_run||cone+clock+team|체력 검정||police');
-EVS('경찰관','사이버 범죄 수사','night_precinct|night|server+screen+alarm|사이버 수사||police');
+EVS('경찰관','사이버 범죄 수사','data_center_aisle|night|server+screen+alarm|사이버 수사||police');
 EVS('경찰관','경찰대 특강','tiered_lecture_hall||crowd+board+flag|경찰대 특강||police');
 EVS('경찰관','인터폴 파견','spy_hq||flag+suitcase+boss|인터폴||police');
 EVS('경찰관','야간 근무 동료들','police||food+team+lantern|야간 동료');
@@ -81,11 +81,11 @@ EVS('소방관','심정지 환자 소생','ambulance_bay||crowd+alarm+bed|심폐
 EVS('소방관','🐈 고양이 구조','park||plant+crowd+heart|고양이 구조||fire');
 EVS('소방관','침수 현장 구조','road|dim|rain+cone+alarm|침수||fire');
 EVS('소방관','어린이 소방 안전교육','school_gym||crowd+balloon+board|안전교육||fire');
-EVS('소방관','화재 원인 감식','fire_scene||tape+board+smoke|화재 감식');
+EVS('소방관','화재 원인 감식','training_tower_yard||tape+board+smoke|화재 감식');
 EVS('소방관','산악 구조','glacier_crossing||snow+team+crate|산악 구조||fire');
-EVS('소방관','소방 체력 훈련','firehouse_pole||cone+clock+team|체력 훈련');
+EVS('소방관','소방 체력 훈련','training_tower_yard||cone+clock+team|체력 훈련');
 EVS('소방관','해외 재난 구조대','harbor_pier||flag+suitcase+team|해외 구조대||fire');
-EVS('소방관','길 터주기 캠페인','road||cone+crowd+alarm|길 터주기||fire');
+EVS('소방관','길 터주기 캠페인','training_tower_yard||cone+crowd+alarm|길 터주기||fire');
 EVS('소방관','출동 후의 식사','firehouse_pole|night|food+team+lantern|출동 후 식사');
 EVS('소방관','인명구조 포상','firehouse_pole||clap+trophy+flag|포상');
 EVS('소방관','🚒 첫 출동','firehouse_pole||alarm+smoke+team|첫 출동');

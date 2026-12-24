@@ -14,12 +14,12 @@ EVS('미용사','첫 후배 인턴','work_salon||team+books|첫 후배');
 EVS('미용사','투자 제안','beauty_salon||docs+boss+money|투자 제안');
 EVS('미용사','첫 커트 시험','barber_vintage||lamp+clock+chat|커트 시험');
 EVS('미용사','첫 단골 손님','barber_vintage||heart+chat|첫 단골');
-EVS('미용사','염색 사고','barber_vintage|dim|alarm+smoke|염색 사고');
+EVS('미용사','염색 사고','beauty_color_studio|dim|alarm+smoke|염색 사고');
 EVS('미용사','헤어쇼 무대','hair_show||spot+flash+carpet|헤어쇼');
 /* 🩺 의사 */
 /* 💉 간호사 */
 EVS('간호사','야간 병동의 부탁','nurse_station_night|night|lamp+bed|야간 병동');
-EVS('간호사','투약 실수','hospital_garden|dim|alarm+clock|투약 확인');
+EVS('간호사','투약 실수','curtain_bay_room|dim|alarm+clock|투약 확인');
 EVS('간호사','환자의 보물 상자','hospital_ward||bed+lamp+heart|보물 상자');
 EVS('간호사','간호사님이 제일 좋아요','hospital_ward||heart+balloon+chat|감사');
 EVS('간호사','해외 간호사 면허','library||books+suitcase+desk|면허 시험');
@@ -37,7 +37,7 @@ EVS('간호사','수간호사의 첫 회의','work_corp||team+board+docs|첫 회
 EVS('교사','학부모 항의','school_high||boss+chatbub|학부모 상담');
 EVS('교사','수학여행 인솔','trip_stage||crowd+suitcase+balloon|수학여행');
 EVS('교사','반 전체가 같은 질문','field_trip_hill||chatbub+crowd|질문 폭탄');
-EVS('교사','전체가 졸고 있다','field_trip_hill|dim|dust+clock|졸음 주의');
+EVS('교사','전체가 졸고 있다','school_pet_garden|dim|dust+clock|졸음 주의');
 EVS('교사','졸업식 날의 편지','graduation||balloon+confetti+heart|졸업식');
 EVS('교사','EBS 스타 강사','tv_dressing||camera+spot|강사 섭외');
 EVS('교사','교재 집필 제안','library||books+desk+docs|집필');
@@ -61,9 +61,9 @@ EVS('크리에이터','굿즈 대박','mall||crate+money+balloon|굿즈');
 EVS('크리에이터','악플 폭풍','work_creator|dim|phone+chatbub+alarm|악플');
 EVS('크리에이터','해외 팬 미팅','festival_field||flag+crowd+heart|해외 팬 미팅');
 EVS('크리에이터','책 출간 제안','reading_hall||books+desk+docs|책 출간');
-EVS('크리에이터','편집 마감 지옥','work_creator|night|clock+stack+screen|마감 D-1');
+EVS('크리에이터','편집 마감 지옥','grading_bay|night|clock+stack+screen|마감 D-1');
 EVS('크리에이터','AI 편집 툴','demo_day||server+screen|AI 편집');
 EVS('크리에이터','첫 영상 업로드','neon_stream_room||camera+lamp|첫 업로드');
-EVS('크리에이터','터진 영상','work_creator||screen+confetti+flash|터진 영상');
+EVS('크리에이터','터진 영상','grading_bay||screen+confetti+flash|터진 영상');
 EVS('크리에이터','실버 버튼','neon_stream_room||trophy+sparkle|실버 버튼');
 EVS('크리에이터','골드 버튼','museum_gala||trophy+flash+confetti|골드 버튼');
