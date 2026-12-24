@@ -80,7 +80,7 @@ EVS('소방관','소방청장 취임','firehouse_pole||flag+clap+boss|소방청�
 EVS('소방관','심정지 환자 소생','ambulance_bay||crowd+alarm+bed|심폐소생');
 EVS('소방관','🐈 고양이 구조','park||plant+crowd+heart|고양이 구조||fire');
 EVS('소방관','침수 현장 구조','road|dim|rain+cone+alarm|침수||fire');
-EVS('소방관','어린이 소방 안전교육','school_hall||crowd+balloon+board|안전교육||fire');
+EVS('소방관','어린이 소방 안전교육','school_gym||crowd+balloon+board|안전교육||fire');
 EVS('소방관','화재 원인 감식','fire_scene||tape+board+smoke|화재 감식');
 EVS('소방관','산악 구조','everest_base||snow+team+crate|산악 구조||fire');
 EVS('소방관','소방 체력 훈련','firehouse_pole||cone+clock+team|체력 훈련');

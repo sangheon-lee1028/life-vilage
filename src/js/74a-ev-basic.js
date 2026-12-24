@@ -46,10 +46,10 @@ EVS('교사','첫 발표','school_stage||clap+spot|첫 발표');
 EVS('교사','비 오는 날의 하교','field_trip_hill|dim|rain+lamp|비 오는 날');
 EVS('교사','입시 컨설팅 창업','coworking_loft||docs+boss+money|창업 제안');
 EVS('교사','현장체험학습 대소동','work_zoo||crowd+balloon+suitcase|현장학습');
-EVS('교사','퇴임 교장 선생님','school_hall||boss+rays+plant|교장 선생님');
+EVS('교사','퇴임 교장 선생님','school_gym||boss+rays+plant|교장 선생님');
 EVS('교사','첫 공개수업','field_trip_hill||crowd+board+clock|공개수업');
 EVS('교사','우리 반 이야기','field_trip_hill||heart+team+rays|우리 반');
-EVS('교사','학교의 위기','school_hall|dim|alarm+crowd|학교의 위기');
+EVS('교사','학교의 위기','school_gym|dim|alarm+crowd|학교의 위기');
 EVS('교사','스타 교사의 기회','talk_show_set||flash+camera+star|스타 교사');
 /* 📹 크리에이터 */
 EVS('크리에이터','방송 사고','neon_stream_room||alarm+camera+chatbub|방송 사고');
