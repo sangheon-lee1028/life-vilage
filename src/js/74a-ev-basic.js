@@ -1,8 +1,8 @@
 /* 🎬 이벤트 전용 장면 1: 미용사 · 의사 · 간호사 · 교사 · 크리에이터 */
 /* 💇 미용사 */
-EVS('미용사','손님의 요청','work_salon||chat+plant|상담 중');
+EVS('미용사','손님의 요청','barber_vintage||chat+plant|상담 중');
 EVS('미용사','아무렇게나 해 주세요','beauty_salon||lamp+chatbub|"아무렇게나"');
-EVS('미용사','10분만 더요','work_salon||clock+crowd|예약 만석');
+EVS('미용사','10분만 더요','barber_vintage||clock+crowd|예약 만석');
 EVS('미용사','연예인 지명 예약','red_carpet||camera+flash+spot|비밀 유지');
 EVS('미용사','웨딩 시즌 대목','photo_wedding||balloon+confetti|웨딩 시즌');
 EVS('미용사','내 이름의 헤어 제품','coworking_loft||docs+boss+money|제품 개발');
@@ -12,25 +12,25 @@ EVS('미용사','레인보우 염색','work_salon||neon+sparkle|레인보우');
 EVS('미용사','헤어 콘테스트','hair_show||spot+clap+trophy|콘테스트');
 EVS('미용사','첫 후배 인턴','work_salon||team+books|첫 후배');
 EVS('미용사','투자 제안','coworking_loft||docs+boss+money|투자 제안');
-EVS('미용사','첫 커트 시험','work_salon||lamp+clock+chat|커트 시험');
-EVS('미용사','첫 단골 손님','work_salon||heart+chat|첫 단골');
-EVS('미용사','염색 사고','work_salon|dim|alarm+smoke|염색 사고');
+EVS('미용사','첫 커트 시험','barber_vintage||lamp+clock+chat|커트 시험');
+EVS('미용사','첫 단골 손님','barber_vintage||heart+chat|첫 단골');
+EVS('미용사','염색 사고','barber_vintage|dim|alarm+smoke|염색 사고');
 EVS('미용사','헤어쇼 무대','hair_show||spot+flash+carpet|헤어쇼');
 /* 🩺 의사 */
 /* 💉 간호사 */
-EVS('간호사','야간 병동의 부탁','hospital_ward|night|lamp+bed|야간 병동');
+EVS('간호사','야간 병동의 부탁','ambulance_bay|night|lamp+bed|야간 병동');
 EVS('간호사','투약 실수','hospital_garden|dim|alarm+clock|투약 확인');
 EVS('간호사','환자의 보물 상자','hospital_ward||bed+lamp+heart|보물 상자');
 EVS('간호사','간호사님이 제일 좋아요','hospital_ward||heart+balloon+chat|감사');
 EVS('간호사','해외 간호사 면허','library||books+suitcase+desk|면허 시험');
 EVS('간호사','병동 아이디어 상','conv_night||clap+trophy+star|아이디어 상');
-EVS('간호사','새벽 세 시의 대화','hospital_ward|night|bed+moon+lamp|새벽 3시');
+EVS('간호사','새벽 세 시의 대화','ambulance_bay|night|bed+moon+lamp|새벽 3시');
 EVS('간호사','방문간호 센터 제안','greenhouse_hall||docs+boss+plant|방문간호');
-EVS('간호사','병동 화재 대피 훈련','hospital_ward||smoke+alarm+cone|대피 훈련');
+EVS('간호사','병동 화재 대피 훈련','ambulance_bay||smoke+alarm+cone|대피 훈련');
 EVS('간호사','간호 유튜브','neon_stream_room||camera+screen+lamp|간호 강의');
 EVS('간호사','가족이 된 환자','familymeal||food+heart+lantern|가족이 된 환자');
 EVS('간호사','프리셉터와 첫 달','hospital_garden||team+board|프리셉터');
-EVS('간호사','3교대의 밤','hospital_ward|night|clock+lamp+dust|3교대');
+EVS('간호사','3교대의 밤','ambulance_bay|night|clock+lamp+dust|3교대');
 EVS('간호사','전문 간호사 과정','school_high||books+board+docs|전문 과정');
 EVS('간호사','수간호사의 첫 회의','work_corp||team+board+docs|첫 회의');
 /* 📚 교사 */
@@ -60,7 +60,7 @@ EVS('크리에이터','라이브 방송 사고','neon_stream_room|dim|alarm+chat
 EVS('크리에이터','굿즈 대박','mall||crate+money+balloon|굿즈');
 EVS('크리에이터','악플 폭풍','work_creator|dim|phone+chatbub+alarm|악플');
 EVS('크리에이터','해외 팬 미팅','festival_field||flag+crowd+heart|해외 팬 미팅');
-EVS('크리에이터','책 출간 제안','work_writer||books+desk+docs|책 출간');
+EVS('크리에이터','책 출간 제안','reading_hall||books+desk+docs|책 출간');
 EVS('크리에이터','편집 마감 지옥','work_creator|night|clock+stack+screen|마감 D-1');
 EVS('크리에이터','AI 편집 툴','neon_stream_room||server+screen|AI 편집');
 EVS('크리에이터','첫 영상 업로드','neon_stream_room||camera+lamp|첫 업로드');

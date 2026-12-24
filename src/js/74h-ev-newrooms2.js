@@ -1,9 +1,9 @@
 /* 🎬 이벤트 전용 장면 8: 겹치던 7개 직업에 신박한 방 2곳씩 */
 /* 🔨 판사: 합의실 · 법원 앞 광장 */
-EVO('판사','판결문 고민','deliberation_room|night|stack+lamp+desk|판결문');
+EVO('판사','판결문 고민','reading_hall|night|stack+lamp+desk|판결문');
 EVO('판사','어려운 판결','deliberation_room|dim|gavelbox+heart+docs|어려운 판결');
 EVO('판사','헌법 쟁점 재판','deliberation_room||board+docs+gavelbox|헌법 쟁점');
-EVO('판사','양형 연구회','deliberation_room||team+board+docs|양형 연구');
+EVO('판사','양형 연구회','reading_hall||team+board+docs|양형 연구');
 EVO('판사','세간의 이목','justice_plaza||press+flash+crowd|세간의 이목');
 EVO('판사','법원장의 선택','justice_plaza||flag+boss+docs|법원장');
 EVO('판사','대법관 취임','justice_plaza||flag+clap+carpet|대법관 취임');

@@ -49,12 +49,12 @@ EVS('판사','헌법 쟁점 재판','supreme_court||crowd+gavelbox+flag|헌법 �
 EVS('판사','첫 선고','court||gavelbox+clock+crowd|첫 선고');
 EVS('판사','👨‍👩‍👧 어려운 판결','court_corridor|dim|gavelbox+heart+docs|어려운 판결');
 EVS('판사','세간의 이목','court_corridor||press+flash+crowd|세간의 이목');
-EVS('판사','법원장의 선택','supreme_court||flag+boss+docs|법원장');
+EVS('판사','법원장의 선택','grand_hotel_lobby||flag+boss+docs|법원장');
 /* 🚓 경찰관 */
 EVS('경찰관','스토킹 신고','police|dim|lamp+phone+docs|스토킹 신고');
 EVS('경찰관','불꽃축제 안전 근무','night_market|night|crowd+cone+star|불꽃축제||police');
 EVS('경찰관','후배 순경','patrol||team+chat|후배 순경');
-EVS('경찰관','분실물이 아니었다','police||crate+chatbub+tape|분실물');
+EVS('경찰관','분실물이 아니었다','evidence_room||crate+chatbub+tape|분실물');
 EVS('경찰관','경찰청장 취임','night_precinct||flag+clap+boss|청장 취임||police');
 EVS('경찰관','112 신고','patrol|night|alarm+phone+moon|112 신고');
 EVS('경찰관','보이스피싱 막기','police||phone+chatbub+alarm|보이스피싱');
@@ -76,19 +76,19 @@ EVS('경찰관','치안감의 개혁','night_precinct||flag+board+boss|개혁||p
 /* 🚒 소방관 */
 EVS('소방관','옥상 위의 사람','fire_scene|dim|alarm+crowd+smoke|옥상');
 EVS('소방관','고양이는 내려오지','fire_scene||plant+crowd+heart|고양이');
-EVS('소방관','소방청장 취임','fire_station||flag+clap+boss|소방청장');
-EVS('소방관','심정지 환자 소생','fire_scene||crowd+alarm+bed|심폐소생');
+EVS('소방관','소방청장 취임','firehouse_pole||flag+clap+boss|소방청장');
+EVS('소방관','심정지 환자 소생','ambulance_bay||crowd+alarm+bed|심폐소생');
 EVS('소방관','🐈 고양이 구조','park||plant+crowd+heart|고양이 구조||fire');
 EVS('소방관','침수 현장 구조','road|dim|rain+cone+alarm|침수||fire');
 EVS('소방관','어린이 소방 안전교육','school_hall||crowd+balloon+board|안전교육||fire');
 EVS('소방관','화재 원인 감식','fire_scene||tape+board+smoke|화재 감식');
 EVS('소방관','산악 구조','everest_base||snow+team+crate|산악 구조||fire');
-EVS('소방관','소방 체력 훈련','fire_station||cone+clock+team|체력 훈련');
+EVS('소방관','소방 체력 훈련','firehouse_pole||cone+clock+team|체력 훈련');
 EVS('소방관','해외 재난 구조대','harbor_pier||flag+suitcase+team|해외 구조대||fire');
 EVS('소방관','길 터주기 캠페인','road||cone+crowd+alarm|길 터주기||fire');
-EVS('소방관','출동 후의 식사','fire_station|night|food+team+lantern|출동 후 식사');
-EVS('소방관','인명구조 포상','fire_station||clap+trophy+flag|포상');
-EVS('소방관','🚒 첫 출동','fire_scene||alarm+smoke+team|첫 출동');
+EVS('소방관','출동 후의 식사','firehouse_pole|night|food+team+lantern|출동 후 식사');
+EVS('소방관','인명구조 포상','firehouse_pole||clap+trophy+flag|포상');
+EVS('소방관','🚒 첫 출동','firehouse_pole||alarm+smoke+team|첫 출동');
 EVS('소방관','고층 아파트 연기','fire_scene|dim|smoke+alarm+crowd|연기 대피');
 EVS('소방관','대형 화재 지휘','fire_scene|dim|fire+smoke+alarm+board|화재 지휘');
 EVS('소방관','서장의 책임','fire_station|dim|board+boss+clock|서장의 책임');
