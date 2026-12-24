@@ -18,7 +18,7 @@ EVS('변호사','까다로운 의뢰인','law_firm|dim|boss+chatbub+alarm|까다
 EVS('변호사','이길 수 없는 재판','court_corridor|dim|gavelbox+clock+crowd|불리한 재판');
 EVS('변호사','파트너 변호사의 선택','yacht_deck||boss+docs+flag|파트너');
 /* 🏛️ 검사 */
-EVS('검사','결정적 단서','police_hq||board+docs+lamp|결정적 단서');
+EVS('검사','결정적 단서','night_precinct||board+docs+lamp|결정적 단서');
 EVS('검사','증거가 너무 완벽','archive_stacks|dim|stack+board+chatbub|완벽한 증거');
 EVS('검사','검찰총장 취임','supreme_court||flag+clap+carpet|검찰총장');
 EVS('검사','참고인 조사','police|dim|lamp+chat+docs|참고인 조사');
@@ -55,15 +55,15 @@ EVS('경찰관','스토킹 신고','police|dim|lamp+phone+docs|스토킹 신고'
 EVS('경찰관','불꽃축제 안전 근무','night_market|night|crowd+cone+star|불꽃축제||police');
 EVS('경찰관','후배 순경','patrol||team+chat|후배 순경');
 EVS('경찰관','분실물이 아니었다','police||crate+chatbub+tape|분실물');
-EVS('경찰관','경찰청장 취임','police_hq||flag+clap+boss|청장 취임||police');
+EVS('경찰관','경찰청장 취임','night_precinct||flag+clap+boss|청장 취임||police');
 EVS('경찰관','112 신고','patrol|night|alarm+phone+moon|112 신고');
 EVS('경찰관','보이스피싱 막기','police||phone+chatbub+alarm|보이스피싱');
 EVS('경찰관','교통 단속 시비','road||cone+alarm+chatbub|교통 단속||police');
 EVS('경찰관','나무 위의 고양이','park||plant+crowd+heart|고양이 구조||police');
-EVS('경찰관','강력계 첫 단서','police_hq|dim|board+tape+lamp|강력계||police');
+EVS('경찰관','강력계 첫 단서','night_precinct|dim|board+tape+lamp|강력계||police');
 EVS('경찰관','시민 표창','police_hq||clap+trophy+flag|시민 표창||police');
 EVS('경찰관','경찰 체력 검정','sport_run||cone+clock+team|체력 검정||police');
-EVS('경찰관','사이버 범죄 수사','police_hq|night|server+screen+alarm|사이버 수사||police');
+EVS('경찰관','사이버 범죄 수사','night_precinct|night|server+screen+alarm|사이버 수사||police');
 EVS('경찰관','경찰대 특강','lecture_courtyard||crowd+board+flag|경찰대 특강||police');
 EVS('경찰관','인터폴 파견','harbor_pier||flag+suitcase+boss|인터폴||police');
 EVS('경찰관','야간 근무 동료들','police||food+team+lantern|야간 동료');
@@ -72,7 +72,7 @@ EVS('경찰관','첫 야간 순찰','patrol|night|moon+lamp|첫 순찰');
 EVS('경찰관','실종 아동 수색','patrol|dim|team+tape+alarm|아동 수색');
 EVS('경찰관','대형 인파 안전관리','mall||crowd+cone+alarm|인파 관리||police');
 EVS('경찰관','서장의 결단','police_hq|dim|board+boss+clock|서장의 결단||police');
-EVS('경찰관','치안감의 개혁','police_hq||flag+board+boss|개혁||police');
+EVS('경찰관','치안감의 개혁','night_precinct||flag+board+boss|개혁||police');
 /* 🚒 소방관 */
 EVS('소방관','옥상 위의 사람','fire_scene|dim|alarm+crowd+smoke|옥상');
 EVS('소방관','고양이는 내려오지','fire_scene||plant+crowd+heart|고양이');

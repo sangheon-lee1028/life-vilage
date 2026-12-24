@@ -2,10 +2,10 @@
 /* 💻 개발자 */
 EVO('개발자','기능이라고 우긴다','rooftop_summit||chatbub+screen+alarm|버그 vs 기능');
 EVO('개발자','코드 리뷰 갈등','meeting_room||screen+boss+chatbub|코드 리뷰');
-EVO('개발자','오픈소스 기여','home_study|night|screen+lamp+star|오픈소스');
+EVO('개발자','오픈소스 기여','rain_study|night|screen+lamp+star|오픈소스');
 EVO('개발자','개인정보 유출 사고','server_room|dim|alarm+screen|유출 사고');
 EVO('개발자','면접관이 된 날','meeting_room||board+boss+clock|면접');
-EVO('개발자','사이드 프로젝트 대박','home_study||phone+confetti+screen|다운로드 5만');
+EVO('개발자','사이드 프로젝트 대박','rain_study||phone+confetti+screen|다운로드 5만');
 EVO('개발자','AI와 일자리','seminar_hall||screen+crowd+chatbub|AI 시대');
 EVO('개발자','번아웃 신호','sky_terrace|night|lamp+moon+clock|번아웃');
 EVO('개발자','스톡옵션 행사','rooftop_summit||money+docs+screen|스톡옵션');
@@ -19,7 +19,7 @@ EVO('판사','판결 후 항의 전화','corridor||phone+chatbub+alarm|항의 �
 EVO('판사','양형 연구회','seminar_hall||team+board+docs|양형 연구');
 EVO('판사','로스쿨 특강','seminar_hall||crowd+board+books|특강');
 EVO('판사','야간 영장 심사','archive_stacks|night|docs+lamp+moon|야간 영장');
-EVO('판사','어려운 판결','home_study|dim|gavelbox+heart+docs|어려운 판결');
+EVO('판사','어려운 판결','rain_study|dim|gavelbox+heart+docs|어려운 판결');
 EVO('판사','세간의 이목','corridor||press+flash+crowd|세간의 이목');
 EVO('판사','법원장의 선택','lobby||flag+boss+docs|법원장');
 /* ✈️ 전투기 조종사 */
@@ -52,7 +52,7 @@ EVO('영화감독','캐스팅 고민','backlot_western||board+chat+docs|캐스�
 EVO('영화감독','엑스트라가','location_street||crowd+camera+chatbub|엑스트라');
 EVO('영화감독','촬영 첫날','location_street||camera+clap+balloon|촬영 첫날');
 EVO('영화감독','비 오는 날의 촬영','location_street|dim|rain+camera+spot|우천 촬영');
-EVO('영화감독','단편 영화 한 편','home_study|night|camera+lamp+team|단편 영화');
+EVO('영화감독','단편 영화 한 편','rain_study|night|camera+lamp+team|단편 영화');
 EVO('영화감독','관객과의 대화','screening_room||crowd+spot+chatbub|관객과의 대화');
 EVO('영화감독','시리즈 감독 제안','ryokan_room||boss+docs+screen|시리즈 제안');
 /* 🏺 고고학자 */
@@ -165,7 +165,7 @@ EVOC('pol_teen','interview_room||chat+docs+heart|청소년 절도||police');
 EVO('변호사','파트너 변호사의 선택','meeting_room||boss+docs+flag|파트너');
 EVO('변호사','법무법인 대표','atrium_lift||flag+clap+boss|대표 취임');
 EVO('변호사','밤샘 서면 작성','last_train|night|stack+lamp+clock|밤샘 서면');
-EVO('변호사','증인 신문 준비','home_study|night|stack+lamp+board|증인 준비');
+EVO('변호사','증인 신문 준비','rain_study|night|stack+lamp+board|증인 준비');
 EVO('변호사','까다로운 의뢰인','bunker_ops|dim|boss+chatbub+alarm|까다로운 의뢰인');
 EVO('변호사','로스쿨 특강','seminar_hall||crowd+board+books|로스쿨 특강');
 EVOC('whistle_f','home_study|night|phone+alarm+lamp|압박 전화');
