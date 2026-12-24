@@ -6,16 +6,16 @@ EVS('변호사','법무법인 대표','skyline_boardroom||flag+clap+boss|대표 
 EVS('변호사','증인 신문 준비','law_firm|night|stack+lamp+board|증인 준비');
 EVS('변호사','대형 M&A 자문','skyline_boardroom||docs+boss+screen+money|M&A 자문');
 EVS('변호사','무료 법률 상담의 날','volunteer||crowd+desk+docs|무료 상담');
-EVS('변호사','언론 인터뷰','court_corridor||press+mic+flash|언론 인터뷰');
+EVS('변호사','언론 인터뷰','courthouse_steps||press+mic+flash|언론 인터뷰');
 EVS('변호사','밤샘 서면 작성','law_firm|night|stack+lamp+clock|밤샘 서면');
 EVS('변호사','전관 변호사 영입','skyline_boardroom||boss+docs+money|영입 제안');
 EVS('변호사','해외 로펌 연수','work_law||suitcase+flag+docs|해외 연수');
 EVS('변호사','로스쿨 특강','tiered_lecture_hall||crowd+board+books|로스쿨 특강');
-EVS('변호사','대형 사건 승소','court_corridor||confetti+press+flash|승소');
+EVS('변호사','대형 사건 승소','courthouse_steps||confetti+press+flash|승소');
 EVS('변호사','가족과의 저녁','familymeal||food+heart+lantern|가족 저녁');
 EVS('변호사','첫 국선 변호','prison_visit|dim|lamp+docs|국선 변호');
 EVS('변호사','까다로운 의뢰인','law_firm|dim|boss+chatbub+alarm|까다로운 의뢰인');
-EVS('변호사','이길 수 없는 재판','court_corridor|dim|gavelbox+clock+crowd|불리한 재판');
+EVS('변호사','이길 수 없는 재판','courthouse_steps|dim|gavelbox+clock+crowd|불리한 재판');
 EVS('변호사','파트너 변호사의 선택','skyline_boardroom||boss+docs+flag|파트너');
 /* 🏛️ 검사 */
 EVS('검사','결정적 단서','night_precinct||board+docs+lamp|결정적 단서');
