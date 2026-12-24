@@ -7,11 +7,11 @@ EVO('개발자','개인정보 유출 사고','server_room|dim|alarm+screen|유�
 EVO('개발자','면접관이 된 날','meeting_room||board+boss+clock|면접');
 EVO('개발자','사이드 프로젝트 대박','rain_study||phone+confetti+screen|다운로드 5만');
 EVO('개발자','AI와 일자리','poster_session||screen+crowd+chatbub|AI 시대');
-EVO('개발자','번아웃 신호','sky_terrace|night|lamp+moon+clock|번아웃');
+EVO('개발자','번아웃 신호','bridge_dusk|night|lamp+moon+clock|번아웃');
 EVO('개발자','스톡옵션 행사','demo_day||money+docs+screen|스톡옵션');
 EVO('개발자','새벽 장애','server_room|night|alarm+server+screen|새벽 장애');
 EVO('개발자','출시냐 기술 부채냐','server_room||board+boss+clock|출시 vs 부채');
-EVO('개발자','창업 제안','sky_terrace||boss+docs+star|창업 제안');
+EVO('개발자','창업 제안','bridge_dusk||boss+docs+star|창업 제안');
 /* 🔨 판사 */
 EVO('판사','판결문 고민','deliberation_room|night|stack+lamp+desk|판결문');
 EVO('판사','조정 성공','meeting_room||clap+heart+docs|조정');
@@ -125,7 +125,7 @@ EVO('약사','개국 결심','sky_terrace||docs+plant+balloon|개국 결심');
 EVO('치과의사','소아 환자의 첫 방문','waiting_room||balloon+heart+chat|첫 방문');
 EVO('치과의사','고급 임플란트 상담','dental_clinic||docs+boss+money|임플란트 상담');
 EVO('치과의사','틀니 어르신','night_bench_hall||chat+heart+lamp|틀니 어르신');
-EVO('치과의사','개원 결심','sky_terrace||docs+boss+plant|개원 결심');
+EVO('치과의사','개원 결심','bridge_dusk||docs+boss+plant|개원 결심');
 /* 🌿 한의사 */
 EVO('한의사','보약 상담','tea_room||chat+food+lantern|보약 상담');
 EVO('한의사','약초 산지 방문','herb_garden||crate+plant+sunrise|약초 산지');
@@ -215,12 +215,12 @@ EVO('외교관','외교부 장관 취임','banquet_hall||flag+clap+carpet|장관
 EVO('외교관','한식 만찬','banquet_hall||food+flag+lantern|한식 만찬');
 EVO('외교관','대사관 파티의 정보전','banquet_hall|dim|chat+lantern+food|대사관 파티');
 EVO('외교관','후배 외교관 교육','seminar_hall||team+flag+board|후배 교육');
-EVO('기자','오보와 정정','press_room|dim|stack+alarm+chatbub|오보 정정');
-EVO('기자','팩트체크','press_room||screen+board+stack|팩트체크');
+EVO('기자','오보와 정정','newsroom_floor|dim|stack+alarm+chatbub|오보 정정');
+EVO('기자','팩트체크','newsroom_floor||screen+board+stack|팩트체크');
 EVO('기자','탐사 보도 시리즈','archive_room|night|board+stack+lamp|탐사 보도');
 EVO('기자','후배 기자 교육','press_room||team+board+desk|후배 교육');
-EVO('기자','특종의 기로','press_room|night|ticker+phone+clock|특종');
-EVO('기자','데스크의 선택','press_room||ticker+boss+stack|데스크');
+EVO('기자','특종의 기로','newsroom_floor|night|ticker+phone+clock|특종');
+EVO('기자','데스크의 선택','newsroom_floor||ticker+boss+stack|데스크');
 EVO('기자','독립 언론의 길','dining_car||flag+team+screen|독립 언론');
 EVO('기자','언론사 대표 취임','press_conf||flag+clap+carpet|대표 취임');
 EVO('기자','앵커 제안','tv_control||camera+boss+docs|앵커 제안');
