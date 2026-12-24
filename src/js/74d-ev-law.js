@@ -10,7 +10,7 @@ EVS('변호사','언론 인터뷰','court_corridor||press+mic+flash|언론 인�
 EVS('변호사','밤샘 서면 작성','law_firm|night|stack+lamp+clock|밤샘 서면');
 EVS('변호사','전관 변호사 영입','skyline_boardroom||boss+docs+money|영입 제안');
 EVS('변호사','해외 로펌 연수','work_law||suitcase+flag+docs|해외 연수');
-EVS('변호사','로스쿨 특강','assembly||crowd+board+books|로스쿨 특강');
+EVS('변호사','로스쿨 특강','tiered_lecture_hall||crowd+board+books|로스쿨 특강');
 EVS('변호사','대형 사건 승소','court_corridor||confetti+press+flash|승소');
 EVS('변호사','가족과의 저녁','familymeal||food+heart+lantern|가족 저녁');
 EVS('변호사','첫 국선 변호','prison_visit|dim|lamp+docs|국선 변호');
@@ -35,18 +35,18 @@ EVS('검사','기소냐 불기소냐','police_hq|dim|docs+clock+board|기소 여
 EVS('검사','거센 외압','work_law|dim|boss+phone+alarm|외압');
 EVS('검사','검사장의 책임','supreme_court||flag+boss+docs|검사장');
 /* 🔨 판사 */
-EVS('판사','어려운 선고','court|dim|gavelbox+crowd+clock|선고');
-EVS('판사','노래로 답한다','court||crowd+chatbub+star|노래 답변');
+EVS('판사','어려운 선고','dusk_courtroom|dim|gavelbox+crowd+clock|선고');
+EVS('판사','노래로 답한다','dusk_courtroom||crowd+chatbub+star|노래 답변');
 EVS('판사','대법관 취임','supreme_court||flag+clap+carpet|대법관 취임');
-EVS('판사','소년 재판','court||gavelbox+heart+plant|소년 재판');
+EVS('판사','소년 재판','dusk_courtroom||gavelbox+heart+plant|소년 재판');
 EVS('판사','판결문 고민','deliberation_room|night|stack+lamp+desk|판결문');
 EVS('판사','조정 성공','court||clap+heart+docs|조정');
 EVS('판사','판결 후 항의 전화','work_law||phone+chatbub+alarm|항의 전화');
 EVS('판사','양형 연구회','assembly||team+board+docs|양형 연구');
-EVS('판사','로스쿨 특강','assembly||crowd+board+books|특강');
+EVS('판사','로스쿨 특강','tiered_lecture_hall||crowd+board+books|특강');
 EVS('판사','야간 영장 심사','deliberation_room|night|docs+lamp+moon|야간 영장');
 EVS('판사','헌법 쟁점 재판','supreme_court||crowd+gavelbox+flag|헌법 재판');
-EVS('판사','첫 선고','court||gavelbox+clock+crowd|첫 선고');
+EVS('판사','첫 선고','dusk_courtroom||gavelbox+clock+crowd|첫 선고');
 EVS('판사','👨‍👩‍👧 어려운 판결','court_corridor|dim|gavelbox+heart+docs|어려운 판결');
 EVS('판사','세간의 이목','court_corridor||press+flash+crowd|세간의 이목');
 EVS('판사','법원장의 선택','grand_hotel_lobby||flag+boss+docs|법원장');
@@ -64,7 +64,7 @@ EVS('경찰관','강력계 첫 단서','night_precinct|dim|board+tape+lamp|강�
 EVS('경찰관','시민 표창','police_hq||clap+trophy+flag|시민 표창||police');
 EVS('경찰관','경찰 체력 검정','sport_run||cone+clock+team|체력 검정||police');
 EVS('경찰관','사이버 범죄 수사','night_precinct|night|server+screen+alarm|사이버 수사||police');
-EVS('경찰관','경찰대 특강','assembly||crowd+board+flag|경찰대 특강||police');
+EVS('경찰관','경찰대 특강','tiered_lecture_hall||crowd+board+flag|경찰대 특강||police');
 EVS('경찰관','인터폴 파견','spy_hq||flag+suitcase+boss|인터폴||police');
 EVS('경찰관','야간 근무 동료들','police||food+team+lantern|야간 동료');
 EVS('경찰관','경찰서장 연말 인사','patrol||boss+clap+flag|연말 인사||police');

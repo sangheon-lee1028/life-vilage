@@ -119,13 +119,13 @@ EVS('영화감독','흥행 감독의 선택','rooftop_summit||money+screen+boss|
 EVS('영화감독','영화제의 밤','cc_fest|night|flash+trophy+lantern|영화제의 밤');
 /* 🎭 배우 */
 EVS('배우','슬럼프','attic_studio|dim|lamp+stack+chatbub|슬럼프');
-EVS('배우','루머','red_carpet|dim|press+phone+alarm|루머');
-EVS('배우','시상식 소감','red_carpet||trophy+spot+flash|시상식 소감');
+EVS('배우','루머','award_afterparty|dim|press+phone+alarm|루머');
+EVS('배우','시상식 소감','award_afterparty||trophy+spot+flash|시상식 소감');
 EVS('배우','대사를 잊어버렸다','backlot_western||camera+clock+chatbub|NG');
 EVS('배우','첫 대본 리딩','work_set||team+docs+desk|대본 리딩');
 EVS('배우','감정신의 하루','greenscreen_stage|dim|spot+camera|감정신');
 EVS('배우','드라마 주연 발탁','tv_dressing||boss+confetti+camera|주연 발탁');
-EVS('배우','연기 대상 후보','red_carpet||trophy+flash+carpet|대상 후보');
+EVS('배우','연기 대상 후보','award_afterparty||trophy+flash+carpet|대상 후보');
 EVS('배우','영화 주연 제안','coworking_loft||docs+boss+star|주연 제안');
 EVS('배우','광고 모델 계약','yacht_deck||camera+docs+money|광고 계약');
 EVS('배우','해외 작품 오디션','interview_room||flag+boss+camera|해외 오디션');

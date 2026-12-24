@@ -18,19 +18,19 @@ EVS('미용사','염색 사고','barber_vintage|dim|alarm+smoke|염색 사고');
 EVS('미용사','헤어쇼 무대','hair_show||spot+flash+carpet|헤어쇼');
 /* 🩺 의사 */
 /* 💉 간호사 */
-EVS('간호사','야간 병동의 부탁','ambulance_bay|night|lamp+bed|야간 병동');
+EVS('간호사','야간 병동의 부탁','nurse_station_night|night|lamp+bed|야간 병동');
 EVS('간호사','투약 실수','hospital_garden|dim|alarm+clock|투약 확인');
 EVS('간호사','환자의 보물 상자','hospital_ward||bed+lamp+heart|보물 상자');
 EVS('간호사','간호사님이 제일 좋아요','hospital_ward||heart+balloon+chat|감사');
 EVS('간호사','해외 간호사 면허','library||books+suitcase+desk|면허 시험');
 EVS('간호사','병동 아이디어 상','conv_night||clap+trophy+star|아이디어 상');
-EVS('간호사','새벽 세 시의 대화','ambulance_bay|night|bed+moon+lamp|새벽 3시');
+EVS('간호사','새벽 세 시의 대화','nurse_station_night|night|bed+moon+lamp|새벽 3시');
 EVS('간호사','방문간호 센터 제안','greenhouse_hall||docs+boss+plant|방문간호');
-EVS('간호사','병동 화재 대피 훈련','ambulance_bay||smoke+alarm+cone|대피 훈련');
+EVS('간호사','병동 화재 대피 훈련','nurse_station_night||smoke+alarm+cone|대피 훈련');
 EVS('간호사','간호 유튜브','work_creator||camera+screen+lamp|간호 강의');
 EVS('간호사','가족이 된 환자','familymeal||food+heart+lantern|가족이 된 환자');
 EVS('간호사','프리셉터와 첫 달','hospital_garden||team+board|프리셉터');
-EVS('간호사','3교대의 밤','ambulance_bay|night|clock+lamp+dust|3교대');
+EVS('간호사','3교대의 밤','nurse_station_night|night|clock+lamp+dust|3교대');
 EVS('간호사','전문 간호사 과정','school_high||books+board+docs|전문 과정');
 EVS('간호사','수간호사의 첫 회의','work_corp||team+board+docs|첫 회의');
 /* 📚 교사 */
