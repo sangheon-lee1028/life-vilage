@@ -6,7 +6,8 @@ window.__TIDY_LIVE=true;   /* 개발·검사 때는 정리 규칙을 직접 돌�
 window.__setup=()=>{if(window.__o)return;window.__o=W3D.sync;W3D.sync=()=>true;Object.defineProperty(window,'__titleOrbit',{get:()=>0,set:()=>{},configurable:true});
   const H=document.getElementById('stage3d');document.body.appendChild(H);H.style.cssText+=';position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:99999';window.dispatchEvent(new Event('resize'))};
 window.__go=async(k,pose)=>{__setup();const t={look:null,pet:null,act:'x',scene:k,pose:pose||'idle',label:'',outfitKey:'',mood:'',male:true,age:30,wealth:'mid',city:1,season:0,buddies:[]};__o(null);__o(t);
-  for(let i=0;i<40;i++){await new Promise(r=>setTimeout(r,120));__o(t);if(W3D.props().scene===k&&!W3D.busy())break}await new Promise(r=>setTimeout(r,250));return W3D.props().scene};
+  for(let i=0;i<40;i++){await new Promise(r=>setTimeout(r,120));__o(t);if(W3D.props().scene===k&&!W3D.busy())break}await new Promise(r=>setTimeout(r,250));
+  /* 사건 변형의 덤 인물은 첫 몇 프레임 뒤에 빈자리로 옮겨진다: 그때까지 기다린다 */const so=W3D.scenes()[k];if(so&&so.vx&&so.vxHas)for(let i=0;i<60&&!(so.vxFr>=31);i++)await new Promise(r=>setTimeout(r,100));return W3D.props().scene};
 window.__audit=async keys=>{
   const SIT={sit:1,study:1,game:1,cheers:1},out={},R=new THREE.Raycaster();R.layers.enableAll();
   const V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -14,13 +15,13 @@ window.__audit=async keys=>{
     const hp=(typeof slPoseOf==='function'&&slPoseOf(k))||'idle';await __go(k,hp);const o=W3D.scenes()[k];o.root.updateMatrixWorld(true);
     /* 사건 변형 장면(ev…)은 소품만 따로 가지고 바탕 장면(base)의 가구·사람은 base 쪽에 있다: 둘을 함께 본다 */
     const roots=[o.root];if(o.vx&&o.base&&o.base.root){o.base.root.updateMatrixWorld(true);roots.push(o.base.root)}
-    const ms=[];roots.forEach(rt=>rt.traverse(m=>{if(m.isMesh&&m.visible&&!(m.parent&&m.parent.userData&&m.parent.userData.carried)&&!(m.material&&m.material.transparent&&m.material.opacity<.6))ms.push(m)}));
+    const ms=[];roots.forEach(rt=>rt.traverse(m=>{if(m.isMesh&&m.visible&&!m.userData.fx&&!(m.parent&&m.parent.userData&&m.parent.userData.carried)&&!(m.material&&m.material.transparent&&m.material.opacity<.6))ms.push(m)}));
     const cast=(x,y,z,d,far)=>{R.set(V(x,y,z),d);R.far=far;const h=R.intersectObjects(ms,false)[0];return h?h.distance:null};
     const bad=[],people=[];
     const me=W3D.props();
     ((o.vx&&o.base&&o.base.npcs?o.base.npcs.map(n=>({n,b:1})):[]).concat((o.npcs||[]).map(n=>({n}))).map(x=>x.n)).forEach((n,i)=>people.push({id:'n'+i,pose:n.pose,x:n.p.g.position.x,y:n.p.g.position.y,z:n.p.g.position.z,yaw:n.p.g.rotation.y,s:n.p.g.scale.x||1,vis:n.p.g.visible}));
     const sp=o.spots&&o.spots.stand;const heroes=[{id:'주인공',pose:hp,x:me.me[0],y:me.me[1],z:me.me[2],yaw:me.yaw,s:1}];
-    const FLT=/^(ocean_|nasa_neutral|film_space|space_|sf_jump|moon_|polar_icebreaker)/.test(k);/* 물속·우주·달·흔들리는 배: 일부러 떠 있거나 물에 잠기는 장면 */
+    const FLR=/^(ocean_|nasa_neutral|film_space|space_|sf_jump|moon_|polar_icebreaker)/,FLT=FLR.test(k)||!!(o.vx&&o.base&&FLR.test(o.base.key||''));/* 물속·우주·달·흔들리는 배: 일부러 떠 있거나 물에 잠기는 장면 */
     for(const p of heroes.concat(people)){
       if(p.pose==='sleep'||p.pose==='nap')continue;/* 자는 사람은 책상에 엎드려 겹치는 게 정상 */const at=`${p.id} ${p.pose} (${(p.x-(o.cx||0)).toFixed(1)},${p.y.toFixed(2)},${p.z.toFixed(1)})`;
       const f=V(Math.sin(p.yaw),0,Math.cos(p.yaw));
@@ -32,7 +33,7 @@ window.__audit=async keys=>{
       else{let hitH=[];for(const h of[.45,.85,1.25]){let n=0;const cy=p.y+h*p.s;if(cy<.12)continue;for(let i=0;i<8;i++){const a=i*Math.PI/4;if(cast(p.x,cy,p.z,V(Math.cos(a),0,Math.sin(a)),.2*p.s)!=null)n++}if(n>=2)hitH.push(h+':'+n)}
         const dn=FLT?null:cast(p.x,p.y+1.3*p.s,p.z,V(0,-1,0),1.0*p.s);if(dn!=null&&p.y+1.3*p.s-dn>Math.max(.25,p.y+.25))hitH.push('속:'+(p.y+1.3*p.s-dn).toFixed(2));
         if(hitH.length)bad.push(at+' 가구에 끼임 '+hitH.join(' '));
-        if(p.y>.15&&!/^(ocean_|nasa_neutral|film_space|space_|sf_jump|moon_|polar_icebreaker)/.test(k)&&cast(p.x,p.y+.25,p.z,V(0,-1,0),.5)==null)bad.push(at+' 공중에 떠 있음')}
+        if(p.y>.15&&!FLT&&cast(p.x,p.y+.25,p.z,V(0,-1,0),.5)==null)bad.push(at+' 공중에 떠 있음')}
     }
     const all=heroes.concat(people);for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const a=all[i],b=all[j];if(a.vis===false||b.vis===false)continue;/* 성별에 따라 하나만 보이는 짝은 겹쳐 둬도 된다 */const d=Math.hypot(a.x-b.x,a.z-b.z);if(d<.5&&Math.abs(a.y-b.y)<.9)bad.push(`${a.id}·${b.id} 서로 겹침 ${d.toFixed(2)}`)}
     if(bad.length)out[k]=bad;
