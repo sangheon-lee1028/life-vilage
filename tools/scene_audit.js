@@ -17,11 +17,14 @@ window.__audit=async keys=>{
     const roots=[o.root];if(o.vx&&o.base&&o.base.root){o.base.root.updateMatrixWorld(true);roots.push(o.base.root)}
     const ms=[];roots.forEach(rt=>rt.traverse(m=>{if(m.isMesh&&m.visible&&!m.userData.fx&&!(m.parent&&m.parent.userData&&m.parent.userData.carried)&&!(m.material&&m.material.transparent&&m.material.opacity<.6))ms.push(m)}));
     const cast=(x,y,z,d,far)=>{R.set(V(x,y,z),d);R.far=far;const h=R.intersectObjects(ms,false)[0];return h?h.distance:null};
+    /* 떠 있는지 볼 때만: 유리 통로·유리 바닥처럼 반투명한 발판도 딛는 면으로 친다(날리는 효과 fx 는 뺀다) */
+    const msG=[];roots.forEach(rt=>rt.traverse(m=>{if(m.isMesh&&m.visible&&!m.userData.fx&&!(m.parent&&m.parent.userData&&m.parent.userData.carried))msG.push(m)}));
+    const castG=(x,y,z,d,far)=>{R.set(V(x,y,z),d);R.far=far;const h=R.intersectObjects(msG,false)[0];return h?h.distance:null};
     const bad=[],people=[];
     const me=W3D.props();
     ((o.vx&&o.base&&o.base.npcs?o.base.npcs.map(n=>({n,b:1})):[]).concat((o.npcs||[]).map(n=>({n}))).map(x=>x.n)).forEach((n,i)=>people.push({id:'n'+i,pose:n.pose,x:n.p.g.position.x,y:n.p.g.position.y,z:n.p.g.position.z,yaw:n.p.g.rotation.y,s:n.p.g.scale.x||1,vis:n.p.g.visible}));
     const sp=o.spots&&o.spots.stand;const heroes=[{id:'주인공',pose:hp,x:me.me[0],y:me.me[1],z:me.me[2],yaw:me.yaw,s:1}];
-    const FLR=/^(ocean_|nasa_neutral|film_space|space_|sf_jump|moon_|polar_icebreaker)/,FLT=FLR.test(k)||!!(o.vx&&o.base&&FLR.test(o.base.key||''));/* 물속·우주·달·흔들리는 배: 일부러 떠 있거나 물에 잠기는 장면 */
+    const FLR=/^(ocean_|nasa_neutral|film_space|space_|sf_jump|moon_|polar_icebreaker|arch_shipwreck|spec_tanker|acro_gears|fire_inferno|sf_northraid)/,FLT=FLR.test(k)||!!(o.vx&&o.base&&FLR.test(o.base.key||''));/* 물속·우주·달·흔들리는 배·줄에 매달리거나 사다리 위에 있는 장면: 일부러 떠 있거나 물에 잠기는 장면 */
     for(const p of heroes.concat(people)){
       if(p.pose==='sleep'||p.pose==='nap')continue;/* 자는 사람은 책상에 엎드려 겹치는 게 정상 */const at=`${p.id} ${p.pose} (${(p.x-(o.cx||0)).toFixed(1)},${p.y.toFixed(2)},${p.z.toFixed(1)})`;
       const f=V(Math.sin(p.yaw),0,Math.cos(p.yaw));
@@ -33,9 +36,28 @@ window.__audit=async keys=>{
       else{let hitH=[];for(const h of[.45,.85,1.25]){let n=0;const cy=p.y+h*p.s;if(cy<.12)continue;for(let i=0;i<8;i++){const a=i*Math.PI/4;if(cast(p.x,cy,p.z,V(Math.cos(a),0,Math.sin(a)),.2*p.s)!=null)n++}if(n>=2)hitH.push(h+':'+n)}
         const dn=FLT?null:cast(p.x,p.y+1.3*p.s,p.z,V(0,-1,0),1.0*p.s);if(dn!=null&&p.y+1.3*p.s-dn>Math.max(.25,p.y+.25))hitH.push('속:'+(p.y+1.3*p.s-dn).toFixed(2));
         if(hitH.length)bad.push(at+' 가구에 끼임 '+hitH.join(' '));
-        if(p.y>.15&&!FLT&&cast(p.x,p.y+.25,p.z,V(0,-1,0),.5)==null)bad.push(at+' 공중에 떠 있음')}
+        if(p.y>.15&&!FLT&&castG(p.x,p.y+.25,p.z,V(0,-1,0),.5)==null){
+          /* 계단·단 윗면이 발보다 살짝 높으면(발이 조금 묻힘) 위에서 쏜 광선이 면 안에서 시작해 놓친다: 더 위에서 쏴 발 근처에 면이 있으면 떠 있는 게 아니다 */
+          const d2=castG(p.x,p.y+1,p.z,V(0,-1,0),1.6),sy=d2==null?null:p.y+1-d2;
+          if(sy==null||sy<p.y-.5||sy>p.y+.35)bad.push(at+' 공중에 떠 있음')}}
     }
     const all=heroes.concat(people);for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const a=all[i],b=all[j];if(a.vis===false||b.vis===false)continue;/* 성별에 따라 하나만 보이는 짝은 겹쳐 둬도 된다 */const d=Math.hypot(a.x-b.x,a.z-b.z);if(d<.5&&Math.abs(a.y-b.y)<.9)bad.push(`${a.id}·${b.id} 서로 겹침 ${d.toFixed(2)}`)}
     if(bad.length)out[k]=bad;
   }
   return out};
+
+/* 전체 검사: 장면 이름 전체(+사건 변형)를 차례로 돌린다. 한 번 걸린 장면은 두 번 더 돌려, 3번 중 2번 이상 걸린 것만 '진짜'로 적는다(움직이는 인물 때문에 가끔만 걸리는 것은 따로 '가끔'으로 적는다).
+ *   await __auditAll({from:0,to:200,variants:false})      // 장면 이름 0~199번째(기본은 전부). variants:true 면 이 인생의 사건 변형도 같이
+ *   __AA.done / __AA.real / __AA.flaky / __AA.err            // 진행과 결과(진행 중에도 읽을 수 있다). 창이 가려지면 몇 배 느려지니 계속 보이게 둔다 */
+window.__auditAll=async(o)=>{o=o||{};const tsv=await (await fetch('tools/hero/scenes.tsv')).text();
+  let names=[...new Set(tsv.split(/\r?\n/).map(l=>l.split('\t')[0].trim()).filter(n=>/^[a-z0-9_]+$/.test(n)&&!/^act_/.test(n)))];
+  names=names.slice(o.from||0,o.to==null?names.length:o.to);
+  if(o.variants){try{names=names.concat((0,eval)('EVV').map(e=>e.key))}catch(e){}}
+  const A=window.__AA={total:names.length,done:0,real:{},flaky:{},err:{},finished:false};
+  for(const k of names){
+    try{let r=await __audit([k]);
+      if(r&&r[k]){let n=1,last=r[k];for(let i=0;i<2;i++){const r2=await __audit([k]);if(r2&&r2[k]){n++;last=r2[k]}}
+        if(n>=2)A.real[k]=last;else A.flaky[k]=last}}
+    catch(e){A.err[k]=String(e).slice(0,60)}
+    A.done++}
+  A.finished=true;return A};

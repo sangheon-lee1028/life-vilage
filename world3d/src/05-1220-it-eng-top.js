@@ -21,7 +21,7 @@
 
   /* ============ 💻 개발자 3단계 (시니어·팀 리드): 새벽 장애 대응 워룸 ============ */
   (function(){
-    const k=init(GK('dev_war_room',26,16,6,0x1a1a2a,0x1a2036,0x0e1220,'carpet',{pos:[15,8.5,13],look:[0,1.4,-3]},{hemi:.55,sun:.25},0x0a0e18));const{B,M,zb}=k;
+    const k=init(GK('dev_war_room',26,16,6,0x1a1a2a,0x1a2036,0x0e1220,'carpet',{pos:[15,8.5,13],look:[0,1.4,-3]},{hemi:.55,sun:.25},0x0a0e18,{x:1.2,y:0,z:3.0,yaw:Math.PI}));const{B,M,zb}=k;
     B(20,4.4,.2,0x0a0a12,0,3.3,zb+.2,{ns:true});
     const red=G(19.2,3.8,.04,0x5a1414,0,3.3,zb+.34,k.root),grn=G(19.2,3.8,.04,0x14502a,0,3.3,zb+.34,k.root);
     const sr=k.sign('서비스 장애 발생 · 오류율 98%',0,3.6,zb+.38,15,1.2,'#ffd0c8','rgba(0,0,0,0)',46),sg=k.sign('복구 완료 · 정상 운영 중',0,3.6,zb+.38,15,1.2,'#d0ffd8','rgba(0,0,0,0)',46);

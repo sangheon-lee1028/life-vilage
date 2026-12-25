@@ -74,7 +74,7 @@
     const sparks=[];for(let i=0;i<30;i++)sparks.push({m:G(k,.2,.2,.2,[0xb86aff,0x4ad8ff,0xffd23f][i%3],0,0,0),ph:i/30});
     /* 수만 관중 (응원봉 파도) */
     const fans=[];for(let r=0;r<10;r++)for(let c=0;c<34;c++){const a=-1.1+c/33*2.2,R=16+r*1.8;fans.push({x:Math.sin(a)*R,y:r*.8,z:-4+Math.cos(a)*R*.8,yaw:a+PI,top:c<17?0xc8283a:0x2a4ad8,bottom:0x14141a,ph:c*.25})}
-    for(let r=0;r<10;r++){const ring=new THREE.Mesh(new THREE.CylinderGeometry(16+r*1.8,16+r*1.8,.8,48,1,true,-1.15,2.3),new THREE.MeshLambertMaterial({color:0x1a1a22,side:THREE.DoubleSide}));ring.scale.z=.8;ring.position.set(0,r*.8-.4,-4);k.root.add(ring)}
+    for(let r=0;r<10;r++){const ring=new THREE.Mesh(new THREE.CylinderGeometry(16+r*1.8,16+r*1.8,.8,48,1,true,-1.15,2.3),new THREE.MeshLambertMaterial({color:0x1a1a22,side:THREE.DoubleSide}));ring.scale.z=.8;ring.position.set(0,r*.8-.4,-4);k.root.add(ring);const tread=new THREE.Mesh(new THREE.RingGeometry(14.2+r*1.8,16.2+r*1.8,48,1,Math.PI/2-1.15,2.3),new THREE.MeshLambertMaterial({color:0x22222c,side:THREE.DoubleSide}));tread.rotation.x=Math.PI/2;tread.scale.y=.8;tread.position.set(0,r*.8,-4);k.root.add(tread)}
     PEOPLE(k,fans,{anim:'wave'});const sticks=fans.filter((p,i)=>i%2===0).map(p=>G(k,.08,.45,.08,p.top===0xc8283a?0xff4a6a:0x4ad8ff,p.x+.3,p.y+2.1,p.z));
     const beams=[];for(let i=0;i<10;i++)beams.push(GBEAM(k,-27+i*6,26,-8,[0xff4a6a,0x4ad8ff,0xb86aff][i%3],24,2));
     GCONF(k,{n:200,x:0,w:40,z:-4,d:24,h:26,pal:[0xff4a6a,0x4ad8ff,0xffd23f,0xffffff]});

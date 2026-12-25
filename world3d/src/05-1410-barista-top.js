@@ -46,7 +46,7 @@
 
   /* ===== 🥈 3단계 전용: 바리스타 대회 입상 — 시상대 위 메달, 심사위원 박수 ===== */
   (function(){
-    const k=init(GK('barista_medal',24,16,7,0x3a3a44,0xf0ece4,0x8a5a2a,'concrete',{pos:[12,6.5,11],look:[0,1.8,-2.6]},{hemi:.95,sun:.45},0xf0ece4));const{B,M,zb}=k;
+    const k=init(GK('barista_medal',24,16,7,0x3a3a44,0xf0ece4,0x8a5a2a,'concrete',{pos:[12,6.5,11],look:[0,1.8,-2.6]},{hemi:.95,sun:.45},0xf0ece4,{x:0.5,y:0,z:3.2,yaw:Math.PI}));const{B,M,zb}=k;
     k.sign('○○ 바리스타 챔피언십 · 시상식',0,5.4,zb+.2,10,.8,'#fff','#5a3a22',34);
     B(2,1.2,1.6,0xd8b84a,0,.6,-4);B(2,.8,1.6,0xcfd4dc,-2.2,.4,-4);B(2,.5,1.6,0xb87333,2.2,.25,-4);k.sign('1',0,.7,-3.18,.6,.6,'#5a3a08','#d8b84a',40);k.sign('2',-2.2,.45,-3.18,.6,.6,'#3a3a3a','#cfd4dc',40);k.sign('3',2.2,.3,-3.18,.6,.6,'#3a1a08','#b87333',40);
     lift(k.npc(-2.2,-4,0,'wave',true,26,BAR(0x5a3a22)),.8);lift(k.npc(0,-4,0,'cheers',false,29,BAR(0x3a5a3a)),1.2);lift(k.npc(2.2,-4,0,'idle',true,31,BAR(0x3a3a5a)),.5);
