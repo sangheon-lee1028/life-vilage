@@ -19065,7 +19065,17 @@ window.VILKIT=(function(){
   /* 무릎 꿇은 연예인 + 비추는 조명 + 바닥에 떨어진 선글라스 */
   const kneelStar=(k,i,x,z,yaw,y)=>{const y0=y||0;star(k,i,x,z,yaw,'kneel',y);const fx=Math.sin(yaw),fz=Math.cos(yaw);for(const s of[-1,1])k.B(.13,.03,.08,0x14141a,x+fx*.55+s*.09,y0+.02,z+fz*.55,{ns:true});k.B(.06,.02,.02,0x14141a,x+fx*.55,y0+.03,z+fz*.55,{ns:true})};
   const flashcam=(k,x,y,z)=>{const g=glow(.16,.16,.16,0xffffff,x,y,z,k.root);k.ticks.push(T=>g.visible=((T*.9+x*.7)%1)<.08)};
-  return {seat,desk,cctv,ringlight,tripod,blinds,nightwin,bed,counter,cup,snack,bag,carton,sedan,STARS,star,kneelStar,flashcam,CAS,DARKC,SURG,RAG,RICH,IN,OUT,NIGHT,grp,CYL,BAN,beam,DARK,cry,beg,splat,cooler,bulb,cage,money,lam,put,wheel,lightbox,plate,van,reefer,moto,streetlamp,pole,vending,bins,acunit,pipe,cone,pallet,drum,clock,calendar,files,cooler2,rack,fan,exting,board,sofa,lowtable,exambed,medcab,xray,sink,scale,wheelchair,curtain};
+  /* ===== 새 바탕 장면 파일(05-24xx-novel-rooms*)이 함께 쓰는 짧은 도우미 =====
+   * 예전엔 파일마다 복사해 두었다. 장면 쪽에서는 const {IN,OUT,rnd,out,mesh,cyl,label,run,fin,wrap}=window.VILKIT; 로 가져온다. */
+  const nvRnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
+  const nvRun=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
+  const nvOut=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
+  const nvMesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
+  const nvCyl=(g,rt,rb,h,c,x,y,z)=>nvMesh(g,new THREE.CylinderGeometry(rt,rb,h,14),c,x,y,z);
+  const nvLabel=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
+  const nvFin=k=>{k.o.snapSit=1;k.o.tick=T=>{for(const g of k.ticks)g(T)}};
+  const nvWrap=prefix=>(name,fn)=>{try{fn()}catch(e){console.warn(prefix+' '+name,e)}};
+  return {rnd:nvRnd,run:nvRun,out:nvOut,mesh:nvMesh,cyl:nvCyl,label:nvLabel,fin:nvFin,wrap:nvWrap,seat,desk,cctv,ringlight,tripod,blinds,nightwin,bed,counter,cup,snack,bag,carton,sedan,STARS,star,kneelStar,flashcam,CAS,DARKC,SURG,RAG,RICH,IN,OUT,NIGHT,grp,CYL,BAN,beam,DARK,cry,beg,splat,cooler,bulb,cage,money,lam,put,wheel,lightbox,plate,van,reefer,moto,streetlamp,pole,vending,bins,acunit,pipe,cone,pallet,drum,clock,calendar,files,cooler2,rack,fan,exting,board,sofa,lowtable,exambed,medcab,xray,sink,scale,wheelchair,curtain};
 })();
 
 W3POS=243;
@@ -23078,7 +23088,7 @@ churchRoom('church',false);churchRoom('cathedral',true);
   // 주크박스 + 네온
   B(1.2,2.2,.8,0x2a2a8a,6.2,1.1,-4);glow(.9,1.4,.06,0xff8fd8,6.2,1.5,-3.58,root);meshIn(root,cylOf(.6,.6,.12,16),0xffd23f,6.2,2.3,-3.7).rotation.x=Math.PI/2;
   sign('DINER',3.2,.9,'#15151c','#4fd8ff',root,-3.5,3.8,-4.8,0,{border:'#ff4fd8'});
-  addNpc(sc,-2.7,.4,Math.PI,{pose:'sit',y:.2,age:23});addNpc(sc,.7,.4,Math.PI,{pose:'sit',y:.2,age:26,male:false});addNpc(sc,-5.75,-.6,0,{pose:'sit',age:22,male:false});addNpc(sc,-1,-3.4,0,{pose:'idle',age:25,male:false,outfit:STAFF2(0xcc2f3f)});
+  addNpc(sc,-2.7,.4,Math.PI,{pose:'sit',y:.2,age:23});addNpc(sc,1.2,.4,Math.PI,{pose:'sit',y:.2,age:26,male:false});addNpc(sc,-5.75,-.6,0,{pose:'sit',age:22,male:false});addNpc(sc,-1,-3.4,0,{pose:'idle',age:25,male:false,outfit:STAFF2(0xcc2f3f)});
 })();
 /* ---- 감성 카페: 식물 · 쇼케이스 · 소파 · 책장 · 큰 창 ---- */
 
@@ -31052,7 +31062,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   })();
   (function(){   // 검사실
     const k=GK('prosecutor_room',14,9,4,0x6a5a46,0xf0ece2,0x5a4a38,'wood');const {B,M,zb}=k;
-    k.desk(0,-1.6,3.2,1.4,0x5a3a22,true);k.papers(-1,.86,-1.6,5);k.papers(1,.86,-1.7,4,0xe8e0c8);k.chair(0,-2.9,0x2a2a3a);B(.14,1.1,.14,0x5a3a22,-1.4,1.3,-.9,{ns:true});
+    k.desk(0,-1.6,3.2,1.4,0x5a3a22,true);k.papers(-1,.86,-1.6,5);k.papers(1,.86,-1.7,4,0xe8e0c8);(()=>{const bch=(B,x,z,c)=>{B(1,.12,1,c,x,.46,z);B(1,.5,.1,c,x,.82,z-.46);for(const dx of[-.4,.4])for(const dz of[-.4,.4])B(.1,.42,.1,0x333333,x+dx,.21,z+dz,{ns:true})};bch(B,0,-2.9,0x2a2a3a)})();B(.14,1.1,.14,0x5a3a22,-1.4,1.3,-.9,{ns:true});
     B(1.2,.7,.06,0x1a1a22,1.2,1.6,-1.4,{ns:true});
     k.chair(0,-.2,0x6a6a72);k.chair(-1.4,-.2,0x6a6a72);
     B(2.4,2.4,.5,0x7a7a82,-5.2,1.2,zb+.2);for(let r=0;r<4;r++)B(2.2,.04,.04,0x4a4a52,-5.2,.3+r*.6,zb+.48,{ns:true});
@@ -31435,8 +31445,8 @@ aug('boardcafe',(root,B,o,tick)=>{
     crowdTier(k,{axis:'z',fixed:-8.6,from:-19,to:19,rows:8,y0:.4,rise:.68,step:.68});crowdTier(k,{axis:'x',fixed:-13.2,from:-8,to:9,rows:8,y0:.4,rise:.68,step:.68});
     for(const [x,z] of[[-19,-12],[19,-12]])tower(k,x,z,12,0xfff4d8);
     for(let i=0;i<6;i++){const x=-7+i*2.8;B(.1,4,.1,0xcfcfd8,x,2.2,-7.6,{ns:true});canvasPlane(1.2,.8,120,80,(c,cw,ch)=>{c.fillStyle=['#fff','#2a4a9a','#c83a3a','#3a8a4a','#f4d83a','#2a2a2a'][i];c.fillRect(0,0,cw,ch);c.fillStyle=['#c83a3a','#f4e8a8','#fff','#fff','#2a4a9a','#d8b84a'][i];c.beginPath();c.arc(cw/2,ch/2,22,0,PI*2);c.fill()},root,x+.65,3.8,-7.5)}
-    const W=KIT(0xc83a3a);for(let i=0;i<9;i++)addNpc(k.o,-5.2+i*1.3,-2+(i%2)*1.2,PI*(.9+(i%3)*.07),{job:'축구선수',tint:true,pose:i%3===0?'cheers':'wave',age:24+i,male:true,outfit:i%2?KIT(0xc83a3a):KIT(0xc83a3a,0xc83a3a)});
-    addNpc(k.o,0,.8,PI,{job:'축구선수',tint:true,pose:'cheers',age:30,male:true,outfit:KIT(0xc83a3a)});
+    const W=KIT(0xc83a3a);for(let i=0;i<9;i++)addNpc(k.o,-5.2+i*1.3,-2+(i%2)*1.2,PI*(.9+(i%3)*.07),{job:'축구선수',tint:true,pose:'wave',age:24+i,male:true,outfit:i%2?KIT(0xc83a3a):KIT(0xc83a3a,0xc83a3a)});
+    addNpc(k.o,0,.8,PI,{job:'축구선수',tint:true,pose:'wave',age:30,male:true,outfit:KIT(0xc83a3a)});
     confetti(k,{x:0,z:0,w:26,d:16,h:14,n:420});fireworks(k,{n:6,x:0,z:-13,y:12,w:30,h:4,r:4});
     k.ticks.push((T)=>{sp.scale.setScalar(1+Math.sin(T*6)*.3)});fin(k);
   })();
@@ -31579,8 +31589,8 @@ aug('boardcafe',(root,B,o,tick)=>{
   })();
   (function(){   // 심사위원 면접
     const k=GK('pageant_interview',16,10,4.4,0x6a5a46,0xf0e8dc,0x5a4a38,'wood');const {B,M,zb}=k;
-    B(10,.9,1.4,0x5a3a22,0,.45,-2.6);B(10.2,.1,1.6,0x7a5a3a,0,.95,-2.6,{ns:true});B(10,1.6,.1,0x3a2a1a,0,.8,-3.4,{ns:true});
-    for(let i=0;i<5;i++){const x=-4+i*2;k.chair(x,-3.4,0x2a2a3a);k.npc(x,-3.4,0,'sit',i%2===0,48+i*3,GKSUIT([0x2a2a3a,0x3a2a4a,0x2a3a4a,0x4a2a2a,0x2a2a2a][i]));B(.5,.3,.04,0xf4f4f6,x,1.2,-2.1,{ns:true});k.sign('심사위원 '+(i+1),x,1.2,-2.07,.5,.3,'#222','#fff',11);B(.3,.2,.04,0xffd23f,x+.3,1.05,-2.6,{ns:true})}
+    B(10,.9,1.4,0x5a3a22,0,.45,-2.6);B(10.2,.1,1.6,0x7a5a3a,0,.95,-2.6,{ns:true});B(10,1.6,.1,0x3a2a1a,0,.8,-4.85,{ns:true});
+    for(let i=0;i<5;i++){const x=-4+i*2;(()=>{const bch=(B,x,z,c)=>{B(1,.12,1,c,x,.46,z);B(1,.5,.1,c,x,.82,z-.46);for(const dx of[-.4,.4])for(const dz of[-.4,.4])B(.1,.42,.1,0x333333,x+dx,.21,z+dz,{ns:true})};bch(B,x,-4.1,0x2a2a3a)})();k.npc(x,-4.1,0,'sit',i%2===0,48+i*3,GKSUIT([0x2a2a3a,0x3a2a4a,0x2a3a4a,0x4a2a2a,0x2a2a2a][i]));B(.5,.3,.04,0xf4f4f6,x,1.2,-2.1,{ns:true});k.sign('심사위원 '+(i+1),x,1.2,-2.07,.5,.3,'#222','#fff',11);B(.3,.2,.04,0xffd23f,x+.3,1.05,-2.6,{ns:true})}
     B(1,1.4,.7,0x6a4a2a,0,.7,1.2);B(1.2,.1,.8,0xd8b84a,0,1.45,1.2,{ns:true});M(new THREE.CylinderGeometry(.04,.04,.4,8),0x2a2a2a,0,1.7,1.2);
     k.npc(0,2.2,PI,'idle',false,24,SASH(0xe8608a));
     B(.6,1,.6,0xf4f4f6,-5.6,.5,.6);for(let i=0;i<8;i++)M(new THREE.SphereGeometry(.2,8,6),[0xe86a8a,0xf4f4f6,0xf4d83a][i%3],-5.6+(i%3-1)*.2,1.2+Math.floor(i/3)*.2,.6);
@@ -31853,7 +31863,7 @@ aug('boardcafe',(root,B,o,tick)=>{
     const wheel=M(new THREE.CylinderGeometry(.5,.5,.1,16),0x2a2a32,0,.5,0);wheel.rotation.z=PI/2;const ride=new THREE.Group();k.root.add(ride);const Rb=Bx(ride);Rb(.05,.9,.05,0x6a6a72,0,.4,0,{ns:true});Rb(.5,.9,.3,0xe83a3a,0,1.4,0,{ns:true});Rb(.34,.34,.34,0xeab88f,0,2.1,0,{ns:true});Rb(.14,.7,.14,0xe83a3a,-.4,1.8,0,{ns:true});Rb(.14,.7,.14,0xe83a3a,.4,1.8,0,{ns:true});M(new THREE.CylinderGeometry(.46,.46,.1,16),0x2a2a32,0,.46,0).rotation.z=PI/2;
     const clubs=[];for(let i=0;i<5;i++)clubs.push(glow(.1,.5,.1,[0xe83a3a,0xffd23f,0x4ac8ff,0x6aff8a,0xff8aff][i],0,0,0,k.root));
     B(.2,4,.2,0x3a3a46,-8,2,-4.6);B(.2,4,.2,0x3a3a46,8,2,-4.6);const bulbs=[];for(let i=0;i<16;i++)bulbs.push(glow(.2,.2,.2,0xffe08a,-8+i,3.6-Math.sin(i/15*PI)*.4,-4.6,k.root));
-    for(let i=0;i<14;i++){const a=PI*(.0+2*i/14);const x=Math.cos(a)*4.6,z=Math.sin(a)*3.4;if(z<-2.6)continue;k.npc(x,z,a+PI,i%3===0?'clap':'cheers',i%2===0,12+i*3,GKOUT([0xe88a8a,0x8ac8e8,0xe8d88a,0xa8d8a8,0xc8a8e8][i%5],0x3a3a4a))}
+    for(let i=0;i<14;i++){const a=PI*(.0+2*i/14);const x=Math.cos(a)*4.6,z=Math.sin(a)*3.4;if(z<-2.6)continue;k.npc(x,z,a+PI,i%3===0?'clap':'wave',i%2===0,12+i*3,GKOUT([0xe88a8a,0x8ac8e8,0xe8d88a,0xa8d8a8,0xc8a8e8][i%5],0x3a3a4a))}
     for(const x of[-7,7])B(1.6,.5,.7,0x6a4a2a,x,.25,2);
     k.npc(2.4,.4,PI*.8,'act',true,26,ACRO(0x3a6ae8));
     k.o.tick=(T)=>{const a=T*.9;ride.position.set(Math.cos(a)*1.8,0,Math.sin(a)*1.4);ride.rotation.y=-a+PI/2;wheel.position.set(Math.cos(a)*1.8,.5,Math.sin(a)*1.4);clubs.forEach((c,i)=>{const b=T*4+i*1.26;c.position.set(Math.cos(b)*.9+2.4,1.8+Math.sin(b*1)*.9,.4+Math.sin(b)*.2);c.rotation.z=b});bulbs.forEach((b,i)=>{try{b.material.color.setHex(Math.sin(T*2+i)>0?0xffe08a:0xffc060)}catch(e){}})};
@@ -32625,7 +32635,7 @@ aug('boardcafe',(root,B,o,tick)=>{
     const tiers=[[4,1.05],[3,1.7],[2,2.35]];const gl=[];tiers.forEach(([n,y])=>{for(let i=0;i<n;i++)for(let j=0;j<n;j++){const m=cyl(k,.18,.1,.34,0xe8f4f8,tx+(i-(n-1)/2)*.5,y,tz+(j-(n-1)/2)*.5,0,.7);gl.push(m)}});cyl(k,.14,.08,.3,0xe8f4f8,tx,2.75,tz,0,.7);
     const pour=G(.05,1.4,.05,0xffe8a0,tx,3.5,tz,k.root);
     k.npc(tx-1.4,tz+1.4,face(tx-1.4,tz+1.4,tx,tz),'wave',false,44,GKOUT(0xe8f0e8,0x1a2a1a,{jacket:0x1a3a2a,tie:0xd8b84a}));k.npc(tx+1.6,tz+1.3,face(tx+1.6,tz+1.3,tx,tz),'cheers',true,52,SUIT(0x14142a,0xc83a3a));
-    const sp=[[-9,0],[-7,2],[-5.5,-1],[5.5,0],[7,2.4],[9,-.6],[-8,-3.5],[8,-3.4],[-3.2,2.6],[3.4,2.8],[0,4]];sp.forEach((p,i)=>{k.npc(p[0],p[1],face(p[0],p[1],tx,tz),i%3===0?'cheers':'idle',i%2===0,32+i*2,i%2?DRESS(PAL[i%8]):SUIT(0x2a2a3a,PAL[i%8]))});
+    const sp=[[-9,0],[-7,2],[-5.5,-1],[5.5,0],[7,2.4],[9,-.6],[-8,-3.5],[8,-3.4],[-3.2,2.6],[3.4,2.8],[0,4]];sp.forEach((p,i)=>{k.npc(p[0],p[1],face(p[0],p[1],tx,tz),i%3===0?'clap':'idle',i%2===0,32+i*2,i%2?DRESS(PAL[i%8]):SUIT(0x2a2a3a,PAL[i%8]))});
     for(const p of[[-10,-1],[-6.2,1.4],[6.4,1.6],[9.6,0]]){B(1,.9,.7,0xf4f0e8,p[0],.45,p[1]+1)}
     k.walk([[-11,4.5],[11,4.5],[11,5.3],[-11,5.3]],.6,0,true,26,GKOUT(0xf4f4f6,0x14141a,{jacket:0x14141a,tie:0x14141a}));k.walk([[11,3.4],[-11,3.4],[-11,2.9],[11,2.9]],.55,0,false,24,GKOUT(0xf4f4f6,0x14141a,{jacket:0x14141a}));
     for(const x of[-5,5]){G(2.4,.4,2.4,0xffe8c0,x,8.4,-1,k.root);k.lamp(x,8,-1,0xffe0b0,.7,14)}
@@ -34158,7 +34168,7 @@ aug('boardcafe',(root,B,o,tick)=>{
     k.sign('축 편집국장 취임',-8,5.4,zb+.2,6,.8,'#fff','#c83a3a',34);k.sign('★ 올해의 기자상 · 특종상',8,5.4,zb+.2,7,.8,'#14141a','#ffe27a',30);
     for(let r=0;r<2;r++)for(let i=0;i<5;i++){const x=-10+i*5,z=-1+r*4;B(3,.08,1.4,0xf4f4f6,x,.8,z);B(.7,.45,.06,0x14141a,x-.6,1.1,z-.4,{ns:true});G(.6,.36,.02,0x6ab0ff,x-.6,1.1,z-.36,k.root);for(let j=0;j<4;j++)B(.6,.04+j*.02,.45,0xf4f0e4,x+.6,.84+j*.05,z,{ns:true})}
     k.npc(0,-4.6,0,'wave',true,52,SUIT(0x14142a,0xc83a3a));B(1.4,.12,.8,0xf4f0e4,1.4,1.4,-4.6,{ns:true});
-    const crew=[[-3,-2.4],[-1.4,-2],[1.4,-2],[3,-2.4],[-4.6,-.6],[4.6,-.6],[-2,1.2],[2,1.2],[0,2.4],[-6,2],[6,2]];crew.forEach(([x,z],i)=>k.npc(x,z,face(x,z,0,-4.6),i%2?'cheers':'wave',i%2===0,26+i*3,i%3===0?DRESS(PAL[i%8]):SUIT(0x3a3a4a,PAL[i%8])));
+    const crew=[[-3,-2.4],[-1.4,-2],[1.4,-2],[3,-2.4],[-4.6,-.6],[4.6,-.6],[-2,1.2],[2,1.2],[0,2.4],[-6,2],[6,2]];crew.forEach(([x,z],i)=>k.npc(x,z,face(x,z,0,-4.6),i%2?'clap':'wave',i%2===0,26+i*3,i%3===0?DRESS(PAL[i%8]):SUIT(0x3a3a4a,PAL[i%8])));
     const flying=[];for(let i=0;i<22;i++){const g=grp(k,0,0,0);Bx(g)(.6,.02,.44,0xf4f0e4,0,0,0,{ns:true});Bx(g)(.4,.022,.06,0x14141a,0,0,-.12,{ns:true});flying.push(g)}
     for(const x of[-14,14])for(let i=0;i<5;i++)M(new THREE.SphereGeometry(.42,10,8),PAL[(i+1)%8],x+(i%2?.35:-.35),1.2+i*.45,-4);
     k.lamp(0,6,0,0xfff8f0,1,26);
@@ -34621,7 +34631,7 @@ aug('boardcafe',(root,B,o,tick)=>{
       prop:(k,T)=>{k.B(.7,.12,.5,0xf4f4f6,-.9,.95,-1.7);const med=[];for(let i=0;i<3;i++){const m=k.M(new THREE.CylinderGeometry(.22,.22,.04,18),0xffd23f,.4+i*.6,1.05,-1.7,0x6a5000);m.rotation.x=PI/2;med.push(m)}T.push((t)=>med.forEach((m,i)=>{m.rotation.z=t*2+i;m.position.y=1.05+Math.abs(Math.sin(t*3+i))*.05}));k.B(.2,.5,.2,0x3a9ae8,1.9,1.1,-1.7)}}
   };
   function show(th){
-    const k=GK(th.key,34,22,10,0x15151e,0x14102a,0x2a2a3a,'carpet',{pos:[5.5,3.6,9.6],look:[.4,1.7,-4.6]},{hemi:.8,sun:.3},0x0a0818,{x:4.2,y:0,z:-3.6,yaw:0});const{B,M,zb}=k;const T=[];k.ticks=[];
+    const k=GK(th.key,34,22,10,0x15151e,0x14102a,0x2a2a3a,'carpet',{pos:[5.5,3.6,9.6],look:[.4,1.7,-4.6]},{hemi:.8,sun:.3},0x0a0818,{x:4.2,y:0,z:-4.2,yaw:0,h:.75});const{B,M,zb}=k;const T=[];k.ticks=[];
     B(30,9,.3,0x0a0a14,0,4.6,zb+.15,{ns:true});canvasPlane(28.4,7.8,1420,390,th.back,k.root,0,4.6,zb+.32);
     for(let i=0;i<5;i++)G(1.2,.12,.12,[0xff3a9a,0x3ad8ff,0xffd23f,0x6aff8a,0xb04aff][i],-11+i*5.5,8.8,zb+.4,k.root);
     k.sign(th.title,0,8.6,zb+.5,18,1,'#ffe27a','#14102a',34);
@@ -40193,7 +40203,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   const garland=(k,x0,x1,y,z,n,cols)=>{const out=[];for(let i=0;i<n;i++){const u=i/(n-1),x=x0+(x1-x0)*u,yy=y-Math.sin(u*PI)*.35;out.push(G(k,.12,.16,.04,cols[i%cols.length],x,yy,z))}return out};
 
   /* ---------- 1: 낮잠 시간 — 블라인드 내린 방, 줄지어 깐 이불, 토닥토닥, 떠다니는 음표 ---------- */
-  W(()=>{const k=init(GK('kinder_nap',14,11,3.6,0xe8d8b8,0xd8e4f0,0xa8b8c8,'wood',{pos:[5,4.4,6.6],look:[-.6,.4,-1.2]},{hemi:.45,sun:.15},0x8aa0b8,{x:-.2,y:0,z:-.3,yaw:-PI*.6}));const{B,M,zb}=k;
+  W(()=>{const k=init(GK('kinder_nap',14,11,3.6,0xe8d8b8,0xd8e4f0,0xa8b8c8,'wood',{pos:[5,4.4,6.6],look:[-.6,.4,-1.2]},{hemi:.45,sun:.15},0x8aa0b8,{x:-.2,y:0,z:-.3,yaw:-PI*.6,h:.4}));const{B,M,zb}=k;B(.55,.36,.55,0xe8b84a,-.2,.18,-.3);
     /* 블라인드 친 창 · 은은한 무드등 · 별 모빌 */
     for(let i=0;i<3;i++){const x=-4+i*4;k.win(x,2,zb+.2,2.2,1.4,0x6a88a8);for(let j=0;j<9;j++)B(2.2,.06,.04,0xe8e0d0,x,1.36+j*.16,zb+.32,{ns:true})}
     CYL(k,.18,.22,.3,0xf4f0e8,5.4,.95,-3.2);SPH(k,.2,0xffe0a0,5.4,1.25,-3.2,0x806030);k.lamp(5.4,1.3,-3.2,0xffc880,1.2,8);B(.5,.8,.5,0xd8c8a8,5.4,.4,-3.2);
@@ -41683,7 +41693,7 @@ aug('boardcafe',(root,B,o,tick)=>{
     const burn=new THREE.Group();burn.position.set(0,5.4,0);bk.add(burn);Bx(burn)(.8,.3,.8,0x6a6a72,0,0,0);const flame=[0,1].map(i=>{const f=new THREE.Mesh(new THREE.ConeGeometry(.3-i*.1,1.4-i*.4,10),new THREE.MeshBasicMaterial({color:[0xffa02a,0xfff0a0][i]}));f.position.y=.8;burn.add(f);return f});
     const env=new THREE.Group();env.position.set(0,BY+10.4,0);k.root.add(env);const ecols=[0xc8283a,0xf4f4f6,0x2a6ae8,0xf4c020];for(let i=0;i<12;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(5.4,4,16,i/12*PI*2,PI*2/12,0,PI*.78),new THREE.MeshLambertMaterial({color:ecols[i%4],side:THREE.DoubleSide}));env.add(s)}env.scale.y=1.15;
     /* 손님 3명 + 와인잔 · 병 · 작은 테이블 (바구니 가장자리) */
-    const gs=[[-1.1,-.6,.4,true,0x2a3a5a],[1,-.8,-.4,false,0xc87a9a],[-.8,.8,2.6,false,0xf4f4f6]];gs.forEach(([x,z,y,m,c],i)=>addNpc(k.o,x,z,y,{pose:i===0?'cheers':'idle',y:BY,age:34+i*6,male:m,outfit:GKOUT(c,0x2a2a32,{jacket:c,skirt:!m})}));
+    const gs=[[-1.1,-.6,.4,true,0x2a3a5a],[1,-.8,-.4,false,0xc87a9a],[-.8,.8,2.6,false,0xf4f4f6]];gs.forEach(([x,z,y,m,c],i)=>addNpc(k.o,x,z,y,{pose:i===0?'wave':'idle',y:BY,age:34+i*6,male:m,outfit:GKOUT(c,0x2a2a32,{jacket:c,skirt:!m})}));
     const gl=[GLASS(k,-.7,BY+1.14,1.4,0x8a0a2a),GLASS(k,.2,BY+1.14,1.45,0xf0d070),GLASS(k,1.1,BY+1.14,1.4,0x8a0a2a)];
     const bot=k.M(new THREE.CylinderGeometry(.08,.08,.5,10),0x1a3a1a,1.5,BY+1.4,-1.42,0x0a1a0a);B(.6,.04,.6,0xf4f4f6,-1.4,BY+1.14,-1.4,{ns:true});SPH(k,.08,0x6a2a8a,-1.5,BY+1.22,-1.4,0x200a2a);SPH(k,.08,0xf4e0a0,-1.3,BY+1.22,-1.36,0x302a10);
     /* 주위 열기구 6개 (천천히 오르내림) */
@@ -42630,7 +42640,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   W(()=>{const k=init(GK('psy_sleep_lab',14,10,3.4,0x6a7a8a,0x2a3446,0x3a4a5a,'concrete',{pos:[5.4,4.2,6.8],look:[0,1,-1.8]},{hemi:.35,sun:.1},0x0a0e18,{x:3.6,y:0,z:-2.4,yaw:-PI*.6}));const{B,zb}=k;
     /* 검사 침대 + 환자 + 센서 */
     B(2.2,.5,3.2,0xe8eef0,-2.4,.45,-2.6);B(2.24,.14,3.24,0x6a8aa8,-2.4,.78,-2.6,{ns:true});B(.9,.22,.5,0xffffff,-2.4,.96,-3.8,{ns:true});
-    k.npc(-2.4,-3.2,PI,'sit',false,41,GKOUT(0x8aa8c8,0x8aa8c8));
+    addNpc(k.o,-2.4,-3.2,PI,{pose:'sit',y:.16,age:41,male:false,outfit:GKOUT(0x8aa8c8,0x8aa8c8)});
     const cap=SPH(k,.26,0xe8e4d8,-2.4,2.0,-3.2,0x101010);cap.scale.set(1,.7,1);
     for(let i=0;i<5;i++){const w=B(.02,.02,1.6,[0xff4a4a,0x4aff8a,0x4ad8ff,0xffd23f,0xffffff][i],-2.4+(i-2)*.25,1.9-i*.04,-2.4,{ns:true});w.rotation.x=.5}
     B(.5,.4,.3,0x3a3a46,-2.4,1.6,-1.2);
@@ -42834,7 +42844,7 @@ aug('boardcafe',(root,B,o,tick)=>{
   const MON=(k,x,y,z,ry,w)=>{w=w||.9;k.B(w+.06,w*.6+.06,.05,0x0a0a0e,x,y,z,{ns:true}).rotation.y=ry;const g=G(k,w,w*.6,.02,0x4ad8ff,x+Math.sin(ry)*.03,y,z+Math.cos(ry)*.03);g.rotation.y=ry;return g};
 
   /* ===================== 🌧️ 새벽 4시 PC방 (1·2) ===================== */
-  W(()=>{const k=init(GK('gamer_pcbang',16,12,4,0x2a2a32,0x14141c,0x1e1e28,'tile',{pos:[5.6,2.8,5],look:[-1,1.2,-1.4],near:[2.6,1.5,2.8]},{hemi:.3,sun:.05},0x05050a,{x:.4,y:0,z:-.2,yaw:PI}));const{B,M,zb}=k;
+  W(()=>{const k=init(GK('gamer_pcbang',16,12,4,0x2a2a32,0x14141c,0x1e1e28,'tile',{pos:[5.6,2.8,5],look:[-1,1.2,-1.4],near:[2.6,1.5,2.8]},{hemi:.3,sun:.05},0x05050a,{x:0,y:0,z:-.2,yaw:PI}));const{B,M,zb}=k;
     B(16,.2,12,0x0a0a10,0,4,0,{ns:true});for(let i=0;i<5;i++)G(k,14,.04,.12,0x8a4aff,0,3.9,-5+i*2.4);
     /* 줄지은 PC 자리 3줄 (모니터 불빛 · 키보드 RGB) */
     const mons=[],rgb=[];for(let r=0;r<3;r++){const z=-3.6+r*2.6;B(14,.08,.9,0x2a2a32,0,.8,z);B(14,1,.06,0x1a1a22,0,1.2,z-.42,{ns:true});for(let i=0;i<9;i++){const x=-6.4+i*1.6;mons.push(MON(k,x,1.3,z-.2,0,.9));rgb.push(G(k,.6,.02,.2,0xff4ad8,x,.86,z+.15));B(.5,.5,.5,0x14141a,x,.25,z+.8)}}
@@ -48441,12 +48451,9 @@ aug('boardcafe',(root,B,o,tick)=>{
  * 사건 쪽 연결: src/js/74g-ev-newrooms.js 등의 EVO('직업','사건 이름','바탕|분위기|소품|팻말') 에서 바탕 이름만 바꾼다.
  * 사람은 앞(+z)쪽 가운데 자리에 서고, 소품(kits)은 그 주위에 생기므로 가운데는 비워 둔다. */
 (function(){
-  const {IN,OUT,grp,CYL,beam}=window.VILKIT;
+  const {IN,OUT,grp,CYL,beam,wrap,rnd,run,out}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
+  const W=wrap('novel room');
   /* 창문 불빛이 박힌 건물 면 */
   const winPaint=(seed,lit)=>(c,w,h)=>{c.fillStyle='#14182a';c.fillRect(0,0,w,h);for(let y=8;y<h-6;y+=14)for(let x=6;x<w-6;x+=12){if(rnd(seed+x*3+y*7)<lit){c.fillStyle=rnd(x+y+seed)<.3?'#ffe9a8':'#9ac8ff'}else c.fillStyle='#202640';c.fillRect(x,y,7,8)}};
   const sparkle=(k,list,per)=>{k.ticks.push(T=>list.forEach((m,i)=>{m.visible=Math.sin(T*(per||2.2)+i*1.9)>-.45}))};
@@ -48631,12 +48638,9 @@ aug('boardcafe',(root,B,o,tick)=>{
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 에서 바탕 이름만 바꾼다.
  * 사람(주인공)은 앞쪽 가운데에 서고 소품(kits)이 그 주위에 생기므로, 가운데 앞쪽은 비워 둔다. */
 (function(){
-  const {IN,OUT,grp,CYL,beam}=window.VILKIT;
+  const {IN,OUT,grp,CYL,beam,wrap,rnd,run,out}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room2 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
+  const W=wrap('novel room2');
   const sparkle=(k,list,per)=>{k.ticks.push(T=>list.forEach((m,i)=>{m.visible=Math.sin(T*(per||2.2)+i*1.9)>-.45}))};
 
   /* ============ 🎙️ 심야 라디오 부스 ============ */
@@ -48794,12 +48798,9 @@ aug('boardcafe',(root,B,o,tick)=>{
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 에서 바탕 이름만 바꾼다.
  * 주인공은 앞쪽 가운데에 서고 소품(kits)이 주위에 생기므로, 가운데 앞쪽은 비워 둔다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room3 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
+  const W=wrap('novel room3');
   const sparkle=(k,list,per)=>{k.ticks.push(T=>list.forEach((m,i)=>{m.visible=Math.sin(T*(per||2.2)+i*1.9)>-.45}))};
   const stars=(c,w,h,n)=>{c.fillStyle='#fff';for(let i=0;i<n;i++){c.globalAlpha=.4+rnd(i+3)*.6;c.fillRect(rnd(i)*w,rnd(i+50)*h*.6,1+rnd(i+9)*1.5,1+rnd(i+9)*1.5)}c.globalAlpha=1};
 
@@ -48951,12 +48952,9 @@ aug('boardcafe',(root,B,o,tick)=>{
  * farm_barn 시골 목장 헛간 진료 · neon_stream_room 네온 스트리밍 룸
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room4 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
+  const W=wrap('novel room4');
   const sparkle=(k,list,per)=>{k.ticks.push(T=>list.forEach((m,i)=>{m.visible=Math.sin(T*(per||2.2)+i*1.9)>-.45}))};
   const stars=(c,w,h,n)=>{c.fillStyle='#fff';for(let i=0;i<n;i++){c.globalAlpha=.4+rnd(i+3)*.6;c.fillRect(rnd(i)*w,rnd(i+50)*h*.6,1+rnd(i+9)*1.5,1+rnd(i+9)*1.5)}c.globalAlpha=1};
 
@@ -49108,13 +49106,10 @@ aug('boardcafe',(root,B,o,tick)=>{
  * ryokan_room 다다미 료칸 객실 · gold_vault 금고실 · museum_gala 미술관 갈라 · planetarium_hall 천문관 강연장 · archive_stacks 심야 기록보관소
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,out,mesh}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room5 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
+  const W=wrap('novel room5');
   const sparkle=(k,list,per)=>{k.ticks.push(T=>list.forEach((m,i)=>{m.visible=Math.sin(T*(per||2.2)+i*1.9)>-.45}))};
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
 
   /* ============ 🍵 다다미 료칸 객실 ============ */
   W('ryokan_room',()=>{
@@ -49250,15 +49245,11 @@ aug('boardcafe',(root,B,o,tick)=>{
  * toy_dental 소아 치과 놀이방 · harbor_pier 야간 항구 부두 · attic_studio 빗소리 다락방 작업실 · night_market 등불 야시장 · dining_car 열차 식당칸
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out,mesh}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room6 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
+  const W=wrap('novel room6');
   const sparkle=(k,list,per)=>{k.ticks.push(T=>list.forEach((m,i)=>{m.visible=Math.sin(T*(per||2.2)+i*1.9)>-.45}))};
   const stars=(c,w,h,n)=>{c.fillStyle='#fff';for(let i=0;i<n;i++){c.globalAlpha=.4+rnd(i+3)*.6;c.fillRect(rnd(i)*w,rnd(i+50)*h*.6,1+rnd(i+9)*1.5,1+rnd(i+9)*1.5)}c.globalAlpha=1};
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
 
   /* ============ 🦷 소아 치과 놀이방 ============ */
   W('toy_dental',()=>{
@@ -49394,15 +49385,10 @@ aug('boardcafe',(root,B,o,tick)=>{
  * bunker_ops 지하 상황실 · ruin_amphitheater 노을 원형극장 유적 · backlot_western 서부극 야외 세트 · field_trip_hill 소풍 언덕 · talk_show_set 토크쇼 스튜디오
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out,mesh,label}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room7 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
+  const W=wrap('novel room7');
   const sparkle=(k,list,per)=>{k.ticks.push(T=>list.forEach((m,i)=>{m.visible=Math.sin(T*(per||2.2)+i*1.9)>-.45}))};
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
-  const label=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
 
   /* ============ 🛰️ 지하 상황실 ============ */
   W('bunker_ops',()=>{
@@ -49533,14 +49519,9 @@ aug('boardcafe',(root,B,o,tick)=>{
  * tape_studio 아날로그 녹음실 · carrier_deck 항공모함 갑판 · night_precinct 야간 형사과 · director_suite 병원장실 · rain_study 빗소리 서재
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out,mesh,label}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room8 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
-  const label=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
+  const W=wrap('novel room8');
 
   /* ============ 🎚️ 아날로그 녹음실 ============ */
   W('tape_studio',()=>{
@@ -49657,15 +49638,9 @@ aug('boardcafe',(root,B,o,tick)=>{
  * grand_hotel_lobby 호텔 대리석 로비 · ambulance_bay 비 오는 응급 승강장 · evidence_room 증거 보관실 · reading_hall 도서관 열람실 · control_tower 야간 관제탑
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out,mesh,cyl,label}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room9 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
-  const cyl=(g,rt,rb,h,c,x,y,z)=>mesh(g,new THREE.CylinderGeometry(rt,rb,h,14),c,x,y,z);
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
-  const label=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
+  const W=wrap('novel room9');
 
   /* ============ 🏨 호텔 대리석 로비 ============ */
   W('grand_hotel_lobby',()=>{
@@ -49767,8 +49742,8 @@ aug('boardcafe',(root,B,o,tick)=>{
     const sw=[];for(const x of[-4.5,0,4.5]){B(1.8,1.1,.14,0x0a0c14,x,1.7,-4.9);const sc=glow(1.6,.95,.04,0x0a3a1a,x,1.7,-4.82,root);const sg=glow(.05,.8,.04,0x4aff8a,x,1.7,-4.78,root);sw.push([sg,x])}k.ticks.push(T=>sw.forEach(([m,x],i)=>{m.position.x=x+Math.sin(T*1.6+i)*.6;m.rotation.z=Math.sin(T*1.6+i)*.5}));
     for(let i=0;i<14;i++)B(.16,.04,.2,[0xff6a2a,0x4aff8a,0x4aa8ff][i%3],-5.6+i*.8,1.02,-4.1,{ns:true});
     /* 앉은 관제사 두 명 */
-    chair(root,-2.2,-3,0x2a2a34,0x2a2a34);chair(root,2.2,-3,0x2a2a34,0x2a2a34);
-    k.npc(-2.2,-3,PI,'typing',true,38,out(0x3a4a6a,0x1a1a22));k.npc(2.2,-3,PI,'typing',false,31,out(0x6a3a4a,0x1a1a22));
+    chair(root,-3.8,-3,0x2a2a34,0x2a2a34);chair(root,3.8,-3,0x2a2a34,0x2a2a34);
+    k.npc(-3.8,-3,PI,'typing',true,38,out(0x3a4a6a,0x1a1a22));k.npc(3.8,-3,PI,'typing',false,31,out(0x6a3a4a,0x1a1a22));
     /* 쌍안경 거치대, 무전기, 지도 */
     CYL(k,.04,.04,1.4,0x4a4a52,-7.6,.7,-2.4);B(.4,.2,.3,0x1a1a22,-7.6,1.5,-2.4);B(.9,.04,.7,0x9a8a5a,7.6,1.1,-2.6,{ns:true});B(1.1,1.4,.9,0x2a3040,7.6,.7,-2.6);
     const bl=glow(.3,.3,.3,0xff2a2a,0,5.3,zb+.4,root);k.ticks.push(T=>{bl.visible=(T%1.6)<.5});
@@ -49786,14 +49761,9 @@ aug('boardcafe',(root,B,o,tick)=>{
  * barber_vintage 옛날 이발소 · safehouse_cipher 암호 안가 · expedition_hold 탐사선 선내 실험실 · trapeze_loft 공중그네 연습장 · firehouse_pole 소방서 차고와 미끄럼 봉
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,out,mesh,cyl,label}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room10 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
-  const cyl=(g,rt,rb,h,c,x,y,z)=>mesh(g,new THREE.CylinderGeometry(rt,rb,h,14),c,x,y,z);
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
-  const label=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
+  const W=wrap('novel room10');
 
   /* ============ ✂️ 옛날 이발소 ============ */
   W('barber_vintage',()=>{
@@ -49908,15 +49878,9 @@ aug('boardcafe',(root,B,o,tick)=>{
  * lighthouse_cliff 절벽 등대 · poster_session 학회 포스터 발표장 · dream_clinic 수면 클리닉 · herb_apothecary 약재 약방 · live_van 생중계 차량
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out,mesh,cyl,label}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room11 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
-  const cyl=(g,rt,rb,h,c,x,y,z)=>mesh(g,new THREE.CylinderGeometry(rt,rb,h,14),c,x,y,z);
-  const label=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
+  const W=wrap('novel room11');
 
   const pines=(k,n,seed,x0,x1,z0,z1,c1,c2)=>{for(let i=0;i<n;i++){const x=x0+rnd(seed+i)*(x1-x0),z=z0+rnd(seed+i+40)*(z1-z0),h=2.4+rnd(seed+i+80)*2.2,g=grp(k.root,x,0,z);cyl(g,.16,.22,h*.35,0x5a3a22,0,h*.17,0);for(let j=0;j<3;j++)mesh(g,new THREE.ConeGeometry(1.2-j*.3,h*.5,8),c1||0x1f4a2a,0,h*.35+j*h*.22,0)}};
 
@@ -50033,15 +49997,9 @@ aug('boardcafe',(root,B,o,tick)=>{
  * night_bench_hall 심야 복도 대기석 · treaty_signing 조약 서명식장 · school_gym 학교 체육관 · cave_dig 동굴 발굴장 · pojangmacha 비 오는 포장마차 골목
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out,mesh,cyl,label}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room12 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
-  const cyl=(g,rt,rb,h,c,x,y,z)=>mesh(g,new THREE.CylinderGeometry(rt,rb,h,14),c,x,y,z);
-  const label=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
+  const W=wrap('novel room12');
 
   /* ============ 🛋️ 심야 복도 대기석 ============ */
   W('night_bench_hall',()=>{
@@ -50171,15 +50129,9 @@ aug('boardcafe',(root,B,o,tick)=>{
  * skyline_boardroom 야경 유리 회의실 · caravan_camp 서커스 캐러밴 야영지 · mobile_vet_truck 들판의 이동 진료차 · night_pharmacy 심야 약국 · checkpoint_road 안개 낀 도로 검문소
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out,mesh,cyl,label}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room13 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
-  const cyl=(g,rt,rb,h,c,x,y,z)=>mesh(g,new THREE.CylinderGeometry(rt,rb,h,14),c,x,y,z);
-  const label=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
+  const W=wrap('novel room13');
 
   const pines=(k,n,seed,x0,x1,z0,z1,c1,c2)=>{for(let i=0;i<n;i++){const x=x0+rnd(seed+i)*(x1-x0),z=z0+rnd(seed+i+40)*(z1-z0),h=2.4+rnd(seed+i+80)*2.2,g=grp(k.root,x,0,z);cyl(g,.16,.22,h*.35,0x5a3a22,0,h*.17,0);for(let j=0;j<3;j++)mesh(g,new THREE.ConeGeometry(1.2-j*.3,h*.5,8),c1||0x1f4a2a,0,h*.35+j*h*.22,0)}};
 
@@ -50294,15 +50246,9 @@ aug('boardcafe',(root,B,o,tick)=>{
  * award_afterparty 시상식 애프터파티 루프탑 · tiered_lecture_hall 계단식 대강의실 · herbal_pavilion 약초 정자 · nurse_station_night 야간 간호사실 · dusk_courtroom 해질녘 빈 법정
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out,mesh,cyl,label}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room14 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
-  const cyl=(g,rt,rb,h,c,x,y,z)=>mesh(g,new THREE.CylinderGeometry(rt,rb,h,14),c,x,y,z);
-  const label=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
+  const W=wrap('novel room14');
 
   /* ============ 🥂 시상식 애프터파티 루프탑 ============ */
   W('award_afterparty',()=>{
@@ -50412,15 +50358,9 @@ aug('boardcafe',(root,B,o,tick)=>{
  * glacier_crossing 빙하 크레바스 사다리 · flight_gear_room 비행 장비실 · undersea_dome 수중 전망 돔 · arena_tunnel 공연장 입장 통로 · bean_roastery 로스터리
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out,mesh,cyl,label}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room15 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
-  const cyl=(g,rt,rb,h,c,x,y,z)=>mesh(g,new THREE.CylinderGeometry(rt,rb,h,14),c,x,y,z);
-  const label=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
+  const W=wrap('novel room15');
 
   /* ============ 🧊 빙하 크레바스 사다리 ============ */
   W('glacier_crossing',()=>{
@@ -50532,15 +50472,9 @@ aug('boardcafe',(root,B,o,tick)=>{
  * newsroom_floor 야간 편집국 · ice_core_camp 빙하 시추 캠프 · bridge_dusk 노을 강 다리 · vinyl_plant 음반 프레스 공장 · handson_lab 해외 연수 실습실
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out,mesh,cyl,label}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room16 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
-  const cyl=(g,rt,rb,h,c,x,y,z)=>mesh(g,new THREE.CylinderGeometry(rt,rb,h,14),c,x,y,z);
-  const label=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
+  const W=wrap('novel room16');
 
   /* ============ 📰 야간 편집국 ============ */
   W('newsroom_floor',()=>{
@@ -50649,15 +50583,9 @@ aug('boardcafe',(root,B,o,tick)=>{
  * garage_startup 야간 차고 스타트업 · embassy_hall 대사관 접견 홀 · courthouse_steps 법원 계단 앞 · ocean_kids_clinic 바다 소아치과 · laundromat_night 심야 코인 빨래방
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out,mesh,cyl,label}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room17 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
-  const cyl=(g,rt,rb,h,c,x,y,z)=>mesh(g,new THREE.CylinderGeometry(rt,rb,h,14),c,x,y,z);
-  const label=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
+  const W=wrap('novel room17');
 
   /* ============ 💡 야간 차고 스타트업 ============ */
   W('garage_startup',()=>{
@@ -50772,16 +50700,9 @@ aug('boardcafe',(root,B,o,tick)=>{
  * grading_bay · audition_blackbox · illusion_prop_shop · training_tower_yard · data_center_aisle · cabin_study_fireplace
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out,mesh,cyl,label,fin}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room18 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
-  const cyl=(g,rt,rb,h,c,x,y,z)=>mesh(g,new THREE.CylinderGeometry(rt,rb,h,14),c,x,y,z);
-  const label=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
-  const fin=k=>{k.o.snapSit=1;k.o.tick=T=>{for(const g of k.ticks)g(T)}};
+  const W=wrap('novel room18');
 
   /* ============ 🎞️ 색보정실 ============ */
   W('grading_bay',()=>{
@@ -50902,16 +50823,9 @@ aug('boardcafe',(root,B,o,tick)=>{
  * opening_ceremony_site · curtain_bay_room · beauty_color_studio · school_pet_garden · private_dining_salon · conservatory_piano
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out,mesh,cyl,label,fin}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room19 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
-  const cyl=(g,rt,rb,h,c,x,y,z)=>mesh(g,new THREE.CylinderGeometry(rt,rb,h,14),c,x,y,z);
-  const label=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
-  const fin=k=>{k.o.snapSit=1;k.o.tick=T=>{for(const g of k.ticks)g(T)}};
+  const W=wrap('novel room19');
   const sky1=(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#6aa8e0');g.addColorStop(1,'#f0f4e8');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='#fff';for(let i=0;i<4;i++){c.beginPath();c.ellipse(100+i*230,70+rnd(i)*40,80,20,0,0,7);c.fill()}c.fillStyle='#8aa88a';c.beginPath();c.moveTo(0,h);c.lineTo(0,h*.75);c.quadraticCurveTo(w*.5,h*.55,w,h*.78);c.lineTo(w,h);c.fill()};
 
   /* ============ 🎀 착공식장 ============ */
