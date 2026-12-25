@@ -4,12 +4,9 @@
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 에서 바탕 이름만 바꾼다.
  * 사람(주인공)은 앞쪽 가운데에 서고 소품(kits)이 그 주위에 생기므로, 가운데 앞쪽은 비워 둔다. */
 (function(){
-  const {IN,OUT,grp,CYL,beam}=window.VILKIT;
+  const {IN,OUT,grp,CYL,beam,wrap,rnd,run,out}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room2 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
+  const W=wrap('novel room2');
   const sparkle=(k,list,per)=>{k.ticks.push(T=>list.forEach((m,i)=>{m.visible=Math.sin(T*(per||2.2)+i*1.9)>-.45}))};
 
   /* ============ 🎙️ 심야 라디오 부스 ============ */

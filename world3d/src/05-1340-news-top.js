@@ -51,7 +51,7 @@
     k.sign('축 편집국장 취임',-8,5.4,zb+.2,6,.8,'#fff','#c83a3a',34);k.sign('★ 올해의 기자상 · 특종상',8,5.4,zb+.2,7,.8,'#14141a','#ffe27a',30);
     for(let r=0;r<2;r++)for(let i=0;i<5;i++){const x=-10+i*5,z=-1+r*4;B(3,.08,1.4,0xf4f4f6,x,.8,z);B(.7,.45,.06,0x14141a,x-.6,1.1,z-.4,{ns:true});G(.6,.36,.02,0x6ab0ff,x-.6,1.1,z-.36,k.root);for(let j=0;j<4;j++)B(.6,.04+j*.02,.45,0xf4f0e4,x+.6,.84+j*.05,z,{ns:true})}
     k.npc(0,-4.6,0,'wave',true,52,SUIT(0x14142a,0xc83a3a));B(1.4,.12,.8,0xf4f0e4,1.4,1.4,-4.6,{ns:true});
-    const crew=[[-3,-2.4],[-1.4,-2],[1.4,-2],[3,-2.4],[-4.6,-.6],[4.6,-.6],[-2,1.2],[2,1.2],[0,2.4],[-6,2],[6,2]];crew.forEach(([x,z],i)=>k.npc(x,z,face(x,z,0,-4.6),i%2?'cheers':'wave',i%2===0,26+i*3,i%3===0?DRESS(PAL[i%8]):SUIT(0x3a3a4a,PAL[i%8])));
+    const crew=[[-3,-2.4],[-1.4,-2],[1.4,-2],[3,-2.4],[-4.6,-.6],[4.6,-.6],[-2,1.2],[2,1.2],[0,2.4],[-6,2],[6,2]];crew.forEach(([x,z],i)=>k.npc(x,z,face(x,z,0,-4.6),i%2?'clap':'wave',i%2===0,26+i*3,i%3===0?DRESS(PAL[i%8]):SUIT(0x3a3a4a,PAL[i%8])));
     const flying=[];for(let i=0;i<22;i++){const g=grp(k,0,0,0);Bx(g)(.6,.02,.44,0xf4f0e4,0,0,0,{ns:true});Bx(g)(.4,.022,.06,0x14141a,0,0,-.12,{ns:true});flying.push(g)}
     for(const x of[-14,14])for(let i=0;i<5;i++)M(new THREE.SphereGeometry(.42,10,8),PAL[(i+1)%8],x+(i%2?.35:-.35),1.2+i*.45,-4);
     k.lamp(0,6,0,0xfff8f0,1,26);

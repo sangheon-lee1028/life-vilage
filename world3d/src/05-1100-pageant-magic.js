@@ -30,8 +30,8 @@
   })();
   (function(){   // 심사위원 면접
     const k=GK('pageant_interview',16,10,4.4,0x6a5a46,0xf0e8dc,0x5a4a38,'wood');const {B,M,zb}=k;
-    B(10,.9,1.4,0x5a3a22,0,.45,-2.6);B(10.2,.1,1.6,0x7a5a3a,0,.95,-2.6,{ns:true});B(10,1.6,.1,0x3a2a1a,0,.8,-3.4,{ns:true});
-    for(let i=0;i<5;i++){const x=-4+i*2;k.chair(x,-3.4,0x2a2a3a);k.npc(x,-3.4,0,'sit',i%2===0,48+i*3,GKSUIT([0x2a2a3a,0x3a2a4a,0x2a3a4a,0x4a2a2a,0x2a2a2a][i]));B(.5,.3,.04,0xf4f4f6,x,1.2,-2.1,{ns:true});k.sign('심사위원 '+(i+1),x,1.2,-2.07,.5,.3,'#222','#fff',11);B(.3,.2,.04,0xffd23f,x+.3,1.05,-2.6,{ns:true})}
+    B(10,.9,1.4,0x5a3a22,0,.45,-2.6);B(10.2,.1,1.6,0x7a5a3a,0,.95,-2.6,{ns:true});B(10,1.6,.1,0x3a2a1a,0,.8,-4.85,{ns:true});
+    for(let i=0;i<5;i++){const x=-4+i*2;(()=>{const bch=(B,x,z,c)=>{B(1,.12,1,c,x,.46,z);B(1,.5,.1,c,x,.82,z-.46);for(const dx of[-.4,.4])for(const dz of[-.4,.4])B(.1,.42,.1,0x333333,x+dx,.21,z+dz,{ns:true})};bch(B,x,-4.1,0x2a2a3a)})();k.npc(x,-4.1,0,'sit',i%2===0,48+i*3,GKSUIT([0x2a2a3a,0x3a2a4a,0x2a3a4a,0x4a2a2a,0x2a2a2a][i]));B(.5,.3,.04,0xf4f4f6,x,1.2,-2.1,{ns:true});k.sign('심사위원 '+(i+1),x,1.2,-2.07,.5,.3,'#222','#fff',11);B(.3,.2,.04,0xffd23f,x+.3,1.05,-2.6,{ns:true})}
     B(1,1.4,.7,0x6a4a2a,0,.7,1.2);B(1.2,.1,.8,0xd8b84a,0,1.45,1.2,{ns:true});M(new THREE.CylinderGeometry(.04,.04,.4,8),0x2a2a2a,0,1.7,1.2);
     k.npc(0,2.2,PI,'idle',false,24,SASH(0xe8608a));
     B(.6,1,.6,0xf4f4f6,-5.6,.5,.6);for(let i=0;i<8;i++)M(new THREE.SphereGeometry(.2,8,6),[0xe86a8a,0xf4f4f6,0xf4d83a][i%3],-5.6+(i%3-1)*.2,1.2+Math.floor(i/3)*.2,.6);

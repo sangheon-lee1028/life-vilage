@@ -2,15 +2,9 @@
  * grand_hotel_lobby 호텔 대리석 로비 · ambulance_bay 비 오는 응급 승강장 · evidence_room 증거 보관실 · reading_hall 도서관 열람실 · control_tower 야간 관제탑
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out,mesh,cyl,label}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room9 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
-  const cyl=(g,rt,rb,h,c,x,y,z)=>mesh(g,new THREE.CylinderGeometry(rt,rb,h,14),c,x,y,z);
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
-  const label=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
+  const W=wrap('novel room9');
 
   /* ============ 🏨 호텔 대리석 로비 ============ */
   W('grand_hotel_lobby',()=>{
@@ -112,8 +106,8 @@
     const sw=[];for(const x of[-4.5,0,4.5]){B(1.8,1.1,.14,0x0a0c14,x,1.7,-4.9);const sc=glow(1.6,.95,.04,0x0a3a1a,x,1.7,-4.82,root);const sg=glow(.05,.8,.04,0x4aff8a,x,1.7,-4.78,root);sw.push([sg,x])}k.ticks.push(T=>sw.forEach(([m,x],i)=>{m.position.x=x+Math.sin(T*1.6+i)*.6;m.rotation.z=Math.sin(T*1.6+i)*.5}));
     for(let i=0;i<14;i++)B(.16,.04,.2,[0xff6a2a,0x4aff8a,0x4aa8ff][i%3],-5.6+i*.8,1.02,-4.1,{ns:true});
     /* 앉은 관제사 두 명 */
-    chair(root,-2.2,-3,0x2a2a34,0x2a2a34);chair(root,2.2,-3,0x2a2a34,0x2a2a34);
-    k.npc(-2.2,-3,PI,'typing',true,38,out(0x3a4a6a,0x1a1a22));k.npc(2.2,-3,PI,'typing',false,31,out(0x6a3a4a,0x1a1a22));
+    chair(root,-3.8,-3,0x2a2a34,0x2a2a34);chair(root,3.8,-3,0x2a2a34,0x2a2a34);
+    k.npc(-3.8,-3,PI,'typing',true,38,out(0x3a4a6a,0x1a1a22));k.npc(3.8,-3,PI,'typing',false,31,out(0x6a3a4a,0x1a1a22));
     /* 쌍안경 거치대, 무전기, 지도 */
     CYL(k,.04,.04,1.4,0x4a4a52,-7.6,.7,-2.4);B(.4,.2,.3,0x1a1a22,-7.6,1.5,-2.4);B(.9,.04,.7,0x9a8a5a,7.6,1.1,-2.6,{ns:true});B(1.1,1.4,.9,0x2a3040,7.6,.7,-2.6);
     const bl=glow(.3,.3,.3,0xff2a2a,0,5.3,zb+.4,root);k.ticks.push(T=>{bl.visible=(T%1.6)<.5});

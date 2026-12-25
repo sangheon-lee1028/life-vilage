@@ -108,7 +108,7 @@
     const tiers=[[4,1.05],[3,1.7],[2,2.35]];const gl=[];tiers.forEach(([n,y])=>{for(let i=0;i<n;i++)for(let j=0;j<n;j++){const m=cyl(k,.18,.1,.34,0xe8f4f8,tx+(i-(n-1)/2)*.5,y,tz+(j-(n-1)/2)*.5,0,.7);gl.push(m)}});cyl(k,.14,.08,.3,0xe8f4f8,tx,2.75,tz,0,.7);
     const pour=G(.05,1.4,.05,0xffe8a0,tx,3.5,tz,k.root);
     k.npc(tx-1.4,tz+1.4,face(tx-1.4,tz+1.4,tx,tz),'wave',false,44,GKOUT(0xe8f0e8,0x1a2a1a,{jacket:0x1a3a2a,tie:0xd8b84a}));k.npc(tx+1.6,tz+1.3,face(tx+1.6,tz+1.3,tx,tz),'cheers',true,52,SUIT(0x14142a,0xc83a3a));
-    const sp=[[-9,0],[-7,2],[-5.5,-1],[5.5,0],[7,2.4],[9,-.6],[-8,-3.5],[8,-3.4],[-3.2,2.6],[3.4,2.8],[0,4]];sp.forEach((p,i)=>{k.npc(p[0],p[1],face(p[0],p[1],tx,tz),i%3===0?'cheers':'idle',i%2===0,32+i*2,i%2?DRESS(PAL[i%8]):SUIT(0x2a2a3a,PAL[i%8]))});
+    const sp=[[-9,0],[-7,2],[-5.5,-1],[5.5,0],[7,2.4],[9,-.6],[-8,-3.5],[8,-3.4],[-3.2,2.6],[3.4,2.8],[0,4]];sp.forEach((p,i)=>{k.npc(p[0],p[1],face(p[0],p[1],tx,tz),i%3===0?'clap':'idle',i%2===0,32+i*2,i%2?DRESS(PAL[i%8]):SUIT(0x2a2a3a,PAL[i%8]))});
     for(const p of[[-10,-1],[-6.2,1.4],[6.4,1.6],[9.6,0]]){B(1,.9,.7,0xf4f0e8,p[0],.45,p[1]+1)}
     k.walk([[-11,4.5],[11,4.5],[11,5.3],[-11,5.3]],.6,0,true,26,GKOUT(0xf4f4f6,0x14141a,{jacket:0x14141a,tie:0x14141a}));k.walk([[11,3.4],[-11,3.4],[-11,2.9],[11,2.9]],.55,0,false,24,GKOUT(0xf4f4f6,0x14141a,{jacket:0x14141a}));
     for(const x of[-5,5]){G(2.4,.4,2.4,0xffe8c0,x,8.4,-1,k.root);k.lamp(x,8,-1,0xffe0b0,.7,14)}

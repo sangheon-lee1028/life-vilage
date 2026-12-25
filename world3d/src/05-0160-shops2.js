@@ -72,7 +72,7 @@ const stool=(B,x,z,c)=>{B(.5,.12,.5,c,x,.7,z);B(.1,.65,.1,0x777,x,.34,z,{ns:true
   // 주크박스 + 네온
   B(1.2,2.2,.8,0x2a2a8a,6.2,1.1,-4);glow(.9,1.4,.06,0xff8fd8,6.2,1.5,-3.58,root);meshIn(root,cylOf(.6,.6,.12,16),0xffd23f,6.2,2.3,-3.7).rotation.x=Math.PI/2;
   sign('DINER',3.2,.9,'#15151c','#4fd8ff',root,-3.5,3.8,-4.8,0,{border:'#ff4fd8'});
-  addNpc(sc,-2.7,.4,Math.PI,{pose:'sit',y:.2,age:23});addNpc(sc,.7,.4,Math.PI,{pose:'sit',y:.2,age:26,male:false});addNpc(sc,-5.75,-.6,0,{pose:'sit',age:22,male:false});addNpc(sc,-1,-3.4,0,{pose:'idle',age:25,male:false,outfit:STAFF2(0xcc2f3f)});
+  addNpc(sc,-2.7,.4,Math.PI,{pose:'sit',y:.2,age:23});addNpc(sc,1.2,.4,Math.PI,{pose:'sit',y:.2,age:26,male:false});addNpc(sc,-5.75,-.6,0,{pose:'sit',age:22,male:false});addNpc(sc,-1,-3.4,0,{pose:'idle',age:25,male:false,outfit:STAFF2(0xcc2f3f)});
 })();
 /* ---- 감성 카페: 식물 · 쇼케이스 · 소파 · 책장 · 큰 창 ---- */
 (function(){

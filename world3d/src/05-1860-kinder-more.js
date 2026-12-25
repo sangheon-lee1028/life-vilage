@@ -26,7 +26,7 @@
   const garland=(k,x0,x1,y,z,n,cols)=>{const out=[];for(let i=0;i<n;i++){const u=i/(n-1),x=x0+(x1-x0)*u,yy=y-Math.sin(u*PI)*.35;out.push(G(k,.12,.16,.04,cols[i%cols.length],x,yy,z))}return out};
 
   /* ---------- 1: 낮잠 시간 — 블라인드 내린 방, 줄지어 깐 이불, 토닥토닥, 떠다니는 음표 ---------- */
-  W(()=>{const k=init(GK('kinder_nap',14,11,3.6,0xe8d8b8,0xd8e4f0,0xa8b8c8,'wood',{pos:[5,4.4,6.6],look:[-.6,.4,-1.2]},{hemi:.45,sun:.15},0x8aa0b8,{x:-.2,y:0,z:-.3,yaw:-PI*.6}));const{B,M,zb}=k;
+  W(()=>{const k=init(GK('kinder_nap',14,11,3.6,0xe8d8b8,0xd8e4f0,0xa8b8c8,'wood',{pos:[5,4.4,6.6],look:[-.6,.4,-1.2]},{hemi:.45,sun:.15},0x8aa0b8,{x:-.2,y:0,z:-.3,yaw:-PI*.6,h:.4}));const{B,M,zb}=k;B(.55,.36,.55,0xe8b84a,-.2,.18,-.3);
     /* 블라인드 친 창 · 은은한 무드등 · 별 모빌 */
     for(let i=0;i<3;i++){const x=-4+i*4;k.win(x,2,zb+.2,2.2,1.4,0x6a88a8);for(let j=0;j<9;j++)B(2.2,.06,.04,0xe8e0d0,x,1.36+j*.16,zb+.32,{ns:true})}
     CYL(k,.18,.22,.3,0xf4f0e8,5.4,.95,-3.2);SPH(k,.2,0xffe0a0,5.4,1.25,-3.2,0x806030);k.lamp(5.4,1.3,-3.2,0xffc880,1.2,8);B(.5,.8,.5,0xd8c8a8,5.4,.4,-3.2);

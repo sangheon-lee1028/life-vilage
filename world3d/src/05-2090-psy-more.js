@@ -61,7 +61,7 @@
   W(()=>{const k=init(GK('psy_sleep_lab',14,10,3.4,0x6a7a8a,0x2a3446,0x3a4a5a,'concrete',{pos:[5.4,4.2,6.8],look:[0,1,-1.8]},{hemi:.35,sun:.1},0x0a0e18,{x:3.6,y:0,z:-2.4,yaw:-PI*.6}));const{B,zb}=k;
     /* 검사 침대 + 환자 + 센서 */
     B(2.2,.5,3.2,0xe8eef0,-2.4,.45,-2.6);B(2.24,.14,3.24,0x6a8aa8,-2.4,.78,-2.6,{ns:true});B(.9,.22,.5,0xffffff,-2.4,.96,-3.8,{ns:true});
-    k.npc(-2.4,-3.2,PI,'sit',false,41,GKOUT(0x8aa8c8,0x8aa8c8));
+    addNpc(k.o,-2.4,-3.2,PI,{pose:'sit',y:.16,age:41,male:false,outfit:GKOUT(0x8aa8c8,0x8aa8c8)});
     const cap=SPH(k,.26,0xe8e4d8,-2.4,2.0,-3.2,0x101010);cap.scale.set(1,.7,1);
     for(let i=0;i<5;i++){const w=B(.02,.02,1.6,[0xff4a4a,0x4aff8a,0x4ad8ff,0xffd23f,0xffffff][i],-2.4+(i-2)*.25,1.9-i*.04,-2.4,{ns:true});w.rotation.x=.5}
     B(.5,.4,.3,0x3a3a46,-2.4,1.6,-1.2);

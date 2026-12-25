@@ -30,7 +30,7 @@
       prop:(k,T)=>{k.B(.7,.12,.5,0xf4f4f6,-.9,.95,-1.7);const med=[];for(let i=0;i<3;i++){const m=k.M(new THREE.CylinderGeometry(.22,.22,.04,18),0xffd23f,.4+i*.6,1.05,-1.7,0x6a5000);m.rotation.x=PI/2;med.push(m)}T.push((t)=>med.forEach((m,i)=>{m.rotation.z=t*2+i;m.position.y=1.05+Math.abs(Math.sin(t*3+i))*.05}));k.B(.2,.5,.2,0x3a9ae8,1.9,1.1,-1.7)}}
   };
   function show(th){
-    const k=GK(th.key,34,22,10,0x15151e,0x14102a,0x2a2a3a,'carpet',{pos:[5.5,3.6,9.6],look:[.4,1.7,-4.6]},{hemi:.8,sun:.3},0x0a0818,{x:4.2,y:0,z:-3.6,yaw:0});const{B,M,zb}=k;const T=[];k.ticks=[];
+    const k=GK(th.key,34,22,10,0x15151e,0x14102a,0x2a2a3a,'carpet',{pos:[5.5,3.6,9.6],look:[.4,1.7,-4.6]},{hemi:.8,sun:.3},0x0a0818,{x:4.2,y:0,z:-4.2,yaw:0,h:.75});const{B,M,zb}=k;const T=[];k.ticks=[];
     B(30,9,.3,0x0a0a14,0,4.6,zb+.15,{ns:true});canvasPlane(28.4,7.8,1420,390,th.back,k.root,0,4.6,zb+.32);
     for(let i=0;i<5;i++)G(1.2,.12,.12,[0xff3a9a,0x3ad8ff,0xffd23f,0x6aff8a,0xb04aff][i],-11+i*5.5,8.8,zb+.4,k.root);
     k.sign(th.title,0,8.6,zb+.5,18,1,'#ffe27a','#14102a',34);

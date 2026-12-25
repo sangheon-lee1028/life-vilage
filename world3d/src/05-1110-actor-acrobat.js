@@ -133,7 +133,7 @@
     const wheel=M(new THREE.CylinderGeometry(.5,.5,.1,16),0x2a2a32,0,.5,0);wheel.rotation.z=PI/2;const ride=new THREE.Group();k.root.add(ride);const Rb=Bx(ride);Rb(.05,.9,.05,0x6a6a72,0,.4,0,{ns:true});Rb(.5,.9,.3,0xe83a3a,0,1.4,0,{ns:true});Rb(.34,.34,.34,0xeab88f,0,2.1,0,{ns:true});Rb(.14,.7,.14,0xe83a3a,-.4,1.8,0,{ns:true});Rb(.14,.7,.14,0xe83a3a,.4,1.8,0,{ns:true});M(new THREE.CylinderGeometry(.46,.46,.1,16),0x2a2a32,0,.46,0).rotation.z=PI/2;
     const clubs=[];for(let i=0;i<5;i++)clubs.push(glow(.1,.5,.1,[0xe83a3a,0xffd23f,0x4ac8ff,0x6aff8a,0xff8aff][i],0,0,0,k.root));
     B(.2,4,.2,0x3a3a46,-8,2,-4.6);B(.2,4,.2,0x3a3a46,8,2,-4.6);const bulbs=[];for(let i=0;i<16;i++)bulbs.push(glow(.2,.2,.2,0xffe08a,-8+i,3.6-Math.sin(i/15*PI)*.4,-4.6,k.root));
-    for(let i=0;i<14;i++){const a=PI*(.0+2*i/14);const x=Math.cos(a)*4.6,z=Math.sin(a)*3.4;if(z<-2.6)continue;k.npc(x,z,a+PI,i%3===0?'clap':'cheers',i%2===0,12+i*3,GKOUT([0xe88a8a,0x8ac8e8,0xe8d88a,0xa8d8a8,0xc8a8e8][i%5],0x3a3a4a))}
+    for(let i=0;i<14;i++){const a=PI*(.0+2*i/14);const x=Math.cos(a)*4.6,z=Math.sin(a)*3.4;if(z<-2.6)continue;k.npc(x,z,a+PI,i%3===0?'clap':'wave',i%2===0,12+i*3,GKOUT([0xe88a8a,0x8ac8e8,0xe8d88a,0xa8d8a8,0xc8a8e8][i%5],0x3a3a4a))}
     for(const x of[-7,7])B(1.6,.5,.7,0x6a4a2a,x,.25,2);
     k.npc(2.4,.4,PI*.8,'act',true,26,ACRO(0x3a6ae8));
     k.o.tick=(T)=>{const a=T*.9;ride.position.set(Math.cos(a)*1.8,0,Math.sin(a)*1.4);ride.rotation.y=-a+PI/2;wheel.position.set(Math.cos(a)*1.8,.5,Math.sin(a)*1.4);clubs.forEach((c,i)=>{const b=T*4+i*1.26;c.position.set(Math.cos(b)*.9+2.4,1.8+Math.sin(b*1)*.9,.4+Math.sin(b)*.2);c.rotation.z=b});bulbs.forEach((b,i)=>{try{b.material.color.setHex(Math.sin(T*2+i)>0?0xffe08a:0xffc060)}catch(e){}})};
