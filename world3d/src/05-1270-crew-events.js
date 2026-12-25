@@ -49,7 +49,7 @@
     k.lamp(rx-.4,L.big?3.2:2.6,mz,0xffe0a8,.9,6);G(.3,.06,.3,0xffe8b0,rx,L.big?3.5:2.9,mz,k.root);
     addNpc(k.o,rx-.15,L.AL,PI*.1,{pose:'idle',scale:.55,age:5,male:false,outfit:GKOUT(0xf4a8c0,0xf4a8c0,{skirt:true})});
     k.npc(rx-1.0,L.AL,PI/2*.9,'wave',false,29,CREW(true));
-    const bear=grp(k,rx-.7,1.15,L.AL+.1);const bb=Bx(bear);bb(.3,.3,.26,0x8a5a2a,0,0,0,{ns:true});bb(.22,.22,.2,0x8a5a2a,0,.28,0,{ns:true});bb(.08,.08,.08,0x8a5a2a,-.1,.42,0,{ns:true});bb(.08,.08,.08,0x8a5a2a,.1,.42,0,{ns:true});
+    const bear=grp(k,rx+.3,1.15,L.AL+.1);const bb=Bx(bear);bb(.3,.3,.26,0x8a5a2a,0,0,0,{ns:true});bb(.22,.22,.2,0x8a5a2a,0,.28,0,{ns:true});bb(.08,.08,.08,0x8a5a2a,-.1,.42,0,{ns:true});bb(.08,.08,.08,0x8a5a2a,.1,.42,0,{ns:true});
     const tears=[];for(let i=0;i<8;i++)tears.push(G(.05,.1,.05,0x6ac8ff,rx-.15,.9,L.AL+(i%2?.12:-.12),k.root));
     const hearts=[];for(let i=0;i<8;i++)hearts.push(G(.14,.14,.04,0xff6a9a,rx-.15,1,L.AL,k.root));
     const bub=balloon('엉엉… ㅠㅠ',k.root,rx-.15,1.6,L.AL-.1,{color:'#3a5a9a',who:k.o}),bub2=balloon('헤헤 ♡',k.root,rx-.15,1.6,L.AL-.1,{color:'#d8407a',who:k.o});

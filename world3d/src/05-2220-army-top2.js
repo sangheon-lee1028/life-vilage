@@ -116,7 +116,7 @@
     /* 상륙정 + 상륙하는 병력 + 전차 */
     const boats=[];for(let i=0;i<5;i++){const g=new THREE.Group();k.root.add(g);bx(g,7,1.4,3,0x4a5a3a,0,.6,0);bx(g,.4,1.2,3,0x3a4a2a,3.5,1.4,0);for(let j=0;j<4;j++)bx(g,.6,1.2,.6,0x3a4a2a,-2+j*1.2,1.8,0);boats.push(g)}
     const tanks=[];for(let i=0;i<6;i++){const g=new THREE.Group();k.root.add(g);bx(g,5,1.2,3,0x4a5a3a,0,.8,0);bx(g,2.4,.9,2,0x3a4a2a,-.4,1.7,0);bx(g,3.6,.3,.3,0x2a3a1a,1.8,1.8,0);bx(g,5.4,.5,.4,0x2a2a2a,0,.3,1.5);bx(g,5.4,.5,.4,0x2a2a2a,0,.3,-1.5);tanks.push(g)}
-    const sold=[];for(let i=0;i<30;i++)sold.push({x:-40+(i%15)*5.4,z:8+Math.floor(i/15)*2,yaw:PI,top:0x4a5a3a,bottom:0x3a4a2a,cap:0x3a4a2a});PEOPLE(k,sold,{anim:'jack'});
+    const sold=[];for(let i=0;i<30;i++)sold.push({x:-40+(i%15)*5.4,z:18.4+Math.floor(i/15)*3.2,yaw:PI,top:0x4a5a3a,bottom:0x3a4a2a,cap:0x3a4a2a});PEOPLE(k,sold,{anim:'jack'});
     /* 헬기 편대 + 연막 + 포격 불꽃 + 지휘 단상 */
     const hel=[];for(let i=0;i<5;i++){const g=new THREE.Group();k.root.add(g);bx(g,3.2,1.2,1.4,0x3a4a3a,0,0,0);bx(g,3,.3,.3,0x3a4a3a,2.6,.2,0);const r=new THREE.Group();r.position.y=.8;g.add(r);bx(r,8,.05,.3,0x14141a,0,0,0);bx(r,.3,.05,8,0x14141a,0,0,0);hel.push({g,r})}
     const smoke=[];for(let i=0;i<24;i++)smoke.push(SPH(k,3,[0xe8403a,0xf4f4f0,0x3aa8e8,0xf4d83a][i%4],0,0,0,0x303030,.5));
