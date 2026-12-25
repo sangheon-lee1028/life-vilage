@@ -4,7 +4,7 @@
  * 피아니스트: piano_workshop 피아노 조율실 · orchestra_rehearsal 오케스트라 리허설   고고학자: cave_tomb 고분 내부 · field_camp 발굴 캠프
  * 소믈리에: wine_auction 와인 경매장 · champagne_caves 샴페인 석회 동굴 */
 /* ⚖️ 합의실 */
-(function(){const {root,B}=rmR('deliberation_room',12,9,3.8,0x4a3a2a,0x6a5a46,0x3a2a1c,'wood',{hemi:.55,sun:.25},0x2a2018);meshIn(root,cylOf(2.2,2.2,.14,24),0x3a2a1c,0,.95,-.6);B(.5,.95,.5,0x2a1c10,0,.47,-.6);
+(function(){const _r=rmR('deliberation_room',12,9,3.8,0x4a3a2a,0x6a5a46,0x3a2a1c,'wood',{hemi:.55,sun:.25},0x2a2018);const {root,B}=_r;_r.o.spots.stand.z=2.8;_r.o.spots.sit.z=2.8;meshIn(root,cylOf(2.2,2.2,.14,24),0x3a2a1c,0,.95,-.6);B(.5,.95,.5,0x2a1c10,0,.47,-.6);
   for(let i=0;i<3;i++){const a=2.4+i*.7;chair(root,Math.cos(a)*2.9,Math.sin(a)*-2.4-.6,0x1a1a22,0x1a1a22)}B(.8,.04,.55,0xf4f0e8,-.8,1.03,-.8,{ns:true});B(.08,.5,.08,0x2a5a2a,.9,1.3,-.5,{ns:true});glow(.55,.16,.4,0x3aaa5a,.9,1.65,-.5,root);
   rmShelf(B,-3.2,-4.1,4.4,3.2,4);rmShelf(B,3.2,-4.1,4.4,3.2,4);B(.08,2,.08,0x4a3a2a,5.2,1,-1,{ns:true});B(1.1,1.5,.5,0x15151a,5.2,1.6,-1,{ns:true});B(.8,.4,.4,0x15151a,5.2,.5,-1,{ns:true});rmWin(B,-5.9,2.2,.4,.2,1.9,0x9fd3f2);const l=new THREE.PointLight(0xffe8c0,1,12);l.position.set(0,3,-.6);root.add(l)})();
 /* 🏛️ 법원 앞 광장 */

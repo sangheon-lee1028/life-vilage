@@ -51,7 +51,7 @@ function vxFree(C,p0,offs,prop){
     for(const [dx,dz] of[[.35,0],[-.35,0],[0,.35],[0,-.35]]){const d=cast(wx+dx,3,z+dz,vxV(0,-1,0),3.4);if(d==null||Math.abs((3-d)-g0)>.04)return null}return g0};
   const ok=(x,z)=>{
     if(Math.hypot(x-st.x,z-st.z)<(prop?1.5:1.0))return null;
-    for(const q of others)if(Math.hypot(x-q.x,z-q.z)<.75)return null;
+    for(const q of others)if(Math.hypot(x-q.x,z-q.z)<1.1)return null;
     const gy=ground(x,z);if(gy==null)return null;const wx=cx+x;
     for(const h of[.45,.85,1.25]){let n=0;for(let i=0;i<8;i++){const a=i*Math.PI/4;if(cast(wx,gy+h,z,vxV(Math.cos(a),0,Math.sin(a)),.45)!=null)n++}if(n>=1)return null}
     const dn=cast(wx,gy+1.3,z,vxV(0,-1,0),1.0);if(dn!=null&&1.3-dn>.25)return null;
