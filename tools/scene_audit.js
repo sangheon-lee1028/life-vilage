@@ -61,3 +61,17 @@ window.__auditAll=async(o)=>{o=o||{};const tsv=await (await fetch('tools/hero/sc
     catch(e){A.err[k]=String(e).slice(0,60)}
     A.done++}
   A.finished=true;return A};
+
+
+/* 카메라 가림 전체 검사: 장면마다 열린 직후와 움직임이 끝난 뒤의 카메라를 계산해 주인공이 가려지거나 화면 밖인지 본다.
+ *   await __camAuditAll({from:0,to:200})     // __CA.done / __CA.bad / __CA.err (진행 중에도 읽을 수 있다). 창이 가려지면 몇 배 느려지니 계속 보이게 둔다 */
+window.__camAuditAll=async(o)=>{o=o||{};const tsv=await (await fetch('tools/hero/scenes.tsv')).text();
+  let names=[...new Set(tsv.split(/\r?\n/).map(l=>l.split('\t')[0].trim()).filter(n=>/^[a-z0-9_]+$/.test(n)&&!/^act_/.test(n)))];
+  names=names.slice(o.from||0,o.to==null?names.length:o.to);if(o.names)names=o.names;
+  const C=window.__CA={total:names.length,done:0,bad:{},err:{},fam:{},finished:false};
+  for(const k of names){
+    try{const hp=(typeof slPoseOf==='function'&&slPoseOf(k))||'idle';await __go(k,hp);await new Promise(r=>setTimeout(r,o.wait||900));
+      const r=W3D.camCheck();if(r){const w=r.filter(x=>x.why.length);if(w.length)C.bad[k]=w.map(x=>x.t+'초 '+x.name+': '+x.why.join(', '));const f=r[1].name.replace(/[RL]\//,'/').split('/')[0];C.fam[f]=(C.fam[f]||0)+1}else C.err[k]='검사 불가'}
+    catch(e){C.err[k]=String(e).slice(0,60)}
+    C.done++}
+  C.finished=true;return C};

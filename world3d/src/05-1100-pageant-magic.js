@@ -123,7 +123,7 @@
     k.ticks=k.ticks||[];k.ticks.push((T)=>{lev.position.y=2+Math.sin(T*1.2)*.5;lev.rotation.y=T*.4;sm.forEach(m=>{const p=(T*.2+m.userData.ph)%1;m.position.y=.8+p*1.6;m.scale.setScalar(.6+p);m.material.opacity=.3*(1-p)})});GFIN(k);
   })();
   (function(){   // 월드 투어 대극장
-    const k=GK('magic_theater',38,26,15,0x4a1a2a,0x14102a,0x2a2a3a,'carpet',{pos:[22,12,22],look:[0,2.4,-4]},{hemi:.8,sun:.25},0x080614);const {B,M,zb}=k;
+    const k=GK('magic_theater',38,26,15,0x4a1a2a,0x14102a,0x2a2a3a,'carpet',{pos:[22,12,22],look:[0,2.4,-4]},{hemi:.8,sun:.25},0x080614,{x:3,y:.86,z:-5.2,yaw:PI});const {B,M,zb}=k;
     B(24,.8,9,0x2a1a22,0,.4,-8);B(24.2,.12,9.2,0xd8b84a,0,.86,-8,{ns:true});
     GCURTAIN(k,-11,-12.2,5,12,0x7a1a2a);GCURTAIN(k,11,-12.2,5,12,0x7a1a2a);B(26,2,.5,0x7a1a2a,0,13,-12,{ns:true});B(26,.4,.6,0xd8b84a,0,12,-11.8,{ns:true});
     B(22,10,.2,0x14102a,0,6.4,-12.8);canvasPlane(16,8,800,400,(c,cw,ch)=>{const g=c.createRadialGradient(cw/2,ch*.6,10,cw/2,ch*.6,400);g.addColorStop(0,'#5a2a8a');g.addColorStop(1,'#14102a');c.fillStyle=g;c.fillRect(0,0,cw,ch);c.fillStyle='#ffe8a0';c.font='bold 64px sans-serif';c.textAlign='center';c.fillText('GRAND ILLUSION',cw/2,ch*.22);c.fillStyle='#fff';for(let i=0;i<60;i++){c.fillRect((i*97)%cw,(i*53)%ch,3,3)}},k.root,0,6.4,-12.65);

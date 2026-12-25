@@ -28,7 +28,7 @@
 
   /* ===== 🏟️ 4~5단계: 주경기장 월드투어 — 5만 관중, 응원봉 바다, 불기둥 ===== */
   (function(){
-    const k=init(GK('singer_stadium',56,40,24,0x2a4a2a,0x05050a,0x2a2a32,'grass',{pos:[30,17,30],look:[0,3,-6]},{hemi:.55,sun:.2},0x05050a));const{B,M,zb}=k;
+    const k=init(GK('singer_stadium',56,40,24,0x2a4a2a,0x05050a,0x2a2a32,'grass',{pos:[30,17,30],look:[0,3,-6]},{hemi:.55,sun:.2},0x05050a,{x:1,y:1.6,z:2.4,yaw:PI}));const{B,M,zb}=k;
     B(28,1.6,9,0x14141a,0,.8,-12);B(4,1.6,16,0x14141a,0,.8,0);B(9,1.6,9,0x14141a,0,.8,9);
     B(32,14,.6,0x0a0a10,0,8,-17,{ns:true});const led=[];for(let c=0;c<12;c++)for(let r=0;r<5;r++)led.push(G(2.4,2.4,.06,0xff4a9a,-13.2+c*2.4,2.5+r*2.5,-16.6,k.root));
     const me=lift(k.npc(0,9,PI,'wave',true,30,STAR(0xd8b84a)),1.6);mic(k,0,9.6,1.6);
