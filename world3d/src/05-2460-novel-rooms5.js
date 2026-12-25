@@ -2,13 +2,10 @@
  * ryokan_room 다다미 료칸 객실 · gold_vault 금고실 · museum_gala 미술관 갈라 · planetarium_hall 천문관 강연장 · archive_stacks 심야 기록보관소
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,out,mesh}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room5 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
+  const W=wrap('novel room5');
   const sparkle=(k,list,per)=>{k.ticks.push(T=>list.forEach((m,i)=>{m.visible=Math.sin(T*(per||2.2)+i*1.9)>-.45}))};
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
 
   /* ============ 🍵 다다미 료칸 객실 ============ */
   W('ryokan_room',()=>{

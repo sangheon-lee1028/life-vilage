@@ -3,12 +3,9 @@
  * farm_barn 시골 목장 헛간 진료 · neon_stream_room 네온 스트리밍 룸
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room4 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
+  const W=wrap('novel room4');
   const sparkle=(k,list,per)=>{k.ticks.push(T=>list.forEach((m,i)=>{m.visible=Math.sin(T*(per||2.2)+i*1.9)>-.45}))};
   const stars=(c,w,h,n)=>{c.fillStyle='#fff';for(let i=0;i<n;i++){c.globalAlpha=.4+rnd(i+3)*.6;c.fillRect(rnd(i)*w,rnd(i+50)*h*.6,1+rnd(i+9)*1.5,1+rnd(i+9)*1.5)}c.globalAlpha=1};
 

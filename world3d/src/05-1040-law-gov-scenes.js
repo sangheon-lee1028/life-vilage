@@ -25,7 +25,7 @@
   })();
   (function(){   // 검사실
     const k=GK('prosecutor_room',14,9,4,0x6a5a46,0xf0ece2,0x5a4a38,'wood');const {B,M,zb}=k;
-    k.desk(0,-1.6,3.2,1.4,0x5a3a22,true);k.papers(-1,.86,-1.6,5);k.papers(1,.86,-1.7,4,0xe8e0c8);k.chair(0,-2.9,0x2a2a3a);B(.14,1.1,.14,0x5a3a22,-1.4,1.3,-.9,{ns:true});
+    k.desk(0,-1.6,3.2,1.4,0x5a3a22,true);k.papers(-1,.86,-1.6,5);k.papers(1,.86,-1.7,4,0xe8e0c8);(()=>{const bch=(B,x,z,c)=>{B(1,.12,1,c,x,.46,z);B(1,.5,.1,c,x,.82,z-.46);for(const dx of[-.4,.4])for(const dz of[-.4,.4])B(.1,.42,.1,0x333333,x+dx,.21,z+dz,{ns:true})};bch(B,0,-2.9,0x2a2a3a)})();B(.14,1.1,.14,0x5a3a22,-1.4,1.3,-.9,{ns:true});
     B(1.2,.7,.06,0x1a1a22,1.2,1.6,-1.4,{ns:true});
     k.chair(0,-.2,0x6a6a72);k.chair(-1.4,-.2,0x6a6a72);
     B(2.4,2.4,.5,0x7a7a82,-5.2,1.2,zb+.2);for(let r=0;r<4;r++)B(2.2,.04,.04,0x4a4a52,-5.2,.3+r*.6,zb+.48,{ns:true});

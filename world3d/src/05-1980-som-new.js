@@ -57,7 +57,7 @@
     const burn=new THREE.Group();burn.position.set(0,5.4,0);bk.add(burn);Bx(burn)(.8,.3,.8,0x6a6a72,0,0,0);const flame=[0,1].map(i=>{const f=new THREE.Mesh(new THREE.ConeGeometry(.3-i*.1,1.4-i*.4,10),new THREE.MeshBasicMaterial({color:[0xffa02a,0xfff0a0][i]}));f.position.y=.8;burn.add(f);return f});
     const env=new THREE.Group();env.position.set(0,BY+10.4,0);k.root.add(env);const ecols=[0xc8283a,0xf4f4f6,0x2a6ae8,0xf4c020];for(let i=0;i<12;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(5.4,4,16,i/12*PI*2,PI*2/12,0,PI*.78),new THREE.MeshLambertMaterial({color:ecols[i%4],side:THREE.DoubleSide}));env.add(s)}env.scale.y=1.15;
     /* 손님 3명 + 와인잔 · 병 · 작은 테이블 (바구니 가장자리) */
-    const gs=[[-1.1,-.6,.4,true,0x2a3a5a],[1,-.8,-.4,false,0xc87a9a],[-.8,.8,2.6,false,0xf4f4f6]];gs.forEach(([x,z,y,m,c],i)=>addNpc(k.o,x,z,y,{pose:i===0?'cheers':'idle',y:BY,age:34+i*6,male:m,outfit:GKOUT(c,0x2a2a32,{jacket:c,skirt:!m})}));
+    const gs=[[-1.1,-.6,.4,true,0x2a3a5a],[1,-.8,-.4,false,0xc87a9a],[-.8,.8,2.6,false,0xf4f4f6]];gs.forEach(([x,z,y,m,c],i)=>addNpc(k.o,x,z,y,{pose:i===0?'wave':'idle',y:BY,age:34+i*6,male:m,outfit:GKOUT(c,0x2a2a32,{jacket:c,skirt:!m})}));
     const gl=[GLASS(k,-.7,BY+1.14,1.4,0x8a0a2a),GLASS(k,.2,BY+1.14,1.45,0xf0d070),GLASS(k,1.1,BY+1.14,1.4,0x8a0a2a)];
     const bot=k.M(new THREE.CylinderGeometry(.08,.08,.5,10),0x1a3a1a,1.5,BY+1.4,-1.42,0x0a1a0a);B(.6,.04,.6,0xf4f4f6,-1.4,BY+1.14,-1.4,{ns:true});SPH(k,.08,0x6a2a8a,-1.5,BY+1.22,-1.4,0x200a2a);SPH(k,.08,0xf4e0a0,-1.3,BY+1.22,-1.36,0x302a10);
     /* 주위 열기구 6개 (천천히 오르내림) */

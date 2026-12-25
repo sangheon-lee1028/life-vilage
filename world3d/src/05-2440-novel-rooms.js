@@ -4,12 +4,9 @@
  * 사건 쪽 연결: src/js/74g-ev-newrooms.js 등의 EVO('직업','사건 이름','바탕|분위기|소품|팻말') 에서 바탕 이름만 바꾼다.
  * 사람은 앞(+z)쪽 가운데 자리에 서고, 소품(kits)은 그 주위에 생기므로 가운데는 비워 둔다. */
 (function(){
-  const {IN,OUT,grp,CYL,beam}=window.VILKIT;
+  const {IN,OUT,grp,CYL,beam,wrap,rnd,run,out}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
+  const W=wrap('novel room');
   /* 창문 불빛이 박힌 건물 면 */
   const winPaint=(seed,lit)=>(c,w,h)=>{c.fillStyle='#14182a';c.fillRect(0,0,w,h);for(let y=8;y<h-6;y+=14)for(let x=6;x<w-6;x+=12){if(rnd(seed+x*3+y*7)<lit){c.fillStyle=rnd(x+y+seed)<.3?'#ffe9a8':'#9ac8ff'}else c.fillStyle='#202640';c.fillRect(x,y,7,8)}};
   const sparkle=(k,list,per)=>{k.ticks.push(T=>list.forEach((m,i)=>{m.visible=Math.sin(T*(per||2.2)+i*1.9)>-.45}))};

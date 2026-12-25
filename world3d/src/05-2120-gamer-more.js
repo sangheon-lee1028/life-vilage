@@ -14,7 +14,7 @@
   const MON=(k,x,y,z,ry,w)=>{w=w||.9;k.B(w+.06,w*.6+.06,.05,0x0a0a0e,x,y,z,{ns:true}).rotation.y=ry;const g=G(k,w,w*.6,.02,0x4ad8ff,x+Math.sin(ry)*.03,y,z+Math.cos(ry)*.03);g.rotation.y=ry;return g};
 
   /* ===================== 🌧️ 새벽 4시 PC방 (1·2) ===================== */
-  W(()=>{const k=init(GK('gamer_pcbang',16,12,4,0x2a2a32,0x14141c,0x1e1e28,'tile',{pos:[5.6,2.8,5],look:[-1,1.2,-1.4],near:[2.6,1.5,2.8]},{hemi:.3,sun:.05},0x05050a,{x:.4,y:0,z:-.2,yaw:PI}));const{B,M,zb}=k;
+  W(()=>{const k=init(GK('gamer_pcbang',16,12,4,0x2a2a32,0x14141c,0x1e1e28,'tile',{pos:[5.6,2.8,5],look:[-1,1.2,-1.4],near:[2.6,1.5,2.8]},{hemi:.3,sun:.05},0x05050a,{x:0,y:0,z:-.2,yaw:PI}));const{B,M,zb}=k;
     B(16,.2,12,0x0a0a10,0,4,0,{ns:true});for(let i=0;i<5;i++)G(k,14,.04,.12,0x8a4aff,0,3.9,-5+i*2.4);
     /* 줄지은 PC 자리 3줄 (모니터 불빛 · 키보드 RGB) */
     const mons=[],rgb=[];for(let r=0;r<3;r++){const z=-3.6+r*2.6;B(14,.08,.9,0x2a2a32,0,.8,z);B(14,1,.06,0x1a1a22,0,1.2,z-.42,{ns:true});for(let i=0;i<9;i++){const x=-6.4+i*1.6;mons.push(MON(k,x,1.3,z-.2,0,.9));rgb.push(G(k,.6,.02,.2,0xff4ad8,x,.86,z+.15));B(.5,.5,.5,0x14141a,x,.25,z+.8)}}

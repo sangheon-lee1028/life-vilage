@@ -2,16 +2,9 @@
  * opening_ceremony_site · curtain_bay_room · beauty_color_studio · school_pet_garden · private_dining_salon · conservatory_piano
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
-  const {IN,OUT,grp,CYL}=window.VILKIT;
+  const {IN,OUT,grp,CYL,wrap,rnd,run,out,mesh,cyl,label,fin}=window.VILKIT;
   const PI=Math.PI;
-  const W=(name,fn)=>{try{fn()}catch(e){console.warn('novel room19 '+name,e)}};
-  const rnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
-  const run=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
-  const out=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
-  const mesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
-  const cyl=(g,rt,rb,h,c,x,y,z)=>mesh(g,new THREE.CylinderGeometry(rt,rb,h,14),c,x,y,z);
-  const label=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
-  const fin=k=>{k.o.snapSit=1;k.o.tick=T=>{for(const g of k.ticks)g(T)}};
+  const W=wrap('novel room19');
   const sky1=(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#6aa8e0');g.addColorStop(1,'#f0f4e8');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='#fff';for(let i=0;i<4;i++){c.beginPath();c.ellipse(100+i*230,70+rnd(i)*40,80,20,0,0,7);c.fill()}c.fillStyle='#8aa88a';c.beginPath();c.moveTo(0,h);c.lineTo(0,h*.75);c.quadraticCurveTo(w*.5,h*.55,w,h*.78);c.lineTo(w,h);c.fill()};
 
   /* ============ 🎀 착공식장 ============ */

@@ -153,5 +153,15 @@ window.VILKIT=(function(){
   /* 무릎 꿇은 연예인 + 비추는 조명 + 바닥에 떨어진 선글라스 */
   const kneelStar=(k,i,x,z,yaw,y)=>{const y0=y||0;star(k,i,x,z,yaw,'kneel',y);const fx=Math.sin(yaw),fz=Math.cos(yaw);for(const s of[-1,1])k.B(.13,.03,.08,0x14141a,x+fx*.55+s*.09,y0+.02,z+fz*.55,{ns:true});k.B(.06,.02,.02,0x14141a,x+fx*.55,y0+.03,z+fz*.55,{ns:true})};
   const flashcam=(k,x,y,z)=>{const g=glow(.16,.16,.16,0xffffff,x,y,z,k.root);k.ticks.push(T=>g.visible=((T*.9+x*.7)%1)<.08)};
-  return {seat,desk,cctv,ringlight,tripod,blinds,nightwin,bed,counter,cup,snack,bag,carton,sedan,STARS,star,kneelStar,flashcam,CAS,DARKC,SURG,RAG,RICH,IN,OUT,NIGHT,grp,CYL,BAN,beam,DARK,cry,beg,splat,cooler,bulb,cage,money,lam,put,wheel,lightbox,plate,van,reefer,moto,streetlamp,pole,vending,bins,acunit,pipe,cone,pallet,drum,clock,calendar,files,cooler2,rack,fan,exting,board,sofa,lowtable,exambed,medcab,xray,sink,scale,wheelchair,curtain};
+  /* ===== 새 바탕 장면 파일(05-24xx-novel-rooms*)이 함께 쓰는 짧은 도우미 =====
+   * 예전엔 파일마다 복사해 두었다. 장면 쪽에서는 const {IN,OUT,rnd,out,mesh,cyl,label,run,fin,wrap}=window.VILKIT; 로 가져온다. */
+  const nvRnd=n=>{const v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v)};
+  const nvRun=(k,bg,f)=>{k.o.tick=T=>{if(bg!=null){scene.background.setHex(bg);scene.fog.color.setHex(bg)}if(f)f(T);for(const g of k.ticks)g(T)}};
+  const nvOut=(t,b,x)=>Object.assign({top:t,bottom:b,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:null},x||{});
+  const nvMesh=(root,geo,color,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);root.add(m);return m};
+  const nvCyl=(g,rt,rb,h,c,x,y,z)=>nvMesh(g,new THREE.CylinderGeometry(rt,rb,h,14),c,x,y,z);
+  const nvLabel=(root,w,h,text,fg,bg,x,y,z,px)=>canvasPlane(w,h,w*100,h*100,(c,cw,ch)=>{c.fillStyle=bg;c.fillRect(0,0,cw,ch);c.fillStyle=fg;c.font=`bold ${px||50}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2)},root,x,y,z);
+  const nvFin=k=>{k.o.snapSit=1;k.o.tick=T=>{for(const g of k.ticks)g(T)}};
+  const nvWrap=prefix=>(name,fn)=>{try{fn()}catch(e){console.warn(prefix+' '+name,e)}};
+  return {rnd:nvRnd,run:nvRun,out:nvOut,mesh:nvMesh,cyl:nvCyl,label:nvLabel,fin:nvFin,wrap:nvWrap,seat,desk,cctv,ringlight,tripod,blinds,nightwin,bed,counter,cup,snack,bag,carton,sedan,STARS,star,kneelStar,flashcam,CAS,DARKC,SURG,RAG,RICH,IN,OUT,NIGHT,grp,CYL,BAN,beam,DARK,cry,beg,splat,cooler,bulb,cage,money,lam,put,wheel,lightbox,plate,van,reefer,moto,streetlamp,pole,vending,bins,acunit,pipe,cone,pallet,drum,clock,calendar,files,cooler2,rack,fan,exting,board,sofa,lowtable,exambed,medcab,xray,sink,scale,wheelchair,curtain};
 })();
