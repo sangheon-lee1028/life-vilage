@@ -45,7 +45,8 @@
     k.ticks.push(T=>{w1.concat(w2).forEach((w,i)=>w.material.color.setHSL(.11,.8,.62+.08*Math.sin(T*1.5+i)));lan.forEach((l,i)=>l.position.y+=Math.sin(T*1.4+i)*.002);
       fires.forEach((f,i)=>f.scale.y=.7+.5*Math.abs(Math.sin(T*8+i)));sx.scale.y=.8+.4*Math.abs(Math.sin(T*7));gj.rotation.y=T*.3;
       steam.forEach(o=>{const q=(T*.35+o.ph)%1;o.m.position.set(o.x+Math.sin(q*5+o.ph*9)*.4,1.6+q*3.6,o.z);o.m.scale.setScalar(.8+q*2.4);o.m.material.opacity=.45*(1-q)});
-      trays.forEach(o=>{const q=(T*.06+o.ph)%1,x=12-q*20,z=1.4-q*6.6;o.p.g.position.set(k.o.cx+x,0,z);o.p.g.rotation.y=-2.15;o.t.position.set(x-.32,1.36,z-.42);o.t.rotation.y=-2.15})});GFIN(k)});
+      trays.forEach(o=>{/* 수라간 남쪽 마당을 따라 서쪽으로 갔다가 수라간 서쪽 길로 전각을 향해 올라간다(수라간 안을 가로지르지 않는다) */const q=(T*.06+o.ph)%1,L1=21,L2=8.1,d=q*(L1+L2);let x,z,yw;if(d<L1){x=12-d;z=3.3;yw=-PI/2}else{x=-9;z=3.3-(d-L1);yw=PI}
+      o.p.g.position.set(k.o.cx+x,0,z);o.p.g.rotation.y=yw;o.t.position.set(x+Math.sin(yw)*.45,1.36,z+Math.cos(yw)*.45);o.t.rotation.y=yw})});GFIN(k)});
 
   /* ===================== 🏜️ 사막 별빛 만찬 (5) ===================== */
   W(()=>{const k=init(GK('cook_desert',70,56,30,0xd8a868,0x0a0a2a,0xc89858,'concrete',{pos:[12,7,16],look:[-3,2.4,-6]},{hemi:.6,sun:.2},0x05051a,{x:2,y:0,z:4.6,yaw:-2.5}));const{B,M}=k;
