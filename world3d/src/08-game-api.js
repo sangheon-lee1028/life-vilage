@@ -13,7 +13,29 @@ function probeCam(){
   camera.position.copy(keepP);camera.quaternion.copy(keepQ);camera.updateMatrixWorld(true);
   return {nx:+nx.toFixed(2),ny:+ny.toFixed(2),dist:+dist.toFixed(1),behind:nd.z>1,occ,pose:S.pose,scene:S.scene};
 }
-window.W3D={emg:()=>EMG,scenes:()=>SCENES,props:()=>({g:Object.entries(ACTG).map(([k,v])=>[k,v.g.visible,v.g.position.toArray().map(x=>+x.toFixed(2))]),me:me.g.position.toArray().map(x=>+x.toFixed(2)),yaw:+me.g.rotation.y.toFixed(2),act:S.act,scene:S.scene}),sync,active:()=>ACTIVE,busy:isBusy,view,home:viewHome,resetView,shift:setShift,S,probe:probeCam,keys:()=>Object.keys(SCENES).map(k=>({k,sit:!!(SCENES[k].spots&&SCENES[k].spots.sit),path:!!SCENES[k].path,bed:!!(SCENES[k].spots&&SCENES[k].spots.bed)}))};
+/* 카메라 가림 검사: 장면이 열린 직후(0초)와 움직임이 끝난 뒤(30초)의 카메라를 계산해, 주인공이 화면에 보이는지·가구에 가려지는지·너무 작거나 큰지 본다 */
+function camCheck(){
+  const o=sceneObj();if(!o||!me||S.scene==='village'||!o.cam)return null;
+  const V=THREE.Vector3,ms=camSolids(o),R=CAMP.ray,sc=me.g.scale.y||1,sit=!!SITP[S.pose],m=me.g.position;
+  const tc=CAMP.cam||(CAMP.cam=new THREE.PerspectiveCamera(camera.fov,camera.aspect,.1,500));tc.fov=camera.fov;tc.aspect=camera.aspect;tc.updateProjectionMatrix();
+  const res=[],keepE=CAMP.enter,keepS=CAMP.scene;CAMP.scene=S.scene;
+  for(const t of[0,30]){
+    CAMP.enter=performance.now()-t*1000;let pos,look,name='고정';
+    const pc=window.__noCamPreset?null:camPreset(o);
+    if(pc){pos=pc.pos.clone();look=pc.look.clone();name=(pc.name||'')+'/'+(window.__camInfo&&window.__camInfo.mv||'')}
+    else{pos=new V(o.cx+o.cam.pos[0],o.cam.pos[1],o.cam.pos[2]);look=new V(o.cx+o.cam.look[0],o.cam.look[1],o.cam.look[2])}
+    tc.position.copy(pos);tc.lookAt(look);tc.updateMatrixWorld(true);
+    const pt=dy=>{const q=m.clone();q.y+=dy*sc*(sit&&dy<1?.8:1);return q};
+    const hd=pt(sit?1.35:1.75).project(tc),ft=pt(.1).project(tc),hf=Math.abs(hd.y-ft.y)/2;
+    let blk=0;for(const dy of(sit?[1.35,.95,.35]:[1.75,1.2,.35])){const q=pt(dy),d=q.clone().sub(pos),len=d.length();d.normalize();R.set(pos,d);R.near=.05;R.far=len;
+      const h=R.intersectObjects(ms,false);for(const x of h){if(x.distance>len-.35)break;const sz=new THREE.Box3().setFromObject(x.object).getSize(new V());if(Math.max(sz.x,sz.y,sz.z)>.7&&Math.min(sz.x,sz.y,sz.z)>.12){blk++;if(!window.__camBlk)window.__camBlk=[];window.__camBlk.push({scene:S.scene,sz:[sz.x,sz.y,sz.z].map(v=>+v.toFixed(1)),at:x.point.toArray().map(v=>+v.toFixed(1)),col:x.object.material&&x.object.material.color?x.object.material.color.getHexString():'',op:x.object.material&&x.object.material.opacity,d:+x.distance.toFixed(1)});break}}}
+    const why=[];if(hd.z>1)why.push('주인공이 카메라 뒤');else{if(Math.abs(hd.x)>.9||hd.y>.95||ft.y<-.95)why.push('주인공이 화면 밖/가장자리');}
+    if(blk>=2)why.push('가려짐 '+blk+'/3');if(hf<.1)why.push('너무 작음 '+hf.toFixed(2));if(hf>.85)why.push('너무 큼 '+hf.toFixed(2));
+    res.push({t,name,why,hf:+hf.toFixed(2)});
+  }
+  CAMP.enter=keepE;CAMP.scene=keepS;return res;
+}
+window.W3D={emg:()=>EMG,scenes:()=>SCENES,props:()=>({g:Object.entries(ACTG).map(([k,v])=>[k,v.g.visible,v.g.position.toArray().map(x=>+x.toFixed(2))]),me:me.g.position.toArray().map(x=>+x.toFixed(2)),yaw:+me.g.rotation.y.toFixed(2),act:S.act,scene:S.scene}),sync,active:()=>ACTIVE,busy:isBusy,view,home:viewHome,resetView,shift:setShift,S,probe:probeCam,camCheck:camCheck,keys:()=>Object.keys(SCENES).map(k=>({k,sit:!!(SCENES[k].spots&&SCENES[k].spots.sit),path:!!SCENES[k].path,bed:!!(SCENES[k].spots&&SCENES[k].spots.bed)}))};
 
 /* 미니게임(minigames/t2_*.js)이 인생 마을 캐릭터를 만들어 움직일 수 있게 연다 */
 window.W3D.person=o=>buildPerson(o);window.W3D.pose=(p,pose,t)=>poseTick(p,pose,t);

@@ -347,6 +347,15 @@ function applyView(){
  * 주인공 위치·방향을 기준으로 후보 구도를 만들고, 가려짐(벽·가구)과 거리를 점수로 매겨 가장 좋은 것을 고른다.
  * 장면 이름으로 정한 '선호 구도'에 가산점을 줘서 장면마다 구도가 달라진다. 장면 파일에서 cam.preset 으로 고정하거나 cam.keep 으로 끌 수 있다. */
 const CAMP={cache:{},ray:new THREE.Raycaster()};
+/* 카메라를 손으로 고정한 장면: 자동 구도가 잘 안 맞는 곳. pos·look 은 장면 안쪽 좌표(가운데 기준), keep 만 있으면 장면을 만든 사람이 잡은 원래 카메라를 쓴다 */
+const CAM_FIX={
+  aircraft_cabin:{pos:[-5.4,2.4,1.9],look:[2.6,1.2,-.2],keep:1},
+  jet_dogfight_kill:{pos:[4,4.7,5.8],look:[0,3,-7.2],keep:1},jet_base_strike:{pos:[4,4.7,5.8],look:[0,3,-7.2],keep:1},jet_escape:{pos:[-4,4.7,-5.8],look:[0,3,7.2],keep:1},
+  crew_kid_cry:{pos:[2.4,2.9,3.4],look:[1,.8,-3.1],keep:1},crew_emergency:{pos:[2.4,2.9,3.4],look:[1,.8,-3.1],keep:1},
+  nurse_pinning:{pos:[-2.6,3.2,-.5],look:[0,2.3,-6],keep:1},singer_beachfest:{pos:[-2.6,4,-13.5],look:[0,2.8,-2],keep:1},
+  bb_dugout:{pos:[1.8,2,.7],look:[.3,1.2,5.7],keep:1},diplo_treaty:{keep:1},news_election_center:{pos:[3.4,2.8,9.1],look:[.9,1.6,-2.9],keep:1},
+  jet_flight_training:{pos:[3.2,5.4,10],look:[.2,3,-4],keep:1}
+};
 const CAM_FAMS=['shoulder','diag','low','side'];   // 위에서 내려다보는 구도는 뺐다: 눈높이나 아래에서 올려보는 쪽이 더 보기 좋다
 function camHash(k){let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;return h}
 function camSolids(o){
@@ -372,7 +381,7 @@ function camPick(o){
   const m=me.g.position.clone(),yaw=me.g.rotation.y,sit=!!SITP[S.pose];
   const ms=camSolids(o),R=CAMP.ray;
   const chest=m.clone();chest.y+=(sit?.95:1.35)*(me.g.scale.y||1);
-  const hits=(from,to,n)=>{const d=to.clone().sub(from),len=d.length();d.normalize();R.set(from,d);R.near=.05;R.far=len;const h=R.intersectObjects(ms,false);return h.length?h[0].distance:null};
+  const hits=(from,to,n)=>{const d=to.clone().sub(from),len=d.length();d.normalize();R.set(from,d);R.near=.05;R.far=len;const h=R.intersectObjects(ms,false);for(const x of h){let zs=x.object.userData.__sz;if(zs==null){const bz=new THREE.Box3().setFromObject(x.object).getSize(new THREE.Vector3());zs=x.object.userData.__sz=Math.min(bz.x,bz.y,bz.z)>.12?Math.max(bz.x,bz.y,bz.z):0}if(zs>.35)return x.distance}return null};
   const key=S.scene,pf=o.cam&&o.cam.preset,pref=CAM_FAMS[camHash(key)%CAM_FAMS.length];
   /* 장면 읽기: 주인공 앞에 사람이 몇 명 있는지·가장 가까운 사람·앉았는지·높은 자리인지·장면 크기를 보고 어울리는 구도와 움직임을 정한다 */
   const fw=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw)),ppl=[];
@@ -385,9 +394,9 @@ function camPick(o){
   const mv=crowd?(big||elev?'pull':['pull','arc'][camHash(key)%2]):elev?'push':two?'truck':big?'crane':sit?['push','truck'][camHash(key)%2]:mvH;
   const tgt=Math.max(6.5,Math.min(10.5,dBase*.5));
   const tc=CAMP.cam||(CAMP.cam=new THREE.PerspectiveCamera(camera.fov,camera.aspect,.1,500));tc.fov=camera.fov;tc.aspect=camera.aspect;tc.updateProjectionMatrix();
-  const seen=(pos,look)=>{tc.position.copy(pos);tc.lookAt(look);tc.updateMatrixWorld(true);let n=0;for(const q of ppl){const v=q.clone();v.y+=1.2;if(v.distanceTo(pos)>18)continue;const nd=v.project(tc);if(nd.z<1&&Math.abs(nd.x)<.88&&Math.abs(nd.y)<.88)n++}const hd=chest.clone().project(tc);return {n,hero:hd.z<1&&Math.abs(hd.x)<.7&&Math.abs(hd.y)<.7}};
+  const seen=(pos,look)=>{tc.position.copy(pos);tc.lookAt(look);tc.updateMatrixWorld(true);let n=0;for(const q of ppl){const v=q.clone();v.y+=1.2;if(v.distanceTo(pos)>18)continue;const nd=v.project(tc);if(nd.z<1&&Math.abs(nd.x)<.88&&Math.abs(nd.y)<.88)n++}const hd=chest.clone().project(tc),hh=chest.clone();hh.y+=.4;const h2=hh.project(tc),f2=chest.clone();f2.y-=1.25;const f3=f2.project(tc);return {n,big:Math.abs(h2.y-f3.y)/2,hero:hd.z<1&&Math.abs(hd.x)<.7&&Math.abs(hd.y)<.7&&h2.y<.88&&f3.y>-.88}};
   const base={fam:'orig',name:'원래',pos:new THREE.Vector3(o.cx+o.cam.pos[0],o.cam.pos[1],o.cam.pos[2]),look:new THREE.Vector3(o.cx+o.cam.look[0],o.cam.look[1],o.cam.look[2])};
-  const cands=[base].concat(camCandidates(o,m,yaw,sit));let best=null;const info=[];
+  const cands=[base].concat(camCandidates(o,m,yaw,sit));let best=null,origRes=null;const info=[];
   const fo=pf?cands.filter(c=>c.fam===pf):null;
   (fo&&fo.length?fo:cands).forEach(c=>{
     /* 가림: 주인공 가슴에서 카메라까지 막히면 막힌 곳 앞으로 당긴다. 너무 가까워지면 탈락 */
@@ -398,10 +407,12 @@ function camPick(o){
     const dist=pos.distanceTo(chest);
     let sc=-blk*3.2-Math.abs(dist-tgt)*.2-pulled*.12+(ok?0:-99);
     if(c.fam==='diag'&&!want.diag)sc-=.7;if(c.fam==='low')sc+=.45;{const up=pos.y-chest.y;if(up>3.2)sc-=(up-3.2)*.7}sc+=(want[c.fam]||0);if(c.fam==='orig')sc+=.5;
-    {const v=seen(pos,c.look);sc+=Math.min(6,v.n)*.3;if(!v.hero)sc-=3}
+    let hv=true;{const v=seen(pos,c.look);hv=v.hero;sc+=Math.min(6,v.n)*.3;if(v.big>.55)sc-=(v.big-.55)*8;if(!v.hero)sc-=3}
     info.push([c.name,+sc.toFixed(2),blk,+dist.toFixed(1)]);
-    if(!best||sc>best.sc)best={sc,mv,ms,chest,fam:c.fam,name:c.name,pos,look:c.look.clone(),r:new THREE.Vector3(-Math.cos(yaw),0,Math.sin(yaw))};
+    const cur={sc,mv,ms,chest,blk,hv,fam:c.fam,name:c.name,pos,look:c.look.clone(),r:new THREE.Vector3(-Math.cos(yaw),0,Math.sin(yaw))};if(c.fam==='orig')origRes=cur;if(!best||sc>best.sc)best=cur;
   });
+  /* 어느 후보도 주인공을 제대로 보여 주지 못하면(모두 가려지거나 가장자리로 밀림) 장면을 만든 사람이 잡은 원래 카메라를 그대로 쓴다 */
+  if(best.fam!=='orig'&&origRes&&(best.blk>=2||!best.hv)){best=Object.assign({},origRes,{mv:'none',name:'원래(대체)'});}
   best.info=info;return best;
 }
 /* 🎬 카메라 움직임: 장면이 열릴 때 구도마다 다르게 움직인다 (다가가기·물러나기·옆으로 훑기·내려오기·살짝 돌기).
@@ -409,15 +420,27 @@ function camPick(o){
 const CAM_MOVES=['push','pull','truck','crane','arc'];
 function camMove(pc,key,now){
   if(CAMP.scene!==key){CAMP.scene=key;CAMP.enter=now}
-  const u=(now-CAMP.enter)/1000,mv=pc.mv||CAM_MOVES[(camHash(key+'m')>>>3)%CAM_MOVES.length],V=THREE.Vector3;
+  if(pc.mv==='none'){window.__camMove='none';return {pos:pc.pos.clone(),look:pc.look.clone(),name:pc.name}}
+  const u=(now-CAMP.enter)/1000,A=camMoveAt(pc,u),B=camMoveAt(pc,1e6);
+  if(!pc.ms||!pc.chest)return A;
+  /* 움직이는 동안 주인공이 가려지거나 화면 밖으로 밀리면 움직임을 줄여(끝 자리에 가깝게) 주인공을 항상 보이게 한다 */
+  const R=CAMP.ray,tc=CAMP.cam,pts=[pc.chest.clone().add(new THREE.Vector3(0,.4,0)),pc.chest.clone(),pc.chest.clone().add(new THREE.Vector3(0,-1.25,0))];
+  const okAt=(pos,look)=>{let blk=0;for(const q of pts){const d=q.clone().sub(pos),len=d.length();d.normalize();R.set(pos,d);R.near=.05;R.far=len;const h=R.intersectObjects(pc.ms,false);for(const x of h){if(x.distance>len-.35)break;let zs=x.object.userData.__sz;if(zs==null){const bz=new THREE.Box3().setFromObject(x.object).getSize(new THREE.Vector3());zs=x.object.userData.__sz=Math.min(bz.x,bz.y,bz.z)>.12?Math.max(bz.x,bz.y,bz.z):0}if(zs>.7){blk++;break}}}
+    tc.position.copy(pos);tc.lookAt(look);tc.updateMatrixWorld(true);const hd=pts[0].clone().project(tc),ft=pts[2].clone().project(tc);
+    return blk<2&&hd.z<1&&Math.abs(hd.x)<.8&&hd.y<.88&&ft.y>-.88&&(hd.y-ft.y)/2<.8};
+  for(const mix of[1,.65,.35,0]){const pos=B.pos.clone().lerp(A.pos,mix),look=B.look.clone().lerp(A.look,mix);if(okAt(pos,look))return {pos,look,name:A.name}}
+  return B;
+}
+function camMoveAt(pc,u){
+  const key=S.scene,mv=pc.mv||CAM_MOVES[(camHash(key+'m')>>>3)%CAM_MOVES.length],V=THREE.Vector3;
   const ease=t=>{t=Math.max(0,Math.min(1,t));return 1-Math.pow(1-t,3)};
   const pos=pc.pos.clone(),look=pc.look.clone(),off=pos.clone().sub(look),r=pc.r||new V(1,0,0);
   window.__camMove=mv;
-  if(mv==='push'){off.multiplyScalar(1.75-.75*ease(u/5))}                       // 멀리서 주인공 쪽으로 다가온다
-  else if(mv==='pull'){off.multiplyScalar(.62+.38*ease(u/5.5));off.y+=.5*ease(u/5.5)}   // 가까이서 천천히 물러나 장면을 펼친다
+  if(mv==='push'){const ps=Math.max(1,Math.min(1.75,11.5/(off.length()||1)));off.multiplyScalar(ps-(ps-1)*ease(u/5))}                       // 멀리서 주인공 쪽으로 다가온다
+  else if(mv==='pull'){off.multiplyScalar(.8+.2*ease(u/5.5));off.y+=.5*ease(u/5.5)}   // 가까이서 천천히 물러나 장면을 펼친다
   else if(mv==='truck'){const k=Math.sin(u*.32)*1.9*Math.min(1,u/1.5+.4);pos.addScaledVector(r,k);look.addScaledVector(r,k*.45)}   // 옆으로 천천히 훑는다
   else if(mv==='crane'){off.y+=1.8*(1-ease(u/4.6))}                               // 위에서 눈높이로 내려온다
-  else if(mv==='arc'){const a=(1-ease(u/6))*-.62+Math.sin(u*.25)*.05,c=Math.cos(a),sn=Math.sin(a),x=off.x*c+off.z*sn,z=-off.x*sn+off.z*c;off.x=x;off.z=z}   // 주인공 둘레를 살짝 돈다
+  else if(mv==='arc'){const a=(1-ease(u/6))*-.4+Math.sin(u*.25)*.05,c=Math.cos(a),sn=Math.sin(a),x=off.x*c+off.z*sn,z=-off.x*sn+off.z*c;off.x=x;off.z=z}   // 주인공 둘레를 살짝 돈다
   const fin=mv==='truck'?pos:look.clone().add(off);
   /* 움직이는 동안에도 벽·가구를 뚫지 않게: 주인공 가슴에서 카메라까지 막히면 앞으로 당긴다 */
   if(pc.ms&&pc.chest){const d=fin.clone().sub(pc.chest),len=d.length();d.normalize();CAMP.ray.set(pc.chest,d);CAMP.ray.near=.05;CAMP.ray.far=len;const h=CAMP.ray.intersectObjects(pc.ms,false);if(h.length&&h[0].distance-.45<len)fin.copy(pc.chest).addScaledVector(d,Math.max(1.6,h[0].distance-.45))}
@@ -425,7 +448,7 @@ function camMove(pc,key,now){
   if(pc.chest){const tc=CAMP.cam||(CAMP.cam=new THREE.PerspectiveCamera(camera.fov,camera.aspect,.1,500));tc.fov=camera.fov;tc.aspect=camera.aspect;tc.updateProjectionMatrix();
     for(let i=0;i<7;i++){tc.position.copy(fin);tc.lookAt(look);tc.updateMatrixWorld(true);const hd=pc.chest.clone();hd.y+=.35;const nd=hd.project(tc);
       if(nd.z<1&&Math.abs(nd.x)<.3&&nd.y<.5&&nd.y>-.45)break;look.lerp(pc.chest,.4)}}
-  return {pos:fin,look};
+  return {pos:fin,look,name:pc.name};
 }
 function camPreset(o){
   if(!me||(o.cam&&o.cam.keep)||!o.cam)return null;
@@ -447,7 +470,7 @@ function aimCamera(snap){
       const m=me.g.position,look=new THREE.Vector3(m.x,S.pose==='sleep'?m.y+.3:1.2,m.z-(S.pose==='sleep'?1:0)).lerp(pl,.15);
       camGoal.look.copy(look);camGoal.pos.copy(look).add(S.pose==='sleep'?new THREE.Vector3(5.2,5.6,4.2):(o.cam.near?new THREE.Vector3(o.cam.near[0],o.cam.near[1],o.cam.near[2]):new THREE.Vector3(6.4,3.9,3.0)).multiplyScalar((ACTP[S.act]&&ACTP[S.act].mode==='desk'&&S.scene.startsWith('home'))?.74:1));   // 오른쪽 옆에서 본다: 앉은 자세와 손동작이 잘 보인다
     }else if(o.follow&&S.scene.startsWith('travel_')){const m=me.g.position;camGoal.look.set(m.x-2,3.2,m.z-10);camGoal.pos.set(m.x+o.follow[0],o.follow[1],m.z+o.follow[2])}
-    else{const pc=(window.__noCamPreset?null:camPreset(o));if(pc){pp.copy(pc.pos);pl.copy(pc.look)}camGoal.pos.copy(pp);camGoal.look.copy(pl);
+    else{const fx=CAM_FIX[S.scene];if(fx&&!o.__fx){o.cam=Object.assign({},o.cam,fx);o.__fx=1}const pc=(window.__noCamPreset?null:camPreset(o));if(pc){pp.copy(pc.pos);pl.copy(pc.look)}camGoal.pos.copy(pp);camGoal.look.copy(pl);
       /* 📏 크기 맞추기: 장면마다 카메라 거리가 달라 캐릭터가 콩알만 해지는 곳이 있었다. 너무 멀면 주인공을 중심으로 당긴다
        * (주인공의 화면 위치는 그대로, 크기만 커진다). 방은 11, 넓은 야외·경기장은 16 이 가장 먼 거리. */
       /* 화면에서의 크기 = 카메라 거리 × 기본 확대값(화면이 넓으면 1.2). '넓게 보기'(2 이상)를 켰을 때와 전체를 보여 주는 장면(o.wide)은 당기지 않는다 */

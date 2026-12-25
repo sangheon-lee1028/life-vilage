@@ -18,7 +18,7 @@
   const CAR=(k,x,z,ry,c,burn)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;k.root.add(g);bx(g,4,1,1.9,c,0,.8,0);bx(g,2.2,.8,1.7,burn?0x14141a:0x8aa0c8,-.2,1.7,0);for(const a of[-1.3,1.3])for(const b of[-.95,.95])bx(g,.8,.8,.2,0x14141a,a,.4,b);return g};
 
   /* ---------------------------------------------------------------- 정보요원 · 시장통 미행 감지 훈련 (1-2) */
-  W('sp_tail_drill',()=>{const k=init(GK('sp_tail_drill',64,44,22,0x9a8a74,0xe8d8b8,0x6a5a4a,'stone',{pos:[12,9,22],look:[0,1.5,-6]},{hemi:.95,sun:.7},0xe8d8b8,{x:12,y:0,z:12,yaw:PI*1.15}));OPEN(k,['#7ab0e0','#c8e0f0','#f4ecd0']);FLOOR(k,260,200,0x9a8a74);
+  W('sp_tail_drill',()=>{const k=init(GK('sp_tail_drill',64,44,22,0x9a8a74,0xe8d8b8,0x6a5a4a,'stone',{pos:[12,9,22],look:[0,1.5,-6]},{hemi:.95,sun:.7},0xe8d8b8,{x:5,y:0,z:3.6,yaw:-PI/2-.25}));OPEN(k,['#7ab0e0','#c8e0f0','#f4ecd0']);FLOOR(k,260,200,0x9a8a74);
     /* 시장 골목 : 양쪽 점포 + 천막 + 과일 */
     k.B(60,.04,16,0x7a7064,0,.02,0,{ns:true});
     const cols=[0xe8403a,0x3a9ae8,0xf4d23a,0x3aa86a,0xe8803a,0x8a3ac8];
