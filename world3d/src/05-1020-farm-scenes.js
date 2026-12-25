@@ -5,7 +5,7 @@
   const mk=(root)=>{const M=(geo,c,x,y,z,em,op)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:c,emissive:em||0,transparent:op!=null,opacity:op!=null?op:1}));m.position.set(x,y,z);root.add(m);return m};return {M}};
   /* 🍅 비닐하우스: 반원 뼈대, 토마토 줄, 물 호스, 수확 상자 */
   (function(){
-    const {root,B,o}=homeScene('greenhouse',16,10,4.6,0x6a4a2a,0xe8f2e4,0x8aa878,'concrete',null,{stand:{x:1.2,y:0,z:1.4,yaw:PI},sit:{x:1.2,y:0,z:1.4,yaw:PI}},{pos:[8.6,5,8],look:[0,1.2,-.8]},{hemi:1,sun:.55},0xf0f8e8);
+    const {root,B,o}=homeScene('greenhouse',16,10,4.6,0x6a4a2a,0xe8f2e4,0x8aa878,'concrete',null,{stand:{x:1.2,y:0,z:.6,yaw:PI},sit:{x:1.2,y:0,z:.6,yaw:PI}},{pos:[8.6,5,8],look:[0,1.2,-.8]},{hemi:1,sun:.55},0xf0f8e8);
     const {M}=mk(root);
     B(15,.06,9,0x5a3a20,0,.04,0,{ns:true});
     for(let r=0;r<3;r++){const z=-3+r*2.4;B(14,.35,.7,0x4a2e1a,0,.2,z,{ns:true});

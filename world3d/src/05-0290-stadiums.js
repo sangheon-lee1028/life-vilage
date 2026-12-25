@@ -69,7 +69,7 @@ const crowd=(B,x0,z0,n,rows,dx,dz,dy,cols,rot)=>{for(let r=0;r<rows;r++)for(let 
   for(let r=0;r<7;r++){B(30,.6,1.5,0x2a2a3a,0,.3+r*.6,-10-r*1.4);B(30,.6,1.5,0x2a2a3a,0,.3+r*.6,10+r*1.4);for(let c=0;c<24;c++){B(.55,.7,.45,cols[(r+c)%4],-13+c*1.12,1.1+r*.6,-10.2-r*1.4,{ns:true});B(.55,.7,.45,cols[(r*2+c)%4],-13+c*1.12,1.1+r*.6,10.2+r*1.4,{ns:true})}}
   const jt=glow(7,3.4,7,0x1a2aff,0,10.4,0,root);B(7.6,4.2,7.6,0x15151c,0,10.4,0);canvasPlane(6.4,2.4,640,240,(c,w,h)=>{c.fillStyle='#0a0f1c';c.fillRect(0,0,w,h);c.fillStyle='#ffd23f';c.font="bold 100px sans-serif";c.textAlign='center';c.fillText('86 : 84',w/2,110);c.fillStyle='#fff';c.font="bold 44px sans-serif";c.fillText('4Q  0:12',w/2,190)},root,0,10.4,3.85,0);
   const lights=[];for(const [x,z,c] of[[-9,-8,0xff4a8a],[9,-8,0x4a8aff],[-9,8,0x8aff4a],[9,8,0xffd23f]]){const l=new THREE.PointLight(c,.8,30);l.position.set(x,11,z);root.add(l);lights.push(l)}
-  const ball=meshIn(root,sphOf(.4),0xe07a2a,2,.4,2);
+  const ball=meshIn(root,sphOf(.4),0xe07a2a,2,.4,3.4);
   const o=regScene('arena_basketball',{root,cx,big:true,spots:{stand:{x:4,y:0,z:1.6,yaw:Math.PI/2}},cam:{pos:[14,9,16],look:[0,1.4,0]},env:{hemi:.7,sun:.25},bg:0x0a0a12});
   const H1=KIT(0xcc2f3f,0x15151c),H2=KIT(0x2a5fa8,0x15151c);
   const loop=(rx,rz,dx,dz)=>[[dx-rx,dz-rz],[dx+rx,dz-rz],[dx+rx,dz+rz],[dx-rx,dz+rz]];
@@ -77,7 +77,7 @@ const crowd=(B,x0,z0,n,rows,dx,dz,dy,cols,rot)=>{for(let r=0;r<rows;r++)for(let 
   for(let i=0;i<4;i++)addNpc(o,0,0,0,{job:'농구선수',tint:true,path:loop(8,4,-i+1,0),sp:2.8+i*.15,d:i*9+4,outfit:H2,age:26});
   addNpc(o,-4,-8,0,{pose:'idle',outfit:REF,age:45});
   for(let i=0;i<4;i++)addNpc(o,-6+i*2.6,9,Math.PI,{pose:'wave',male:false,age:22,outfit:{top:0xff4a8a,bottom:0xff4a8a,jacket:null,tie:null,skirt:true,ribbon:0xffd23f,shoe:0xeee}});
-  o.tick=(T,pose)=>{const k=(T*1.1)%1,up=pose==='shoot';ball.position.set(up?lerp(4,11.3,k):2+Math.sin(T)*2,up?.9+Math.sin(k*Math.PI)*4.6:.4+Math.abs(Math.sin(T*4))*.8,up?lerp(1.6,0,k):2);lights.forEach((l,i)=>l.intensity=.6+Math.abs(Math.sin(T*2+i))*.9);setC(jt,[0x1a2aff,0xff2a6a,0x2aff8a][Math.floor(T*.6)%3])};
+  o.tick=(T,pose)=>{const k=(T*1.1)%1,up=pose==='shoot';ball.position.set(up?lerp(4,11.3,k):2+Math.sin(T)*2,up?.9+Math.sin(k*Math.PI)*4.6:.4+Math.abs(Math.sin(T*4))*.8,up?lerp(1.6,0,k):3.4);lights.forEach((l,i)=>l.intensity=.6+Math.abs(Math.sin(T*2+i))*.9);setC(jt,[0x1a2aff,0xff2a6a,0x2aff8a][Math.floor(T*.6)%3])};
 })();
 /* ---- 수영 대회장: 8레인 경기 풀, 스타팅 블록, 관중석, 전광판, 함께 헤엄치는 선수들 ---- */
 (function(){
