@@ -143,7 +143,7 @@
 "05-1350-design-top.js": "4ad508439b73adea03ba4f4a92e9d399",
 "05-1360-creator-top.js": "fd7b3d14d0c35632d9d842cb45eecc6f",
 "05-1370-piano-top.js": "f2e29bee69f13e6115bc6f8243b361d0",
-"05-1380-singer-top.js": "1eafd5d63919e631abd0202de357866b",
+"05-1380-singer-top.js": "b430dd7deec98e1d247fdb8a4f6acf8f",
 "05-1390-singer-olympic.js": "632282ab689155e92c955a8fada2fe0f",
 "05-1400-sport-talk.js": "e1133486acbee73c22f4207339c44678",
 "05-1410-barista-top.js": "374fe73fc2080ecc99e847e08c6a2367",
@@ -270,10 +270,10 @@
 "05-2499c-novel-rooms18.js": "712baa57f84cf8478e2cd78db59cf550",
 "05-2499d-novel-rooms19.js": "016cf245f6385578c1d91ceccb24d3a7",
 "05-2500-expressions.js": "bfc7ebc98615a9705985a0bfc22eaeda",
-"06-stage.js": "8e24f56a5466081537779a357a97de7c",
+"06-stage.js": "a240c5111f3fd8ecf9d581bec84feb1d",
 "06b-rooms-polish.js": "c2a318ddbaebcbf5bdd553c09f36e716",
 "07-proto-ui.js": "620c35ba1029e89bb321acb53163d20b",
 "08-cover-scenes.js": "42b219f31b8f207bac939dd585941c8e",
-"08-game-api.js": "0e398730ca79e34c6de07d832c574d00",
+"08-game-api.js": "6d00021c3991925353a891b564609265",
 "08-live-cover.js": "5a45d868c2371e98959ac6e04540fc85"
 }
