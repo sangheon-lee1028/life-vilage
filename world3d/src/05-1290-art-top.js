@@ -63,7 +63,7 @@
     B(9,2.6,.2,0x0a0a10,7,3.6,zb+.4,{ns:true});const price=k.sign('₩ 12,800,000,000',7,4.2,zb+.55,8.4,1,'#ffe27a','#0a0a10',54);const sold=k.sign('낙찰!',7,3,zb+.55,3,.9,'#ff4a4a','#0a0a10',54);
     B(1.6,1.4,1,0x5a3a22,4,.7,-4.6);k.npc(4,-5.3,0,'idle',true,56,SUIT(0x14141a,0xd8b84a));const gav=grp(k,4.5,1.5,-4.4);Bx(gav)(.08,.4,.08,0x5a3a22,0,.2,0,{ns:true});Bx(gav)(.3,.14,.14,0x5a3a22,0,.4,0,{ns:true});
     B(4,1,1,0x5a3a22,-10,.5,-3);for(let i=0;i<3;i++){k.npc(-11.2+i*1.2,-3.8,0,'idle',i%2===0,30+i*4,SUIT(0x2a2a3a));B(.12,.3,.06,0x14141a,-11+i*1.2,1.7,-3.6,{ns:true})}
-    const paddles=[];for(let r=0;r<4;r++)for(let c=0;c<8;c++){const x=-7+c*2,z=0+r*1.8;k.chair(x,z,0x6a1a24);k.npc(x,z,PI,'sit',(r+c)%2===0,30+((r*7+c*5)%40),(r+c)%2?SUIT(0x14141a,PAL[(r+c)%8]):DRESS(PAL[(r*3+c)%8]));const pd=grp(k,x+.35,1.4,z-.1);Bx(pd)(.04,.5,.04,0x6a4a2a,0,.25,0,{ns:true});Bx(pd)(.36,.36,.04,0xf4f4f4,0,.6,0,{ns:true});paddles.push(pd)}
+    const paddles=[];for(let r=0;r<4;r++)for(let c=0;c<8;c++){const x=-7+c*2,z=0+r*1.8;k.chair(x,z,0x6a1a24);if(!(r===1&&c===4))k.npc(x,z,PI,'sit',(r+c)%2===0,30+((r*7+c*5)%40),(r+c)%2?SUIT(0x14141a,PAL[(r+c)%8]):DRESS(PAL[(r*3+c)%8]));const pd=grp(k,x+.35,1.4,z-.1);Bx(pd)(.04,.5,.04,0x6a4a2a,0,.25,0,{ns:true});Bx(pd)(.36,.36,.04,0xf4f4f4,0,.6,0,{ns:true});paddles.push(pd)}
     for(let i=0;i<6;i++)G(.3,.3,.3,0xfff4d8,-10+i*4,7.6,-1,k.root);
     k.ticks.push((T)=>{const u=(T%8)/8;paddles.forEach((p,i)=>{const on=u<.7&&Math.sin(T*2+i*1.7)>.6;p.position.y=on?1.9:1.2;p.visible=u<.7||i===13});gav.rotation.z=u>.7&&u<.76?-.9:0;sold.visible=u>.72;price.visible=true});
     GFIN(k);

@@ -80,7 +80,7 @@
 
   /* ===== 🏆 4~5단계: 세계 요리 대회 결승 — 국가별 조리 부스 · 카운트다운 · 국기 응원단 ===== */
   (function(){
-    const k=init(GK('cook_world_contest',42,28,14,0x2a2a38,0x1a1a2a,0xd8b84a,'concrete',{pos:[23,13,22],look:[0,2,-4]},{hemi:.85,sun:.35},0x0a0a14));const{B,M,zb}=k;
+    const k=init(GK('cook_world_contest',42,28,14,0x2a2a38,0x1a1a2a,0xd8b84a,'concrete',{pos:[23,13,22],look:[0,2,-4]},{hemi:.85,sun:.35},0x0a0a14,{x:1,y:0,z:3.8,yaw:Math.PI}));const{B,M,zb}=k;
     B(14,4,.2,0x08080e,0,9,zb+.3,{ns:true});const clock=k.sign('05:00',0,9.2,zb+.42,6,2.4,'#ff4a4a','#08080e',150);k.sign('WORLD CHEF CHAMPIONSHIP · FINAL',0,11.8,zb+.3,18,1.2,'#ffe27a','#14141a',50);
     const cc=['#c83a3a','#2a4a9a','#f4d83a','#3aa86a','#e8608a','#8a3ac8'];const nm=['한국','프랑스','일본','이탈리아','미국','태국'];
     const st=[];for(let i=0;i<6;i++){const x=-15+i*6;B(4.4,1,2,0xcfd4dc,x,.5,-5);B(4.6,.08,2.1,0x8a8a94,x,1.04,-5,{ns:true});B(4.4,3,.1,parseInt(cc[i].slice(1),16),x,2.6,-6.1,{ns:true});k.sign(nm[i],x,3.8,-6,2.4,.6,'#fff',cc[i],28);

@@ -42,7 +42,7 @@
     const car=grp(k.root,2.4,0,-2),cb=Bx(car);cb(5,.8,2.2,0xf4d83a,0,.7,0);cb(2.6,.6,2,0x14141a,-.3,1.3,0);cb(5.04,.12,2.24,0x14141a,0,.4,0,{ns:true});for(const [wx,wz] of[[-1.7,-1.1],[-1.7,1.1],[1.7,-1.1],[1.7,1.1]])cb(.8,.8,.3,0x0a0a0a,wx,.4,wz);glow(.4,.2,1.6,0xfff4c0,2.52,.8,0,car);glow(.1,.2,1.8,0xff2a2a,-2.52,.8,0,car);car.rotation.y=-.35;
     const under=glow(4.6,.02,2,0x3af4ff,2.4,.02,-2,k.root);
     /* 카메라 레일 + 스태프 */
-    B(.1,.1,10,0x6a6a72,-6,.05,0,{ns:true});B(.1,.1,10,0x6a6a72,-5,.05,0,{ns:true});const dolly=grp(k.root,-5.5,0,0);Bx(dolly)(1.2,.4,1.2,0x2a2a2a,0,.3,0);Bx(dolly)(.8,.6,.6,0x14141a,0,1.6,0);k.npc(-5.5,.8,-.6,'film',true,32,CAS(0x2a2a2a));
+    B(.1,.1,10,0x6a6a72,-6,.05,0,{ns:true});B(.1,.1,10,0x6a6a72,-5,.05,0,{ns:true});const dolly=grp(k.root,-5.5,0,0);Bx(dolly)(1.2,.4,1.2,0x2a2a2a,0,.3,0);Bx(dolly)(.8,.6,.6,0x14141a,0,1.6,0);k.npc(-4.1,.8,-.6,'film',true,32,CAS(0x2a2a2a));
     for(let i=0;i<4;i++)k.npcY(-1+i*1.6,3+(i%2)*.6,PI*(.9+(i%2)*.15),i%2?'peace':'wave',i%2===0,24+i*2,CAS([0x14141a,0xe8e8ee,0xd8302a,0x3a3a6a][i]),0);
     const smoke=[];for(let i=0;i<10;i++)smoke.push(SPH(k,1.2,0x8a6aa8,-8+i*1.8,.6,-4+(i%3),0,.25));
     k.ticks.push(T=>{car.position.y=Math.abs(Math.sin(T*4))*.35;car.rotation.z=Math.sin(T*4)*.05;neon.forEach((n,i)=>n.visible=Math.sin(T*6+i*2)>-.7);under.visible=Math.sin(T*3)>-.3;dolly.position.z=Math.sin(T*.5)*4;smoke.forEach((s,i)=>{s.position.y=.6+Math.sin(T*.5+i)*.3;s.material.opacity=.2+.08*Math.sin(T+i)})});GFIN(k)});

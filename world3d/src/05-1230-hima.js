@@ -54,7 +54,7 @@
     ticks.push(T=>route.forEach((m,i)=>{m.visible=((T*1.2)%8)>i+.5}));
     const ws=k.sign('등반 루트',0,4.6,zb+.2,6,.7,'#fff','#8a3a14',30);
     canvasPlane(10,2.2,1000,220,(c,w,h)=>{c.fillStyle='#f4f0e0';c.fillRect(0,0,w,h);c.fillStyle='#222';c.font="bold 56px 'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('BC → C1 → C2 → C3 → 정상',w/2,90);c.font="40px 'Malgun Gothic',sans-serif";c.fillStyle='#8a3a14';c.fillText('5,364m   6,065m   6,400m   7,200m   8,848m',w/2,160)},k.root,0,2.9,zb+.3);
-    for(let i=0;i<6;i++){const x=-5+i*2;k.chair(x,1.6,0x5a3a22);k.npc(x,1.6,PI,'sit',i%2===0,26+i*3,GEAR(COL[i%7],0x3a3a44))}
+    for(let i=0;i<6;i++){const x=-5+i*2;k.chair(x,1.6,0x5a3a22);if(i!==3)k.npc(x,1.6,PI,'sit',i%2===0,26+i*3,GEAR(COL[i%7],0x3a3a44))}
     k.npc(-3.6,-4.9,0,'wave',true,45,GEAR(0xcc3a3a));
     for(let i=0;i<4;i++)B(.8,.5,.5,[0x3a8ae8,0xff8a2a,0x3aaa6a,0xcc3a3a][i],-9.2,.3+i*.55,-5.2+((i*3)%2)*.1,{ns:true});
     B(1,1.1,.6,0xcc3a3a,9.4,.55,-5.2);B(1,1.1,.6,0x3a8ae8,9.4,.55,-4.4);k.lamp(0,4.6,-1,0xffd890,1,18);

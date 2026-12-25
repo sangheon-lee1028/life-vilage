@@ -54,7 +54,7 @@
     crowdTier(k,{axis:'z',fixed:-8.6,from:-19,to:19,rows:8,y0:.4,rise:.68,step:.68});crowdTier(k,{axis:'x',fixed:-13.2,from:-8,to:9,rows:8,y0:.4,rise:.68,step:.68});
     for(const [x,z] of[[-19,-12],[19,-12]])tower(k,x,z,12,0xfff4d8);
     for(let i=0;i<6;i++){const x=-7+i*2.8;B(.1,4,.1,0xcfcfd8,x,2.2,-7.6,{ns:true});canvasPlane(1.2,.8,120,80,(c,cw,ch)=>{c.fillStyle=['#fff','#2a4a9a','#c83a3a','#3a8a4a','#f4d83a','#2a2a2a'][i];c.fillRect(0,0,cw,ch);c.fillStyle=['#c83a3a','#f4e8a8','#fff','#fff','#2a4a9a','#d8b84a'][i];c.beginPath();c.arc(cw/2,ch/2,22,0,PI*2);c.fill()},root,x+.65,3.8,-7.5)}
-    const W=KIT(0xc83a3a);for(let i=0;i<9;i++)addNpc(k.o,-5.2+i*1.3,-2+(i%2)*1.2,PI*(.9+(i%3)*.07),{job:'축구선수',tint:true,pose:'wave',age:24+i,male:true,outfit:i%2?KIT(0xc83a3a):KIT(0xc83a3a,0xc83a3a)});
+    const W=KIT(0xc83a3a);for(let i=0;i<9;i++)if(i!==4)addNpc(k.o,-5.2+i*1.3,-2+(i%2)*1.2,PI*(.9+(i%3)*.07),{job:'축구선수',tint:true,pose:'wave',age:24+i,male:true,outfit:i%2?KIT(0xc83a3a):KIT(0xc83a3a,0xc83a3a)});
     addNpc(k.o,0,.8,PI,{job:'축구선수',tint:true,pose:'wave',age:30,male:true,outfit:KIT(0xc83a3a)});
     confetti(k,{x:0,z:0,w:26,d:16,h:14,n:420});fireworks(k,{n:6,x:0,z:-13,y:12,w:30,h:4,r:4});
     k.ticks.push((T)=>{sp.scale.setScalar(1+Math.sin(T*6)*.3)});fin(k);

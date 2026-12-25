@@ -35,7 +35,7 @@
   const pax=(k,x,z,i,pose,col,f)=>k.npc(x-.04,z,-PI/2,pose||'sit',!f,22+(i*7)%40,PAX(col||PAL[i%8],f));
   /* 객석 채우기(빈자리·특별 좌석 제외) */
   const fill=(k,L,pose,skip,every)=>{const zs=SEATS(L);let n=0;for(let r=0;r<L.rows;r++)for(let j=0;j<zs.length;j++){n++;if((r*7+j*3)%(every||2)!==0)continue;const x=L.x0+r*L.gx;if(skip&&skip(r,j,zs[j],x))continue;pax(k,x,zs[j],n,pose||'sit',PAL[(r+j)%8],(r+j)%2)}};
-  const mk=(key,L,camBase,env,bg,fl,wl)=>init(GK(key,L.W,L.D,L.H,fl||0x2a4a7a,wl||0xe8ecf2,0x8a9ab0,'carpet',camBase,env,bg));
+  const mk=(key,L,camBase,env,bg,fl,wl)=>init(GK(key,L.W,L.D,L.H,fl||0x2a4a7a,wl||0xe8ecf2,0x8a9ab0,'carpet',camBase,env,bg,L.big?undefined:{x:1,y:0,z:L.AL,yaw:Math.PI}));
 
   /* ============ 😭 우는 아이 달래기 ============ */
   function kidCry(key,L){

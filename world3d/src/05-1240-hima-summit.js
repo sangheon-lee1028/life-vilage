@@ -33,6 +33,7 @@
     cloudSea(root,B,ticks,0xf4f8ff,-4,26);
     const ROCK=[0x4a4a54,0x5a5a66,0x3a3a44,0x6a6a76];
     const rk=(w,h,d,x,y,z,i,ry)=>{const b=B(w,h,d,ROCK[i%4],x,y,z);if(ry)b.rotation.y=ry;B(w*.9,.22,d*.9,0xffffff,x,y+h/2+.1,z,{ns:true});return b};
+    B(16,1.7,4,0x5a5a66,0,.85,1.9);B(14.4,.1,3.6,0xffffff,0,1.72,1.9,{ns:true});
     rk(11,1.6,7,0,.8,-3,0,.1);rk(8,1.8,5.4,-.4,2.3,-3.6,1,-.15);rk(5.2,1.8,3.8,-.8,4.0,-4,2,.2);rk(2.8,1.6,2.4,-1,5.6,-4.2,3,-.1);
     for(let i=0;i<9;i++)rk(.8+(i%3)*.4,.7+(i%2)*.4,.8,-6+i*1.5,.4,1.4+(i%3)*.5,i,i*.7);
     meshIn(root,coneOf(7,12,5),0x4a4a54,-14,-1,-12,false);meshIn(root,coneOf(5,8,5),0xf4f8ff,-14,3.2,-12,false);meshIn(root,coneOf(9,16,5),0x3a3a44,18,-1,-16,false);meshIn(root,coneOf(5,7,5),0xf4f8ff,18,4.4,-16,false);
@@ -85,7 +86,7 @@
     const sun=new THREE.Mesh(new THREE.CircleGeometry(4.6,40),new THREE.MeshBasicMaterial({color:0xfff0c0,fog:false}));sun.position.z=.4;sunG.add(sun);
     cloudSea(root,B,ticks,0x9a7aa8,-5,22);
     for(const [x,z,r,h] of[[-44,-62,12,24],[30,-66,13,28],[62,-52,10,20],[-70,-48,10,18]])PK(root,x,z,r,h,0x2e2a52,-3);
-    B(28,1.4,9,0x8a96c8,0,.7,-3);B(14,.8,5,0x9aa6d4,-4,1.6,-2,{ns:true});
+    B(28,1.4,11,0x8a96c8,0,.7,-2);B(14,.8,5,0x9aa6d4,-4,1.6,-2,{ns:true});
     for(let i=0;i<5;i++)B(1.2+(i%2)*.5,.9+(i%3)*.5,1.2,0x5a5a8a,6+i*1.2,1.9+(i%2)*.4,-4+(i%3)*.8,{ns:true});
     B(1.8,1.6,1.8,0x6a6a84,-7,2,-4);B(1.2,1.4,1.2,0x7a7a94,-7,3.4,-4);B(.9,.9,.9,0x8a8aa4,-7,4.4,-4);
     B(.14,5.4,.14,0xd8d8e0,-7,6.6,-4,{ns:true});tgkFlag(root,ticks,-5.7,8.6,-4,2.6,1.75,.2,4);
