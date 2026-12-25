@@ -108,7 +108,7 @@
     k.ticks.push(T=>{pins.forEach((p,i)=>{p.position.x=-5+i*1.1+(i<5?Math.sin(T*.5+i)*.15:-Math.sin(T*.5+i)*.15)})});GFIN(k)});
 
   /* ---- 장교 · 🌊 합동 상륙 훈련 사열 (4 · 웅장) ---- */
-  W('off_joint_landing',()=>{const k=init(GK('off_joint_landing',120,90,50,0xc8b888,0x8ac0f0,0x3a4a5a,'sand',{pos:[22,14,44],look:[0,4,-18]},{hemi:1,sun:.95},0x8ac0f0,{x:0,y:0,z:20,yaw:PI}));OPEN(k,['#2a6ad8','#8ac8f4','#f0ecd8']);
+  W('off_joint_landing',()=>{const k=init(GK('off_joint_landing',120,90,50,0xc8b888,0x8ac0f0,0x3a4a5a,'sand',{pos:[20,9,2],look:[-1,3,19]},{hemi:1,sun:.95},0x8ac0f0,{x:0,y:0,z:20,yaw:PI}));OPEN(k,['#2a6ad8','#8ac8f4','#f0ecd8']);
     /* 해안 + 바다 */
     const sea=k.M(new THREE.PlaneGeometry(400,200),0x14508a,0,.05,-130,0x061c30);sea.rotation.x=-PI/2;FLOOR(k,300,70,0xd8c898,.04).position.z=22;
     /* 함정 대열 */
