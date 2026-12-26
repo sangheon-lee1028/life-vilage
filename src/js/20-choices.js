@@ -191,63 +191,6 @@ APPLY.quit={
  try:()=>{const p=.5-((S.smoke||0)+(S.drink||0))/300+S.trust/300;if(Math.random()<p){S.smoke=0;S.drink=0;applyFx({mental:3,happy:2,health:3});S.hist.push(`${S.year} 담배와 술을 끊었다`);return '독하게 마음먹고 끊어냈다! 몸이 한결 가벼워졌다. (건강 +3)'}S.smoke=Math.max(0,(S.smoke||0)-10);S.drink=Math.max(0,(S.drink||0)-10);applyFx({mental:-3});return '끊으려 했지만 쉽지 않았다. 그래도 조금은 줄었다. (멘탈 -3)'},
  keep:()=>'계속하기로 했다. 몸이 보내는 신호는 외면한 채…'
 };
-/* ---- 자영업·사업 루트: 가게 8종 ---- */
-const SHOPS={
- chicken:{n:'치킨집',ico:'🍗',cost:150,inc:1.0,vol:1.0,desc:'배달과 야식 수요가 꾸준해요. 경쟁이 치열해요'},
- pizza:{n:'피자집',ico:'🍕',cost:180,inc:1.05,vol:.9,desc:'단가가 높고 배달·포장이 강해요'},
- meat:{n:'고기집',ico:'🥩',cost:300,inc:1.35,vol:1.3,desc:'큰 투자, 큰 수익. 회식 손님이 핵심이에요'},
- burger:{n:'햄버거집',ico:'🍔',cost:200,inc:1.1,vol:.9,desc:'젊은 손님이 많고 회전율이 높아요'},
- cafe:{n:'카페',ico:'☕',cost:200,inc:.95,vol:.8,desc:'분위기와 단골이 중요해요'},
- snack:{n:'분식집',ico:'🍢',cost:100,inc:.8,vol:.7,desc:'적은 비용으로 시작할 수 있어요'},
- pcbang:{n:'PC방',ico:'🖥️',cost:400,inc:1.4,vol:1.1,desc:'큰 투자. 밤 손님이 많아요'},
- shop:{n:'온라인 쇼핑몰',ico:'📦',cost:80,inc:.9,vol:1.6,desc:'적은 비용, 대박과 쪽박의 폭이 커요'}
-};
-function kindOf(b){return (b&&b.kind)||Object.keys(SHOPS).find(k=>SHOPS[k].n===(b&&b.type))||'cafe'}
-function bizKindNow(){return S.biz?kindOf(S.biz):(S.stage==='trainee'&&S.trainee&&S.trainee.kind)||null}
-const BIZEND={
- chicken:['치킨 프랜차이즈의 신화, 가맹점이 늘고 있다','동네 치킨 맛집, 단골이 줄을 선다','치킨 한 마리에 인생을 걸고 버티는 중'],
- pizza:['화덕 피자로 줄 서는 맛집이 되었다','동네 사람들이 사랑하는 피자집','도우를 반죽하며 하루하루 버틴다'],
- meat:['불판 앞에서 번 돈으로 건물까지 올렸다','회식 단골이 가득한 동네 고깃집','고깃값과 싸우며 불판을 지킨다'],
- burger:['줄 서는 수제버거로 체인을 꿈꾼다','학생들이 몰려드는 동네 버거집','치열한 햄버거 전쟁 속에서 버틴다'],
- cafe:['감성 가득한 카페가 지역 명소가 되었다','단골이 아끼는 동네 카페','커피 향 속에서 힘겹게 버틴다'],
- snack:['떡볶이 한 접시가 전설이 된 분식집','학생들의 추억이 된 동네 분식집','작은 분식집을 힘겹게 이어간다'],
- pcbang:['게이머들의 성지가 된 PC방','밤마다 불이 꺼지지 않는 PC방','손님 걱정에 밤을 새우는 PC방'],
- shop:['쇼핑몰이 대박을 터뜨려 사업가가 되었다','단골 고객이 늘어난 온라인 사장님','택배 박스 속에서 버티는 중']
-};
-const shopCost=(s,k)=>Math.round(SHOPS[k].cost*((s.trainee&&s.trainee.kind===k)?.7:1));
-CH.shopType={title:'🏪 어떤 가게를 열까?',text:s=>'가게 종류를 고르고 창업 자금을 확인해야 한다.',opts:s=>Object.keys(SHOPS).map(k=>({id:k,label:`${SHOPS[k].ico} ${SHOPS[k].n} · ${shopCost(s,k)}만원`,desc:SHOPS[k].desc,lock:()=>(s.money<shopCost(s,k)&&s.family!=='rich')?`자금 ${shopCost(s,k)}만원이 필요해요`:null}))};
-APPLY.shopType={};for(const k of Object.keys(SHOPS))APPLY.shopType[k]=()=>{S.bizPick=k;S.pending='shopMode';return `${SHOPS[k].ico} ${eul(SHOPS[k].n)} 열기로 했다.`};
-CH.shopMode={title:'🤝 어떻게 시작할까?',text:s=>`${SHOPS[s.bizPick].n} 운영 방식을 정해야 한다.`,opts:s=>{const base=shopCost(s,s.bizPick);return [
- {id:'solo',label:`내 가게로 독립 창업 · ${base}만원`,desc:'비용이 적게 들지만 매출 변동이 커요',lock:()=>(s.money<base&&s.family!=='rich')?`자금 ${base}만원 필요`:null},
- {id:'franchise',label:`프랜차이즈 가맹 · ${base+100}만원`,desc:'가맹비가 들지만 본사 지원으로 안정적이에요',lock:()=>(s.money<base+100&&s.family!=='rich')?`자금 ${base+100}만원 필요`:null}]}};
-function openShop(mode){
-  const k=S.bizPick,sp=SHOPS[k],disc=!!(S.trainee&&S.trainee.kind===k);
-  const cost=shopCost(S,k)+(mode==='franchise'?100:0);
-  S.money=Math.max(0,S.money-cost);
-  S.biz={kind:k,type:sp.n,mode,lvl:disc?1:0,neg:0,t:0,staff:0,promo:0,menu:0,delivery:0,branches:1};
-  S.stage='biz';S.stageT=0;S.trainee=null;S.bizPick=null;
-  S.hist.push(`${S.year} ${sp.n} ${mode==='franchise'?'프랜차이즈 가맹':'독립'} 창업`);
-  applyFx({happy:5,spec:4});
-  return `${sp.ico} ${eul(sp.n)} 열었다! 이제 사장님이다. (-${cost}만원${disc?', 수련 경력 인정':''})`;
-}
-APPLY.shopMode={solo:()=>openShop('solo'),franchise:()=>openShop('franchise')};
-CH.bizManage={title:'🏪 가게 운영 회의',text:s=>`${s.biz?s.biz.type:'가게'} 운영 ${Math.floor((s.biz?s.biz.t:0)/4)}년 차. 이번에 힘을 쏟을 곳은?`,opts:s=>{const b=s.biz||{};return [
- {id:'hire',label:'직원 고용',desc:'계절당 인건비 60만원, 매출 +110. 사장님의 멘탈이 편해져요',lock:()=>(b.staff||0)>=3?'직원은 최대 3명':null},
- {id:'sns',label:'SNS·광고 홍보',desc:'-40만원. 4계절 동안 매출이 올라요',lock:()=>s.money<40?'자금 40만원 필요':null},
- {id:'menu',label:'신메뉴·상품 개발',desc:'-30만원. 매출이 영구히 조금 늘어요',lock:()=>s.money<30?'자금 30만원 필요':null},
- {id:'delivery',label:'배달앱 입점',desc:'배달 매출 +120 (수수료 포함). 음식점만 가능해요',lock:()=>b.delivery?'이미 입점했어요':(['shop','pcbang'].includes(kindOf(b))?'이 업종은 배달이 어려워요':null)},
- {id:'expand',label:'2호점 확장',desc:'-400만원. 매출이 크게 늘지만 관리 부담이 커져요',lock:()=>(b.branches||1)>=(b.group?8:3)?(b.group?'최대 8호점':'최대 3호점'):(s.money<400?'자금 400만원 필요':null)},
- {id:'group',label:'🏙️ 그룹 설립 (재벌 루트)',desc:'-3000만원 · 매출이 몇 배로 · 계열사를 거느려요',lock:()=>b.group?'이미 그룹을 세웠어요':((b.branches||1)<3?'3호점까지 확장해야 해요':(s.money<3000?'자금 3000만원 필요':null))},
- {id:'keep',label:'지금처럼 운영',desc:'특별한 변화 없이 안정적으로'}]}};
-APPLY.bizManage={
- hire:()=>{S.biz.staff=(S.biz.staff||0)+1;applyFx({mental:2});return '직원을 고용했다. 혼자일 때보다 숨통이 트였다. (매출 +110, 인건비 60)'},
- sns:()=>{S.money=Math.max(0,S.money-40);S.biz.promo=4;applyFx({social:2});return 'SNS와 광고에 투자했다. 손님이 늘어날 것 같다. (-40만원)'},
- menu:()=>{S.money=Math.max(0,S.money-30);S.biz.menu=(S.biz.menu||0)+1;applyFx({spec:2});return '신메뉴를 개발했다. 단골들의 반응이 뜨겁다. (-30만원)'},
- delivery:()=>{S.biz.delivery=1;return '배달앱에 입점했다. 주문 알림이 쉴 새 없이 울린다.'},
- expand:()=>{S.money=Math.max(0,S.money-400);S.biz.branches=(S.biz.branches||1)+1;applyFx({spec:4,mental:-3,happy:4});S.hist.push(`${S.year} ${S.biz.branches}호점 오픈`);return `${S.biz.branches}호점을 열었다! 사업가가 된 기분이다. (-400만원)`},
- group:()=>{S.money=Math.max(0,S.money-3000);S.biz.group=1;applyFx({spec:8,happy:12,mental:-3});S.hist.push(`${S.year} 그룹 설립, 재벌의 길`);return '🏙️ 3천만 원을 들여 그룹을 세웠다. 계열사 간판이 하나둘 올라가고, 사옥 꼭대기 층에 회장실이 생겼다. 이제 한 가게의 사장이 아니라 그룹의 총수다. (행복 +12, 스펙 +8)'},
- keep:()=>'지금처럼 안정적으로 운영하기로 했다.'
-};
 /* ---- 밤 문화 · 소개팅 · 과팅 · 연인의 바람 · 범죄와 처벌 ---- */
 Object.assign(SAY_OK,{
  club:['클럽? 한번 가보자!','오늘은 음악에 취해볼래.'],hunting:['한잔하러 가볼까.','오늘 분위기 좋은데?'],
@@ -319,7 +262,7 @@ function verdict(){
   }
   if(wasSchool)S.hist.push(`${S.year} 학교를 떠나게 되었다`);
   const mil=!!c.army;
-  S.biz=null;S.job=null;S.stage='prison';S.stageT=0;S.felony=true;S.crime=null;
+  S.job=null;S.stage='prison';S.stageT=0;S.felony=true;S.crime=null;
   if(mil){S.armyLeft=0;S.prev=null}
   S.prison={left:years,total:years,kind:mil?'army':juv?'juvie':'prison'};
   applyFx({mental:-12,happy:-12});

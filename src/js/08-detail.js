@@ -91,7 +91,6 @@ function openPicker(a){
 function ctxBtns(){
   const out=[],st=S.stage,live=!['army','prison'].includes(st);if(!live)return '';
   if(S.married&&S.year-2000>=19)out.push('<button data-g="plan" class="qc">👨‍👩‍👧 가족 계획</button>');
-  if(st==='biz'&&S.biz)out.push('<button data-g="bizdec" class="qc">🏪 사업 결정</button>');
   if(S.lead)out.push('<button data-g="cultlead" class="qd">🌑 교단 운영</button>');
   else if(S.year-2000>=19&&((S.cl&&S.cl.path)||(S.faith&&S.rel&&(S.rel[S.faith]||0)>=3&&S.faith!=='catholic')))out.push('<button data-g="clergy" class="qc">🕊️ 성직 루트</button>');
   return out.join('');

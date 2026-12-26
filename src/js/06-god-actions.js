@@ -5,7 +5,7 @@ async function whisper(text){
   const btn=$('send');btn.disabled=true;btn.textContent='듣는 중…';
   const r=await interpret(text);
   btn.disabled=false;btn.textContent=$('next3')?'속삭이기':'속삭이기 (신력 1)';
-  if(r.action==='unknown'){S.speech='…? 방금 무슨 말이 들린 것 같은데, 잘 모르겠어.';toast('못 알아들었어요. 한 번에 하나씩! 예: 공부해 / 고백해 / 결혼해 / 창업해 / 죽어 (신력 소모 없음)');return render()}
+  if(r.action==='unknown'){S.speech='…? 방금 무슨 말이 들린 것 같은데, 잘 모르겠어.';toast('못 알아들었어요. 한 번에 하나씩! 예: 공부해 / 고백해 / 결혼해 / 죽어 (신력 소모 없음)');return render()}
   await issue(r,text,null);
 }
 /* 명령 실행. detail 은 세부 선택(어디로 여행·무슨 알바 등)의 id. 말로 한 명령은 글귀에서 세부를 찾는다. */
@@ -34,8 +34,6 @@ async function issue(r,text,detail){
 (쌓아 온 직위와 월급을 잃어요. 직전 달로 되돌릴 수는 있어요.)`)))return;
   if(r.action==='cultlead'&&detail==='dissolve'&&!(await ask(`정말 교단을 해산하고 자수할까요?
 (재산을 내놓고 처벌을 받지만 더 큰 피해를 멈출 수 있어요. 직전 달로 되돌릴 수는 있어요.)`)))return;
-  CONFIRM.bizclose=`정말 ${S.name}이(가) 가게 문을 닫게 할까요?
-(설비·보증금 일부를 돌려받지만 사업을 접게 돼요. 직전 달로 되돌릴 수는 있어요)`;
   if(CONFIRM[r.action]&&!(await ask(CONFIRM[r.action])))return;
   if(r.action==='reform'&&detail==='surrender'&&!(await ask(`정말 ${S.name}이(가) 스스로 자수하게 할까요?
 (처벌을 받지만 마음의 짐을 내려놓고 새 출발할 수 있어요. 직전 달로 되돌릴 수는 있어요)`)))return;

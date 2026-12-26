@@ -97,12 +97,6 @@ E(3,s=>s.married,s=>`부부싸움을 했다. 발단은 설거지였다. (행복 
 E(3,s=>s.married,s=>`결혼기념일을 챙겼다. (행복 +6, -30만원)`,{happy:6,money:-30}),
 E(3,s=>s.married&&(s.kids||0)>0,s=>`육아로 잠 못 자는 날들이 이어졌다. (멘탈 -5, 체력 -3, 행복 +2)`,{mental:-5,health:-3,happy:2}),
 E(3,s=>s.married&&s.money<100,s=>`생활비 걱정에 가계부를 붙들고 한숨을 쉬었다. (멘탈 -5)`,{mental:-5}),
-E(3,s=>s.stage==='biz',s=>`SNS 입소문으로 손님이 몰렸다! (+400만원, 행복 +8)`,{money:400,happy:8}),
-E(3,s=>s.stage==='biz',s=>`진상 손님 때문에 하루를 망쳤다. (멘탈 -5)`,{mental:-5}),
-E(3,s=>s.stage==='biz',s=>`임대료가 올랐다. (-100만원, 멘탈 -3)`,{money:-100,mental:-3}),
-E(3,s=>s.stage==='biz',s=>`단골 손님이 늘었다. (행복 +4, 인맥 +3, +60만원)`,{happy:4,social:3,money:60}),
-E(1,s=>s.stage==='biz'&&s.biz&&s.biz.lvl>=2,s=>`프랜차이즈 제안이 들어왔다. 가게가 소문났다! (+300만원, 스펙 +5)`,{money:300,spec:5}),
-E(2,s=>s.stage==='biz',s=>`위생 점검과 세금 신고에 정신이 없었다. (멘탈 -3, 스펙 +1)`,{mental:-3,spec:1}),
 /* --- 일찍 결혼한 사람들의 이야기 --- */
 E(3,s=>s.married&&ag(s)<=24,s=>`양가 부모님이 "너무 이르다"며 결혼을 크게 반대했다. 설득하느라 마음이 지쳤다. (멘탈 -5, 행복 -2)`,{mental:-5,happy:-2}),
 E(3,s=>s.married&&ag(s)<=24,s=>`또래 친구들이 점점 연락이 뜸해졌다. 이야기가 맞지 않는다. (인맥 -5, 멘탈 -2)`,{social:-5,mental:-2}),
@@ -123,7 +117,6 @@ EVENTS.push(
 E(3,s=>s.family==='rich'&&sch(s),s=>`비싼 과외와 학원 덕분에 성적이 올랐지만 숨이 막혔다. (학업 +5, 멘탈 -2)`,{grade:5,mental:-2}),
 E(2,s=>s.family==='rich'&&civ(s),s=>`친구들에게 한턱 크게 쐈다. 인기가 폭발했다. (인맥 +4, -50만원)`,{social:4,money:-50}),
 E(2,s=>s.family==='rich',s=>`돈은 많지만 부모님은 늘 바쁘다. 집이 너무 조용하다. (멘탈 -3, 행복 -2)`,{mental:-3,happy:-2}),
-E(2,s=>s.family==='rich'&&s.stage==='biz',s=>`부모님이 가게 확장 자금을 흔쾌히 보태주셨다. (+300만원)`,{money:300}),
 /* --- 평범한 집안 --- */
 E(2,s=>s.family==='mid'&&civ(s),s=>`온 가족이 오랜만에 외식을 했다. 평범해서 더 소중한 하루였다. (행복 +4, -20만원)`,{happy:4,money:-20}),
 E(2,s=>s.family==='mid'&&sch(s),s=>`부모님이 학원비를 마련하느라 야근하시는 걸 알게 됐다. 열심히 해야겠다. (학업 +2, 멘탈 -1)`,{grade:2,mental:-1}),
@@ -133,7 +126,7 @@ E(3,s=>s.family==='poor',s=>`장마철에 낡은 집 천장에서 물이 샜다.
 E(3,s=>s.family==='poor'&&(uni(s)||hi(s)),s=>`학비를 벌려고 알바를 늘렸다. (+60만원, 체력 -3, 학업 -2)`,{money:60,health:-3,grade:-2}),
 E(2,s=>s.family==='poor',s=>`복지 지원 대상에 선정돼 도움을 받았다. (+50만원, 행복 +3)`,{money:50,happy:3}),
 E(2,s=>s.family==='poor',s=>`옆집 이웃이 반찬을 나눠주었다. 작은 정이 큰 힘이 된다. (행복 +3, 인맥 +2)`,{happy:3,social:2}),
-E(2,s=>s.family==='poor'&&s.stage!=='biz',s=>`밀린 공과금과 대출 이자가 부담이다. (-30만원, 멘탈 -2)`,{money:-30,mental:-2})
+E(2,s=>s.family==='poor',s=>`밀린 공과금과 대출 이자가 부담이다. (-30만원, 멘탈 -2)`,{money:-30,mental:-2})
 );
 const ES=(sc,...a)=>Object.assign(E(...a),{sc});
 const boyS=s=>s.male&&sch(s)&&!s.delinqRoute, girlS=s=>!s.male&&ag(s)>=13&&civ(s), rt=s=>s.delinqRoute&&sch(s);
@@ -197,33 +190,7 @@ E(2,s=>jj(s,'항공 승무원'),s=>`시차 적응에 실패해 며칠간 비몽�
 E(2,s=>(s.trips||0)>=1&&civ(s),s=>`여행 사진을 정리하다 추억에 잠겼다. 또 떠나고 싶다. (행복 +4)`,{happy:4}),
 E(2,s=>(s.trips||0)>=2&&civ(s),s=>`여행에서 만난 외국인 친구와 연락을 이어가고 있다. (인맥 +4, 스펙 +2)`,{social:4,spec:2})
 );
-const bk=(s,k)=>s.stage==='biz'&&s.biz&&kindOf(s.biz)===k, trn=s=>s.stage==='trainee'&&s.trainee&&s.trainee.kind;
 EVENTS.push(
-/* --- 가게별 이벤트 --- */
-E(3,s=>bk(s,'chicken'),s=>`치킨 배달 주문이 폭주했다! 닭이 모자랄 지경이다. (+200만원, 체력 -4)`,{money:200,health:-4}),
-E(2,s=>bk(s,'chicken'),s=>`닭고기 원가가 갑자기 올랐다. 남는 게 별로 없다. (-120만원, 멘탈 -3)`,{money:-120,mental:-3}),
-E(3,s=>bk(s,'pizza'),s=>`도우를 던지는 모습에 손님들이 박수를 쳤다. (행복 +5, 인맥 +3, +80만원)`,{happy:5,social:3,money:80}),
-E(2,s=>bk(s,'pizza'),s=>`배달 기사님이 갑자기 그만뒀다. 직접 오토바이를 몰았다. (체력 -4, 멘탈 -3)`,{health:-4,mental:-3}),
-E(3,s=>bk(s,'meat'),s=>`회사 회식 단체 예약이 들어왔다! 불판이 쉴 틈이 없었다. (+300만원, 체력 -4)`,{money:300,health:-4}),
-E(2,s=>bk(s,'meat'),s=>`고깃값이 폭등했다. 메뉴 가격을 올릴지 고민이다. (-180만원, 멘탈 -3)`,{money:-180,mental:-3}),
-E(3,s=>bk(s,'burger'),s=>`신메뉴 버거가 SNS에서 화제가 됐다! (+250만원, 행복 +6)`,{money:250,happy:6}),
-E(2,s=>bk(s,'burger'),s=>`점심 피크 타임에 주문이 몰려 정신이 하나도 없었다. (체력 -3, 멘탈 -2, +70만원)`,{health:-3,mental:-2,money:70}),
-E(3,s=>bk(s,'cafe'),s=>`시그니처 음료가 인기를 끌었다. 단골이 늘었다. (+100만원, 행복 +5)`,{money:100,happy:5}),
-E(2,s=>bk(s,'cafe'),s=>`바로 옆에 대형 프랜차이즈 카페가 생겼다. (-120만원, 멘탈 -4)`,{money:-120,mental:-4}),
-E(3,s=>bk(s,'snack'),s=>`하교 시간에 학생 손님이 줄을 섰다. 떡볶이가 순삭이다. (+90만원, 행복 +4)`,{money:90,happy:4}),
-E(2,s=>bk(s,'snack'),s=>`떡볶이 소스 비법을 드디어 완성했다! (스펙 +3, 행복 +5)`,{spec:3,happy:5}),
-E(3,s=>bk(s,'pcbang'),s=>`신작 게임 출시로 가게가 만석이다! (+250만원, 체력 -3)`,{money:250,health:-3}),
-E(2,s=>bk(s,'pcbang'),s=>`컴퓨터 여러 대가 한꺼번에 고장 났다. 수리비가 만만치 않다. (-150만원, 멘탈 -3)`,{money:-150,mental:-3}),
-E(3,s=>bk(s,'shop'),s=>`유명 인플루언서가 우리 제품을 소개했다! 주문이 폭주했다. (+350만원, 행복 +7)`,{money:350,happy:7}),
-E(2,s=>bk(s,'shop'),s=>`반품 요청이 한꺼번에 몰려왔다. (-130만원, 멘탈 -4)`,{money:-130,mental:-4}),
-E(2,s=>s.stage==='biz'&&s.biz&&s.biz.mode==='franchise',s=>`본사에서 신메뉴와 마케팅을 지원해 주었다. 든든하다. (+80만원, 멘탈 +3)`,{money:80,mental:3}),
-E(2,s=>s.stage==='biz'&&s.biz&&s.biz.mode!=='franchise',s=>`나만의 메뉴로 단골들의 마음을 사로잡았다. (스펙 +3, 행복 +4)`,{spec:3,happy:4}),
-/* --- 장사 수련 --- */
-E(3,trn,s=>`사장님께 오랜 비법 레시피를 전수받았다. (스펙 +4, 행복 +4)`,{spec:4,happy:4},s=>{s.trainee.skill+=2}),
-E(3,trn,s=>`새벽 장보기에 따라나섰다. 힘들지만 하나씩 배워간다. (체력 -3, 스펙 +2)`,{health:-3,spec:2}),
-E(2,trn,s=>`진상 손님을 응대하는 법을 배웠다. 멘탈이 단단해진다. (멘탈 -2, 스펙 +3)`,{mental:-2,spec:3}),
-E(2,trn,s=>`손님의 따뜻한 칭찬 한마디에 보람을 느꼈다. (행복 +6)`,{happy:6}),
-E(2,trn,s=>`사장님과 가게 운영 이야기를 나누며 꿈이 구체적으로 그려졌다. (스펙 +3, 멘탈 +3)`,{spec:3,mental:3})
 );
 const EP=(...a)=>Object.assign(E(...a),{pr:true}), EPS=(sc,...a)=>Object.assign(E(...a),{pr:true,sc});
 const lv=s=>s.male?'여자친구':'남자친구';
@@ -363,7 +330,6 @@ function tick(){
       L(`${eun(n)} 연인과 결혼식을 올렸다! 💍 (행복 +15, -150만원)`,'big');applyFx({happy:15,mental:3});S.hist.push(`${S.year} 결혼 (${age()}세)`);
     }
     {const _d=S.lastDetailId;S.curDetail=_d;lifeAction(a,L,n);S.lastDetailId=_d;decisionAction(a,L,n);S.lastDetailId=_d;familyAction(a,L,n);S.lastDetailId=_d;tragedyAction(a,L,n);S.lastDetailId=_d;clergyAction(a,L,n);S.lastDetailId=_d;prisonAction(a,L,n);S.lastDetailId=null}
-    if(a==='startup'){S.pending='shopType';L(`${ga(n)} 자기 가게를 차리기로 마음먹었다. 어떤 가게를 열까?`,'big')}
     if(['club','hunting','blind','gwating'].includes(a)&&!meetMomentStart(a,L,n)){
       const base={club:.12,hunting:.18,blind:.35,gwating:.3}[a];
       const p=Math.min(.6,Math.max(.03,base*.75+S.social/350+S.happy/700+LB()*.5))*(mul>1?1.15:1)*MPF;
@@ -397,25 +363,6 @@ function tick(){
   }
   S.mo=0;
   S.stageT++;
-  if(S.stage==='biz'&&S.biz&&a!=='startup'){
-    const b=S.biz;b.t++;
-    const sp=SHOPS[kindOf(b)]||SHOPS.cafe,fr=b.mode==='franchise';
-    let inc=(S.spec+S.social*.6)*sp.inc+b.lvl*60+(b.staff||0)*110+(b.promo>0?100:0)+(b.menu||0)*40+(b.delivery?120:0)+(a==='parttime'?100:0)+ri(-380,330)*sp.vol*(fr?.6:1);
-    if((b.branches||1)>1)inc*=1+(b.branches-1)*.7;
-    if(b.group)inc*=2.5;
-    const rl=Math.random();
-    if(rl<.05){inc+=900;L(`SNS에서 입소문을 타 손님이 줄을 섰다! 🔥 (대박)`,'big')}
-    else if(rl<.15){inc-=600*(fr?.7:1);L(`예상치 못한 악재로 손님이 뚝 끊겼다… (매출 급락)`,'ev')}
-    inc=Math.round(inc)-150*(b.branches||1)-(b.staff||0)*60-(fr?40:0);
-    if(b.promo>0)b.promo--;
-    if((b.staff||0)>0)applyFx({mental:1});
-    const raw=S.money+inc;
-    if(raw<=0){S.money=0;b.neg++}else{S.money=raw;b.neg=0}
-    L(`${b.type} 이번 계절 순이익 ${inc>=0?'+':''}${inc}만원 (잔고 ${S.money}만원)`,inc>=0?'ev':'');
-    if(inc>350&&Math.random()<.3){b.lvl++;L(`단골이 늘며 가게가 자리를 잡아간다.`,'ev');applyFx({happy:3})}
-    if(b.neg>=3){L(`${ga(n)} 결국 가게 문을 닫았다. 허탈함만 남았다… (멘탈 -15, 행복 -10)`,'big');S.biz=null;S.stage='gap';S.stageT=0;S.prog=0;applyFx({mental:-15,happy:-10});S.hist.push(`${S.year} 폐업`)}
-    else if(b.t%4===0&&!S.pending)S.pending='bizManage';
-  }
   if(S.stage==='prison'&&S.prison){
     const pz=S.prison;applyFx({health:-1,mental:-3,happy:-3});pz.left--;
     if(pz.left<=0){
@@ -444,7 +391,7 @@ function tick(){
   }
   petUpkeep(a);lifeUpkeep();decisionUpkeep();familyUpkeep();tragedyUpkeep();darkUpkeep();debtUpkeep();clergyUpkeep();prisonUpkeep();balanceUpkeep();hardshipUpkeep();
   if(hasT('optimistic')&&S.mental<100)S.mental=cl(S.mental+1);
-  if(S.married){applyFx({happy:1});if(S.stage!=='job'&&S.stage!=='biz')S.money=Math.max(0,S.money-20)}
+  if(S.married){applyFx({happy:1});if(S.stage!=='job')S.money=Math.max(0,S.money-20)}
   /* 월급/용돈 */
   const st=S.stage;
   if(['middle','high'].includes(st))S.money+=fam().allow[0];
@@ -530,7 +477,7 @@ function advance(L){
   S.season++;
   if(S.season>3){S.season=0;S.year++}
   /* 입대: 남자 2021년 봄 */
-  if(S.male&&!S.slArmy&&S.year===ARMY_YEAR&&S.season===0&&['univ','gap','hunt','job','dropM','dropH','biz'].includes(S.stage)){
+  if(S.male&&!S.slArmy&&S.year===ARMY_YEAR&&S.season===0&&['univ','gap','hunt','job','dropM','dropH'].includes(S.stage)){
     S.prev=S.stage;S.stage='army';S.armyLeft=ARMY_SEASONS;L(`${eun(n)} 입대했다. 🪖 (${ARMY_SEASONS}계절 동안 군 복무)`,'big');S.hist.push(`${ARMY_YEAR} 입대`);S.pending='army';
   }
   if(S.year>=END_YEAR)finish();

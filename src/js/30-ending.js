@@ -3,10 +3,7 @@ function finish(){
   S.over=true;save();
   const n=S.name,h=S.happy;
   let title,sub;
-  if(S.stage==='biz'&&S.biz){
-    const bk=kindOf(S.biz),bs=SHOPS[bk]||SHOPS.cafe,be=BIZEND[bk]||BIZEND.cafe;
-    title=S.biz.group?`🏙️ ${S.biz.type} 그룹 총수 — 수많은 계열사를 거느린 재계의 큰손`:`${bs.ico} ${S.biz.type}${(S.biz.branches||1)>1?' '+S.biz.branches+'호점':''}${S.biz.mode==='franchise'?' (프랜차이즈)':''} 사장님 — ${S.money>=3000?be[0]:S.money>=1000?be[1]:be[2]}`;
-  }else if(S.job&&S.stage==='job'){
+  if(S.job&&S.stage==='job'){
     const j=S.job,tl=j.title;
     const PICON={'의사':'🩺','약사':'💊','간호사':'💉','변호사':'⚖️','공무원':'🏛️','회계사':'📊','기자':'📰','교사':'📚','체육교사':'🏅','아티스트':'🎤','개발자':'💻','엔지니어':'⚙️','연구원':'🔬','디자이너':'🎨','트레이너':'💪','강사':'🧑‍🏫','금융인':'💼','여행 가이드':'🧳','항공 승무원':'✈️'};
     const PLINE={'의사':'흰 가운을 입고 환자 앞에 섰다','약사':'동네 사람들의 건강을 지킨다','간호사':'3교대도 사명감으로 버틴다','변호사':'법정에서 약자의 편에 선다','공무원':'안정된 삶의 시작','회계사':'숫자로 회사를 지킨다','기자':'펜으로 세상을 기록한다','교사':'아이들 앞에 선 선생님','체육교사':'운동장이 곧 일터','아티스트':'드디어 무대 위에 섰다','개발자':'세상을 움직이는 코드를 쓴다','엔지니어':'만든 물건이 세상에 나간다','연구원':'연구실의 불빛이 미래를 밝힌다','디자이너':'아이디어를 형태로 만든다','트레이너':'건강한 몸을 만들어준다','강사':'지식을 나누는 사람','여행 가이드':'세계 곳곳을 안내하는 사람','항공 승무원':'하늘 위가 일터가 되었다'};
@@ -14,11 +11,9 @@ function finish(){
     title=j.tier==='수행'?`🛕 ${tl} — 고요한 정진의 길을 걷고 있다`:j.tier==='종교'?(tl==='교주'?'🌑 사이비 교단의 교주 — 신도들의 삶 위에 선 위태로운 자리':`✝️ ${tl} — 소명을 따라 사람들을 섬기는 길`):j.tier==='정치'?`🏛️ ${tl} — ${tl==='국회의원'?'금배지를 달고 국정의 한복판에 섰다':'지역의 목소리를 전하는 정치인이 되었다'}`:`${PICON[tl]||'💼'} ${j.tier==='전문직'?'':j.tier+' '}${tl||'직장인'} — ${PLINE[tl]||'사회의 일원이 되었다'}`;
   }else if(S.stage==='prison'&&S.prison){
     title=`⛓️ ${prisonName(S.prison)}에서 맞이한 ${AGE_CAP}살 — 출소까지 ${S.prison.left}계절이 남았다`;
-  }else if(S.stage==='trainee'&&S.trainee){
-    title=`🍳 ${S.trainee.kind&&SHOPS[S.trainee.kind]?SHOPS[S.trainee.kind].n+' ':''}가게 수련생 — 언젠가 내 가게를 꿈꾸며`;
   }else if(S.stage==='univ')title='🎓 늦은 대학 생활 — 천천히 가는 중';
   else if(S.stage==='army')title=`🪖 군 복무 중 — ${AGE_CAP}살의 가을은 길다`;
-  else if(S.money>=800)title='💼 알바로 모은 종잣돈 — 작은 가게를 열 준비';
+  else if(S.money>=800)title='💼 알바로 모은 종잣돈 — 다음을 준비하는 중';
   else if(S.stage==='hunt')title='📝 아직 취업 준비 중 — 오늘도 이력서 한 줄';
   else title='🌱 방황 중이지만 — 길은 아직 많다';
   sub=h>=70?`그래도 얼굴엔 웃음이 가득합니다. 행복한 ${AGE_CAP}살이에요.`:h>=40?`평범하게 흘러간 ${LIFE_YEARS}년. 그런대로 잘 컸어요.`:'마음 한구석이 공허합니다. 조금 더 따뜻하게 지켜봤더라면…';

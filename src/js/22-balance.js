@@ -8,9 +8,9 @@
 const BAL={
   happyGain:.5, mentalGain:.6,                              /* 한 달 단위가 되면서 결정이 더 자주 반영돼 예전보다 낮췄다 */
   adaptHappy:62, adaptMental:78, adaptDrop:2,                 /* 이 수치를 넘으면 매 계절 adaptDrop 만큼 내려감 */
-  stress:{job:{mental:-1,happy:-1},biz:{mental:-2,happy:-1},hunt:{mental:-1},prep:{mental:-2},grad:{mental:-1},gap:{happy:-1}},
+  stress:{job:{mental:-1,happy:-1},hunt:{mental:-1},prep:{mental:-2},grad:{mental:-1},gap:{happy:-1}},
   rebound:{below:50,gain:2},                                  /* 멘탈이 바닥이면 어느 정도 되살아난다 */
-  living:{job:260,biz:200,hunt:100,gap:100,prep:100,grad:100,trainee:80,univ:50}, marriedExtra:100
+  living:{job:260,hunt:100,gap:100,prep:100,grad:100,univ:50}, marriedExtra:100
 };
 function balanceUpkeep(){
   if(!S||['army','prison'].includes(S.stage))return;

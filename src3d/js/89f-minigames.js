@@ -79,7 +79,7 @@ window.MINIGAMES=window.MINIGAMES||{};
   function stageWatch(){try{if(S&&S.stage==='high')S.mgHigh=1;if(!S||S.over||S.mgDue)return;const d=S.mgDone||{};
     if(leftHigh())return;
     if(S.stage==='high'&&!d.c1&&choose('c1'))S.mgDue='c1';
-    else if((S.stage==='job'||S.stage==='biz')&&!d.c2&&choose('c2'))S.mgDue='c2'}catch(e){}}
+    else if(S.stage==='job'&&!d.c2&&choose('c2'))S.mgDue='c2'}catch(e){}}
   window.__mgDue=()=>{stageWatch();t2Watch();return !!(S&&!S.over&&S.mgDue&&!S.pending)};
   /* 개발용: 주소에 ?mg=c1a 를 붙이면 바로 그 게임을 해 본다 */
   try{const m=new URLSearchParams(location.search).get('mg');if(m)setTimeout(()=>{document.querySelectorAll('#opening').forEach(e=>e.remove());window.__runMinigame('test',{id:m,test:true}).then(r=>console.log('미니게임 결과',r))},1500)}catch(e){}

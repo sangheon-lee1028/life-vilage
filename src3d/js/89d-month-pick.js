@@ -9,7 +9,7 @@
   ACT.work={n:'일에 집중',i:'💼',fx:{spec:3,money:40,mental:-2,happy:-1}};
   NARR.work=n=>{const t=(S&&S.job&&S.job.title)||'일';return pick([`${eun(n)} ${t} 일에 온 힘을 쏟았다. 야근도 마다하지 않았다.`,`${ga(n)} 이번에는 일에만 집중했다. 선배가 "요즘 달라졌네" 하고 웃었다.`,`${eun(n)} 맡은 일을 끝까지 파고들었다. 실력이 한 뼘 자랐다.`])};
   try{W3_MAP.work={scene:'home',pose:'idle'}}catch(e){}
-  invalidRule('일터-없음',function(a){if(a==='work'){return (S&&(S.stage==='job'||S.stage==='biz'))?null:'일하는 곳이 없어요.'}},false,['work']);
+  invalidRule('일터-없음',function(a){if(a==='work'){return (S&&S.stage==='job')?null:'일하는 곳이 없어요.'}},false,['work']);
   /* 일에 집중한 달은 승진 근무 개월이 한 번 더 쌓인다 */
   hookPost('routeStep','month-pick-2',function(a,L){try{if(a==='work'&&S.stage==='job'&&S.job&&ROUTES[S.job.title]){const t=S.job.title,o=rtOf(t);rtSet(t,{m:(o.m||0)+1})}}catch(e){}});
 

@@ -40,8 +40,6 @@ const DEX=[
  {id:'rich1',cat:'돈·성공',ico:'💰',name:'자산 1억',rar:2,hint:'자산이 1억 원을 넘기면',desc:'통장 잔고와 투자 평가금이 1억 원을 넘었다.',test:()=>wealth()>=10000},
  {id:'rich5',cat:'돈·성공',ico:'💎',name:'자산 5억',rar:3,hint:'자산이 5억 원을 넘기면',desc:'또래들은 상상도 못 할 자산을 쌓았다.',test:()=>wealth()>=50000},
  {id:'rich10',cat:'돈·성공',ico:'🏦',name:'10억 부자',rar:4,hint:'돈 10억 이상 벌기',desc:'자산 10억 원을 돌파했다. 흔치 않은 성공이다.',test:()=>wealth()>=100000},
- {id:'chaebol',cat:'돈·성공',ico:'🏙️',name:'그룹 총수 (재벌)',rar:4,hint:'사업을 키워 그룹을 세우면',desc:'계열사를 거느린 그룹의 총수가 되었다.',test:()=>!!(S.biz&&S.biz.group)},
- {id:'franchise',cat:'돈·성공',ico:'🏬',name:'3호점 사장님',rar:2,hint:'가게를 여러 곳으로 넓히면',desc:'분점을 늘려 사업가의 길로 들어섰다.',test:()=>!!(S.biz&&(S.biz.branches||1)>=3)},
  {id:'stock200',cat:'돈·성공',ico:'📈',name:'주식 대박',rar:3,hint:'투자로 원금의 세 배를 만들면',desc:'주식 평가금이 원금의 세 배가 되었다.',test:()=>!!(S.stk&&S.stk.cost>=50&&S.stk.val>=S.stk.cost*3)},
  {id:'sf',cat:'특별',ico:'🦅',name:'특수부대 지원자',rar:2,hint:'신체 능력이 좋을 때 열리는 군대 길',desc:'혹독한 선발을 거쳐 특수부대에 들어갔다.',test:()=>S.armyType==='sf'||(S.hist||[]).some(h=>/특수부대 지원/.test(h))},
  {id:'sf_medal',cat:'특별',ico:'🎖️',name:'무공훈장',rar:4,hint:'특수부대의 실전 임무를 성공하면',desc:'적지 침투 작전을 완수하고 훈장을 받았다.',test:()=>!!S.medal},

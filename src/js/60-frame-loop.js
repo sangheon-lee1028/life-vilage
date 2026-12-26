@@ -28,12 +28,11 @@ function idleScene(){
   if(st==='army')return 'barracks';
   if(st==='job'&&S.job&&S.job.tier==='정치')return 'assembly';
   if(st==='job')return 'office';
-  if(st==='biz'||st==='trainee')return 'startup';
   if(st==='hunt')return 'library';
   if(st==='dropM'||st==='dropH'||st==='gap')return 'street';
   return 'room';
 }
-const SNAME={room:'🏠 집',school:'🏫 학교',campus:'🎓 캠퍼스',barracks:'🪖 부대',office:'🏢 회사',street:'🌆 거리',library:'📖 도서관',bullied:'😞 괴롭힘',cheat:'💔 충격',police:'🚔 경찰서',court:'⚖️ 재판',prison:'⛓️ 수감 생활',period:'🌙 힘든 날',guide:'🧳 여행 가이드',cabin:'✈️ 기내',startup:'🏪 가게',sad:'🌧️ 힘든 시기'};
+const SNAME={room:'🏠 집',school:'🏫 학교',campus:'🎓 캠퍼스',barracks:'🪖 부대',office:'🏢 회사',street:'🌆 거리',library:'📖 도서관',bullied:'😞 괴롭힘',cheat:'💔 충격',police:'🚔 경찰서',court:'⚖️ 재판',prison:'⛓️ 수감 생활',period:'🌙 힘든 날',guide:'🧳 여행 가이드',cabin:'✈️ 기내',sad:'🌧️ 힘든 시기'};
 function drawFx(t){
   const f=V.fx;
   if(f==='luck'){for(let i=0;i<14;i++)star((i*37)%W,((t*40+i*23)%H))}
@@ -65,7 +64,7 @@ function frame(){
   if(V.fx&&now<V.fxUntil){if(V3)villageFx(V.fx);else drawFx(t)}
   const playing=V.act&&now<V.until;
   {const sn=S.seen||(S.seen={});if(playing&&V.act&&!sn[V.act])sn[V.act]=S.year;if(S.dep>0&&!sn.depression)sn.depression=S.year;if(S.crisis>0&&!sn.crisis)sn.crisis=S.year}   /* 겪은 장면 기록: 엔딩 사진첩에 쓴다 */
-  const cap=(playing&&sc==='exercise'&&SPORTS[S.sport])?`${SPORTS[S.sport].ico} ${SPORTS[S.sport].n}`:(playing&&sc==='travel'&&DEST[S.dest])?`✈️ ${DEST[S.dest].n} 여행`:(!playing&&sc==='startup'&&bizKindNow())?`${SHOPS[bizKindNow()].ico} ${SHOPS[bizKindNow()].n}${S.stage==='trainee'?' (수련 중)':''}`:sc==='dept'?`🔬 ${S.major} 실습실`:sc==='campus'&&S.tier?`🎓 ${S.tier}`:(!(V.act&&now<V.until)&&SNAME[sc])||(ACT[sc]?`${ACT[sc].i} ${ACT[sc].n}`:SNAME[sc]);
+  const cap=(playing&&sc==='exercise'&&SPORTS[S.sport])?`${SPORTS[S.sport].ico} ${SPORTS[S.sport].n}`:(playing&&sc==='travel'&&DEST[S.dest])?`✈️ ${DEST[S.dest].n} 여행`:sc==='dept'?`🔬 ${S.major} 실습실`:sc==='campus'&&S.tier?`🎓 ${S.tier}`:(!(V.act&&now<V.until)&&SNAME[sc])||(ACT[sc]?`${ACT[sc].i} ${ACT[sc].n}`:SNAME[sc]);
   if(cap!==V.cap){V.cap=cap;capEl.textContent=cap}
   if(!V3)updateSceneImage(sc);
   world3dSync(typeof eraScene==='function'?eraScene(sc):sc);
