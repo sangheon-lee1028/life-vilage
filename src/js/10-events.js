@@ -73,7 +73,6 @@ E(2,s=>civ(s)&&ag(s)>=19,s=>`취미 동호회에 가입해 새 친구들을 사�
 E(2,s=>true,s=>`책 한 권에 푹 빠져 밤을 새웠다. (학업 +3, 멘탈 +3)`,{grade:3,mental:3}),
 E(2,s=>civ(s)&&ag(s)>=17,s=>`헬스장에 등록했다. 첫날은 의욕이 넘쳤다. (체력 +5)`,{health:5,money:-30}),
 E(2,s=>civ(s)&&ag(s)>=15,s=>`다이어트에 도전했다. 닭가슴살은 맛이 없다. (체력 +2, 행복 -1)`,{health:2,happy:-1}),
-E(3,s=>ag(s)>=18&&civ(s)&&!s.flags.lic,s=>`운전면허 시험에 합격했다! 도로주행은 간신히 통과했다. (스펙 +4, 행복 +4)`,{spec:4,happy:4,money:-100},s=>{s.flags.lic=1;s.hist.push(`${s.year} 운전면허 취득`)}),
 E(2,s=>(uni(s)||isJob(s))&&!s.flags.moved,s=>`처음으로 자취를 시작했다. 자유롭지만 빨래는 누가 해주지 않는다. (행복 +4, 멘탈 -2)`,{happy:4,mental:-2,money:-100},s=>{s.flags.moved=1;s.hist.push(`${s.year} 자취 시작`)}),
 E(3,s=>isJob(s)&&!s.flags.firstpay,s=>`첫 월급을 받았다! 부모님께 선물을 사드렸다. (행복 +6, -40만원)`,{happy:6,money:-40},s=>{s.flags.firstpay=1}),
 E(2,s=>outs(s)&&ag(s)>=17,s=>`알바 월급날! 통장에 찍힌 숫자가 반가웠다. (행복 +4, +40만원)`,{happy:4,money:40}),

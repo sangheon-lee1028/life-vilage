@@ -79,7 +79,6 @@ const W3_SETS=[
   ['subway','sit',['subway']],
   ['tarot','sit',['tarot']],
   ['blooddrive','sit',['blooddrive']],
-  ['road','sit',['driving','newcar']],
   ['gamble','game',['gamble']],
   ['electionnight','idle',['electionnight']],
   ['school','study',['academy']],
@@ -120,7 +119,6 @@ const W3_SETS=[
   ['school_booth','idle',['festbooth']],['school_stage','dance',['feststage']],
   ['graduation','wave',['gradfamily']],['graduation','peace',['gradfriends']],['graduation','idle',['gradletter','gradalone']],
   ['chuseok','sit',['chuseok']],
-  ['driving_school','sit',['driving','licenseschool']],
   ['delivery_run','run',['delivery','sidedelivery']],
   ['school_committee','idle',['schoolcommittee']],['school_service','walk',['schoolservice']],['school_suspend','sit',['schoolsuspend']],['anger_class','sit',['angerclass']],
   ['date_cafe','sit',['datecafe']],['date_book','sit',['datebook']],['date_river','walk',['dateriver']],['date_gallery2','gaze',['dategallery']],['date_picnic','sit',['datepicnic']],['date_tower2','gaze',['datetower']],
@@ -156,7 +154,7 @@ const W3_SETS=[
 if(typeof W3_EXTRA!=='undefined')W3_SETS.push(...W3_EXTRA);
 const W3_MAP=(()=>{const m={};for(const [scene,pose,names] of W3_SETS)for(const n of names)m[n]={scene,pose};return m})();
 const W3_SPORT={gym:['sport_gym','lift'],soccer:['sport_soccer','kick'],baseball:['sport_baseball','swing'],basketball:['sport_basketball','shoot'],swim:['sport_swim','swim'],run:['sport_run','run']};
-const W3_MOOD={murder:'dim',hit:'dim',police:'dim',court:'dim',prison:'dim',runaway:'night',duiroad:'night',gamble:'night',hermit:'dim',dvhome:'dim',cheat:'dim',affair:'dim',scamcall:'dim',bullied:'dim',sad:'dim',sneakers:'dim'};
+const W3_MOOD={murder:'dim',hit:'dim',police:'dim',court:'dim',prison:'dim',runaway:'night',gamble:'night',hermit:'dim',dvhome:'dim',cheat:'dim',affair:'dim',scamcall:'dim',bullied:'dim',sad:'dim',sneakers:'dim'};
 /* 직업·기업 형태에 따라 일터 3D 가 다르다: [장면, 자리에서의 포즈] */
 const JOB_PLACE={'의사':['clinic','sit'],'간호사':['hospital','idle'],'약사':['pharmacy','idle'],
   '교사':['school','idle'],'강사':['school','idle'],'체육교사':['sport_basketball','idle'],'트레이너':['sport_gym','idle'],

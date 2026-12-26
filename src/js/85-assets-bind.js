@@ -46,7 +46,7 @@ function endingImageIds(kind){
   else if(S.money>=800)ids.push('ending_savings');
   else if(S.stage==='hunt')ids.push('ending_hunt');
   else ids.push('ending_lost');
-  if(kind!=='order'&&kind!=='self'&&kind!=='crisis'){if(S.dep>0||S.mental<=20)ids.unshift('ending_depressed');else if(S.medal)ids.unshift('ending_medal');else if(S.stk&&S.stk.val>=300&&S.stk.val>=S.stk.cost*1.4)ids.unshift('ending_investor');else if(S.married&&(S.kidsList||[]).length)ids.unshift('ending_family');else if(S.pro&&S.pro.kind)ids.unshift('ending_athlete');else if(S.pet&&S.pet.bond>=60)ids.unshift('ending_pet');else if(S.partner)ids.splice(Math.max(0,ids.length-0),0,'ending_couple');if(!ids.includes('ending_medal')&&S.medal)ids.push('ending_medal');if(S.car)ids.push('ending_driver');if(S.money>=3000)ids.push('ending_rich')}
+  if(kind!=='order'&&kind!=='self'&&kind!=='crisis'){if(S.dep>0||S.mental<=20)ids.unshift('ending_depressed');else if(S.medal)ids.unshift('ending_medal');else if(S.stk&&S.stk.val>=300&&S.stk.val>=S.stk.cost*1.4)ids.unshift('ending_investor');else if(S.married&&(S.kidsList||[]).length)ids.unshift('ending_family');else if(S.pro&&S.pro.kind)ids.unshift('ending_athlete');else if(S.pet&&S.pet.bond>=60)ids.unshift('ending_pet');else if(S.partner)ids.splice(Math.max(0,ids.length-0),0,'ending_couple');if(!ids.includes('ending_medal')&&S.medal)ids.push('ending_medal');if(S.money>=3000)ids.push('ending_rich')}
   ids.push('ending_default');return ids;
 }
 /* ---------- 화면 연결: 지금 장면에 맞는 이미지 후보를 골라 SceneImg 에 맡긴다 ---------- */

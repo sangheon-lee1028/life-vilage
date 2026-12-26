@@ -292,10 +292,10 @@ function prisonName(p){return !p?'교도소':p.kind==='juvie'?'소년원':p.kind
 function startCrime(kind){
   S.crime={kind,att:null,army:S.stage==='army'};S.milCase=S.stage==='army';S.crimeRec=(S.crimeRec||0)+1;S.pending='police';
   V.act='police';V.start=performance.now();V.until=V.start+SCENE_MS;
-  addLog(kind==='theft'?'🚔 도둑질하다 경찰에 붙잡혔다…':kind==='assault'?'🚔 친구를 크게 다치게 해 경찰에 신고됐다. 피해 학생은 병원에 실려 갔다…':kind==='fraud'?'🚔 사기 가담 혐의로 경찰에 붙잡혔다…':kind==='dui'?'🚔 음주운전 사고로 경찰에 붙잡혔다. 큰 사고였다…':'🚔 돌이킬 수 없는 일이 벌어졌다. 한 사람의 목숨이 사라졌고, 경찰이 찾아왔다…','big');
+  addLog(kind==='theft'?'🚔 도둑질하다 경찰에 붙잡혔다…':kind==='assault'?'🚔 친구를 크게 다치게 해 경찰에 신고됐다. 피해 학생은 병원에 실려 갔다…':kind==='fraud'?'🚔 사기 가담 혐의로 경찰에 붙잡혔다…':'🚔 돌이킬 수 없는 일이 벌어졌다. 한 사람의 목숨이 사라졌고, 경찰이 찾아왔다…','big');
   applyFx({mental:-10,happy:-8});
 }
-CH.police={title:'🚔 경찰서에서 조사를 받는다',text:s=>{const k=(s.crime||{}).kind;if(k==='fraud')return '사기 가담 혐의로 경찰서에 연행됐다. 많은 사람의 삶을 무너뜨린 책임이 무겁게 다가온다.';if(k==='dui')return '음주운전 사고로 경찰서에 연행됐다. 피해자의 상태가 마음을 짓누른다.';if((s.crime||{}).army)return '헌병대에 연행되어 조사를 받는다. 군 형법에 따라 군사법원에서 재판을 받게 된다. 모든 것이 무너지는 순간이다.';return k==='theft'?'절도 혐의로 경찰서에 연행됐다. 조사를 받는 태도에 따라 결과가 달라질 수 있다.':k==='assault'?'폭행·상해 혐의로 경찰서에 불려 왔다. 피해 학생의 부모님이 고소했다.':'중대한 범죄 혐의로 경찰서에 연행됐다. 모든 것이 무너지는 순간이다.'},opts:[
+CH.police={title:'🚔 경찰서에서 조사를 받는다',text:s=>{const k=(s.crime||{}).kind;if(k==='fraud')return '사기 가담 혐의로 경찰서에 연행됐다. 많은 사람의 삶을 무너뜨린 책임이 무겁게 다가온다.';if((s.crime||{}).army)return '헌병대에 연행되어 조사를 받는다. 군 형법에 따라 군사법원에서 재판을 받게 된다. 모든 것이 무너지는 순간이다.';return k==='theft'?'절도 혐의로 경찰서에 연행됐다. 조사를 받는 태도에 따라 결과가 달라질 수 있다.':k==='assault'?'폭행·상해 혐의로 경찰서에 불려 왔다. 피해 학생의 부모님이 고소했다.':'중대한 범죄 혐의로 경찰서에 연행됐다. 모든 것이 무너지는 순간이다.'},opts:[
  {id:'confess',label:'모든 것을 자백하고 반성한다',desc:'형량이 줄어들 수 있어요'},
  {id:'lawyer',label:'변호사를 선임한다',desc:'-300만원. 형량이 크게 줄어들어요',lock:s=>(s.money<300&&s.family!=='rich')?'변호사 선임비 300만원 필요':null},
  {id:'silent',label:'묵비권을 행사한다',desc:'불리하게 작용할 수도 있어요'},
@@ -309,12 +309,12 @@ APPLY.police={
 CH.trial={title:'⚖️ 재판',text:s=>(s.crime&&s.crime.army)?'군사법원에서 재판이 열렸다. 결과를 받아들일 시간이다.':'재판 날이 왔다. 결과를 받아들일 시간이다.',opts:[{id:'attend',label:'재판에 출석한다',desc:'판결을 기다려요'}]};
 function verdict(){
   const c=S.crime,juv=(S.year-2000)<19,wasSchool=['middle','high'].includes(S.stage);
-  const base=juv?({theft:2,assault:3,homicide:10,fraud:5,dui:3}[c.kind]||2):({theft:4,assault:6,homicide:28,fraud:10,dui:6}[c.kind]||4);
+  const base=juv?({theft:2,assault:3,homicide:10,fraud:5}[c.kind]||2):({theft:4,assault:6,homicide:28,fraud:10}[c.kind]||4);
   const f=({confess:.7,lawyer:.55,deny:1.25,silent:1.1}[c.att]||1)*(['parent','partner'].includes(c.victim)?1.25:1);
   const years=Math.max(1,Math.round(base*f*(.8+Math.random()*.5)*(1+((S.crimeRec||1)-1)*.2)));
   V.act='court';V.start=performance.now();V.until=V.start+SCENE_MS;
-  if((c.kind==='theft'||c.kind==='assault'||c.kind==='dui')&&years<=2&&(c.att==='confess'||c.att==='lawyer')){
-    S.felony=true;S.crime=null;applyFx({mental:-6,happy:-6});S.hist.push(`${S.year} ${({assault:'상해',dui:'음주운전'}[c.kind]||'절도')}로 재판을 받고 ${juv?'보호관찰 처분':'집행유예'}`);
+  if((c.kind==='theft'||c.kind==='assault')&&years<=2&&(c.att==='confess'||c.att==='lawyer')){
+    S.felony=true;S.crime=null;applyFx({mental:-6,happy:-6});S.hist.push(`${S.year} ${({assault:'상해'}[c.kind]||'절도')}로 재판을 받고 ${juv?'보호관찰 처분':'집행유예'}`);
     return juv?'재판 결과 보호관찰 처분을 받았다. 다시는 같은 일을 반복하지 않겠다고 다짐했다. (멘탈 -6)':'재판부는 집행유예를 선고했다. 감옥에는 가지 않았지만 전과가 남는다. (멘탈 -6)';
   }
   if(wasSchool)S.hist.push(`${S.year} 학교를 떠나게 되었다`);

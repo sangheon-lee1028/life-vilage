@@ -110,7 +110,6 @@ xadd('u/uh','electionnight bk_buzzer_beater');
 xadd('u/utsh','dev_war_room');
 xadd('u/su','fin_crash vetn_night_er psy_er_night');
 xadd('u/s','covid_news');
-xadd('u/na','driving_school');
 xadd('u/n','sf_jump g_centrifuge prison_escape gamble');
 xadd('u/nr','idol_eval');
 xadd('u/nt','cult_lasttrain');
@@ -188,9 +187,9 @@ XEV.split(/\s+/).forEach(x=>{const [n,v]=x.split(':');if(!v)return;const [m,o]=v
 
 /* ── 하는 일(act)에 따른 주인공 표정: 장면 표정보다 먼저 ── */
 const XACT={};
-[['h','marry confess proposal anniversary csatdone visit dischargecal petadopt blind homeparty birthday gradfamily gradfriends gradletter hunting datecafe confess newcar stockup sfmedal'],
+[['h','marry confess proposal anniversary csatdone visit dischargecal petadopt blind homeparty birthday gradfamily gradfriends gradletter hunting datecafe confess stockup sfmedal'],
  ['s','sad dropout cheat bullied dvhome prison police court runaway funeral memorial heartfelt drama stockdown schoolsuspend hermit'],
- ['a','murder hit bully angerclass carfine sneakers'],['t','overtime moveout babycry duiroad snowwork sfsurvive'],['u','scam scamcall typhoon disappear vanish gamble carfender']
+ ['a','murder hit bully angerclass sneakers'],['t','overtime moveout babycry snowwork sfsurvive'],['u','scam scamcall typhoon disappear vanish gamble']
 ].forEach(([e,k])=>k.split(' ').forEach(a=>XACT[a]=e));
 
 /* ── 말풍선 대사: 그 말을 하는 사람의 표정 ── */
