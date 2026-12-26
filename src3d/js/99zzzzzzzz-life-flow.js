@@ -85,8 +85,10 @@
       for(const o of ok)if(!best||o._j[3]>best._j[3])best=o;
       if(best){const j=best._j;S.slPlan={name:j[0],ico:j[1],path:j[2],tier:j[3]};return true}
     }
-    const ps=(PATHS[S.major]||[]).filter(p=>p.title);
-    let bp=null;for(const p of ps)if(!bp||(p.pay||0)>(bp.pay||0))bp=p;
+    /* 재능으로 고를 직업이 없으면 전공에 맞는 직업으로. 반드시 직업 목록(DEX_JOB_KEEP) 안에서 고른다 */
+    const FALL={'컴퓨터공학':'개발자','기계·전자공학':'엔지니어','의학·약학':'치과의사','간호·보건':'간호사','경영·경제':'회계·세무사',
+      '인문·어문':'기자','법·행정':'검사','예체능':'디자이너','체육':'교사','교육':'교사'};
+    const bp=cpAllPaths().find(p=>p.title===FALL[S.major]);
     if(bp){S.slPlan={name:bp.title,ico:'',path:bp.id,tier:1};return true}
     return false;
   };
