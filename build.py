@@ -199,7 +199,7 @@ function w3dEnsure(k){const l=W3K[k];if(!l)return false;let ran=false;for(const 
 const W3PEND=new Set();function w3dPendSync(){W3PEND.clear();for(const e of W3E)if(!e.done&&e.a.size)for(const k of e.a)W3PEND.add(k)}
 W3DTOUCH=function(k){if(W3DREC||!W3PEND.has(k))return;w3dEnsure(k);w3dPendSync()};
 W3DNEED=function(k){if(W3DREC)return;if(w3dEnsure(k))return;
-  if(typeof EVV!=='undefined'){const v=EVV.find(x=>x.key===k);if(v&&!(v.base in SCENES_RAW))w3dEnsure(v.base)}};
+  if(typeof EVV!=='undefined'){const v=EVV.find(x=>x.key===k);if(v){if(!(v.base in SCENES_RAW))w3dEnsure(v.base);if(!(k in SCENES_RAW)&&typeof vxRegister==='function')vxRegister()}}};   /* 바탕은 있는데 변형이 빠진 경우(비운 뒤 다시 만든 장면)에도 다시 등록 */
 function w3dRunOne(){const e=W3E.find(x=>!x.done&&!x.released&&(!w3dLazy(x)||w3dWanted(x)));if(!e)return false;w3dRun(e);if(!e.done)return false;if(e.a.size)w3dPendSync();return true}
 w3dPendSync();
 if(!/[?&]w3dmap/.test(location.search))W3AUGQ.on=true;   /* 지도 만들 때는 예전처럼 바로 꾸며야 손대는 장면(a)이 기록된다 */
