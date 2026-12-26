@@ -8,6 +8,8 @@ const OWN={t2_dent:1,t2_hanmed:1,t2_psy:1,t2_vet:1,t2_pharm:1,t2_officer:1};
 /* 테마: o=실외 · w 벽 · f 바닥 · c 카운터 윗판 · cb 카운터 몸통 · sh 선반 물건 색 · sign/sub 간판 · sc 간판 글자색
    p 카운터 위 소품 · n NPC(이름·성별·옷) · me 내 직업 이름 · L 대화([0=NPC|1=나, 말]) */
 const T={
+c3_drive:{o:0,w:0xdce8f0,f:0x9aa4b4,c:0xdcc096,cb:0x8a98a0,sh:[0x3a78c8,0xf0c040,0xd8483a,0xf4f4f4],sign:'운전면허시험장',sub:'도로주행 접수',sc:'#1a5a9a',p:['paper','lamp','book','paper'],n:{nm:'시험 감독관',male:1,top:0xf2f2f2,jacket:null,bottom:0x2a3a5a},me:'스무 살',
+ L:[[0,'도로주행 시험이죠? 신분증 확인했어요.'],[1,'네! 드디어 스무 살이거든요.'],[0,'좋아요. 벨트 매는 것부터 볼게요.']]},
 c2_dinner:{o:0,w:0xf0d8b0,f:0xa87a50,c:0xc8945a,cb:0x7a4a2a,sh:[0x3a8a5a,0xd8483a,0xf0d060,0xf4f4f4],sign:'마을 숯불갈비',sub:'신입 환영 회식',sc:'#a82a1a',p:['bowl','lamp','bowl','bowl'],n:{nm:'부장님',male:1,top:0xf2f2f2,jacket:null,bottom:0x3a322a},me:'신입 사원',
  L:[[0,'자, 오늘은 자네 환영 회식이야!'],[1,'감사합니다, 부장님!'],[0,'그럼 고기는 막내가 굽는 거지? 허허.']]},
 c2_copier:{o:0,w:0xd8d4c8,f:0x8a96a8,c:0xc89a62,cb:0x8a6a48,sh:[0xe84a3a,0x2a78d8,0x2a9a5a,0xf4f4f4],sign:'복사실',sub:'회의 10분 전',sc:'#b83a2a',p:['paper','lamp','book','paper'],n:{nm:'팀장님',male:1,top:0xf0e8d8,jacket:null,bottom:0x3a3a48},me:'신입 사원',
@@ -180,7 +182,7 @@ function play(root,id,ctx){
   const key=new THREE.PointLight(0xfff0d8,.5,14);key.position.set(0,3.6,1.5);scene.add(key);
 
   /* ---- 취업 4종 전용 무대: 상대는 책상(식탁)에 앉고, 나는 그 옆에 선다 ---- */
-  const C2=/^c2_/.test(id),HOME=id==='c2_dress'||id==='c2_late',DIN=id==='c2_dinner',smokes=[];
+  const C2=/^c[23]_/.test(id),HOME=id==='c2_dress'||id==='c2_late',DIN=id==='c2_dinner',smokes=[];
   function board(w,h,px,x,y,z,draw){const cv=document.createElement('canvas');cv.width=px;cv.height=Math.round(px*h/w);draw(cv.getContext('2d'),cv.width,cv.height);
     const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));m.position.set(x,y,z);scene.add(m);return m}
   const sign=(title,sub,col,x,y,z)=>{BX(2.08,1.0,.06,0x8a6a48,x,y,z-.04);board(2,.92,400,x,y,z,(g,w,h)=>{g.fillStyle='#fbf8f2';g.fillRect(0,0,w,h);g.fillStyle=col;g.fillRect(0,0,w,16);g.textAlign='center';
@@ -216,7 +218,14 @@ function play(root,id,ctx){
       BX(.62,.035,.22,0x4a4e58,DX-.04,.965,DZ-.12);for(let i=0;i<3;i++)BX(.54,.012,.035,0xc8ccd4,DX-.04,.988,DZ-.18+i*.062);SP(.05,0x2a2c34,DX+.4,.97,DZ-.1).scale.y=.6;
       mug(id==='c2_coffee'?0xf4f4f4:0xd8483a,DX+.66,.945,DZ-.08);sheets(DX+.98,.945,DZ+.08,id==='c2_copier'?14:6);
       BX(.66,.16,.07,0x3a2a20,DX,1.02,DZ+.4);board(.6,.12,300,DX,1.02,DZ+.437,(g,w,h)=>{g.fillStyle='#f4e8c8';g.fillRect(0,0,w,h);g.fillStyle='#3a2a20';g.font="900 40px 'Noto Sans KR','Malgun Gothic',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(D.n.nm,w/2,h/2+2)})}
-    if(DIN){
+    if(id==='c3_drive'){
+      sign('운전면허시험장','도로주행 접수','#1a5a9a',-3.0,2.55,-3.16);clock(10,0,-.55,2.95,-3.15);
+      /* 창밖의 연습 코스와 연습차 */
+      BX(3.0,1.9,.06,0xf8f6f0,2.55,1.95,-3.18);BX(2.84,1.74,.03,MB(0xa8dcf8),2.55,1.95,-3.14);BX(2.84,.6,.02,MB(0x6a6e78),2.55,1.38,-3.12);for(let i=0;i<4;i++)BX(.3,.05,.01,MB(0xffd447),1.5+i*.7,1.25,-3.1);
+      BX(1.5,.34,.02,MB(0xf4f4f8),2.4,1.68,-3.09);BX(.85,.3,.02,MB(0xf4f4f8),2.3,1.98,-3.09);BX(.7,.2,.01,MB(0x3a4a5a),2.3,1.97,-3.075);BX(.36,.14,.02,MB(0xffd447),2.3,2.2,-3.09);for(const x of[1.9,2.9]){const w=CY(.18,.18,.03,MB(0x1a1a20),x,1.5,-3.07);w.rotation.x=Math.PI/2}
+      for(const x of[1.3,3.8]){CY(.01,.14,.42,0xe8702a,x,.21,-2.4);BX(.34,.05,.34,0xe8702a,x,.025,-2.4)}
+      plant(-3.9,-2.6,1.2)}
+    else if(DIN){
       sign('마을 숯불갈비','신입 환영 회식','#a82a1a',-3.0,2.55,-3.16);clock(7,0,2.0,2.9,-3.15);
       BX(14,1.0,.08,0x7a4a2a,0,.5,-3.17);
       [['삼겹살 14,000',.1,2.5],['냉면 8,000',3.2,2.2]].forEach(([s,x,y])=>{BX(1.7,.55,.05,0x5a2a1a,x,y,-3.18);board(1.6,.46,320,x,y,-3.14,(g,w,h)=>{g.fillStyle='#fff4d8';g.fillRect(0,0,w,h);g.fillStyle='#a82a1a';g.textAlign='center';g.textBaseline='middle';g.font="900 40px 'Noto Sans KR','Malgun Gothic',sans-serif";g.fillText(s,w/2,h/2+2,w-20)})});
@@ -437,10 +446,10 @@ function play(root,id,ctx){
   function fitPer(p,h){const hb=new THREE.Box3().setFromObject(p.g),H=Math.max(1.2,hb.max.y-hb.min.y);p.g.scale.multiplyScalar(h/H)}
   function fb(top){const g=new THREE.Group();BX(.5,.9,.34,top,0,.9,0,g);BX(.36,.36,.36,0xffdcc0,0,1.55,0,g);return{g}}
   const MECO={t2_acrobat:'곡예사',t2_actor:'배우',t2_agent:'상담원',t2_arch:'고고학자',t2_barista:'바리스타',t2_baseball:'야구선수',t2_basketball:'농구선수',t2_blend:'가짜 식품업자',t2_cabin:'승무원',t2_cook:'요리',t2_creator:'크리에이터',t2_cult:'교주',t2_daycare:'어린이집 교사',t2_dent:'치과의사',t2_designer:'디자이너',t2_dev:'개발자',t2_diplomat:'외교관',t2_eng:'엔지니어',t2_farm:'농부',t2_film:'영화감독',t2_fin:'금융인',t2_fire:'소방관',t2_guide:'여행 가이드',t2_hair:'미용사',t2_hanmed:'한의사',t2_heavy:'건축·정비',t2_idol:'아이돌',t2_king:'지역의 왕',t2_lawyer:'법조인',t2_magic:'마술사',t2_merc:'불법 용병',t2_missk:'미스코리아',t2_monk:'스님',t2_nasa:'NASA 연구원',t2_nco:'부사관',t2_ocean:'해양 탐사원',t2_odds:'승부조작 브로커',t2_officer:'장교',t2_organ:'장기매매 브로커',t2_painter:'화가·사진작가',t2_pastor:'목사',t2_pharm:'약사',t2_piano:'피아니스트',t2_pilot:'전투기 조종사',t2_polar:'극지 연구원',t2_police:'경찰관',t2_politician:'정치인',t2_progamer:'프로게이머',t2_psy:'정신과 의사',t2_rapper:'래퍼',t2_reporter:'기자',t2_scam:'로맨스 스캠 사기꾼',t2_sf:'특수부대',t2_singer:'가수',t2_soccer:'축구선수',t2_spy:'정보요원',t2_swim:'수영선수',t2_tax:'회계·세무사',t2_teacher:'교사',t2_tomb:'도굴·밀렵꾼',t2_vet:'수의사',t2_voice:'보이스피싱 총책',t2_wine:'소믈리에',t2_wreck:'사이버 렉카'},PACO={t2_arch:'고고학자',t2_agent:'상담원',t2_barista:'바리스타',t2_cabin:'승무원',t2_cook:'요리',t2_daycare:'어린이집 교사',t2_dev:'개발자',t2_film:'영화감독',t2_fire:'소방관',t2_hair:'미용사',t2_heavy:'건축·정비',t2_monk:'스님',t2_nasa:'NASA 연구원',t2_nco:'장교',t2_pilot:'전투기 조종사',t2_polar:'극지 연구원',t2_police:'경찰관',t2_rapper:'래퍼',t2_reporter:'기자',t2_sf:'특수부대',t2_spy:'정보요원',t2_teacher:'교사',t2_wine:'소믈리에'};
-  let me=person({costume:MECO[id],noProp:true,male,age:/^c1/.test(id)?16:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:id==='c2_late'||id==='c2_coffee'||id==='c2_copier'||id==='c2_dinner'?{top:0xf2f2f2,jacket:0x233a6a,bottom:0x202028,shoe:0x141418,skirt:false,tie:male?0x1c3a7a:null,ribbon:male?null:0x1c3a7a}:id==='c2_dress'?{top:0x9ad0e8,bottom:0x9ad0e8,jacket:null,tie:null,ribbon:null,skirt:false,shoe:0xf0a0b8}:Object.assign({},SS.outfit||{})});
+  let me=person({costume:MECO[id],noProp:true,male,age:/^c1/.test(id)?16:/^c3/.test(id)?20:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:id==='c2_late'||id==='c2_coffee'||id==='c2_copier'||id==='c2_dinner'?{top:0xf2f2f2,jacket:0x233a6a,bottom:0x202028,shoe:0x141418,skirt:false,tie:male?0x1c3a7a:null,ribbon:male?null:0x1c3a7a}:id==='c2_dress'?{top:0x9ad0e8,bottom:0x9ad0e8,jacket:null,tie:null,ribbon:null,skirt:false,shoe:0xf0a0b8}:Object.assign({},SS.outfit||{})});
   if(!me)me=fb(0x2a3a5a);else fitPer(me,1.85);me.g.position.set(.62,0,2.3);me.g.rotation.y=Math.PI;scene.add(me.g);
-  const N=D.n||{};const nOut={top:N.top||0xffffff,bottom:N.bottom||0x3a3a4a};if(N.jacket)nOut.jacket=N.jacket;if(N.tie)nOut.tie=N.tie;if(N.cap)nOut.cap=N.cap;if(N.helmet)nOut.helmet=N.helmet;if(N.bald)nOut.bald=true;if(/^c2/.test(id))Object.assign(nOut,{jacket:null,tie:null,ribbon:null,skirt:false});
-  let npc=person({costume:PACO[id],noProp:true,male:!!N.male,age:N.bald?60:id==='c2_dinner'?53:id==='c2_copier'?36:/^c2/.test(id)?24:42,skin:0xf6d2b4,outfit:nOut});
+  const N=D.n||{};const nOut={top:N.top||0xffffff,bottom:N.bottom||0x3a3a4a};if(N.jacket)nOut.jacket=N.jacket;if(N.tie)nOut.tie=N.tie;if(N.cap)nOut.cap=N.cap;if(N.helmet)nOut.helmet=N.helmet;if(N.bald)nOut.bald=true;if(/^c[23]/.test(id))Object.assign(nOut,{jacket:null,tie:null,ribbon:null,skirt:false});
+  let npc=person({costume:PACO[id],noProp:true,male:!!N.male,age:N.bald?60:id==='c2_dinner'?53:id==='c2_copier'?36:/^c3/.test(id)?45:/^c2/.test(id)?24:42,skin:0xf6d2b4,outfit:nOut});
   if(!npc)npc=fb(N.top||0xffffff);else fitPer(npc,1.85);if(/^c[12]/.test(id))npc.g.position.set(-1.15,0,1.25);else npc.g.position.set(0,0,-.95);scene.add(npc.g);   // 공통 게임: 상대는 책상 앞에
   if(C2){
     npc.g.scale.multiplyScalar(2.05/1.85);me.g.scale.multiplyScalar(2.0/1.85);
