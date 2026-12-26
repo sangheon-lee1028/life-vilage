@@ -57,16 +57,6 @@ basketball:'야외 농구 코트에서 점프슛을 쏘는 주인공과 친구�
 swim:'수영장 레인에서 물살을 가르는 주인공, 물에 반짝이는 빛과 레인 라인. 시원하고 고요한 분위기.',
 run:'해 질 녘 강변 산책로를 달리는 주인공, 운동복과 이어폰, 길게 늘어진 그림자. 상쾌한 분위기.'
 };
-const SHOP_DESC={
-chicken:'저녁 무렵 불 켜진 치킨집 앞, 튀김 냄새 나는 주방에서 일하는 사장 주인공과 줄 선 손님들(간판 글자 없음). 따뜻하고 활기찬 분위기.',
-pizza:'화덕에서 갓 나온 피자를 자르는 사장 주인공, 따뜻한 조명과 테이블 손님들(간판 글자 없음). 고소하고 아늑한 분위기.',
-meat:'불판 위에서 고기를 굽는 사장 주인공과 손님으로 북적이는 고깃집, 연기와 따뜻한 조명(간판 글자 없음). 시끌벅적한 분위기.',
-burger:'카운터 안에서 햄버거를 포장하는 사장 주인공, 밝은 조명과 손님들(브랜드·글자 없음). 활기찬 분위기.',
-cafe:'아기자기한 소품과 화분이 놓인 작은 카페에서 라테 아트를 하는 사장 주인공, 창가 손님들. 햇살 좋은 아늑한 분위기.',
-snack:'떡볶이와 튀김, 어묵이 김을 내는 분식집에서 사장 주인공이 학생 손님들에게 건네는 모습(간판 글자 없음). 정겹고 따뜻한 분위기.',
-pcbang:'줄지어 놓인 모니터와 게이밍 의자, 형광 조명 아래 손님들이 게임하는 PC방 카운터의 사장 주인공. 약간 어두운 네온 분위기.',
-shop:'작은 방(사무실)에서 택배 상자를 포장하고 노트북으로 주문을 확인하는 온라인 쇼핑몰 사장 주인공. 박스와 테이프, 활기찬 분위기.'
-};
 /* manifest 에 합치기: 직업·회사·여행·운동·가게·엔딩, 이벤트에는 배경 장면 설명을 덧붙임 */
 (function(){
   const base=assetManifest;
@@ -79,8 +69,6 @@ shop:'작은 방(사무실)에서 택배 상자를 포장하고 노트북으로 
       else if(r.kind==='jobs'&&id.startsWith('tier_')){const t=Object.keys(TIER_KEY).find(k=>'tier_'+TIER_KEY[k]===id);if(t&&TIER_DESC[t])r.desc='회사 종류 · '+t+' — '+TIER_DESC[t]}
       else if(r.kind==='events'&&(m=id.match(/^travel_(\w+)$/))&&DEST_DESC[m[1]])r.desc='여행 · '+DEST[m[1]].n+' — '+DEST_DESC[m[1]];
       else if(r.kind==='events'&&(m=id.match(/^exercise_(\w+)$/))&&SPORT_DESC[m[1]])r.desc='운동 · '+SPORTS[m[1]].n+' — '+SPORT_DESC[m[1]];
-      else if(r.kind==='events'&&(m=id.match(/^startup_(\w+)$/))&&SHOP_DESC[m[1]])r.desc='가게 · '+SHOPS[m[1]].n+' — '+SHOP_DESC[m[1]];
-      else if(r.kind==='endings'&&(m=id.match(/^ending_biz_(\w+)$/))&&SHOP_DESC[m[1]])r.desc='엔딩 · 가게 '+SHOPS[m[1]].n+' — '+AGE_CAP+'살, 자기 가게의 사장님이 된 주인공. '+SHOP_DESC[m[1]]+' 해 질 녘 하루를 마무리하는 뿌듯한 분위기.';
       else if(r.kind==='endings'&&id.startsWith('ending_job_')){const t=Object.keys(JOB_KEY).find(k=>'ending_job_'+JOB_KEY[k]===id);if(t&&JOB_DESC[t])r.desc='엔딩 · 직업 '+t+' — '+AGE_CAP+'살, 자리를 잡은 주인공. '+JOB_DESC[t]+' 해 질 녘의 따뜻한 빛, 한 해를 마무리하는 여운.'}
       else if(r.kind==='endings'&&id.startsWith('ending_tier_')){const t=Object.keys(TIER_KEY).find(k=>'ending_tier_'+TIER_KEY[k]===id);if(t&&TIER_DESC[t])r.desc='엔딩 · 회사 종류 '+t+' — '+AGE_CAP+'살, 직장인이 된 주인공. '+TIER_DESC[t]+' 해 질 녘의 따뜻한 빛, 여운이 남는 분위기.'}
       else if(r.kind==='events'&&id.startsWith('ev_')&&r.fallback&&SCENE_DESC[r.fallback]&&!r.desc.includes('배경:'))r.desc=r.desc+' (배경: '+SCENE_DESC[r.fallback]+')';

@@ -87,7 +87,7 @@
       /* 가게·조직처럼 그 상황이 돼야만 선택지가 생기는 창은, 그 상황을 하나씩 만들어 보고 선택지를 모은다 */
       const base0=JSON.stringify(S);
       const SITU=[
-        ...(typeof SHOPS!=='undefined'?Object.keys(SHOPS).map(k=>s=>{s.bizPick=k}):[]),
+        
         ...(typeof GANG_T!=='undefined'?GANG_T.map((_,t)=>s=>{s.gang=Object.assign({rep:50,heat:20,turf:2},s.gang||{},{tier:t})}):[])];
       function optsAny(c){const r=optsSafe(c);if(r)return r;const seen=new Map();
         for(const f of SITU){S=JSON.parse(base0);try{f(S);for(const o of (optsOf(c)||[]))if(o&&o.id&&!seen.has(o.id))seen.set(o.id,o)}catch(e){}}

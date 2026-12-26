@@ -192,10 +192,6 @@ function world3dTargetRaw(sc){
   if(sc==='honeymoon'){scene='travel_'+((S.hmDone&&DEST[S.hmDone])?S.hmDone:'jp');pose='walk'}   // 신혼여행: 결혼식장이 아니라 다녀온 나라에서 둘이 걷는다
   else if(sc==='travel'){scene='travel_'+((S.dest&&DEST[S.dest])?S.dest:'kr');pose='walk'}
   else if(sc==='exercise'){const w=W3_SPORT[(S.sport&&SPORTS[S.sport])?S.sport:'run'];scene=w[0];pose=w[1]}
-  else if(/^(startup|biz(open|close|hire|sns|menu|delivery))$/.test(sc)){
-    const k=S.biz?kindOf(S.biz):(S.trainee&&S.trainee.kind)||'cafe',kk=SHOPS[k]?k:'cafe';
-    if(kk==='pcbang'){scene='pcbang';pose='idle'}else{scene='shop_'+kk;pose=kk==='shop'?'game':'idle'}
-  }
   else{const t=W3_MAP[sc];if(!t)return null;scene=t.scene;pose=t.pose;vsc=t.v||'';vof=t.o||''}
   const J=S.stage==='job'&&S.job,monk=!!(J&&J.tier==='수행'),clergy=!!(J&&J.tier==='종교'),cult=clergy&&J.title==='교주';
   if(sc==='office'&&(monk||clergy)){   // 성직자·수행자의 평소 일터

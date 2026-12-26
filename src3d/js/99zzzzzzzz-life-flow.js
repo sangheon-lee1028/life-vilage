@@ -258,7 +258,7 @@ LCBK('jobfair_card','🏢 박람회에서 받은 명함의 담당자에게 문�
  *   3) 선택창(S.pending, 퀘스트·이야기)   → tick 이 끝난 뒤 GATE.pend 표와 글 규칙으로 걸러 안 맞으면 없던 일로 한다
  * 규칙을 더하고 싶으면 아래 세 표(ACT·PEND·TEXT)에 한 줄만 쓰면 된다. 막힌 기록은 GATE.log 에 센다. */
 const GATE=(function(){
-  const age=()=>S.year-2000,hasJob=s=>s.stage==='job'||s.stage==='biz';
+  const age=()=>S.year-2000,hasJob=s=>s.stage==='job';
   const log={};const hit=(kind,id,why)=>{const k=kind+':'+id+' · '+why;log[k]=(log[k]||0)+1};
   /* 1) 행동: 이름 → s=>막는 이유(글)나 null */
   const ACT={

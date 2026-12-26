@@ -16,7 +16,7 @@ const INT_GAP={love:{partner:4,single:6},work:{any:3},sport:{like:3,lazy:6}};
       S.slInt=S.slInt||{};const I=S.slInt;
       for(const k of Object.keys(I))if(I[k]>0)I[k]--;
       /* 헌팅포차는 대학생 때 위주. 직장인이 되면 평소 노는 곳이 클럽이다 */
-      if(a==='hunting'&&['job','biz'].includes(S.stage))a='club';
+      if(a==='hunting'&&S.stage==='job')a='club';
       const kind=INT_KIND[a];
       if(kind){
         /* 한 번 나온 종류는 한동안 쉬고, 방금 다른 끼어들기가 있었다면 한 달 쉰다 */

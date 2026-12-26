@@ -43,7 +43,7 @@ APPLY.cl_chuseok={
  grave:()=>{playD('seongmyo');applyFx({mental:3,happy:1});return '🪦 산소 앞에 국화와 과일을 놓고 절을 올렸다. 가을바람에 풀이 흔들렸고 마음이 이상하게 고요해졌다. (멘탈 +3, 행복 +1)'},
  meet:()=>{playD('chuseok');if(Math.random()<.7){applyFx({happy:6,mental:2,social:2});return '💑 연인을 처음 가족에게 소개했다. 할머니가 송편을 한 움큼 쥐여 주셨고 엄마는 "밥은 잘 먹이냐"고 물으셨다. 어색했지만 다정한 하루였다. (행복 +6, 멘탈 +2)'}applyFx({happy:1,mental:-3});return '💑 연인을 소개했지만 친척들의 질문 공세에 두 사람 모두 진땀을 뺐다. 돌아오는 길에 마주 보고 한참 웃었다. (행복 +1, 멘탈 -3)'}
 };
-function overseasNow(a){return (S.abroadT>0)||(a==='travel'&&!!(DEST[S.dest]||{}).ov)}
+function overseasNow(a){return (a==='travel'&&!!(DEST[S.dest]||{}).ov)}
 function calendarMoment(a,L){
   /* 졸업식은 학교마다 꼭 한 번: 그 달에 작은 갈림길이 먼저 잡혀도 밀어내고 연다(놓치면 다음 달) */
   if(!S.over&&S.name&&(S.stage==='middle'||S.stage==='high')&&S.stageT>=(S.stage==='middle'?MIDDLE_LEN-1:11)&&(monthNo()===12||monthNo()===1||monthNo()===2)&&(!S.pending||/^(lt_|dm_|tm_)/.test(S.pending))){

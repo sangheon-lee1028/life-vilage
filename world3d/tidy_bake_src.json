@@ -32,7 +32,7 @@
 "05-0230-detail2.js": "9a30092da60e0c94cce98aa34ea4ea20",
 "05-0240-grief.js": "38225976ecddad8d4ef70cb04168db59",
 "05-0250-waterpark.js": "39bde2988dea57220564a53fce56911f",
-"05-0260-actprops.js": "303ec73b37677fe9cef5c33a0baad5ab",
+"05-0260-actprops.js": "52b33470ec1aa295c82f221fc8993e9f",
 "05-0270-more-scenes.js": "d01ec77cccc5a1ff64c3d721d3461fc8",
 "05-0280-esports.js": "fed72f5905a4a09185235006f00b6218",
 "05-0290-stadiums.js": "32d3773b5365a89792a5575b3d443d85",
@@ -272,10 +272,10 @@
 "05-2499e-novel-rooms20.js": "dd18db16fc31542084b6e9977ccb9650",
 "05-2500-expressions.js": "e73bbeb45d793548b214ac889d81ec8e",
 "05-2600-daily-events.js": "e816643c40ce0839c6988eb5c5a0cd48",
-"06-stage.js": "074e10fc1b5fb3857f8f89daf4c3d4d0",
+"06-stage.js": "5e2b4a28a41e6ced317df00251187087",
 "06b-rooms-polish.js": "c2a318ddbaebcbf5bdd553c09f36e716",
 "07-proto-ui.js": "620c35ba1029e89bb321acb53163d20b",
 "08-cover-scenes.js": "42b219f31b8f207bac939dd585941c8e",
-"08-game-api.js": "4f9e19a24daa641076383f58b31b0f71",
+"08-game-api.js": "e62e403767c603dcc9e6ed39f18c04f2",
 "08-live-cover.js": "5a45d868c2371e98959ac6e04540fc85"
 }

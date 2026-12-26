@@ -37,10 +37,8 @@ const jobImageIds=j=>{const a=[];if(j&&j.title&&JOB_KEY[j.title])a.push({kind:'j
 function endingImageIds(kind){
   const ids=[];
   if(kind==='order'||kind==='self'||kind==='crisis'){ids.push('ending_'+kind,'ending_death')}
-  else if(S.stage==='biz'&&S.biz){const k=kindOf(S.biz);if(S.biz.group)ids.push('ending_chaebol');ids.push('ending_biz_'+k,'ending_biz')}
   else if(S.job&&S.stage==='job'){const j=S.job;if(JOB_KEY[j.title])ids.push('ending_job_'+JOB_KEY[j.title],{kind:'jobs',id:'job_'+JOB_KEY[j.title]});   /* 직업 엔딩 전용 사진이 없으면 결과 화면용 직업 사진을 그대로 쓴다 */if(TIER_KEY[j.tier])ids.push('ending_tier_'+TIER_KEY[j.tier]);ids.push('ending_job')}
   else if(S.stage==='prison')ids.push('ending_prison');
-  else if(S.stage==='trainee')ids.push('ending_trainee');
   else if(S.stage==='univ')ids.push('ending_univ');
   else if(S.stage==='army')ids.push('ending_army');
   else if(S.money>=800)ids.push('ending_savings');
@@ -54,7 +52,6 @@ function actionImageIds(sc){
   const a=[];
   if(sc==='travel'&&S.dest)a.push(`travel_${S.dest}`);
   if(sc==='exercise'&&S.sport)a.push(`exercise_${S.sport}`);
-  if(sc==='startup'&&typeof bizKindNow==='function'&&bizKindNow())a.push(`startup_${bizKindNow()}`);
   a.push(sc);return a.map(id=>({kind:'events',id}));
 }
 function updateSceneImage(sc){
@@ -102,11 +99,9 @@ const ENDING_DESC={
   crisis:'지친 주인공이 어두운 방에서 웅크려 앉아 있고, 창밖으로 희미하게 새벽빛이 스며드는 장면. 힘들지만 아주 작은 희망이 보이는 분위기.',
   death:'촛불 하나가 켜진 어두운 방, 빈 의자와 놓인 소품들. 직접 묘사 없이 고요하고 애도하는 분위기.',
   job:'자리를 잡은 주인공이 일터 앞에서 만족스럽게 미소 짓는 장면. 해 질 녘의 따뜻한 빛.',
-  biz:'자기 가게 문을 닫고 간판 불을 끄며 뿌듯하게 하루를 마무리하는 사장 주인공. 저녁 거리의 따뜻한 불빛.',
   prep:'시험 준비생 주인공이 늦은 밤 독서실이나 책상에서 두꺼운 수험서를 펴 놓고 합격을 향해 아직 도전 중인 모습. 지쳤지만 눈빛은 단단한 분위기.',
   prep_artist:'무명 아티스트 주인공이 작은 연습실이나 길거리 무대에서 악기나 마이크를 들고 무대를 꿈꾸며 아직 달리는 모습. 따뜻한 조명, 희망과 외로움이 섞인 분위기.',
   prison:'교도소에 수감된 채 26살을 맞은 주인공. 창살 사이로 비치는 저녁 햇빛과 고개 숙인 실루엣. 직접적인 폭력 없이 쓸쓸한 분위기, 출소를 기다리는 모습.',
-  trainee:'작은 가게에서 앞치마를 두르고 사장님께 기술과 비법을 배우는 수련생 주인공. 주방이나 작업대 앞에서 선배의 손놀림을 열심히 따라 하는 따뜻하고 성실한 분위기. 아이돌 연습실이 아님.',
   univ:'늦게 시작한 대학 생활. 주인공이 한적한 캠퍼스에서 책을 안고 천천히 걸어가는 모습. 차분하고 느긋한 희망의 분위기.',
   army:'군 복무 중인 주인공이 가을 저녁 부대 연병장이나 막사 앞에서 군복 차림으로 먼 하늘을 바라보는 모습. 길고 고요한 분위기.',
   savings:'알바로 모은 종잣돈으로 작은 가게를 열 준비를 하는 주인공. 빈 가게 앞에서 열쇠와 통장을 들고 설레며 서 있는 모습. 희망찬 아침 분위기.',
@@ -122,11 +117,9 @@ function assetManifest(){
   Object.keys(SC).sort().forEach(n=>add('events',n,(SCENE_DESC[n]||SNAME[n]||'')+' (장면 이름 — 여러 이벤트가 공유)','기존 캔버스 그림'));
   Object.keys(DEST).forEach(k=>add('events','travel_'+k,'여행 · '+DEST[k].n,'travel'));
   Object.keys(SPORTS).forEach(k=>add('events','exercise_'+k,'운동 · '+SPORTS[k].n,'exercise'));
-  Object.keys(SHOPS).forEach(k=>add('events','startup_'+k,'가게 · '+SHOPS[k].n,'startup'));
   Object.keys(JOB_KEY).forEach(t=>add('jobs','job_'+JOB_KEY[t],'직업 · '+t,'office'));
   Object.keys(TIER_KEY).forEach(t=>add('jobs','tier_'+TIER_KEY[t],'회사 종류 · '+t,'office'));
-  ['order','self','crisis','death','default','job','biz','prison','trainee','univ','army','savings','hunt','lost'].forEach(k=>add('endings','ending_'+k,'엔딩 · '+k+' — '+(ENDING_DESC[k]||''),'이모지'));
-  Object.keys(SHOPS).forEach(k=>add('endings','ending_biz_'+k,'엔딩 · 가게 '+SHOPS[k].n,'ending_biz'));
+  ['order','self','crisis','death','default','job','prison','univ','army','savings','hunt','lost'].forEach(k=>add('endings','ending_'+k,'엔딩 · '+k+' — '+(ENDING_DESC[k]||''),'이모지'));
   Object.keys(TIER_KEY).forEach(t=>add('endings','ending_tier_'+TIER_KEY[t],'엔딩 · 회사 종류 '+t,'ending_job'));
   return rows;
 }

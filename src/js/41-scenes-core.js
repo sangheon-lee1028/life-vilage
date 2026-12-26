@@ -90,14 +90,6 @@ SC.marry=t=>{
   char(108,98,{pose:'cheer',t:t+.5,l:{hair:'#3b2a1e',shirt:'#fff',pants:'#fff',skin:'#f6d2b0',long:true}});
   for(let i=0;i<24;i++)R((i*37+Math.sin(t+i)*6)%W,(t*30+i*13)%H,2,2,['#ff9ab8','#ffe066','#9fd3f2','#fff'][i%4]);
 };
-SC.startup=t=>{
-  R(0,0,W,H,'#f3ead8');R(0,76,W,32,'#b98a5c');
-  for(let i=0;i<12;i++)R(i*16,8,16,14,i%2?'#fff':'#e24a4a');R(0,22,W,2,'#a33');
-  R(66,28,60,12,'#3a2a1a');R(70,32,52,4,'#ffd34d');R(20,44,36,26,'#9fd3f2');R(150,44,22,10,'#2d8f4a');R(153,47,16,4,'#fff');
-  R(40,74,110,14,'#7a5a3a');R(40,72,110,3,'#a67c4e');char(96,86,{pose:'stand',t,mood:1});
-  const x=((t*26)%260)-30;char(x,104,{pose:'walk',t,l:FR[Math.floor(t/10)%3]});
-  if(Math.abs(x-96)<14)for(let i=0;i<3;i++)R(88+i*6,50-((t*30)%10),4,4,'#ffd34d');
-};
 /* ---- 장소별 배경 ---- */
 const SOLDIER={hair:'#151517',shirt:'#4f5f3a',pants:'#3f4d2e',skin:'#f3c9a0',long:false};
 function classBg(t){

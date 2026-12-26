@@ -43,7 +43,7 @@ function newLife(){
   const dislikes=[pool.splice(ri(0,pool.length-1),1)[0]];
   S={male,name:g,full,year:START_YEAR,season:0,mo:0,stage:'middle',stageT:0,prev:null,armyLeft:0,
     grade:ri(35,60),health:ri(55,80),mental:ri(55,80),social:ri(35,65),happy:ri(50,75),spec:ri(0,8),money:30,
-    docile:ri(15,80),trust:30,likes,dislikes,partner:false,married:false,kids:0,biz:null,dead:null,dep:0,crisis:0,cheered:false,recent:[],dream:null,tier:null,job:null,prog:0,
+    docile:ri(15,80),trust:30,likes,dislikes,partner:false,married:false,kids:0,dead:null,dep:0,crisis:0,cheered:false,recent:[],dream:null,tier:null,job:null,prog:0,
     power:MAX_POWER,cmds:0,queued:null,inspired:false,flags:{},hist:[`${START_YEAR} ${full}, 중학교 입학`],log:[],speech:null,over:false};
   S.look=randomLook(male);
   const reg=pickRegion(),fb=FAM[pickFamily()];
@@ -72,6 +72,8 @@ function load(){
   let raw=null;try{raw=localStorage.getItem('god_life_v1')}catch(e){return false}
   if(!raw)return false;
   let s=null;try{s=JSON.parse(raw)}catch(e){}
+  if(s&&(s.stage==='biz'||s.stage==='trainee')){s.stage='gap';s.stageT=0;delete s.biz;delete s.trainee}
+  if(s&&/^(shopType|shopMode|bizManage)$/.test(s.pending))s.pending=null;
   if(!saveShapeOk(s)){   /* 깨진 판은 버리지 않고 따로 보관한 뒤 새 인생으로 */
     try{localStorage.setItem('god_life_v1_bad',raw);localStorage.removeItem('god_life_v1')}catch(e){}
     window.__saveFix=['저장된 판을 읽을 수 없어 따로 보관하고(god_life_v1_bad) 새 인생을 시작했어요.'];
@@ -82,6 +84,6 @@ function load(){
 
 const STAGE_N={middle:'중학생',high:'고등학생',dropM:'중퇴 · 사회 초년생',dropH:'자퇴생 · 알바 인생',gap:'입시 실패 · 방황 중',univ:'대학생',army:'군 복무 중',hunt:'취업 준비생',job:'직장인'};
 const age=()=>S.year-2000;
-let label0=()=>S.stage==='prison'&&S.prison?`${prisonName(S.prison)} 수감 중`:S.stage==='trainee'&&S.trainee?`${S.trainee.kind&&SHOPS[S.trainee.kind]?SHOPS[S.trainee.kind].n+' ':''}가게 수련생`:S.stage==='job'&&S.job&&S.job.title?`${S.job.tier==='전문직'?'':S.job.tier+' '}${S.job.title}`:S.stage==='hunt'&&S.title?`${S.title} 지망`:S.stage==='high'&&S.hsType?`${STAGE_N.high} (${HS[S.hsType].n})`:S.stage==='biz'&&S.biz?`${S.biz.type} 사장님`:S.stage==='univ'&&S.tier?`${STAGE_N.univ} (${S.tier}${S.major?' · '+S.major:''})`:S.stage==='job'&&S.job?`${S.job.tier} 직장인`:STAGE_N[S.stage];
+let label0=()=>S.stage==='prison'&&S.prison?`${prisonName(S.prison)} 수감 중`:S.stage==='job'&&S.job&&S.job.title?`${S.job.tier==='전문직'?'':S.job.tier+' '}${S.job.title}`:S.stage==='hunt'&&S.title?`${S.title} 지망`:S.stage==='high'&&S.hsType?`${STAGE_N.high} (${HS[S.hsType].n})`:S.stage==='univ'&&S.tier?`${STAGE_N.univ} (${S.tier}${S.major?' · '+S.major:''})`:S.stage==='job'&&S.job?`${S.job.tier} 직장인`:STAGE_N[S.stage];
 const label=()=>label0()+(S.stage==='univ'&&S.onLeave>0?' · 휴학 중':'');
 

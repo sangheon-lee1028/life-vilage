@@ -143,7 +143,7 @@
   const settle=()=>{
     /* 옛 저장: 없어진 시험 준비·대학원 상태는 일 없는 상태로 바꾼다 */
     if(S&&(S.stage==='prep'||S.stage==='grad')){S.stage='hunt';S.stageT=0;delete S.prep}
-    if(!S||S.over||S.dead||S.slAura||['middle','high','army','prison','univ','trainee','biz'].includes(S.stage))return;
+    if(!S||S.over||S.dead||S.slAura||['middle','high','army','prison','univ'].includes(S.stage))return;
     /* 대학에 안 갔거나 일을 잃은 채 떠도는 사람 */
     const stuck=S.stage==='hunt'||(S.stage==='gap'&&S.year-2000>=21&&!S.pending);
     if(!stuck||S.job)return;

@@ -14,7 +14,7 @@ ES('sad',2,s=>civ(s)&&(mid(s)||hi(s)||uni(s)),s=>`낯선 환경에서 적응하�
 ES('tuition',2,s=>civ(s),s=>`지갑을 잃어버렸다. 카드 재발급과 분실 신고로 하루를 통째로 썼다. (멘탈 -2, -40만원)`,{mental:-2,money:-40}),
 ES('sad',3,s=>civ(s),s=>`이유 없이 잠이 오지 않는 날이 며칠째 이어졌다. 낮에도 멍한 기분이다. (멘탈 -5, 행복 -4, 체력 -2)`,{mental:-5,happy:-4,health:-2}),
 ES('couplefight',2,s=>s.partner&&!s.married&&civ(s),s=>`연인과의 사이에 서먹한 기운이 흘렀다. 서로 연락을 미루다 며칠이 지났다. (행복 -5, 멘탈 -3)`,{happy:-5,mental:-3}),
-ES('tuition',2,s=>isJob(s)||s.stage==='biz',s=>`갑자기 목돈이 필요한 일이 생겨 모아 둔 돈을 헐어야 했다. (멘탈 -3, -200만원)`,{mental:-3,money:-200}),
+ES('tuition',2,s=>isJob(s),s=>`갑자기 목돈이 필요한 일이 생겨 모아 둔 돈을 헐어야 했다. (멘탈 -3, -200만원)`,{mental:-3,money:-200}),
 ES('meeting',2,s=>isJob(s)&&ag(s)>=20,s=>`맡았던 프로젝트가 크게 틀어져 책임 문제로 면담을 했다. 속이 쓰렸다. (멘탈 -7, 행복 -4, 스펙 -1)`,{mental:-7,happy:-4,spec:-1})
 );
 for(let i=EVENTS.length-1;i>=0;i--)if(EVENTS[i].w===0)EVENTS.splice(i,1);

@@ -5,12 +5,6 @@ const carAt=(x,y,c,t)=>{R(x,y,34,8,c);R(x+7,y-6,18,7,c);R(x+9,y-5,6,5,'#cfe6f5')
 SC.leaveform=t=>{R(0,0,W,70,'#e8e4d4');R(0,70,W,38,'#9a8a6a');R(14,10,50,36,'#8ec9ee');R(130,12,44,26,'#fff');R(134,16,36,3,'#3a6ac8');R(134,22,28,2,'#888');R(134,28,32,2,'#888');
   R(50,64,92,8,'#8a5a2b');R(56,72,5,24,'#6f4720');R(132,72,5,24,'#6f4720');R(82,54,26,10,'#fffdf4');R(86,56,18,1,'#888');R(86,59,14,1,'#888');R(110,52,6,12,'#2d4a8a');
   char(70,98,{pose:'stand',t,mood:0});char(122,98,{pose:'stand',dir:-1,t:t+.4,l:{hair:'#5a4a3a',shirt:'#7a6a9a',pants:'#3a3a3a',skin:'#f3c9a0',long:!S.male}});if(Math.sin(t*3)>0){R(92,42,10,10,'#ffe066');R(94,52,6,3,'#999')}};
-SC.bizclose=t=>{R(0,0,W,70,'#d8d0c4');R(0,70,W,38,'#8a8078');R(20,10,70,16,'#c33');R(26,13,58,10,'#fff');R(30,30,60,40,'#9fd3f2');R(30,30,60,40,'#9fb8c8');R(100,24,60,46,'#6a6a72');R(110,44,40,26,'#4a4a52');
-  const sw=Math.round(Math.sin(t*3)*1);R(116+sw,8,22,10,'#fffdf4');R(118+sw,10,18,2,'#d33');R(118+sw,14,12,1,'#888');
-  char(60,100,{pose:'sad',t,mood:-1});R(78,84,16,12,'#c9a070');R(78,84,16,3,'#a8804a');R(82,80,6,5,'#3f8f4a');for(let i=0;i<3;i++)R(104+i*14,86,10,8,'#c9a070');if(Math.sin(t*5)>.4)R(66,70,1,5,'#8fd0f5')};
-SC.bizopen=t=>{R(0,0,W,52,'#a8d4ee');R(20,16,70,38,'#e8dcc0');R(100,16,70,38,'#f2c94c');for(let i=0;i<2;i++){R(24+i*80,22,62,10,['#e24a4a','#2d8f4a'][i]);R(30+i*80,25,50,4,'#fff')}R(0,52,W,56,'#b8a888');
-  R(40,6,112,6,'#e24a4a');R(60,2,72,10,'#ffe066');R(66,5,60,4,'#e24a4a');for(let i=0;i<6;i++){R(10+i*30,28+(i%2)*4,6,6,['#e24a4a','#ffe066','#4a8ae2'][i%3])}
-  char(60,100,{pose:'cheer',t:t*1.4,mood:1});char(96,102,{pose:'cheer',t:t*1.4+.4,l:FR[0]});char(132,100,{pose:'cheer',dir:-1,t:t*1.4+.8,l:FR[1]});R(80,70,2,26,'#ccc');R(76,66,28,6,'#e24a4a');confetti(t,14)};
 SC.counseling=t=>{R(0,0,W,70,'#f0e8dc');R(0,70,W,38,'#b8a080');R(14,12,40,32,'#cfe6f5');R(130,10,40,34,'#e8dcc8');R(134,14,32,26,'#6cc08b');R(142,18,16,18,'#3f8f4a');
   R(60,72,14,18,'#8a6a3e');R(120,72,14,18,'#8a6a3e');R(60,68,14,6,'#a8804a');R(120,68,14,6,'#a8804a');R(88,76,20,8,'#fff');R(90,78,16,1,'#999');R(96,70,8,6,'#cfe6f5');
   char(70,98,{pose:'sit',t,mood:-1});char(130,98,{pose:'sit',dir:-1,t:t+.5,l:{hair:'#5a4a3a',shirt:'#8a9ab8',pants:'#3a3a3a',skin:'#f3c9a0',long:true}});cx.globalAlpha=.2;R(40,30,110,60,'#ffe9a0');cx.globalAlpha=1;if(Math.sin(t*3)>0)heart(98,52,'#ff9ab0')};
@@ -29,4 +23,4 @@ SC.newpath=t=>{R(0,0,W,52,'#ff9a5a');R(0,26,W,14,'#ffc070');R(0,40,W,12,'#ffe0a0
 SC.jeonse=t=>{R(0,0,W,50,'#a8d4ee');R(130,6,14,14,'#ffe066');R(14,16,80,34,'#b5a090');for(let i=0;i<5;i++)for(let j=0;j<2;j++)R(20+i*15,22+j*14,8,8,'#cfe6f5');R(100,16,70,34,'#c8b098');for(let i=0;i<4;i++)for(let j=0;j<2;j++)R(106+i*16,22+j*14,8,8,'#cfe6f5');
   R(0,50,W,58,'#b8b098');R(60,56,70,30,'#c9a070');R(64,60,24,26,'#6f4720');R(100,66,22,2,'#ffe066');R(70,50,50,6,'#c33');R(78,52,34,2,'#fff');
   char(76,104,{pose:'cheer',t:t*1.4,mood:1});R(82,88,5,3,'#e0b24a');R(84,87,2,1,'#ffe066');char(130,104,{pose:'stand',dir:-1,t:t+.5,l:MOMS,mood:1});char(150,104,{pose:'stand',dir:-1,t:t+.9,l:DADS,mood:1});heart(138,66-((t*10)%12),'#ff9ab0');if(Math.sin(t*5)>0)star(92,84,'#ffe066');confetti(t,8)};
-Object.assign(SNAME,{leaveform:'⏸️ 휴학 신청',bizclose:'🔒 폐업',bizopen:'🏬 분점 오픈',counseling:'🩺 심리 상담',clinic:'🏥 진료',heartfelt:'🗣️ 털어놓기',volunteer:'🤲 봉사활동',newpath:'🕊️ 새로운 길',jeonse:'🏢 내 집 마련'});
+Object.assign(SNAME,{leaveform:'⏸️ 휴학 신청',counseling:'🩺 심리 상담',clinic:'🏥 진료',heartfelt:'🗣️ 털어놓기',volunteer:'🤲 봉사활동',newpath:'🕊️ 새로운 길',jeonse:'🏢 내 집 마련'});

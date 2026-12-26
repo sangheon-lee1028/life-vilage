@@ -27,8 +27,7 @@
     // 커리어 30: 직업 루트 단계(1~5단계) 또는 지금 처지
     let car=0,carTxt='';
     if(S.stage==='job'&&S.job){const R=typeof ROUTES!=='undefined'&&ROUTES[S.job.title];if(R){const lv=rtOf(S.job.title).lv;car=8+lv/(R.stages.length-1)*22;carTxt=`${S.job.title} · ${R.stages[lv]}`}else{car=12;carTxt=S.job.title||'직장인'}}
-    else if(S.stage==='biz'&&S.biz){car=S.biz.group?30:14+Math.min(12,(S.biz.branches||1)*2);carTxt=`${S.biz.type||'가게'} 사장`}
-    else if(['univ','hunt','trainee','army'].includes(S.stage)){car=6;carTxt='준비 중'}
+    else if(['univ','hunt','army'].includes(S.stage)){car=6;carTxt='준비 중'}
     else if(S.stage==='prison'){car=0;carTxt='수감 중'}
     else{car=3;carTxt='방황 중'}
     parts.push(['커리어',car,30,carTxt]);
