@@ -346,7 +346,7 @@ function applyView(){
 /* 🎥 카메라 구도 프리셋: 장면마다 구도를 다르게 잡는다.
  * 주인공 위치·방향을 기준으로 후보 구도를 만들고, 가려짐(벽·가구)과 거리를 점수로 매겨 가장 좋은 것을 고른다.
  * 장면 이름으로 정한 '선호 구도'에 가산점을 줘서 장면마다 구도가 달라진다. 장면 파일에서 cam.preset 으로 고정하거나 cam.keep 으로 끌 수 있다. */
-const CAMP={cache:{},ray:new THREE.Raycaster()};
+const CAMP={cache:{},ray:new THREE.Raycaster()};CAMP.ray.layers.enableAll();   // 합쳐 그리려고 층 1로 옮긴 벽·소품도 가림 판정에 넣는다
 /* 카메라를 손으로 고정한 장면: 자동 구도가 잘 안 맞는 곳. pos·look 은 장면 안쪽 좌표(가운데 기준), keep 만 있으면 장면을 만든 사람이 잡은 원래 카메라를 쓴다 */
 const CAM_FIX={
   aircraft_cabin:{pos:[-5.4,2.4,1.9],look:[2.6,1.2,-.2],keep:1},
@@ -456,11 +456,11 @@ function camPreset(o){
   const now=performance.now();let c=CAMP.cache[key];
   /* 장면이 막 열렸을 때는 소품·군중이 늦게 놓이므로 몇 번 다시 고른다 */
   if(!c||(now-c.t0<4200&&now-c.t>800)){const nc=camPick(o);nc.t=now;nc.t0=c?c.t0:now;c=CAMP.cache[key]=nc}
-  window.__camInfo={scene:S.scene,pick:c.name,info:c.info,mv:c.mv};return window.__noCamMove?c:camMove(c,S.scene,now);
+  CAMP.last=c;window.__camInfo={scene:S.scene,pick:c.name,info:c.info,mv:c.mv};return window.__noCamMove?c:camMove(c,S.scene,now);
 }
 const camNow={pos:new THREE.Vector3(0,20,34),look:new THREE.Vector3(0,1,0)},camGoal={pos:new THREE.Vector3(0,20,34),look:new THREE.Vector3(0,1,0)};
 function aimCamera(snap){
-  const o=sceneObj();
+  const o=sceneObj();CAMP.last=null;
   if(S.scene==='village'){
     const q=me.g.position,dl=Math.hypot(q.x,q.z)||1,ux=-q.x/dl,uz=-q.z/dl;   // 길 안쪽(공원 쪽)에서 바깥을 보며 따라간다: 건물에 가려지지 않는다
     if(S.city){camGoal.pos.set(q.x+ux*18,6.8,q.z+uz*18);camGoal.look.set(q.x,7.4,q.z)}else{camGoal.pos.set(q.x+ux*14,8.6,q.z+uz*14);camGoal.look.set(q.x,3.4,q.z)}
@@ -479,6 +479,10 @@ function aimCamera(snap){
   }
   if(window.__titleOrbit){const _n=performance.now(),_d=Math.min(.05,(_n-(window.__orbT||_n))/1000);window.__orbT=_n;view.yaw+=_d*.09;view.dist=1.15}else window.__orbT=0   // 타이틀 화면: 마을이 천천히 돈다
   applyView();
+  /* 🧱 넓은 화면은 고른 구도보다 1.38배 물러난다(view.dist): 그러다 벽 뒤로 나가면 벽 앞에서 멈춘다 */
+  {const L=CAMP.last;if(L&&L.ms&&viewHome.dist<2){const d=camGoal.pos.clone().sub(L.chest),len=d.length();d.normalize();const R=CAMP.ray;R.set(L.chest,d);R.near=.05;R.far=len;
+    for(const x of R.intersectObjects(L.ms,false)){let zs=x.object.userData.__sz;if(zs==null){const b=new THREE.Box3().setFromObject(x.object).getSize(new THREE.Vector3());zs=x.object.userData.__sz=Math.min(b.x,b.y,b.z)>.12?Math.max(b.x,b.y,b.z):0}
+      if(zs>.35){camGoal.pos.copy(L.chest).addScaledVector(d,Math.max(x.distance-.45,2.5));break}}}}
   if(snap){camNow.pos.copy(camGoal.pos);camNow.look.copy(camGoal.look)}
 }
 const PLACE_N=new Proxy({village:'마을',home:'집',school:'학교',pcbang:'PC방',office:'회사',campus:'대학교',barracks:'생활관',armyfield:'연병장',sport_gym:'헬스장',sport_soccer:'축구장',sport_baseball:'야구장',sport_basketball:'농구장',sport_swim:'수영장',sport_run:'강변 트랙',travel_kr:'한옥마을',travel_jp:'일본',travel_cn:'중국',travel_eu:'유럽',travel_eg:'이집트',travel_us:'미국',travel_ru:'러시아',travel_br:'브라질',travel_au:'호주'},{get:(t,k)=>t[k]||k});
