@@ -15,7 +15,7 @@ const CSS=`#mgPaper{position:absolute;inset:0;background:#3a2718;overflow:hidden
 #mgPaper .msg.on{opacity:1}
 #mgPaper .ov{position:absolute;inset:0;background:rgba(20,12,6,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;word-break:keep-all}
 #mgPaper .ov h2{margin:0;font-size:44px;font-weight:400;color:#ffd447}
-#mgPaper .ov p{margin:0;font-size:20px;line-height:1.7;max-width:560px;font-family:'Noto Sans KR','Malgun Gothic',sans-serif}
+#mgPaper .ov p{margin:0;font-size:20px;line-height:1.7;max-width:660px;font-family:'Noto Sans KR','Malgun Gothic',sans-serif}
 #mgPaper .ov .g{font-size:96px;line-height:1;color:#ff5a4a;text-shadow:0 4px 0 #0008}
 #mgPaper .ov button{font:inherit;font-size:24px;padding:14px 44px;border:0;border-radius:14px;background:#ffd447;color:#2a1a08;cursor:pointer}`;
 

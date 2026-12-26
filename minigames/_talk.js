@@ -8,6 +8,8 @@ const OWN={t2_dent:1,t2_hanmed:1,t2_psy:1,t2_vet:1,t2_pharm:1,t2_officer:1};
 /* 테마: o=실외 · w 벽 · f 바닥 · c 카운터 윗판 · cb 카운터 몸통 · sh 선반 물건 색 · sign/sub 간판 · sc 간판 글자색
    p 카운터 위 소품 · n NPC(이름·성별·옷) · me 내 직업 이름 · L 대화([0=NPC|1=나, 말]) */
 const T={
+c1_lab:{o:0,w:0xdce8e4,f:0xb8c4c8,c:0x2e3a40,cb:0x8a98a0,sh:[0x8ae8c8,0xe8a0c8,0xf0d060,0x8ab8ff],sign:'과학실',sub:'수행평가 D-0',sc:'#1f7a6a',p:['sample','bowl','book','lamp'],n:{nm:'과학 선생님',male:1,top:0xffffff,jacket:0xf4f4f4,bottom:0x3a3a4a},me:'중학생',
+ L:[[0,'오늘 수행평가는 실험 다섯 개야. 순서를 꼭 지켜!'],[1,'틀리면 어떻게 되나요?'],[0,'펑! 하지. 그리고 개구리가 탈출했으니 조심해.']]},
 c1_paper:{o:0,w:0xd8e4c8,f:0xb08a5a,c:0xc89a62,cb:0x8a6a48,sh:[0x3a6ac8,0xc83a3a,0x3a8a4a,0xffd447],sign:'3학년 2반',sub:'중학교 마지막 시험',sc:'#2a6a4a',p:['book','paper','chalk','calc'],n:{nm:'담임 선생님',male:1,top:0xffffff,jacket:0x4a5a7a,bottom:0x3a3a4a},me:'중학생',
  L:[[0,'중학교 마지막 수학 시험이야. 고등학교가 걸렸어!'],[1,'어젯밤 새워서 너무 졸린데요…'],[0,'졸면 안 돼! 빈칸은 하나도 남기지 말고.']]},
 t2_acrobat:{o:0,w:0x7a2a3a,f:0xc8a070,c:0xe8c050,cb:0xa02a3a,sh:[0xffd447,0xe84a4a,0x4a8ae8,0xffffff],sign:'별빛 서커스',sub:'오늘 밤 공중그네 피날레',sc:'#b0203a',p:['trophy','ball','flag'],n:{nm:'단장',male:1,top:0xffffff,jacket:0xb0203a,bottom:0x2a2a2a},me:'곡예사',
