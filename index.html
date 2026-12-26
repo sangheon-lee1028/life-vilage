@@ -13026,7 +13026,7 @@ __FILEPOS=192;__FILENAME="89f-minigames.js";
  * 등급(S/A/B/C)은 그 슬롯의 성취율이 되어 다음 단계에서 쭉쭉 올라가게 한다(S.mgBoost). */
 window.MINIGAMES=window.MINIGAMES||{};
 (function(){
-  const MG_VER='111';   // 미니게임 파일을 고치면 올린다(브라우저가 옛 파일을 쓰지 않게)
+  const MG_VER='112';   // 미니게임 파일을 고치면 올린다(브라우저가 옛 파일을 쓰지 않게)
   /* 슬롯마다 고를 수 있는 게임(만들어진 것만). 공통은 무작위 하나, 재능별은 그 재능 것 */
   const MG_LIST={c1:['c1_paper','c1_lab','c1_library','c1_museum','c1_proverb'],c2:['c2_dress','c2_late','c2_coffee','c2_copier'],t1:{},t2:{'고고학자':['t2_arch'],'지역의 왕':['t2_king'],'교주':['t2_cult'],'소믈리에':['t2_wine'],'요리':['t2_cook'],'요리사':['t2_cook'],'바리스타':['t2_barista'],'마술사':['t2_magic'],'곡예사':['t2_acrobat'],'래퍼':['t2_rapper'],'가수':['t2_singer'],'목사':['t2_pastor'],'스님':['t2_monk'],'특수부대':['t2_sf'],'전투기 조종사':['t2_pilot'],'장교':['t2_officer'],'부사관':['t2_nco'],'소방관':['t2_fire'],'경찰관':['t2_police'],'피아니스트':['t2_piano'],'축구선수':['t2_soccer'],'농구선수':['t2_basketball'],'수영선수':['t2_swim'],'미스코리아':['t2_missk'],'프로게이머':['t2_progamer'],'기자':['t2_reporter'],'크리에이터':['t2_creator'],'화가·사진작가':['t2_painter'],'디자이너':['t2_designer'],'극지 연구원':['t2_polar'],'NASA 연구원':['t2_nasa'],'해양 탐사원':['t2_ocean'],'교사':['t2_teacher'],'미용사':['t2_hair'],'승무원':['t2_cabin'],'영화감독':['t2_film'],'배우':['t2_actor'],'농부':['t2_farm'],'상담원':['t2_agent'],'어린이집 교사':['t2_daycare'],'아이돌':['t2_idol'],'법조인 (변호사부터)':['t2_lawyer'],'법조인':['t2_lawyer'],'외교관':['t2_diplomat'],'정보요원':['t2_spy'],'정치인':['t2_politician'],'회계·세무사':['t2_tax'],'회계사':['t2_tax'],'금융인':['t2_fin'],'건축·정비':['t2_heavy'],'개발자':['t2_dev'],'엔지니어':['t2_eng'],'정신과 의사':['t2_psy'],'치과의사':['t2_dent'],'한의사':['t2_hanmed'],'수의사':['t2_vet'],'약사':['t2_pharm'],'여행 가이드':['t2_guide'],'야구선수':['t2_baseball'],'장기매매 브로커':['t2_organ'],'로맨스 스캠 사기꾼':['t2_scam'],'승부조작 브로커':['t2_odds'],'불법 용병':['t2_merc'],'보이스피싱 총책':['t2_voice'],'사이버 렉카':['t2_wreck'],'도굴·밀렵꾼':['t2_tomb'],'가짜 식품업자':['t2_blend']}};   // t2 = 직업 3→4단계(직업 이름으로 고른다)
   const GRADE_FX={   // 슬롯별 등급 보상 (성취율 = 다음 단계에서 쓰는 배율)
@@ -58643,7 +58643,102 @@ function play(root,id,ctx){
       [[1.5,-1.4,.3],[2.1,-.9,-.5],[3.2,-1.2,.9],[1.3,-2.0,1.4],[2.8,-.3,.1]].forEach(([x,z,r])=>BX(.4,.008,.52,0xfdfcf6,x,.012,z).rotation.y=r);
       BX(1.5,2.2,.5,0x9a9ea8,-3.8,1.1,-2.9);for(const y of[.55,1.15,1.75]){BX(1.38,.04,.44,0x6a6e78,-3.8,y,-2.86);[0x2a78d8,0xe84a3a,0x2a9a5a,0xf0b830].forEach((c,i)=>BX(.22,.42,.36,c,-4.3+i*.32,y+.23,-2.82))}}
   }
-  if(C2)c2Set();else{
+  /* ---- 중→고 5종 전용 무대 (대사에 맞춰 상황을 보여 준다) ---- */
+  const C1=/^c1_/.test(id);let c1Tick=null;
+  function c1Stage(){
+    const lib=id==='c1_library',mus=id==='c1_museum',lab=id==='c1_lab';
+    const wall=lib?0x3a446e:mus?0x8a4248:lab?0xdce8e4:0xece4d0,floor=lib?0x6a4a34:mus?0xb89a78:lab?0xaeb8be:0xc0966a;
+    scene.background=new THREE.Color(shade(wall,.6));scene.fog.color.copy(scene.background);
+    BX(16,.1,16,floor,0,-.05,0);for(let x=-7;x<7.5;x+=lab?1.1:.7)BX(.018,.006,12,shade(floor,.84),x,.004,0);
+    BX(14,6,.2,wall,0,3,-3.3);BX(14,.22,.1,shade(wall,.7),0,.11,-3.17);for(const x of[-5.6,5.6]){const w=BX(.2,6,9,shade(wall,.82),x,3,.9);w.rotation.y=x<0?.14:-.14}
+    const text=(g,s,x,y,px,col,max)=>{g.fillStyle=col;g.font="900 "+px+"px 'Noto Sans KR','Malgun Gothic',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y,max)};
+    const blackboard=(x,lines)=>{BX(3.5,1.75,.07,0x8a6a42,x,2.35,-3.17);board(3.34,1.6,668,x,2.35,-3.12,(g,w,h)=>{g.fillStyle='#2a5a44';g.fillRect(0,0,w,h);lines.forEach(([s,y,px,c])=>text(g,s,w/2,y,px,c||'#f4f8f2',w-40))});BX(3.4,.07,.18,0x8a6a42,x,1.46,-3.08);[0xffffff,0xffd447,0xff8ab0].forEach((c,i)=>BX(.16,.035,.035,c,x-1.2+i*.22,1.515,-3.05))};
+    /* 학생 책상·걸상 (yaw 방향을 보고 앉는다) */
+    const desk=(x,z,yaw)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=yaw;scene.add(g);const W=0xc8955a,I=0x6a7078;
+      BX(.6,.08,.56,W,0,.56,-.04,g);for(const a of[-.25,.25]){BX(.05,.54,.05,I,a,.27,-.26,g);BX(.05,.54,.05,I,a,.27,.18,g);BX(.05,.52,.05,I,a,.84,-.29,g)}BX(.6,.14,.05,W,0,1.03,-.29,g);
+      BX(1.05,.07,.66,0xe0b878,0,.82,.62,g);for(const a of[-.46,.46])for(const b of[.36,.88])BX(.06,.8,.06,I,a,.4,b,g);BX(.95,.05,.5,I,0,.68,.62,g);return g};
+    const sheet=(g,dx)=>{BX(.34,.012,.44,0xfdfcf6,dx||0,.865,.55,g);for(let i=0;i<4;i++)BX(.22,.004,.02,0x8a8a94,dx||0,.875,.42+i*.08,g);BX(.02,.02,.26,0xf0b830,(dx||0)+.24,.87,.54,g).rotation.y=.4};
+    const who=(male,age,outfit,h)=>{let p=person({noProp:true,male,age,skin:0xf6d2b4,outfit});if(!p)p=fb(outfit.top);else fitPer(p,h||1.85);scene.add(p.g);return p};
+    const put=(p,x,y,z,yaw)=>{p.g.position.set(x,y,z);p.g.rotation.y=yaw};
+    const face=(x,z,tx,tz)=>Math.atan2(tx-x,tz-z);
+    const gesture=(p,t,on)=>{if(on&&p.arms){p.arms[1].rotation.x=-1.55+Math.sin(t*8)*.2;p.arms[1].rotation.z=.15}};
+    const uni=(m,i)=>({top:0xf2f2f2,jacket:[0x3a4a7a,0x3a4a7a,0x5a3a4a][i%3],tie:m?0x8a2a3a:null,ribbon:m?null:0xc83a5a,bottom:0x2a2e40,skirt:!m,shoe:0x2a2a30});
+
+    if(id==='c1_paper'||id==='c1_proverb'){
+      const prov=id==='c1_proverb';
+      blackboard(-.5,prov?[['오늘의 속담',80,60,'#ffd447'],['호랑이도 제 말 하면 ○○',176,50],['소 잃고 ○○○ 고친다',262,50]]:[['중학교 마지막 수학 시험',76,54,'#ffd447'],['x + 7 = 12     3 × y = 27',176,50],['09:00 ~ 09:50   졸지 말 것!',262,40,'#c8f0d8']]);
+      win(3.35,2.3,-3.17);clock(9,0,1.75,3.0,-3.15);
+      if(prov){BX(1.0,1.2,.05,0x8a6a42,-3.55,2.3,-3.17);board(.92,1.12,230,-3.55,2.3,-3.13,(g,w,h)=>{g.fillStyle='#fff4d8';g.fillRect(0,0,w,h);text(g,'🐯',w/2,h*.42,130,'#2a1a10');text(g,'어흥',w/2,h*.83,48,'#c85a1a')})}
+      /* 교탁 */
+      BX(1.25,1.05,.6,0x8a5a36,-2.45,.53,-1.9);BX(1.4,.09,.72,0xb8855a,-2.45,1.09,-1.9);sheets(-2.6,1.14,-1.9,prov?3:12);
+      const T=[-1.15,-1.6],H=[1.05,.55],hy=face(H[0],H[1],T[0]+.5,T[1]);
+      const hd=desk(H[0],H[1],hy);if(!prov)sheet(hd);else{BX(.4,.05,.3,0x2a6a9a,.22,.88,.62,hd)}
+      const mates=[[-2.0,.55,true],[2.75,-1.0,false]].map(([x,z,m],i)=>{const y=face(x,z,T[0],T[1]);const d=desk(x,z,y);sheet(d,-.1);const pp=who(m,16,uni(m,i),1.8);put(pp,x,.1,z,y);return pp});
+      c1Tick=(t,sp,li,lt)=>{put(npc,T[0],0,T[1],face(T[0],T[1],H[0],H[1])*.6);pose(npc,'idle',t);gesture(npc,t,sp===0&&lt<1.8);
+        put(me,H[0],.1,H[1],hy);
+        if(prov&&li<2){pose(me,'sit',t);const n=Math.sin(t*1.8)*.08;if(me.head){me.head.rotation.x=.5+n;me.head.rotation.y=0;me.head.rotation.z=.38}if(me.arms){me.arms[0].rotation.x=me.arms[1].rotation.x=-1.15}}
+        else{pose(me,'sit',t);if(me.head){me.head.rotation.z=0;me.head.rotation.y=-.35;if(!prov&&sp===1){const k=Math.sin(Math.min(1,lt/1.6)*Math.PI);me.head.rotation.x=-.3*k;if(me.arms){me.arms[0].rotation.x=-2.6*k-.35;me.arms[1].rotation.x=-2.6*k-.35}}}}
+        mates.forEach((m,i)=>pose(m,'study',t+i*2.3));
+        z.forEach((q,i)=>{const k=(t*.5+i/3)%1;q.visible=prov&&li<2;q.position.set(H[0]-.1+k*.55,1.7+k*.8,H[1]-.3);q.scale.setScalar(.16+k*.2)})};
+      const z=[0,1,2].map(()=>{const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d');text(g,'Z',32,34,52,'#4a6ac8');const q=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));q.visible=false;scene.add(q);return q})}
+
+    else if(lab){
+      sign('과학실','수행평가 D-0','#1f7a6a',-3.0,2.6,-3.16);win(3.3,2.35,-3.17);
+      BX(1.7,1.15,.05,0xfdfcf6,-.3,2.55,-3.17);board(1.62,1.08,405,-.3,2.55,-3.13,(g,w,h)=>{g.fillStyle='#fdfcf6';g.fillRect(0,0,w,h);text(g,'실험 순서',w/2,36,38,'#1f7a6a');const C=['#ff8a8a','#8ac8ff','#ffd447','#8ae8a8'];for(let r=0;r<4;r++)for(let c=0;c<9;c++){g.fillStyle=C[(r+c)%4];g.fillRect(12+c*43,74+r*46,38,40)}});
+      /* 실험대 (선생님은 뒤에 선다) */
+      const LX=-.85,LZ=-.55;BX(3.0,.86,.85,0x8a98a0,LX,.43,LZ);BX(3.2,.09,1.0,0x2e3a40,LX,.91,LZ);
+      const glass=c=>new THREE.MeshLambertMaterial({color:c,transparent:true,opacity:.6,depthWrite:false});const bubbles=[];
+      [[-2.0,0x8ae8c8],[-1.5,0xe8a0c8],[-.2,0xf0d060],[.3,0x8ab8ff]].forEach(([x,c],i)=>{CY(.07,.19,.28,glass(c),x,1.1,LZ+.05);CY(.06,.06,.18,glass(0xe0f4f8),x,1.33,LZ+.05);CY(.13,.175,.12,M(c),x,1.02,LZ+.05);for(let j=0;j<2;j++){const b=SP(.04,glass(c),x,1.4,LZ+.05);bubbles.push({b,x,o:i*.7+j*.5})}});
+      /* 뒤쪽 실험대와 친구, 열린 개구리 통 */
+      BX(1.5,.86,.6,0x8a98a0,2.6,.43,-2.5);BX(1.6,.08,.7,0x2e3a40,2.6,.9,-2.5);BX(.7,.45,.5,glass(0xbfe4f4),2.4,1.17,-2.5);BX(.72,.04,.52,0x5a6a72,2.75,1.46,-2.5).rotation.z=.6;CY(.09,.09,.22,glass(0x8ae84a),3.0,1.05,-2.45);
+      const mate=who(false,16,{top:0xffffff,jacket:0xf4f4f4,bottom:0x2a2e40,skirt:false,shoe:0x2a2a30},1.75);
+      const frog=new THREE.Group();scene.add(frog);{const G1=0x4aa83a;const b=SP(.17,G1,0,.13,0,frog);b.scale.set(1,.75,1.2);const hh=SP(.11,G1,0,.22,.16,frog);for(const a of[-1,1]){SP(.05,0xf4f8e8,a*.07,.3,.18,frog);SP(.025,0x141410,a*.07,.31,.22,frog);const l=SP(.08,0x3a8a2a,a*.17,.07,-.08,frog);l.scale.set(.8,.6,1.6);SP(.05,0x3a8a2a,a*.13,.03,.2,frog)}SP(.09,0xc8e890,0,.11,.13,frog)}
+      const H=[1.55,.15],T=[-2.95,-.35];
+      c1Tick=(t,sp,li,lt)=>{put(npc,T[0],0,T[1],.75);pose(npc,'idle',t);gesture(npc,t,sp===0&&lt<1.8);
+        put(me,H[0],0,H[1],face(H[0],H[1],T[0],T[1]));pose(me,'idle',t+1);gesture(me,t,sp===1&&lt<1.2);
+        put(mate,2.55,0,-1.65,Math.PI);pose(mate,'stir',t);
+        bubbles.forEach(q=>{const k=(t*.6+q.o)%1;q.b.position.set(q.x+Math.sin(k*9)*.03,1.42+k*.55,LZ+.05);q.b.scale.setScalar(.5+k*.8);q.b.visible=k<.9});
+        const c=(t*.22)%1,hop=(t*1.6)%1,fx=-2.5+c*5.4;frog.position.set(fx,Math.sin(hop*Math.PI)*.45,.95+Math.sin(c*6)*.2);frog.rotation.y=Math.PI/2}}
+
+    else if(mus){
+      BX(3.0,.62,.05,0xf0e4c8,-3.0,3.05,-3.17);board(2.9,.55,580,-3.0,3.05,-3.13,(g,w,h)=>{g.fillStyle='#f0e4c8';g.fillRect(0,0,w,h);text(g,'우리 역사관 · 한국사 현장학습',w/2,h/2+3,40,'#6a2a20',w-30)});
+      const glass=new THREE.MeshLambertMaterial({color:0xd8f0ff,transparent:true,opacity:.22,depthWrite:false});
+      const stand=(x,z,era,empty)=>{BX(.95,.95,.7,0x5a3a2a,x,.47,z);BX(1.05,.08,.8,0xd8c8a0,x,.99,z);BX(.9,.85,.66,glass,x,1.46,z);BX(.96,.05,.72,0x8a6a42,x,1.91,z);
+        board(.66,.2,330,x,.66,z+.356,(g,w,h)=>{g.fillStyle='#f4e8c8';g.fillRect(0,0,w,h);text(g,era,w/2,h/2+2,56,'#4a2a1a')});
+        if(empty)board(.4,.4,128,x,1.42,z,(g,w,h)=>text(g,'?',w/2,h/2,100,'#ffd447'))};
+      stand(-3.3,-2.4,'고조선',false);stand(-1.6,-2.6,'삼국',true);stand(1.6,-2.6,'고려',true);stand(3.3,-2.4,'조선',false);
+      CY(.24,.32,.4,0x7cbfa4,-3.3,1.23,-2.4);CY(.14,.2,.14,0x7cbfa4,-3.3,1.49,-2.4);CY(.1,.17,.2,0xf4f4f0,3.3,1.13,-2.4);SP(.25,0xf4f4f0,3.3,1.38,-2.4).scale.y=.95;CY(.1,.11,.16,0xf4f4f0,3.3,1.65,-2.4);
+      for(const x of[-.55,.55]){BX(.14,2.2,.03,0x3a2a1a,x,1.9,-3.15)}BX(.95,1.9,.02,0xe8dcc0,0,1.9,-3.14);board(.85,1.75,200,0,1.9,-3.12,(g,w,h)=>{g.fillStyle='#e8dcc0';g.fillRect(0,0,w,h);['歷','史','館'].forEach((c,i)=>text(g,c,w/2,80+i*128,104,'#2a1a10'))});
+      /* 다리가 생겨 달아나는 유물들 */
+      const runner=(make)=>{const g=new THREE.Group();scene.add(g);const b=new THREE.Group();b.position.y=.3;g.add(b);make(b);const legs=[-.09,.09].map(x=>{const l=new THREE.Group();l.position.set(x,.3,0);g.add(l);CY(.035,.03,.26,0x3a2a1a,0,-.13,0,l);BX(.09,.05,.15,0x2a1a10,0,-.27,.04,l);return l});
+        for(const a of[-.07,.07]){SP(.045,0xffffff,a,.25,.2,b);SP(.022,0x140c08,a,.25,.24,b)}return{g,b,legs}};
+      const R=[runner(b=>{CY(.2,.14,.3,0x7cbfa4,0,.17,0,b);CY(.11,.18,.1,0x7cbfa4,0,.37,0,b);CY(.13,.1,.06,0x5a9a84,0,.45,0,b)}),runner(b=>{const c=CY(.14,.2,.34,0xd8a830,0,.2,0,b);for(let i=0;i<3;i++)SP(.05,0xf0c850,(i-1)*.09,.45,0,b);CY(.16,.16,.04,0xf0c850,0,.38,0,b)})];
+      const H=[1.15,.3],T=[-1.3,-.6];
+      c1Tick=(t,sp,li,lt)=>{put(npc,T[0],0,T[1],face(T[0],T[1],H[0],H[1])*.55);pose(npc,'idle',t);if(sp===0&&npc.arms){const k=Math.sin(t*9);npc.arms[0].rotation.x=-2.3+k*.35;npc.arms[1].rotation.x=-2.3-k*.35}
+        put(me,H[0],0,H[1],face(H[0],H[1],T[0],T[1]));pose(me,'idle',t+1);gesture(me,t,sp===1&&lt<1.2);
+        R.forEach((r,i)=>{const c=(t*(.17+i*.04)+i*.5)%1,dir=i?-1:1,x=(c*9-4.5)*dir,z=i?-1.5:1.35;r.g.position.set(x,Math.abs(Math.sin(t*11+i))*.08,z);r.g.rotation.y=dir*.9;r.legs.forEach((l,j)=>l.rotation.x=Math.sin(t*14+j*Math.PI)*.7)})}}
+
+    else{   /* 도서관: 밤, 사서 선생님 몰래 책장 뒤에 숨는다 */
+      scene.children.forEach(o=>{if(o.isLight)o.intensity*=.62});
+      const cols=[0xd86a5a,0x5a9ad8,0xe8c050,0x6ab87a,0x9a7ab0];let n=0;
+      const books=(x0,x1,y,z)=>{let x=x0;while(x<x1-.12){const w=.1+((n*37)%5)*.022,h=.34+((n*53)%4)*.045;BX(w,h,.26,cols[(n*3)%5],x+w/2,y+h/2,z);x+=w+.015;n++}};
+      for(const cx of[-3.2,3.2]){BX(2.2,3.6,.34,0x4a2e1e,cx,1.8,-3.0);for(let r=0;r<5;r++){BX(2.1,.07,.4,0x7a5232,cx,.25+r*.68,-2.86);books(cx-1.0,cx+1.0,.29+r*.68,-2.8)}}
+      BX(2.0,2.1,.08,0xc8b090,0,2.25,-3.17);BX(1.82,1.92,.03,MB(0x1a2450),0,2.25,-3.12);SP(.25,MB(0xfff4c0),.45,2.72,-3.1);[[-.6,2.9],[-.3,2.45],[.1,3.0],[-.55,1.8],[.6,1.95]].forEach(([x,y])=>SP(.025,MB(0xffffff),x,y,-3.09));BX(.05,1.92,.02,0xc8b090,0,2.25,-3.08);BX(1.82,.05,.02,0xc8b090,0,2.25,-3.08);
+      clock(10,0,1.55,3.2,-3.15);
+      /* 대출대 */
+      BX(1.7,.9,.7,0x6a4226,-1.9,.45,-1.5);BX(1.85,.09,.82,0x9a6a40,-1.9,.94,-1.5);CY(.11,.13,.05,0xb89a40,-2.35,1.01,-1.5);CY(.02,.02,.3,0xb89a40,-2.35,1.18,-1.5);BX(.4,.15,.22,0x2a8a5a,-2.35,1.38,-1.5);BX(.34,.02,.16,MB(0xfff6c0),-2.35,1.3,-1.5);sheets(-1.5,.99,-1.45,4);
+      const lamp=new THREE.PointLight(0xffd890,.9,5);lamp.position.set(-2.3,1.6,-1.1);scene.add(lamp);
+      /* 앞쪽 낮은 책장: 내가 숨는 곳 */
+      BX(1.5,1.06,.34,0x5a3824,1.6,.53,.85);BX(1.62,.07,.44,0x8a5c38,1.6,1.1,.85);for(const y of[.1,.58]){BX(1.4,.05,.38,0x8a5c38,1.6,y,.9);books(.95,2.25,y+.03,.95)}
+      const lan=new THREE.Group();scene.add(lan);BX(.2,.26,.2,MB(0xffe08a),0,0,0,lan);BX(.24,.05,.24,0x3a2a1a,0,.16,0,lan);BX(.24,.05,.24,0x3a2a1a,0,-.16,0,lan);const ll=new THREE.PointLight(0xffc860,1.1,4.5);lan.add(ll);
+      const q=board(.6,.6,128,0,0,0,(g,w,h)=>text(g,'?',w/2,h/2,110,'#ffd447'));
+      const H=[.74,.32],T=[-.75,-.7];
+      c1Tick=(t,sp,li,lt)=>{const look=sp===0,yaw=look?face(T[0],T[1],H[0],H[1])*.8:Math.sin(t*.9)*.7-.2;put(npc,T[0],0,T[1],yaw);pose(npc,'idle',t);if(npc.arms){npc.arms[1].rotation.x=-1.25;npc.arms[1].rotation.z=.1}
+        lan.position.set(T[0]+Math.sin(yaw)*.55-Math.cos(yaw)*.34,1.02,T[1]+Math.cos(yaw)*.55+Math.sin(yaw)*.34);
+        put(me,H[0],0,H[1],face(H[0],H[1],T[0],T[1]));pose(me,'idle',t);me.g.rotation.z=look||li===2?-.1:0;if(me.head)me.head.rotation.y=Math.sin(t*1.6)*.12;
+        q.visible=look;q.position.set(T[0]+.35,2.35+Math.sin(t*5)*.05,T[1])}}
+  }
+  if(C2)c2Set();else if(!C1){
   /* 방 / 바깥 */
   BX(16,.1,16,D.f,0,-.05,0);
   if(!out){
@@ -58744,6 +58839,7 @@ function play(root,id,ctx){
   if(C2){
     npc.g.scale.multiplyScalar(2.05/1.85);me.g.scale.multiplyScalar(2.0/1.85);
     npc.g.position.set(DX,.2,DZ-.72);me.g.position.set(1.55,0,.35)}
+  if(C1)c1Stage();
   /* 대화 */
   const bub=document.createElement('div');bub.className='bub';wrap.appendChild(bub);
   const nx=document.createElement('div');nx.className='nx';nx.innerHTML='<span>K · 클릭 · 스페이스로 넘기기</span><button>▶ 시작하기 (K)</button>';wrap.appendChild(nx);
@@ -58766,6 +58862,10 @@ function play(root,id,ctx){
   function loop(now){if(done)return;raf=requestAnimationFrame(loop);const dt=Math.min(.1,(now-last)/1000);last=now;const t=(now-t0)/1000;
     lt+=dt;if(li<0&&t>.5)show(0);else if(li>=0&&li<L.length-1&&lt>3.6)next();
     const sp=li>=0&&L[li]?L[li][0]:-1;
+    if(C1){
+      c1Tick(t,sp,li,lt);
+      const k=Math.min(1,t/2.2),e=1-Math.pow(1-k,3);cam.position.set(.2+Math.sin(t*.25)*.08,3.1-e*.15,6.1-e*.7);cam.lookAt(.05,1.68,-.8);
+      renderer.render(scene,cam);return}
     if(C2){   // 앉은 상대는 말할 때 손짓, 나는 상대를 바라본다
       const talk=sp===0&&lt<1.6;pose(npc,'sit',t);if(npc.arms&&talk)npc.arms[1].rotation.x=-1.5+Math.sin(t*9)*.18;if(npc.head){npc.head.rotation.y=.22;if(talk)npc.head.rotation.x=Math.sin(t*7)*.05}
       pose(me,sp===1&&lt<1.2?'wave':'idle',t+1.3);me.g.rotation.y=-1.5;npc.g.rotation.y=.12;
