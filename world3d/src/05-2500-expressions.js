@@ -185,6 +185,12 @@ const XEV=`1:nhhh/h 2:tnnn/n 3:nnth 4:snnn 5:nhnh/h 6:nhnh/h 7:hnhh/h 8:nnhh 9:a
 143:nnrn 144:ttnt/t 145:nnnn 146:nhnh/h 147:hhhh/h 148:nnuu 149:hhnh/h 150:hnrh/h 151:nnsh/h`;
 XEV.split(/\s+/).forEach(x=>{const [n,v]=x.split(':');if(!v)return;const [m,o]=v.split('/');for(let j=0;j<4;j++)XSCENE['ev'+n+'_'+j]=[m[j],o||'n']});
 
+/* ── 🏠 집·부대 사건 연출: 장면이 아니라 하는 일(act) 이름으로 고른다 ── */
+xadd('a/n','he_fight');xadd('u/n','he_spam');xadd('h/h','he_pass he_px he_buddy');xadd('u/n','he_spend');xadd('t/n','he_tests he_night he_resume he_book he_watch');
+xadd('s/n','he_cut he_dun he_grade he_fade he_envy he_loan he_kid he_call');xadd('u/n','he_sold');xadd('h/n','he_ours he_album he_abroad he_lecture');xadd('n/n','he_quiet');
+xadd('t/n','he_cramp');xadd('h/h','he_leave');xadd('s/a','he_hazing');xadd('h/u','he_junior');xadd('n/n','he_officer');
+xadd('s/n','he_news he_fired he_balance he_rainwin he_seize he_reject he_petbye he_group he_wage he_fake he_comfort');xadd('t/n','he_sleepless');xadd('h/n','he_wet he_newphone he_latevideo he_oldfriend he_radio he_videocall he_sub100');xadd('u/n','he_typhoon he_crack he_laptop');
+
 /* ── 하는 일(act)에 따른 주인공 표정: 장면 표정보다 먼저 ── */
 const XACT={};
 [['h','marry confess proposal anniversary csatdone visit dischargecal petadopt blind homeparty birthday gradfamily gradfriends gradletter hunting datecafe confess stockup sfmedal'],
@@ -210,8 +216,8 @@ function xSpeakers(o,list){
       if(who)say.set(who,t)})}
   return say}
 function applyExpr(){
-  if(!me)return;const key=S.scene,o=sceneObj(),sp=XSCENE[key];
-  const mine=XACT[S.act]||(S.pose==='sad'?'s':S.pose==='nap'?'t':sp?sp[0]:'n');
+  if(!me)return;const key=S.scene,o=sceneObj(),own=/^he_/.test(S.act)&&XSCENE[S.act],sp=own||XSCENE[key];
+  const mine=own?own[0]:XACT[S.act]||(S.pose==='sad'?'s':S.pose==='nap'?'t':sp?sp[0]:'n');
   setExpr(me,XL[mine]);
   const list=[];
   if(o){const b=o.base;if(o.vx&&b&&!o.empty)for(const n of b.npcs||[])list.push(n.p);for(const n of o.npcs||[])list.push(n.p);for(const w of WALKERS2)if(w.o===(b||o))list.push(w.p)}
