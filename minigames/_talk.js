@@ -8,6 +8,8 @@ const OWN={t2_dent:1,t2_hanmed:1,t2_psy:1,t2_vet:1,t2_pharm:1,t2_officer:1};
 /* 테마: o=실외 · w 벽 · f 바닥 · c 카운터 윗판 · cb 카운터 몸통 · sh 선반 물건 색 · sign/sub 간판 · sc 간판 글자색
    p 카운터 위 소품 · n NPC(이름·성별·옷) · me 내 직업 이름 · L 대화([0=NPC|1=나, 말]) */
 const T={
+c2_dinner:{o:0,w:0xf0d8b0,f:0xa87a50,c:0xc8945a,cb:0x7a4a2a,sh:[0x3a8a5a,0xd8483a,0xf0d060,0xf4f4f4],sign:'마을 숯불갈비',sub:'신입 환영 회식',sc:'#a82a1a',p:['bowl','lamp','bowl','bowl'],n:{nm:'부장님',male:1,top:0xf2f2f2,jacket:null,bottom:0x3a322a},me:'신입 사원',
+ L:[[0,'자, 오늘은 자네 환영 회식이야!'],[1,'감사합니다, 부장님!'],[0,'그럼 고기는 막내가 굽는 거지? 허허.']]},
 c2_copier:{o:0,w:0xd8d4c8,f:0x8a96a8,c:0xc89a62,cb:0x8a6a48,sh:[0xe84a3a,0x2a78d8,0x2a9a5a,0xf4f4f4],sign:'복사실',sub:'회의 10분 전',sc:'#b83a2a',p:['paper','lamp','book','paper'],n:{nm:'팀장님',male:1,top:0xf0e8d8,jacket:null,bottom:0x3a3a48},me:'신입 사원',
  L:[[0,'회의 10분 전이야. 자료 3부 부탁해!'],[1,'네! 금방 뽑아 오겠습니다.'],[0,'복사기가 요즘 좀 이상하던데… 힘내.']]},
 c2_coffee:{o:0,w:0xe8e4da,f:0xc4ccd4,c:0xe0c8a0,cb:0x8a8a92,sh:[0x6a8ad8,0xf4f4f4,0xd8483a,0x6ab87a],sign:'마을상사',sub:'첫 출근',sc:'#8a4a1a',p:['book','lamp','bowl','book'],n:{nm:'사수 선배',male:1,top:0x8ab8e8,jacket:null,bottom:0x3a3a48},me:'신입 사원',
@@ -178,7 +180,7 @@ function play(root,id,ctx){
   const key=new THREE.PointLight(0xfff0d8,.5,14);key.position.set(0,3.6,1.5);scene.add(key);
 
   /* ---- 취업 4종 전용 무대: 상대는 책상(식탁)에 앉고, 나는 그 옆에 선다 ---- */
-  const C2=/^c2_/.test(id),HOME=id==='c2_dress'||id==='c2_late',smokes=[];
+  const C2=/^c2_/.test(id),HOME=id==='c2_dress'||id==='c2_late',DIN=id==='c2_dinner',smokes=[];
   function board(w,h,px,x,y,z,draw){const cv=document.createElement('canvas');cv.width=px;cv.height=Math.round(px*h/w);draw(cv.getContext('2d'),cv.width,cv.height);
     const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));m.position.set(x,y,z);scene.add(m);return m}
   const sign=(title,sub,col,x,y,z)=>{BX(2.08,1.0,.06,0x8a6a48,x,y,z-.04);board(2,.92,400,x,y,z,(g,w,h)=>{g.fillStyle='#fbf8f2';g.fillRect(0,0,w,h);g.fillStyle=col;g.fillRect(0,0,w,16);g.textAlign='center';
@@ -192,13 +194,18 @@ function play(root,id,ctx){
   const plant=(x,z,s)=>{CY(.22*s,.17*s,.4*s,0xc8784a,x,.2*s,z);[[0,.72,0,.3],[.18,.95,.05,.2],[-.16,.9,-.03,.22],[0,1.15,0,.16]].forEach(([a,b,c,r])=>SP(r*s,0x4a8a48,x+a*s,b*s,z+c*s))};
   const DX=-.55,DZ=-.15;   // 책상(식탁) 가운데
   function c2Set(){
-    BX(16,.1,16,HOME?0xc89a6a:0x9aa4b4,0,-.05,0);for(let x=-7;x<7.5;x+=HOME?.62:1.3)BX(.018,.006,12,HOME?0xa87e52:0x8a94a4,x,.004,0);
-    const wall=HOME?0xf2e0cc:(id==='c2_coffee'?0xe4e8ee:0xe6e0d2);
+    BX(16,.1,16,HOME||DIN?0xc89a6a:0x9aa4b4,0,-.05,0);for(let x=-7;x<7.5;x+=HOME?.62:1.3)BX(.018,.006,12,HOME||DIN?0xa87e52:0x8a94a4,x,.004,0);
+    const wall=DIN?0xf0d8b0:HOME?0xf2e0cc:(id==='c2_coffee'?0xe4e8ee:0xe6e0d2);
     BX(14,6,.2,wall,0,3,-3.3);BX(14,.22,.1,shade(wall,.72),0,.11,-3.17);for(const x of[-5.4,5.4]){const w=BX(.2,6,9,shade(wall,.85),x,3,.9);w.rotation.y=x<0?.14:-.14}
     /* 의자 (앉는 사람은 +z, 등받이는 뒤) */
-    const seat=HOME?0xa8724a:0x3a4254;BX(.82,.12,.7,seat,DX,.68,DZ-.72);BX(.82,.85,.11,seat,DX,1.18,DZ-1.1);
-    if(HOME)for(const a of[-.34,.34])for(const b of[-.98,-.45])BX(.08,.66,.08,0x7a4a2a,DX+a,.33,DZ+b);else{CY(.07,.07,.55,0x8a8a94,DX,.34,DZ-.72);for(let i=0;i<5;i++){const a=i*1.256;BX(.42,.06,.08,0x55555e,DX+Math.cos(a)*.2,.08,DZ-.72+Math.sin(a)*.2).rotation.y=-a;SP(.07,0x1a1a20,DX+Math.cos(a)*.4,.07,DZ-.72+Math.sin(a)*.4)}}
-    if(HOME){   /* 식탁 */
+    const seat=DIN?0x8a3a2a:HOME?0xa8724a:0x3a4254;BX(.82,.12,.7,seat,DX,.68,DZ-.72);BX(.82,.85,.11,seat,DX,1.18,DZ-1.1);
+    if(HOME||DIN)for(const a of[-.34,.34])for(const b of[-.98,-.45])BX(.08,.66,.08,0x7a4a2a,DX+a,.33,DZ+b);else{CY(.07,.07,.55,0x8a8a94,DX,.34,DZ-.72);for(let i=0;i<5;i++){const a=i*1.256;BX(.42,.06,.08,0x55555e,DX+Math.cos(a)*.2,.08,DZ-.72+Math.sin(a)*.2).rotation.y=-a;SP(.07,0x1a1a20,DX+Math.cos(a)*.4,.07,DZ-.72+Math.sin(a)*.4)}}
+    if(DIN){   /* 고깃상 */
+      BX(2.6,.12,1.0,0xc8945a,DX,.9,DZ);for(const a of[-1,1])for(const b of[-.38,.38])BX(.13,.84,.13,0x7a4a2a,DX+a*1.16,.42,DZ+b);
+      CY(.4,.36,.1,0x3a3a42,DX,1.0,DZ+.06);CY(.33,.33,.03,0x18181c,DX,1.06,DZ+.06);for(const [a,b] of[[-.14,-.08],[.13,-.06],[0,.13]]){BX(.2,.05,.13,0xc87a4a,DX+a,1.1,DZ+.06+b)}
+      for(const [a,c] of[[-.95,0x8ab84a],[-.6,0xd8483a],[.62,0xf0d060]]){CY(.14,.1,.07,0xf8f4ec,DX+a,.995,DZ+.2);CY(.1,.1,.04,c,DX+a,1.03,DZ+.2)}
+      for(const a of[.92,1.12]){CY(.065,.065,.3,0x3a8a5a,DX+a,1.11,DZ-.12);CY(.028,.035,.11,0x3a8a5a,DX+a,1.31,DZ-.12)}}
+    else if(HOME){   /* 식탁 */
       BX(2.3,.1,.95,0xd8a870,DX,.9,DZ);BX(2.1,.09,.75,0xa87848,DX,.81,DZ);for(const a of[-1,1])for(const b of[-.36,.36])BX(.11,.82,.11,0x8a5a34,DX+a*1.02,.41,DZ+b);
       CY(.24,.22,.025,0xfafaf6,DX-.02,.965,DZ+.14);BX(.24,.04,.22,0xd89a4a,DX-.02,1.0,DZ+.14);BX(.2,.012,.18,0xf2d488,DX-.02,1.025,DZ+.14);
       mug(0x3a7ac8,DX+.5,.95,DZ+.05);CY(.09,.08,.34,0xf4f8fa,DX+.82,1.12,DZ-.15);CY(.093,.093,.08,0x4a9ae8,DX+.82,1.12,DZ-.15);
@@ -209,7 +216,13 @@ function play(root,id,ctx){
       BX(.62,.035,.22,0x4a4e58,DX-.04,.965,DZ-.12);for(let i=0;i<3;i++)BX(.54,.012,.035,0xc8ccd4,DX-.04,.988,DZ-.18+i*.062);SP(.05,0x2a2c34,DX+.4,.97,DZ-.1).scale.y=.6;
       mug(id==='c2_coffee'?0xf4f4f4:0xd8483a,DX+.66,.945,DZ-.08);sheets(DX+.98,.945,DZ+.08,id==='c2_copier'?14:6);
       BX(.66,.16,.07,0x3a2a20,DX,1.02,DZ+.4);board(.6,.12,300,DX,1.02,DZ+.437,(g,w,h)=>{g.fillStyle='#f4e8c8';g.fillRect(0,0,w,h);g.fillStyle='#3a2a20';g.font="900 40px 'Noto Sans KR','Malgun Gothic',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(D.n.nm,w/2,h/2+2)})}
-    if(id==='c2_dress'){
+    if(DIN){
+      sign('마을 숯불갈비','신입 환영 회식','#a82a1a',-3.0,2.55,-3.16);clock(7,0,2.0,2.9,-3.15);
+      BX(14,1.0,.08,0x7a4a2a,0,.5,-3.17);
+      [['삼겹살 14,000',.1,2.5],['냉면 8,000',3.2,2.2]].forEach(([s,x,y])=>{BX(1.7,.55,.05,0x5a2a1a,x,y,-3.18);board(1.6,.46,320,x,y,-3.14,(g,w,h)=>{g.fillStyle='#fff4d8';g.fillRect(0,0,w,h);g.fillStyle='#a82a1a';g.textAlign='center';g.textBaseline='middle';g.font="900 40px 'Noto Sans KR','Malgun Gothic',sans-serif";g.fillText(s,w/2,h/2+2,w-20)})});
+      for(const x of[-3.6,3.4]){BX(1.6,.1,.9,0xc8945a,x,.85,-2.2);BX(.16,.82,.16,0x7a4a2a,x,.41,-2.2);CY(.3,.27,.1,0x3a3a42,x,.95,-2.2);CY(.065,.065,.3,0x3a8a5a,x+.55,1.05,-2.1)}
+      for(let i=0;i<5;i++){const m=SP(.1,new THREE.MeshLambertMaterial({color:0xe8e8e8,transparent:true,opacity:.4,depthWrite:false}),DX,1.2,DZ);smokes.push(m)}}
+    else if(id==='c2_dress'){
       sign('면접 D-DAY','아침 8시','#b8405a',-3.0,2.55,-3.16);win(.35,2.3,-3.17);clock(8,0,2.0,2.9,-3.15);
       /* 침대 · 옷장 · 널브러진 옷 */
       BX(1.7,.42,2.2,0x8a5a3a,-3.45,.21,-2.0);BX(1.6,.2,2.1,0xf4f0ea,-3.45,.5,-2.0);BX(1.62,.16,1.3,0x6a8ad8,-3.45,.65,-1.6).rotation.y=.06;BX(.9,.18,.45,0xffffff,-3.45,.68,-2.75);BX(1.75,1.0,.12,0x7a4a2a,-3.45,.6,-3.08);
@@ -424,10 +437,10 @@ function play(root,id,ctx){
   function fitPer(p,h){const hb=new THREE.Box3().setFromObject(p.g),H=Math.max(1.2,hb.max.y-hb.min.y);p.g.scale.multiplyScalar(h/H)}
   function fb(top){const g=new THREE.Group();BX(.5,.9,.34,top,0,.9,0,g);BX(.36,.36,.36,0xffdcc0,0,1.55,0,g);return{g}}
   const MECO={t2_acrobat:'곡예사',t2_actor:'배우',t2_agent:'상담원',t2_arch:'고고학자',t2_barista:'바리스타',t2_baseball:'야구선수',t2_basketball:'농구선수',t2_blend:'가짜 식품업자',t2_cabin:'승무원',t2_cook:'요리',t2_creator:'크리에이터',t2_cult:'교주',t2_daycare:'어린이집 교사',t2_dent:'치과의사',t2_designer:'디자이너',t2_dev:'개발자',t2_diplomat:'외교관',t2_eng:'엔지니어',t2_farm:'농부',t2_film:'영화감독',t2_fin:'금융인',t2_fire:'소방관',t2_guide:'여행 가이드',t2_hair:'미용사',t2_hanmed:'한의사',t2_heavy:'건축·정비',t2_idol:'아이돌',t2_king:'지역의 왕',t2_lawyer:'법조인',t2_magic:'마술사',t2_merc:'불법 용병',t2_missk:'미스코리아',t2_monk:'스님',t2_nasa:'NASA 연구원',t2_nco:'부사관',t2_ocean:'해양 탐사원',t2_odds:'승부조작 브로커',t2_officer:'장교',t2_organ:'장기매매 브로커',t2_painter:'화가·사진작가',t2_pastor:'목사',t2_pharm:'약사',t2_piano:'피아니스트',t2_pilot:'전투기 조종사',t2_polar:'극지 연구원',t2_police:'경찰관',t2_politician:'정치인',t2_progamer:'프로게이머',t2_psy:'정신과 의사',t2_rapper:'래퍼',t2_reporter:'기자',t2_scam:'로맨스 스캠 사기꾼',t2_sf:'특수부대',t2_singer:'가수',t2_soccer:'축구선수',t2_spy:'정보요원',t2_swim:'수영선수',t2_tax:'회계·세무사',t2_teacher:'교사',t2_tomb:'도굴·밀렵꾼',t2_vet:'수의사',t2_voice:'보이스피싱 총책',t2_wine:'소믈리에',t2_wreck:'사이버 렉카'},PACO={t2_arch:'고고학자',t2_agent:'상담원',t2_barista:'바리스타',t2_cabin:'승무원',t2_cook:'요리',t2_daycare:'어린이집 교사',t2_dev:'개발자',t2_film:'영화감독',t2_fire:'소방관',t2_hair:'미용사',t2_heavy:'건축·정비',t2_monk:'스님',t2_nasa:'NASA 연구원',t2_nco:'장교',t2_pilot:'전투기 조종사',t2_polar:'극지 연구원',t2_police:'경찰관',t2_rapper:'래퍼',t2_reporter:'기자',t2_sf:'특수부대',t2_spy:'정보요원',t2_teacher:'교사',t2_wine:'소믈리에'};
-  let me=person({costume:MECO[id],noProp:true,male,age:/^c1/.test(id)?16:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:id==='c2_late'||id==='c2_coffee'||id==='c2_copier'?{top:0xf2f2f2,jacket:0x233a6a,bottom:0x202028,shoe:0x141418,skirt:false,tie:male?0x1c3a7a:null,ribbon:male?null:0x1c3a7a}:id==='c2_dress'?{top:0x9ad0e8,bottom:0x9ad0e8,jacket:null,tie:null,ribbon:null,skirt:false,shoe:0xf0a0b8}:Object.assign({},SS.outfit||{})});
+  let me=person({costume:MECO[id],noProp:true,male,age:/^c1/.test(id)?16:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:id==='c2_late'||id==='c2_coffee'||id==='c2_copier'||id==='c2_dinner'?{top:0xf2f2f2,jacket:0x233a6a,bottom:0x202028,shoe:0x141418,skirt:false,tie:male?0x1c3a7a:null,ribbon:male?null:0x1c3a7a}:id==='c2_dress'?{top:0x9ad0e8,bottom:0x9ad0e8,jacket:null,tie:null,ribbon:null,skirt:false,shoe:0xf0a0b8}:Object.assign({},SS.outfit||{})});
   if(!me)me=fb(0x2a3a5a);else fitPer(me,1.85);me.g.position.set(.62,0,2.3);me.g.rotation.y=Math.PI;scene.add(me.g);
   const N=D.n||{};const nOut={top:N.top||0xffffff,bottom:N.bottom||0x3a3a4a};if(N.jacket)nOut.jacket=N.jacket;if(N.tie)nOut.tie=N.tie;if(N.cap)nOut.cap=N.cap;if(N.helmet)nOut.helmet=N.helmet;if(N.bald)nOut.bald=true;if(/^c2/.test(id))Object.assign(nOut,{jacket:null,tie:null,ribbon:null,skirt:false});
-  let npc=person({costume:PACO[id],noProp:true,male:!!N.male,age:N.bald?60:id==='c2_copier'?36:/^c2/.test(id)?24:42,skin:0xf6d2b4,outfit:nOut});
+  let npc=person({costume:PACO[id],noProp:true,male:!!N.male,age:N.bald?60:id==='c2_dinner'?53:id==='c2_copier'?36:/^c2/.test(id)?24:42,skin:0xf6d2b4,outfit:nOut});
   if(!npc)npc=fb(N.top||0xffffff);else fitPer(npc,1.85);if(/^c[12]/.test(id))npc.g.position.set(-1.15,0,1.25);else npc.g.position.set(0,0,-.95);scene.add(npc.g);   // 공통 게임: 상대는 책상 앞에
   if(C2){
     npc.g.scale.multiplyScalar(2.05/1.85);me.g.scale.multiplyScalar(2.0/1.85);
@@ -462,7 +475,7 @@ function play(root,id,ctx){
     if(C2){   // 앉은 상대는 말할 때 손짓, 나는 상대를 바라본다
       const talk=sp===0&&lt<1.6;pose(npc,'sit',t);if(npc.arms&&talk)npc.arms[1].rotation.x=-1.5+Math.sin(t*9)*.18;if(npc.head){npc.head.rotation.y=.22;if(talk)npc.head.rotation.x=Math.sin(t*7)*.05}
       pose(me,sp===1&&lt<1.2?'wave':'idle',t+1.3);me.g.rotation.y=-1.5;npc.g.rotation.y=.12;
-      smokes.forEach((m,i)=>{const k=(t*.45+i/5)%1;m.position.set(2.55+Math.sin(i*2+t)*.22,1.42+k*1.3,-2.55);m.scale.setScalar(.6+k*.9);m.material.opacity=.6*(1-k)});
+      smokes.forEach((m,i)=>{const k=(t*.45+i/5)%1;const din=id==='c2_dinner';m.position.set((din?DX:2.55)+Math.sin(i*2+t)*(din?.12:.22),din?1.15+k*.6:1.42+k*1.3,din?DZ+.06:-2.55);m.scale.setScalar((din?.3:.6)+k*(din?.7:.9));m.material.opacity=(din?.35:.6)*(1-k)});
       const k=Math.min(1,t/2.2),e=1-Math.pow(1-k,3);cam.position.set(.2+Math.sin(t*.25)*.08,2.75-e*.15,5.9-e*.7);cam.lookAt(.12,1.3,-.7);
       renderer.render(scene,cam);return}
     pose(npc,sp===0&&lt<1.2?'wave':'idle',t);pose(me,sp===1&&lt<1.2?'wave':'idle',t+1.3);
