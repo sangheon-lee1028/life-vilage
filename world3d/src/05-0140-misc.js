@@ -44,6 +44,17 @@
   box(3.6,.7,1.7,0xd0302f,0,.55,0,car);for(const x of[-1,.6])for(const z of[-.72,.72])box(.1,.9,.1,0xd0302f,x,1.5,z,car,{ns:true});box(.1,.7,1.4,0xbfe2ff,.62,1.4,0,car,{ns:true});box(.1,.2,.4,0xfff2b0,1.8,.6,.5,car,{ns:true});box(.1,.2,.4,0xfff2b0,1.8,.6,-.5,car,{ns:true});
   for(const x of[-1.1,1.1])for(const z of[-.9,.9])box(.6,.6,.2,0x222,x,.3,z,car,{ns:true});
   const o=regScene('road',{root,cx,spots:{sit:{x:0,y:0,z:0,yaw:0,h:.95},stand:{x:-2.2,y:0,z:1.6,yaw:.6}},cam:{pos:[3.5,3.4,6.5],look:[0,1.1,0]},env:{hemi:.5,sun:.4},bg:0x7aa8d8});
+  /* 길 건너 인도와 가게들, 버스 정류장, 세워 둔 차 */
+  B(60,.16,4.4,0xb8b4ac,0,.08,-10.6,{ns:true});
+  for(let i=0;i<11;i++){const x=-25+i*5,h=4+(i*7)%4,c=[0xc86a5a,0x5a7ab8,0xd8b05a,0x6a9a7a,0x9a7ab0][i%5];
+    B(4.6,h,2,c,x,h/2,-13.8);B(3.4,1.5,.08,0xbfe2ff,x,1.1,-12.76,{ns:true});B(4,.3,.7,[0xd8444a,0x2a6ac8,0x2a8a5a][i%3],x,2.15,-12.5,{ns:true});
+    for(let j=0;j<3;j++)B(.8,.8,.06,(i+j)%3?0xffe8a0:0x3a4a60,x-1.4+j*1.4,h-1,-12.76,{ns:true})}
+  for(const x of[-7.4,-4.6])B(.1,2.4,.1,0x55585f,x,1.3,-9.6,{ns:true});B(3.2,.14,1.3,0x2a6ac8,-6,2.55,-9.8,{ns:true});B(2.6,.14,.5,0x8a6a42,-6,.6,-10.1,{ns:true});
+  for(const x of[-12,-2.5,4,11])treeIn(root,x,-9.4,.8);
+  const car2=(x,z,c)=>{B(3.2,.66,1.6,c,x,.62,z);B(1.8,.6,1.5,c,x-.2,1.25,z,{ns:true});B(1.5,.4,1.52,0xbfe2ff,x-.2,1.28,z,{ns:true});for(const dx of[-1,1])for(const dz of[-.82,.82])B(.58,.58,.2,0x222222,x+dx,.29,z+dz,{ns:true})};
+  car2(-9,-6,0x3a6ab8);car2(8.4,-5.4,0xe8e8ec);
+  B(.3,.7,.3,0xd8442a,-4.6,.35,-6.8,{ns:true});for(let i=0;i<5;i++)B(.3,.6,.3,0xe8842a,3.4+i*1.1,.3,-3.4,{ns:true});
+  for(const [x,z,ya,m,c] of[[-6.6,-10.6,0,false,0xd87a8a],[-4.9,-10.4,.3,true,0x4a7ac8],[1.5,-10.8,Math.PI/2,true,0x5a8a6a],[6.5,-10.2,-Math.PI/2,false,0xe8a04a]])addNpc(o,x,z,ya,{pose:'idle',male:m,age:28,outfit:{top:c,bottom:0x2a2a32,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null}});
   const hl=new THREE.PointLight(0xfff2c0,.8,14);hl.position.set(3,1,0);car.add(hl);
   o.tick=(T)=>{stripes.forEach((s,i)=>{s.position.x=-14+((i*2.2-T*9)%30+30)%30-0});car.position.y=Math.sin(T*14)*.01};
 })();

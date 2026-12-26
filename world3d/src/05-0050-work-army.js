@@ -86,5 +86,13 @@ const FATIGUE={top:0x4f5f3a,bottom:0x3f4d2e,shoe:0x222222,jacket:null,tie:null,s
   const truck=new THREE.Group();truck.position.set(-16,0,-6);root.add(truck);box(5,1.6,2.4,0x4a5a3a,0,1.2,0,truck);box(1.8,1.7,2.3,0x3a4a2a,2.7,1.3,0,truck);for(const x of[-1.7,1.7,2.9])for(const z of[-1.2,1.2])box(.9,.9,.3,0x222,x,.45,z,truck);
   for(let i=0;i<7;i++)B(.2,.2,.2,0x9a9a8a,-18+i*.01,0,-14,{ns:true});
   const o=regScene('armyfield',{root,cx,big:true,spots:{stand:{x:0,y:0,z:4,yaw:.4}},cam:{pos:[15,12,17],look:[0,1,-1]},env:{hemi:.85,sun:.9},sky:true,path});
+  /* 훈련 중인 대열 + 교관, 장애물 코스, 야전 천막 */
+  for(const sx of[-1,1])for(let r=0;r<2;r++)for(let c=0;c<4;c++)addNpc(o,sx*(3+c*1.3),.2-r*1.6,0,{pose:'idle',outfit:FATIGUE,male:(c+r)%3!==0,age:20+c});
+  addNpc(o,0,2,Math.PI,{pose:'wave',outfit:FATIGUE,male:true,age:34});
+  for(let i=0;i<4;i++){const x=5+i*1.8;B(.14,.8,.14,0x7a5a3a,x,.4,3.4,{ns:true});B(.14,.8,.14,0x7a5a3a,x,.4,5,{ns:true});B(.12,.12,1.8,0xc8a060,x,.82,4.2,{ns:true})}
+  for(let i=0;i<8;i++){const x=-9+(i%4)*1.05,z=3.6+Math.floor(i/4)*1.1;B(.8,.22,.8,0x1a1a1e,x,.19,z,{ns:true});B(.34,.23,.34,0xb09a6a,x,.2,z,{ns:true})}
+  for(const x of[-6,6]){const t=new THREE.Group();t.position.set(x,0,-6.4);root.add(t);box(3.6,1.4,2.4,0x6a7a4a,0,.7,0,t);for(const s of[-1,1]){const r=box(2.1,.14,2.6,0x55653a,s*.95,1.72,0,t);r.rotation.z=-s*.34}box(.9,1.1,.06,0x2a3420,0,.55,1.22,t,{ns:true})}
+  B(1.4,.6,.9,0x5a6a3a,9.6,.3,-1);B(1.2,.5,.8,0x6a7a4a,9.6,.85,-1);B(1.4,.6,.9,0x5a6a3a,11.2,.3,-1.6);
+  for(const x of[-11.6,11.6]){B(.12,3.4,.12,0xcfcfcf,x,1.7,-3,{ns:true});B(1.3,.8,.06,0xcc2f3f,x+.7,2.9,-3,{ns:true})}
   for(let i=0;i<4;i++)addNpc(o,0,0,0,{path:[[-12,7.5-i*.01],[12,7.5],[12,-3.5],[-12,-3.5]],sp:1.9,d:i*1.6,lane:i*.0,outfit:FATIGUE,male:true,age:21});
 })();

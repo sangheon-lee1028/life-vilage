@@ -23,6 +23,14 @@
     const vic=addNpc(o,stab?.75:.7,0,-Math.PI/2,{pose:stab?'flinch':'reel',age:19,male:true,outfit:stab?OUT(0x3a3a46,0x1f1f2a,0x2a2a38):OUT(0x7a8aa8,0x3a3f52)});
     o.npcs[o.npcs.length-1].off=0;
     if(crowd)for(const [x,z,ya,pose,m,out] of[[-3.2,-2.6,.4,'wave',true,OUT(0xc23a3a)],[3.4,-2.8,-.5,'wave',false,OUT(0xf4d03a)],[-1.4,-3.4,0,'idle',true,OUT(0x2a2a32,0x1a1a22,0x2a2a32)],[2.2,-3.4,0,'idle',false,OUT(0x3a3a52)]])addNpc(o,x,z,ya,{pose,age:19,male:m,outfit:out});
+    /* 골목 잡동사니: 싸우는 두 사람과 카메라 사이(가운데)는 비워 둔다 */
+    for(const [x,z,s] of[[-6.4,.4,1],[-5.6,1.1,.7],[6,-.6,.9],[6.8,.2,.7],[-7.2,-.6,.8]]){const b=B(.9*s,.6*s,.8*s,0x1a1a20,x,.3*s,z,{ns:true});B(.3*s,.18*s,.3*s,0x26262e,x,.69*s,z,{ns:true})}
+    for(const [x,z,c] of[[5,-1.1,0x8a3a2a],[-4.8,-1,0x2a5a8a]]){B(.72,1.1,.72,c,x,.55,z);B(.78,.08,.78,0x22222a,x,.86,z,{ns:true});B(.78,.08,.78,0x22222a,x,.26,z,{ns:true})}
+    for(let i=0;i<3;i++)B(1,.24,1,0x17171b,8,.12+i*.25,1.4,{ns:true});
+    B(1.3,.9,.9,0xb89060,-7.4,.45,1.8);B(.9,.6,.7,0xc8a070,-7.3,1.2,1.8);
+    for(const [x,z] of[[-2.6,2.6],[3.2,1.6],[.6,4.2]])B(1,.02,1,0x2a2a30,x,.02,z,{ns:true});
+    for(let i=0;i<22;i++)B(.2,.02,.14,[0xd8d0c0,0x8a6a4a,0x6a7a5a][i%3],-6+((i*37)%120)/10,.02,-.9+((i*53)%60)/10,{ns:true});
+    for(const x of[-5.6,5.8]){B(.14,2.6,.14,0x4a4e58,x,1.3,-1.4,{ns:true});glow(.3,.3,.3,0xffb060,x,2.75,-1.4,root)}
     const per=stab?2:1.6,peak=stab?.125:.11;
     o.tick=T=>{
       const k=(T%per)/per,on=Math.abs(k-peak)<.05;
