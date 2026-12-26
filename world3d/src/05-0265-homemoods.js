@@ -78,7 +78,7 @@ HE('he_resume',{light:SEPIA,cam:[2.6,3.3,3.2],side:1,panel:(c,w,h)=>{hBg(c,w,h,'
 HE('he_book',{light:NIGHT,cam:[1.4,3.0,2.2],side:-1,panel:hSheet('이번 달 가계부',[['월급','2,100,000','#1a8a3a'],['월세·공과금','-890,000','#d82a2a'],['식비','-640,000','#d82a2a'],['대출','-520,000','#d82a2a'],['남은 돈','50,000']]),
   make:g=>{for(let k=0;k<6;k++){const x=-1.2+(k%3)*.3,z=.5+Math.floor(k/3)*.3,n=2+Math.floor(rnd(k,1)*7);for(let i=0;i<n;i++)meshIn(g,cylOf(.11,.11,.045,12),0xe8c04a,x,.03+i*.05,z,false)}
     hs(g,.3,0xff9ab0,1.15,.32,.6);hs(g,.12,0xff9ab0,1.15,.3,.9);hb(g,.16,.02,.04,0x7a3a4a,1.15,.62,.6);for(const [x,z] of[[-.16,-.14],[.16,-.14],[-.16,.14],[.16,.14]])hb(g,.09,.12,.09,0xe88098,1.15+x,.06,.6+z)}});
-HE('he_fade',{light:SUNSET,cam:[3.2,2.7,2.7],side:-1,panel:hPhone('고등학교 단톡방 (5)',['다음에 꼭 보자!','>좋아 언제?','— 3주 전 —','>다들 잘 지내?']),
+HE('he_fade',{light:SUNSET,cam:[3.2,2.7,2.7],side:-1,panel:hPhone('친구들 단톡방 (5)',['다음에 꼭 보자!','>좋아 언제?','— 3주 전 —','>다들 잘 지내?']),
   make:g=>drift(g,30,leafP(g,[0xe8702a,0xd84a2a,0xf0b02a],.16,.11),.14,-1,.45)});
 HE('he_envy',{light:PINK,cam:[2.6,3.4,3.2],side:-1,panel:hPhotos('✈️ 친구들의 여행 ♥ 좋아요 152'),
   make:g=>{const f=drift(g,16,i=>{const a=new THREE.Group();g.add(a);hb(a,.1,.1,.03,0xff5a8a,-.045,0,0);hb(a,.1,.1,.03,0xff5a8a,.045,0,0);const b=hb(a,.1,.1,.03,0xff5a8a,0,-.055,0);b.rotation.z=.785;return a},.12,1,.2);return f}});

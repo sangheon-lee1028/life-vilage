@@ -26,7 +26,7 @@ ES('phone',2,s=>hi(s),s=>`새벽까지 영상을 보다 늦잠을 잤다. 지각
 ES('orientation',3,s=>uni(s)&&(s.univT||0)<=1,s=>`신입생 OT. 선배들이 이름표를 달아 주고 모두 낯설지만 설렜다. (인맥 +5, 행복 +4)`,{social:5,happy:4}),
 ES('lecture',3,s=>uni(s),s=>`대형 강의실 뒷자리에서 졸다가 교수님과 눈이 마주쳤다. (학업 -1, 멘탈 -1, 행복 +1)`,{grade:-1,mental:-1,happy:1}),
 ES('cram',3,s=>uni(s),s=>`중간고사 기간. 도서관 자리를 잡으려고 새벽에 줄을 섰다. (학업 +4, 체력 -3)`,{grade:4,health:-3}),
-ES('campuscafe',2,s=>uni(s),s=>`학식 메뉴가 의외로 맛있었다. 친구들과 줄을 서서 먹었다. (행복 +3, 인맥 +2)`,{happy:3,social:2,money:-3}),
+ES('lunch',2,s=>uni(s),s=>`학식 메뉴가 의외로 맛있었다. 친구들과 줄을 서서 먹었다. (행복 +3, 인맥 +2)`,{happy:3,social:2,money:-3}),
 ES('mt',2,s=>uni(s)&&s.money>=20,s=>`과 MT. 캠프파이어 앞에서 기타 소리에 맞춰 노래를 불렀다. (인맥 +6, 행복 +6, -20만원)`,{social:6,happy:6,money:-20}),
 ES('clubfair',2,s=>uni(s),s=>`동아리 박람회에서 이것저것 구경하다 한 곳에 가입했다. (인맥 +5, 행복 +3)`,{social:5,happy:3}),
 ES('teamproject',3,s=>uni(s),s=>`조별과제. 조원 한 명이 잠수를 탔다. 결국 내가 밤새 이어 붙였다. (학업 +2, 멘탈 -4, 체력 -2)`,{grade:2,mental:-4,health:-2}),
