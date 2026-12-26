@@ -473,7 +473,8 @@ function aimCamera(snap){
     if(S.city){camGoal.pos.set(q.x+ux*18,6.8,q.z+uz*18);camGoal.look.set(q.x,7.4,q.z)}else{camGoal.pos.set(q.x+ux*14,8.6,q.z+uz*14);camGoal.look.set(q.x,3.4,q.z)}
   }else{
     const pl=new THREE.Vector3(o.cx+o.cam.look[0],o.cam.look[1],o.cam.look[2]),pp=new THREE.Vector3(o.cx+o.cam.pos[0],o.cam.pos[1],o.cam.pos[2]);
-    if(hevCamera()){}
+    if(o.fix){smCamera(o)}
+    else if(hevCamera()){}
     else if(S.pose==='study'||S.pose==='game'||S.pose==='sleep'||(S.pose==='sit'&&ACTP[S.act]&&ACTP[S.act].mode==='desk'&&S.scene.startsWith('home'))){   // 하는 일에 가까이: 캐릭터 쪽으로 다가간다
       const m=me.g.position,look=new THREE.Vector3(m.x,S.pose==='sleep'?m.y+.3:1.2,m.z-(S.pose==='sleep'?1:0)).lerp(pl,.15);
       camGoal.look.copy(look);camGoal.pos.copy(look).add(S.pose==='sleep'?new THREE.Vector3(5.2,5.6,4.2):(o.cam.near?new THREE.Vector3(o.cam.near[0],o.cam.near[1],o.cam.near[2]):new THREE.Vector3(6.4,3.9,3.0)).multiplyScalar((ACTP[S.act]&&ACTP[S.act].mode==='desk'&&S.scene.startsWith('home'))?.74:1));   // 오른쪽 옆에서 본다: 앉은 자세와 손동작이 잘 보인다
