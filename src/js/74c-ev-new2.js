@@ -112,9 +112,9 @@ EVS('전투기 조종사','해외 연합 훈련','airshow||flag+crowd+sunrise|�
 EVS('전투기 조종사','방송 다큐 출연','jet_hangar||camera+spot+flash|다큐');
 EVS('전투기 조종사','가족의 면회','jet_hangar||heart+food+balloon|가족 면회');
 EVS('전투기 조종사','진급 심사','jet_hangar||boss+board+clock|진급 심사');
-EVS('전투기 조종사','재난 지원 비행','carrier_deck|dim|alarm+crate+smoke|재난 지원');
+EVS('전투기 조종사','재난 지원 비행','relief_airlift_apron|dim|alarm+crate|재난 지원');
 EVS('전투기 조종사','신형 훈련기 시험','carrier_deck||spot+screen+boss|시험 비행');
-EVS('전투기 조종사','후배 교육','carrier_deck||team+board+screen|후배 교육');
+EVS('전투기 조종사','후배 교육','pilot_briefing_class||board|후배 교육');
 EVS('전투기 조종사','하늘 위의 일출','jet_cockpit||sunrise+rays|일출');
 EVS('전투기 조종사','첫 단독 비행','flight_gear_room||clock+sparkle|단독 비행');
 EVS('전투기 조종사','긴급 대기 출격','carrier_deck|night|alarm+cone+smoke|긴급 출격');

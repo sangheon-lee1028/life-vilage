@@ -1,0 +1,8 @@
+creator_first_room|(빨간 불이 켜지니 말이 꼬이네.)|안녕하세요, 첫 영상이에요!
+creator_unbox_party|(이 은색 판에 내 밤들이 비친다.)|다들 같이 열어 줘요!
+overseas_clinic_tent|(줄이 아직도 저만큼 남았네.)|다음 분, 이쪽으로 오세요.
+stray_dog_shelter|(꼬리를 흔드는 걸 보니 마음이 놓여.)|천천히 와도 괜찮아, 착하지.
+pilot_briefing_class|(내가 저 자리에 앉았던 게 엊그제 같은데.)|질문은 언제든 끊고 해.
+relief_airlift_apron|(이 상자를 기다리는 사람들이 있다.)|물부터 먼저 실어 주세요!
+interview_hall|(저 떨림, 나도 잘 알지.)|편하게 말해도 돼요.
+mediation_room|(양쪽 말에 다 사정이 있구나.)|한 분씩 차례로 들을게요.

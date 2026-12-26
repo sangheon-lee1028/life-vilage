@@ -25,6 +25,7 @@ xadd('h/nh','caravan_camp mobile_vet_truck');xadd('h/hn','checkpoint_road');
 xadd('h/nh','lighthouse_cliff poster_session herb_apothecary school_gym');xadd('t/t','dream_clinic live_van cave_dig');xadd('h/hn','night_bench_hall pojangmacha');xadd('h/h','treaty_signing');
 xadd('h/nh','grand_hotel_lobby reading_hall barber_vintage');xadd('t/t','ambulance_bay evidence_room safehouse_cipher');xadd('h/hn','control_tower trapeze_loft');xadd('h/h','expedition_hold firehouse_pole');
 xadd('h/nh','director_suite');
+xadd('h/hn','creator_first_room stray_dog_shelter');xadd('h/h','creator_unbox_party');xadd('t/t','overseas_clinic_tent relief_airlift_apron');xadd('n/nh','pilot_briefing_class interview_hall');xadd('t/t','mediation_room');
 xadd('h/nh','talk_show_set');
 xadd('h/nh','gold_vault museum_gala');xadd('n/nh','planetarium_hall');
 xadd('h/nh','teacher_suneung pl_dongne_meeting police_commissioner fire_chief_hq psych_center art_gallery pol_street summit_hall');

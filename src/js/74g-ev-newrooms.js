@@ -4,7 +4,7 @@ EVO('개발자','기능이라고 우긴다','rooftop_summit||chatbub+screen+alar
 EVO('개발자','코드 리뷰 갈등','meeting_room||screen+boss+chatbub|코드 리뷰');
 EVO('개발자','오픈소스 기여','rain_study|night|screen+lamp+star|오픈소스');
 EVO('개발자','개인정보 유출 사고','server_room|dim|alarm+screen|유출 사고');
-EVO('개발자','면접관이 된 날','meeting_room||board+boss+clock|면접');
+EVO('개발자','면접관이 된 날','interview_hall||clock|면접');
 EVO('개발자','사이드 프로젝트 대박','rain_study||phone+confetti+screen|다운로드 5만');
 EVO('개발자','AI와 일자리','poster_session||screen+crowd+chatbub|AI 시대');
 EVO('개발자','번아웃 신호','bridge_dusk|night|lamp+moon+clock|번아웃');
@@ -14,7 +14,7 @@ EVO('개발자','출시냐 기술 부채냐','server_room||board+boss+clock|출�
 EVO('개발자','창업 제안','bridge_dusk||boss+docs+star|창업 제안');
 /* 🔨 판사 */
 EVO('판사','판결문 고민','deliberation_room|night|stack+lamp+desk|판결문');
-EVO('판사','조정 성공','meeting_room||clap+heart+docs|조정');
+EVO('판사','조정 성공','mediation_room||heart|조정');
 EVO('판사','판결 후 항의 전화','corridor||phone+chatbub+alarm|항의 전화');
 EVO('판사','양형 연구회','cabin_study_fireplace||team+board+docs|양형 연구');
 EVO('판사','로스쿨 특강','poster_session||crowd+board+books|특강');
