@@ -1,4 +1,4 @@
-/* ===== 학교 행사 선택(체육대회·수학여행·축제·졸업식) · 추석(매년 9월) · 운전면허 ===== */
+/* ===== 학교 행사 선택(체육대회·수학여행·축제·졸업식) · 추석(매년 9월) ===== */
 function CALS(id,title,text,opts){
   CH[id]={title,text:typeof text==='function'?text:()=>text,opts:opts.map(o=>({id:o[0],label:o[1],desc:o[2],lock:o[7]}))};
   APPLY[id]={};(window.EVSC=window.EVSC||{})[id]=opts.map(o=>o[3]).filter(Boolean);   // 선택지별 장면(고르기 전 장면 고를 때 쓴다, 89b)
@@ -59,4 +59,3 @@ function calendarMoment(a,L){
   }
   if(mn===9&&f.ch!==y&&['middle','high','univ'].includes(st)&&!f['ch'+st]&&!overseasNow(a)){f.ch=y;f['ch'+st]=1;return open('cl_chuseok','🌕 추석이 돌아왔다. (친척들을 만나는 날)')}   /* 친척 모임은 중학교·고등학교·대학교 때 한 번씩, 인생에 세 번만 */
 }
-/* ---- 🪪 운전면허 ---- */
