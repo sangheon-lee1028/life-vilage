@@ -8,6 +8,10 @@ const OWN={t2_dent:1,t2_hanmed:1,t2_psy:1,t2_vet:1,t2_pharm:1,t2_officer:1};
 /* 테마: o=실외 · w 벽 · f 바닥 · c 카운터 윗판 · cb 카운터 몸통 · sh 선반 물건 색 · sign/sub 간판 · sc 간판 글자색
    p 카운터 위 소품 · n NPC(이름·성별·옷) · me 내 직업 이름 · L 대화([0=NPC|1=나, 말]) */
 const T={
+c1_museum:{o:0,w:0x7a3a44,f:0xb89a78,c:0xf0e4c8,cb:0x5a3a2a,sh:[0x7cbfa4,0xd8a830,0x9c9c96,0x8a3a2a],sign:'우리 역사관',sub:'한국사 현장학습',sc:'#8a4a14',p:['bowl','book','lamp','sample'],n:{nm:'학예사 선생님',male:1,top:0xf0e8d8,jacket:0x3a5a4a,bottom:0x2a2a34},me:'중학생',
+ L:[[0,'큰일 났어! 유물들이 다리가 생겨서 달아났어!'],[1,'네?! 유물이요?'],[0,'붙잡아서 맞는 시대에 올려 줘. 해태도 조심하고!']]},
+c1_library:{o:0,w:0x34406a,f:0x6a4a34,c:0x8a5a36,cb:0x5a3a26,sh:[0xd86a5a,0x5a9ad8,0xe8c050,0x6ab87a],sign:'도서관',sub:'밤 10시 · 문 닫음',sc:'#5a3a6a',p:['book','lamp','book','book'],n:{nm:'사서 선생님',male:1,top:0xe8e0d0,jacket:0x6a3a5a,bottom:0x2a2a34},me:'중학생',
+ L:[[1,'(내일 영어 시험인데 단어장을 두고 왔어…)'],[0,'흠, 방금 문 소리가 났는데?'],[1,'(들키면 안 돼. 돌아보면 멈추자!)']]},
 c1_lab:{o:0,w:0xdce8e4,f:0xb8c4c8,c:0x2e3a40,cb:0x8a98a0,sh:[0x8ae8c8,0xe8a0c8,0xf0d060,0x8ab8ff],sign:'과학실',sub:'수행평가 D-0',sc:'#1f7a6a',p:['sample','bowl','book','lamp'],n:{nm:'과학 선생님',male:1,top:0xffffff,jacket:0xf4f4f4,bottom:0x3a3a4a},me:'중학생',
  L:[[0,'오늘 수행평가는 실험 다섯 개야. 순서를 꼭 지켜!'],[1,'틀리면 어떻게 되나요?'],[0,'펑! 하지. 그리고 개구리가 탈출했으니 조심해.']]},
 c1_paper:{o:0,w:0xd8e4c8,f:0xb08a5a,c:0xc89a62,cb:0x8a6a48,sh:[0x3a6ac8,0xc83a3a,0x3a8a4a,0xffd447],sign:'3학년 2반',sub:'중학교 마지막 시험',sc:'#2a6a4a',p:['book','paper','chalk','calc'],n:{nm:'담임 선생님',male:1,top:0xffffff,jacket:0x4a5a7a,bottom:0x3a3a4a},me:'중학생',
