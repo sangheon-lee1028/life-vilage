@@ -8,6 +8,8 @@ const OWN={t2_dent:1,t2_hanmed:1,t2_psy:1,t2_vet:1,t2_pharm:1,t2_officer:1};
 /* 테마: o=실외 · w 벽 · f 바닥 · c 카운터 윗판 · cb 카운터 몸통 · sh 선반 물건 색 · sign/sub 간판 · sc 간판 글자색
    p 카운터 위 소품 · n NPC(이름·성별·옷) · me 내 직업 이름 · L 대화([0=NPC|1=나, 말]) */
 const T={
+c1_proverb:{o:0,w:0xd8e8c8,f:0xc8a878,c:0x8a5a36,cb:0x6a4626,sh:[0xe8503a,0x5a9ad8,0xe8c050,0x6ab87a],sign:'3학년 2반',sub:'국어 · 속담',sc:'#8a4a14',p:['book','lamp','book','bowl'],n:{nm:'국어 선생님',male:1,top:0xf0e8d8,jacket:0x7a5a3a,bottom:0x2a2a34},me:'중학생',
+ L:[[0,'오늘은 속담이야. 어이, 거기 조는 사람!'],[1,'으음… 호랑이도 제 말 하면… 쿨쿨…'],[0,'그럼 꿈속에서 직접 겪어 보렴!']]},
 c1_museum:{o:0,w:0x7a3a44,f:0xb89a78,c:0xf0e4c8,cb:0x5a3a2a,sh:[0x7cbfa4,0xd8a830,0x9c9c96,0x8a3a2a],sign:'우리 역사관',sub:'한국사 현장학습',sc:'#8a4a14',p:['bowl','book','lamp','sample'],n:{nm:'학예사 선생님',male:1,top:0xf0e8d8,jacket:0x3a5a4a,bottom:0x2a2a34},me:'중학생',
  L:[[0,'큰일 났어! 유물들이 다리가 생겨서 달아났어!'],[1,'네?! 유물이요?'],[0,'붙잡아서 맞는 시대에 올려 줘. 해태도 조심하고!']]},
 c1_library:{o:0,w:0x34406a,f:0x6a4a34,c:0x8a5a36,cb:0x5a3a26,sh:[0xd86a5a,0x5a9ad8,0xe8c050,0x6ab87a],sign:'도서관',sub:'밤 10시 · 문 닫음',sc:'#5a3a6a',p:['book','lamp','book','book'],n:{nm:'사서 선생님',male:1,top:0xe8e0d0,jacket:0x6a3a5a,bottom:0x2a2a34},me:'중학생',
