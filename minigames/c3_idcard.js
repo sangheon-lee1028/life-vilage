@@ -138,10 +138,10 @@ function run(root,ctx){return new Promise(resolve=>{
       if(cur===2){boxes.forEach(b=>{if(!b.taken&&!P.hold)see(b.x,b.z,.9,{kind:'box',b,x:b.x,z:b.z,y:1.6})});if(P.hold)shelves.forEach(h=>see(h.x,-1.2,.8,{kind:'shelf',h,x:h.x,z:h.z,y:1.6}))}
       if(cur===3)see(7.5,-.6,1.6,{kind:'claw',x:7.5,z:-1.6,y:3.0})}
     return best};
-  function startCat(){phase=3;cat.g.visible=true;cat.x=shops[ans].x;cat.z=-1;cat.tx=0;cat.tz=3;cat.rest=0;shops.forEach(o=>o.tag.visible=false);say('🐈 냐옹! 고양이가 지갑을 물고 튀었다!',3)}
+  function startCat(){phase=3;cat.g.visible=true;cat.x=shops[ans].x;cat.z=.4;cat.tx=0;cat.tz=3;cat.rest=0;shops.forEach(o=>o.tag.visible=false);say('🐈 냐옹! 고양이가 지갑을 물고 튀었다!',3)}
   function act(){if(state!=='play'||P.stun>0)return;const n=near();if(!n)return;
     if(n.kind==='shop'){const s=n.s;
-      if(phase===1){if(s.i===ans){phase=2;shops.forEach(o=>o.tag.visible=false);secret=Math.floor(Math.random()*3);spots.forEach((p,k)=>{p.x=s.x-1.5+k*1.5;p.z=-1.7;if(s.i===1)p.z=-2.2;p.g.position.set(p.x,0,p.z);p.g.visible=true});bowls.forEach(b=>{if(Math.abs(b.x-s.x)<2)b.m.visible=false});boxes.forEach(b=>b.g.visible=false);say(`"맞아, 여기서 두고 갔을 거야. 상자를 뒤져 봐!"`,3)}
+      if(phase===1){if(s.i===ans){phase=2;shops.forEach(o=>o.tag.visible=false);secret=Math.floor(Math.random()*3);spots.forEach((p,k)=>{p.x=s.x-1.5+k*1.5;p.z=.35;p.g.position.set(p.x,0,p.z);p.g.visible=true});bowls.forEach(b=>{if(Math.abs(b.x-s.x)<2)b.m.visible=false});boxes.forEach(b=>b.g.visible=false);say(`"맞아, 여기서 두고 갔을 거야. 상자를 뒤져 봐!"`,3)}
         else miss(`${s.nm}: "여긴 없어. 수첩을 다시 맞춰 봐!"`,2.6)}
       else if(s.done)say(`${s.nm}: "${clues[s.i]}"`,4);
       else if(s.i===0&&cur===0&&P.hold){setHold(null);bowlN++;if(bowlN>=3)clueDone(s);else say('하나 치웠다!',1)}
@@ -158,7 +158,7 @@ function run(root,ctx){return new Promise(resolve=>{
     else if(n.kind==='shelf'){const b=boxes.find(b=>b.nm===P.hold);if(n.h.nm===P.hold){setHold(null);b.done=true;b.g.visible=true;b.g.position.set(n.h.x,.76,n.h.z);boxN++;if(boxN>=3)clueDone(shops[2]);else say('착착!',.8)}else miss(`"거긴 ${n.h.nm} 칸이야!"`)}
     else if(n.kind==='claw'){const tx=claw.position.x,k=[0,1,2].find(k=>Math.abs(tx-(6.4+k*1.1))<.3);if(k===want){claw.visible=false;clueDone(shops[3])}else miss(k===undefined?'헛집었다!':`"그건 ${DOLL[k][1]}잖아!"`)}
     else if(n.kind==='spot'){n.s.open=true;n.s.g.visible=false;if(n.k===secret){spots.forEach(s=>s.g.visible=false);setHold(null);startCat()}else say(pick(['먼지뿐이다…','빈 상자다','양말 한 짝?!']),1.2)}
-    else if(n.kind==='cat'){cat.hit++;if(cat.hit>=3){finish();return}say(pick(['손끝에 스쳤다!','거의 잡았다!']),1);cat.rest=0;cat.tx=P.x<0?rnd(3,9):rnd(-9,-3);cat.tz=rnd(-1,4);cat.x+=Math.sign(cat.tx-cat.x)*1.4}
+    else if(n.kind==='cat'){cat.hit++;if(cat.hit>=3){finish();return}say(pick(['손끝에 스쳤다!','거의 잡았다!']),1);cat.rest=0;cat.tx=P.x<0?rnd(3,9):rnd(-9,-3);cat.tz=rnd(.4,4);cat.x+=Math.sign(cat.tx-cat.x)*1.4}
     draw()}
   function finish(){state='over';phase=4;cat.g.visible=false;const g=gradeOf(fails),result={score:Math.round(1000+Math.max(0,8-fails)*125),grade:g,stats:{fails}};draw();
     overlay(`<h2>🪪 지갑을 되찾았다!</h2><div class="g">${g}</div><p>${fails?`실수 ${fails}번. `:'헛짚은 것 하나 없이. '}${g==='S'?'동네에서 명탐정 소리를 듣게 됐다!':g==='A'?'신분증 사진이 유난히 반가워 보인다.':g==='B'?'진땀 뺐지만 찾긴 찾았다.':'지갑에 목줄을 달까 진지하게 고민 중이다…'}</p>`,'챙기기',()=>end(result))}
@@ -174,16 +174,18 @@ function run(root,ctx){return new Promise(resolve=>{
 
 
   const clampP=(x,z)=>[clamp(x,-10.4,10.4),clamp(z,-2.7,4.6)];
+  const blocked=(x,z)=>bowls.some(b=>Math.hypot(x-b.x,z-b.z)<.6)||shelves.some(h=>Math.abs(x-h.x)<.8&&Math.abs(z-h.z)<.48)||(Math.abs(x-7.5)<1.95&&Math.abs(z+1.6)<.72)||(phase===2&&spots.some(s=>!s.open&&Math.hypot(x-s.x,z-s.z)<.55));
+  const walk=(dx,dz)=>{let [nx,nz]=clampP(P.x+dx,P.z+dz);if(!blocked(nx,P.z)||blocked(P.x,P.z))P.x=nx;if(!blocked(P.x,nz)||blocked(P.x,P.z))P.z=nz};
   function step(dt){
     t+=dt;if(msgT>0){msgT-=dt;if(msgT<=0)msg.classList.remove('on')}P.safe-=dt;if(P.stun>0)P.stun-=dt;
     let moving=false;
     if(state==='play'&&P.stun<=0){let ix=(keys.d||0)-(keys.a||0),iz=(keys.s||0)-(keys.w||0);const n=Math.hypot(ix,iz);
-      if(n>0){ix/=n;iz/=n;moving=true;[P.x,P.z]=clampP(P.x+ix*5*dt,P.z+iz*5*dt);P.yaw=Math.atan2(ix,iz)}}
+      if(n>0){ix/=n;iz/=n;moving=true;walk(ix*5*dt,iz*5*dt);P.yaw=Math.atan2(ix,iz)}}
     if(state==='play'){
       if(showT>=0){showT+=dt;const k=Math.floor((showT-1)/.8);PAD.forEach(p=>p.lit=0);if(showT>1&&k<4){if((showT-1)%.8<.55)PAD[song[k]].lit=.1}if(k>=4){showT=-1;say('이제 순서대로 K!',1.4)}}
       if(sc.wait>0){sc.wait-=dt;if(sc.wait<=0){sc.dir=Math.random()<.5?1:-1;sc.x=-14*sc.dir;say('🛵 부릉! 배달 스쿠터!',1.2)}}
       else{sc.x+=sc.dir*7*dt;if(P.safe<=0&&Math.abs(P.x-sc.x)<.9&&Math.abs(P.z-sc.z)<.55){P.safe=2.5;P.stun=.6;P.z=sc.z-1.3;miss('🛵 "학생! 앞 좀 보고 다녀!"')}if(Math.abs(sc.x)>14){sc.wait=rnd(7,12)}}
-      if(phase===3){if(cat.rest>0)cat.rest-=dt;else{const dx=cat.tx-cat.x,dz=cat.tz-cat.z,d=Math.hypot(dx,dz);if(d<.2){cat.rest=rnd(.8,1.4);cat.tx=rnd(-9,9);cat.tz=rnd(-1.5,4.2)}else{cat.x+=dx/d*4*dt;cat.z+=dz/d*4*dt;cat.g.rotation.y=Math.atan2(-dz,dx)}}}}
+      if(phase===3){if(cat.rest>0)cat.rest-=dt;else{const dx=cat.tx-cat.x,dz=cat.tz-cat.z,d=Math.hypot(dx,dz);if(d<.2){cat.rest=rnd(.8,1.4);cat.tx=rnd(-9,9);cat.tz=rnd(.4,4.2)}else{cat.x+=dx/d*4*dt;cat.z+=dz/d*4*dt;cat.g.rotation.y=Math.atan2(-dz,dx)}}}}
     cat.g.position.set(cat.x,cat.rest>0?0:Math.abs(Math.sin(t*10))*.12,cat.z);
     sc.g.position.set(sc.x,0,sc.z);sc.g.rotation.y=sc.dir>0?0:Math.PI;sc.g.visible=sc.wait<=0;
     birds.forEach((b,i)=>{if(b.fly<=0&&Math.hypot(P.x-b.x,P.z-b.z)<1.3)b.fly=6;let y=0;if(b.fly>0){b.fly-=dt;const k=6-b.fly;y=k<1.5?k*2.5:b.fly<1.5?b.fly*2.5:3.75}b.g.position.set(b.hx+(y?Math.sin(t*2+i)*1.2:0),y+(y?0:Math.abs(Math.sin(t*4+i))*.03),b.z);b.g.rotation.y=i+t*(y?2:.2)});
@@ -199,7 +201,7 @@ function run(root,ctx){return new Promise(resolve=>{
     try{step(dt);renderer.render(scene,cam)}catch(e){console.warn('[분실 사건]',e);end(null);return}raf=requestAnimationFrame(loop)}
   draw();rs();
   overlay(`<h2>🔍 첫 신분증 분실 사건</h2><p>스무 살에 처음 받은 신분증이 든 지갑이 사라졌다! 어젯밤 들른 가게 네 곳에서 부탁을 들어주고 이야기를 모으자.<br>순서를 맞춰 보면 지갑을 <b>마지막으로 꺼낸 곳</b>이 나온다.</p><p>W A S D 걷기 · K 말 걸기 / 돕기 / 뒤지기<br>골목을 달리는 배달 스쿠터 조심!</p>`,'시작하기',()=>{state='play';say('"어디서 두고 왔더라…"',2)});
-  window.__idcDbg={P,keys,act,step,shops,bowls,PAD,shelves,boxes,claw,DOLL,want,spots,cat,sc,order,ans,paid,clues,get song(){return song},get showT(){return showT},get secret(){return secret},get phase(){return phase},get state(){return state},get fails(){return fails}};
+  window.__idcDbg={blocked,walk,P,keys,act,step,shops,bowls,PAD,shelves,boxes,claw,DOLL,want,spots,cat,sc,order,ans,paid,clues,get song(){return song},get showT(){return showT},get secret(){return secret},get phase(){return phase},get state(){return state},get fails(){return fails}};
   raf=requestAnimationFrame(loop);
 })}
 window.MINIGAMES=window.MINIGAMES||{};
