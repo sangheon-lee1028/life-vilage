@@ -97,7 +97,7 @@
     const wav=[];
     for(let i=0;i<26;i++){const x=-26+(i*7)%52,z=-12-((i*5)%16),c=[0xff6a8a,0xffa83a,0xb06aff,0x3aaaff,0xff8aff][i%5],h=1.6+(i%4)*.7;
       for(let k=0;k<4;k++){const a=k*1.57+i,hh=h*(.6+.15*k);B(.35,hh,.35,c,x+Math.cos(a)*.7,hh/2,z+Math.sin(a)*.7,{ns:true});B(.8,.4,.8,c,x+Math.cos(a)*.7,hh,z+Math.sin(a)*.7,{ns:true})}}
-    for(let i=0;i<24;i++){const g=new THREE.Group();g.position.set(-14+(i*5)%30,0,-4+(i*3)%10);root.add(g);for(let k=0;k<4;k++)box(.12,1.2+k*.35,.12,0x2aa86a,k*.12-.2,(1.2+k*.35)/2,0,g,{ns:true});wav.push(g)}   // 해초
+    for(let i=0;i<24;i++){const g=new THREE.Group();g.position.set(-14+(i*5)%30,0,i===9?-2:-4+(i*3)%10);root.add(g);for(let k=0;k<4;k++)box(.12,1.2+k*.35,.12,0x2aa86a,k*.12-.2,(1.2+k*.35)/2,0,g,{ns:true});wav.push(g)}   // 해초
     for(let i=0;i<3;i++){const r=new THREE.Mesh(new THREE.ConeGeometry(2.2,16,12,1,true),new THREE.MeshBasicMaterial({color:0xbfe8ff,transparent:true,opacity:.08,side:THREE.DoubleSide,depthWrite:false}));r.position.set(-8+i*8,8,-4);r.rotation.z=.2;root.add(r)}   // 햇빛 줄기 // 산호
     /* 난파선 */
     const sh=new THREE.Group();sh.position.set(-6,.4,-6);sh.rotation.z=.12;sh.rotation.y=.4;root.add(sh);

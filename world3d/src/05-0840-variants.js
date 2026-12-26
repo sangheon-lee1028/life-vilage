@@ -64,7 +64,7 @@ function vxFree(C,p0,offs,prop){
   if(!best){C.o.vxMiss=(C.o.vxMiss||0)+1;if(prop)return null;best=p0}
   if(!prop)C.taken.push({x:best.x,z:best.z});return best}
 /* 큰 소품(서류 탁자·상자 등)도 바탕 가구·인물과 겹치지 않는 자리에 첫 프레임에 만든다 */
-const VX_PROPS={docs:[2.7,-.4,[[.7,0],[-.7,0],[0,.35],[0,-.35]]],food:[2.8,-.4,[[.8,0],[-.8,0],[0,.4],[0,-.4]]],desk:[0,-1.8,[[.9,0],[-.9,0],[0,.35],[0,-.35]]],crate:[3.6,2.2,[[.8,0],[0,.6]]],trophy:[3,-.2,[[.5,0],[-.5,0]]],gavelbox:[3.2,-.4,[[.5,0],[-.5,0]]],bed:[3.4,1.2,[[0,1.0],[0,-1.0]]],
+const VX_PROPS={docs:[2.7,-.4,[[.7,0],[-.7,0],[0,.35],[0,-.35]]],food:[2.8,-.4,[[.8,0],[-.8,0],[0,.4],[0,-.4]]],desk:[0,-1.8,[[.9,0],[-.9,0],[0,.35],[0,-.35]]],crate:[3.6,2.2,[[.8,0],[0,.6]]],suitcase:[3.3,-.3,[[.7,0],[-.7,0]]],lamp:[-2.4,.8,[]],trophy:[3,-.2,[[.5,0],[-.5,0]]],gavelbox:[3.2,-.4,[[.5,0],[-.5,0]]],bed:[3.4,1.2,[[0,1.0],[0,-1.0]]],
  tape:[-3.4,-1.6,[[1.7,0],[3.4,0],[5.1,0],[6.8,0]]],stack:[-3.4,.2,[[-.7,.5],[-1.4,1.0]]],plant:[4.8,.8,[[-9.6,0]]]};   // [옆, 앞뒤, 같이 비어 있어야 할 다른 점들(옆,앞뒤)]
 function vxLate(){for(const nm in VX_PROPS){const orig=VKITS[nm],[a,b,offs]=VX_PROPS[nm];if(!orig)continue;
   VKITS[nm]=C=>{(C.laters||(C.laters=[])).push(()=>{const p0=C.W(a,b),w=offs.map(([la,de])=>[C.r.x*la+C.f.x*de,C.r.z*la+C.f.z*de]),p=vxFree(C,p0,w,true);if(!p)return;const dx=p.x-p0.x,dz=p.z-p0.z,Cf=Object.create(C);Cf.W=(u,v)=>{const q=C.W(u,v);return {x:q.x+dx,z:q.z+dz}};orig(Cf)});C.o.vxHas=true}}}
@@ -268,7 +268,7 @@ function vxRegister(){
   if(typeof EVV==='undefined')return;
   for(const v of EVV){
     if(VX_DONE.has(v.key))continue;const b=SCENES_RAW[v.base];if(!b)continue;VX_DONE.add(v.key);
-    const o=Object.create(b);o.vx=true;o.key=v.key;o.base=b;o.kits=v.kits;o.sign=v.sign;o.root=new THREE.Group();o.root.visible=false;o.npcs=[];o.built=false;o.tick=undefined;
+    const o=Object.create(b);o.vx=true;o.key=v.key;o.base=b;o.baseKey=v.base;o.__fx=0;o.kits=v.kits;o.sign=v.sign;o.root=new THREE.Group();o.root.visible=false;o.npcs=[];o.built=false;o.tick=undefined;
     o.cam=vxCam(b.cam,b.spots,v.cam,v.base);if(v.env)o.env=v.env;
     SCENES[v.key]=o;
   }
