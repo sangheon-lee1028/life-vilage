@@ -129,7 +129,7 @@
   CH.career.opts=s=>{
     const list=(CP_JOBS[s.talent]?cpOptions():[]).filter(o=>!(o.lock&&o.lock(s)));
     if(list.length)return [...list,darkOpt()];
-    const ps=(PATHS[s.major]||[]).filter(p=>p.title);
+    const ps=(PATHS[s.major]||[]).filter(p=>DEX_JOB_KEEP.has(p.title));
     return [...ps.map(p=>({id:'p_'+p.id,label:p.title,desc:'바로 일을 시작해요'})),darkOpt()];
   };
   APPLY.career=new Proxy({},{get:(t,k)=>()=>{
