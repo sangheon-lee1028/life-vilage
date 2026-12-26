@@ -19,7 +19,7 @@ Object.assign(NARR,{
  });
 KEY.unshift(
 ['bizclose',/폐업|가게\s*(문\s*)?(닫|접)/],
- ['bizgrow',/(가게|사업)\s*(확장|키워|넓혀)|2호점|분점|프랜차이즈/],['promote',/승진/],['asset',/면허|운전|자동차|차\s*(사|구입|뽑)|전세|집\s*(사|구)/]);
+ ['bizgrow',/(가게|사업)\s*(확장|키워|넓혀)|2호점|분점|프랜차이즈/],['promote',/승진/],['asset',/전세|집\s*(사|구)/]);
 
 /* ---------- 패널 (GO 는 15-life-actions.js 에 정의) ---------- */
 const GOX=(act,label,desc,detail,lk)=>({...GO(act,label,desc,detail),lock:()=>invalid(act)||(lk?lk():null)});
@@ -43,10 +43,9 @@ function decisionAction(a,L,n){
     else{applyFx({mental:-3});L('🏅 승진 심사에서 이번에는 아쉽게 밀렸다. 다음 기회를 기다린다. (멘탈 -3)','big');play('meeting')}
   }
 }
-/* tick 에서 호출: 휴학 중 효과, 부업 수입, 차 유지비, 상담·복학 후 시간 경과 */
+/* tick 에서 호출: 휴학 중 효과, 부업 수입, 상담·복학 후 시간 경과 */
 function decisionUpkeep(){
-  ['promoCool','backT','closedT','therT','reformT','licT'].forEach(k=>{if(S[k]>0)S[k]--});
-  if(S.car&&!['army','prison'].includes(S.stage))applyFx({money:-(S.carKind==='new'?30:20),happy:1});
+  ['promoCool','backT','closedT','therT','reformT'].forEach(k=>{if(S[k]>0)S[k]--});
 }
 
 /* ---------- 이어지는 이벤트 ---------- */
@@ -58,9 +57,6 @@ ES('counseling',3,s=>civ(s)&&s.therT>0,s=>`상담 선생님이 건넨 한마디�
 ES('heartfelt',2,s=>civ(s)&&s.therT>0,s=>`말하지 못했던 이야기를 털어놓은 뒤 주변 사람들과 더 가까워진 기분이다. (인맥 +2, 행복 +3)`,{social:2,happy:3}),
 ES('volunteer',3,s=>civ(s)&&s.reformT>0,s=>`봉사활동 현장에서 감사하다는 인사를 들었다. 오랜만에 가슴이 따뜻해졌다. (멘탈 +4, 인맥 +2)`,{mental:4,social:2}),
 ES('newpath',2,s=>civ(s)&&s.reformT>0,s=>`예전 무리와 마주쳐 마음이 철렁했지만 고개를 끄덕이고 지나쳤다. 이제 다른 길을 걷는다. (멘탈 -1, 행복 +2)`,{mental:-1,happy:2}),
-ES('driving',2,s=>civ(s)&&s.licT>0,s=>`도로 연수 중 급정거에 식은땀을 흘렸다. 운전은 긴장의 연속이다. (멘탈 -1, 스펙 +1)`,{mental:-1,spec:1}),
-ES('newcar',3,s=>civ(s)&&s.car,s=>`친구들을 태우고 드라이브를 나갔다. 창문을 내리고 노래를 따라 불렀다. (행복 +5, 인맥 +3)`,{happy:5,social:3}),
-ES('tuition',2,s=>civ(s)&&s.car&&s.money<100,s=>`주유비와 보험료 고지서가 날아왔다. 차는 사는 게 끝이 아니었다. (멘탈 -2)`,{mental:-2}),
 ES('jeonse',2,s=>civ(s)&&s.home==='jeonse',s=>`내 이름으로 계약한 집의 불을 켜고 들어서니 마음이 든든하다. 월세 걱정이 없다는 게 이렇게 큰 안정감이라니. (멘탈 +4, 행복 +3)`,{mental:4,happy:3})
 );
 for(let i=EVENTS.length-1;i>=0;i--)if(EVENTS[i].w===0)EVENTS.splice(i,1);

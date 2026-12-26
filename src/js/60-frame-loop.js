@@ -1,5 +1,5 @@
 /* 연인·배우자가 함께 나오는 장면 (이미 연인이 그려지는 데이트·가족·결혼 장면은 제외) */
-const PARTNER_SC=new Set(['room','school','campus','dept','library','street','travel','exercise','rest','hangout','game','study','amuse','pool','sad','lawnnap','cherry','campuscafe','parkwalk','drama','hangang','pcroom','bowling','karaoke','photobooth','shopmall','secondhand','fangoods','online','hobbyart','hobbymusic','hobbyphoto','hobbycook','hobbywrite','petwalk','petplay','restday','moveout','driving','newcar']);
+const PARTNER_SC=new Set(['room','school','campus','dept','library','street','travel','exercise','rest','hangout','game','study','amuse','pool','sad','lawnnap','cherry','campuscafe','parkwalk','drama','hangang','pcroom','bowling','karaoke','photobooth','shopmall','secondhand','fangoods','online','hobbyart','hobbymusic','hobbyphoto','hobbycook','hobbywrite','petwalk','petplay','restday','moveout']);
 const OUTDOOR_SC=new Set(['street','campus','travel','parkwalk','hangang','amuse','pool','petwalk','cherry','lawnnap','exercise','school']);
 const partnerWith=sc=>!!(S&&S.partner&&PARTNER_SC.has(sc)&&!['army','prison'].includes(S.stage));
 /* 연인·배우자가 있으면 활동을 함께 한다: 글귀와 작은 보너스 */

@@ -1,7 +1,7 @@
 /* ===== 🧭 인생 흐름 (인생 마을 전용): 한 판의 흐름을 잡는 덧씌우기 모음 =====
  * 아래 8개 구역은 예전에 파일 8개(99zzzzzzzz-… ~ 99zzzzzzzzzzzzzzz-…)였고, 한 파일로 합쳤다.
  * 순서가 곧 덧씌우는 순서(위가 안쪽, 아래가 바깥)이므로 구역 순서를 바꾸지 말 것. 어떤 함수에 뭐가 걸려 있는지는 __hooks() 로 본다.
- *  1) 선택은 한 번만(choice-once)   2) 졸업 합치기(grad-merge)   3) 단계별 연출(stage-acts)   4) 대학생 운전면허(license)
+ *  1) 선택은 한 번만(choice-once)   2) 졸업 합치기(grad-merge)   3) 단계별 연출(stage-acts)
  *  5) 고1 일진 제안(gang-invite)   6) 대학생 문화 장면 6편(univ-culture)   7) 직업 이벤트 장면 한 번 보장(job-scene-once)
  *  8) 이벤트 자격 검사 GATE(gate) — 가장 바깥에서 나이·상황이 안 맞는 행동·이벤트·선택창을 거른다 */
 
@@ -132,31 +132,6 @@
     return _fc.apply(this,arguments);
   });
 })();
-
-/* ################ 구역 4: license ################ */
-/* ===== 🚗 운전면허: 대학생 때 따 볼까? (인생 마을 전용) =====
- * 예전엔 면허·차를 얻는 선택이 없어서 운전 연수(driving)·driving_school 장면이 한 번도 못 나왔다.
- * 대학생(19~23살)에게 일상 선택 이야기(54-life-stories.js)로 한 번 찾아온다. 따기로 하면 S.license=true, 6달 동안 S.licT>0(도로 연수 이벤트).
- * 차(S.car)를 사는 선택은 아직 없다. */
-LQ('lt_license','🚗 운전면허, 딸까 말까','대학 생활이 한창이다. 친구들이 하나둘 운전면허 학원에 등록한다. "방학 때 같이 따자"는 말에 마음이 흔들린다. 어떻게 할까?',[19,23],()=>S.stage==='univ'&&!S.license,[
- ['📝 운전면허 학원에 등록한다','학원비 · -60만원','mental',.75,'📝 필기는 한 번에 붙었다. 도로 연수 때 식은땀을 흘렸지만 결국 합격증을 받았다. 지갑에 면허증이 생겼다.',{spec:3,happy:6,money:-60},'📝 필기에 한 번 떨어지고 재시험 끝에 합격했다. 학원비가 조금 더 들었지만 면허증이 생겼다.',{spec:2,mental:-2,money:-75}],
- ['🤔 지금은 안 따고 나중에 생각한다','귀찮음 · 돈 아낌','mental',.6,'🤔 "필요하면 그때 따지 뭐." 마음이 편해졌다. 친구들이 면허 이야기를 할 때 조금 부러웠다.',{mental:1},null],
- ['🚌 대중교통으로 충분하다고 생각한다','안 딴다','mental',.6,'🚌 지하철이 잘 되어 있는데 굳이 필요 없다고 정했다. 돈이 굳어서 기분이 좋았다.',{money:5,happy:2},null]],'licenseschool');
-{const _a=APPLY.lt_license.o0;APPLY.lt_license.o0=function(){const r=_a.apply(this,arguments);S.license=true;S.licT=6;return r}}
-/* 대학생이면 거의 한 번은 만나게: 후보 목록에 여러 번 넣어 뽑힐 확률을 높이고,
- * 선택창이 칸 부족으로 버려졌으면(안 보고 지나갔으면) 다시 후보로 돌려놓는다 */
-{const q=LSTORY.find(x=>x.id==='lt_license');for(let i=0;i<14;i++)LSTORY.push(q);
- for(const k of ['o0','o1','o2']){const f=APPLY.lt_license[k];APPLY.lt_license[k]=function(){S.licSeen=1;return f.apply(this,arguments)}}
- tickStep('면허',function(){
-  try{if(S&&S.stage==='univ'&&!S.licSeen&&!S.pending&&!S.heldEv&&(S.ldone||[]).includes('lt_license')){S.ldone=S.ldone.filter(x=>x!=='lt_license')}}catch(e){}
-  /* 직접 굴리기: 대학생이 면허를 아직 안 봤으면 달마다 25% 로 이 선택창을 띄운다(칸이 없으면 필터가 버리고 다음에 다시) */
-  try{if(S&&S.stage==='univ'&&!S.licSeen&&!S.license&&!S.pending&&!S.heldEv&&!S.over&&!S.dead&&!(S.ldone||[]).includes('lt_license')&&Math.random()<.25){
-    (S.ldone=S.ldone||[]).push('lt_license');S.pending='lt_license';
-    /* 장면 칸을 쓰지 않는 덤 장면으로 보여 준다(칸 필터를 거치지 않음) */
-    if(S.pending==='lt_license'){
-      if(window.__auto){S.heldEv='lt_license';S.heldAt=0;S.pending=null}
-      else{const sc=window.__evScene&&__evScene('lt_license');if(sc){V.act=sc;V.start=performance.now();V.until=V.start+120000;S.evSet='lt_license'}}}}}catch(e){}
-  })}
 
 /* ################ 구역 5: gang-invite ################ */
 /* ===== 🥊 고1 때 일진 무리의 제안 (인생 마을 전용) =====

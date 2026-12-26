@@ -82,28 +82,3 @@ const HANBOK=(top,bot,sk)=>({top,bottom:bot,jacket:null,tie:null,skirt:!!sk,ribb
   addNpc(o,3.8,.4,-Math.PI/2,{pose:'sit',age:49,male:true,outfit:CASUAL(0x6a8aa8,0x3a3f52)});addNpc(o,-4.2,.4,Math.PI/2,{pose:'sit',age:46,male:false,outfit:HANBOK(0xc8b0e8,0xe8c8f0,true)});
   addNpc(o,2,2.6,Math.PI,{pose:'sit',age:9,male:false,outfit:HANBOK(0xff8fb8,0xff8fb8,true)});
 })();
-/* ---- 🚗 자동차 (열린 지붕형: 운전석 사람이 보인다) ---- */
-function carBody(g,c,x,z,yaw,open){
-  const q=new THREE.Group();q.position.set(x,0,z);q.rotation.y=yaw||0;g.add(q);
-  const bx=(w,h,d,col,px,py,pz,op)=>box(w,h,d,col,px,py,pz,q,op||{ns:true});
-  bx(2.4,.55,4.8,c,0,.55,0);bx(2.2,.2,1.2,c,0,.9,-1.8);   // 차체 · 본네트
-  bx(.12,.9,2.4,0xbfe4ff,0,1.1,-.7);q.children[q.children.length-1].material=new THREE.MeshLambertMaterial({color:0xbfe4ff,transparent:true,opacity:.45});q.children[q.children.length-1].rotation.x=-.35;   // 앞유리
-  for(const sx of[-1.25,1.25])for(const sz of[-1.5,1.5])bx(.3,.7,.7,0x15151c,sx,.35,sz);   // 바퀴
-  glow(.5,.2,.1,0xfff2b0,-.8,.8,-2.42,q);glow(.5,.2,.1,0xfff2b0,.8,.8,-2.42,q);glow(.5,.2,.1,0xff3a3a,-.8,.8,2.42,q);glow(.5,.2,.1,0xff3a3a,.8,.8,2.42,q);
-  if(!open){bx(2.2,.9,2.2,c,0,1.4,.6);const gl=bx(2.2,.7,2.3,0xbfe4ff,0,1.45,.6);gl.material=new THREE.MeshLambertMaterial({color:0xbfe4ff,transparent:true,opacity:.4});bx(2.3,.1,2.3,c,0,1.9,.6)}
-  return q}
-function openSeats(g,x,z){const bx=(w,h,d,c,px,py,pz)=>box(w,h,d,c,x+px,py,z+pz,g,{ns:true});for(const sx of[-.6,.6]){bx(.8,.3,.8,0x3a3f4a,sx,.7,.9);bx(.8,.8,.2,0x3a3f4a,sx,1.1,1.35)}bx(.1,.1,.1,0x222,-.6,1.2,-.1);const w=bx(.6,.06,.6,0x222,-.6,1.3,.15);w.rotation.x=-.9}
-(function(){   // 📘 운전면허 학원 코스
-  const {root,cx}=newRoot(),B=Bx(root);
-  ground(root,50,34,0x6a6a72,0,'asphalt');
-  for(let i=0;i<14;i++)B(.2,.02,2.6,0xffffff,-12+i*1.9,.03,-5,{ns:true});
-  for(let i=0;i<8;i++){meshIn(root,coneOf(.3,.7,10),0xff7a2a,-8+i*2.2,.35,-1.6);meshIn(root,coneOf(.3,.7,10),0xff7a2a,-8+i*2.2,.35,1.6)}
-  B(5,.1,3,0xf4f4f0,9,.05,5,{ns:true});B(.1,2.2,.1,0x888,-12,1.1,-8,{ns:true});B(1.6,1,.1,0x2a8a5a,-12,2.4,-8,{ns:true});
-  signT(root,'운전면허 학원',-9,3.2,-8.2,5,'#2a8a5a','#fff',0);B(7,3,4,0xe8e0d0,-9,1.5,-11);B(7.4,.3,4.4,0x8a4a3a,-9,3.1,-11);
-  for(const x of[-14,14])treeIn(root,x,-6,1,0x4a9a4a,0x3a8a3a);
-  const g=new THREE.Group();root.add(g);carBody(g,0xf4f4f0,0,0,0,true);openSeats(g,0,0);
-  signT(g,'연 수 중',0,1.7,2.5,1.4,'#ffd23f','#222',0);
-  const o=regScene('driving_school',{root,cx,big:true,spots:{sit:{x:-.6,y:0,z:.9,yaw:Math.PI,h:.62},stand:{x:-4,y:0,z:2,yaw:.6}},cam:{pos:[4.4,3.6,-4.8],look:[-.2,1.3,.5]},env:{hemi:.9,sun:.8},bg:0xbfe4ff});
-  addNpc(o,.6,.9,Math.PI,{pose:'sit',y:.62-.0,age:48,male:true,outfit:{top:0x4a6a9a,bottom:0x2a2a38,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222}});
-  addNpc(o,8,6,Math.PI,{pose:'idle',age:30,male:false});
-})();

@@ -1,4 +1,4 @@
-/* ===== 학교 행사 선택(체육대회·수학여행·축제·졸업식) · 추석(매년 9월) · 운전면허/자동차 ===== */
+/* ===== 학교 행사 선택(체육대회·수학여행·축제·졸업식) · 추석(매년 9월) · 운전면허 ===== */
 function CALS(id,title,text,opts){
   CH[id]={title,text:typeof text==='function'?text:()=>text,opts:opts.map(o=>({id:o[0],label:o[1],desc:o[2],lock:o[7]}))};
   APPLY[id]={};(window.EVSC=window.EVSC||{})[id]=opts.map(o=>o[3]).filter(Boolean);   // 선택지별 장면(고르기 전 장면 고를 때 쓴다, 89b)
@@ -59,19 +59,4 @@ function calendarMoment(a,L){
   }
   if(mn===9&&f.ch!==y&&['middle','high','univ'].includes(st)&&!f['ch'+st]&&!overseasNow(a)){f.ch=y;f['ch'+st]=1;return open('cl_chuseok','🌕 추석이 돌아왔다. (친척들을 만나는 날)')}   /* 친척 모임은 중학교·고등학교·대학교 때 한 번씩, 인생에 세 번만 */
 }
-/* ---- 🪪 운전면허 · 🚗 자동차 ---- */
-CH.cl_fender={title:'💥 접촉사고',text:()=>'신호 대기 중 뒤에서 쿵 하는 소리가 났다. 내려서 보니 범퍼가 살짝 찌그러졌다. 어떻게 할까?',opts:[
- {id:'ins',label:'🧾 보험사에 접수한다',desc:'-20만원 · 가장 정석이에요'},
- {id:'settle',label:'🤝 현장에서 합의한다',desc:'-60만원 · 빨리 끝나요'},
- {id:'run',label:'🏃 못 본 척 그냥 간다',desc:'뺑소니예요 · 들키면 큰일'}]};
-APPLY.cl_fender={
- ins:()=>{playD('carfender');applyFx({money:-20,mental:-1});return '🧾 사진을 찍고 서로 연락처를 교환한 뒤 보험사에 접수했다. 절차는 번거로웠지만 마음은 편했다. (-20만원, 멘탈 -1)'},
- settle:()=>{playD('carfender');applyFx({money:-60});return '🤝 상대 운전자와 수리비를 즉석에서 합의했다. 서로 "다음엔 조심합시다"라고 인사하고 헤어졌다. (-60만원)'},
- run:()=>{playD('carfender');if(Math.random()<.55){S.delinq=cl((S.delinq||0)+12);applyFx({mental:-8,money:-300});return '🏃 그냥 출발했지만 블랙박스 영상이 증거로 남아 있었다. 며칠 뒤 경찰 연락과 함께 벌금과 합의금을 물어야 했다. (멘탈 -8, -300만원, 일탈 지수 +12)'}applyFx({mental:-4});return '🏃 그냥 지나쳤지만 하루 종일 가슴이 두근거렸다. 다시는 이러지 말아야겠다고 생각했다. (멘탈 -4)'}
-};
-EVENTS.push(
- ES('cardrive',3,s=>civ(s)&&s.car&&s.partner,s=>'연인을 옆자리에 태우고 해안 도로로 드라이브를 나갔다. 창문을 내리자 바람과 노래가 같이 들어왔다. (행복 +6, 멘탈 +3)',{happy:6,mental:3}),
- ES('cardrive',3,s=>civ(s)&&s.car,s=>'퇴근길 한적한 도로를 달리다 좋아하는 노래가 나왔다. 일부러 먼 길로 돌아갔다. (멘탈 +4, 행복 +3)',{mental:4,happy:3}),
- ES('carfender',1.3,s=>civ(s)&&s.car,s=>'신호 대기 중 뒤차가 살짝 들이받았다. 범퍼가 찌그러졌다.',{},s=>{S.pending='cl_fender'}),
- ES('cargarage',1.8,s=>civ(s)&&s.car,s=>'시동이 걸리지 않아 견인차를 불렀다. 정비소 사장님이 "배터리랑 타이밍 벨트가 문제네요"라고 했다. (-60만원, 멘탈 -1)',{money:-60,mental:-1}),
- ES('carfine',1.5,s=>civ(s)&&s.car,s=>'무심코 달리다 과속 단속 카메라가 번쩍였다. 며칠 뒤 과태료 고지서가 날아왔다. (-12만원, 멘탈 -1)',{money:-12,mental:-1}));
+/* ---- 🪪 운전면허 ---- */

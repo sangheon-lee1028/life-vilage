@@ -72,7 +72,7 @@ for(const [t,ico,rar,hint] of [['엔지니어','⚙️',2,'설비와 제품을 �
 /* 뺀 직업 이름: 예전 저장 기록에 남아 있어도 '경험한 직업'에 세지 않는다 */
 const GONE_JOBS=new Set('연구원,게임 개발자,데이터 분석가,보안 전문가,게임 기획자,건축가,항공 정비사,파일럿,전기차 엔지니어,로봇 공학자,의사,물리치료사,응급구조사,영양사,방사선사,심리상담사,회계사,세무사,감정평가사,마케터,경영 컨설턴트,인사 담당자,공인중개사,은행원,아나운서,통역사,사서,큐레이터,성우,공무원,출입국 심사관,변리사,화가,소설가,사진작가,웹툰 작가,작곡가,패션 디자이너,인테리어 디자이너,애니메이터,체육교사,트레이너,강사,유치원 교사,특수교사,상담교사,요리사,택배기사,타투이스트,플로리스트,제빵사,바텐더,운전강사,반려동물 미용사,게임 코치,수영 강사,목수,사육사,자동차 정비사,연예인,운동선수,미용·뷰티,항공 승무원'.split(','));
 /* 뺀 직업의 승진 칸 (의사 · 연예인 · 미용·뷰티 · 경영 컨설턴트 등) */
-const DEX_ID_DROP=/^(franchise$|chaebol$|reform$|gangq$|abroad$|dropout1$|car$|x:fender$|x:dui$|councilor$|assembly$|president$|rt_coup$|rt_doc\d|rt_star\d|rt_ath\d|n20_(n_beauty|아나운서|n_toon|경영 컨설턴트|n_medtech|n_voice)_top$)/;
+const DEX_ID_DROP=/^(franchise$|chaebol$|reform$|gangq$|abroad$|dropout1$|councilor$|assembly$|president$|rt_coup$|rt_doc\d|rt_star\d|rt_ath\d|n20_(n_beauty|아나운서|n_toon|경영 컨설턴트|n_medtech|n_voice)_top$)/;
 function dexPrune(){try{const seen=new Set();for(let i=DEX.length-1;i>=0;i--){const d=DEX[i];if(!d)continue;const id=String(d.id);
   if(seen.has(id)||DEX_ID_DROP.test(id)||(id.startsWith('job:')&&!DEX_JOB_KEEP.has(d.name))){DEX.splice(i,1);continue}seen.add(id)}}catch(e){console.warn('[도감 정리]',e)}}
 dexPrune();

@@ -21,7 +21,7 @@ GMODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image")
 WANT_EXT = os.environ.get("ASSET_EXT", ".webp").lower()
 ASSET_KINDS = ("events", "jobs", "endings")
 MAX_UPLOAD = 12 * 1024 * 1024
-ACTIONS = ["study", "exercise", "parttime", "rest", "hangout", "travel", "date", "game", "jobprep", "dropout", "confess", "marry", "startup", "amuse", "pool", "bully", "hit", "family", "shop", "hobby", "pet", "clergy", "cultlead", "religion", "gamble", "dui", "affair", "scam", "vanish", "dvhome", "selfend", "politics", "familyplan", "leave", "comeback", "changemajor", "bizgrow", "bizclose", "promote", "sidejob", "therapy", "reform", "asset", "breakup", "divorce", "quit", "jobchange", "moveout", "abroad", "transfer", "smoke", "drink", "club", "hunting", "blind", "gwating", "steal", "murder", "die", "unknown"]
+ACTIONS = ["study", "exercise", "parttime", "rest", "hangout", "travel", "date", "game", "jobprep", "dropout", "confess", "marry", "startup", "amuse", "pool", "bully", "hit", "family", "shop", "hobby", "pet", "clergy", "cultlead", "religion", "gamble", "affair", "scam", "vanish", "dvhome", "selfend", "politics", "familyplan", "leave", "comeback", "changemajor", "bizgrow", "bizclose", "promote", "sidejob", "therapy", "reform", "asset", "breakup", "divorce", "quit", "jobchange", "moveout", "abroad", "transfer", "smoke", "drink", "club", "hunting", "blind", "gwating", "steal", "murder", "die", "unknown"]
 
 SYSTEM = (
     "너는 한국을 배경으로 한 인생 시뮬레이션 게임의 주인공이다. 신(플레이어)의 속삭임을 듣고 어떤 행동인지 분류한다.\n"
@@ -29,10 +29,10 @@ SYSTEM = (
     "date(연애) game(게임) jobprep(취업/스펙 준비) dropout(자퇴/학교 그만두기) confess(고백) marry(결혼) "
     "startup(창업/자영업) amuse(놀이공원) pool(수영장·워터파크) bully(학교에서 약한 친구 괴롭히기, 게임 속 일탈 루트) "
     "smoke(흡연) drink(음주) club(클럽) hunting(헌팅포차) blind(소개팅) gwating(과팅) steal(도둑질, 게임 속 일탈 루트) murder(게임 속 중범죄) "
-    "clergy(목사·승려 등 성직 루트) cultlead(사이비 교단 운영) religion(교회·절·성당 등 종교 활동) gamble(도박) dui(음주운전) affair(바람피우기) scam(사기·보이스피싱 가담) vanish(가출·잠적·은둔) "
+    "clergy(목사·승려 등 성직 루트) cultlead(사이비 교단 운영) religion(교회·절·성당 등 종교 활동) gamble(도박) affair(바람피우기) scam(사기·보이스피싱 가담) vanish(가출·잠적·은둔) "
     "dvhome(가정폭력) selfend(자살) politics(정치·출마·당원 활동) familyplan(결혼 후 가족 계획·입양 알아보기) "
     "leave(휴학) comeback(복학) changemajor(전과·복수전공) bizgrow(사업 확장) bizclose(폐업) promote(승진 도전) sidejob(부업) therapy(상담·치료) "
-    "reform(자수·봉사 등 새 사람 되기) asset(운전면허·자동차·집 마련) breakup(이별) divorce(파혼·이혼) quit(퇴사) jobchange(이직) moveout(독립·자취) "
+    "reform(자수·봉사 등 새 사람 되기) asset(집 마련) breakup(이별) divorce(파혼·이혼) quit(퇴사) jobchange(이직) moveout(독립·자취) "
     "abroad(유학·교환학생·워킹홀리데이) transfer(대학 편입) shop(쇼핑·소비) hobby(그림·악기·사진·요리 등 취미) pet(반려동물 입양·산책·돌봄) "
     "family(아이와 놀기) die(게임 속 주인공의 인생을 끝내라는 명령) unknown(해석 불가).\n"
     "'죽어라 공부해'처럼 강조 표현이면 die가 아니라 해당 행동이다.\n"

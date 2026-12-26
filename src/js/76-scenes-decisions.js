@@ -26,13 +26,7 @@ SC.volunteer=t=>{R(0,0,W,50,'#a8dcf8');sun(150,8,14,t);R(0,50,W,58,'#b8c8a0');R(
 SC.newpath=t=>{R(0,0,W,52,'#ff9a5a');R(0,26,W,14,'#ffc070');R(0,40,W,12,'#ffe0a0');sun(86,34,26,t);tri(30,58,28,'#4a5a4a');tri(160,58,34,'#3a4a3a');R(0,52,W,56,'#6a6a5a');
   R(50,52,92,56,'#8a8a78');for(let i=0;i<6;i++)R(94+i*2,56+i*9,Math.max(2,10-i),4,'#d8d4c0');const x=96+Math.sin(t*.4)*4;char(x,98,{pose:'walk',t:t*.6,mood:1});
   for(let i=0;i<3;i++)R(((i*61+t*8)%W),14+(i*13)%20,1,1,'#fff');if(Math.sin(t*3)>0)star(88,44,'#fff2c0')};
-SC.driving=t=>{R(0,0,W,52,'#a8dcf8');sun(160,10,14,t);R(0,52,W,56,'#8a8a92');for(let i=0;i<8;i++)R(i*28-((t*30)%28),80,16,2,'#fff');R(0,52,W,3,'#aaa');
-  for(let i=0;i<4;i++){R(30+i*40,70,6,10,'#e24a4a');R(31+i*40,72,4,2,'#fff')}R(150,40,24,12,'#2d8f4a');R(152,43,20,4,'#fff');
-  const x=((t*34)%260)-40;carAt(x,84,'#4a8ae2',t);R(x+14,76,3,3,'#f3c9a0');R(x+16,74,5,3,'#2b1d14');char(176,104,{pose:'stand',dir:-1,t,l:BOSS,mood:0});R(166,70,14,10,'#ffe066');R(168,72,10,2,'#333')};
-SC.newcar=t=>{R(0,0,W,50,'#9fd7f5');sun(150,8,14,t);R(0,50,W,58,'#8a8a92');R(0,50,W,3,'#aaa');for(let i=0;i<6;i++)R(i*34-((t*20)%34),90,18,2,'#fff');tri(30,52,24,'#5a9a5a');
-  carAt(64,80,'#e24a4a',t);R(70,72,4,2,'#2b1d14');char(60,106,{pose:'cheer',t:t*1.5,mood:1});char(130,104,{pose:'cheer',dir:-1,t:t*1.5+.4,l:FR[0]});char(150,106,{pose:'cheer',dir:-1,t:t*1.5+.8,l:FR[1]});
-  R(106,80,2,12,'#ffe066');R(110,76,8,6,'#ffe066');star(70,56);for(let i=0;i<4;i++)heart(20+i*40,40-((t*10+i*5)%20),'#ff9ab0')};
 SC.jeonse=t=>{R(0,0,W,50,'#a8d4ee');R(130,6,14,14,'#ffe066');R(14,16,80,34,'#b5a090');for(let i=0;i<5;i++)for(let j=0;j<2;j++)R(20+i*15,22+j*14,8,8,'#cfe6f5');R(100,16,70,34,'#c8b098');for(let i=0;i<4;i++)for(let j=0;j<2;j++)R(106+i*16,22+j*14,8,8,'#cfe6f5');
   R(0,50,W,58,'#b8b098');R(60,56,70,30,'#c9a070');R(64,60,24,26,'#6f4720');R(100,66,22,2,'#ffe066');R(70,50,50,6,'#c33');R(78,52,34,2,'#fff');
   char(76,104,{pose:'cheer',t:t*1.4,mood:1});R(82,88,5,3,'#e0b24a');R(84,87,2,1,'#ffe066');char(130,104,{pose:'stand',dir:-1,t:t+.5,l:MOMS,mood:1});char(150,104,{pose:'stand',dir:-1,t:t+.9,l:DADS,mood:1});heart(138,66-((t*10)%12),'#ff9ab0');if(Math.sin(t*5)>0)star(92,84,'#ffe066');confetti(t,8)};
-Object.assign(SNAME,{leaveform:'⏸️ 휴학 신청',bizclose:'🔒 폐업',bizopen:'🏬 분점 오픈',counseling:'🩺 심리 상담',clinic:'🏥 진료',heartfelt:'🗣️ 털어놓기',volunteer:'🤲 봉사활동',newpath:'🕊️ 새로운 길',driving:'🪪 운전 연수',newcar:'🚗 내 차',jeonse:'🏢 내 집 마련'});
+Object.assign(SNAME,{leaveform:'⏸️ 휴학 신청',bizclose:'🔒 폐업',bizopen:'🏬 분점 오픈',counseling:'🩺 심리 상담',clinic:'🏥 진료',heartfelt:'🗣️ 털어놓기',volunteer:'🤲 봉사활동',newpath:'🕊️ 새로운 길',jeonse:'🏢 내 집 마련'});
