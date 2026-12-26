@@ -158,12 +158,12 @@ const W3_MOOD={murder:'dim',hit:'dim',police:'dim',court:'dim',prison:'dim',runa
 /* 직업·기업 형태에 따라 일터 3D 가 다르다: [장면, 자리에서의 포즈] */
 const JOB_PLACE={'의사':['clinic','sit'],'간호사':['hospital','idle'],'약사':['pharmacy','idle'],
   '교사':['school','idle'],'강사':['school','idle'],'체육교사':['sport_basketball','idle'],'트레이너':['sport_gym','idle'],
-  '항공 승무원':['airport','walk'],'여행 가이드':['airport','walk'],
-  '변호사':['work_law','game'],'공무원':['work_gov','idle'],
+  '여행 가이드':['airport','walk'],
+  '변호사':['work_law','game'],
   '화가':['work_atelier','idle'],'소설가':['work_writer','game'],'사진작가':['work_photo','idle'],'가수':['work_record','sing'],'래퍼':['work_rap','sing'],
-  '기자':['work_news','game'],'아티스트':['work_studio','game'],'디자이너':['work_studio','game'],
-  '개발자':['work_dev','game'],'엔지니어':['work_lab','game'],'연구원':['work_lab','game'],
-  '금융인':['work_fin','game'],'회계사':['work_fin','game'],'프로게이머':['esports','game'],'축구선수':['stadium_soccer','kick'],'야구선수':['stadium_baseball','swing'],'농구선수':['arena_basketball','shoot'],'수영선수':['pool_meet','swim']};
+  '기자':['work_news','game'],'디자이너':['work_studio','game'],
+  '개발자':['work_dev','game'],'엔지니어':['work_lab','game'],
+  '금융인':['work_fin','game'],'프로게이머':['esports','game'],'축구선수':['stadium_soccer','kick'],'야구선수':['stadium_baseball','swing'],'농구선수':['arena_basketball','shoot'],'수영선수':['pool_meet','swim']};
 Object.assign(JOB_PLACE,typeof JOB_PLACE_EXTRA!=='undefined'?JOB_PLACE_EXTRA:{});
 const jobPlace=J=>JOB_PLACE[J.title]||null;
 function world3dTargetRaw(sc){

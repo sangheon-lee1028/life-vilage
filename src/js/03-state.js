@@ -73,6 +73,7 @@ function load(){
   if(!raw)return false;
   let s=null;try{s=JSON.parse(raw)}catch(e){}
   if(s&&(s.stage==='biz'||s.stage==='trainee')){s.stage='gap';s.stageT=0;delete s.biz;delete s.trainee}
+  if(s&&s.job){const t={'회계사':'회계·세무사','항공 승무원':'승무원'}[s.job.title];if(t)s.job.title=t}
   if(s&&/^(shopType|shopMode|bizManage)$/.test(s.pending))s.pending=null;
   if(!saveShapeOk(s)){   /* 깨진 판은 버리지 않고 따로 보관한 뒤 새 인생으로 */
     try{localStorage.setItem('god_life_v1_bad',raw);localStorage.removeItem('god_life_v1')}catch(e){}

@@ -408,10 +408,9 @@ SC.cabin=t=>{
   const x=((t*18)%260)-30;char(x,106,{pose:'walk',t,l:{hair:'#2b1d14',shirt:'#1f2f5a',pants:'#1f2f5a',skin:'#f3c9a0',long:true}});
   R(x+4,96,2,3,'#c33');R(x+10,88,16,12,'#c0c6d0');R(x+10,86,16,3,'#e0e4ea');
 };
-const PROSCENE={'의사':'의학·약학','약사':'의학·약학','간호사':'간호·보건','변호사':'법·행정','회계사':'경영·경제','금융인':'경영·경제','기자':'인문·어문','개발자':'컴퓨터공학','엔지니어':'기계·전자공학','디자이너':'예체능','아티스트':'예체능','체육교사':'체육','트레이너':'체육','교사':'교육','강사':'교육'};
+const PROSCENE={'의사':'의학·약학','약사':'의학·약학','간호사':'간호·보건','변호사':'법·행정','금융인':'경영·경제','기자':'인문·어문','개발자':'컴퓨터공학','엔지니어':'기계·전자공학','디자이너':'예체능','체육교사':'체육','트레이너':'체육','교사':'교육','강사':'교육'};
 function profScene(){
   const t=S.job&&S.job.title;if(!t)return null;
-  if(t==='여행 가이드')return 'guide';if(t==='항공 승무원')return 'cabin';
-  if(t==='연구원')return S.major&&DEPT[S.major]?'dept:'+S.major:null;
+  if(t==='여행 가이드')return 'guide';
   const m=PROSCENE[t];return m&&DEPT[m]?'dept:'+m:null;
 }

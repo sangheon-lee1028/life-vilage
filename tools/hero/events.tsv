@@ -1084,13 +1084,9 @@
 1202	익명의제보메일이도착했다	s.stage==='job'&&s.job&&s.job.title===t	📬 익명의 제보 메일이 도착했다.	jx_6
 1203	수업중교실문이쾅닫혔다	s.stage==='job'&&s.job&&s.job.title===t	🚪 수업 중 교실 문이 쾅 닫혔다.	jx_7
 1204	알림이울렸다서비스가멈췄다	s.stage==='job'&&s.job&&s.job.title===t	🚨 알림이 울렸다. 서비스가 멈췄다.	jx_9
-1205	어르신한분이창구앞에서오래서계셨다	s.stage==='job'&&s.job&&s.job.title===t	🏛️ 어르신 한 분이 창구 앞에서 오래 서 계셨다.	jx_4
-1206	객실호출벨이연달아울렸다	s.stage==='job'&&s.job&&s.job.title===t	🔔 객실 호출 벨이 연달아 울렸다.	jx_17
 1207	새회원이무리한목표를들고찾아왔다	s.stage==='job'&&s.job&&s.job.title===t	📅 새 회원이 무리한 목표를 들고 찾아왔다.	jx_13
 1208	고객이상담창구로찾아왔다	s.stage==='job'&&s.job&&s.job.title===t	💼 고객이 상담 창구로 찾아왔다.	jx_15
-1209	논문마감이다가온다	s.stage==='job'&&s.job&&s.job.title===t	📅 논문 마감이 다가온다.	jx_11
 1210	클라이언트가시안을보고전화를걸어왔다	s.stage==='job'&&s.job&&s.job.title===t	📞 클라이언트가 시안을 보고 전화를 걸어왔다.	jx_12
-1211	공연기획제안이들어왔다장르는직접정해도좋다고한다	s.stage==='job'&&s.job&&s.job.title===t	🎟️ 단독 공연 기획 제안이 들어왔다. 장르는 직접 정해도 좋다고 한다.	jx_18
 1212	안을밤새그렸다완성된선을보고손님이눈시울을붉혔다	s.stage==='job'&&s.job&&s.job.title===title	아버지 이름을 새기고 싶다는 손님의 도안을 밤새 그렸다. 완성된 선을 보고 손님이 눈시울을 붉혔다.	job_tattoo
 1213	다발을정성껏묶었다다음날성공했어요라는문자가왔다	s.stage==='job'&&s.job&&s.job.title===title	고백하러 가는 남자 손님의 꽃다발을 정성껏 묶었다. 다음 날 "성공했어요!"라는 문자가 왔다.	job_florist
 1214	전열시에동났다단골이여기빵먹으려고출근한다고했다	s.stage==='job'&&s.job&&s.job.title===title	새벽에 구운 크루아상이 오전 열 시에 동났다. 단골이 "여기 빵 먹으려고 출근한다"고 했다.	job_baker

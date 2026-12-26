@@ -95,17 +95,17 @@ const OUTFIT_SET={
 /* 직업 이름 → 옷 */
 const OUTFIT_OF_TITLE={
   '의사':'doctor','정신과 의사':'doctor','치과의사':'doctor','한의사':'doctor','수의사':'vet','약사':'pharm','간호사':'nurse','물리치료사':'scrubs','방사선사':'scrubs','응급구조사':'emt','영양사':'chef',
-  '연구원':'lab','NASA 연구원':'nasa','로봇 공학자':'lab','데이터 분석가':'dev','극지 연구원':'polar','해양 탐사원':'ocean','고고학자':'archaeo',
-  '변호사':'suit','검사':'suit','판사':'judge','외교관':'suit','정보요원':'spy','정치인':'politician','지방의원':'politician','국회의원':'politician','공무원':'suit','출입국 심사관':'immig',
-  '회계·세무사':'suit','회계사':'suit','세무사':'suit','금융인':'suit','은행원':'suit','감정평가사':'suit','공인중개사':'suit','경영 컨설턴트':'suit','인사 담당자':'suit','마케터':'suit','변리사':'suit','통역사':'suit','아나운서':'announcer',
+  'NASA 연구원':'nasa','로봇 공학자':'lab','데이터 분석가':'dev','극지 연구원':'polar','해양 탐사원':'ocean','고고학자':'archaeo',
+  '변호사':'suit','검사':'suit','판사':'judge','외교관':'suit','정보요원':'spy','정치인':'politician','지방의원':'politician','국회의원':'politician','출입국 심사관':'immig',
+  '회계·세무사':'suit','세무사':'suit','금융인':'suit','은행원':'suit','감정평가사':'suit','공인중개사':'suit','경영 컨설턴트':'suit','인사 담당자':'suit','마케터':'suit','변리사':'suit','통역사':'suit','아나운서':'announcer',
   '개발자':'dev','게임 개발자':'dev','게임 기획자':'dev','보안 전문가':'dev','엔지니어':'engineer','건축가':'engineer','건축·정비':'mechanic','항공 정비사':'mechanic','목수':'carpenter','택배기사':'courier','일용직 노동자':'laborer',
   '축구선수':'soccer','야구선수':'baseball','농구선수':'basketball','수영선수':'swim','운동선수':'athlete','수영 강사':'coach','트레이너':'coach','체육교사':'coach','프로게이머':'gamer','게임 코치':'gamer',
   '특수부대':'sf','전투기 조종사':'fighter','파일럿':'airline','장교':'officer','부사관':'nco',
   '미스코리아':'miss','아이돌':'idol','가수':'singer','래퍼':'rapper','피아니스트':'pianist','작곡가':'quietcasual','성우':'quietcasual','배우':'actor','연예인':'actor','마술사':'magician','곡예사':'acrobat','크리에이터':'creator','기자':'reporter','영화감독':'director',
-  '화가':'artist','사진작가':'artist','화가·사진작가':'artist','웹툰 작가':'artist','애니메이터':'artist','아티스트':'singer','디자이너':'designer','패션 디자이너':'designer','인테리어 디자이너':'designer','소설가':'writer','사서':'writer','큐레이터':'writer',
+  '화가':'artist','사진작가':'artist','화가·사진작가':'artist','웹툰 작가':'artist','애니메이터':'artist','디자이너':'designer','패션 디자이너':'designer','인테리어 디자이너':'designer','소설가':'writer','사서':'writer','큐레이터':'writer',
   '교사':'teacher','강사':'teacher','특수교사':'teacher','상담교사':'counsel','상담원':'counsel','심리상담사':'counsel','어린이집 교사':'kinder','유치원 교사':'kinder',
   '요리':'chef','요리사':'chef','제빵사':'chef','바리스타':'barista','소믈리에':'vest','바텐더':'vest','플로리스트':'florist','미용사':'stylist','미용·뷰티':'stylist','반려동물 미용사':'stylist','타투이스트':'tattoo','사육사':'zoo','농부':'farmer',
-  '승무원':'crew','항공 승무원':'crew','여행 가이드':'guide','교주':'cult_leader','경찰관':'police','소방관':'fire_duty'
+  '승무원':'crew','여행 가이드':'guide','교주':'cult_leader','경찰관':'police','소방관':'fire_duty'
 };
 /* 모델 촬영·런웨이 장면: 누구든 모델 옷 */
 const MODEL_SCENES=new Set(['model_studio','teen_runway','model_street','photo_celeb','design_runway','red_carpet']);
