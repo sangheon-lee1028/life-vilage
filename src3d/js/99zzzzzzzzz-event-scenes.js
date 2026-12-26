@@ -71,3 +71,23 @@ for(const [k,po,sc] of [['he_fight','sad'],['he_spam','idle'],['he_pass','clap']
 })();
 for(const [k,po,sc] of [['he_news','sit'],['he_fired','sad'],['he_sleepless','sleep'],['he_balance','sad'],['he_wet','sad'],['he_typhoon','idle'],['he_crack','kneel'],['he_rainwin','sit'],['he_seize','sad'],['he_reject','study'],['he_petbye','kneel'],['he_newphone','clap'],['he_group','sit'],['he_latevideo','sleep'],['he_oldfriend','wave'],['he_radio','sit'],['he_videocall','study'],['he_sub100','clap'],['he_laptop','study'],['he_wage','sad'],['he_fake','kneel'],['he_comfort','idle'],
   ['he_hosp','sad','hospital_ward'],['he_alone','sad','school_cafeteria'],['he_church','sad','church'],['he_newschool','sad','school'],['he_secret','sad','school'],['he_fee','sad','teacher_office'],['he_rumor','sad','office']])W3_MAP[k]={scene:sc||'home',pose:po};
+/* 🏫 학교 화면 정리: 선생님 사건은 일터(tj_)로, 장소가 글과 다른 사건은 맞는 곳으로. [문장 조각, 새 열쇠] */
+(function(){
+  const M=[
+    ['제자가감사편지','tj_class'],['손을들어발표','tj_class'],['칠판에선생님감사','tj_class'],['학부모상담이연달아','tj_office'],['채점을밤새','tj_desk'],['학교행사준비','tj_hall'],['교실문이쾅','tj_class'],
+    ['선생님덕분에성적','tj_acad'],['6타임연강','tj_acad'],['모의고사날','tj_acad'],['학업스트레스로눈물','tj_talk'],['졸업한제자가대학','tj_desk'],
+    ['처음으로선생님이라고','tj_class'],['머리에새집','tj_class'],['내얼굴이가득','tj_class'],['상담실에서처음으로속마음','tj_counsel'],['행복한비밀상자','tj_counsel'],['선생님고민은','tj_counsel'],
+    ['교수님과면담','st_prof'],['연구실에서진로면담','st_prof'],['장문의답장','st_prof'],
+    ['성적우수장학금을받았다','he_schol'],['성적우수장학금통지','he_schol'],['장학금서류를제출','st_prof'],['학기성적이공개','phone'],
+    ['등록금고지서','he_balance'],['통장잔고를보고','he_balance'],['월세날이다가오는데','he_balance'],['지갑을잃어버렸다','he_balance'],['목돈이필요한일','he_balance'],['빚독촉문자','he_dun'],['월세를올리겠다','he_dun'],['교회월세와운영비','he_church'],
+    ['삼각김밥으로때웠다','convstore'],['과외학생의성적','st_study'],['비싼과외와학원','st_study'],['검정고시학원','st_acad'],['학원마치고집에','st_night'],
+    ['동아리에들어갔다','studygroup'],['동아리발표회','club_act_theater'],['학교방송국','club_act_film'],['방과후코딩반','club_act_coding'],['해커톤','club_act_coding'],['조원한명이잠수','studygroup'],['무임승차하던팀원','studygroup'],
+    ['눈싸움을했다','playground'],['교내토론대회','club_act_debate'],['헬라어동사','library']];
+  const n=s=>s.replace(/[^가-힣0-9A-Za-z]/g,''),seen=new Set();
+  for(const e of EVENTS){let t=String(e.t);if(!e.t.length){try{t+=e.t()}catch(x){}}/* 직업 사건은 글이 함수 밖 변수에 있다 */const src=n(t);const h=M.find(p=>src.includes(p[0]));if(h){e.sc=h[1];seen.add(h[0])}}
+  window.__schoolMiss=M.filter(p=>!seen.has(p[0])).map(p=>p[0]);
+})();
+for(const [k,sc,po] of [['tj_class','school','idle'],['tj_office','teacher_office','idle'],['tj_desk','teacher_office','idle'],['tj_hall','school_hall','idle'],['tj_acad','school_high','idle'],['tj_talk','counsel_room','sit'],['tj_counsel','counsel_school','sit'],
+  ['st_prof','prof_office','idle'],['st_study','study_room','study'],['st_acad','school_high','study'],['st_night','conv_night','walk']])W3_MAP[k]={scene:sc,pose:po};
+W3_MAP.he_schol={scene:'home',pose:'clap'};
+if(!W3_MAP.library)W3_MAP.library={scene:'library',pose:'read'};
