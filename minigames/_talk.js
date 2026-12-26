@@ -8,6 +8,10 @@ const OWN={t2_dent:1,t2_hanmed:1,t2_psy:1,t2_vet:1,t2_pharm:1,t2_officer:1};
 /* 테마: o=실외 · w 벽 · f 바닥 · c 카운터 윗판 · cb 카운터 몸통 · sh 선반 물건 색 · sign/sub 간판 · sc 간판 글자색
    p 카운터 위 소품 · n NPC(이름·성별·옷) · me 내 직업 이름 · L 대화([0=NPC|1=나, 말]) */
 const T={
+c3_airport:{o:0,w:0xc8d8e8,f:0xd8dce4,c:0xf4f4f8,cb:0x8a98a0,sh:[0x3a78c8,0xf0c040,0xd8483a,0xf4f4f4],sign:'마을국제공항',sub:'도쿄행 출발',sc:'#1a6a8a',p:['paper','lamp','book','paper'],n:{nm:'공항 안내원',male:0,top:0x8ac8e8,jacket:null,bottom:0x2a3a5a},me:'스무 살',
+ L:[[0,'첫 해외여행이세요? 설레겠어요!'],[1,'네! 그런데 뭐부터 해야 하죠?'],[0,'마을항공 카운터부터요. 게이트는 자주 바뀌니 조심!']]},
+c3_market:{o:0,w:0x4a3a5a,f:0x6a5a6a,c:0xf0d8a8,cb:0xb8603a,sh:[0xe85a5a,0x4a9ae8,0xf0c040,0x5ac87a],sign:'스무 살 야시장',sub:'오늘 개장',sc:'#c83a2a',p:['bowl','lamp','bowl','book'],n:{nm:'번영회장님',male:1,top:0x8ab85a,jacket:null,bottom:0x3a322a},me:'초보 사장',
+ L:[[0,'젊은 사장, 첫 장사구먼!'],[1,'네! 다 팔고 갈 거예요.'],[0,'좋지. 소나기랑 꼬치 훔치는 고양이만 조심해.']]},
 c3_drive:{o:0,w:0xdce8f0,f:0x9aa4b4,c:0xdcc096,cb:0x8a98a0,sh:[0x3a78c8,0xf0c040,0xd8483a,0xf4f4f4],sign:'운전면허시험장',sub:'도로주행 접수',sc:'#1a5a9a',p:['paper','lamp','book','paper'],n:{nm:'시험 감독관',male:1,top:0xf2f2f2,jacket:null,bottom:0x2a3a5a},me:'스무 살',
  L:[[0,'도로주행 시험이죠? 신분증 확인했어요.'],[1,'네! 드디어 스무 살이거든요.'],[0,'좋아요. 벨트 매는 것부터 볼게요.']]},
 c2_dinner:{o:0,w:0xf0d8b0,f:0xa87a50,c:0xc8945a,cb:0x7a4a2a,sh:[0x3a8a5a,0xd8483a,0xf0d060,0xf4f4f4],sign:'마을 숯불갈비',sub:'신입 환영 회식',sc:'#a82a1a',p:['bowl','lamp','bowl','bowl'],n:{nm:'부장님',male:1,top:0xf2f2f2,jacket:null,bottom:0x3a322a},me:'신입 사원',
@@ -225,6 +229,15 @@ function play(root,id,ctx){
       BX(1.5,.34,.02,MB(0xf4f4f8),2.4,1.68,-3.09);BX(.85,.3,.02,MB(0xf4f4f8),2.3,1.98,-3.09);BX(.7,.2,.01,MB(0x3a4a5a),2.3,1.97,-3.075);BX(.36,.14,.02,MB(0xffd447),2.3,2.2,-3.09);for(const x of[1.9,2.9]){const w=CY(.18,.18,.03,MB(0x1a1a20),x,1.5,-3.07);w.rotation.x=Math.PI/2}
       for(const x of[1.3,3.8]){CY(.01,.14,.42,0xe8702a,x,.21,-2.4);BX(.34,.05,.34,0xe8702a,x,.025,-2.4)}
       plant(-3.9,-2.6,1.2)}
+    else if(id==='c3_airport'){
+      sign('마을국제공항','도쿄행 출발','#1a6a8a',-3.0,2.55,-3.16);clock(8,0,-.55,2.95,-3.15);
+      BX(3.2,1.9,.06,0xf8f6f0,2.55,1.95,-3.18);BX(3.04,1.74,.03,MB(0x9ad8f8),2.55,1.95,-3.14);BX(1.9,.34,.02,MB(0xffffff),2.55,1.95,-3.1);BX(.3,.6,.02,MB(0x3a78d8),1.7,2.25,-3.09);BX(.8,.14,.02,MB(0x8a98b0),2.6,1.75,-3.085);for(let i=0;i<6;i++)BX(.12,.1,.01,MB(0x3a5a8a),2.1+i*.2,1.99,-3.085);BX(3.04,.3,.02,MB(0x8a92a4),2.55,1.23,-3.11);
+      BX(.55,.75,.34,0xe8603a,2.3,.46,-1.5);BX(.38,.3,.05,0x2a2a32,2.3,.98,-1.5);for(const a of[-.2,.2])SP(.08,0x1a1a20,2.3+a,.08,-1.5);plant(-3.9,-2.6,1.2)}
+    else if(id==='c3_market'){
+      sign('스무 살 야시장','오늘 개장','#c83a2a',-3.0,2.55,-3.16);
+      for(let i=0;i<22;i++)SP(.08,MB([0xffd447,0xff8a5a,0x8ae8ff,0xff8ac0][i%4]),-5+i*.48,3.55+Math.sin(i*.6)*.16,-3.1);
+      BX(2.4,.95,.7,0x8a4a3a,2.7,.47,-2.6);BX(2.5,.08,.8,0xf0d8a8,2.7,.99,-2.6);for(const a of[-1.15,1.15])CY(.05,.05,2.5,0xc8ccd4,2.7+a,1.25,-2.6);for(let i=0;i<5;i++)BX(.52,.16,1.0,i%2?0xf8f4ec:0xe85a5a,1.66+i*.52,2.55,-2.55);
+      for(const [x,c] of[[2.0,0xffb0d0],[2.7,0xff5a7a],[3.4,0x4ac8f0]]){CY(.02,.02,.3,0xe8d8b8,x,1.17,-2.5);SP(.2,c,x,1.45,-2.5)}}
     else if(DIN){
       sign('마을 숯불갈비','신입 환영 회식','#a82a1a',-3.0,2.55,-3.16);clock(7,0,2.0,2.9,-3.15);
       BX(14,1.0,.08,0x7a4a2a,0,.5,-3.17);
