@@ -18220,7 +18220,7 @@ function vxFree(C,p0,offs,prop){
   if(!best){C.o.vxMiss=(C.o.vxMiss||0)+1;if(prop)return null;best=p0}
   if(!prop)C.taken.push({x:best.x,z:best.z});return best}
 /* 큰 소품(서류 탁자·상자 등)도 바탕 가구·인물과 겹치지 않는 자리에 첫 프레임에 만든다 */
-const VX_PROPS={docs:[2.7,-.4,[[.7,0],[-.7,0],[0,.35],[0,-.35]]],food:[2.8,-.4,[[.8,0],[-.8,0],[0,.4],[0,-.4]]],desk:[0,-1.8,[[.9,0],[-.9,0],[0,.35],[0,-.35]]],crate:[3.6,2.2,[[.8,0],[0,.6]]],trophy:[3,-.2,[[.5,0],[-.5,0]]],gavelbox:[3.2,-.4,[[.5,0],[-.5,0]]],bed:[3.4,1.2,[[0,1.0],[0,-1.0]]],
+const VX_PROPS={docs:[2.7,-.4,[[.7,0],[-.7,0],[0,.35],[0,-.35]]],food:[2.8,-.4,[[.8,0],[-.8,0],[0,.4],[0,-.4]]],desk:[0,-1.8,[[.9,0],[-.9,0],[0,.35],[0,-.35]]],crate:[3.6,2.2,[[.8,0],[0,.6]]],suitcase:[3.3,-.3,[[.7,0],[-.7,0]]],lamp:[-2.4,.8,[]],trophy:[3,-.2,[[.5,0],[-.5,0]]],gavelbox:[3.2,-.4,[[.5,0],[-.5,0]]],bed:[3.4,1.2,[[0,1.0],[0,-1.0]]],
  tape:[-3.4,-1.6,[[1.7,0],[3.4,0],[5.1,0],[6.8,0]]],stack:[-3.4,.2,[[-.7,.5],[-1.4,1.0]]],plant:[4.8,.8,[[-9.6,0]]]};   // [옆, 앞뒤, 같이 비어 있어야 할 다른 점들(옆,앞뒤)]
 function vxLate(){for(const nm in VX_PROPS){const orig=VKITS[nm],[a,b,offs]=VX_PROPS[nm];if(!orig)continue;
   VKITS[nm]=C=>{(C.laters||(C.laters=[])).push(()=>{const p0=C.W(a,b),w=offs.map(([la,de])=>[C.r.x*la+C.f.x*de,C.r.z*la+C.f.z*de]),p=vxFree(C,p0,w,true);if(!p)return;const dx=p.x-p0.x,dz=p.z-p0.z,Cf=Object.create(C);Cf.W=(u,v)=>{const q=C.W(u,v);return {x:q.x+dx,z:q.z+dz}};orig(Cf)});C.o.vxHas=true}}}
@@ -18422,7 +18422,7 @@ function vxRegister(){
   if(typeof EVV==='undefined')return;
   for(const v of EVV){
     if(VX_DONE.has(v.key))continue;const b=SCENES_RAW[v.base];if(!b)continue;VX_DONE.add(v.key);
-    const o=Object.create(b);o.vx=true;o.key=v.key;o.base=b;o.kits=v.kits;o.sign=v.sign;o.root=new THREE.Group();o.root.visible=false;o.npcs=[];o.built=false;o.tick=undefined;
+    const o=Object.create(b);o.vx=true;o.key=v.key;o.base=b;o.baseKey=v.base;o.__fx=0;o.kits=v.kits;o.sign=v.sign;o.root=new THREE.Group();o.root.visible=false;o.npcs=[];o.built=false;o.tick=undefined;
     o.cam=vxCam(b.cam,b.spots,v.cam,v.base);if(v.env)o.env=v.env;
     SCENES[v.key]=o;
   }
@@ -19675,7 +19675,7 @@ const CAM_FIX={
   jet_dogfight_kill:{pos:[4,4.7,5.8],look:[0,3,-7.2],keep:1},jet_base_strike:{pos:[4,4.7,5.8],look:[0,3,-7.2],keep:1},jet_escape:{pos:[-4,4.7,-5.8],look:[0,3,7.2],keep:1},
   crew_kid_cry:{pos:[2.4,2.9,3.4],look:[1,.8,-3.1],keep:1},crew_emergency:{pos:[2.4,2.9,3.4],look:[1,.8,-3.1],keep:1},
   nurse_pinning:{pos:[-2.6,3.2,-.5],look:[0,2.3,-6],keep:1},singer_beachfest:{pos:[-2.6,4,-13.5],look:[0,2.8,-2],keep:1},
-  bb_dugout:{pos:[1.8,2,.7],look:[.3,1.2,5.7],keep:1},diplo_treaty:{keep:1},police:{keep:1},armyfield:{pos:[9,6,15],look:[0,1,0],keep:1},pilot_briefing_class:{pos:[5.6,4.2,7.6],look:[-1.6,1.4,-2.2],keep:1},creator_first_room:{keep:1},overseas_clinic_tent:{keep:1},relief_airlift_apron:{keep:1},road:{pos:[3.5,3.4,6.5],look:[-.8,1.1,.8],keep:1},mall:{pos:[6,4.6,10],look:[-.6,1.2,3],keep:1},sf_jump:{keep:1},build_bridge:{pos:[5,4.6,8.5],look:[1,1.2,1.8],keep:1},art_mural:{pos:[5,3,3],look:[-1,1.6,-4.6],keep:1},mc_warfield:{pos:[-1,5.4,6.5],look:[-5.4,3.4,-2],keep:1},magic_vanish:{pos:[-2.2,4,3],look:[0,2.8,13],keep:1},bk_buzzer_beater:{pos:[6.5,3.4,17.5],look:[.8,1.5,9.5],keep:1},corridor:{keep:1},lobby:{keep:1},banquet_hall:{keep:1},school:{keep:1},boardcafe:{keep:1},date_picnic:{keep:1},clinic:{keep:1},rap_battle:{keep:1},cult_camp:{keep:1},home_goshiwon:{keep:1},home_newly:{keep:1},nursery:{keep:1},daycare:{keep:1},drink_pocha:{keep:1},spy_night:{keep:1},dance_studio:{keep:1},tea_room:{keep:1},ocean_lab:{keep:1},tarmac:{keep:1},locker_room:{keep:1},justice_plaza:{keep:1},iceberg_bay:{keep:1},orchestra_rehearsal:{keep:1},cave_tomb:{keep:1},pageant_dressing:{keep:1},hima_gear_check:{keep:1},rap_mv_garage:{keep:1},mil_general:{keep:1},counsel_sandplay:{keep:1},acc_award:{keep:1},fin_forum:{keep:1},hair_worldcup:{keep:1},rep_cat_tree:{keep:1},gamer_retire:{keep:1},bar_plaza:{keep:1},farm_contract_hall:{keep:1},rap_underpass:{keep:1},singer_radio:{keep:1},rs_parking_cash:{keep:1},mf_yacht:{keep:1},vp_booth:{keep:1},fd_angel:{keep:1},delivery_run:{pos:[-10.8,2.4,3.2],look:[-.8,1.2,1],keep:1},mc_heli:{pos:[-9.2,2.4,5.6],look:[-.8,1.2,-.3],keep:1},polar_garage:{pos:[3.8,2,4],look:[0,1.1,1.1],keep:1},news_election_center:{pos:[3.4,2.8,9.1],look:[.9,1.6,-2.9],keep:1},
+  bb_dugout:{pos:[1.8,2,.7],look:[.3,1.2,5.7],keep:1},diplo_treaty:{keep:1},police:{keep:1},home_oneroom:{keep:1},ice_cave:{keep:1},sport_gym:{pos:[5,4.6,9.5],look:[-2,1.3,0],keep:1},vineyard:{pos:[2,3.6,14],look:[-2,2,-6],keep:1},interview_room:{keep:1},aurora_field:{keep:1},er_ward:{keep:1},wine_auction:{keep:1},restaurant:{keep:1},jet_cockpit:{keep:1},armyfield:{pos:[9,6,15],look:[0,1,0],keep:1},pilot_briefing_class:{pos:[5.6,4.2,7.6],look:[-1.6,1.4,-2.2],keep:1},creator_first_room:{keep:1},overseas_clinic_tent:{keep:1},relief_airlift_apron:{keep:1},road:{pos:[3.5,3.4,6.5],look:[-.8,1.1,.8],keep:1},mall:{pos:[6,4.6,10],look:[-.6,1.2,3],keep:1},sf_jump:{keep:1},build_bridge:{pos:[5,4.6,8.5],look:[1,1.2,1.8],keep:1},art_mural:{pos:[5,3,3],look:[-1,1.6,-4.6],keep:1},mc_warfield:{pos:[-1,5.4,6.5],look:[-5.4,3.4,-2],keep:1},magic_vanish:{pos:[-2.2,4,3],look:[0,2.8,13],keep:1},bk_buzzer_beater:{pos:[6.5,3.4,17.5],look:[.8,1.5,9.5],keep:1},corridor:{keep:1},lobby:{keep:1},banquet_hall:{keep:1},school:{keep:1},boardcafe:{keep:1},date_picnic:{keep:1},clinic:{keep:1},rap_battle:{keep:1},cult_camp:{keep:1},home_goshiwon:{keep:1},home_newly:{keep:1},nursery:{keep:1},daycare:{keep:1},drink_pocha:{keep:1},spy_night:{keep:1},dance_studio:{keep:1},tea_room:{keep:1},ocean_lab:{keep:1},tarmac:{keep:1},locker_room:{keep:1},justice_plaza:{keep:1},iceberg_bay:{keep:1},orchestra_rehearsal:{keep:1},cave_tomb:{keep:1},pageant_dressing:{keep:1},hima_gear_check:{keep:1},rap_mv_garage:{keep:1},mil_general:{keep:1},counsel_sandplay:{keep:1},acc_award:{keep:1},fin_forum:{keep:1},hair_worldcup:{keep:1},rep_cat_tree:{keep:1},gamer_retire:{keep:1},bar_plaza:{keep:1},farm_contract_hall:{keep:1},rap_underpass:{keep:1},singer_radio:{keep:1},rs_parking_cash:{keep:1},mf_yacht:{keep:1},vp_booth:{keep:1},fd_angel:{keep:1},delivery_run:{pos:[-10.8,2.4,3.2],look:[-.8,1.2,1],keep:1},mc_heli:{pos:[-9.2,2.4,5.6],look:[-.8,1.2,-.3],keep:1},polar_garage:{pos:[3.8,2,4],look:[0,1.1,1.1],keep:1},news_election_center:{pos:[3.4,2.8,9.1],look:[.9,1.6,-2.9],keep:1},
   jet_flight_training:{pos:[3.2,5.4,10],look:[.2,3,-4],keep:1}
 };
 const CAM_FAMS=['shoulder','diag','low','side'];   // 위에서 내려다보는 구도는 뺐다: 눈높이나 아래에서 올려보는 쪽이 더 보기 좋다
@@ -19792,7 +19792,7 @@ function aimCamera(snap){
       const m=me.g.position,look=new THREE.Vector3(m.x,S.pose==='sleep'?m.y+.3:1.2,m.z-(S.pose==='sleep'?1:0)).lerp(pl,.15);
       camGoal.look.copy(look);camGoal.pos.copy(look).add(S.pose==='sleep'?new THREE.Vector3(5.2,5.6,4.2):(o.cam.near?new THREE.Vector3(o.cam.near[0],o.cam.near[1],o.cam.near[2]):new THREE.Vector3(6.4,3.9,3.0)).multiplyScalar((ACTP[S.act]&&ACTP[S.act].mode==='desk'&&S.scene.startsWith('home'))?.74:1));   // 오른쪽 옆에서 본다: 앉은 자세와 손동작이 잘 보인다
     }else if(o.follow&&S.scene.startsWith('travel_')){const m=me.g.position;camGoal.look.set(m.x-2,3.2,m.z-10);camGoal.pos.set(m.x+o.follow[0],o.follow[1],m.z+o.follow[2])}
-    else{const fx=CAM_FIX[S.scene];if(fx&&!o.__fx){o.cam=Object.assign({},o.cam,fx);o.__fx=1}const pc=(window.__noCamPreset?null:camPreset(o));if(pc){pp.copy(pc.pos);pl.copy(pc.look)}camGoal.pos.copy(pp);camGoal.look.copy(pl);
+    else{const fx=CAM_FIX[S.scene]||(o.vx?CAM_FIX[o.baseKey]:null);if(fx&&!o.__fx){o.cam=Object.assign({},o.cam,fx);o.__fx=1}const pc=(window.__noCamPreset?null:camPreset(o));if(pc){pp.copy(pc.pos);pl.copy(pc.look)}camGoal.pos.copy(pp);camGoal.look.copy(pl);
       /* 📏 크기 맞추기: 장면마다 카메라 거리가 달라 캐릭터가 콩알만 해지는 곳이 있었다. 너무 멀면 주인공을 중심으로 당긴다
        * (주인공의 화면 위치는 그대로, 크기만 커진다). 방은 11, 넓은 야외·경기장은 16 이 가장 먼 거리. */
       /* 화면에서의 크기 = 카메라 거리 × 기본 확대값(화면이 넓으면 1.2). '넓게 보기'(2 이상)를 켰을 때와 전체를 보여 주는 장면(o.wide)은 당기지 않는다 */
@@ -21830,7 +21830,7 @@ function w3dEnsure(k){const l=W3K[k];if(!l)return false;let ran=false;for(const 
 const W3PEND=new Set();function w3dPendSync(){W3PEND.clear();for(const e of W3E)if(!e.done&&e.a.size)for(const k of e.a)W3PEND.add(k)}
 W3DTOUCH=function(k){if(W3DREC||!W3PEND.has(k))return;w3dEnsure(k);w3dPendSync()};
 W3DNEED=function(k){if(W3DREC)return;if(w3dEnsure(k))return;
-  if(typeof EVV!=='undefined'){const v=EVV.find(x=>x.key===k);if(v&&!(v.base in SCENES_RAW))w3dEnsure(v.base)}};
+  if(typeof EVV!=='undefined'){const v=EVV.find(x=>x.key===k);if(v){if(!(v.base in SCENES_RAW))w3dEnsure(v.base);if(!(k in SCENES_RAW)&&typeof vxRegister==='function')vxRegister()}}};   /* 바탕은 있는데 변형이 빠진 경우(비운 뒤 다시 만든 장면)에도 다시 등록 */
 function w3dRunOne(){const e=W3E.find(x=>!x.done&&!x.released&&(!w3dLazy(x)||w3dWanted(x)));if(!e)return false;w3dRun(e);if(!e.done)return false;if(e.a.size)w3dPendSync();return true}
 w3dPendSync();
 if(!/[?&]w3dmap/.test(location.search))W3AUGQ.on=true;   /* 지도 만들 때는 예전처럼 바로 꾸며야 손대는 장면(a)이 기록된다 */
@@ -28225,7 +28225,7 @@ stockRoom('stock_up',true);
     const wav=[];
     for(let i=0;i<26;i++){const x=-26+(i*7)%52,z=-12-((i*5)%16),c=[0xff6a8a,0xffa83a,0xb06aff,0x3aaaff,0xff8aff][i%5],h=1.6+(i%4)*.7;
       for(let k=0;k<4;k++){const a=k*1.57+i,hh=h*(.6+.15*k);B(.35,hh,.35,c,x+Math.cos(a)*.7,hh/2,z+Math.sin(a)*.7,{ns:true});B(.8,.4,.8,c,x+Math.cos(a)*.7,hh,z+Math.sin(a)*.7,{ns:true})}}
-    for(let i=0;i<24;i++){const g=new THREE.Group();g.position.set(-14+(i*5)%30,0,-4+(i*3)%10);root.add(g);for(let k=0;k<4;k++)box(.12,1.2+k*.35,.12,0x2aa86a,k*.12-.2,(1.2+k*.35)/2,0,g,{ns:true});wav.push(g)}   // 해초
+    for(let i=0;i<24;i++){const g=new THREE.Group();g.position.set(-14+(i*5)%30,0,i===9?-2:-4+(i*3)%10);root.add(g);for(let k=0;k<4;k++)box(.12,1.2+k*.35,.12,0x2aa86a,k*.12-.2,(1.2+k*.35)/2,0,g,{ns:true});wav.push(g)}   // 해초
     for(let i=0;i<3;i++){const r=new THREE.Mesh(new THREE.ConeGeometry(2.2,16,12,1,true),new THREE.MeshBasicMaterial({color:0xbfe8ff,transparent:true,opacity:.08,side:THREE.DoubleSide,depthWrite:false}));r.position.set(-8+i*8,8,-4);r.rotation.z=.2;root.add(r)}   // 햇빛 줄기 // 산호
     /* 난파선 */
     const sh=new THREE.Group();sh.position.set(-6,.4,-6);sh.rotation.z=.12;sh.rotation.y=.4;root.add(sh);
