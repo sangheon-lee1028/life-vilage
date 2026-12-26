@@ -43,7 +43,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const SP=(r,c,x,y,z,par,s)=>{const m=put(new THREE.Mesh(new THREE.SphereGeometry(r,12,9),typeof c==='number'?M(c):c),x,y,z,par);if(s)m.scale.set(s[0],s[1],s[2]);return m};
   const G=(par,x,y,z)=>{const g=new THREE.Group();g.position.set(x||0,y||0,z||0);(par||scene).add(g);return g};
   const label=(s,x,y,z,par,wd,bg,fg)=>{const c=document.createElement('canvas');c.width=384;c.height=72;const g=c.getContext('2d');
-    const paint=(t,b,f)=>{g.clearRect(0,0,384,72);g.fillStyle=b||'rgba(255,250,236,.96)';g.fillRect(6,8,372,56);g.fillStyle=f||'#2a1a24';g.font="900 36px 'Noto Sans KR','Malgun Gothic',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(t,192,38,356)};
+    const paint=(t,b,f)=>{g.clearRect(0,0,384,72);g.font="900 36px 'Noto Sans KR','Malgun Gothic',sans-serif";const bw=Math.min(372,Math.max(64,g.measureText(t).width+40));g.fillStyle=b||'rgba(255,250,236,.96)';g.fillRect(192-bw/2,8,bw,56);g.fillStyle=f||'#2a1a24';g.textAlign='center';g.textBaseline='middle';g.fillText(t,192,38,356)};
     paint(s,bg,fg);const tx=new THREE.CanvasTexture(c);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));const w=wd||2;sp.scale.set(w,w*.1875,1);sp.position.set(x,y,z);sp.renderOrder=5;(par||scene).add(sp);
     sp.set=(t,b,f)=>{paint(t,b,f);tx.needsUpdate=true};return sp};
   const person=(o,h)=>{let p=null;try{p=W3.person(Object.assign({noProp:true,age:28},o))}catch(e){}
@@ -112,7 +112,7 @@ function run(root,ctx){return new Promise(resolve=>{
   /* ---- 방해: 배달 스쿠터 · 비둘기 ---- */
   const sc={x:14,z:2.3,dir:-1,wait:6,g:G(null,14,0,2.3)};BX(1.2,.4,.45,0xe8483a,0,.55,0,sc.g);BX(.5,.5,.5,0x3a3a42,-.45,1.0,0,sc.g);BX(.1,.7,.5,0xe8483a,.55,.85,0,sc.g);for(const a of[-.45,.5]){const w=CY(.25,.25,.16,0x1a1a20,a,.25,0,sc.g);w.rotation.x=Math.PI/2}
   BX(.34,.6,.34,0x3a78d8,.05,1.15,0,sc.g);SP(.22,0xffd447,.07,1.65,0,sc.g);
-  const birds=Array.from({length:6},(_,i)=>{const g=G(null,0,0,0);SP(.14,0x9a9aaa,0,.16,0,g,[1.3,1,1]);SP(.08,0x7a7a92,.15,.3,0,g);return{g,x:-3+i*.55+rnd(-.2,.2),z:3.3+rnd(-.2,.4),hx:0,fly:0}});birds.forEach(b=>b.hx=b.x);
+  const birds=Array.from({length:6},(_,i)=>{const g=G(null,0,0,0);SP(.14,0xc4c8d4,0,.19,0,g,[1.35,.95,1]);SP(.085,0x6a7090,.16,.34,0,g);CY(0,.035,.1,0xf0a030,.27,.33,0,g).rotation.z=-Math.PI/2;for(const s of[-1,1]){SP(.018,0x1a1a20,.2,.36,s*.07,g);SP(.09,0x70788c,-.02,.21,s*.11,g,[1.5,.7,.35]);BX(.025,.09,.025,0xf08030,.02,.045,s*.06,g)}BX(.16,.04,.13,0x50586c,-.23,.2,0,g);return{g,x:-3+i*.55+rnd(-.2,.2),z:3.3+rnd(-.2,.4),hx:0,fly:0}});birds.forEach(b=>b.hx=b.x);
   /* ---- 결말: 지갑 물고 간 고양이 ---- */
   const spots=[-1.5,0,1.5].map(()=>{const g=G(null,0,0,0);BX(.7,.5,.55,0xc8a070,0,.25,0,g);icon('❓',0,.95,0,.55,g);g.visible=false;return{g,x:0,z:0,open:false}});let secret=0;
   const cat={g:G(null,0,0,0),x:0,z:0,tx:0,tz:0,hit:0,rest:0};BX(.75,.34,.34,0xe89a3a,0,.36,0,cat.g);BX(.34,.32,.32,0xe89a3a,.45,.62,0,cat.g);for(const s of[-.1,.1]){CY(0,.08,.16,0xe89a3a,.45,.85,s,cat.g);SP(.035,MB(0x1a1a20),.63,.66,s,cat.g);for(const a of[-.26,.26])BX(.09,.22,.09,0xc87a2a,a,.11,s,cat.g)}BX(.26,.18,.08,0x6a3a1a,.68,.5,0,cat.g);BX(.09,.55,.09,0xe89a3a,-.45,.7,0,cat.g).rotation.z=.5;cat.g.visible=false;
@@ -167,9 +167,14 @@ function run(root,ctx){return new Promise(resolve=>{
   const kd=e=>{const k=CODE[e.code];if(!k)return;e.preventDefault();e.stopPropagation();if(k==='k'){if(!e.repeat){if(ovGo)ovGo();else act()}}else keys[k]=1};
   const ku=e=>{const k=CODE[e.code];if(k)keys[k]=0};const clr=()=>{for(const k in keys)keys[k]=0};
   addEventListener('keydown',kd,true);addEventListener('keyup',ku,true);addEventListener('blur',clr);
+  /* 화면 비율이 달라도 pts 가 다 들어오도록 거리와 바라보는 곳을 잡는다 */
+  const fit=(pts,dir,ty,tz)=>{cam.fov=40;cam.updateProjectionMatrix();const u=new THREE.Vector3(...dir).normalize(),v=new THREE.Vector3(),T=new THREE.Vector3(0,ty,tz);
+    const at=d=>{T.z=tz;let x=0,y0=0,y1=0;for(let k=0;k<8;k++){cam.position.copy(T).addScaledVector(u,d);cam.lookAt(T);cam.updateMatrixWorld();x=0;y0=9;y1=-9;for(const p of pts){v.set(p[0],p[1],p[2]).project(cam);x=Math.max(x,Math.abs(v.x));y0=Math.min(y0,v.y);y1=Math.max(y1,v.y)}if(k<7)T.z-=(y0+.76)*d*.4}return x<=.97&&y1-y0<=1.74};
+    let lo=6,hi=70;for(let i=0;i<24;i++){const m=(lo+hi)/2;if(at(m))hi=m;else lo=m}at(hi);return{d:hi,u,tz:T.z,ty}};
+  let view=null,half=7.5;
   function rs(){const W=wrap.clientWidth||innerWidth,H=wrap.clientHeight||innerHeight,PW=Math.round(clamp(W*.23,200,280)),VW=Math.max(320,W-PW);
     renderer.setSize(VW,H,false);renderer.domElement.style.width=VW+'px';side.style.width=PW+'px';hud.style.width=msg.style.width=VW+'px';legend.style.left=Math.max(8,(VW-legend.offsetWidth)/2)+'px';
-    cam.aspect=VW/H;cam.fov=clamp(2*Math.atan(.53/cam.aspect)*180/Math.PI,40,78);cam.updateProjectionMatrix()}
+    cam.aspect=VW/H;half=clamp(5.4*cam.aspect,5.4,7.4);view=fit([[-half,4.0,-4.4],[half,4.0,-4.4],[-half,0,3.9],[half,0,3.9]],[0,7.2,11.6],.6,-.6)}
   addEventListener('resize',rs);
 
 
@@ -196,7 +201,7 @@ function run(root,ctx){return new Promise(resolve=>{
     if(P.hold&&me.arms){me.arms[0].rotation.set(-1.25,0,-.12);me.arms[1].rotation.set(-1.25,0,.12)}
     if(held)held.position.set(P.x,2.4,P.z);
     ring.position.set(P.x,.06,P.z);const n=state==='play'?near():null;aim.visible=!!n;if(n)aim.position.set(n.x,n.y+Math.sin(t*7)*.1,n.z);
-    cam.position.set(P.x*.4,8.6,10.8);cam.lookAt(P.x*.4,.6,-1.3)}
+    const cx0=clamp(P.x,-(11-half),11-half);cam.position.set(cx0,view.ty,view.tz).addScaledVector(view.u,view.d);cam.lookAt(cx0,view.ty,view.tz)}
   function loop(now){if(done)return;const dt=Math.min(.05,(now-last)/1000);last=now;
     try{step(dt);renderer.render(scene,cam)}catch(e){console.warn('[분실 사건]',e);end(null);return}raf=requestAnimationFrame(loop)}
   draw();rs();
