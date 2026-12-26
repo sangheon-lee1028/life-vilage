@@ -13026,7 +13026,7 @@ __FILEPOS=192;__FILENAME="89f-minigames.js";
  * 등급(S/A/B/C)은 그 슬롯의 성취율이 되어 다음 단계에서 쭉쭉 올라가게 한다(S.mgBoost). */
 window.MINIGAMES=window.MINIGAMES||{};
 (function(){
-  const MG_VER='119';   // 미니게임 파일을 고치면 올린다(브라우저가 옛 파일을 쓰지 않게)
+  const MG_VER='120';   // 미니게임 파일을 고치면 올린다(브라우저가 옛 파일을 쓰지 않게)
   /* 슬롯마다 고를 수 있는 게임(만들어진 것만). 공통은 무작위 하나, 재능별은 그 재능 것 */
   const MG_LIST={c1:['c1_paper','c1_lab','c1_library','c1_museum','c1_proverb'],c2:['c2_dress','c2_late','c2_coffee','c2_copier','c2_dinner'],c3:['c3_drive','c3_airport','c3_market','c3_idcard','c3_movein'],t1:{},t2:{'고고학자':['t2_arch'],'지역의 왕':['t2_king'],'교주':['t2_cult'],'소믈리에':['t2_wine'],'요리':['t2_cook'],'요리사':['t2_cook'],'바리스타':['t2_barista'],'마술사':['t2_magic'],'곡예사':['t2_acrobat'],'래퍼':['t2_rapper'],'가수':['t2_singer'],'목사':['t2_pastor'],'스님':['t2_monk'],'특수부대':['t2_sf'],'전투기 조종사':['t2_pilot'],'장교':['t2_officer'],'부사관':['t2_nco'],'소방관':['t2_fire'],'경찰관':['t2_police'],'피아니스트':['t2_piano'],'축구선수':['t2_soccer'],'농구선수':['t2_basketball'],'수영선수':['t2_swim'],'미스코리아':['t2_missk'],'프로게이머':['t2_progamer'],'기자':['t2_reporter'],'크리에이터':['t2_creator'],'화가·사진작가':['t2_painter'],'디자이너':['t2_designer'],'극지 연구원':['t2_polar'],'NASA 연구원':['t2_nasa'],'해양 탐사원':['t2_ocean'],'교사':['t2_teacher'],'미용사':['t2_hair'],'승무원':['t2_cabin'],'영화감독':['t2_film'],'배우':['t2_actor'],'농부':['t2_farm'],'상담원':['t2_agent'],'어린이집 교사':['t2_daycare'],'아이돌':['t2_idol'],'법조인 (변호사부터)':['t2_lawyer'],'법조인':['t2_lawyer'],'외교관':['t2_diplomat'],'정보요원':['t2_spy'],'정치인':['t2_politician'],'회계·세무사':['t2_tax'],'회계사':['t2_tax'],'금융인':['t2_fin'],'건축·정비':['t2_heavy'],'개발자':['t2_dev'],'엔지니어':['t2_eng'],'정신과 의사':['t2_psy'],'치과의사':['t2_dent'],'한의사':['t2_hanmed'],'수의사':['t2_vet'],'약사':['t2_pharm'],'여행 가이드':['t2_guide'],'야구선수':['t2_baseball'],'장기매매 브로커':['t2_organ'],'로맨스 스캠 사기꾼':['t2_scam'],'승부조작 브로커':['t2_odds'],'불법 용병':['t2_merc'],'보이스피싱 총책':['t2_voice'],'사이버 렉카':['t2_wreck'],'도굴·밀렵꾼':['t2_tomb'],'가짜 식품업자':['t2_blend']}};   // t2 = 직업 3→4단계(직업 이름으로 고른다)
   const GRADE_FX={   // 슬롯별 등급 보상 (성취율 = 다음 단계에서 쓰는 배율)
@@ -58571,7 +58571,7 @@ t2_wine:{o:0,w:0x4a2028,f:0x5a3a2a,c:0x6a3a2a,cb:0x3a1a1a,sh:[0x6a1a2a,0x8a2a3a,
 const CSS=`#mgTalk{position:fixed;inset:0;z-index:9;background:#000;font-family:'Noto Sans KR','Malgun Gothic',sans-serif}
 #mgTalk canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #mgTalk .bub{position:absolute;left:50%;top:24%;transform:translateX(-50%);width:max-content;max-width:min(560px,86vw);background:#fffaf2;color:#2a2a2a;border-radius:18px;padding:12px 24px 14px;font:800 clamp(16px,2.6vw,21px)/1.45 'Noto Sans KR',sans-serif;box-shadow:0 8px 30px #0006;opacity:0;transition:opacity .35s;text-align:center;word-break:keep-all;pointer-events:none}
-#mgTalk .bub.on{opacity:1}#mgTalk .bub small{display:block;font:700 13px 'Noto Sans KR',sans-serif;color:var(--tc,#2a8a5a);margin-bottom:4px}
+#mgTalk .bub.hi{top:8%}#mgTalk .bub.on{opacity:1}#mgTalk .bub small{display:block;font:700 13px 'Noto Sans KR',sans-serif;color:var(--tc,#2a8a5a);margin-bottom:4px}
 #mgTalk .nx{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:10px;align-items:center}
 #mgTalk .nx span{font:700 13px 'Noto Sans KR',sans-serif;color:#fff;background:#0008;border-radius:999px;padding:7px 14px}
 #mgTalk .nx button{font:800 18px 'Noto Sans KR',sans-serif;padding:12px 26px;border-radius:14px;border:0;background:#ffd447;color:#2a1a08;cursor:pointer;box-shadow:0 6px 20px #0006;display:none}
@@ -58895,7 +58895,7 @@ function play(root,id,ctx){
     npc.g.position.set(DX,.2,DZ-.72);me.g.position.set(1.55,0,.35)}
   if(C1)c1Stage();
   /* 대화 */
-  const bub=document.createElement('div');bub.className='bub';wrap.appendChild(bub);
+  const bub=document.createElement('div');bub.className=/^c[123]_/.test(id)?'bub hi':'bub';wrap.appendChild(bub);
   const nx=document.createElement('div');nx.className='nx';nx.innerHTML='<span>K · 클릭 · 스페이스로 넘기기</span><button>▶ 시작하기 (K)</button>';wrap.appendChild(nx);
   const hint=nx.querySelector('span'),go=nx.querySelector('button');
   const sk=document.createElement('button');sk.className='skip';sk.textContent='건너뛰기 ⏭';wrap.appendChild(sk);
@@ -60783,9 +60783,14 @@ function run(root,ctx){return new Promise(resolve=>{
   const kd=e=>{const k=CODE[e.code];if(!k)return;e.preventDefault();e.stopPropagation();if(k==='k'){if(!e.repeat){if(ovGo)ovGo();else act()}}else keys[k]=1};
   const ku=e=>{const k=CODE[e.code];if(k)keys[k]=0};const clr=()=>{for(const k in keys)keys[k]=0};
   addEventListener('keydown',kd,true);addEventListener('keyup',ku,true);addEventListener('blur',clr);
+  /* 화면 비율이 달라도 pts 가 다 들어오도록 거리와 바라보는 곳을 잡는다 */
+  const fit=(pts,dir,ty,tz)=>{cam.fov=40;cam.updateProjectionMatrix();const u=new THREE.Vector3(...dir).normalize(),v=new THREE.Vector3(),T=new THREE.Vector3(0,ty,tz);
+    const at=d=>{T.z=tz;let x=0,y0=0,y1=0;for(let k=0;k<8;k++){cam.position.copy(T).addScaledVector(u,d);cam.lookAt(T);cam.updateMatrixWorld();x=0;y0=9;y1=-9;for(const p of pts){v.set(p[0],p[1],p[2]).project(cam);x=Math.max(x,Math.abs(v.x));y0=Math.min(y0,v.y);y1=Math.max(y1,v.y)}if(k<7)T.z-=((y0+y1)/2-.01)*d*.4}return x<=.97&&y1-y0<=1.74};
+    let lo=6,hi=70;for(let i=0;i<24;i++){const m=(lo+hi)/2;if(at(m))hi=m;else lo=m}at(hi);return{d:hi,u,tz:T.z,ty}};
+  let view=null;
   function rs(){const W=wrap.clientWidth||innerWidth,H=wrap.clientHeight||innerHeight,PW=Math.round(clamp(W*.23,200,280)),VW=Math.max(320,W-PW);
     renderer.setSize(VW,H,false);renderer.domElement.style.width=VW+'px';side.style.width=PW+'px';hud.style.width=msg.style.width=VW+'px';legend.style.left=Math.max(8,(VW-legend.offsetWidth)/2)+'px';
-    cam.aspect=VW/H;cam.fov=clamp(2*Math.atan(.53/cam.aspect)*180/Math.PI,40,78);cam.updateProjectionMatrix()}
+    cam.aspect=VW/H;view=fit([[-7.6,1.8,CZ+.2],[7.6,1.8,CZ+.2],[-9,0,2.6],[9.4,3.2,2.6],[-7,3.6,-5.6],[7,3.6,-5.6],[0,0,CZ+.7]],[0,10.3,11.5],.3,.1)}
   addEventListener('resize',rs);
 
   /* 걸을 수 있는 곳: 상 앞쪽과 셀프 코너 앞 */
@@ -60831,7 +60836,7 @@ function run(root,ctx){return new Promise(resolve=>{
     grills.forEach(g=>g.smoke.forEach((s,i)=>{s.visible=g.st>0;if(!s.visible)return;const k=(t*.5+i/3)%1;s.position.set(g.x+Math.sin(i*2+t*2)*.15,1.25+k*.8,TZ+.2);s.scale.setScalar(.4+k*.9);s.material.opacity=(g.st===5?.8:.35)*(1-k);s.material.color.set(g.st===5?0x3a3434:0xe8e8e8)}));
     ring.position.set(P.x,.06,P.z);
     const n=state==='play'?near():null;aim.visible=!!n;if(n)aim.position.set(n.x,n.y+Math.sin(t*7)*.1,n.z);
-    cam.position.set(P.x*.12,10.6,11.6);cam.lookAt(P.x*.12,.3,.1)}
+    cam.position.set(0,view.ty,view.tz).addScaledVector(view.u,view.d);cam.lookAt(0,view.ty,view.tz)}
   function loop(now){if(done)return;const dt=Math.min(.05,(now-last)/1000);last=now;
     try{step(dt);renderer.render(scene,cam)}catch(e){console.warn('[회식 생존기]',e);end(null);return}raf=requestAnimationFrame(loop)}
   draw();rs();
