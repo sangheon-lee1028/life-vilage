@@ -91,3 +91,12 @@ for(const [k,sc,po] of [['tj_class','school','idle'],['tj_office','teacher_offic
   ['st_prof','prof_office','idle'],['st_study','study_room','study'],['st_acad','school_high','study'],['st_night','conv_night','walk']])W3_MAP[k]={scene:sc,pose:po};
 W3_MAP.he_schol={scene:'home',pose:'clap'};
 if(!W3_MAP.library)W3_MAP.library={scene:'library',pose:'read'};
+
+/* 🏫 학교 사건 연출(05-2700-schoolmoods.js): 사건마다 전용 방. [글 조각, 이름, 자세] */
+(function(){
+  const M=[['몰래 졸았다. 꿀잠','doze','study'],['급식비와 교재비','fee','idle'],['놀려대기 시작','tease','sit'],['체육복과 가방이 사라졌다','gone','sad'],['표적이 됐다','target','sit'],['약한 친구를 괴롭혔다','gang','idle'],['피해 학생이 전학','left','sad'],['목소리가 덜덜','talk','idle'],['조별 과제에서 혼자','group','study'],['반장 선거에 나갔다','elect','wave'],['형광등 아래에서','tube','study'],['대형 강의실 뒷자리','bigdoze','sit'],['맨 앞자리에서 필기','front','study'],['빼빼로데이에','pepero','sit'],['롤링페이퍼','roll','wave'],['옆 반에서 급하게','borrow','idle'],['에어컨 리모컨','aircon','idle'],['짝꿍이 바뀌는 날','seat','sit'],['선생님과 눈이 마주쳤다. 아무 말','caught','sit'],['이어폰 한쪽','earphone','sit'],['눈앞에서 마감','sugfail','game'],['수강신청에 성공','sugok','wave'],['1교시 수업에 지각','late','idle'],['전학을 가게 됐다','newschool','sad'],['내 비밀을 다른 아이들','secret','sad']];
+  const n=s=>s.replace(/[^가-힣0-9A-Za-z]/g,''),seen=new Set();
+  for(const e of EVENTS){let t=String(e.t);if(!e.t.length){try{t+=e.t()}catch(x){}}const src=n(t);const h=M.find(p=>src.includes(n(p[0])));if(h){e.sc='sm_'+h[1];seen.add(h[1])}}
+  for(const p of M)W3_MAP['sm_'+p[1]]={scene:'sm_'+p[1],pose:p[2]};
+  window.__smMiss=M.filter(p=>!seen.has(p[1])).map(p=>p[1]);
+})();

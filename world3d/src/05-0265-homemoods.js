@@ -203,12 +203,22 @@ function hevBuild(k){
   return HEVG[k]={g,p,tick,d};
 }
 function hevLights(){
+  {const o=sceneObj();if(o&&o.lit){const L=o.lit;scene.background=new THREE.Color(L.sky);scene.fog.color.setHex(L.sky);hemi.intensity=L.hemi;hemi.color.setHex(L.hc);sun.intensity=L.sun;sun.color.setHex(L.sc)}}
   if(!hevOn)return;const L=HEV[hevOn].light;
   scene.background=new THREE.Color(L.sky);scene.fog.color.setHex(L.sky);
   hemi.intensity=L.hemi;hemi.color.setHex(L.hc);sun.intensity=L.sun;sun.color.setHex(L.sc);
   const o=sceneObj();if(o)for(const l of o.root.children)if(l.isPointLight){if(l._i0===undefined)l._i0=l.intensity;l.intensity=l._i0*Math.min(1,L.hemi*1.3)}
 }
+/* 학교 사건 장면(sm_*): 정해 둔 구도 그대로, 들어올 때 살짝 다가간다. 화면 넓이에 따른 물러남(view.dist)은 미리 나눠 둔다 */
+let smKey='',smAt=0;
+function smCamera(o){
+  const now=performance.now();if(smKey!==o.key){smKey=o.key;smAt=now}
+  const u=Math.min(1,(now-smAt)/4500),e=u*u*(3-2*u),f=(1.16-.16*e)/(viewHome.dist||1);
+  camGoal.look.set(o.cx+o.cam.look[0],o.cam.look[1],o.cam.look[2]);
+  camGoal.pos.set(o.cx+o.cam.pos[0],o.cam.pos[1],o.cam.pos[2]).sub(camGoal.look).multiplyScalar(f).add(camGoal.look);
+}
 function updateHev(){
+  {const o=sceneObj();if(o&&o.smTick)o.smTick(T)}
   const k=hevKey();
   if(k!==hevOn){
     if(hevOn){HEVG[hevOn].g.visible=false;const o=sceneObj();if(o)for(const l of o.root.children)if(l.isPointLight&&l._i0!==undefined)l.intensity=l._i0}

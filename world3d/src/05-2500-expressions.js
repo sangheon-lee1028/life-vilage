@@ -191,6 +191,10 @@ xadd('s/n','he_cut he_dun he_grade he_fade he_envy he_loan he_kid he_call');xadd
 xadd('t/n','he_cramp');xadd('h/h','he_leave');xadd('s/a','he_hazing');xadd('h/u','he_junior');xadd('n/n','he_officer');
 xadd('s/n','he_news he_fired he_balance he_rainwin he_seize he_reject he_petbye he_group he_wage he_fake he_comfort');xadd('t/n','he_sleepless');xadd('h/n','he_wet he_newphone he_latevideo he_oldfriend he_radio he_videocall he_sub100');xadd('u/n','he_typhoon he_crack he_laptop');
 
+/* 학교 사건 전용 방 */
+xadd('n/h','sm_doze');xadd('s/n','sm_fee sm_gone sm_left sm_newschool');xadd('s/h','sm_tease sm_target sm_secret sm_gang');xadd('n/n','sm_talk sm_group sm_tube sm_bigdoze sm_caught sm_late sm_sugfail');
+xadd('h/h','sm_elect sm_front sm_pepero sm_roll sm_borrow sm_aircon sm_seat sm_earphone sm_sugok');
+
 /* 학교 화면에서 옮긴 사건 */
 xadd('h/h','tj_class tj_hall');xadd('t/n','tj_office tj_desk tj_acad st_night st_acad');xadd('n/s','tj_talk');xadd('h/h','tj_counsel');xadd('h/n','he_schol');xadd('n/n','st_prof st_study');
 
@@ -219,7 +223,7 @@ function xSpeakers(o,list){
       if(who)say.set(who,t)})}
   return say}
 function applyExpr(){
-  if(!me)return;const key=S.scene,o=sceneObj(),own=/^(he|tj|st)_/.test(S.act)&&XSCENE[S.act],sp=own||XSCENE[key];
+  if(!me)return;const key=S.scene,o=sceneObj(),own=/^(he|tj|st|sm)_/.test(S.act)&&XSCENE[S.act],sp=own||XSCENE[key];
   const mine=own?own[0]:XACT[S.act]||(S.pose==='sad'?'s':S.pose==='nap'?'t':sp?sp[0]:'n');
   setExpr(me,XL[mine]);
   const list=[];
