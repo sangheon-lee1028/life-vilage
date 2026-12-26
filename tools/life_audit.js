@@ -25,7 +25,7 @@
     ['멈춘 선택창',s=>typeof s.pending==='string'&&!CH[s.pending]],
   ];
   /* 글 규칙: [이름, 낱말, s=>이 상황이면 어긋남] (게임의 GATE 와 따로 두어 서로 검증한다) */
-  const MID=s=>['middle','high'].includes(s.stage),JOB=s=>s.stage==='job'||s.stage==='biz';
+  const MID=s=>['middle','high'].includes(s.stage),JOB=s=>s.stage==='job';
   const TEXT=[
     ['미성년 알바',/알바|아르바이트/,s=>age()<17],
     ['미성년 결혼·신혼',/신혼|남편|아내|배우자|혼인신고/,s=>age()<19&&!s.married],
@@ -36,7 +36,7 @@
     ['학생인데 대학생활',/수강신청|학점 관리|과 선배|새내기|MT에/,s=>MID(s)],
     ['군인 아닌데 군대말',/훈련소|소대장|말년 병장|전역일|내무반|이등병/,s=>!['army'].includes(s.stage)&&!(s.job&&/군|병|장교|부사관|특수|직업군/.test(s.job.title))],
     ['결혼 안 했는데 육아',/육아|기저귀|분유|돌잔치|어린이집 등원/,s=>!s.married&&!(s.kidsList&&s.kidsList.length)&&age()<24],
-    ['직업 없는데 퇴사·승진',/사표|퇴사했|승진했|인사 발령/,s=>!JOB(s)&&!['biz'].includes(s.stage)&&!s.job],
+    ['직업 없는데 퇴사·승진',/사표|퇴사했|승진했|인사 발령/,s=>!JOB(s)&&!s.job],
   ];
   window.__LIFE_RULES={STATE,TEXT};   // tools/event_lint.js 가 같은 규칙을 가져다 쓴다
   const R=window.__LIFE={cfg:null,lives:0,done:false,ticks:0,errs:{},errSeeds:{},hits:{},ex:{}};
@@ -65,7 +65,7 @@
             if(!ok.length){S.pending=null;break}
             try{const a=age();
               if(/marry/.test(id)&&(a<20||S.married||!S.partner))hit('선택창','결혼 선택창이 안 맞는 때',id,`age ${a} married ${!!S.married} partner ${!!S.partner}`);
-              if(/^(career|after|sl_plan)$/.test(id)&&(S.stage==='job'||S.stage==='biz'))hit('선택창','일하는 사람에게 진로',id,`stage ${S.stage} job ${S.job&&S.job.title}`);
+              if(/^(career|after|sl_plan)$/.test(id)&&S.stage==='job')hit('선택창','일하는 사람에게 진로',id,`stage ${S.stage} job ${S.job&&S.job.title}`);
               if(/^mt_(blind|club|hunt)$/.test(id)&&a<19)hit('선택창','미성년 소개팅·클럽',id,`age ${a}`);
             }catch(e){}
             try{let ix=ok[Math.floor(Math.random()*ok.length)];if(cfg.pick){try{const w=cfg.pick(os,ok,id);if(w!=null&&ok.includes(w))ix=w}catch(e){}}chooseOption(ix)}catch(e){logErr(seed,'chooseOption',e);S.pending=null}

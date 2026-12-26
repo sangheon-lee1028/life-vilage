@@ -13,7 +13,7 @@ const MAJ={
  '교육':{fx:{mental:2,spec:1,grade:1},job:3,desc:'사범대. 안정적이지만 임용 경쟁이 있어요',four:true}
 };
 const MAJC={'컴퓨터공학':'#2ecc71','기계·전자공학':'#4a7bd0','의학·약학':'#e06a6a','간호·보건':'#f8a0c0','경영·경제':'#e0b24a','인문·어문':'#a378d8','법·행정':'#8a5a2b','예체능':'#e84aa0','체육':'#d33','교육':'#f2a02a'};
-const ARMYFX={sf:{money:35,health:-1,mental:-1},air:{mental:1,happy:1},katusa:{spec:2},social:{money:40,happy:1},nco:{money:40}};
+const ARMYFX={sf:{money:35,health:-1,mental:-1},air:{mental:1,happy:1},nco:{money:40}};
 const CH={
  hs:{title:'🏫 어느 고등학교로 갈까?',text:s=>`${eun(s.name)} 중학교를 졸업했다. 진학할 고등학교를 정해야 한다.`,opts:[
   {id:'general',label:'일반고',desc:'입시 중심의 무난한 코스. 대학 진학에 유리해요'},
@@ -55,8 +55,6 @@ const APPLY={
   army:()=>{S.armyType='army';return '육군 현역으로 복무한다. 정석 코스다.'},
   sf:()=>{S.armyType='sf';S.armyLeft=8;S.sf={m:0,skill:0,route:0,ok:true,hurt:false};applyFx({health:3,mental:-2,happy:2});S.hist.push(`${S.year} 특수부대 지원`);return '🦅 특수부대에 지원했다. 선발 단계부터 몸이 부서질 듯한 훈련이 시작된다. (8계절 복무)'},
   air:()=>{S.armyType='air';S.armyLeft=7;return '공군·해군으로 복무한다. 환경은 좋지만 조금 더 길다. (7계절)'},
-  katusa:()=>{S.armyType='katusa';applyFx({spec:4});return '카투사로 복무한다. 영어 실력이 쑥쑥 는다. (스펙 +4)'},
-  social:()=>{S.armyType='social';return '사회복무요원으로 출퇴근하며 복무한다. 돈도 조금 번다.'},
   nco:()=>{S.armyType='nco';S.armyLeft=10;S.hist.push('부사관 지원');return '부사관에 지원했다. 복무가 길어지지만 월급이 높다. (10계절)'}
  }
 };

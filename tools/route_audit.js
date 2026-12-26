@@ -7,7 +7,7 @@
  * 길마다 선택창에서 그 길 쪽 선택지를 우선 고르고(없으면 무작위), 결혼은 그 달 행동(고백·결혼)을 예약해 넣고, 매 달 그 길에 닿았는지 센다.
  * reached 가 0 이면 길 자체가 막힌 것이다(선택지 이름이 바뀌었거나 조건이 안 맞음) — 경고로 알려 준다.
  * 판 돌리기와 오류·상태·글 규칙 검사는 tools/life_audit.js 가 한다. 길을 더하려면 아래 ROUTES 에 한 줄 더하면 된다.
- * (사업/가게 창업 길은 인생 마을 판에서 없앴다 — src/js/04-obedience.js 의 'startup' — 그래서 넣지 않았다.) */
+ * (사업/가게 창업 길은 인생 마을 판에서 없앴다 — 그래서 넣지 않았다.) */
 (function(){
   if(!window.__life){console.warn('tools/life_audit.js 를 먼저 불러오세요');}
   const txt=o=>String((o&&(o.label||o.n||o.name))||(Array.isArray(o)?o[0]:'')||'');
