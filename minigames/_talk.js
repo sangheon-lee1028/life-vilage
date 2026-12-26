@@ -8,6 +8,8 @@ const OWN={t2_dent:1,t2_hanmed:1,t2_psy:1,t2_vet:1,t2_pharm:1,t2_officer:1};
 /* 테마: o=실외 · w 벽 · f 바닥 · c 카운터 윗판 · cb 카운터 몸통 · sh 선반 물건 색 · sign/sub 간판 · sc 간판 글자색
    p 카운터 위 소품 · n NPC(이름·성별·옷) · me 내 직업 이름 · L 대화([0=NPC|1=나, 말]) */
 const T={
+c1_paper:{o:0,w:0xd8e4c8,f:0xb08a5a,c:0xc89a62,cb:0x8a6a48,sh:[0x3a6ac8,0xc83a3a,0x3a8a4a,0xffd447],sign:'3학년 2반',sub:'중학교 마지막 시험',sc:'#2a6a4a',p:['book','paper','chalk','calc'],n:{nm:'담임 선생님',male:1,top:0xffffff,jacket:0x4a5a7a,bottom:0x3a3a4a},me:'중학생',
+ L:[[0,'중학교 마지막 수학 시험이야. 고등학교가 걸렸어!'],[1,'어젯밤 새워서 너무 졸린데요…'],[0,'졸면 안 돼! 빈칸은 하나도 남기지 말고.']]},
 t2_acrobat:{o:0,w:0x7a2a3a,f:0xc8a070,c:0xe8c050,cb:0xa02a3a,sh:[0xffd447,0xe84a4a,0x4a8ae8,0xffffff],sign:'별빛 서커스',sub:'오늘 밤 공중그네 피날레',sc:'#b0203a',p:['trophy','ball','flag'],n:{nm:'단장',male:1,top:0xffffff,jacket:0xb0203a,bottom:0x2a2a2a},me:'곡예사',
  L:[[0,'오늘 피날레야. 천막 꼭대기 왕관까지 그네만 갈아타며 올라가야 해.'],[1,'그네 타이밍만 잘 맞추면 돼요. 떨어져도 다시 올라갈게요!'],[0,'관객들이 숨 죽이고 보고 있어. 멋지게 날아 봐!']]},
 t2_actor:{o:0,w:0x3a3048,f:0x5a4a3a,c:0xd8c8a8,cb:0x4a3a5a,sh:[0xe8d8a8,0xc84a6a,0x8a6ac8],sign:'촬영장 B동',sub:'거울 방 세트',sc:'#6a3a8a',p:['mirror','book','cup'],n:{nm:'감독',male:1,top:0x2a2a2a,bottom:0x3a3a4a,cap:0x2a2a2a},me:'배우',
@@ -250,11 +252,11 @@ function play(root,id,ctx){
   function fitPer(p,h){const hb=new THREE.Box3().setFromObject(p.g),H=Math.max(1.2,hb.max.y-hb.min.y);p.g.scale.multiplyScalar(h/H)}
   function fb(top){const g=new THREE.Group();BX(.5,.9,.34,top,0,.9,0,g);BX(.36,.36,.36,0xffdcc0,0,1.55,0,g);return{g}}
   const MECO={t2_acrobat:'곡예사',t2_actor:'배우',t2_agent:'상담원',t2_arch:'고고학자',t2_barista:'바리스타',t2_baseball:'야구선수',t2_basketball:'농구선수',t2_blend:'가짜 식품업자',t2_cabin:'승무원',t2_cook:'요리',t2_creator:'크리에이터',t2_cult:'교주',t2_daycare:'어린이집 교사',t2_dent:'치과의사',t2_designer:'디자이너',t2_dev:'개발자',t2_diplomat:'외교관',t2_eng:'엔지니어',t2_farm:'농부',t2_film:'영화감독',t2_fin:'금융인',t2_fire:'소방관',t2_guide:'여행 가이드',t2_hair:'미용사',t2_hanmed:'한의사',t2_heavy:'건축·정비',t2_idol:'아이돌',t2_king:'지역의 왕',t2_lawyer:'법조인',t2_magic:'마술사',t2_merc:'불법 용병',t2_missk:'미스코리아',t2_monk:'스님',t2_nasa:'NASA 연구원',t2_nco:'부사관',t2_ocean:'해양 탐사원',t2_odds:'승부조작 브로커',t2_officer:'장교',t2_organ:'장기매매 브로커',t2_painter:'화가·사진작가',t2_pastor:'목사',t2_pharm:'약사',t2_piano:'피아니스트',t2_pilot:'전투기 조종사',t2_polar:'극지 연구원',t2_police:'경찰관',t2_politician:'정치인',t2_progamer:'프로게이머',t2_psy:'정신과 의사',t2_rapper:'래퍼',t2_reporter:'기자',t2_scam:'로맨스 스캠 사기꾼',t2_sf:'특수부대',t2_singer:'가수',t2_soccer:'축구선수',t2_spy:'정보요원',t2_swim:'수영선수',t2_tax:'회계·세무사',t2_teacher:'교사',t2_tomb:'도굴·밀렵꾼',t2_vet:'수의사',t2_voice:'보이스피싱 총책',t2_wine:'소믈리에',t2_wreck:'사이버 렉카'},PACO={t2_arch:'고고학자',t2_agent:'상담원',t2_barista:'바리스타',t2_cabin:'승무원',t2_cook:'요리',t2_daycare:'어린이집 교사',t2_dev:'개발자',t2_film:'영화감독',t2_fire:'소방관',t2_hair:'미용사',t2_heavy:'건축·정비',t2_monk:'스님',t2_nasa:'NASA 연구원',t2_nco:'장교',t2_pilot:'전투기 조종사',t2_polar:'극지 연구원',t2_police:'경찰관',t2_rapper:'래퍼',t2_reporter:'기자',t2_sf:'특수부대',t2_spy:'정보요원',t2_teacher:'교사',t2_wine:'소믈리에'};
-  let me=person({costume:MECO[id],noProp:true,male,age:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
+  let me=person({costume:MECO[id],noProp:true,male,age:/^c1/.test(id)?16:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:Object.assign({},SS.outfit||{})});
   if(!me)me=fb(0x2a3a5a);else fitPer(me,1.85);me.g.position.set(.62,0,2.3);me.g.rotation.y=Math.PI;scene.add(me.g);
   const N=D.n||{};const nOut={top:N.top||0xffffff,bottom:N.bottom||0x3a3a4a};if(N.jacket)nOut.jacket=N.jacket;if(N.tie)nOut.tie=N.tie;if(N.cap)nOut.cap=N.cap;if(N.helmet)nOut.helmet=N.helmet;if(N.bald)nOut.bald=true;
   let npc=person({costume:PACO[id],noProp:true,male:!!N.male,age:N.bald?60:42,skin:0xf6d2b4,outfit:nOut});
-  if(!npc)npc=fb(N.top||0xffffff);else fitPer(npc,1.85);npc.g.position.set(0,0,-.95);scene.add(npc.g);
+  if(!npc)npc=fb(N.top||0xffffff);else fitPer(npc,1.85);if(/^c1/.test(id))npc.g.position.set(-1.15,0,1.25);else npc.g.position.set(0,0,-.95);scene.add(npc.g);   // 학교 게임: 선생님은 교탁 앞에
   /* 대화 */
   const bub=document.createElement('div');bub.className='bub';wrap.appendChild(bub);
   const nx=document.createElement('div');nx.className='nx';nx.innerHTML='<span>K · 클릭 · 스페이스로 넘기기</span><button>▶ 시작하기 (K)</button>';wrap.appendChild(nx);
