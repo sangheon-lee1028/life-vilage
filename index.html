@@ -1568,7 +1568,7 @@ E(2,s=>s.mental<=55,s=>`면접·시험·발표 앞에서 심장이 쿵쾅거리�
 E(2,s=>civ(s),s=>`집안 분위기가 무거운 날들이 이어졌다. (멘탈 -4, 행복 -2)`,{mental:-4,happy:-2}),
 E(2,s=>civ(s),s=>`가까웠던 친구가 갑자기 연락을 끊었다. (인맥 -6, 멘탈 -4)`,{social:-6,mental:-4}),
 E(3,s=>s.spec<=15&&s.grade<=45&&ag(s)>=17,s=>`자존감이 바닥을 쳤다. 나만 뒤처진 것 같다. (멘탈 -5, 행복 -3)`,{mental:-5,happy:-3}),
-E(4,s=>s.money<=0,s=>`통장이 텅 비었다. 월세와 공과금 독촉 문자가 쌓였다. (멘탈 -5)`,{mental:-5}),
+E(4,s=>s.money<=0&&ag(s)>=20,s=>`통장이 텅 비었다. 월세와 공과금 독촉 문자가 쌓였다. (멘탈 -5)`,{mental:-5}),
 E(4,s=>s.mental<=40&&s.money>=20,s=>`${ga(s.name)} 용기를 내 상담센터를 찾았다. 털어놓으니 한결 가벼워졌다. (멘탈 +10, -20만원)`,{mental:10,money:-20}),
 /* --- 성장/일상 --- */
 E(3,s=>true,s=>`누군가에게 칭찬을 받았다. 괜히 하루종일 기분이 좋다. (행복 +4, 멘탈 +3)`,{happy:4,mental:3}),
@@ -1656,7 +1656,7 @@ E(3,s=>s.family==='poor',s=>`장마철에 낡은 집 천장에서 물이 샜다.
 E(3,s=>s.family==='poor'&&(uni(s)||hi(s)),s=>`학비를 벌려고 알바를 늘렸다. (+60만원, 체력 -3, 학업 -2)`,{money:60,health:-3,grade:-2}),
 E(2,s=>s.family==='poor',s=>`복지 지원 대상에 선정돼 도움을 받았다. (+50만원, 행복 +3)`,{money:50,happy:3}),
 E(2,s=>s.family==='poor',s=>`옆집 이웃이 반찬을 나눠주었다. 작은 정이 큰 힘이 된다. (행복 +3, 인맥 +2)`,{happy:3,social:2}),
-E(2,s=>s.family==='poor',s=>`밀린 공과금과 대출 이자가 부담이다. (-30만원, 멘탈 -2)`,{money:-30,mental:-2})
+E(2,s=>s.family==='poor'&&ag(s)>=20,s=>`밀린 공과금과 대출 이자가 부담이다. (-30만원, 멘탈 -2)`,{money:-30,mental:-2})
 );
 const ES=(sc,...a)=>Object.assign(E(...a),{sc});
 const boyS=s=>s.male&&sch(s)&&!s.delinqRoute, girlS=s=>!s.male&&ag(s)>=13&&civ(s), rt=s=>s.delinqRoute&&sch(s);
@@ -2097,7 +2097,7 @@ ES('phone',2,s=>hi(s),s=>`새벽까지 영상을 보다 늦잠을 잤다. 지각
 ES('orientation',3,s=>uni(s)&&(s.univT||0)<=1,s=>`신입생 OT. 선배들이 이름표를 달아 주고 모두 낯설지만 설렜다. (인맥 +5, 행복 +4)`,{social:5,happy:4}),
 ES('lecture',3,s=>uni(s),s=>`대형 강의실 뒷자리에서 졸다가 교수님과 눈이 마주쳤다. (학업 -1, 멘탈 -1, 행복 +1)`,{grade:-1,mental:-1,happy:1}),
 ES('cram',3,s=>uni(s),s=>`중간고사 기간. 도서관 자리를 잡으려고 새벽에 줄을 섰다. (학업 +4, 체력 -3)`,{grade:4,health:-3}),
-ES('campuscafe',2,s=>uni(s),s=>`학식 메뉴가 의외로 맛있었다. 친구들과 줄을 서서 먹었다. (행복 +3, 인맥 +2)`,{happy:3,social:2,money:-3}),
+ES('lunch',2,s=>uni(s),s=>`학식 메뉴가 의외로 맛있었다. 친구들과 줄을 서서 먹었다. (행복 +3, 인맥 +2)`,{happy:3,social:2,money:-3}),
 ES('mt',2,s=>uni(s)&&s.money>=20,s=>`과 MT. 캠프파이어 앞에서 기타 소리에 맞춰 노래를 불렀다. (인맥 +6, 행복 +6, -20만원)`,{social:6,happy:6,money:-20}),
 ES('clubfair',2,s=>uni(s),s=>`동아리 박람회에서 이것저것 구경하다 한 곳에 가입했다. (인맥 +5, 행복 +3)`,{social:5,happy:3}),
 ES('teamproject',3,s=>uni(s),s=>`조별과제. 조원 한 명이 잠수를 탔다. 결국 내가 밤새 이어 붙였다. (학업 +2, 멘탈 -4, 체력 -2)`,{grade:2,mental:-4,health:-2}),
@@ -2705,14 +2705,14 @@ const ad=s=>s.year-2000>=19;
 EVENTS.push(
 ES('sad',3,s=>civ(s)&&s.year-2000>=14,s=>`가까운 가족이 갑자기 몸이 안 좋아져 병원 신세를 지게 됐다. 마음이 내내 무겁다. (멘탈 -6, 행복 -4, -60만원)`,{mental:-6,happy:-4,money:-60}),
 ES('sad',2,s=>civ(s)&&s.year-2000>=15,s=>`할머니·할아버지의 소식을 전해 듣고 한참을 말없이 앉아 있었다. 마음 한쪽이 텅 빈 듯하다. (멘탈 -8, 행복 -8)`,{mental:-8,happy:-8}),
-ES('tuition',3,s=>civ(s)&&ad(s),s=>`전세·중고거래 사기를 당할 뻔했다가 일부 피해를 보았다. 한동안 사람이 믿기지 않았다. (멘탈 -6, -150만원)`,{mental:-6,money:-150}),
+ES('he_balance',3,s=>civ(s)&&ad(s),s=>`전세·중고거래 사기를 당할 뻔했다가 일부 피해를 보았다. 한동안 사람이 믿기지 않았다. (멘탈 -6, -150만원)`,{mental:-6,money:-150}),
 ES('sad',2,s=>isJob(s)&&s.job&&s.job.tier!=='정치'&&ag(s)>=21,s=>`회사의 구조조정 소식이 들려왔고, 결국 계약이 종료되었다. 한동안 막막했다. (멘탈 -10, 행복 -8)`,{mental:-10,happy:-8},s=>{s.hist.push(`${s.year} 구조조정으로 직장을 잃었다`);s.job=null;s.stage='hunt';s.stageT=0}),
 ES('sad',3,s=>civ(s)&&s.social>=30,s=>`오랜 친구와 사소한 오해로 크게 틀어졌다. 연락이 끊기자 허전함이 밀려왔다. (인맥 -8, 멘탈 -5)`,{social:-8,mental:-5}),
 ES('hospital',2,s=>civ(s),s=>`갑작스러운 부상으로 병원에 며칠 입원했다. 몸도 돈도 아쉬운 시간이었다. (체력 -15, 멘탈 -3, -60만원)`,{health:-15,mental:-3,money:-60}),
-ES('hospital',2,s=>civ(s)&&ad(s),s=>`출퇴근길 가벼운 교통사고를 당했다. 크게 다치지는 않았지만 놀란 가슴이 오래갔다. (체력 -10, 멘탈 -4, -40만원)`,{health:-10,mental:-4,money:-40}),
+ES('hospital',2,s=>civ(s)&&ad(s)&&isJob(s),s=>`출퇴근길 가벼운 교통사고를 당했다. 크게 다치지는 않았지만 놀란 가슴이 오래갔다. (체력 -10, 멘탈 -4, -40만원)`,{health:-10,mental:-4,money:-40}),
 ES('exam',3,s=>sch(s)||uni(s),s=>`열심히 준비한 시험에서 기대에 못 미치는 결과가 나왔다. 괜히 모든 게 부질없게 느껴졌다. (멘탈 -6, 행복 -6)`,{mental:-6,happy:-6}),
 ES('quarrel',2,s=>mid(s)||hi(s),s=>`부모님이 크게 다투는 소리를 방 안에서 들었다. 집 안 공기가 오래 무거웠다. (멘탈 -8, 행복 -8)`,{mental:-8,happy:-8}),
-ES('sad',2,s=>civ(s)&&(mid(s)||hi(s)||uni(s)),s=>`낯선 환경에서 적응하지 못해 혼자 점심을 먹었다. 하루가 유난히 길었다. (인맥 -4, 멘탈 -4)`,{social:-4,mental:-4}),
+ES('sad',2,s=>civ(s)&&sch(s),s=>`낯선 환경에서 적응하지 못해 혼자 점심을 먹었다. 하루가 유난히 길었다. (인맥 -4, 멘탈 -4)`,{social:-4,mental:-4}),
 ES('tuition',2,s=>civ(s),s=>`지갑을 잃어버렸다. 카드 재발급과 분실 신고로 하루를 통째로 썼다. (멘탈 -2, -40만원)`,{mental:-2,money:-40}),
 ES('sad',3,s=>civ(s),s=>`이유 없이 잠이 오지 않는 날이 며칠째 이어졌다. 낮에도 멍한 기분이다. (멘탈 -5, 행복 -4, 체력 -2)`,{mental:-5,happy:-4,health:-2}),
 ES('couplefight',2,s=>s.partner&&!s.married&&civ(s),s=>`연인과의 사이에 서먹한 기운이 흘렀다. 서로 연락을 미루다 며칠이 지났다. (행복 -5, 멘탈 -3)`,{happy:-5,mental:-3}),
@@ -3100,7 +3100,7 @@ ES('parkwalk',2,s=>civ(s)&&s.mental<58,s=>`아무 생각 없이 걷다 보니 �
 ES('sunrise',2,s=>civ(s)&&ag(s)>=17&&hasT('optimistic'),s=>`새벽에 잠이 깨 일찍 일어난 김에 일출을 보러 나갔다. 오늘은 뭐든 잘될 것 같았다. (행복 +4, 멘탈 +3)`,{happy:4,mental:3}),
 ES('dorm',2,s=>civ(s)&&hasT('lazy'),s=>`쉬는 날 하루 종일 이불 속에서 뒹굴었다. 저녁이 되어서야 죄책감이 밀려왔지만 몸은 개운했다. (체력 +2, 멘탈 -1)`,{health:2,mental:-1}),
 ES('street',2,s=>civ(s)&&ag(s)>=16,s=>`골목에서 길고양이가 내 발 앞에서 한참을 비벼 댔다. 간식을 챙겨 오지 못한 게 마음에 걸렸다. (행복 +3, 멘탈 +1)`,{happy:3,mental:1}),
-ES('counseling',2,s=>civ(s)&&s.mental<40,s=>`용기를 내어 학교(회사) 상담센터 문을 두드렸다. 이야기를 하는 것만으로도 마음이 한결 풀렸다. (멘탈 +5)`,{mental:5})
+ES('counseling',2,s=>civ(s)&&s.mental<40,s=>`용기를 내어 ${sch(s)||uni(s)?'학교':isJob(s)?'회사':'동네'} 상담센터 문을 두드렸다. 이야기를 하는 것만으로도 마음이 한결 풀렸다. (멘탈 +5)`,{mental:5})
 );
 __FILEPOS=33;__FILENAME="30-dark-moments.js";
 /* ===== 장면 재생 도우미: 선택 결과에 맞는 장면을 잠깐 보여 준다 ===== */
@@ -3612,11 +3612,11 @@ EVENTS.push(
  ES('sad',2.2,s=>livingS(s)&&ag(s)>=14&&ag(s)<=22&&crash(s),s=>'식탁 위에 압류 딱지 같은 서류가 놓여 있었다. 부모님의 장사가 크게 어려워졌다는 걸 그제야 알았다. (멘탈 -6, 행복 -5, -20만원)',{mental:-6,happy:-5,money:-20},s=>{hdSet(s,'bankrupt');s.pending='hd_debt'}),
  ES('quarrel',2,s=>livingS(s)&&ag(s)>=13&&ag(s)<=21,s=>'안방에서 새어 나오는 부모님의 말다툼 소리에 이어폰을 꽂고 이불을 뒤집어썼다. 집이 이렇게 차갑게 느껴진 적은 처음이다. (멘탈 -5, 행복 -4)',{mental:-5,happy:-4}),
  ES('hospital',1.6,s=>livingS(s)&&ag(s)>=15,s=>'어머니가 쓰러져 병원에 실려 갔다. 검사를 기다리는 복도에서 시간이 멈춘 것 같았다. 다행히 큰 병은 아니었지만 병원비가 만만치 않았다. (멘탈 -6, -60만원)',{mental:-6,money:-60}),
- ES('sad',1.8,s=>livingS(s)&&ag(s)>=13&&ag(s)<=18,s=>'갑작스러운 이사로 전학을 가게 됐다. 정든 친구들과 인사도 제대로 못 했다. 새 교실이 낯설고 시끄럽다. (인맥 -12, 멘탈 -5)',{social:-12,mental:-5}),
+ ES('sad',1.8,s=>livingS(s)&&sch(s),s=>'갑작스러운 이사로 전학을 가게 됐다. 정든 친구들과 인사도 제대로 못 했다. 새 교실이 낯설고 시끄럽다. (인맥 -12, 멘탈 -5)',{social:-12,mental:-5}),
  ES('exam',2.4,s=>livingS(s)&&ag(s)>=13&&ag(s)<=19,s=>'밤새 준비한 시험이 믿을 수 없을 만큼 엉망이었다. 성적표를 받아 든 손이 떨렸다. "내가 이것밖에 안 되나" 싶었다. (학업 -6, 멘탈 -6)',{grade:-6,mental:-6}),
- ES('sad',2.2,s=>livingS(s)&&ag(s)>=13&&ag(s)<=22&&s.social>=30,s=>'가장 믿었던 친구가 내 비밀을 다른 아이들에게 말하고 다녔다. 복도를 지날 때마다 시선이 따갑다. (인맥 -10, 멘탈 -7)',{social:-10,mental:-7}),
+ ES('sad',2.2,s=>livingS(s)&&sch(s)&&s.social>=30,s=>'가장 믿었던 친구가 내 비밀을 다른 아이들에게 말하고 다녔다. 복도를 지날 때마다 시선이 따갑다. (인맥 -10, 멘탈 -7)',{social:-10,mental:-7}),
  ES('sad',1.6,s=>livingS(s)&&ag(s)>=13&&ag(s)<=20,s=>'오래 붙어 다니던 단짝 친구가 어느 날부터 말을 걸어도 대답이 짧아졌다. 이유도 모르는 채로 멀어졌다. (행복 -6, 멘탈 -3)',{happy:-6,mental:-3}),
- ES('phone',1.4,s=>livingS(s)&&ag(s)>=13&&ag(s)<=20&&s.family==='poor',s=>'수학여행 비용을 내지 못해 담임 선생님이 조용히 불렀다. 얼굴이 화끈거려 고개를 들 수 없었다. (멘탈 -6)',{mental:-6}),
+ ES('phone',1.4,s=>livingS(s)&&sch(s)&&s.family==='poor',s=>'수학여행 비용을 내지 못해 담임 선생님이 조용히 불렀다. 얼굴이 화끈거려 고개를 들 수 없었다. (멘탈 -6)',{mental:-6}),
  ES('hospital',2.2,s=>livingS(s)&&s.health<=75,s=>'독감인 줄 알았는데 폐렴으로 번져 며칠을 입원했다. 링거 줄을 따라 천장 무늬를 세는 날이 이어졌다. (체력 -12, 학업 -3, -40만원)',{health:-12,grade:-3,money:-40}),
  ES('hospital',1.8,s=>livingS(s)&&s.stage!=='army',s=>'계단에서 발을 헛디뎌 발목이 부러졌다. 목발을 짚고 다니는 한 달이 이렇게 불편할 줄 몰랐다. (체력 -10, -30만원)',{health:-10,money:-30},s=>{s.hurtT=Math.max(s.hurtT||0,1)}),
  /* ---- 멀쩡하다가 갑자기 걸리는 병 ---- */
@@ -3627,7 +3627,7 @@ EVENTS.push(
  ES('ill_allergy',1.2,s=>livingS(s)&&s.stage!=='army',s=>'땅콩이 들어간 음식을 먹자 입술이 붓고 숨이 가빠졌다. 구급차가 오기까지의 몇 분이 몇 시간처럼 길었다. 알레르기 반응이었다. (체력 -10, 멘탈 -5, -30만원)',{health:-10,mental:-5,money:-30}),
  ES('ill_faint',1.4,s=>livingS(s)&&ag(s)>=15,s=>'갑자기 눈앞이 핑 돌며 쓰러졌다. 눈을 뜨니 병원 천장이었다. 과로와 빈혈이 겹쳤다며 의사가 쉬라고 했다. (체력 -8, 멘탈 -3, -20만원)',{health:-8,mental:-3,money:-20}),
  ES('ill_ear',1.3,s=>livingS(s)&&s.stage!=='army',s=>'한쪽 귀가 먹먹하고 어지럼증이 며칠째 이어졌다. 이석증이라는 진단과 함께 머리를 이리저리 돌리는 치료를 받았다. (체력 -5, 학업 -2, -10만원)',{health:-5,grade:-2,money:-10}),
- ES('ill_chest',1.2,s=>livingS(s)&&ag(s)>=18&&!['middle','high'].includes(s.stage),s=>'야근하던 밤 가슴이 조여 오고 왼팔이 저렸다. 검사 결과 심장이 아니라 극심한 스트레스성 증상이었다. 그래도 한동안 심장에 손을 얹고 잠들었다. (체력 -6, 멘탈 -6, -25만원)',{health:-6,mental:-6,money:-25}),
+ ES('ill_chest',1.2,s=>livingS(s)&&isJob(s),s=>'야근하던 밤 가슴이 조여 오고 왼팔이 저렸다. 검사 결과 심장이 아니라 극심한 스트레스성 증상이었다. 그래도 한동안 심장에 손을 얹고 잠들었다. (체력 -6, 멘탈 -6, -25만원)',{health:-6,mental:-6,money:-25}),
  ES('ill_dental',1.3,s=>livingS(s)&&s.stage!=='army'&&s.stage!=='prison',s=>'어금니가 욱신거려 밤새 잠을 못 자고 치과를 찾았다. 사랑니가 염증을 일으켜 발치하고 뺨이 퉁퉁 부은 채 죽만 먹었다. (체력 -4, 행복 -3, -20만원)',{health:-4,happy:-3,money:-20}),
  ES('ill_eye',1.1,s=>livingS(s)&&ag(s)>=14,s=>'아침에 일어나니 오른쪽 눈이 빨갛게 부어올라 떠지지 않았다. 안과에서 결막염이라며 안약을 처방받았다. 학교와 직장에서는 한동안 눈을 피하는 사람이 늘었다. (인맥 -2, 체력 -3, -5만원)',{social:-2,health:-3,money:-5}),
  ES('ill_checkup',1.0,s=>livingS(s)&&ag(s)>=22&&s.health<=70,s=>'건강검진에서 "재검사가 필요합니다"라는 연락이 왔다. 며칠을 불안 속에 보내다 결과가 양성 종양이라는 말에 겨우 숨을 돌렸다. 앞으로는 정기 검진을 받아야 한다. (멘탈 -6, 체력 -4, -40만원)',{mental:-6,health:-4,money:-40}),
@@ -3646,7 +3646,7 @@ EVENTS.push(
  ES('phone',1.6,s=>livingS(s)&&ag(s)>=17&&s.money>=100,s=>'휴대폰 메신저로 낯선 사람이 급하게 돈을 부탁했다. 지인인 줄 알고 송금하고 나서야 사칭이라는 걸 알았다. (-100만원, 멘탈 -8)',{money:-100,mental:-8}),
  ES('sad',1.2,s=>livingS(s)&&ag(s)>=14&&hd(s,'funeralRegret'),s=>'그날 장례식장에서 도망쳤던 기억이 불쑥 떠올랐다. 조금만 더 곁에 있었더라면. (멘탈 -6)',{mental:-6}),
  ES('familytalk',1.6,s=>livingS(s)&&ag(s)>=18&&s.family!=='rich',s=>'아버지의 어깨가 눈에 띄게 줄어 있었다. 집안 형편이 나아지지 않아 모두가 말을 아낀다. (멘탈 -4, 행복 -3)',{mental:-4,happy:-3}),
- ES('sad',1.4,s=>livingS(s)&&ag(s)>=13&&s.social<=35,s=>'점심시간에 같이 앉을 사람이 없어 화장실에서 도시락을 먹었다. 이런 날이 또 올까 두려웠다. (멘탈 -7, 인맥 -2)',{mental:-7,social:-2})
+ ES('sad',1.4,s=>livingS(s)&&sch(s)&&s.social<=35,s=>'점심시간에 같이 앉을 사람이 없어 화장실에서 도시락을 먹었다. 이런 날이 또 올까 두려웠다. (멘탈 -7, 인맥 -2)',{mental:-7,social:-2})
 );
 CH.hd_debt={title:'💸 집안 사정',text:s=>'부모님의 사업이 어려워졌다. 말하지 않아도 집안이 무겁다. 어떻게 할까?',opts:[
  {id:'help',label:'💼 알바로 생활비를 보탠다',desc:'+60만원 · 학업 ↓ · 가족과 가까워져요'},
@@ -3686,7 +3686,7 @@ EVENTS.push(
  ES('babyroom',2,s=>livingS(s)&&s.grief>0&&(s.kidsList||[]).length,s=>'아이가 말없이 품에 안겨 왔다. 작은 손이 등을 토닥토닥 두드려 주었다. (멘탈 +6, 행복 +4)',{mental:6,happy:4},s=>{s.grief=Math.max(0,s.grief-1)}),
  ES('petplay',2,s=>livingS(s)&&s.grief>0&&s.pet,s=>'반려동물이 곁에 와서 조용히 몸을 기댔다. 쓰다듬는 손에 눈물이 떨어졌다. (멘탈 +5)',{mental:5},s=>{s.grief=Math.max(0,s.grief-1)}),
  ES('church',1.4,s=>livingS(s)&&s.grief>0&&s.faith,s=>'예배당 맨 뒷자리에 앉아 눈을 감았다. 말없이 흐르는 기도 속에서 마음이 조금 가라앉았다. (멘탈 +4)',{mental:4},s=>{s.grief=Math.max(0,s.grief-1)}),
- ES('counseling',1.8,s=>livingS(s)&&s.mental<=40,s=>'학교(회사)의 상담실을 용기 내어 찾았다. 이야기를 들어 주는 사람이 있다는 것만으로도 숨이 트였다. (멘탈 +7)',{mental:7}),
+ ES('counseling',1.8,s=>livingS(s)&&s.mental<=40,s=>`${sch(s)||uni(s)?'학교':isJob(s)?'회사':'동네'} 상담실을 용기 내어 찾았다. 이야기를 들어 주는 사람이 있다는 것만으로도 숨이 트였다. (멘탈 +7)`,{mental:7}),
  ES('hangang',1.8,s=>livingS(s)&&s.mental<=45,s=>'친구가 갑자기 "한강 가자"며 불러냈다. 바람을 맞으며 별것 아닌 이야기를 했다. 오랜만에 웃었다. (멘탈 +5, 인맥 +2)',{mental:5,social:2})
 );
 __FILEPOS=41;__FILENAME="37-look.js";
@@ -7099,6 +7099,7 @@ function world3dTargetRaw(sc){
     if(scene==='office'&&S.stage!=='job')scene='home',pose=pose==='game'?'study':'idle';
   }
   if(S.crisis>0||S.dep>0){if(scene==='home'||scene==='school'||scene==='barracks'){scene=army?'barracks':'home';pose='sad'}}
+  if(!army&&S.stage==='univ'&&scene==='school')scene='lecture';   // 대학생의 교실 사건은 고등학교 교실이 아니라 강의실에서
   if(scene==='church'&&pose==='sit'&&clergy&&!cult)pose='preach';
   if(scene==='cult'&&cult)pose='preach';
   if(['school_cafeteria','rooftop','teacher_office','science_lab','school_exam'].includes(scene)&&!(sch(S)||uni(S)||['dropM','dropH'].includes(S.stage))){scene=pose==='study'?'home':'village';if(scene==='village')pose='walk'}
@@ -24477,7 +24478,7 @@ HE('he_book',{light:NIGHT,cam:[1.4,3.0,2.2],side:-1,panel:hSheet('이번 달 가
 </script>
 <script type="text/plain" id="__w3d:176">
 (function(){
-HE('he_fade',{light:SUNSET,cam:[3.2,2.7,2.7],side:-1,panel:hPhone('고등학교 단톡방 (5)',['다음에 꼭 보자!','>좋아 언제?','— 3주 전 —','>다들 잘 지내?']),
+HE('he_fade',{light:SUNSET,cam:[3.2,2.7,2.7],side:-1,panel:hPhone('친구들 단톡방 (5)',['다음에 꼭 보자!','>좋아 언제?','— 3주 전 —','>다들 잘 지내?']),
   make:g=>drift(g,30,leafP(g,[0xe8702a,0xd84a2a,0xf0b02a],.16,.11),.14,-1,.45)});
 
 })()
