@@ -37,7 +37,7 @@ E(2,s=>s.mental<=55,s=>`면접·시험·발표 앞에서 심장이 쿵쾅거리�
 E(2,s=>civ(s),s=>`집안 분위기가 무거운 날들이 이어졌다. (멘탈 -4, 행복 -2)`,{mental:-4,happy:-2}),
 E(2,s=>civ(s),s=>`가까웠던 친구가 갑자기 연락을 끊었다. (인맥 -6, 멘탈 -4)`,{social:-6,mental:-4}),
 E(3,s=>s.spec<=15&&s.grade<=45&&ag(s)>=17,s=>`자존감이 바닥을 쳤다. 나만 뒤처진 것 같다. (멘탈 -5, 행복 -3)`,{mental:-5,happy:-3}),
-E(4,s=>s.money<=0,s=>`통장이 텅 비었다. 월세와 공과금 독촉 문자가 쌓였다. (멘탈 -5)`,{mental:-5}),
+E(4,s=>s.money<=0&&ag(s)>=20,s=>`통장이 텅 비었다. 월세와 공과금 독촉 문자가 쌓였다. (멘탈 -5)`,{mental:-5}),
 E(4,s=>s.mental<=40&&s.money>=20,s=>`${ga(s.name)} 용기를 내 상담센터를 찾았다. 털어놓으니 한결 가벼워졌다. (멘탈 +10, -20만원)`,{mental:10,money:-20}),
 /* --- 성장/일상 --- */
 E(3,s=>true,s=>`누군가에게 칭찬을 받았다. 괜히 하루종일 기분이 좋다. (행복 +4, 멘탈 +3)`,{happy:4,mental:3}),
@@ -125,7 +125,7 @@ E(3,s=>s.family==='poor',s=>`장마철에 낡은 집 천장에서 물이 샜다.
 E(3,s=>s.family==='poor'&&(uni(s)||hi(s)),s=>`학비를 벌려고 알바를 늘렸다. (+60만원, 체력 -3, 학업 -2)`,{money:60,health:-3,grade:-2}),
 E(2,s=>s.family==='poor',s=>`복지 지원 대상에 선정돼 도움을 받았다. (+50만원, 행복 +3)`,{money:50,happy:3}),
 E(2,s=>s.family==='poor',s=>`옆집 이웃이 반찬을 나눠주었다. 작은 정이 큰 힘이 된다. (행복 +3, 인맥 +2)`,{happy:3,social:2}),
-E(2,s=>s.family==='poor',s=>`밀린 공과금과 대출 이자가 부담이다. (-30만원, 멘탈 -2)`,{money:-30,mental:-2})
+E(2,s=>s.family==='poor'&&ag(s)>=20,s=>`밀린 공과금과 대출 이자가 부담이다. (-30만원, 멘탈 -2)`,{money:-30,mental:-2})
 );
 const ES=(sc,...a)=>Object.assign(E(...a),{sc});
 const boyS=s=>s.male&&sch(s)&&!s.delinqRoute, girlS=s=>!s.male&&ag(s)>=13&&civ(s), rt=s=>s.delinqRoute&&sch(s);

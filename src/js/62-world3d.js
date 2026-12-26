@@ -213,6 +213,7 @@ function world3dTargetRaw(sc){
     if(scene==='office'&&S.stage!=='job')scene='home',pose=pose==='game'?'study':'idle';
   }
   if(S.crisis>0||S.dep>0){if(scene==='home'||scene==='school'||scene==='barracks'){scene=army?'barracks':'home';pose='sad'}}
+  if(!army&&S.stage==='univ'&&scene==='school')scene='lecture';   // 대학생의 교실 사건은 고등학교 교실이 아니라 강의실에서
   if(scene==='church'&&pose==='sit'&&clergy&&!cult)pose='preach';
   if(scene==='cult'&&cult)pose='preach';
   if(['school_cafeteria','rooftop','teacher_office','science_lab','school_exam'].includes(scene)&&!(sch(S)||uni(S)||['dropM','dropH'].includes(S.stage))){scene=pose==='study'?'home':'village';if(scene==='village')pose='walk'}
