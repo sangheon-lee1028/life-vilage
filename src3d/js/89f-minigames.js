@@ -5,12 +5,13 @@
  * 등급(S/A/B/C)은 그 슬롯의 성취율이 되어 다음 단계에서 쭉쭉 올라가게 한다(S.mgBoost). */
 window.MINIGAMES=window.MINIGAMES||{};
 (function(){
-  const MG_VER='113';   // 미니게임 파일을 고치면 올린다(브라우저가 옛 파일을 쓰지 않게)
+  const MG_VER='114';   // 미니게임 파일을 고치면 올린다(브라우저가 옛 파일을 쓰지 않게)
   /* 슬롯마다 고를 수 있는 게임(만들어진 것만). 공통은 무작위 하나, 재능별은 그 재능 것 */
-  const MG_LIST={c1:['c1_paper','c1_lab','c1_library','c1_museum','c1_proverb'],c2:['c2_dress','c2_late','c2_coffee','c2_copier','c2_dinner'],t1:{},t2:{'고고학자':['t2_arch'],'지역의 왕':['t2_king'],'교주':['t2_cult'],'소믈리에':['t2_wine'],'요리':['t2_cook'],'요리사':['t2_cook'],'바리스타':['t2_barista'],'마술사':['t2_magic'],'곡예사':['t2_acrobat'],'래퍼':['t2_rapper'],'가수':['t2_singer'],'목사':['t2_pastor'],'스님':['t2_monk'],'특수부대':['t2_sf'],'전투기 조종사':['t2_pilot'],'장교':['t2_officer'],'부사관':['t2_nco'],'소방관':['t2_fire'],'경찰관':['t2_police'],'피아니스트':['t2_piano'],'축구선수':['t2_soccer'],'농구선수':['t2_basketball'],'수영선수':['t2_swim'],'미스코리아':['t2_missk'],'프로게이머':['t2_progamer'],'기자':['t2_reporter'],'크리에이터':['t2_creator'],'화가·사진작가':['t2_painter'],'디자이너':['t2_designer'],'극지 연구원':['t2_polar'],'NASA 연구원':['t2_nasa'],'해양 탐사원':['t2_ocean'],'교사':['t2_teacher'],'미용사':['t2_hair'],'승무원':['t2_cabin'],'영화감독':['t2_film'],'배우':['t2_actor'],'농부':['t2_farm'],'상담원':['t2_agent'],'어린이집 교사':['t2_daycare'],'아이돌':['t2_idol'],'법조인 (변호사부터)':['t2_lawyer'],'법조인':['t2_lawyer'],'외교관':['t2_diplomat'],'정보요원':['t2_spy'],'정치인':['t2_politician'],'회계·세무사':['t2_tax'],'회계사':['t2_tax'],'금융인':['t2_fin'],'건축·정비':['t2_heavy'],'개발자':['t2_dev'],'엔지니어':['t2_eng'],'정신과 의사':['t2_psy'],'치과의사':['t2_dent'],'한의사':['t2_hanmed'],'수의사':['t2_vet'],'약사':['t2_pharm'],'여행 가이드':['t2_guide'],'야구선수':['t2_baseball'],'장기매매 브로커':['t2_organ'],'로맨스 스캠 사기꾼':['t2_scam'],'승부조작 브로커':['t2_odds'],'불법 용병':['t2_merc'],'보이스피싱 총책':['t2_voice'],'사이버 렉카':['t2_wreck'],'도굴·밀렵꾼':['t2_tomb'],'가짜 식품업자':['t2_blend']}};   // t2 = 직업 3→4단계(직업 이름으로 고른다)
+  const MG_LIST={c1:['c1_paper','c1_lab','c1_library','c1_museum','c1_proverb'],c2:['c2_dress','c2_late','c2_coffee','c2_copier','c2_dinner'],c3:['c3_drive'],t1:{},t2:{'고고학자':['t2_arch'],'지역의 왕':['t2_king'],'교주':['t2_cult'],'소믈리에':['t2_wine'],'요리':['t2_cook'],'요리사':['t2_cook'],'바리스타':['t2_barista'],'마술사':['t2_magic'],'곡예사':['t2_acrobat'],'래퍼':['t2_rapper'],'가수':['t2_singer'],'목사':['t2_pastor'],'스님':['t2_monk'],'특수부대':['t2_sf'],'전투기 조종사':['t2_pilot'],'장교':['t2_officer'],'부사관':['t2_nco'],'소방관':['t2_fire'],'경찰관':['t2_police'],'피아니스트':['t2_piano'],'축구선수':['t2_soccer'],'농구선수':['t2_basketball'],'수영선수':['t2_swim'],'미스코리아':['t2_missk'],'프로게이머':['t2_progamer'],'기자':['t2_reporter'],'크리에이터':['t2_creator'],'화가·사진작가':['t2_painter'],'디자이너':['t2_designer'],'극지 연구원':['t2_polar'],'NASA 연구원':['t2_nasa'],'해양 탐사원':['t2_ocean'],'교사':['t2_teacher'],'미용사':['t2_hair'],'승무원':['t2_cabin'],'영화감독':['t2_film'],'배우':['t2_actor'],'농부':['t2_farm'],'상담원':['t2_agent'],'어린이집 교사':['t2_daycare'],'아이돌':['t2_idol'],'법조인 (변호사부터)':['t2_lawyer'],'법조인':['t2_lawyer'],'외교관':['t2_diplomat'],'정보요원':['t2_spy'],'정치인':['t2_politician'],'회계·세무사':['t2_tax'],'회계사':['t2_tax'],'금융인':['t2_fin'],'건축·정비':['t2_heavy'],'개발자':['t2_dev'],'엔지니어':['t2_eng'],'정신과 의사':['t2_psy'],'치과의사':['t2_dent'],'한의사':['t2_hanmed'],'수의사':['t2_vet'],'약사':['t2_pharm'],'여행 가이드':['t2_guide'],'야구선수':['t2_baseball'],'장기매매 브로커':['t2_organ'],'로맨스 스캠 사기꾼':['t2_scam'],'승부조작 브로커':['t2_odds'],'불법 용병':['t2_merc'],'보이스피싱 총책':['t2_voice'],'사이버 렉카':['t2_wreck'],'도굴·밀렵꾼':['t2_tomb'],'가짜 식품업자':['t2_blend']}};   // t2 = 직업 3→4단계(직업 이름으로 고른다)
   const GRADE_FX={   // 슬롯별 등급 보상 (성취율 = 다음 단계에서 쓰는 배율)
     c1:{S:{fx:{grade:12,spec:4,mental:3},boost:1.5,t:'고등학교 출발이 아주 좋다'},A:{fx:{grade:8,spec:2},boost:1.3,t:'고등학교 출발이 좋다'},B:{fx:{grade:4},boost:1.15,t:'무난하게 고등학생이 됐다'},C:{fx:{grade:1},boost:1,t:'조금 아쉬운 출발이다'}},
     c2:{S:{fx:{spec:10,mental:3,happy:4},boost:1.5,t:'서류부터 눈에 띄어 최고의 출발을 했다'},A:{fx:{spec:6,happy:2},boost:1.3,t:'든든하게 첫 출근을 했다'},B:{fx:{spec:3},boost:1.15,t:'무난하게 사회생활을 시작했다'},C:{fx:{spec:1},boost:1,t:'정신없는 첫 출근이었다'}},
+    c3:{S:{fx:{spec:6,happy:6,mental:3},boost:1.5,t:'스무 살을 멋지게 시작했다'},A:{fx:{spec:4,happy:4},boost:1.3,t:'기분 좋은 스무 살의 시작'},B:{fx:{happy:2},boost:1.15,t:'무난하게 면허를 땄다'},C:{fx:{happy:1},boost:1,t:'아슬아슬하게 면허를 땄다'}},
     t2:{S:{fx:{spec:10,mental:3,happy:4},boost:1.5,t:'현장에서 이름을 날렸다'},A:{fx:{spec:6,happy:2},boost:1.3,t:'든든한 실력을 인정받았다'},B:{fx:{spec:3},boost:1.15,t:'무난하게 한 단계 올랐다'},C:{fx:{spec:1},boost:1,t:'아슬아슬한 현장이었다'}}};
   const pick=a=>a[Math.floor(Math.random()*a.length)];
   /* 이 판에서 쓸 게임을 정한다(이어하기를 해도 같은 게임) */
@@ -61,7 +62,10 @@ window.MINIGAMES=window.MINIGAMES||{};
     try{if(S&&!S.over&&st0==='middle'&&S.stage==='high'&&!(S.mgDone&&S.mgDone.c1)&&choose('c1'))S.mgDue='c1'}catch(e){}
     /* 처음 직장인이 되는 순간(대학·취업 준비·시험 준비 등 어디서 왔든) = 공통2 */
     try{if(S&&!S.over&&st0!=='job'&&S.stage==='job'&&!(S.mgDone&&S.mgDone.c2)&&choose('c2'))S.mgDue='c2'}catch(e){}
+    /* 고등학교를 벗어나는 순간(대학·재수·취업·입대) = 스무 살 공통3 */
+    try{if(S&&st0==='high'){S.mgHigh=1}if(S)leftHigh()}catch(e){}
     return r});
+  function leftHigh(){const d=S.mgDone||{};if(S.over||d.c3||!S.mgHigh||S.stage==='high'||S.stage==='middle'||S.stage==='prison'||!choose('c3'))return false;S.mgDue='c3';return true}
   /* 자동 진행이 부른다: 지금 해야 할 미니게임이 있으면 한다 */
   /* 직업 3→4단계(루트 lv 2→3)가 되는 순간 = 직업별 게임(t2) */
   /* 직업 이름표와 지금 단계(0부터): 지역의 왕은 조직 서열(tier 2~6 = 1~5단계), 나머지는 직업 루트 */
@@ -72,7 +76,8 @@ window.MINIGAMES=window.MINIGAMES||{};
   function t2Watch(){try{const i=t2Info();if(!i||S.over||(S.mgDone&&S.mgDone.t2)||!MG_LIST.t2[i.key])return;
     S.mgLv=S.mgLv||{};const p=S.mgLv[i.key];if(p!=null&&p<3&&i.lv>=3&&!S.mgDue&&choose('t2'))S.mgDue='t2';S.mgLv[i.key]=i.lv}catch(e){}}
   /* 단계는 tick 말고 선택창에서도 바뀐다(조직 가입·취업 선택 등): 아직 안 한 공통 게임이 있으면 지금 단계를 보고 띄운다 */
-  function stageWatch(){try{if(!S||S.over||S.mgDue)return;const d=S.mgDone||{};
+  function stageWatch(){try{if(S&&S.stage==='high')S.mgHigh=1;if(!S||S.over||S.mgDue)return;const d=S.mgDone||{};
+    if(leftHigh())return;
     if(S.stage==='high'&&!d.c1&&choose('c1'))S.mgDue='c1';
     else if((S.stage==='job'||S.stage==='biz')&&!d.c2&&choose('c2'))S.mgDue='c2'}catch(e){}}
   window.__mgDue=()=>{stageWatch();t2Watch();return !!(S&&!S.over&&S.mgDue&&!S.pending)};
