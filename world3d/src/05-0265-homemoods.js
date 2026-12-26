@@ -131,6 +131,65 @@ HE('he_junior',{light:MORNING,cam:[-2.8,2.2,3.0],side:-1,panel:hBig('#2a6ac8','�
 HE('he_officer',{light:GREY,cam:[2.0,2.8,3.4],side:1,panel:hSheet('간부 교육 1주차',[['지휘 통솔','필수'],['안전 관리','필수'],['부하 면담','필수'],['책임','무거움','#d82a2a']]),
   make:g=>{paperPile(g,-1.1,.3,14);hb(g,.36,.9,.28,0x3a4628,1.3,.45,.3);for(let i=0;i<3;i++){const r=hb(g,.34,.07,.06,0xffd23f,1.3,1.3+i*.13,.3);}}});
 
+/* ---- '슬픔·전화' 화면을 같이 쓰던 사건들을 나눈 연출 ---- */
+const hFrame=(g,x,y,z)=>{hb(g,.6,.72,.08,0x8a6a44,x,y,z);hb(g,.46,.58,.02,0xf4ecd8,x,y,z+.05);hs(g,.11,0x8a8a92,x,y+.1,z+.06);hb(g,.28,.2,.03,0x6a6a72,x,y-.12,z+.06)};
+const hCandle=(g,x,z)=>{meshIn(g,cylOf(.07,.07,.3,10),0xf6f0e0,x,.56,z,false);return glow(.07,.13,.07,0xffc040,x,.79,z,g)};
+const hPhoneProp=(g,x,y,z,col)=>{const a=new THREE.Group();g.add(a);a.position.set(x,y,z);hb(a,.5,.9,.07,0x15151c,0,0,0);glow(.42,.76,.01,col||0x8fd3ff,0,0,.045,a);return a};
+const hNote=(g)=>i=>{const a=new THREE.Group();g.add(a);const c=[0xffd23f,0xff8fb8,0x8fd3ff][i%3];hs(a,.08,c,0,0,0);hb(a,.025,.3,.025,c,.065,.14,0);hb(a,.14,.05,.025,c,.13,.28,0);return a};
+const hHeart=(g,c)=>i=>{const a=new THREE.Group();g.add(a);hb(a,.1,.1,.03,c,-.045,0,0);hb(a,.1,.1,.03,c,.045,0,0);hb(a,.1,.1,.03,c,0,-.055,0).rotation.z=.785;return a};
+HE('he_news',{light:SUNSET,cam:[1.8,1.6,3.8],side:-1,panel:hBig('#4a3a2a','…들었어?','할머니·할아버지의 소식','#f0e0c0'),
+  make:g=>{hb(g,.9,.4,.4,0x6a4a2a,1.25,.2,.3);hFrame(g,1.15,.78,.25);const f=hCandle(g,1.55,.35);return T=>f.scale.set(1,1+Math.sin(T*9)*.18,1)}});
+HE('he_fired',{light:GREY,cam:[3.2,2.0,3.0],side:1,panel:hSheet('계약 종료 통보',[['사유','구조조정','#d82a2a'],['근무 종료','이번 달 말'],['다음 일','미정','#d82a2a']],'종료'),
+  make:g=>{hb(g,.8,.5,.56,0xc89a62,.95,.25,.4,.2);hb(g,.24,.34,.05,0x8ac0e8,.8,.66,.4,.2);meshIn(g,cylOf(.1,.07,.2,10),0xc8703a,1.1,.6,.45,false);hs(g,.14,0x3f8a3a,1.1,.8,.45);hb(g,.34,.012,.22,0xffffff,-.9,.02,.8,.6);hb(g,.06,.014,.5,0x2a6ac8,-.9,.02,.45,.6);return drift(g,20,leafP(g,[0xfafaf4,0xe4e8f0],.24,.3),.13,-1,.3)}});
+HE('he_sleepless',{light:DEEP,cam:[2.2,3.6,2.6],side:-1,panel:hBig('#0a0a24','03:47','눈을 감아도 머릿속이 시끄럽다','#b8b0ff'),
+  make:g=>{const q=[];for(let i=0;i<7;i++){const a=new THREE.Group();g.add(a);canvasPlane(.3,.36,100,120,(c,w,h)=>{c.clearRect(0,0,w,h);hT(c,['?','…','!'][i%3],w/2,h/2,100,'#c8b8ff')},a,0,0,0).material.transparent=true;q.push(a)}
+    return T=>q.forEach((a,i)=>{const t=T*.5+i*.9;a.position.set(Math.cos(t)*1.1,1.5+(i%3)*.35+Math.sin(T*2+i)*.1,Math.sin(t)*.6-.4)})}});
+HE('he_balance',{light:NIGHT,cam:[1.3,1.5,2.9],side:1,panel:hSheet('입출금 통장',[['월세 이체','-550,000','#d82a2a'],['카드값','-812,300','#d82a2a'],['잔액','1,240원','#d82a2a']]),
+  make:g=>{for(let i=0;i<5;i++)meshIn(g,cylOf(.09,.09,.02,12),0xb8884a,-.7+rnd(i,1)*.5,.02,.6+rnd(i,2)*.4,false);hb(g,.5,.06,.34,0x4a2a1a,.8,.04,.7,-.4);hb(g,.5,.02,.3,0x6a4a2a,.86,.1,.55,-.4);return drift(g,10,leafP(g,[0xe8e8f0],.1,.06),.1,1,.3)}});
+HE('he_wet',{light:RAIN,cam:[1.2,1.3,3.4],side:-1,panel:hBig('#2a4a6a','쫄딱…','우산 없이 나온 날의 폭우','#cfe8ff'),
+  make:g=>{const p=meshIn(g,cylOf(1.0,1.0,.02,20),0x6a9ac8,0,.02,.1,false);const u=meshIn(g,cylOf(.02,.5,.3,8),0x2a2a32,1.3,.3,.4,false);u.rotation.z=1.2;const d=drift(g,34,i=>glow(.03,.11,.03,0x9ac8ff,0,0,0,g),1.2,-1,0);return T=>{d(T);p.scale.setScalar(1+Math.sin(T*3)*.03)}}});
+HE('he_typhoon',{light:HL(0x1a2a34,.36,0x8ab8c0,.14,0x9ac0d0,1.0,0x9ae0ff),cam:[2.4,1.4,3.4],side:1,panel:(c,w,h)=>{hBg(c,w,h,'#2a4a5a','#e8e0c8');c.strokeStyle='#f0e0a0';c.lineWidth=26;c.beginPath();c.moveTo(34,34);c.lineTo(w-34,h-90);c.moveTo(w-34,34);c.lineTo(34,h-90);c.stroke();hBox(c,20,h-86,w-40,66,'#14343a',14);hT(c,'태풍 북상 중 · 창문에 X자 테이프',w/2,h-52,26,'#aef0ff')},
+  make:g=>{meshIn(g,cylOf(.16,.16,.1,16),0xf0e0a0,1.1,.06,.6,false);meshIn(g,cylOf(.07,.07,.11,12),0x8a6a44,1.1,.07,.6,false);return drift(g,26,leafP(g,[0x6a9a3a,0x8a7a3a,0xfafaf4],.14,.1),.6,-1,1.1)}});
+HE('he_crack',{light:COLD,cam:[1.7,2.6,2.4],side:-1,panel:hBig('#3a3a44','-150,000원','액정 수리비 견적'),
+  make:g=>{const a=new THREE.Group();g.add(a);a.position.set(.85,.06,.7);a.rotation.y=.4;hb(a,.66,.06,1.1,0x15151c,0,0,0);hb(a,.56,.02,.98,0x6a8aa8,0,.04,0);for(let i=0;i<7;i++){const l=hb(a,.02,.01,.5,0xffffff,Math.cos(i*.9)*.14,.06,Math.sin(i*.9)*.14);l.rotation.y=1.57-i*.9}
+    scatter(g,12,(i,x,z,ry)=>hb(g,.07,.012,.04,0xcfe8ff,x*.7,.02,z*.7,ry))}});
+HE('he_rainwin',{light:HL(0x2c3a58,.4,0x90a8e0,.18,0xa0b8e0,1.0,0xffd0a0),cam:[3.6,2.2,2.0],side:-1,panel:(c,w,h)=>{hBg(c,w,h,'#2a3a5a','#f0ead8');c.fillStyle='#f0ead8';c.fillRect(w/2-6,10,12,h-20);c.fillRect(10,h/2-6,w-20,12);c.strokeStyle='#aad0ff';c.lineWidth=4;for(let i=0;i<60;i++){const x=24+rnd(i,1)*(w-48),y=24+rnd(i,2)*(h-80);c.beginPath();c.moveTo(x,y);c.lineTo(x-5,y+28);c.stroke()}hBox(c,60,h-76,w-120,54,'#dce6f4',14);hT(c,'비가 그치면 괜찮아지겠지',w/2,h-49,26,'#2a3a6a')},
+  make:g=>{meshIn(g,cylOf(.11,.09,.2,10),0xf6f6f0,-.9,.1,.6,false);return drift(g,24,i=>glow(.012,.16,.012,0xaad0ff,0,0,0,g),.5,-1,0)}});
+HE('he_seize',{light:RED,cam:[2.8,2.4,3.4],side:1,panel:hSheet('압류 집행 안내',[['대상','가구·가전','#d82a2a'],['사유','대금 연체'],['기한','7일','#d82a2a']],'압 류'),
+  make:g=>{const tag=(x,y,z,r)=>{const p=canvasPlane(.42,.3,140,100,(c,w,h)=>{c.fillStyle='#d8202a';c.fillRect(0,0,w,h);hT(c,'압류',w/2,h/2,50,'#fff')},g,x,y,z);p.rotation.z=r;return p};
+    hb(g,.7,1.3,.5,0x8a6a44,-1.35,.65,-.1);tag(-1.35,.9,.17,.2);hb(g,.9,.55,.6,0x4a5a7a,1.35,.28,.1);tag(1.35,.34,.42,-.18);tag(1.25,.75,.2,.1);scatter(g,8,(i,x,z,ry)=>hb(g,.34,.012,.24,0xfafaf4,x,.02,z,ry))}});
+HE('he_reject',{light:HL(0x241a2e,.3,0x9a80b0,.12,0x8a70a0,1.3,0xffe0a0),cam:[1.2,2.6,2.4],side:1,panel:hPhone('받은 메일함',['서류 결과 안내','아쉽게도 이번에는…','열 번째 불합격','>…'])
+  ,make:g=>{for(let i=0;i<10;i++){const x=(i%5-2)*.42,z=.75+Math.floor(i/5)*.34;envelope(g,x,z,(rnd(i,1)-.5)*.6)}paperPile(g,-1.15,0,8)}});
+HE('he_petbye',{light:HL(0xf0b890,.55,0xffe0d0,.45,0xffb080,.8,0xffc0a0),cam:[2.0,2.2,2.8],side:-1,panel:hBig('#fff2e4','🐾 안녕','빈 밥그릇이 그대로였다','#8a5a3a'),
+  make:g=>{meshIn(g,cylOf(.28,.2,.14,16),0x5a8ac8,.8,.08,.7,false);meshIn(g,cylOf(.21,.21,.02,16),0x3a5a8a,.8,.16,.7,false);const r=meshIn(g,cylOf(.22,.22,.05,18),0xd84a4a,.2,.04,1.05,false);meshIn(g,cylOf(.16,.16,.06,18),0xb89a68,.2,.04,1.05,false);
+    meshIn(g,cylOf(.6,.66,.14,20),0xc89ab0,-1.15,.08,.3,false);meshIn(g,cylOf(.42,.42,.04,20),0xf0e0e8,-1.15,.17,.3,false);hs(g,.11,0xf0c02a,-1.05,.3,.35);return drift(g,12,i=>glow(.04,.04,.04,0xfff2c0,0,0,0,g),.07,1,.4)}});
+HE('he_newphone',{light:HL(0xaef0e0,.8,0xf0fff8,.8,0xe0fff0,.7,0x8affe0),cam:[-1.6,1.7,3.4],side:1,panel:hBig('#14a08a','첫 스마트폰!','손에서 놓을 수가 없어'),
+  make:g=>{const p=hPhoneProp(g,-1.1,1.4,.2,0x8affd0);hb(g,.6,.24,.95,0xf6f6fa,1.1,.13,.5,.3);hb(g,.5,.05,.85,0x14a08a,1.1,.28,.5,.3);const d=drift(g,30,leafP(g,[0xff4a6a,0xffd23f,0x4ad8ff,0x6ae07a],.08,.12),.22,-1,.15);return T=>{d(T);p.rotation.y=Math.sin(T*1.5)*.5}}});
+HE('he_group',{light:HL(0x243044,.36,0x90a0d0,.14,0x90a0d0,1.2,0xffe14a),cam:[3.0,2.0,2.2],side:-1,panel:hPhone('단톡방 (12)',['너 그렇게 말했어?','>그런 뜻 아니었어','…읽음 11','>얘들아?']),
+  make:g=>{const L=[];for(let i=0;i<9;i++){const a=new THREE.Group();g.add(a);hb(a,.42,.24,.05,i%3?0xffffff:0xffe14a,0,0,0);hb(a,.1,.1,.04,i%3?0xffffff:0xffe14a,-.14,-.13,0).rotation.z=.785;for(const x of[-.1,0,.1])hb(a,.05,.05,.02,0x555566,x,0,.035);L.push(a)}
+    return T=>L.forEach((a,i)=>{const t=i*.7+T*.25;a.position.set(Math.cos(t)*1.4,1.1+(i%4)*.45+Math.sin(T*2+i)*.06,Math.sin(t)*.7-.2)})}});
+HE('he_latevideo',{light:HL(0x050510,.18,0x4050a0,.05,0x4050a0,2.0,0x60c0ff),cam:[1.4,3.4,2.0],side:1,panel:hBig('#101018','▶ 04:12','딱 하나만 더 보고…','#ff6a6a'),
+  make:g=>{const p=hPhoneProp(g,.9,1.3,.1,0x60c0ff);for(let i=0;i<3;i++)meshIn(g,cylOf(.14,.11,.24,12),[0xe85a4a,0xf0c02a,0x4a9ae8][i],-.9-i*.25,.12,.5+i*.12,false);scatter(g,9,(i,x,z)=>crumple(g,x,z,i));return T=>{p.visible=(T*.9%1)<.92;p.position.y=1.3+Math.sin(T)*.05}}});
+HE('he_oldfriend',{light:MORNING,cam:[2.2,1.5,3.6],side:-1,panel:hPhone('옛 친구',['잘 지내? 나 기억해?','>헐!! 당연하지!','우리 조만간 보자','>좋아 ㅋㅋ']),
+  make:g=>{hFrame(g,-1.3,.5,.1);const d=drift(g,22,hHeart(g,0xffa0c0),.14,1,.25);return d}});
+HE('he_radio',{light:HL(0xf0d8a0,.6,0xfff0d0,.5,0xffd080,1.0,0xffb050),cam:[2.6,1.8,2.8],side:1,panel:hBig('#7a3a1a','ON AIR','“다음 사연 읽어 드릴게요”','#ffe0a0'),
+  make:g=>{hb(g,.9,.5,.36,0xb0503a,1.15,.62,.35);hb(g,.9,.36,.4,0x6a4a2a,1.15,.19,.35);for(const x of[.88,1.42]){const s=meshIn(g,cylOf(.14,.14,.05,16),0x2a2a30,x,.62,.55,false);s.rotation.x=1.57}hb(g,.02,.6,.02,0xcccccc,1.45,1.1,.3).rotation.z=-.4;return drift(g,16,hNote(g),.16,1,.35)}});
+HE('he_videocall',{light:HL(0x1c1438,.36,0xa890e0,.14,0x9a80ff,1.4,0xff9ac0),cam:[-2.4,2.4,2.6],side:1,panel:(c,w,h)=>{hBg(c,w,h,'#2a2440','#15151c');for(const [x,col] of[[40,'#ffb0c8'],[270,'#a0c8ff']]){hBox(c,x,40,190,220,'#4a4268',18);c.fillStyle=col;c.beginPath();c.arc(x+95,120,42,0,7);c.fill();hBox(c,x+40,170,110,80,col,30)}hT(c,'● 영상통화 2:14:36',w/2,h-48,30,'#8affa0')},
+  make:g=>{const d=drift(g,18,hHeart(g,0xff6a9a),.1,1,.3);const s=[];for(let i=0;i<30;i++)s.push(glow(.035,.035,.035,0xfff2c0,(rnd(i,1)-.5)*5,2.2+rnd(i,2)*1.8,-1.4,g));return T=>{d(T);s.forEach((m,i)=>m.visible=((T*.6+rnd(i,3))%1)<.8)}}});
+HE('he_sub100',{light:GOLD,cam:[-2.0,1.4,3.2],side:1,panel:hBig('#d8202a','▶ 100명!','댓글 하나하나가 반가워'),
+  make:g=>{hb(g,.04,1.1,.04,0x333333,1.2,.55,.4);const ring=meshIn(g,cylOf(.34,.34,.05,22),0xfff6c0,1.2,1.35,.4,false);ring.rotation.x=1.57;meshIn(g,cylOf(.22,.22,.06,22),0x2a2a30,1.2,1.35,.41,false).rotation.x=1.57;hb(g,.14,.24,.05,0x15151c,1.2,1.35,.46);
+    const a=drift(g,20,hHeart(g,0xff4a5a),.18,1,.3),b=drift(g,20,leafP(g,[0xffd23f,0xffffff,0x4ad8ff],.08,.12),.22,-1,.15);return T=>{a(T);b(T)}}});
+HE('he_laptop',{light:HL(0x10203a,.34,0x80a0d0,.14,0x80a0d0,1.2,0x3a7aff),cam:[1.0,2.3,2.8],side:-1,panel:(c,w,h)=>{hBg(c,w,h,'#1a5ac8','#15151c');hT(c,':(',70,86,88,'#fff','left');hT(c,'시스템에 문제가 생겼습니다',w/2,190,30,'#fff');hT(c,'수리비 견적 60만 원',w/2,250,34,'#ffd23f')},
+  make:g=>{hb(g,.9,.06,.6,0xb8bcc8,-1.5,.45,.5);const s=hb(g,.9,.62,.05,0x2a2a32,-1.5,.78,.22);s.rotation.x=-.2;glow(.8,.5,.01,0x2a5ad8,-1.5,.78,.26,g).rotation.x=-.2;hb(g,.8,.42,.5,0x6a4a2a,-1.5,.21,.45);
+    const sm=[];for(let i=0;i<7;i++)sm.push(hs(g,.1,0x555560,0,0,0));return T=>sm.forEach((m,i)=>{const k=(T*.4+i/7)%1;m.position.set(-1.5+Math.sin(i+T)*.15,.9+k*1.4,.4);m.scale.setScalar(.5+k)})}});
+HE('he_wage',{light:HL(0x5a5038,.42,0xd0c090,.24,0xd0b060,.8,0xffd060),cam:[-2.6,2.0,3.0],side:-1,panel:hPhone('사장님',['>이번 달 알바비요…','>석 달째예요','>사장님?','(전화를 받지 않음)']),
+  make:g=>{['1월','2월','3월'].forEach((t,i)=>{canvasPlane(.5,.6,100,120,(c,w,h)=>{c.fillStyle='#fffaf0';c.fillRect(0,0,w,h);c.fillStyle='#d82a2a';c.fillRect(0,0,w,28);hT(c,t,w/2,62,40,'#333');hT(c,'0원',w/2,100,28,'#d82a2a')},g,.75+i*.55,.34,.55-i*.08)});hb(g,.6,.36,.04,0x3a6a4a,-1.1,.19,.5,.3);hb(g,.3,.1,.02,0xf6f0e0,-1.1,.19,.54,.3)}});
+HE('he_fake',{light:HL(0x200a2a,.3,0xc070d0,.12,0xa060c0,1.5,0xff40a0),cam:[2.2,3.4,2.4],side:1,panel:hPhone('친한 친구(?)',['나 급해, 100만 원만','>알았어 바로 보낼게','>…너 맞지?','(알 수 없는 사용자)']),
+  make:g=>{const L=[];for(let i=0;i<18;i++){const m=hb(g,.34,.012,.17,[0x9ad07a,0xe0c86a][i%2],0,0,0);L.push(m)}const mask=hs(g,.3,0xf6f6f0,-1.3,2.0,-.4);for(const x of[-.1,.1])hs(g,.055,0x15151c,-1.3+x,2.05,-.12);hb(g,.2,.04,.04,0x15151c,-1.3,1.9,-.12);
+    return T=>L.forEach((m,i)=>{const k=(T*.3+i/18)%1;m.position.set(-k*1.5+Math.sin(i*2)*.3,.3+k*2.0+Math.sin(i)*.2,.7-k);m.rotation.set(T+i,T*2,0)})}});
+HE('he_comfort',{light:HL(0xf0a0a0,.55,0xffd8d0,.4,0xffa090,.9,0xffb0a0),cam:[1.4,1.5,3.4],side:-1,panel:hBig('#c8607a','꼬옥','아무 말 없이, 그냥 곁에'),
+  make:g=>{const x=.66;for(const d of[-.09,.09])hb(g,.13,.55,.14,0x4a5a7a,x+d,.28,0);hb(g,.38,.6,.24,0xe8a0b0,x,.86,0);hs(g,.21,0xf0d0b0,x,1.38,0);hs(g,.23,0x5a3a2a,x,1.45,-.05);hb(g,.34,.11,.11,0xe8a0b0,x-.24,.94,.12).rotation.z=.25;hs(g,.07,0xf0d0b0,x-.42,.9,.14);return drift(g,16,hHeart(g,0xff8aaa),.09,1,.25)}});
+
 /* ---- 놓고 치우기 ---- */
 const HEVG={};let hevLight=null,hevOn='';
 const hevKey=()=>HEV[S.act]&&(S.scene==='home'||S.scene.startsWith('home_')||S.scene==='barracks')?S.act:'';
