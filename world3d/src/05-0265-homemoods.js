@@ -190,6 +190,9 @@ HE('he_fake',{light:HL(0x200a2a,.3,0xc070d0,.12,0xa060c0,1.5,0xff40a0),cam:[2.2,
 HE('he_comfort',{light:HL(0xf0a0a0,.55,0xffd8d0,.4,0xffa090,.9,0xffb0a0),cam:[1.4,1.5,3.4],side:-1,panel:hBig('#c8607a','꼬옥','아무 말 없이, 그냥 곁에'),
   make:g=>{const x=.66;for(const d of[-.09,.09])hb(g,.13,.55,.14,0x4a5a7a,x+d,.28,0);hb(g,.38,.6,.24,0xe8a0b0,x,.86,0);hs(g,.21,0xf0d0b0,x,1.38,0);hs(g,.23,0x5a3a2a,x,1.45,-.05);hb(g,.34,.11,.11,0xe8a0b0,x-.24,.94,.12).rotation.z=.25;hs(g,.07,0xf0d0b0,x-.42,.9,.14);return drift(g,16,hHeart(g,0xff8aaa),.09,1,.25)}});
 
+HE('he_schol',{light:HL(0xfff0c0,.75,0xfff8e0,.75,0xffe090,.8,0xffd860),cam:[-1.6,1.6,3.8],side:1,panel:hSheet('장학금 지급 통지',[['구분','성적 우수','#1a6ac8'],['금액','100만 원','#1a8a3a'],['지급','이번 학기']],'선 정','#1a6ac8'),
+  make:g=>{for(let i=0;i<5;i++)meshIn(g,cylOf(.12,.12,.045,12),0xe8c04a,1.15,.03+i*.05,.5,false);envelope(g,-1.0,.7,.4);return drift(g,28,leafP(g,[0xffd23f,0x8fd3ff,0xffffff],.08,.12),.2,-1,.15)}});
+
 /* ---- 놓고 치우기 ---- */
 const HEVG={};let hevLight=null,hevOn='';
 const hevKey=()=>HEV[S.act]&&(S.scene==='home'||S.scene.startsWith('home_')||S.scene==='barracks')?S.act:'';

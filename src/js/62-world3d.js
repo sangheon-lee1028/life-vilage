@@ -207,7 +207,8 @@ function world3dTargetRaw(sc){
   if(army){   // 군대에서는 집·교실이 아니라 생활관과 연병장에서 지낸다
     if(['home','school','pcbang','campus','office'].includes(scene)){scene='barracks';pose=pose==='sleep'?'sleep':pose==='study'?'study':'idle'}
   }else{
-    if(scene==='school'&&!(sch(S)||uni(S)))scene='home';
+    const teach=sc.slice(0,3)==='tj_'&&S.stage==='job';   // 선생님 사건(tj_)은 학교 안 그대로
+    if(scene==='school'&&!(sch(S)||uni(S))&&!teach)scene='home';
     if(scene==='campus'&&!uni(S))scene='village';
     if(['barracks','armyfield'].includes(scene))return null;
     if(scene==='office'&&S.stage!=='job')scene='home',pose=pose==='game'?'study':'idle';
@@ -216,7 +217,7 @@ function world3dTargetRaw(sc){
   if(!army&&S.stage==='univ'&&scene==='school')scene='lecture';   // 대학생의 교실 사건은 고등학교 교실이 아니라 강의실에서
   if(scene==='church'&&pose==='sit'&&clergy&&!cult)pose='preach';
   if(scene==='cult'&&cult)pose='preach';
-  if(['school_cafeteria','rooftop','teacher_office','science_lab','school_exam'].includes(scene)&&!(sch(S)||uni(S)||['dropM','dropH'].includes(S.stage))){scene=pose==='study'?'home':'village';if(scene==='village')pose='walk'}
+  if(['school_cafeteria','rooftop','teacher_office','science_lab','school_exam'].includes(scene)&&!(sc.slice(0,3)==='tj_'&&S.stage==='job')&&!(sch(S)||uni(S)||['dropM','dropH'].includes(S.stage))){scene=pose==='study'?'home':'village';if(scene==='village')pose='walk'}
   if(scene==='hospital'&&(S.crisis>0||S.dep>0)&&S.stage!=='job'){scene='hospital_ward';pose='sleep'}   // 위기·우울이면 입원 병실
   if(scene==='home'&&!army&&!['prison'].includes(S.stage)){   // 독립·결혼하면 집이 달라진다
     if(S.married)scene='home_newly';else if(['goshiwon','share','oneroom','jeonse'].includes(S.home))scene='home_'+S.home;

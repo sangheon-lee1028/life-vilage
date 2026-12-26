@@ -59,9 +59,10 @@ function uniNpc(o,x,z,yaw,pose,opt){const m=RND()<.5;return addNpc(o,x,z,yaw,Obj
   B(1,1.8,.8,0xdfe6ee,6.6,.9,-4.2);B(.4,.5,.4,0xcc4a4a,6.6,2,-4.2,{ns:true});B(1.8,1.2,1,0xcfd2d8,5.2,.6,-4.2);   // 정수기·커피
   canvasPlane(2.6,1.8,260,180,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#2a5fa8';c.fillRect(0,0,w,34);c.fillStyle='#fff';c.font="bold 22px 'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('이달의 학사 일정',w/2,25);c.fillStyle='#333';c.font="18px 'Malgun Gothic',sans-serif";c.textAlign='left';['5/8 중간고사','5/20 체육대회','6/3 현충일','6/25 학부모 상담'].forEach((t,i)=>c.fillText(t,16,64+i*28))},root,0,3.2,-D/2+.1);
   const me=seats[4];
-  const o=regScene('teacher_office',{root,cx,spots:{stand:{x:me.x,y:0,z:me.z-1.9,yaw:0},sit:null},cam:{pos:[11,7,9.2],look:[0,1.3,-.4]},env:{hemi:.85,sun:.4},bg:0xe8e4d6});
+  const o=regScene('teacher_office',{root,cx,spots:{stand:{x:1.7,y:0,z:1.0,yaw:0},sit:null},cam:{pos:[11,7,9.2],look:[0,1.3,-.4]},env:{hemi:.85,sun:.4},bg:0xe8e4d6});
   const l=new THREE.PointLight(0xfff8f0,.7,28);l.position.set(0,4,0);root.add(l);
-  for(const [i,s] of seats.entries()){if(i===4)continue;addNpc(o,s.x,s.z,Math.PI,{job:'교사',pose:i%2?'game':'idle',age:40+i*3,male:i%2===0,outfit:{top:0xf6f6f6,jacket:i%2?0x4a5a7a:0x5a4a3a,bottom:0x3a3a46,tie:i%2?null:0x7a1f2b,skirt:false,ribbon:null,shoe:0x222}})}
+  for(const [i,s] of seats.entries()){if(i===4)continue;addNpc(o,s.x,s.z,Math.PI,{job:'교사',pose:i%2?'game':'sit',age:40+i*3,male:i%2===0,outfit:{top:0xf6f6f6,jacket:i%2?0x4a5a7a:0x5a4a3a,bottom:0x3a3a46,tie:i%2?null:0x7a1f2b,skirt:false,ribbon:null,shoe:0x222}})}
+  o.snapSit=1;
   addNpc(o,me.x,me.z,Math.PI,{job:'교사',pose:'game',age:42,male:false,outfit:{top:0xffffff,jacket:0x8a5a7a,bottom:0x3a3a46,tie:null,skirt:true,ribbon:null,shoe:0x222}});
 })();
 /* ---- 시험장: 수능·모의고사·기말 ---- */
@@ -105,3 +106,18 @@ aug('school_high',(root,B,o,tick)=>{
   canvasPlane(1.8,2,180,200,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#cc2f3f';c.fillRect(0,0,w,40);c.fillStyle='#fff';c.font="bold 26px 'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('11월',w/2,30);c.fillStyle='#333';c.font="20px sans-serif";for(let i=0;i<28;i++)c.fillText(String(i+1),20+(i%7)*23,70+Math.floor(i/7)*28);c.strokeStyle='#cc2f3f';c.lineWidth=3;for(let i=0;i<12;i++){c.beginPath();c.moveTo(10+(i%7)*23,60+Math.floor(i/7)*28);c.lineTo(30+(i%7)*23,80+Math.floor(i/7)*28);c.stroke()}},root,6.2,3.4,-6+.1);
   B(1.6,2,.6,0xe8e8f0,-7.4,1,4.4);for(let i=0;i<4;i++)B(.4,.3,.4,[0xcc4a4a,0xffd23f,0x4a7acc,0x3add8a][i],-7.4+(i%2)*.4-.2,2.2+Math.floor(i/2)*.3,4.4,{ns:true});   // 간식 선반
 });
+/* ---- 교수 연구실: 면담·진로 상담 ---- */
+(function(){
+  const {root,cx}=newRoot(),B=Bx(root),W=12,D=9,H=4.4;
+  roomShell(root,W,D,H,0x9a7a58,0xece4d2,0x5a4632,'tile');
+  for(const sx of[-3.9,3.9]){B(2.8,3.2,.5,0x6a4a30,sx,1.6,-D/2+.3);for(let r=0;r<4;r++)for(let k=0;k<9;k++)B(.22,.52,.3,[0xcc4a4a,0x3a6ab8,0x4a9a6a,0xd8a84a,0x7a5a9a][(r*2+k)%5],sx-1.1+k*.27,.45+r*.75,-D/2+.5,{ns:true})}   // 책장 둘
+  canvasPlane(2.4,1.2,240,120,(c,w,h)=>{c.fillStyle='#fffdf6';c.fillRect(0,0,w,h);c.strokeStyle='#8a6a3a';c.lineWidth=8;c.strokeRect(4,4,w-8,h-8);c.fillStyle='#3a2a1a';c.textAlign='center';c.font="bold 30px 'Malgun Gothic',sans-serif";c.fillText('교수 연구실',w/2,56);c.font="18px 'Malgun Gothic',sans-serif";c.fillText('면담 14:00 ~ 17:00',w/2,92)},root,0,3.1,-D/2+.1);
+  B(2.8,.12,1.3,0x7a5436,0,1.02,-1.2);B(2.6,.9,.08,0x6a4830,0,.5,-.62);for(const dx of[-1.3,1.3])B(.1,.96,1.2,0x6a4830,dx,.48,-1.2,{ns:true});
+  B(.6,.05,.45,0xfafaf5,-.3,1.11,-1.0,{ns:true});B(.5,.34,.05,0x2a2a32,.85,1.28,-1.35,{ns:true});for(let i=0;i<4;i++)B(.55,.07,.42,[0xf6f6f0,0xe8dcc4,0xc8d8e8][i%3],-1.0,1.12+i*.07,-1.35,{ns:true});
+  const g=new THREE.Group();g.position.set(0,0,-2.3);g.rotation.y=Math.PI;root.add(g);chair(g,0,0,0x3a3a46,0x3a3a46);
+  B(1.0,.08,.7,0x8a6a48,3.4,.55,1.2);B(.1,.52,.1,0x5a4632,3.4,.27,1.2,{ns:true});B(.5,.12,.35,0x3a6ab8,3.4,.65,1.2,{ns:true});   // 손님용 작은 탁자
+  const o=regScene('prof_office',{root,cx,spots:{stand:{x:.5,y:0,z:.55,yaw:Math.PI},sit:null},cam:{pos:[7.4,4.6,5.2],look:[0,1.2,-.7]},env:{hemi:.85,sun:.4},bg:0xe8e0d0});
+  o.snapSit=1;
+  const l=new THREE.PointLight(0xfff0d8,.6,22);l.position.set(0,3.8,0);root.add(l);
+  addNpc(o,0,-2.3,0,{pose:'sit',age:58,male:true,outfit:{top:0xf6f6f6,jacket:0x5a4a3a,bottom:0x3a3a46,tie:0x2a4a6a,skirt:false,ribbon:null,shoe:0x222}});
+})();
