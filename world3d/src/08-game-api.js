@@ -41,3 +41,4 @@ window.W3D={emg:()=>EMG,scenes:()=>SCENES,props:()=>({g:Object.entries(ACTG).map
 
 /* 미니게임(minigames/t2_*.js)이 인생 마을 캐릭터를 만들어 움직일 수 있게 연다 */
 window.W3D.person=o=>buildPerson(o);window.W3D.pose=(p,pose,t)=>poseTick(p,pose,t);
+window.W3D.camSnap=()=>{aimCamera(true);return {p:camGoal.pos.toArray(),l:camGoal.look.toArray(),fov:camera.fov,asp:camera.aspect,pick:window.__camInfo&&window.__camInfo.pick}};   // 검사용: 실제로 놓일 카메라 자리
