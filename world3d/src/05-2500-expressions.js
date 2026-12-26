@@ -192,11 +192,11 @@ xadd('t/n','he_cramp');xadd('h/h','he_leave');xadd('s/a','he_hazing');xadd('h/u'
 xadd('s/n','he_news he_fired he_balance he_rainwin he_seize he_reject he_petbye he_group he_wage he_fake he_comfort');xadd('t/n','he_sleepless');xadd('h/n','he_wet he_newphone he_latevideo he_oldfriend he_radio he_videocall he_sub100');xadd('u/n','he_typhoon he_crack he_laptop');
 
 /* 학교 사건 전용 방 */
-xadd('n/h','sm_doze');xadd('s/n','sm_fee sm_gone sm_left sm_newschool');xadd('s/h','sm_tease sm_target sm_secret sm_gang');xadd('n/n','sm_talk sm_group sm_tube sm_bigdoze sm_caught sm_late sm_sugfail');
+xadd('n/h','sm_doze');xadd('s/n','sm_fee sm_gone sm_left sm_newschool');xadd('s/h','sm_tease sm_target sm_secret');xadd('s/hhs','sm_gang');   /* 셋째는 당하는 아이 */xadd('n/n','sm_talk sm_group sm_tube sm_bigdoze sm_caught sm_late sm_sugfail');
 xadd('h/h','sm_elect sm_front sm_pepero sm_roll sm_borrow sm_aircon sm_seat sm_earphone sm_sugok');
 
 /* 학교 화면에서 옮긴 사건 */
-xadd('h/h','tj_class tj_hall');xadd('t/n','tj_office tj_desk tj_acad st_night st_acad');xadd('n/s','tj_talk');xadd('h/h','tj_counsel');xadd('h/n','he_schol');xadd('n/n','st_prof st_study');
+xadd('h/h','tj_class tj_hall');xadd('t/n','tj_office tj_desk tj_acad st_night st_acad');xadd('n/s','tj_talk');xadd('h/h','tj_counsel');xadd('h/n','he_schol');xadd('n/n','st_prof');xadd('t/n','st_study');xadd('u/n','tj_door');xadd('h/h','tj_news tj_cheer st_thanks');xadd('s/n','st_reject st_gim');
 
 /* ── 하는 일(act)에 따른 주인공 표정: 장면 표정보다 먼저 ── */
 const XACT={};
