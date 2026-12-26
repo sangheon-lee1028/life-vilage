@@ -11,9 +11,9 @@
   window.__eventLint=function(opt){
     opt=opt||{};
     const R=window.__LIFE_RULES;if(!R)throw new Error('먼저 tools/life_audit.js 를 불러오세요');
-    const stages=opt.stages||['middle','high','gap','univ','army','job','prison','biz','dropH'];
+    const stages=opt.stages||['middle','high','gap','univ','army','job','prison','dropH'];
     /* 단계마다 실제로 있을 수 있는 나이만 본다(중학생 19살 같은 칸은 만들지 않는다) */
-    const AGE={middle:[13,15],high:[16,18],univ:[19,25],army:[19,25],job:[18,26],gap:[16,26],dropM:[14,26],dropH:[16,26],prison:[16,26],biz:[19,26]};
+    const AGE={middle:[13,15],high:[16,18],univ:[19,25],army:[19,25],job:[18,26],gap:[16,26],dropM:[14,26],dropH:[16,26],prison:[16,26]};
     const real=stages;
     const out={events:0,cells:0,bad:{},always:[],throws:0};
     const save=window.save;window.save=function(){};
@@ -29,7 +29,7 @@
             total++;
             let ok=false;
             try{Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,JSON.parse(JSON.stringify(base)));
-              S.stage=st;S.year=2000+age;S.stageT=3;S.season=0;if(st==='job'||st==='biz'){S.job=S.job||{title:'직장인',tier:1}}
+              S.stage=st;S.year=2000+age;S.stageT=3;S.season=0;if(st==='job'){S.job=S.job||{title:'직장인',tier:1}}
               ok=!!e.ok(S)}catch(er){out.throws++;continue}
             if(!ok)continue;
             okCells++;out.cells++;

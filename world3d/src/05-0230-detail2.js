@@ -60,33 +60,14 @@ aug('work_fin',(root,B,o,tick)=>{   // 황소 조각상 · 전화 · 커피
   tick(steam(root,3.6,1.5,-.5,4,0xf0f0f0,.9,.12,.1));
 });
 /* ======================= 가게 ======================= */
-aug('shop_chicken',(root,B,o,tick)=>{   // 튀김기 김 · 기름 반짝 · 포장 박스 탑
-  tick(steam(root,-7,1.4,-3.9,6,0xf4f0e0,2.2,.4,.18));tick(steam(root,-5.3,1.4,-3.9,6,0xf4f0e0,2.2,.4,.18));
-  for(let i=0;i<6;i++)B(.9,.5,.7,[0xe8d8b0,0xf4f0e0][i%2],-9.4,.3+i*.5,-2.6,{ns:true});   // 포장 박스 탑
-  canvasPlane(1.4,.7,140,70,(c,w,h)=>{c.fillStyle='#cc2f3f';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font="bold 26px 'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('배달 접수',w/2,44)},root,-1,3.1,-4.45);
-  addNpc(o,0,0,0,{path:[[-8.2,3.8],[-8.2,1],[-5,1],[-5,3.8]],sp:1.6,d:2,age:24,outfit:{top:0xcc2f3f,bottom:0x222,jacket:0x222,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:0x222}});   // 배달 기사
-});
-aug('shop_pizza',(root,B,o,tick)=>{   // 화덕 불꽃 · 굴뚝 연기 · 바질 화분
-  const fire=glow(1,.8,.1,0xff7a2a,-2.4,1.3,-2.32,root);tick(T=>setC(fire,Math.sin(T*9)>0?0xff7a2a:0xffa23a));tick(steam(root,-2.4,4.4,-3.9,7,0xc8c8cc,2.4,.5,.2));
-  for(let i=0;i<3;i++){B(.5,.4,.5,0xb06a3a,-5.8+i*.7,2.7,-1.2,{ns:true});B(.4,.4,.4,0x3f9a4a,-5.8+i*.7,3.1,-1.2,{ns:true})}
-});
 aug('shop_meat',(root,B,o,tick)=>{   // 불판 연기 · 지글지글 불씨
   for(const [x,z] of[[-5,1.8],[-1.5,1.4],[2,1.8],[-4.6,-1.4],[-1,-1.6],[2.6,-1.4]])tick(steam(root,x,1.2,z,4,0xd0d0d4,1.3,.3,.14));
   const emb=[];for(const [x,z] of[[-5,1.8],[-1.5,1.4],[2,1.8]])emb.push(glow(.55,.05,.55,0xff4a1a,x,1.15,z,root));tick(T=>emb.forEach((e,i)=>setC(e,Math.sin(T*8+i)>0?0xff4a1a:0xff7a3a)));
-});
-aug('shop_burger',(root,B,o,tick)=>{   // 네온 깜빡 · 주크박스 음표
-  const neon=glow(2.6,.14,.06,0xff4fd8,-3.5,3.3,-4.7,root);tick(T=>setC(neon,Math.sin(T*3)>-.2?0xff4fd8:0x6a2a5a));
-  tick(steam(root,-2.5,1.1,-3.7,5,0xe8e8e0,1.3,.3,.12));
-  const notes=[];for(let i=0;i<3;i++)notes.push(glow(.18,.18,.04,0xffd23f,6.2,3,-3.6,root));tick(T=>notes.forEach((n,i)=>{const k=(T*.6+i/3)%1;n.position.set(6.2+Math.sin(k*6)*.5,3+k*1.4,-3.6)}));
 });
 aug('shop_cafe',(root,B,o,tick)=>{   // 에스프레소 김 · 펜던트 조명 · 칠판 메뉴
   tick(steam(root,-4.6,2.7,-2.1,6,0xffffff,1.1,.2,.12));
   for(const x of[-3,0,3]){B(.04,1.2,.04,0x222,x,4,-1,{ns:true});glow(.5,.4,.5,0xffe0a0,x,3.3,-1,root)}
   canvasPlane(2.6,1.5,260,150,(c,w,h)=>{c.fillStyle='#2a2a30';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font="bold 26px 'Malgun Gothic',sans-serif";c.fillText('아메리카노  4,000',16,40);c.fillText('카페라떼    4,500',16,78);c.fillText('딸기 케이크  6,500',16,116)},root,5.4,3.6,-5.4+.1);
-});
-aug('shop_snack',(root,B,o,tick)=>{   // 떡볶이 끓는 김 · 어묵 국물
-  tick(steam(root,-2.4,1.5,-3.2,7,0xf4f0e0,1.8,.4,.16));tick(steam(root,-.4,2,-3.2,5,0xf4f0e0,1.4,.3,.14));
-  for(let i=0;i<5;i++)B(.32,.32,.32,[0xfff6f6,0xf4e8d0][i%2],3+(i%3)*.4,.4+Math.floor(i/3)*.34,-3.4,{ns:true});   // 종이컵 탑
 });
 aug('shop_conv',(root,B,o,tick)=>{   // 세일 표지 · 핫푸드 워머 · 손님 동선
   canvasPlane(1.6,1,160,100,(c,w,h)=>{c.fillStyle='#ffd23f';c.fillRect(0,0,w,h);c.fillStyle='#cc2f3f';c.font="bold 44px 'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('1+1',w/2,64)},root,-1.6,2.6,.2);

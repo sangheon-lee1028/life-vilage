@@ -10,7 +10,7 @@
  * 한 번 고른 선택창은 같은 인생에서 다시 뜨지 않는다. 그 자리는 아직 안 본 사건이 차지한다.
  * 사건이 아닌 것(승진 시험 재도전, 진로 고르기, 직접 누른 행동의 '어떻게 할까', 조직 활동, 가게·수감 생활)은 다시 뜬다. */
 (()=>{
-  const AGAIN=/^(mt_|gg_|pr_|biz|shop|job_life$|hs$|after$|admit$|major$|career$|univ2$|sl_(plan|army|debt)|police|trial)/;
+  const AGAIN=/^(mt_|gg_|pr_|job_life$|hs$|after$|admit$|major$|career$|univ2$|sl_(plan|army|debt)|police|trial)/;
   let PROMO=null;
   const promo=id=>{if(!PROMO){PROMO=new Set();try{for(const v of Object.values(RTID))for(const x of [].concat(v))PROMO.add(x);
     for(const R of Object.values(ROUTES))if(R.branchId)PROMO.add(R.branchId)}catch(e){PROMO=null;return false}}
