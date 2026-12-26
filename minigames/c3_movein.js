@@ -136,7 +136,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const binG=G(null,BIN.x,0,BIN.z);SP(.42,0x3a3a46,0,.34,0,binG,[1,.95,1]);CY(.1,.18,.2,0x3a3a46,0,.76,0,binG);label('🗑 쓰레기봉투',0,1.2,0,binG,1.8);binG.visible=false;
   const mom={p:person({male:false,age:48,outfit:{top:0xc85a7a,bottom:0x4a3a5a,jacket:null,tie:null,ribbon:null,skirt:false}},1.95),z:12};mom.p.g.visible=false;
   function startMess(){phase=1;binG.visible=true;bellTag.visible=false;
-    const free=[];for(let c=0;c<NC;c++)for(let r=0;r<NR;r++)if(!at(c,r)&&!(c===DOOR[0]&&r===DOOR[1]))free.push([c,r]);shuffle(free);
+    const free=[],seen=new Set([DOOR+'']),q=[DOOR];while(q.length){const [c,r]=q.shift();if(!(c===DOOR[0]&&r===DOOR[1]))free.push([c,r]);for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]]){const n=[c+a,r+b];if(n[0]<0||n[1]<0||n[0]>=NC||n[1]>=NR||seen.has(n+'')||at(n[0],n[1]))continue;seen.add(n+'');q.push(n)}}shuffle(free);
     MESS.forEach(([e,nm,to],k)=>{const [c,r]=free[k%free.length];const s=icon(e,cx(c),.45,cz(r),.8);mess.push({e,nm,to,x:cx(c),z:cz(r),s,taken:false})});
     say('📱 "엄마 지금 버스 내렸다~" 치워!!',3.4)}
   /* ---- 나 ---- */
@@ -160,7 +160,7 @@ function run(root,ctx){return new Promise(resolve=>{
     return best};
   function act(){if(state!=='play')return;
     if(phase===0&&P.hold){const s=spot();if(!s.inside){say('벽 밖이야! 방향을 바꾸자',1.2);return}if(!s.free){say((at(s.c,s.r)?'거긴 가구가 있어':'현관은 막으면 안 돼'),1.2);return}
-      const it=P.hold;Object.assign(it,{c:s.c,r:s.r,cw:s.w,ch:s.h});show(it);setHold(null);draw();return}
+      const it=P.hold;Object.assign(it,{c:s.c,r:s.r,cw:s.w,ch:s.h});show(it);setHold(null);if(!canStand(P.x,P.z)){P.x=cx(toC(P.x));P.z=cz(toR(P.z))}draw();return}
     const n=near();if(!n)return;
     if(n.kind==='take'){const it=n.it;it.c=-1;scene.remove(it.g);scene.remove(it.tag);it.g=it.tag=null;setHold(it);say(it.nm+' 번쩍!',.9)}
     else if(n.kind==='bell'){checks++;why=problems();if(why.length){fails+=why.length;say(`😵 고칠 곳 ${why.length}군데!`,2.4)}else startMess()}
@@ -184,6 +184,7 @@ function run(root,ctx){return new Promise(resolve=>{
 
   const solid=(x,z)=>{const c=toC(x),r=toR(z);return r>=0&&r<NR&&c>=0&&c<NC&&!!at(c,r)};
   const canStand=(x,z)=>{if(Math.abs(x)>NC*CS/2-.25||z<cz(0)-CS/2+.3||z>cz(5)+CS/2+2.0)return false;
+    if(Math.hypot(x-BELL.x,z-BELL.z)<.4||(phase>=1&&Math.hypot(x-BIN.x,z-BIN.z)<.6))return false;
     for(const [a,b] of[[.24,.24],[-.24,.24],[.24,-.24],[-.24,-.24]])if(solid(x+a,z+b))return false;return true};
   function step(dt){
     t+=dt;if(msgT>0){msgT-=dt;if(msgT<=0)msg.classList.remove('on')}
@@ -201,7 +202,7 @@ function run(root,ctx){return new Promise(resolve=>{
     try{step(dt);renderer.render(scene,cam)}catch(e){console.warn('[자취방]',e);end(null);return}raf=requestAnimationFrame(loop)}
   draw();rs();
   overlay(`<h2>📦 첫 자취방 이사 대작전</h2><p>스무 살, 드디어 내 방! 현관 앞 가구 7개를 규칙에 맞게 놓고 벨을 눌러 확인하자.<br>그런데 엄마가 오신다는데… 방이 엉망이다!</p><p>W A S D 걷기 · K 들기 / 놓기<br>초록 칸이 놓일 자리. 옆벽을 보고 놓으면 긴 가구는 세로로 돈다.</p>`,'시작하기',()=>{state='play';say('"자, 짐부터 들이자!"',2)});
-  window.__movDbg={P,keys,act,step,items,show,problems,mess,BIN,BELL,DOOR,OUT,WIN,WATER,flip,cx,cz,spot,at,canStand,get phase(){return phase},get state(){return state},get fails(){return fails}};
+  window.__movDbg={startMess,P,keys,act,step,items,show,problems,mess,BIN,BELL,DOOR,OUT,WIN,WATER,flip,cx,cz,spot,at,canStand,get phase(){return phase},get state(){return state},get fails(){return fails}};
   raf=requestAnimationFrame(loop);
 })}
 window.MINIGAMES=window.MINIGAMES||{};
