@@ -13026,9 +13026,9 @@ __FILEPOS=192;__FILENAME="89f-minigames.js";
  * 등급(S/A/B/C)은 그 슬롯의 성취율이 되어 다음 단계에서 쭉쭉 올라가게 한다(S.mgBoost). */
 window.MINIGAMES=window.MINIGAMES||{};
 (function(){
-  const MG_VER='112';   // 미니게임 파일을 고치면 올린다(브라우저가 옛 파일을 쓰지 않게)
+  const MG_VER='113';   // 미니게임 파일을 고치면 올린다(브라우저가 옛 파일을 쓰지 않게)
   /* 슬롯마다 고를 수 있는 게임(만들어진 것만). 공통은 무작위 하나, 재능별은 그 재능 것 */
-  const MG_LIST={c1:['c1_paper','c1_lab','c1_library','c1_museum','c1_proverb'],c2:['c2_dress','c2_late','c2_coffee','c2_copier'],t1:{},t2:{'고고학자':['t2_arch'],'지역의 왕':['t2_king'],'교주':['t2_cult'],'소믈리에':['t2_wine'],'요리':['t2_cook'],'요리사':['t2_cook'],'바리스타':['t2_barista'],'마술사':['t2_magic'],'곡예사':['t2_acrobat'],'래퍼':['t2_rapper'],'가수':['t2_singer'],'목사':['t2_pastor'],'스님':['t2_monk'],'특수부대':['t2_sf'],'전투기 조종사':['t2_pilot'],'장교':['t2_officer'],'부사관':['t2_nco'],'소방관':['t2_fire'],'경찰관':['t2_police'],'피아니스트':['t2_piano'],'축구선수':['t2_soccer'],'농구선수':['t2_basketball'],'수영선수':['t2_swim'],'미스코리아':['t2_missk'],'프로게이머':['t2_progamer'],'기자':['t2_reporter'],'크리에이터':['t2_creator'],'화가·사진작가':['t2_painter'],'디자이너':['t2_designer'],'극지 연구원':['t2_polar'],'NASA 연구원':['t2_nasa'],'해양 탐사원':['t2_ocean'],'교사':['t2_teacher'],'미용사':['t2_hair'],'승무원':['t2_cabin'],'영화감독':['t2_film'],'배우':['t2_actor'],'농부':['t2_farm'],'상담원':['t2_agent'],'어린이집 교사':['t2_daycare'],'아이돌':['t2_idol'],'법조인 (변호사부터)':['t2_lawyer'],'법조인':['t2_lawyer'],'외교관':['t2_diplomat'],'정보요원':['t2_spy'],'정치인':['t2_politician'],'회계·세무사':['t2_tax'],'회계사':['t2_tax'],'금융인':['t2_fin'],'건축·정비':['t2_heavy'],'개발자':['t2_dev'],'엔지니어':['t2_eng'],'정신과 의사':['t2_psy'],'치과의사':['t2_dent'],'한의사':['t2_hanmed'],'수의사':['t2_vet'],'약사':['t2_pharm'],'여행 가이드':['t2_guide'],'야구선수':['t2_baseball'],'장기매매 브로커':['t2_organ'],'로맨스 스캠 사기꾼':['t2_scam'],'승부조작 브로커':['t2_odds'],'불법 용병':['t2_merc'],'보이스피싱 총책':['t2_voice'],'사이버 렉카':['t2_wreck'],'도굴·밀렵꾼':['t2_tomb'],'가짜 식품업자':['t2_blend']}};   // t2 = 직업 3→4단계(직업 이름으로 고른다)
+  const MG_LIST={c1:['c1_paper','c1_lab','c1_library','c1_museum','c1_proverb'],c2:['c2_dress','c2_late','c2_coffee','c2_copier','c2_dinner'],t1:{},t2:{'고고학자':['t2_arch'],'지역의 왕':['t2_king'],'교주':['t2_cult'],'소믈리에':['t2_wine'],'요리':['t2_cook'],'요리사':['t2_cook'],'바리스타':['t2_barista'],'마술사':['t2_magic'],'곡예사':['t2_acrobat'],'래퍼':['t2_rapper'],'가수':['t2_singer'],'목사':['t2_pastor'],'스님':['t2_monk'],'특수부대':['t2_sf'],'전투기 조종사':['t2_pilot'],'장교':['t2_officer'],'부사관':['t2_nco'],'소방관':['t2_fire'],'경찰관':['t2_police'],'피아니스트':['t2_piano'],'축구선수':['t2_soccer'],'농구선수':['t2_basketball'],'수영선수':['t2_swim'],'미스코리아':['t2_missk'],'프로게이머':['t2_progamer'],'기자':['t2_reporter'],'크리에이터':['t2_creator'],'화가·사진작가':['t2_painter'],'디자이너':['t2_designer'],'극지 연구원':['t2_polar'],'NASA 연구원':['t2_nasa'],'해양 탐사원':['t2_ocean'],'교사':['t2_teacher'],'미용사':['t2_hair'],'승무원':['t2_cabin'],'영화감독':['t2_film'],'배우':['t2_actor'],'농부':['t2_farm'],'상담원':['t2_agent'],'어린이집 교사':['t2_daycare'],'아이돌':['t2_idol'],'법조인 (변호사부터)':['t2_lawyer'],'법조인':['t2_lawyer'],'외교관':['t2_diplomat'],'정보요원':['t2_spy'],'정치인':['t2_politician'],'회계·세무사':['t2_tax'],'회계사':['t2_tax'],'금융인':['t2_fin'],'건축·정비':['t2_heavy'],'개발자':['t2_dev'],'엔지니어':['t2_eng'],'정신과 의사':['t2_psy'],'치과의사':['t2_dent'],'한의사':['t2_hanmed'],'수의사':['t2_vet'],'약사':['t2_pharm'],'여행 가이드':['t2_guide'],'야구선수':['t2_baseball'],'장기매매 브로커':['t2_organ'],'로맨스 스캠 사기꾼':['t2_scam'],'승부조작 브로커':['t2_odds'],'불법 용병':['t2_merc'],'보이스피싱 총책':['t2_voice'],'사이버 렉카':['t2_wreck'],'도굴·밀렵꾼':['t2_tomb'],'가짜 식품업자':['t2_blend']}};   // t2 = 직업 3→4단계(직업 이름으로 고른다)
   const GRADE_FX={   // 슬롯별 등급 보상 (성취율 = 다음 단계에서 쓰는 배율)
     c1:{S:{fx:{grade:12,spec:4,mental:3},boost:1.5,t:'고등학교 출발이 아주 좋다'},A:{fx:{grade:8,spec:2},boost:1.3,t:'고등학교 출발이 좋다'},B:{fx:{grade:4},boost:1.15,t:'무난하게 고등학생이 됐다'},C:{fx:{grade:1},boost:1,t:'조금 아쉬운 출발이다'}},
     c2:{S:{fx:{spec:10,mental:3,happy:4},boost:1.5,t:'서류부터 눈에 띄어 최고의 출발을 했다'},A:{fx:{spec:6,happy:2},boost:1.3,t:'든든하게 첫 출근을 했다'},B:{fx:{spec:3},boost:1.15,t:'무난하게 사회생활을 시작했다'},C:{fx:{spec:1},boost:1,t:'정신없는 첫 출근이었다'}},
@@ -58415,6 +58415,8 @@ const OWN={t2_dent:1,t2_hanmed:1,t2_psy:1,t2_vet:1,t2_pharm:1,t2_officer:1};
 /* 테마: o=실외 · w 벽 · f 바닥 · c 카운터 윗판 · cb 카운터 몸통 · sh 선반 물건 색 · sign/sub 간판 · sc 간판 글자색
    p 카운터 위 소품 · n NPC(이름·성별·옷) · me 내 직업 이름 · L 대화([0=NPC|1=나, 말]) */
 const T={
+c2_dinner:{o:0,w:0xf0d8b0,f:0xa87a50,c:0xc8945a,cb:0x7a4a2a,sh:[0x3a8a5a,0xd8483a,0xf0d060,0xf4f4f4],sign:'마을 숯불갈비',sub:'신입 환영 회식',sc:'#a82a1a',p:['bowl','lamp','bowl','bowl'],n:{nm:'부장님',male:1,top:0xf2f2f2,jacket:null,bottom:0x3a322a},me:'신입 사원',
+ L:[[0,'자, 오늘은 자네 환영 회식이야!'],[1,'감사합니다, 부장님!'],[0,'그럼 고기는 막내가 굽는 거지? 허허.']]},
 c2_copier:{o:0,w:0xd8d4c8,f:0x8a96a8,c:0xc89a62,cb:0x8a6a48,sh:[0xe84a3a,0x2a78d8,0x2a9a5a,0xf4f4f4],sign:'복사실',sub:'회의 10분 전',sc:'#b83a2a',p:['paper','lamp','book','paper'],n:{nm:'팀장님',male:1,top:0xf0e8d8,jacket:null,bottom:0x3a3a48},me:'신입 사원',
  L:[[0,'회의 10분 전이야. 자료 3부 부탁해!'],[1,'네! 금방 뽑아 오겠습니다.'],[0,'복사기가 요즘 좀 이상하던데… 힘내.']]},
 c2_coffee:{o:0,w:0xe8e4da,f:0xc4ccd4,c:0xe0c8a0,cb:0x8a8a92,sh:[0x6a8ad8,0xf4f4f4,0xd8483a,0x6ab87a],sign:'마을상사',sub:'첫 출근',sc:'#8a4a1a',p:['book','lamp','bowl','book'],n:{nm:'사수 선배',male:1,top:0x8ab8e8,jacket:null,bottom:0x3a3a48},me:'신입 사원',
@@ -58585,7 +58587,7 @@ function play(root,id,ctx){
   const key=new THREE.PointLight(0xfff0d8,.5,14);key.position.set(0,3.6,1.5);scene.add(key);
 
   /* ---- 취업 4종 전용 무대: 상대는 책상(식탁)에 앉고, 나는 그 옆에 선다 ---- */
-  const C2=/^c2_/.test(id),HOME=id==='c2_dress'||id==='c2_late',smokes=[];
+  const C2=/^c2_/.test(id),HOME=id==='c2_dress'||id==='c2_late',DIN=id==='c2_dinner',smokes=[];
   function board(w,h,px,x,y,z,draw){const cv=document.createElement('canvas');cv.width=px;cv.height=Math.round(px*h/w);draw(cv.getContext('2d'),cv.width,cv.height);
     const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));m.position.set(x,y,z);scene.add(m);return m}
   const sign=(title,sub,col,x,y,z)=>{BX(2.08,1.0,.06,0x8a6a48,x,y,z-.04);board(2,.92,400,x,y,z,(g,w,h)=>{g.fillStyle='#fbf8f2';g.fillRect(0,0,w,h);g.fillStyle=col;g.fillRect(0,0,w,16);g.textAlign='center';
@@ -58599,13 +58601,18 @@ function play(root,id,ctx){
   const plant=(x,z,s)=>{CY(.22*s,.17*s,.4*s,0xc8784a,x,.2*s,z);[[0,.72,0,.3],[.18,.95,.05,.2],[-.16,.9,-.03,.22],[0,1.15,0,.16]].forEach(([a,b,c,r])=>SP(r*s,0x4a8a48,x+a*s,b*s,z+c*s))};
   const DX=-.55,DZ=-.15;   // 책상(식탁) 가운데
   function c2Set(){
-    BX(16,.1,16,HOME?0xc89a6a:0x9aa4b4,0,-.05,0);for(let x=-7;x<7.5;x+=HOME?.62:1.3)BX(.018,.006,12,HOME?0xa87e52:0x8a94a4,x,.004,0);
-    const wall=HOME?0xf2e0cc:(id==='c2_coffee'?0xe4e8ee:0xe6e0d2);
+    BX(16,.1,16,HOME||DIN?0xc89a6a:0x9aa4b4,0,-.05,0);for(let x=-7;x<7.5;x+=HOME?.62:1.3)BX(.018,.006,12,HOME||DIN?0xa87e52:0x8a94a4,x,.004,0);
+    const wall=DIN?0xf0d8b0:HOME?0xf2e0cc:(id==='c2_coffee'?0xe4e8ee:0xe6e0d2);
     BX(14,6,.2,wall,0,3,-3.3);BX(14,.22,.1,shade(wall,.72),0,.11,-3.17);for(const x of[-5.4,5.4]){const w=BX(.2,6,9,shade(wall,.85),x,3,.9);w.rotation.y=x<0?.14:-.14}
     /* 의자 (앉는 사람은 +z, 등받이는 뒤) */
-    const seat=HOME?0xa8724a:0x3a4254;BX(.82,.12,.7,seat,DX,.68,DZ-.72);BX(.82,.85,.11,seat,DX,1.18,DZ-1.1);
-    if(HOME)for(const a of[-.34,.34])for(const b of[-.98,-.45])BX(.08,.66,.08,0x7a4a2a,DX+a,.33,DZ+b);else{CY(.07,.07,.55,0x8a8a94,DX,.34,DZ-.72);for(let i=0;i<5;i++){const a=i*1.256;BX(.42,.06,.08,0x55555e,DX+Math.cos(a)*.2,.08,DZ-.72+Math.sin(a)*.2).rotation.y=-a;SP(.07,0x1a1a20,DX+Math.cos(a)*.4,.07,DZ-.72+Math.sin(a)*.4)}}
-    if(HOME){   /* 식탁 */
+    const seat=DIN?0x8a3a2a:HOME?0xa8724a:0x3a4254;BX(.82,.12,.7,seat,DX,.68,DZ-.72);BX(.82,.85,.11,seat,DX,1.18,DZ-1.1);
+    if(HOME||DIN)for(const a of[-.34,.34])for(const b of[-.98,-.45])BX(.08,.66,.08,0x7a4a2a,DX+a,.33,DZ+b);else{CY(.07,.07,.55,0x8a8a94,DX,.34,DZ-.72);for(let i=0;i<5;i++){const a=i*1.256;BX(.42,.06,.08,0x55555e,DX+Math.cos(a)*.2,.08,DZ-.72+Math.sin(a)*.2).rotation.y=-a;SP(.07,0x1a1a20,DX+Math.cos(a)*.4,.07,DZ-.72+Math.sin(a)*.4)}}
+    if(DIN){   /* 고깃상 */
+      BX(2.6,.12,1.0,0xc8945a,DX,.9,DZ);for(const a of[-1,1])for(const b of[-.38,.38])BX(.13,.84,.13,0x7a4a2a,DX+a*1.16,.42,DZ+b);
+      CY(.4,.36,.1,0x3a3a42,DX,1.0,DZ+.06);CY(.33,.33,.03,0x18181c,DX,1.06,DZ+.06);for(const [a,b] of[[-.14,-.08],[.13,-.06],[0,.13]]){BX(.2,.05,.13,0xc87a4a,DX+a,1.1,DZ+.06+b)}
+      for(const [a,c] of[[-.95,0x8ab84a],[-.6,0xd8483a],[.62,0xf0d060]]){CY(.14,.1,.07,0xf8f4ec,DX+a,.995,DZ+.2);CY(.1,.1,.04,c,DX+a,1.03,DZ+.2)}
+      for(const a of[.92,1.12]){CY(.065,.065,.3,0x3a8a5a,DX+a,1.11,DZ-.12);CY(.028,.035,.11,0x3a8a5a,DX+a,1.31,DZ-.12)}}
+    else if(HOME){   /* 식탁 */
       BX(2.3,.1,.95,0xd8a870,DX,.9,DZ);BX(2.1,.09,.75,0xa87848,DX,.81,DZ);for(const a of[-1,1])for(const b of[-.36,.36])BX(.11,.82,.11,0x8a5a34,DX+a*1.02,.41,DZ+b);
       CY(.24,.22,.025,0xfafaf6,DX-.02,.965,DZ+.14);BX(.24,.04,.22,0xd89a4a,DX-.02,1.0,DZ+.14);BX(.2,.012,.18,0xf2d488,DX-.02,1.025,DZ+.14);
       mug(0x3a7ac8,DX+.5,.95,DZ+.05);CY(.09,.08,.34,0xf4f8fa,DX+.82,1.12,DZ-.15);CY(.093,.093,.08,0x4a9ae8,DX+.82,1.12,DZ-.15);
@@ -58616,7 +58623,13 @@ function play(root,id,ctx){
       BX(.62,.035,.22,0x4a4e58,DX-.04,.965,DZ-.12);for(let i=0;i<3;i++)BX(.54,.012,.035,0xc8ccd4,DX-.04,.988,DZ-.18+i*.062);SP(.05,0x2a2c34,DX+.4,.97,DZ-.1).scale.y=.6;
       mug(id==='c2_coffee'?0xf4f4f4:0xd8483a,DX+.66,.945,DZ-.08);sheets(DX+.98,.945,DZ+.08,id==='c2_copier'?14:6);
       BX(.66,.16,.07,0x3a2a20,DX,1.02,DZ+.4);board(.6,.12,300,DX,1.02,DZ+.437,(g,w,h)=>{g.fillStyle='#f4e8c8';g.fillRect(0,0,w,h);g.fillStyle='#3a2a20';g.font="900 40px 'Noto Sans KR','Malgun Gothic',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(D.n.nm,w/2,h/2+2)})}
-    if(id==='c2_dress'){
+    if(DIN){
+      sign('마을 숯불갈비','신입 환영 회식','#a82a1a',-3.0,2.55,-3.16);clock(7,0,2.0,2.9,-3.15);
+      BX(14,1.0,.08,0x7a4a2a,0,.5,-3.17);
+      [['삼겹살 14,000',.1,2.5],['냉면 8,000',3.2,2.2]].forEach(([s,x,y])=>{BX(1.7,.55,.05,0x5a2a1a,x,y,-3.18);board(1.6,.46,320,x,y,-3.14,(g,w,h)=>{g.fillStyle='#fff4d8';g.fillRect(0,0,w,h);g.fillStyle='#a82a1a';g.textAlign='center';g.textBaseline='middle';g.font="900 40px 'Noto Sans KR','Malgun Gothic',sans-serif";g.fillText(s,w/2,h/2+2,w-20)})});
+      for(const x of[-3.6,3.4]){BX(1.6,.1,.9,0xc8945a,x,.85,-2.2);BX(.16,.82,.16,0x7a4a2a,x,.41,-2.2);CY(.3,.27,.1,0x3a3a42,x,.95,-2.2);CY(.065,.065,.3,0x3a8a5a,x+.55,1.05,-2.1)}
+      for(let i=0;i<5;i++){const m=SP(.1,new THREE.MeshLambertMaterial({color:0xe8e8e8,transparent:true,opacity:.4,depthWrite:false}),DX,1.2,DZ);smokes.push(m)}}
+    else if(id==='c2_dress'){
       sign('면접 D-DAY','아침 8시','#b8405a',-3.0,2.55,-3.16);win(.35,2.3,-3.17);clock(8,0,2.0,2.9,-3.15);
       /* 침대 · 옷장 · 널브러진 옷 */
       BX(1.7,.42,2.2,0x8a5a3a,-3.45,.21,-2.0);BX(1.6,.2,2.1,0xf4f0ea,-3.45,.5,-2.0);BX(1.62,.16,1.3,0x6a8ad8,-3.45,.65,-1.6).rotation.y=.06;BX(.9,.18,.45,0xffffff,-3.45,.68,-2.75);BX(1.75,1.0,.12,0x7a4a2a,-3.45,.6,-3.08);
@@ -58831,10 +58844,10 @@ function play(root,id,ctx){
   function fitPer(p,h){const hb=new THREE.Box3().setFromObject(p.g),H=Math.max(1.2,hb.max.y-hb.min.y);p.g.scale.multiplyScalar(h/H)}
   function fb(top){const g=new THREE.Group();BX(.5,.9,.34,top,0,.9,0,g);BX(.36,.36,.36,0xffdcc0,0,1.55,0,g);return{g}}
   const MECO={t2_acrobat:'곡예사',t2_actor:'배우',t2_agent:'상담원',t2_arch:'고고학자',t2_barista:'바리스타',t2_baseball:'야구선수',t2_basketball:'농구선수',t2_blend:'가짜 식품업자',t2_cabin:'승무원',t2_cook:'요리',t2_creator:'크리에이터',t2_cult:'교주',t2_daycare:'어린이집 교사',t2_dent:'치과의사',t2_designer:'디자이너',t2_dev:'개발자',t2_diplomat:'외교관',t2_eng:'엔지니어',t2_farm:'농부',t2_film:'영화감독',t2_fin:'금융인',t2_fire:'소방관',t2_guide:'여행 가이드',t2_hair:'미용사',t2_hanmed:'한의사',t2_heavy:'건축·정비',t2_idol:'아이돌',t2_king:'지역의 왕',t2_lawyer:'법조인',t2_magic:'마술사',t2_merc:'불법 용병',t2_missk:'미스코리아',t2_monk:'스님',t2_nasa:'NASA 연구원',t2_nco:'부사관',t2_ocean:'해양 탐사원',t2_odds:'승부조작 브로커',t2_officer:'장교',t2_organ:'장기매매 브로커',t2_painter:'화가·사진작가',t2_pastor:'목사',t2_pharm:'약사',t2_piano:'피아니스트',t2_pilot:'전투기 조종사',t2_polar:'극지 연구원',t2_police:'경찰관',t2_politician:'정치인',t2_progamer:'프로게이머',t2_psy:'정신과 의사',t2_rapper:'래퍼',t2_reporter:'기자',t2_scam:'로맨스 스캠 사기꾼',t2_sf:'특수부대',t2_singer:'가수',t2_soccer:'축구선수',t2_spy:'정보요원',t2_swim:'수영선수',t2_tax:'회계·세무사',t2_teacher:'교사',t2_tomb:'도굴·밀렵꾼',t2_vet:'수의사',t2_voice:'보이스피싱 총책',t2_wine:'소믈리에',t2_wreck:'사이버 렉카'},PACO={t2_arch:'고고학자',t2_agent:'상담원',t2_barista:'바리스타',t2_cabin:'승무원',t2_cook:'요리',t2_daycare:'어린이집 교사',t2_dev:'개발자',t2_film:'영화감독',t2_fire:'소방관',t2_hair:'미용사',t2_heavy:'건축·정비',t2_monk:'스님',t2_nasa:'NASA 연구원',t2_nco:'장교',t2_pilot:'전투기 조종사',t2_polar:'극지 연구원',t2_police:'경찰관',t2_rapper:'래퍼',t2_reporter:'기자',t2_sf:'특수부대',t2_spy:'정보요원',t2_teacher:'교사',t2_wine:'소믈리에'};
-  let me=person({costume:MECO[id],noProp:true,male,age:/^c1/.test(id)?16:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:id==='c2_late'||id==='c2_coffee'||id==='c2_copier'?{top:0xf2f2f2,jacket:0x233a6a,bottom:0x202028,shoe:0x141418,skirt:false,tie:male?0x1c3a7a:null,ribbon:male?null:0x1c3a7a}:id==='c2_dress'?{top:0x9ad0e8,bottom:0x9ad0e8,jacket:null,tie:null,ribbon:null,skirt:false,shoe:0xf0a0b8}:Object.assign({},SS.outfit||{})});
+  let me=person({costume:MECO[id],noProp:true,male,age:/^c1/.test(id)?16:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:id==='c2_late'||id==='c2_coffee'||id==='c2_copier'||id==='c2_dinner'?{top:0xf2f2f2,jacket:0x233a6a,bottom:0x202028,shoe:0x141418,skirt:false,tie:male?0x1c3a7a:null,ribbon:male?null:0x1c3a7a}:id==='c2_dress'?{top:0x9ad0e8,bottom:0x9ad0e8,jacket:null,tie:null,ribbon:null,skirt:false,shoe:0xf0a0b8}:Object.assign({},SS.outfit||{})});
   if(!me)me=fb(0x2a3a5a);else fitPer(me,1.85);me.g.position.set(.62,0,2.3);me.g.rotation.y=Math.PI;scene.add(me.g);
   const N=D.n||{};const nOut={top:N.top||0xffffff,bottom:N.bottom||0x3a3a4a};if(N.jacket)nOut.jacket=N.jacket;if(N.tie)nOut.tie=N.tie;if(N.cap)nOut.cap=N.cap;if(N.helmet)nOut.helmet=N.helmet;if(N.bald)nOut.bald=true;if(/^c2/.test(id))Object.assign(nOut,{jacket:null,tie:null,ribbon:null,skirt:false});
-  let npc=person({costume:PACO[id],noProp:true,male:!!N.male,age:N.bald?60:id==='c2_copier'?36:/^c2/.test(id)?24:42,skin:0xf6d2b4,outfit:nOut});
+  let npc=person({costume:PACO[id],noProp:true,male:!!N.male,age:N.bald?60:id==='c2_dinner'?53:id==='c2_copier'?36:/^c2/.test(id)?24:42,skin:0xf6d2b4,outfit:nOut});
   if(!npc)npc=fb(N.top||0xffffff);else fitPer(npc,1.85);if(/^c[12]/.test(id))npc.g.position.set(-1.15,0,1.25);else npc.g.position.set(0,0,-.95);scene.add(npc.g);   // 공통 게임: 상대는 책상 앞에
   if(C2){
     npc.g.scale.multiplyScalar(2.05/1.85);me.g.scale.multiplyScalar(2.0/1.85);
@@ -58869,7 +58882,7 @@ function play(root,id,ctx){
     if(C2){   // 앉은 상대는 말할 때 손짓, 나는 상대를 바라본다
       const talk=sp===0&&lt<1.6;pose(npc,'sit',t);if(npc.arms&&talk)npc.arms[1].rotation.x=-1.5+Math.sin(t*9)*.18;if(npc.head){npc.head.rotation.y=.22;if(talk)npc.head.rotation.x=Math.sin(t*7)*.05}
       pose(me,sp===1&&lt<1.2?'wave':'idle',t+1.3);me.g.rotation.y=-1.5;npc.g.rotation.y=.12;
-      smokes.forEach((m,i)=>{const k=(t*.45+i/5)%1;m.position.set(2.55+Math.sin(i*2+t)*.22,1.42+k*1.3,-2.55);m.scale.setScalar(.6+k*.9);m.material.opacity=.6*(1-k)});
+      smokes.forEach((m,i)=>{const k=(t*.45+i/5)%1;const din=id==='c2_dinner';m.position.set((din?DX:2.55)+Math.sin(i*2+t)*(din?.12:.22),din?1.15+k*.6:1.42+k*1.3,din?DZ+.06:-2.55);m.scale.setScalar((din?.3:.6)+k*(din?.7:.9));m.material.opacity=(din?.35:.6)*(1-k)});
       const k=Math.min(1,t/2.2),e=1-Math.pow(1-k,3);cam.position.set(.2+Math.sin(t*.25)*.08,2.75-e*.15,5.9-e*.7);cam.lookAt(.12,1.3,-.7);
       renderer.render(scene,cam);return}
     pose(npc,sp===0&&lt<1.2?'wave':'idle',t);pose(me,sp===1&&lt<1.2?'wave':'idle',t+1.3);
@@ -60563,6 +60576,230 @@ function run(root,ctx){return new Promise(resolve=>{
 })}
 window.MINIGAMES=window.MINIGAMES||{};
 MINIGAMES.c2_copier={title:'폭주하는 복사기',run};
+})();
+
+</script>
+<script type="text/plain" id="__mod:minigames/c2_dinner.js">
+/* ===== 🍻 첫 회식 생존기 (취업 공통 미니게임) =====
+ * 3D 게임. 막내가 되어 고기를 굽고, 선배들 부탁을 들어주고, 건배사를 받고, 마지막에 2차를 피해 집에 간다.
+ * W A S D : 걷기 / K : 집기 · 올리기 · 뒤집기 · 담기 · 건네기 · 건배
+ * 시간 제한 없음. 실수 = 고기 태움 · 부탁 놓침 · 잘못 건넴 · 건배 놓침 · 부딪힘 · 2차에 붙잡힘
+ * 등급 0~1 S · 2~4 A · 5~7 B · 8+ C */
+(function(){
+const gradeOf=f=>f<=1?'S':f<=4?'A':f<=7?'B':'C';
+const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* 시작·결과 화면 모양은 '거대 시험지'와 같다 */
+const CSS=`#mgDin{position:absolute;inset:0;background:#2a2a38;overflow:hidden;user-select:none;-webkit-user-select:none;font-family:'Do Hyeon','Noto Sans KR','Malgun Gothic',sans-serif;color:#fff}
+#mgDin canvas{display:block;height:100%}
+#mgDin .hud{position:absolute;left:0;top:0;display:flex;justify-content:space-between;padding:12px 18px 0;font-size:22px;text-shadow:0 2px 6px #000;pointer-events:none;box-sizing:border-box}
+#mgDin .side{position:absolute;right:0;top:0;bottom:0;background:#34303e;border-left:5px solid #e87a5a;display:flex;flex-direction:column;gap:10px;padding:10px;box-sizing:border-box;pointer-events:none}
+#mgDin .card{background:#fff8e6;color:#2a1a20;border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.6;word-break:keep-all}
+#mgDin .card b{display:block;font-weight:400;font-size:20px;color:#8a4a1a}
+#mgDin .card .ok{color:#8a8a8a;text-decoration:line-through}
+#mgDin .card small{font-size:14px;color:#6a5a5a;font-family:'Noto Sans KR','Malgun Gothic',sans-serif}
+#mgDin .legend{position:absolute;left:0;bottom:10px;width:max-content;max-width:70%;padding:6px 16px;border-radius:999px;background:rgba(20,12,24,.8);text-align:center;font-size:16px;pointer-events:none}
+#mgDin .msg{position:absolute;left:0;bottom:64px;text-align:center;font-size:28px;text-shadow:0 3px 10px #000,0 0 6px #000;pointer-events:none;opacity:0;transition:opacity .25s;padding:0 16px;word-break:keep-all;box-sizing:border-box}
+#mgDin .msg.on{opacity:1}
+#mgDin .ov{position:absolute;inset:0;z-index:2;background:rgba(20,12,6,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;word-break:keep-all}
+#mgDin .ov h2{margin:0;font-size:44px;font-weight:400;color:#ffd447}
+#mgDin .ov p{margin:0;font-size:20px;line-height:1.7;max-width:660px;font-family:'Noto Sans KR','Malgun Gothic',sans-serif}
+#mgDin .ov .g{font-size:96px;line-height:1;color:#ff5a4a;text-shadow:0 4px 0 #0008}
+#mgDin .ov button{font:inherit;font-size:24px;padding:14px 44px;border:0;border-radius:14px;background:#ffd447;color:#2a1a08;cursor:pointer}`;
+
+function run(root,ctx){return new Promise(resolve=>{
+  ctx=ctx||{};
+  if(!document.getElementById('mgDinCss')){const s=document.createElement('style');s.id='mgDinCss';s.textContent=CSS;document.head.appendChild(s)}
+  const W3=window.W3D||{};const SS=(typeof S!=='undefined'&&S)||{};const male=ctx.male!==false,LK=SS.look||null;
+  const wrap=document.createElement('div');wrap.id='mgDin';root.appendChild(wrap);
+  const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.shadowMap.enabled=true;wrap.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0x2a1c18);
+  const cam=new THREE.PerspectiveCamera(48,1,.1,120);
+  scene.add(new THREE.HemisphereLight(0xfff6ea,0x605868,.72));
+  const sun=new THREE.DirectionalLight(0xfff0d8,.45);sun.position.set(-5,13,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+  Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12});scene.add(sun);
+  const M=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o||{}));
+  const MB=(c,o)=>new THREE.MeshBasicMaterial(Object.assign({color:c},o||{}));
+  const put=(m,x,y,z,par)=>{m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;(par||scene).add(m);return m};
+  const BX=(w,h,d,c,x,y,z,par)=>put(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),typeof c==='number'?M(c):c),x,y,z,par);
+  const CY=(rt,rb,h,c,x,y,z,par)=>put(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,18),typeof c==='number'?M(c):c),x,y,z,par);
+  const SP=(r,c,x,y,z,par,s)=>{const m=put(new THREE.Mesh(new THREE.SphereGeometry(r,12,9),typeof c==='number'?M(c):c),x,y,z,par);if(s)m.scale.set(s[0],s[1],s[2]);return m};
+  const G=(par,x,y,z)=>{const g=new THREE.Group();g.position.set(x||0,y||0,z||0);(par||scene).add(g);return g};
+  const label=(s,x,y,z,par,wd,bg,fg)=>{const c=document.createElement('canvas');c.width=384;c.height=72;const g=c.getContext('2d');
+    const paint=(t,b,f)=>{g.clearRect(0,0,384,72);g.fillStyle=b||'rgba(255,250,236,.96)';g.fillRect(6,8,372,56);g.fillStyle=f||'#2a1a24';g.font="900 36px 'Noto Sans KR','Malgun Gothic',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(t,192,38,356)};
+    paint(s,bg,fg);const tx=new THREE.CanvasTexture(c);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));const w=wd||2;sp.scale.set(w,w*.1875,1);sp.position.set(x,y,z);sp.renderOrder=5;(par||scene).add(sp);
+    sp.set=(t,b,f)=>{paint(t,b,f);tx.needsUpdate=true};return sp};
+  const person=(o,h)=>{let p=null;try{p=W3.person(Object.assign({noProp:true,age:28},o))}catch(e){}
+    if(!p){const g=new THREE.Group();BX(.5,.9,.34,(o.outfit||{}).top||0x5a6a8a,0,.65,0,g);BX(.4,.4,.4,0xffdcc0,0,1.35,0,g);scene.add(g);return{g}}
+    const b=new THREE.Box3().setFromObject(p.g);p.g.scale.multiplyScalar((h||2.05)/Math.max(1,b.max.y-b.min.y));scene.add(p.g);return p};
+  const pose=(p,n,t)=>{if(W3.pose&&p.g.children.length)try{W3.pose(p,n,t)}catch(e){}};
+
+
+  /* ---- 고깃집 ---- */
+  BX(19,.2,12,0xa87a50,0,-.1,.3);for(let x=-9;x<9.5;x+=1.1)BX(.03,.012,12,0x8a603c,x,.006,.3);
+  BX(19,4.6,.3,0xf0d8b0,0,2.2,-5.85);BX(19,1.2,.1,0x7a4a2a,0,.6,-5.65);BX(.3,4.6,12,0xe0c49c,-9.6,2.2,.3);BX(.3,4.6,12,0xe0c49c,9.6,2.2,.3);
+  [['삼겹살 14,000',-6],['마을 숯불갈비',0],['냉면 8,000',6]].forEach(([s,x])=>{BX(3.4,.8,.08,0x5a2a1a,x,3.2,-5.68);const c=document.createElement('canvas');c.width=384;c.height=80;const g=c.getContext('2d');g.fillStyle='#fff4d8';g.fillRect(0,0,384,80);g.fillStyle='#a82a1a';g.font="900 40px 'Noto Sans KR','Malgun Gothic',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(s,192,42,360);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.66),MB(0xffffff,{map:new THREE.CanvasTexture(c)}));m.position.set(x,3.2,-5.63);scene.add(m)});
+  /* 긴 상 */
+  const TZ=-.2,WZ=1.25;   // 상 가운데 · 내가 일하는 줄
+  BX(11.6,.12,1.6,0xc8945a,0,.86,TZ);for(const x of[-5.5,-1.9,1.9,5.5])for(const s of[-.6,.6])BX(.14,.82,.14,0x7a4a2a,x,.41,TZ+s);
+
+  /* 불판 */
+  const GX=[-2.8,0,2.8];
+  const grills=GX.map(x=>{CY(.6,.55,.14,0x3a3a42,x,.99,TZ+.2);CY(.5,.5,.04,0x18181c,x,1.07,TZ+.2);for(let i=-3;i<=3;i++)BX(.025,.015,Math.sqrt(1-(i/3.4)**2)*.9,0x6a6a72,x+i*.13,1.095,TZ+.2);
+    const meat=G(null,x,1.15,TZ+.2);const mt=M(0xe86a6a);for(const [a,b] of[[-.19,-.12],[.19,-.1],[0,.18]]){const m=BX(.3,.08,.2,mt,a,0,b,meat);BX(.3,.012,.04,0xfff0e8,0,.046,0,m)}meat.visible=false;
+    const tag=label('',x,1.75,TZ+.7,null,1.9);tag.visible=false;
+    return{x,meat,mt,tag,st:0,t:0,smoke:[0,1,2].map(()=>{const s=SP(.12,new THREE.MeshLambertMaterial({color:0xd8d8d8,transparent:true,opacity:.5,depthWrite:false}),x,1.3,TZ+.2);s.castShadow=false;s.visible=false;return s})}});
+  /* 반찬 */
+  for(const x of[-4.6,-1.4,1.4,4.6]){CY(.17,.13,.08,0xf8f4ec,x-.2,.96,TZ+.25);CY(.13,.13,.04,0x8ab84a,x-.2,1.0,TZ+.25);CY(.14,.1,.07,0xf8f4ec,x+.22,.955,TZ+.45);CY(.1,.1,.04,0xd8483a,x+.22,.99,TZ+.45);CY(.07,.07,.34,0x3a8a5a,x+.55,1.09,TZ-.2);CY(.03,.04,.12,0x3a8a5a,x+.55,1.32,TZ-.2)}
+
+  /* ---- 선배들 (상 뒤에서 앞을 보고 앉는다) ---- */
+  const SZ0=TZ-1.3;
+  const PEOPLE=[['이 주임',0,0xe89ab0,28,-4.2],['김 대리',1,0x6a9ad8,33,-1.4],['부장님',1,0xf2f2f2,53,1.4],['최 과장',0,0xb89ad8,42,4.2]];
+  const mates=PEOPLE.map(([nm,m,top,age,x])=>{BX(.85,.12,.7,0x8a3a2a,x,.7,SZ0-.05);BX(.85,.75,.12,0x8a3a2a,x,1.15,SZ0-.42);for(const a of[-.34,.34])for(const b of[-.32,.24])BX(.09,.66,.09,0x5a2a1a,x+a,.33,SZ0+b);
+    const p=person({male:!!m,age,outfit:{top,jacket:nm==='부장님'?0x5a4a3a:null,tie:nm==='부장님'?0x8a2a2a:null,bottom:0x2e2e3a,skirt:false}},2.0);p.g.position.set(x,.2,SZ0);
+    return{nm,p,x,req:null,wait:0,tag:label(nm,x,2.8,SZ0,null,2.4),name:nm}});
+
+  /* ---- 셀프 코너 ---- */
+  const CZ=4.6;
+  const STATIONS=[['meat','생고기',-6.4],['water','물',-3.8],['spoon','수저',-1.2],['leaf','상추',1.4],['soda','사이다',4.0]];
+  const NAME={meat:'생고기 접시',water:'물병',spoon:'수저',leaf:'상추 바구니',soda:'사이다'};
+  BX(12.8,.7,.8,0x8a5a36,-1.2,.35,CZ);BX(13,.08,.9,0xe8d8b8,-1.2,.74,CZ);
+  const itemMesh=(k,par,x,y,z)=>{const g=G(par,x,y,z);
+    if(k==='meat'){CY(.3,.26,.06,0xf8f8f4,0,.03,0,g);for(const a of[-.12,.04,.18])BX(.12,.07,.34,0xe86a6a,a-.03,.1,0,g)}
+    else if(k==='water'){CY(.13,.13,.42,new THREE.MeshLambertMaterial({color:0x8ac8f0,transparent:true,opacity:.75}),0,.21,0,g);CY(.07,.07,.08,0x3a78c8,0,.46,0,g)}
+    else if(k==='spoon'){BX(.42,.05,.34,0xc8a070,0,.03,0,g);for(const a of[-.1,0,.1]){BX(.035,.03,.3,0xd0d4dc,a,.07,0,g);SP(.045,0xd0d4dc,a,.075,.13,g,[1,.35,1.2])}}
+    else if(k==='leaf'){CY(.26,.18,.14,0xc8a060,0,.07,0,g);for(const [a,b] of[[-.1,-.05],[.1,0],[0,.1],[.02,-.11]])SP(.13,0x5aaa4a,a,.17,b,g,[1,.45,1])}
+    else{CY(.1,.1,.38,0x4ab870,0,.19,0,g);CY(.101,.101,.12,0xf4f8f4,0,.2,0,g);CY(.04,.07,.1,0x4ab870,0,.43,0,g)}
+    return g};
+  STATIONS.forEach(([k,n,x])=>{for(const s of[-.42,.42])itemMesh(k,null,x+s,.78,CZ);label(n,x,1.75,CZ+.1,null,1.7)});
+  /* 출입문 */
+  BX(.2,2.8,1.9,0x6a3a22,9.42,1.4,2.6);BX(.06,1.6,1.4,MB(0xbfe4f4),9.3,1.65,2.6);const doorTag=label('🚪 출입문',8.7,3.2,2.6,null,2);
+
+  /* ---- 방해 ---- */
+  const aunt={x:-7,dir:1,z:2.9};aunt.p=person({male:false,age:55,outfit:{top:0xd86a5a,jacket:null,tie:null,ribbon:null,bottom:0x4a4a5a,skirt:false}},1.95);
+  const pot=G(null,0,0,0);CY(.34,.26,.26,0x2a2a30,0,0,0,pot);CY(.3,.3,.03,0xd8583a,0,.14,0,pot);
+  const drunk={x:6,z:2.2,on:false};drunk.p=person({male:true,age:45,outfit:{top:0xf2f2f2,jacket:null,tie:0x3a6ac8,bottom:0x3a3a4a,skirt:false}},2.1);drunk.p.g.visible=false;drunk.tag=label('술 취한 박 차장: 2차 가자~',0,2.9,0,null,3.2,'#e84a3a','#fff');drunk.tag.visible=false;
+
+  /* ---- 나 ---- */
+  const me=person({male,age:24,skin:LK?LK.skin:undefined,hair:LK?LK.hair:undefined,look:LK,outfit:{top:0xf2f2f2,jacket:null,tie:male?0x1c3a7a:null,ribbon:male?null:0x1c3a7a,bottom:0x2a2e3a,shoe:0x141418,skirt:false,hood:null,cap:null,hat:0,bag:null,costume:null}});
+  const P={x:0,z:3,yaw:Math.PI,stun:0,safe:0,hold:null};
+  let held=null;const setHold=k=>{P.hold=k;if(held){scene.remove(held);held=null}if(k)held=itemMesh(k,null,0,0,0)};
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.55,.06,8,28),MB(0x2ac8ff));ring.rotation.x=-Math.PI/2;scene.add(ring);
+  const aim=new THREE.Mesh(new THREE.ConeGeometry(.22,.45,4),MB(0xffd447,{depthTest:false}));aim.rotation.x=Math.PI;aim.renderOrder=8;aim.visible=false;scene.add(aim);
+
+  /* ---- 화면 글자 ---- */
+  const el=c=>{const d=document.createElement('div');d.className=c;wrap.appendChild(d);return d};
+  const hud=el('hud'),side=el('side'),legend=el('legend'),msg=el('msg');const goalEl=document.createElement('div'),holdEl=document.createElement('div');goalEl.className=holdEl.className='card';side.append(goalEl,holdEl);
+  legend.textContent='W A S D 걷기 · K 집기 / 올리기 / 뒤집기 / 담기 / 건네기 / 건배';
+  const NEED_MEAT=6,NEED_REQ=6;
+  let fails=0,state='ready',phase='party',t=0,raf=0,last=performance.now(),done=false,msgT=0,cooked=0,served=0,reqT=1.5,toastT=17,toast=0,cheer=0;
+  const say=(s,sec)=>{msg.textContent=s;msg.classList.add('on');msgT=sec||1.6};
+  const draw=()=>{hud.innerHTML=`<span>🍻 첫 회식 생존기</span><span>💥 실수 ${fails}</span>`;
+    goalEl.innerHTML=phase==='party'?`<b>📋 막내의 임무</b><div class="${cooked>=NEED_MEAT?'ok':''}">🥓 고기 굽기 ${Math.min(cooked,NEED_MEAT)}/${NEED_MEAT}</div><div class="${served>=NEED_REQ?'ok':''}">🙋 부탁 들어주기 ${Math.min(served,NEED_REQ)}/${NEED_REQ}</div><small>고기: 생고기 → 불판 → <b style="display:inline;font-size:14px">뒤집어!</b> → 담기</small>`:'<b>🏃 마지막 임무</b>2차를 피해<br>출입문으로!';
+    holdEl.innerHTML='<b>✋ 손에 든 것</b>'+(P.hold?NAME[P.hold]:'없음')};
+  let ov=null,ovGo=null;
+  function overlay(html,btn,go){ov=el('ov');ov.innerHTML=html+`<button>${btn} (K)</button>`;ovGo=()=>{const o=ov;ov=null;ovGo=null;o.remove();go()};ov.querySelector('button').onclick=()=>ovGo&&ovGo()}
+  const miss=(s,sec)=>{fails++;say(s,sec||2);draw()};
+
+  /* ---- 불판 ---- 0 빔 · 1 앞면 · 2 뒤집기 · 3 뒷면 · 4 다 익음 · 5 탐 */
+  const COOK=4.5,WIN=4.5;
+  const gSet=(g,st)=>{g.st=st;g.t=0;g.meat.visible=st>0;g.tag.visible=st>0;
+    g.mt.color.set([0,0xe86a6a,0xe89a7a,0xc87a4a,0xa85a2a,0x241c18][st]||0xe86a6a);
+    if(st===1||st===3)g.tag.set('지글지글…','rgba(255,250,236,.9)','#7a5a4a');else if(st===2)g.tag.set('🔄 뒤집어!','#ffd447','#2a1a08');else if(st===4)g.tag.set('✅ 담아!','#3ac86a','#fff');else if(st===5)g.tag.set('🔥 탔다!','#e84a3a','#fff')};
+
+  /* ---- 행동 ---- */
+  const near=()=>{let best=null,bd=9;
+    const see=(d,lim,o)=>{if(d<lim&&d<bd){bd=d;best=o}};
+    if(phase!=='party')return null;
+    grills.forEach(g=>see(Math.hypot(P.x-g.x,P.z-WZ),.85,{kind:'grill',g,x:g.x,z:TZ+.2,y:2.3}));
+    mates.forEach(a=>{if(a.req)see(Math.hypot(P.x-a.x,P.z-WZ),.85,{kind:'give',a,x:a.x,z:SZ0,y:3.35})});
+    STATIONS.forEach(([k,n,x])=>see(Math.hypot(P.x-x,P.z-(CZ-.95)),1.25,{kind:'st',k,x,z:CZ,y:2.3}));
+    return best};
+  function act(){
+    if(state!=='play')return;
+    if(toast>0){toast=0;cheer=1.2;say('"위하여~!!" 🍻',1.4);return}
+    if(P.stun>0)return;const n=near();if(!n)return;
+    if(n.kind==='st'){if(P.hold===n.k){setHold(null);say(NAME[n.k]+' 내려놨다',.9)}else{setHold(n.k);say(NAME[n.k],.9)}}
+    else if(n.kind==='grill'){const g=n.g;
+      if(g.st===0){if(P.hold!=='meat'){say('생고기를 가져오자',1.2);return}setHold(null);gSet(g,1);say('치이익—',.9)}
+      else if(g.st===2){gSet(g,3);say('휙! 뒤집었다',.9)}
+      else if(g.st===4){gSet(g,0);cooked++;say(pick(['노릇노릇!','딱 좋게 익었다!','"오, 막내 고기 잘 굽네!"']),1.3)}
+      else if(g.st===5){gSet(g,0);say('탄 고기를 치웠다',1)}
+      else say('아직 덜 익었다',.9)}
+    else if(n.kind==='give'){const a=n.a;
+      if(P.hold!==a.req){if(!P.hold||P.hold==='meat'){say(`${a.nm}: "${NAME[a.req]} 좀 부탁해"`,1.3);return}miss(`${a.nm}: "어… ${NAME[a.req]} 달라고 했는데"`)}
+      else{itemMesh(a.req,scene,a.x+.15,.92,TZ-.5);const m=scene.children[scene.children.length-1];setTimeout(()=>scene.remove(m),5000);setHold(null);a.req=null;a.tag.set(a.nm);served++;say(`${a.nm}: "${pick(['고마워!','센스 있네~','역시 막내!'])}"`,1.4)}}
+    draw();check()}
+  function check(){if(phase==='party'&&cooked>=NEED_MEAT&&served>=NEED_REQ){phase='escape';toast=0;mates.forEach(a=>{a.req=null;a.tag.set(a.nm)});grills.forEach(g=>gSet(g,0));setHold(null);
+    drunk.on=true;drunk.x=clamp(P.x>0?P.x-6:P.x+6,-7,7);drunk.z=2.4;drunk.p.g.visible=true;drunk.tag.visible=true;doorTag.set('🚪 여기로 탈출!','#ffd447','#2a1a08');say('부장님: "자~ 2차 가야지!"  도망쳐!',3);draw()}}
+  function finish(){state='over';const g=gradeOf(fails),result={score:Math.round(1000+Math.max(0,8-fails)*125),grade:g,stats:{fails}};
+    overlay(`<h2>🍻 회식 생존 성공!</h2><div class="g">${g}</div><p>${fails?`실수 ${fails}번. `:'완벽한 막내였다. '}${g==='S'?'"저 신입, 어디서 고기 배웠대?" 다음 날까지 칭찬이 자자하다.':g==='A'?'"어제 수고했어~" 첫 회식을 무사히 넘겼다.':g==='B'?'옷에 고기 냄새를 가득 안고 겨우 집에 왔다.':'탄 고기 냄새가 아직도 코끝에 맴돈다…'}</p>`,'집으로',()=>end(result))}
+  function end(r){if(done)return;done=true;cancelAnimationFrame(raf);removeEventListener('keydown',kd,true);removeEventListener('keyup',ku,true);removeEventListener('resize',rs);removeEventListener('blur',clr);
+    try{renderer.dispose();renderer.forceContextLoss()}catch(e){}resolve(r)}
+  /* ---- 입력 (한글 입력 상태에서도 되게 자판 위치로 읽는다) ---- */
+  const keys={};const CODE={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',ArrowUp:'w',ArrowLeft:'a',ArrowDown:'s',ArrowRight:'d',KeyK:'k'};
+  const kd=e=>{const k=CODE[e.code];if(!k)return;e.preventDefault();e.stopPropagation();if(k==='k'){if(!e.repeat){if(ovGo)ovGo();else act()}}else keys[k]=1};
+  const ku=e=>{const k=CODE[e.code];if(k)keys[k]=0};const clr=()=>{for(const k in keys)keys[k]=0};
+  addEventListener('keydown',kd,true);addEventListener('keyup',ku,true);addEventListener('blur',clr);
+  function rs(){const W=wrap.clientWidth||innerWidth,H=wrap.clientHeight||innerHeight,PW=Math.round(clamp(W*.23,200,280)),VW=Math.max(320,W-PW);
+    renderer.setSize(VW,H,false);renderer.domElement.style.width=VW+'px';side.style.width=PW+'px';hud.style.width=msg.style.width=VW+'px';legend.style.left=Math.max(8,(VW-legend.offsetWidth)/2)+'px';
+    cam.aspect=VW/H;cam.fov=clamp(2*Math.atan(.53/cam.aspect)*180/Math.PI,40,78);cam.updateProjectionMatrix()}
+  addEventListener('resize',rs);
+
+  /* 걸을 수 있는 곳: 상 앞쪽과 셀프 코너 앞 */
+  const clampP=(x,z)=>[clamp(x,-8.9,8.9),clamp(z,WZ-.15,CZ-.9)];
+  function bump(s,fx,fz){P.safe=1.8;P.stun=.4;const d=Math.hypot(P.x-fx,P.z-fz)||1;[P.x,P.z]=clampP(P.x+(P.x-fx)/d*.7,P.z+(P.z-fz)/d*.7);setHold(null);miss(s)}
+
+  function world(dt){
+    /* 서빙 이모님 */
+    aunt.x+=aunt.dir*2.3*dt;if(aunt.x>7.6){aunt.x=7.6;aunt.dir=-1}if(aunt.x<-7.6){aunt.x=-7.6;aunt.dir=1}
+    if(P.safe<=0&&Math.hypot(P.x-aunt.x,P.z-aunt.z)<.8)bump('이모님: "뜨거워요, 뜨거워!" 💥',aunt.x,aunt.z);
+    if(phase==='escape'){const dx=P.x-drunk.x,dz=P.z-drunk.z,d=Math.hypot(dx,dz)||1;drunk.x+=dx/d*2.5*dt;drunk.z+=dz/d*2.5*dt;
+      if(P.safe<=0&&d<.85){bump('박 차장: "어딜 가~ 한 잔 더!" 🍺',drunk.x,drunk.z);drunk.x=clamp(P.x-5,-7,7);P.safe=2.2}
+      if(P.x>8.2&&Math.abs(P.z-2.6)<1.2)finish();return}
+    /* 부탁 */
+    reqT-=dt;const open=mates.filter(a=>a.req);
+    if(reqT<=0&&open.length<2&&served+open.length<NEED_REQ){const a=pick(mates.filter(a=>!a.req));a.req=pick(['water','spoon','leaf','soda']);a.wait=22;reqT=rnd(2.5,4.5);a.tag.set(`${a.nm}: ${NAME[a.req]}!`,'#fff4c8','#2a1a24')}
+    mates.forEach(a=>{if(!a.req)return;a.wait-=dt;if(a.wait<7&&a.wait+dt>=7)a.tag.set(`💢 ${NAME[a.req]}…!`,'#e84a3a','#fff');if(a.wait<=0){a.req=null;a.tag.set(a.nm);miss(`${a.nm}: "됐어, 내가 가져올게…"`)}});
+    /* 불판 */
+    grills.forEach(g=>{if(!g.st||g.st===5)return;g.t+=dt;
+      if((g.st===1||g.st===3)&&g.t>=COOK)gSet(g,g.st+1);else if((g.st===2||g.st===4)&&g.t>=WIN){gSet(g,5);miss('🔥 고기가 탔다!')}});
+    /* 건배사 */
+    if(toast>0){toast-=dt;if(toast<=0){toast=0;miss('부장님: "막내는 잔 안 드나?"')}else if(msgT<.2)say(`부장님: "자, 건배~!" K를 눌러! (${Math.ceil(toast)})`,.3)}
+    else{toastT-=dt;if(toastT<=0){toast=3.5;toastT=rnd(16,24);say('부장님: "자, 건배~!" K를 눌러! (4)',.4)}}}
+
+  function step(dt){
+    t+=dt;if(msgT>0){msgT-=dt;if(msgT<=0)msg.classList.remove('on')}
+    if(P.stun>0)P.stun-=dt;if(P.safe>0)P.safe-=dt;if(cheer>0)cheer-=dt;
+    let moving=false;
+    if(state==='play'&&P.stun<=0){
+      let ix=(keys.d||0)-(keys.a||0),iz=(keys.s||0)-(keys.w||0);const n=Math.hypot(ix,iz);
+      if(n>0){ix/=n;iz/=n;moving=true;[P.x,P.z]=clampP(P.x+ix*4.6*dt,P.z+iz*4.6*dt);P.yaw=Math.atan2(ix,iz)}}
+    if(state==='play')world(dt);
+    me.g.position.set(P.x,0,P.z);me.g.rotation.y=P.yaw;me.g.rotation.z=P.stun>0?Math.sin(t*24)*.15:0;
+    pose(me,moving?'walk':'idle',t);
+    if(P.hold&&me.arms){me.arms[0].rotation.set(-1.25,0,-.12);me.arms[1].rotation.set(-1.25,0,.12)}
+    if(cheer>0&&me.arms)me.arms[1].rotation.set(-2.7,0,.15);
+    if(held){held.position.set(P.x+Math.sin(P.yaw)*.62,1.0,P.z+Math.cos(P.yaw)*.62);held.rotation.y=P.yaw}
+    aunt.p.g.position.set(aunt.x,0,aunt.z);aunt.p.g.rotation.y=aunt.dir*Math.PI/2;pose(aunt.p,state==='play'?'walk':'idle',t);if(aunt.p.arms)aunt.p.arms.forEach(a=>a.rotation.x=-1.2);
+    pot.position.set(aunt.x+aunt.dir*.62,1.05,aunt.z);
+    if(drunk.on){drunk.p.g.position.set(drunk.x,0,drunk.z);drunk.p.g.rotation.y=Math.atan2(P.x-drunk.x,P.z-drunk.z);drunk.p.g.rotation.z=Math.sin(t*5)*.12;pose(drunk.p,state==='play'?'walk':'idle',t);drunk.tag.position.set(drunk.x,2.9,drunk.z)}
+    mates.forEach((a,i)=>{pose(a.p,'sit',t+i);if(a.p.legs)a.p.legs.forEach(l=>{l.rotation.x=-1.45;if(l.userData.knee)l.userData.knee.rotation.x=1.4});
+      if((toast>0||cheer>0)&&a.p.arms)a.p.arms[1].rotation.set(-2.6,0,.2);else if(a.req&&a.p.arms)a.p.arms[1].rotation.set(-2.5+Math.sin(t*8)*.25,0,.3)});
+    grills.forEach(g=>g.smoke.forEach((s,i)=>{s.visible=g.st>0;if(!s.visible)return;const k=(t*.5+i/3)%1;s.position.set(g.x+Math.sin(i*2+t*2)*.15,1.25+k*.8,TZ+.2);s.scale.setScalar(.4+k*.9);s.material.opacity=(g.st===5?.8:.35)*(1-k);s.material.color.set(g.st===5?0x3a3434:0xe8e8e8)}));
+    ring.position.set(P.x,.06,P.z);
+    const n=state==='play'?near():null;aim.visible=!!n;if(n)aim.position.set(n.x,n.y+Math.sin(t*7)*.1,n.z);
+    cam.position.set(P.x*.12,10.6,11.6);cam.lookAt(P.x*.12,.3,.1)}
+  function loop(now){if(done)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+    try{step(dt);renderer.render(scene,cam)}catch(e){console.warn('[회식 생존기]',e);end(null);return}raf=requestAnimationFrame(loop)}
+  draw();rs();
+  overlay(`<h2>🍻 첫 회식 생존기</h2><p>입사 첫 회식, 막내의 시간이 왔다! 고기를 굽고 선배들 부탁을 챙기자.<br>부장님의 건배사는 놓치면 안 되고, 마지막엔 2차를 피해 집에 가야 한다.</p><p>W A S D 걷기 · K 집기 / 올리기 / 뒤집기 / 담기 / 건네기 / 건배<br>"뒤집어!" "담아!"가 뜨면 타기 전에! 뜨거운 찌개를 든 이모님 조심!</p>`,'시작하기',()=>{state='play';say('"고기는 내가 맡는다!"',1.8)});
+  window.__dinDbg={P,keys,act,step,grills,mates,aunt,drunk,STATIONS,CZ,WZ,setHold,draw,check,set cooked(v){cooked=v},set served(v){served=v},set toastT(v){toastT=v},get state(){return state},get phase(){return phase},get fails(){return fails},get toast(){return toast}};
+  raf=requestAnimationFrame(loop);
+})}
+window.MINIGAMES=window.MINIGAMES||{};
+MINIGAMES.c2_dinner={title:'첫 회식 생존기',run};
 })();
 
 </script>
