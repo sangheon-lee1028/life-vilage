@@ -160,9 +160,14 @@ function run(root,ctx){return new Promise(resolve=>{
   const kd=e=>{const k=CODE[e.code];if(!k)return;e.preventDefault();e.stopPropagation();if(k==='k'){if(!e.repeat){if(ovGo)ovGo();else act()}}else keys[k]=1};
   const ku=e=>{const k=CODE[e.code];if(k)keys[k]=0};const clr=()=>{for(const k in keys)keys[k]=0};
   addEventListener('keydown',kd,true);addEventListener('keyup',ku,true);addEventListener('blur',clr);
+  /* 화면 비율이 달라도 pts 가 다 들어오도록 거리와 바라보는 곳을 잡는다 */
+  const fit=(pts,dir,ty,tz)=>{cam.fov=40;cam.updateProjectionMatrix();const u=new THREE.Vector3(...dir).normalize(),v=new THREE.Vector3(),T=new THREE.Vector3(0,ty,tz);
+    const at=d=>{T.z=tz;let x=0,y0=0,y1=0;for(let k=0;k<8;k++){cam.position.copy(T).addScaledVector(u,d);cam.lookAt(T);cam.updateMatrixWorld();x=0;y0=9;y1=-9;for(const p of pts){v.set(p[0],p[1],p[2]).project(cam);x=Math.max(x,Math.abs(v.x));y0=Math.min(y0,v.y);y1=Math.max(y1,v.y)}if(k<7)T.z-=((y0+y1)/2-.01)*d*.4}return x<=.97&&y1-y0<=1.74};
+    let lo=6,hi=70;for(let i=0;i<24;i++){const m=(lo+hi)/2;if(at(m))hi=m;else lo=m}at(hi);return{d:hi,u,tz:T.z,ty}};
+  let view=null;
   function rs(){const W=wrap.clientWidth||innerWidth,H=wrap.clientHeight||innerHeight,PW=Math.round(clamp(W*.23,200,280)),VW=Math.max(320,W-PW);
     renderer.setSize(VW,H,false);renderer.domElement.style.width=VW+'px';side.style.width=PW+'px';hud.style.width=msg.style.width=VW+'px';legend.style.left=Math.max(8,(VW-legend.offsetWidth)/2)+'px';
-    cam.aspect=VW/H;cam.fov=clamp(2*Math.atan(.53/cam.aspect)*180/Math.PI,40,78);cam.updateProjectionMatrix()}
+    cam.aspect=VW/H;view=fit([[-7.6,1.8,CZ+.2],[7.6,1.8,CZ+.2],[-9,0,2.6],[9.4,3.2,2.6],[-7,3.6,-5.6],[7,3.6,-5.6],[0,0,CZ+.7]],[0,10.3,11.5],.3,.1)}
   addEventListener('resize',rs);
 
   /* 걸을 수 있는 곳: 상 앞쪽과 셀프 코너 앞 */
@@ -208,7 +213,7 @@ function run(root,ctx){return new Promise(resolve=>{
     grills.forEach(g=>g.smoke.forEach((s,i)=>{s.visible=g.st>0;if(!s.visible)return;const k=(t*.5+i/3)%1;s.position.set(g.x+Math.sin(i*2+t*2)*.15,1.25+k*.8,TZ+.2);s.scale.setScalar(.4+k*.9);s.material.opacity=(g.st===5?.8:.35)*(1-k);s.material.color.set(g.st===5?0x3a3434:0xe8e8e8)}));
     ring.position.set(P.x,.06,P.z);
     const n=state==='play'?near():null;aim.visible=!!n;if(n)aim.position.set(n.x,n.y+Math.sin(t*7)*.1,n.z);
-    cam.position.set(P.x*.12,10.6,11.6);cam.lookAt(P.x*.12,.3,.1)}
+    cam.position.set(0,view.ty,view.tz).addScaledVector(view.u,view.d);cam.lookAt(0,view.ty,view.tz)}
   function loop(now){if(done)return;const dt=Math.min(.05,(now-last)/1000);last=now;
     try{step(dt);renderer.render(scene,cam)}catch(e){console.warn('[회식 생존기]',e);end(null);return}raf=requestAnimationFrame(loop)}
   draw();rs();

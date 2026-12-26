@@ -159,7 +159,7 @@ t2_wine:{o:0,w:0x4a2028,f:0x5a3a2a,c:0x6a3a2a,cb:0x3a1a1a,sh:[0x6a1a2a,0x8a2a3a,
 const CSS=`#mgTalk{position:fixed;inset:0;z-index:9;background:#000;font-family:'Noto Sans KR','Malgun Gothic',sans-serif}
 #mgTalk canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #mgTalk .bub{position:absolute;left:50%;top:24%;transform:translateX(-50%);width:max-content;max-width:min(560px,86vw);background:#fffaf2;color:#2a2a2a;border-radius:18px;padding:12px 24px 14px;font:800 clamp(16px,2.6vw,21px)/1.45 'Noto Sans KR',sans-serif;box-shadow:0 8px 30px #0006;opacity:0;transition:opacity .35s;text-align:center;word-break:keep-all;pointer-events:none}
-#mgTalk .bub.on{opacity:1}#mgTalk .bub small{display:block;font:700 13px 'Noto Sans KR',sans-serif;color:var(--tc,#2a8a5a);margin-bottom:4px}
+#mgTalk .bub.hi{top:8%}#mgTalk .bub.on{opacity:1}#mgTalk .bub small{display:block;font:700 13px 'Noto Sans KR',sans-serif;color:var(--tc,#2a8a5a);margin-bottom:4px}
 #mgTalk .nx{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:10px;align-items:center}
 #mgTalk .nx span{font:700 13px 'Noto Sans KR',sans-serif;color:#fff;background:#0008;border-radius:999px;padding:7px 14px}
 #mgTalk .nx button{font:800 18px 'Noto Sans KR',sans-serif;padding:12px 26px;border-radius:14px;border:0;background:#ffd447;color:#2a1a08;cursor:pointer;box-shadow:0 6px 20px #0006;display:none}
@@ -483,7 +483,7 @@ function play(root,id,ctx){
     npc.g.position.set(DX,.2,DZ-.72);me.g.position.set(1.55,0,.35)}
   if(C1)c1Stage();
   /* 대화 */
-  const bub=document.createElement('div');bub.className='bub';wrap.appendChild(bub);
+  const bub=document.createElement('div');bub.className=/^c[123]_/.test(id)?'bub hi':'bub';wrap.appendChild(bub);
   const nx=document.createElement('div');nx.className='nx';nx.innerHTML='<span>K · 클릭 · 스페이스로 넘기기</span><button>▶ 시작하기 (K)</button>';wrap.appendChild(nx);
   const hint=nx.querySelector('span'),go=nx.querySelector('button');
   const sk=document.createElement('button');sk.className='skip';sk.textContent='건너뛰기 ⏭';wrap.appendChild(sk);
