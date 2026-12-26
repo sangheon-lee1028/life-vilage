@@ -217,7 +217,7 @@
       if(P)for(const v of Object.values(P))(Array.isArray(v)?v:[]).forEach(p=>p&&p.title&&R.add(p.title));
       Object.keys(ROUTES).forEach(k=>R.add(k));Object.keys(g('FA_TITLE')||{}).forEach(k=>R.add(k));
       for(const n of ['CREW_PATH','GUIDE_PATH']){const p=g(n);if(p&&p.title)R.add(p.title)}   // 따로 정의된 진로(항공 승무원 등)
-      ['교주','목사','스님','지역의 왕','일용직 노동자','아티스트'].forEach(k=>R.add(k));
+      ['교주','목사','스님','지역의 왕','일용직 노동자'].forEach(k=>R.add(k));
       const deadBy={};
       for(const n of ['JSTORY','JXACT','J3','JOB_PLACE','JOB_DESC','SL_WORK','SL_STAGE_PLAN','EVAUTO_BASES','FAME_ID','PROSCENE','JOB_KEY']){const o=g(n);if(!o||typeof o!=='object')continue;
         for(const k of Object.keys(o))if(!R.has(k))(deadBy[k]=deadBy[k]||[]).push(n)}

@@ -74,13 +74,12 @@ const PATHS={
  '간호·보건':[
   {id:'nurse',label:'간호사 국가고시 → 병원 취업',kind:'exam',title:'간호사',seasons:1,need:35,diff:-.15,pay:480,desc:'합격률이 높고 취업이 안정적이에요'}],
  '경영·경제':[
-  {id:'cpa',label:'회계사 시험 준비',kind:'exam',title:'회계사',seasons:6,need:50,diff:.14,pay:850,desc:'합격하면 회계사. 장기전이에요'},
+  {id:'cpa',label:'회계·세무사 시험 준비',kind:'exam',title:'회계·세무사',seasons:6,need:50,diff:.14,pay:850,desc:'합격하면 회계·세무사. 장기전이에요'},
   {id:'fin',label:'금융·마케팅 직군 취업',kind:'hunt',title:'금융인',bonus:4,desc:'금융권과 기업 기획직을 노려요'}],
  '인문·어문':[
   {id:'press',label:'언론고시 → 기자·PD',kind:'exam',title:'기자',seasons:5,need:45,diff:.12,pay:520,desc:'합격하면 기자. 필기와 면접이 까다로워요'}],
  '법·행정':[
-  {id:'bar',label:'변호사 시험 (로스쿨 포함)',kind:'exam',title:'변호사',seasons:7,need:60,diff:.18,pay:1000,desc:'합격하면 변호사. 가장 긴 장기전이에요'},
-  {id:'civil',label:'공무원 시험',kind:'exam',title:'공무원',seasons:5,need:40,diff:.08,pay:520,desc:'합격하면 공무원. 안정적인 삶이에요'}],
+  {id:'bar',label:'변호사 시험 (로스쿨 포함)',kind:'exam',title:'변호사',seasons:7,need:60,diff:.18,pay:1000,desc:'합격하면 변호사. 가장 긴 장기전이에요'}],
  '예체능':[
   {id:'painter',label:'🎨 화가로 데뷔 도전',kind:'artist',sub:'painter',title:'화가',desc:'개인전을 여는 날을 꿈꿔요 · 확률은 낮아요'},
   {id:'novelist',label:'✍️ 소설가로 데뷔 도전',kind:'artist',sub:'novelist',title:'소설가',desc:'투고와 신춘문예에 도전해요 · 확률은 낮아요'},
