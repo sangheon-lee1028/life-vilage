@@ -8,6 +8,10 @@ const OWN={t2_dent:1,t2_hanmed:1,t2_psy:1,t2_vet:1,t2_pharm:1,t2_officer:1};
 /* 테마: o=실외 · w 벽 · f 바닥 · c 카운터 윗판 · cb 카운터 몸통 · sh 선반 물건 색 · sign/sub 간판 · sc 간판 글자색
    p 카운터 위 소품 · n NPC(이름·성별·옷) · me 내 직업 이름 · L 대화([0=NPC|1=나, 말]) */
 const T={
+c2_copier:{o:0,w:0xd8d4c8,f:0x8a96a8,c:0xc89a62,cb:0x8a6a48,sh:[0xe84a3a,0x2a78d8,0x2a9a5a,0xf4f4f4],sign:'복사실',sub:'회의 10분 전',sc:'#b83a2a',p:['paper','lamp','book','paper'],n:{nm:'팀장님',male:1,top:0xf0e8d8,jacket:null,bottom:0x3a3a48},me:'신입 사원',
+ L:[[0,'회의 10분 전이야. 자료 3부 부탁해!'],[1,'네! 금방 뽑아 오겠습니다.'],[0,'복사기가 요즘 좀 이상하던데… 힘내.']]},
+c2_coffee:{o:0,w:0xe8e4da,f:0xc4ccd4,c:0xe0c8a0,cb:0x8a8a92,sh:[0x6a8ad8,0xf4f4f4,0xd8483a,0x6ab87a],sign:'마을상사',sub:'첫 출근',sc:'#8a4a1a',p:['book','lamp','bowl','book'],n:{nm:'사수 선배',male:1,top:0x8ab8e8,jacket:null,bottom:0x3a3a48},me:'신입 사원',
+ L:[[0,'신입! 첫 출근 축하해.'],[1,'잘 부탁드립니다!'],[0,'그럼 첫 임무. 팀원들 커피 부탁해!']]},
 c2_late:{o:0,w:0xf0dcc8,f:0xc8a478,c:0x9a6a44,cb:0x8a5a3a,sh:[0x6a8ad8,0xe86a8a,0xf0d060,0x6ab87a],sign:'면접 D-DAY',sub:'오전 9시 20분',sc:'#8a3a4a',p:['book','lamp','bowl','book'],n:{nm:'룸메이트',male:1,top:0x8ad0a8,jacket:null,bottom:0x4a5a7a},me:'취업 준비생',
  L:[[0,'면접 10시 아냐? 아직 여기 있어?'],[1,'지금 나가! 길이 안 막혀야 할 텐데.'],[0,'큰길 공사 중이래. 발밑 조심해!']]},
 c2_dress:{o:0,w:0xf0dcc8,f:0xc8a478,c:0x9a6a44,cb:0x8a5a3a,sh:[0x6a8ad8,0xe86a8a,0xf0d060,0x6ab87a],sign:'면접 D-DAY',sub:'아침 8시',sc:'#8a3a4a',p:['book','lamp','bowl','book'],n:{nm:'룸메이트',male:1,top:0x8ad0a8,jacket:null,bottom:0x4a5a7a},me:'취업 준비생',
@@ -173,6 +177,66 @@ function play(root,id,ctx){
   const sun=new THREE.DirectionalLight(0xfff2dc,.55);sun.position.set(-4,9,6);scene.add(sun);
   const key=new THREE.PointLight(0xfff0d8,.5,14);key.position.set(0,3.6,1.5);scene.add(key);
 
+  /* ---- 취업 4종 전용 무대: 상대는 책상(식탁)에 앉고, 나는 그 옆에 선다 ---- */
+  const C2=/^c2_/.test(id),HOME=id==='c2_dress'||id==='c2_late',smokes=[];
+  function board(w,h,px,x,y,z,draw){const cv=document.createElement('canvas');cv.width=px;cv.height=Math.round(px*h/w);draw(cv.getContext('2d'),cv.width,cv.height);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));m.position.set(x,y,z);scene.add(m);return m}
+  const sign=(title,sub,col,x,y,z)=>{BX(2.08,1.0,.06,0x8a6a48,x,y,z-.04);board(2,.92,400,x,y,z,(g,w,h)=>{g.fillStyle='#fbf8f2';g.fillRect(0,0,w,h);g.fillStyle=col;g.fillRect(0,0,w,16);g.textAlign='center';
+    g.font="900 58px 'Noto Sans KR','Malgun Gothic',sans-serif";g.fillText(title,w/2,100,w-30);g.fillStyle='#5a5a5a';g.font="700 32px 'Noto Sans KR','Malgun Gothic',sans-serif";g.fillText(sub,w/2,154,w-30)})};
+  const clock=(h,m,x,y,z)=>{const c=CY(.34,.34,.08,0x3a3a44,x,y,z,null,28);c.rotation.x=Math.PI/2;const f=CY(.29,.29,.02,0xfdfcf6,x,y,z+.05,null,28);f.rotation.x=Math.PI/2;
+    const hand=(a,len,w)=>{const g=new THREE.Group();g.position.set(x,y,z+.07);g.rotation.z=-a;scene.add(g);BX(w,len,.015,0x1a1a22,0,len/2,0,g)};hand((h%12+m/60)/12*Math.PI*2,.15,.035);hand(m/60*Math.PI*2,.23,.022)};
+  const win=(x,y,z,city)=>{BX(2.2,1.5,.08,0xf8f6f0,x,y,z);BX(2.0,1.3,.04,MB(0xa8dcf8),x,y,z+.04);if(city)[[-.75,.5],[-.35,.85],[.1,.6],[.5,.95],[.82,.45]].forEach(([dx,h])=>{BX(.3,h,.02,MB(0x7a94b8),x+dx,y-.65+h/2,z+.07);for(let j=.15;j<h-.1;j+=.2)BX(.18,.07,.01,MB(0xfff2b0),x+dx,y-.65+j,z+.085)});else{SP(.2,MB(0xfff0a0),x+.5,y+.25,z+.02);for(const sx of[-1,1])BX(.34,1.55,.1,0xe8a0a8,x+sx*1.02,y,z+.1)}
+    BX(.05,1.3,.02,0xf8f6f0,x,y,z+.1);BX(2.34,.09,.2,0xf8f6f0,x,y-.76,z+.08)};
+  const mug=(c,x,y,z)=>{CY(.085,.075,.19,c,x,y+.095,z);CY(.07,.07,.01,0x5a3418,x,y+.19,z);const h=new THREE.Mesh(new THREE.TorusGeometry(.05,.016,6,12),M(c));h.position.set(x+.1,y+.1,z);scene.add(h)};
+  const sheets=(x,y,z,n)=>{for(let i=0;i<n;i++)BX(.4,.014,.52,i%2?0xfdfcf6:0xf0eee6,x+(i%3-1)*.012,y+.008+i*.015,z).rotation.y=(i%4-1.5)*.05};
+  const plant=(x,z,s)=>{CY(.22*s,.17*s,.4*s,0xc8784a,x,.2*s,z);[[0,.72,0,.3],[.18,.95,.05,.2],[-.16,.9,-.03,.22],[0,1.15,0,.16]].forEach(([a,b,c,r])=>SP(r*s,0x4a8a48,x+a*s,b*s,z+c*s))};
+  const DX=-.55,DZ=-.15;   // 책상(식탁) 가운데
+  function c2Set(){
+    BX(16,.1,16,HOME?0xc89a6a:0x9aa4b4,0,-.05,0);for(let x=-7;x<7.5;x+=HOME?.62:1.3)BX(.018,.006,12,HOME?0xa87e52:0x8a94a4,x,.004,0);
+    const wall=HOME?0xf2e0cc:(id==='c2_coffee'?0xe4e8ee:0xe6e0d2);
+    BX(14,6,.2,wall,0,3,-3.3);BX(14,.22,.1,shade(wall,.72),0,.11,-3.17);for(const x of[-5.4,5.4]){const w=BX(.2,6,9,shade(wall,.85),x,3,.9);w.rotation.y=x<0?.14:-.14}
+    /* 의자 (앉는 사람은 +z, 등받이는 뒤) */
+    const seat=HOME?0xa8724a:0x3a4254;BX(.82,.12,.7,seat,DX,.68,DZ-.72);BX(.82,.85,.11,seat,DX,1.18,DZ-1.1);
+    if(HOME)for(const a of[-.34,.34])for(const b of[-.98,-.45])BX(.08,.66,.08,0x7a4a2a,DX+a,.33,DZ+b);else{CY(.07,.07,.55,0x8a8a94,DX,.34,DZ-.72);for(let i=0;i<5;i++){const a=i*1.256;BX(.42,.06,.08,0x55555e,DX+Math.cos(a)*.2,.08,DZ-.72+Math.sin(a)*.2).rotation.y=-a;SP(.07,0x1a1a20,DX+Math.cos(a)*.4,.07,DZ-.72+Math.sin(a)*.4)}}
+    if(HOME){   /* 식탁 */
+      BX(2.3,.1,.95,0xd8a870,DX,.9,DZ);BX(2.1,.09,.75,0xa87848,DX,.81,DZ);for(const a of[-1,1])for(const b of[-.36,.36])BX(.11,.82,.11,0x8a5a34,DX+a*1.02,.41,DZ+b);
+      CY(.24,.22,.025,0xfafaf6,DX-.02,.965,DZ+.14);BX(.24,.04,.22,0xd89a4a,DX-.02,1.0,DZ+.14);BX(.2,.012,.18,0xf2d488,DX-.02,1.025,DZ+.14);
+      mug(0x3a7ac8,DX+.5,.95,DZ+.05);CY(.09,.08,.34,0xf4f8fa,DX+.82,1.12,DZ-.15);CY(.093,.093,.08,0x4a9ae8,DX+.82,1.12,DZ-.15);
+      CY(.18,.11,.13,0xe86a6a,DX-.62,1.015,DZ);SP(.09,0xf0c050,DX-.62,1.07,DZ)}
+    else{   /* 사무 책상 */
+      BX(2.6,.09,.95,0xdcc096,DX,.9,DZ);BX(2.4,.6,.05,0xb89a72,DX,.55,DZ+.4);for(const a of[-1,1])BX(.09,.86,.85,0x8a8e98,DX+a*1.22,.43,DZ);
+      {const g=new THREE.Group();g.position.set(DX-.92,.945,DZ-.02);g.rotation.y=.62;scene.add(g);BX(.72,.46,.05,0x22242c,0,.4,0,g);BX(.66,.4,.012,MB(0x5a8ac0),0,.4,-.032,g);BX(.66,.4,.012,0x3a3c46,0,.4,.032,g);BX(.09,.18,.06,0x4a4c56,0,.09,0,g);BX(.34,.03,.24,0x4a4c56,0,.015,0,g)}
+      BX(.62,.035,.22,0x4a4e58,DX-.04,.965,DZ-.12);for(let i=0;i<3;i++)BX(.54,.012,.035,0xc8ccd4,DX-.04,.988,DZ-.18+i*.062);SP(.05,0x2a2c34,DX+.4,.97,DZ-.1).scale.y=.6;
+      mug(id==='c2_coffee'?0xf4f4f4:0xd8483a,DX+.66,.945,DZ-.08);sheets(DX+.98,.945,DZ+.08,id==='c2_copier'?14:6);
+      BX(.66,.16,.07,0x3a2a20,DX,1.02,DZ+.4);board(.6,.12,300,DX,1.02,DZ+.437,(g,w,h)=>{g.fillStyle='#f4e8c8';g.fillRect(0,0,w,h);g.fillStyle='#3a2a20';g.font="900 40px 'Noto Sans KR','Malgun Gothic',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(D.n.nm,w/2,h/2+2)})}
+    if(id==='c2_dress'){
+      sign('면접 D-DAY','아침 8시','#b8405a',-3.0,2.55,-3.16);win(.35,2.3,-3.17);clock(8,0,2.0,2.9,-3.15);
+      /* 침대 · 옷장 · 널브러진 옷 */
+      BX(1.7,.42,2.2,0x8a5a3a,-3.45,.21,-2.0);BX(1.6,.2,2.1,0xf4f0ea,-3.45,.5,-2.0);BX(1.62,.16,1.3,0x6a8ad8,-3.45,.65,-1.6).rotation.y=.06;BX(.9,.18,.45,0xffffff,-3.45,.68,-2.75);BX(1.75,1.0,.12,0x7a4a2a,-3.45,.6,-3.08);
+      BX(1.4,2.6,.6,0xb8855a,3.0,1.3,-2.9);BX(.66,2.45,.05,0x9a6a44,2.65,1.3,-2.58);BX(.6,2.35,.02,0x5a3a26,3.35,1.3,-2.59);BX(.66,2.45,.05,0xa8744c,3.8,1.3,-2.3).rotation.y=1.25;
+      CY(.012,.012,.56,0x8a8a90,3.35,2.15,-2.52).rotation.z=Math.PI/2;[0x233a6a,0xf2f2f2,0xc22a2a].forEach((c,i)=>BX(.15,.9,.08,c,3.17+i*.18,1.65,-2.52));
+      [[1.9,-1.7,0xc8c0b0],[2.5,-.6,0x8a8e98],[-2.6,.2,0x4a7ac0]].forEach(([x,z,c],i)=>{BX(.55,.05,.38,c,x,.035,z).rotation.y=i*.8;BX(.26,.06,.5,c,x+.18,.06,z+.1).rotation.y=i*.8+.7})}
+    else if(id==='c2_late'){
+      sign('면접 10:00','지금 9시 20분','#b8405a',-3.0,2.55,-3.16);win(.35,2.3,-3.17);clock(9,20,2.0,2.9,-3.15);
+      /* 현관문 · 신발장 · 겉옷걸이 */
+      BX(1.45,2.75,.08,0x6a4630,3.0,1.37,-3.14);BX(1.25,2.55,.06,0x9a6c46,3.0,1.3,-3.08);for(const y of[.7,1.9])BX(.85,.8,.02,0x8a5e3c,3.0,y,-3.04);SP(.08,0xf0c840,2.52,1.3,-3.0);BX(1.6,.02,.8,0x6a6a74,3.0,.012,-2.6);
+      BX(1.3,.65,.45,0xb8855a,-3.3,.33,-2.9);[[-3.7,0x141418],[-3.3,0xe8e8ee],[-2.9,0xc22a2a]].forEach(([x,c])=>{for(const d of[-.08,.08])BX(.12,.1,.3,c,x+d,.71,-2.85)});
+      BX(1.0,.1,.06,0x7a4a2a,-3.9,2.0,-3.16);[0x5a6a4a,0x8a5a3a].forEach((c,i)=>{BX(.36,.85,.14,c,-4.15+i*.5,1.5,-3.1);SP(.05,0xf0c840,-4.15+i*.5,1.96,-3.08)})}
+    else if(id==='c2_coffee'){
+      sign('마을상사','첫 출근을 환영합니다','#8a5a2a',-3.0,2.55,-3.16);win(.35,2.3,-3.17,1);clock(9,0,2.0,2.9,-3.15);
+      BX(1.9,.95,.6,0x8a6a4a,2.75,.47,-2.85);BX(2.0,.07,.68,0xe8e0d0,2.75,.98,-2.85);BX(.66,.72,.42,0x2a2a32,2.4,1.37,-2.9);BX(.5,.16,.03,0xc8ccd4,2.4,1.6,-2.68);SP(.035,MB(0x4aff8a),2.6,1.6,-2.65);CY(.07,.06,.14,0xf4f4f4,2.4,1.08,-2.66);
+      [0,1,2].forEach(i=>CY(.085,.07,.18,[0xd8483a,0x3a78c8,0xf0b830][i],3.05+i*.22,1.11,-2.8));plant(-3.7,-2.6,1.25);
+      for(const x of[-4.0,3.9]){BX(.1,1.5,1.6,0x8a9ab0,x,.75,-1.1);BX(.14,.08,1.64,0x6a7a90,x,1.52,-1.1)}}
+    else{
+      sign('회의 10:00','자료 3부 · 지금 9시 50분','#b83a2a',-3.0,2.55,-3.16);clock(9,50,1.45,2.75,-3.15);
+      /* 말썽 복사기 */
+      BX(1.5,1.05,.85,0xe4e4ea,2.55,.53,-2.55);BX(1.58,.18,.92,0x5a5a66,2.55,1.14,-2.55);BX(1.3,.12,.75,0xf4f4f8,2.55,1.3,-2.6).rotation.x=-.12;BX(.8,.07,.04,0x18181c,2.4,.85,-2.11);SP(.055,MB(0xff3a2a),3.1,.92,-2.11);
+      BX(.5,.015,.45,0xfdfcf6,2.4,.82,-1.98).rotation.x=.35;for(const y of[.2,.48])BX(1.3,.025,.02,0x9a9aa4,2.55,y,-2.12);
+      for(let i=0;i<5;i++){const m=SP(.14,new THREE.MeshLambertMaterial({color:0x8a8a92,transparent:true,opacity:.6,depthWrite:false}),2.55,1.5,-2.55);smokes.push(m)}
+      [[1.5,-1.4,.3],[2.1,-.9,-.5],[3.2,-1.2,.9],[1.3,-2.0,1.4],[2.8,-.3,.1]].forEach(([x,z,r])=>BX(.4,.008,.52,0xfdfcf6,x,.012,z).rotation.y=r);
+      BX(1.5,2.2,.5,0x9a9ea8,-3.8,1.1,-2.9);for(const y of[.55,1.15,1.75]){BX(1.38,.04,.44,0x6a6e78,-3.8,y,-2.86);[0x2a78d8,0xe84a3a,0x2a9a5a,0xf0b830].forEach((c,i)=>BX(.22,.42,.36,c,-4.3+i*.32,y+.23,-2.82))}}
+  }
+  if(C2)c2Set();else{
   /* 방 / 바깥 */
   BX(16,.1,16,D.f,0,-.05,0);
   if(!out){
@@ -258,17 +322,21 @@ function play(root,id,ctx){
     case 'brush':for(let j=0;j<3;j++)CY(.012,.012,.42,0x8a5a2a,(j-1)*.04,.2,0,g).rotation.z=(j-1)*.15;CY(.12,.1,.18,0xe8e8f0,0,.09,0,g);break;
     case 'easel':BX(.04,.8,.04,0x8a6a4a,-.15,.4,0,g).rotation.z=-.15;BX(.04,.8,.04,0x8a6a4a,.15,.4,0,g).rotation.z=.15;BX(.4,.32,.02,0xfafaf4,0,.55,.03,g);break;
     default:BX(.3,.3,.3,0xb08a5a,0,.15,0,g)}}
+  }
   /* 인물 */
   function person(o){if(!W3.person)return null;try{return W3.person(o)}catch(e){return null}}
   const pose=(p,n,t)=>{try{W3.pose&&W3.pose(p,n,t)}catch(e){}};
   function fitPer(p,h){const hb=new THREE.Box3().setFromObject(p.g),H=Math.max(1.2,hb.max.y-hb.min.y);p.g.scale.multiplyScalar(h/H)}
   function fb(top){const g=new THREE.Group();BX(.5,.9,.34,top,0,.9,0,g);BX(.36,.36,.36,0xffdcc0,0,1.55,0,g);return{g}}
   const MECO={t2_acrobat:'곡예사',t2_actor:'배우',t2_agent:'상담원',t2_arch:'고고학자',t2_barista:'바리스타',t2_baseball:'야구선수',t2_basketball:'농구선수',t2_blend:'가짜 식품업자',t2_cabin:'승무원',t2_cook:'요리',t2_creator:'크리에이터',t2_cult:'교주',t2_daycare:'어린이집 교사',t2_dent:'치과의사',t2_designer:'디자이너',t2_dev:'개발자',t2_diplomat:'외교관',t2_eng:'엔지니어',t2_farm:'농부',t2_film:'영화감독',t2_fin:'금융인',t2_fire:'소방관',t2_guide:'여행 가이드',t2_hair:'미용사',t2_hanmed:'한의사',t2_heavy:'건축·정비',t2_idol:'아이돌',t2_king:'지역의 왕',t2_lawyer:'법조인',t2_magic:'마술사',t2_merc:'불법 용병',t2_missk:'미스코리아',t2_monk:'스님',t2_nasa:'NASA 연구원',t2_nco:'부사관',t2_ocean:'해양 탐사원',t2_odds:'승부조작 브로커',t2_officer:'장교',t2_organ:'장기매매 브로커',t2_painter:'화가·사진작가',t2_pastor:'목사',t2_pharm:'약사',t2_piano:'피아니스트',t2_pilot:'전투기 조종사',t2_polar:'극지 연구원',t2_police:'경찰관',t2_politician:'정치인',t2_progamer:'프로게이머',t2_psy:'정신과 의사',t2_rapper:'래퍼',t2_reporter:'기자',t2_scam:'로맨스 스캠 사기꾼',t2_sf:'특수부대',t2_singer:'가수',t2_soccer:'축구선수',t2_spy:'정보요원',t2_swim:'수영선수',t2_tax:'회계·세무사',t2_teacher:'교사',t2_tomb:'도굴·밀렵꾼',t2_vet:'수의사',t2_voice:'보이스피싱 총책',t2_wine:'소믈리에',t2_wreck:'사이버 렉카'},PACO={t2_arch:'고고학자',t2_agent:'상담원',t2_barista:'바리스타',t2_cabin:'승무원',t2_cook:'요리',t2_daycare:'어린이집 교사',t2_dev:'개발자',t2_film:'영화감독',t2_fire:'소방관',t2_hair:'미용사',t2_heavy:'건축·정비',t2_monk:'스님',t2_nasa:'NASA 연구원',t2_nco:'장교',t2_pilot:'전투기 조종사',t2_polar:'극지 연구원',t2_police:'경찰관',t2_rapper:'래퍼',t2_reporter:'기자',t2_sf:'특수부대',t2_spy:'정보요원',t2_teacher:'교사',t2_wine:'소믈리에'};
-  let me=person({costume:MECO[id],noProp:true,male,age:/^c1/.test(id)?16:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:id==='c2_late'?{top:0xf2f2f2,jacket:0x233a6a,bottom:0x202028,shoe:0x141418,skirt:false,tie:male?0x1c3a7a:null,ribbon:male?null:0x1c3a7a}:id==='c2_dress'?{top:0x9ad0e8,bottom:0x9ad0e8,jacket:null,tie:null,ribbon:null,skirt:false,shoe:0xf0a0b8}:Object.assign({},SS.outfit||{})});
+  let me=person({costume:MECO[id],noProp:true,male,age:/^c1/.test(id)?16:Math.max(24,Math.min(50,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,outfit:id==='c2_late'||id==='c2_coffee'||id==='c2_copier'?{top:0xf2f2f2,jacket:0x233a6a,bottom:0x202028,shoe:0x141418,skirt:false,tie:male?0x1c3a7a:null,ribbon:male?null:0x1c3a7a}:id==='c2_dress'?{top:0x9ad0e8,bottom:0x9ad0e8,jacket:null,tie:null,ribbon:null,skirt:false,shoe:0xf0a0b8}:Object.assign({},SS.outfit||{})});
   if(!me)me=fb(0x2a3a5a);else fitPer(me,1.85);me.g.position.set(.62,0,2.3);me.g.rotation.y=Math.PI;scene.add(me.g);
   const N=D.n||{};const nOut={top:N.top||0xffffff,bottom:N.bottom||0x3a3a4a};if(N.jacket)nOut.jacket=N.jacket;if(N.tie)nOut.tie=N.tie;if(N.cap)nOut.cap=N.cap;if(N.helmet)nOut.helmet=N.helmet;if(N.bald)nOut.bald=true;if(/^c2/.test(id))Object.assign(nOut,{jacket:null,tie:null,ribbon:null,skirt:false});
-  let npc=person({costume:PACO[id],noProp:true,male:!!N.male,age:N.bald?60:/^c2/.test(id)?24:42,skin:0xf6d2b4,outfit:nOut});
+  let npc=person({costume:PACO[id],noProp:true,male:!!N.male,age:N.bald?60:id==='c2_copier'?36:/^c2/.test(id)?24:42,skin:0xf6d2b4,outfit:nOut});
   if(!npc)npc=fb(N.top||0xffffff);else fitPer(npc,1.85);if(/^c[12]/.test(id))npc.g.position.set(-1.15,0,1.25);else npc.g.position.set(0,0,-.95);scene.add(npc.g);   // 공통 게임: 상대는 책상 앞에
+  if(C2){
+    npc.g.scale.multiplyScalar(2.05/1.85);me.g.scale.multiplyScalar(2.0/1.85);
+    npc.g.position.set(DX,.2,DZ-.72);me.g.position.set(1.55,0,.35)}
   /* 대화 */
   const bub=document.createElement('div');bub.className='bub';wrap.appendChild(bub);
   const nx=document.createElement('div');nx.className='nx';nx.innerHTML='<span>K · 클릭 · 스페이스로 넘기기</span><button>▶ 시작하기 (K)</button>';wrap.appendChild(nx);
@@ -291,6 +359,12 @@ function play(root,id,ctx){
   function loop(now){if(done)return;raf=requestAnimationFrame(loop);const dt=Math.min(.1,(now-last)/1000);last=now;const t=(now-t0)/1000;
     lt+=dt;if(li<0&&t>.5)show(0);else if(li>=0&&li<L.length-1&&lt>3.6)next();
     const sp=li>=0&&L[li]?L[li][0]:-1;
+    if(C2){   // 앉은 상대는 말할 때 손짓, 나는 상대를 바라본다
+      const talk=sp===0&&lt<1.6;pose(npc,'sit',t);if(npc.arms&&talk)npc.arms[1].rotation.x=-1.5+Math.sin(t*9)*.18;if(npc.head){npc.head.rotation.y=.22;if(talk)npc.head.rotation.x=Math.sin(t*7)*.05}
+      pose(me,sp===1&&lt<1.2?'wave':'idle',t+1.3);me.g.rotation.y=-1.5;npc.g.rotation.y=.12;
+      smokes.forEach((m,i)=>{const k=(t*.45+i/5)%1;m.position.set(2.55+Math.sin(i*2+t)*.22,1.42+k*1.3,-2.55);m.scale.setScalar(.6+k*.9);m.material.opacity=.6*(1-k)});
+      const k=Math.min(1,t/2.2),e=1-Math.pow(1-k,3);cam.position.set(.2+Math.sin(t*.25)*.08,2.75-e*.15,5.9-e*.7);cam.lookAt(.12,1.3,-.7);
+      renderer.render(scene,cam);return}
     pose(npc,sp===0&&lt<1.2?'wave':'idle',t);pose(me,sp===1&&lt<1.2?'wave':'idle',t+1.3);
     npc.g.rotation.y=Math.sin(t*.7)*.08;me.g.rotation.y=Math.PI+Math.sin(t*.6+1)*.05;
     const k=Math.min(1,t/2.2),e=1-Math.pow(1-k,3);
