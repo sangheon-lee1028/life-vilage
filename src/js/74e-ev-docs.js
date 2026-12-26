@@ -15,7 +15,7 @@ EVS('치과의사','SNS 영상 제안','work_creator||camera+screen+phone|SNS �
 EVS('치과의사','과잉 진료 유혹','dental_clinic|dim|boss+money+docs+chatbub|과잉 진료 유혹');
 EVS('치과의사','파노라마에서 발견한 것','dental_clinic|dim|screen+lamp+chatbub|파노라마');
 EVS('치과의사','교정 치료의 마지막 날','ocean_kids_clinic||heart+confetti+balloon|교정 마지막 날');
-EVS('치과의사','🌏 해외 의료 봉사','volunteer||crowd+crate+suitcase|의료 봉사');
+EVS('치과의사','🌏 해외 의료 봉사','overseas_clinic_tent||crate+suitcase|의료 봉사');
 EVS('치과의사','첫 임플란트','dental_clinic||spot+team+lamp|첫 임플란트');
 EVS('치과의사','개원 결심','bridge_dusk||docs+boss+plant|개원 결심');
 EVS('치과의사','네트워크 확장','work_corp||board+screen+docs+money|네트워크 확장');
@@ -55,7 +55,7 @@ EVS('수의사','고양이 중성화','mobile_vet_truck||lamp+bed+team|중성화
 EVS('수의사','토끼와 햄스터','school_pet_garden||plant+heart+balloon|작은 환자');
 EVS('수의사','비싼 치료비','waiting_room|dim|docs+money+chatbub|치료비');
 EVS('수의사','말과 목장','work_farm||plant+crate+sunrise|목장');
-EVS('수의사','유기견 보호소','volunteer||heart+crate+crowd|보호소');
+EVS('수의사','유기견 보호소','stray_dog_shelter||heart|보호소');
 EVS('수의사','유전병 상담','mobile_vet_truck||screen+board+lamp|유전병 상담');
 EVS('수의사','직원 교육의 날','farm_barn||team+board+clap|직원 교육');
 EVS('수의사','해외 학회','handson_lab||flag+screen+crowd|해외 학회');

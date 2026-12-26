@@ -63,7 +63,7 @@ EVS('크리에이터','해외 팬 미팅','festival_field||flag+crowd+heart|해�
 EVS('크리에이터','책 출간 제안','reading_hall||books+desk+docs|책 출간');
 EVS('크리에이터','편집 마감 지옥','grading_bay|night|clock+stack+screen|마감 D-1');
 EVS('크리에이터','AI 편집 툴','demo_day||server+screen|AI 편집');
-EVS('크리에이터','첫 영상 업로드','neon_stream_room||camera+lamp|첫 업로드');
+EVS('크리에이터','첫 영상 업로드','creator_first_room||camera+lamp|첫 업로드');
 EVS('크리에이터','터진 영상','grading_bay||screen+confetti+flash|터진 영상');
-EVS('크리에이터','실버 버튼','neon_stream_room||trophy+sparkle|실버 버튼');
+EVS('크리에이터','실버 버튼','creator_unbox_party||trophy+sparkle|실버 버튼');
 EVS('크리에이터','골드 버튼','museum_gala||trophy+flash+confetti|골드 버튼');
