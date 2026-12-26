@@ -3,8 +3,6 @@ const EVENTS=[
  {w:3,ok:s=>true,t:s=>`${ga(s.name)} 감기에 걸려 며칠 끙끙 앓았다. (체력 -6)`,f:{health:-6}},
  {w:3,ok:s=>true,t:s=>`부모님 잔소리에 ${ga(s.name)} 방문을 쾅 닫았다. (멘탈 -4)`,f:{mental:-4}},
  {w:3,ok:s=>true,t:s=>`친구와 사소한 일로 다퉜다. (인맥 -5, 멘탈 -4)`,f:{social:-5,mental:-4}},
- {w:3,ok:s=>true,t:s=>`새로운 취미를 발견했다. (행복 +4)`,f:{happy:4}},
- {w:2,ok:s=>true,t:s=>`용돈을 받았다. (+30만원)`,f:{money:30}},
  {w:2,ok:s=>true,t:s=>`보이스피싱 전화를 받았지만 침착하게 끊었다. (스펙 +1)`,f:{spec:1}},
  {w:3,ok:s=>['middle','high'].includes(s.stage),t:s=>`모의고사에서 평소보다 잘 봤다! (학업 +5, 행복 +3)`,f:{grade:5,happy:3}},
  {w:3,ok:s=>['middle','high'].includes(s.stage),t:s=>`시험을 망쳤다. 성적표를 보며 한숨을 쉬었다. (학업 -4, 멘탈 -5)`,f:{grade:-4,mental:-5}},
