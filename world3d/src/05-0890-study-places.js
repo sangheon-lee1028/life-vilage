@@ -164,7 +164,7 @@
     floorDecal(root,5.2,3.4,(c,w,h)=>{c.fillStyle='#2f4f8a';c.fillRect(0,0,w,h);c.strokeStyle='#e8d8a8';c.lineWidth=5;c.strokeRect(10,10,w-20,h-20);c.strokeStyle='#8ab0e8';c.lineWidth=3;c.strokeRect(24,24,w-48,h-48);c.fillStyle='#e8d8a8';for(let i=0;i<6;i++){c.beginPath();c.arc(w*(.15+i*.14),h/2,10,0,PI*2);c.fill()}},0,.4,.03);
     B(1.4,.1,.8,0x6a4426,.4,.5,-.5);for(const dx of[-.6,.6])for(const dz of[-.3,.3])B(.08,.5,.08,0x4a3018,.4+dx,.25,-.5+dz,{ns:true});
     for(let i=0;i<3;i++)M(cyl(.06,.13,10),[0xe83a3a,0xffd23f,0x3ad86a][i],-.1+i*.2,.62,-.7);B(.3,.18,.12,0xffa83a,.8,.6,-.4,{ns:true});B(.14,.04,.1,0x1a1a20,.5,.57,-.3,{ns:true});B(.14,.04,.1,0xe83a3a,.75,.57,-.25,{ns:true});
-    B(2.8,.45,1.0,0x8a3a4a,0,.3,3.4);B(2.8,.85,.3,0x8a3a4a,0,.82,3.82,{ns:true});B(.3,.6,1.0,0x7a2a3a,-1.5,.55,3.4,{ns:true});B(.3,.6,1.0,0x7a2a3a,1.5,.55,3.4,{ns:true});
+    sofaPair(B,2.8,.45,1.0,0x8a3a4a,0,.3,3.4,.85,.3,.82,3.82,{noArm:1});B(.3,.6,1.0,0x7a2a3a,-1.5,.55,3.4,{ns:true});B(.3,.6,1.0,0x7a2a3a,1.5,.55,3.4,{ns:true});
     for(const [dx,c] of[[-.8,0xffd23f],[.8,0x3ab8e8]])B(.5,.45,.14,c,dx,.78,3.6,{ns:true});
     M(sph(.5),0x3ab8a0,-2.7,.4,1.8).scale.set(1,.7,1);M(sph(.5),0xe8706a,4.4,.4,-2.6).scale.set(1,.7,1);
     B(.05,1.9,.05,0x2a2a30,3.3,.95,-1.6,{ns:true});M(new THREE.ConeGeometry(.3,.35,16),0xf4e8c8,3.3,1.95,-1.6,0xffe8b0);

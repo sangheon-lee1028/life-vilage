@@ -79,7 +79,7 @@
     for(const [x,c] of[[-2.4,0xcc3a3a],[2.4,0x2a4a8a]]){B(.06,3.4,.06,0x9a8a5a,x,1.7,-4.5,{ns:true});B(1.4,.9,.05,c,x+.7*(x<0?1:-1),3.2,-4.5,{ns:true})}   // 국기와 부대기
     canvasPlane(3.2,1.6,320,160,(c,w,h)=>{c.fillStyle='#1c3a2a';c.fillRect(0,0,w,h);c.strokeStyle='#4a8a5a';c.lineWidth=2;c.strokeRect(10,10,w-20,h-20);c.fillStyle='#ffd23f';c.font="bold 26px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('국방부 장관',w/2,h*.4);c.fillStyle='#fff';c.font="18px 'Malgun Gothic',sans-serif";c.fillText('MINISTER OF DEFENSE',w/2,h*.68)},root,0,3.2,-4.84);
     B(5,1.8,.4,0x6a4a2a,-5.2,.9,-4.6);for(let i=0;i<5;i++)for(let k=0;k<3;k++)B(.2,.34,.5,[0x8a3a3a,0x3a5a8a,0xc8a050,0x3a7a5a][(i+k)%4],-6.9+i*.7,.4+k*.55,-4.4,{ns:true});
-    B(2.4,.5,.9,0x5a2a2a,4.6,.25,-1.4);B(2.4,.8,.2,0x5a2a2a,4.6,.7,-1.0,{ns:true});   // 소파
+    sofaPair(B,2.4,.5,.9,0x5a2a2a,4.6,.25,-1.4,.8,.2,.7,-1.0);   // 소파
     const L=new THREE.PointLight(0xfff0d0,.8,22);L.position.set(0,4,0);root.add(L);
     addNpc(o,-3,1.4,.4,{job:'장교',pose:'idle',age:42,male:true,outfit:UNI(0x4a5a3a)});
   })();

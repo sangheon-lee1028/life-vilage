@@ -64,8 +64,8 @@ const dots=(root,pts,c)=>pts.forEach(([x,y,z])=>{const m=new THREE.Mesh(geo(.06,
 })();
 /* 7. 이석증 → 이비인후과 진료실 */
 (function(){
-  const {root,B,o}=homeScene('ill_ear',9,8,3.8,0xd8e4ec,0xeaf4f8,0x9ab4c4,'wood',null,{sit:{x:0,y:0,z:.9,yaw:0},stand:{x:0,y:0,z:1.4,yaw:0},bed:{x:0,y:.96,z:0}},{pos:[3.6,4.6,6.2],look:[0,1.1,-.2],near:[3.6,4.6,6.2]},{hemi:.85,sun:.4},0xdbe8f0);
-  B(1.2,.5,1.2,0x3a8ab8,0,.25,.9);B(1.2,.9,.3,0x3a8ab8,0,.9,.4);B(.5,1.4,.12,0x8aa4b4,0,.7,.1,{ns:true}).visible=false;
+  const {root,B,o}=homeScene('ill_ear',9,8,3.8,0xd8e4ec,0xeaf4f8,0x9ab4c4,'wood',null,{sit:{x:0,y:0,z:.9,yaw:0},stand:{x:0,y:0,z:2,yaw:0},bed:{x:0,y:.96,z:0}},{pos:[3.6,4.6,6.2],look:[0,1.1,-.2],near:[3.6,4.6,6.2]},{hemi:.85,sun:.4},0xdbe8f0);
+  sofaPair(B,1.2,.5,1.2,0x3a8ab8,0,.25,.9,.9,.3,.9,.4);B(.5,1.4,.12,0x8aa4b4,0,.7,.1,{ns:true}).visible=false;
   B(2.2,.12,1.1,0xe8e8e0,0,1.0,-1.8);B(.1,1,.1,0x888,-1,.5,-1.8,{ns:true});B(.1,1,.1,0x888,1,.5,-1.8,{ns:true});
   B(.14,.14,.8,0x8a8a92,-.4,1.15,-1.6,{ns:true});glow(.2,.2,.2,0xffffff,-.4,1.15,-1.2,root);   // 검이경
   canvasPlane(2,2.4,200,240,(c,w,h)=>{c.fillStyle='#fff8f0';c.fillRect(0,0,w,h);c.strokeStyle='#d88a7a';c.lineWidth=14;c.beginPath();c.arc(100,120,70,Math.PI*.2,Math.PI*1.7);c.stroke();c.lineWidth=10;c.beginPath();c.arc(100,120,36,Math.PI*.4,Math.PI*1.5);c.stroke();c.fillStyle='#333';c.font="bold 22px 'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('귀의 구조',100,225)},root,3,2.5,-3.88);
@@ -96,7 +96,7 @@ const dots=(root,pts,c)=>pts.forEach(([x,y,z])=>{const m=new THREE.Mesh(geo(.06,
 /* 10. 결막염 → 안과 · 시력표 · 안대 */
 (function(){
   const {root,B,o}=homeScene('ill_eye',9,8,3.8,0xe0e0f0,0xf4f4fc,0x9a9ad0,'wood',null,{sit:{x:0,y:0,z:1,yaw:0},stand:{x:0,y:0,z:1.8,yaw:0},bed:{x:0,y:.96,z:0}},{pos:[3.4,4.2,6],look:[0,1.1,-.1],near:[3.4,4.2,6]},{hemi:.85,sun:.4},0xe4e4f4);
-  B(1,.5,1,0x6a6ab0,0,.25,1);B(1,1,.2,0x6a6ab0,0,.9,.5);B(1.4,.12,.8,0xdfe0e8,0,1.05,-.4);B(.8,.9,.6,0x5a5a6a,0,1.55,-.5,{ns:true});B(.2,.3,.3,0x15151c,0,1.4,-.1,{ns:true});glow(.14,.14,.04,0x9affc8,0,1.4,.06,root);   // 세극등
+  sofaPair(B,1,.5,1,0x6a6ab0,0,.25,1,1,.2,.9,.5);B(1.4,.12,.8,0xdfe0e8,0,1.05,-.4);B(.8,.9,.6,0x5a5a6a,0,1.55,-.5,{ns:true});B(.2,.3,.3,0x15151c,0,1.4,-.1,{ns:true});glow(.14,.14,.04,0x9affc8,0,1.4,.06,root);   // 세극등
   canvasPlane(1.6,2.2,160,220,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#222';c.textAlign='center';[['E',70],['F P',54],['T O Z',40],['L P E D',30],['P E C F D',22]].forEach(([t,s],i)=>{c.font=`bold ${s}px sans-serif`;c.fillText(t,80,20+[0,70,120,160,196][i]+s*.7)})},root,3,2.3,-3.88);
   canvasPlane(1.1,.7,110,70,(c,w,h)=>{c.fillStyle='#f8e8e8';c.fillRect(0,0,w,h);c.fillStyle='#d23a3a';c.beginPath();c.arc(35,35,22,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(35,35,9,0,7);c.fill();c.fillStyle='#333';c.font="bold 16px 'Malgun Gothic',sans-serif";c.fillText('결막염',68,40)},root,-3,2.4,-3.88);
   B(.6,.5,.4,0xcfd8de,-3.4,.25,-2.8);B(.2,.38,.2,0x4a8af0,-3.4,.7,-2.8,{ns:true});B(.18,.3,.18,0xffd23f,-3.1,.67,-2.8,{ns:true});   // 안약

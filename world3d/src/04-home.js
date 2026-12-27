@@ -19,6 +19,32 @@ function roomShell(root,W,D,H,floorC,wallC,trim,fk,wk){
 }
 const propShade=(c,k)=>new THREE.Color(c).multiplyScalar(k).getHex();
 const propRod=(root,rt,rb,h,c,x,y,z)=>{const m=new THREE.Mesh(cylOf(rt,rb,h,10),mat(c));m.position.set(x,y,z);m.castShadow=true;root.add(m);return m};
+/* 밋밋한 상자(사물함·서류장·냉장고·자판기) 앞면에 문·손잡이·받침을 붙인다. face: 'z'(정면) 또는 'x'(왼쪽 벽에 붙은 것) */
+function cabFace(B,w,h,d,c,x,y,z,kind,face){
+  const P=(a,hh,col,du,yy,out)=>face==='x'?B(.03,hh,a,col,x+d/2+out,yy,z+du,{ns:true}):B(a,hh,.03,col,x+du,yy,z+d/2+out,{ns:true});
+  const bot=y-h/2,top=y+h/2,dk=propShade(c,.62),mid=propShade(c,1.08),metal=0xc8ccd4;
+  P(w-.04,.09,dk,0,bot+.05,.012);P(w,.06,mid,0,top-.03,.018);
+  if(kind==='locker'){for(const s of[-1,1])P(.025,h-.2,dk,s*(w/2-.07),y,.012);
+    for(let i=0;i<3;i++){P(w*.45,.03,dk,0,top-.22-i*.08,.014);P(w*.45,.03,dk,0,bot+.5-i*.08,.014)}P(.05,.22,metal,w*.26,y,.03);P(.18,.09,0xf4f0e4,-w*.1,y+.22,.02)}
+  else if(kind==='file'){const n=Math.max(2,Math.round((h-.16)/.55)),dh=(h-.18)/n;
+    for(let i=0;i<n;i++){const yy=bot+.11+dh*(i+.5);P(w-.1,dh-.05,mid,0,yy,.01);P(w*.32,.045,metal,0,yy+dh*.2,.035);P(.2,.08,0xf4f0e4,0,yy-dh*.08,.03)}}
+  else if(kind==='fridge'){P(w-.08,h*.33,mid,0,top-h*.2,.008);P(w-.08,h*.54,mid,0,bot+h*.33,.008);P(w,.03,dk,0,y+h*.11,.022);P(.06,h*.2,metal,w*.34,y+h*.25,.05);P(.06,h*.28,metal,w*.34,y-h*.08,.05)}
+  else if(kind==='vend'){for(let r=0;r<3;r++){const yy=y-h*.12+r*h*.19;P(w*.66,.03,0x3a4050,-w*.1,yy-.02,.075);for(let i=0;i<4;i++)P(.09,h*.11,[0xe85a4a,0x4aa86a,0x3a7ad8,0xf0b83a][(i+r)%4],-w*.1+(i-1.5)*w*.15,yy+h*.06,.08)}
+    P(.1,h*.26,0x2a2e36,w*.37,y+h*.04,.02);P(.04,.04,0x7aff9a,w*.37,y+h*.13,.045);P(w*.6,h*.1,0x14141a,-w*.08,bot+h*.16,.02);P(w-.14,h*.08,0xf4f4f6,0,top-h*.09,.02)}
+}
+/* 소파: 예전 상자 두 개(좌석·등받이)와 같은 자리·같은 앉는 높이로, 방석·등쿠션·팔걸이·다리를 만든다. o.noArm: 팔걸이를 장면에서 따로 만든 곳 */
+function sofaPair(B,w,h1,d1,c,x,y1,z1,h2,d2,y2,z2,o){
+  o=o||{};const s=z2>=z1?1:-1,top=y1+h1/2,bot=y1-h1/2,bt=y2+h2/2,f=.09,dk=propShade(c,.74),mid=propShade(c,.88),ft=0x2a1c12,n={ns:true};
+  for(const dx of[-1,1])for(const dz of[-1,1])B(.12,f,.12,ft,x+dx*(w/2-.1),bot+f/2,z1+dz*(d1/2-.1),n);
+  B(w,top-.14-bot-f,d1,dk,x,(top-.14+bot+f)/2,z1);
+  const k=Math.max(1,Math.round(w/1.15)),cw=w/k;
+  for(let i=0;i<k;i++){const cx=x-w/2+cw*(i+.5);
+    B(cw-.04,.14,d1-.05,c,cx,top-.07,z1-s*.025,n);
+    B(cw-.1,Math.max(.2,bt-top-.04),d2*.75,c,cx,(bt-.04+top)/2,z2-s*d2*.12,n)}
+  B(w,bt-bot-f-.08,d2*.55,mid,x,(bt-.08+bot+f)/2,z2+s*d2*.24);
+  if(!o.noArm){const za=(z1-s*d1/2+z2+s*d2/2)/2,len=Math.abs(z2+s*d2/2-(z1-s*d1/2)),ah=top+.24;
+    for(const dx of[-1,1]){B(.18,ah-bot-f,len,mid,x+dx*(w/2+.08),(ah+bot+f)/2,za);B(.24,.09,len+.04,c,x+dx*(w/2+.09),ah+.02,za,n)}}
+}
 function chair(root,x,z,seat,back){   // 앉는 사람이 -z 를 보고 앉는 의자: 나무 틀 + 방석 + 등받이 살. 앉는 면 높이 .52
   const b=back||seat,fr=propShade(seat,.62);
   box(1,.08,1,fr,x,.43,z,root);box(.9,.07,.88,seat,x,.485,z-.01,root);

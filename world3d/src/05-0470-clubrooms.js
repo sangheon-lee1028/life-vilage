@@ -104,7 +104,7 @@
   /* ⚽ 체육부 */
   (function(){
     const {root,B,o}=homeScene('club_sports',14,10,4.4,0xc8b078,0xe8e0c8,0x6a5a3a,'wood',null,{stand:{x:0,y:0,z:1,yaw:Math.PI},sit:{x:0,y:0,z:1,yaw:Math.PI}},CAM(8,5,8,0,1.3,-1.2),{hemi:.9,sun:.5},0xefe6d0);
-    for(let i=0;i<4;i++){B(1.1,3.2,.8,0x5a6a8a,-5.6+i*1.2,1.6,-4.4);B(.8,.9,.05,0x4a5a7a,-5.6+i*1.2,2.3,-3.98,{ns:true});B(.8,.9,.05,0x4a5a7a,-5.6+i*1.2,1.1,-3.98,{ns:true})}   // 사물함
+    for(let i=0;i<4;i++){B(1.1,3.2,.8,0x5a6a8a,-5.6+i*1.2,1.6,-4.4);B(.8,.9,.05,0x4a5a7a,-5.6+i*1.2,2.3,-3.98,{ns:true});B(.8,.9,.05,0x4a5a7a,-5.6+i*1.2,1.1,-3.98,{ns:true});cabFace(B,1.1,3.2,.9,0x5a6a8a,-5.6+i*1.2,1.6,-4.4,'locker')}   // 사물함
     B(.1,3,.1,0x666,4.6,1.5,-4.4,{ns:true});B(1.8,1.2,.1,0xf4f4f4,4.6,3.6,-4.5);B(.7,.05,.7,0xe8602a,4.6,3.05,-4.1,{ns:true});   // 농구 골대
     const ball=(x,y,z,c)=>meshIn(root,new THREE.SphereGeometry(.28,12,10),c,x,y,z,false);
     ball(-1,.3,-2,0xe8702a);ball(-.4,.3,-1.6,0xf4f4f4);ball(.3,.3,-2.2,0x2a6ab0);ball(1.2,.3,-1.8,0xe8e040);
@@ -144,7 +144,7 @@
     canvasPlane(1.2,1.6,120,160,(c,w,h)=>{c.fillStyle='#1a1a2a';c.fillRect(0,0,w,h);c.fillStyle='#4aff8a';c.font='bold 22px monospace';c.textAlign='center';c.fillText('Hello,',w/2,70);c.fillText('World!',w/2,100);c.fillStyle='#ffd23f';c.font='14px sans-serif';c.fillText('CODING CLUB',w/2,140)},root,5.6,2.4,-4.33);   // 포스터
     sign(root,'💻 CODING CLUB','#2a5aa8','#fff8e0',-5.6,3.3,-4.35,2.4,.6);
     B(2.4,3,.5,0x8a6a42,-5.4,1.5,-3.9);for(let s2=0;s2<4;s2++){B(2.2,.06,.5,0xa8824e,-5.4,.55+s2*.7,-3.7,{ns:true});for(let i=0;i<9;i++)B(.2,.5+((i*5+s2)%3)*.08,.4,[0xc23a3a,0x2a6ab0,0x3a8a4a,0xe8b040,0x7a4aa8,0x5a5a62][(i+s2)%6],-6.35+i*.24,.85+s2*.7,-3.7,{ns:true})}   // 개발 서적 책장
-    B(2.0,.45,.9,0x3a8a7a,5.4,.22,.2);B(2.0,.8,.25,0x3a8a7a,5.4,.7,.62);B(.3,.5,.9,0x2a6a5a,4.3,.35,.2);B(.3,.5,.9,0x2a6a5a,6.5,.35,.2);B(1.2,.1,.7,0xd8c098,5.4,.4,-1.2);for(let i=0;i<4;i++)B(.2,.12,.2,[0xff8a3a,0xffd23f,0x7aff7a,0xff7aa8][i],4.95+i*.25,.5,-1.2,{ns:true});   // 소파와 간식 탁자
+    sofaPair(B,2.0,.45,.9,0x3a8a7a,5.4,.22,.2,.8,.25,.7,.62,{noArm:1});B(.3,.5,.9,0x2a6a5a,4.3,.35,.2);B(.3,.5,.9,0x2a6a5a,6.5,.35,.2);B(1.2,.1,.7,0xd8c098,5.4,.4,-1.2);for(let i=0;i<4;i++)B(.2,.12,.2,[0xff8a3a,0xffd23f,0x7aff7a,0xff7aa8][i],4.95+i*.25,.5,-1.2,{ns:true});   // 소파와 간식 탁자
     B(.5,.5,.5,0x7a5232,-3.6,.25,1.8);B(.6,.7,.6,0x3f9a4a,-3.6,.85,1.8,{ns:true});B(.4,.5,.4,0x4aaa5a,-3.6,1.35,1.8,{ns:true});   // 화분
     B(.5,.8,.5,0xe8ecf0,6,.4,-3.4);B(.1,.3,.05,0x888,6.15,.55,-3.14,{ns:true});   // 미니 냉장고
     B(.3,.06,.3,0x2a2a32,-4.2,1.3,-1.9,{ns:true});   // 헤드폰

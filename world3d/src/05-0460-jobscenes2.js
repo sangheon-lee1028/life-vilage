@@ -89,7 +89,7 @@
 })();
 (function(){   // 🛋️ 인테리어 쇼룸
   const {root,B,o}=homeScene('work_interior',15,10,4.4,0xe8e0d0,0xf6f2ea,0x9a8a72,'wood',null,{stand:{x:0,y:0,z:1,yaw:Math.PI},sit:{x:2.6,y:0,z:1.8,yaw:Math.PI}},{pos:[8.6,5.4,7.8],look:[0,1.3,-1.2]},{hemi:.95,sun:.55},0xf2ece0);
-  B(4,.5,1.4,0x6a8aa8,-2.8,.4,-2.2);B(4,.9,.4,0x6a8aa8,-2.8,.95,-2.9);B(.4,.7,1.4,0x5a7a98,-4.6,.6,-2.2);B(.4,.7,1.4,0x5a7a98,-1,.6,-2.2);   // 소파
+  sofaPair(B,4,.5,1.4,0x6a8aa8,-2.8,.4,-2.2,.9,.4,.95,-2.9,{noArm:1});B(.4,.7,1.4,0x5a7a98,-4.6,.6,-2.2);B(.4,.7,1.4,0x5a7a98,-1,.6,-2.2);   // 소파
   B(2,.3,1.2,0xc8a878,-2.8,.4,-.4);B(.1,.5,.1,0x6a4a2a,-3.5,.2,-.1,{ns:true});B(.4,.2,.4,0xe8f0e0,-2.8,.65,-.4,{ns:true});   // 테이블
   B(3,2.2,.2,0xf6f2ea,-2.8,2.6,-4.88);canvasPlane(2.6,1.8,260,180,(c,w,h)=>{c.fillStyle='#f0e8da';c.fillRect(0,0,w,h);const cols=['#e8a8a0','#a8c8b8','#e8d08a','#a8b8d8'];cols.forEach((cl,i)=>{c.fillStyle=cl;c.fillRect(20+i*58,30,50,60+i*14)});c.fillStyle='#8a7a62';c.fillRect(0,170,w,10)},root,-2.8,2.6,-4.77);   // 벽 그림
   B(.1,2.4,.1,0x555,-6,1.2,-3.5,{ns:true});glow(.9,.5,.9,0xfff0c8,-6,2.6,-3.5,root);   // 플로어 스탠드

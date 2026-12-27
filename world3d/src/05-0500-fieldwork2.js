@@ -73,7 +73,7 @@
     const rl=glow(.5,.4,.05,0xff2b2b,-.6,4.9,-5.85,root),bl=glow(.5,.4,.05,0x2b6aff,.6,4.9,-5.85,root);   // 경광등
     for(let i=0;i<10;i++)B(.06,2.6,.06,0x555,5.6+i*.24,1.3,-2.6,{ns:true});B(.06,2.6,3.4,0x555,5.6,1.3,-4.3,{ns:true});B(.06,2.6,3.4,0x555,8,1.3,-4.3,{ns:true});B(2.2,.4,.8,0x6a6a72,6.8,.2,-5.4);B(.8,.1,.8,0x888890,6.8,.5,-5.4,{ns:true});   // 유치장
     addNpc(o,6.9,-4.4,0,{pose:'sad',age:28,male:true,outfit:{top:0x6a6a72,bottom:0x6a6a72,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x333}});
-    for(let i=0;i<4;i++)B(.8,2.4,.5,0x6a7a8a,-7.6,1.2,-3+i*.9,{ns:true});   // 사물함
+    for(let i=0;i<4;i++){B(.8,2.4,.5,0x6a7a8a,-7.6,1.2,-3+i*.9,{ns:true});cabFace(B,.5,2.4,.8,0x6a7a8a,-7.6,1.2,-3+i*.9,'locker','x')}   // 사물함
     poster(root,6,3.3,-5.9,0,2.6,1.7,(c,w,h)=>{c.fillStyle='#c8b88a';c.fillRect(0,0,w,h);c.strokeStyle='#d8362a';c.lineWidth=3;const pts=[[40,50],[120,40],[200,70],[70,130],[170,140]];c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();pts.forEach(([x,y],i)=>{c.fillStyle='#fff';c.fillRect(x-16,y-20,32,36);c.fillStyle='#8a8a8a';c.fillRect(x-12,y-16,24,20)});c.fillStyle='#d8362a';c.font="bold 18px 'Malgun Gothic',sans-serif";c.fillText('수사 현황',10,22)});   // 수사 보드
     poster(root,-1.6,3.5,-5.9,0,1.6,1.1,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#c23a3a';c.beginPath();c.arc(80,55,26,Math.PI,0);c.fill();c.fillStyle='#2a5fa8';c.beginPath();c.arc(80,55,26,0,Math.PI);c.fill()});   // 태극기
     for(const x of[-4,3]){B(.5,.3,.3,0x2a2a32,x+1,1.3,-3.6,{ns:true});B(.04,.4,.04,0x888,x+1.1,1.6,-3.6,{ns:true})}   // 무전기

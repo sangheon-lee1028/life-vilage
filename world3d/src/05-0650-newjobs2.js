@@ -25,7 +25,7 @@
     const {root,B,o}=homeScene('tv_studio',24,16,8.5,0x24203a,0x1a1630,0x100e20,'carpet',null,{stand:{x:1.6,y:.3,z:-.6,yaw:Math.PI},sit:{x:1.6,y:.3,z:-.6,yaw:Math.PI}},{pos:[2,5.6,15],look:[0,3,-4]},{hemi:.85,sun:.2},0x0a0818);
     B(20,.4,8,0x3a2a5a,0,.2,-4.2);B(20.2,.06,8.2,0xe8d8ff,0,.43,-4.2,{ns:true});
     canvasPlane(15,4.6,900,276,(c,w,h)=>{const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#2a1a6a');g.addColorStop(.5,'#ff4a9a');g.addColorStop(1,'#2a6aff');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='rgba(255,255,255,.18)';for(let i=0;i<14;i++)c.fillRect(i*66,0,28,h);c.fillStyle='#fff';c.shadowColor='#fff';c.shadowBlur=18;c.font="bold 96px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('ON AIR',w/2,h/2)},root,0,4.6,-7.7);
-    B(4.4,.6,1.4,0xf4e8f8,-4,.8,-3.2);B(4.4,1.1,.4,0xf4e8f8,-4,1.3,-3.8);B(2.6,.5,1.2,0xcc3a6a,1.6,.8,-3.2);B(2.6,.9,.3,0xcc3a6a,1.6,1.2,-3.7);B(1.6,.1,1.6,0x3a3a42,-1.2,.85,-2.2);
+    sofaPair(B,4.4,.6,1.4,0xf4e8f8,-4,.8,-3.2,1.1,.4,1.3,-3.8);sofaPair(B,2.6,.5,1.2,0xcc3a6a,1.6,.8,-3.2,.9,.3,1.2,-3.7);B(1.6,.1,1.6,0x3a3a42,-1.2,.85,-2.2);
     const tl=[];for(const x of[-7,7]){const c=new THREE.Group();c.position.set(x,.43,2.4);c.rotation.y=x<0?-.4:.4;root.add(c);box(.14,1.2,.14,0x333,0,.9,0,c,{ns:true});box(.9,.7,1.3,0x15151a,0,1.8,0,c);box(.5,.5,.5,0x15151a,0,1.8,.8,c,{ns:true});tl.push(glow(.12,.12,.12,0xff3a3a,.3,2.2,-.3,c))}
     for(let i=0;i<10;i++)glow(.5,.3,.2,[0xff8ac8,0x8ad8ff,0xffd23f][i%3],-9+i*2,7.6,-6,root);
     for(let r=0;r<3;r++)for(const x of[-10.5,-9,9,10.5])B(1.3,.5,.9,0x4a3a6a,x,.3+r*.4,.4+r*1.6,{ns:true});

@@ -243,14 +243,14 @@ function dressPlants(root,inv){
   const list=[],mx=new THREE.Matrix4(),p=new THREE.Vector3(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),hs={h:0,s:0,l:0};
   root.traverse(o=>{if(!o.isMesh||!o.visible||o.userData.dressed||o.userData.extra||o.children.length||!o.geometry||o.geometry.type!=='BoxGeometry'||!o.material||!o.material.isMeshLambertMaterial||o.material.map||o.material.transparent)return;
     mx.multiplyMatrices(inv,o.matrixWorld);mx.decompose(p,q,sc);const P=o.geometry.parameters,W=P.width*Math.abs(sc.x),H=P.height*Math.abs(sc.y),D=P.depth*Math.abs(sc.z);
-    if(W<.22||W>1.3||D<.22||D>1.3||H<.2||H>1.8||Math.max(W,D)>Math.min(W,D)*1.5||H<Math.min(W,D)*.6)return;
+    if(W<.22||W>1.45||D<.22||D>1.45||H<.2||H>1.8||Math.max(W,D)>Math.min(W,D)*1.5||H<Math.min(W,D)*.6)return;
     o.material.color.getHSL(hs);const hue=hs.h*360;
     const leaf=hue>85&&hue<165&&hs.s>.22&&hs.l>.18&&hs.l<.62,pot=(hue<45||hue>345)&&hs.s>.18&&hs.l>.18&&hs.l<.7;
     if(leaf||pot)list.push({o,x:p.x,y:p.y,z:p.z,W,H,D,leaf,hex:o.material.color.getHex()})});
   const near=(a,b)=>Math.abs(a.x-b.x)<.32&&Math.abs(a.z-b.z)<.32&&Math.abs((a.y-a.H/2)-(b.y+b.H/2))<.28&&b.y<a.y;
   const leaves=list.filter(e=>e.leaf).sort((a,b)=>a.y-b.y);
   for(const e of leaves){
-    const under=list.find(b=>!b.leaf&&near(e,b)&&b.W<=e.W+.08&&b.D<=e.D+.08&&b.W<=1&&b.H<=.9&&b.y-b.H/2<1.6);
+    const under=list.find(b=>!b.leaf&&near(e,b)&&b.W<=e.W+.08&&b.D<=e.D+.08&&b.W<=1.15&&(b.H<=.9||(b.W>=.75&&b.H<=1.3))&&b.y-b.H/2<1.6);
     if(under)under.used=1;else if(!leaves.some(b=>b.ok&&near(e,b)))continue;
     e.ok=1;const o=e.o;o.geometry=leafGeo();o.material=leafM[e.hex]||(leafM[e.hex]=new THREE.MeshLambertMaterial({color:e.hex,vertexColors:true}));
     o.scale.x*=e.W*1.12;o.scale.y*=e.H*1.12;o.scale.z*=e.D*1.12;o.castShadow=true;o.userData.dressed=1;o.userData.leaf=1}

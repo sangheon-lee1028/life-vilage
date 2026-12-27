@@ -26,7 +26,7 @@ aug('work_dev',(root,B,o,tick)=>{   // 서버 랙 LED · 테이블 축구
   B(.8,.8,.8,0xff8f6a,-1.2,.4,5.2);B(.7,.7,.7,0x4a90e2,-.2,.35,5.4);   // 간식 박스
 });
 aug('work_law',(root,B,o,tick)=>{
-  for(let i=0;i<3;i++)B(1.3,1.9,.7,0x6a6a72,5.4+i*1.4,.95,-4.4);for(let i=0;i<3;i++)B(1.1,.1,.06,0xcaa75a,5.4+i*1.4,1.5,-4.02,{ns:true});   // 서류 캐비닛
+  for(let i=0;i<3;i++)B(1.3,1.9,.7,0x6a6a72,5.4+i*1.4,.95,-4.4);for(let i=0;i<3;i++)cabFace(B,1.3,1.9,.7,0x6a6a72,5.4+i*1.4,.95,-4.4,'file');   // 서류 캐비닛
   B(.5,.14,.3,0x3a2418,-.5,1.22,-1.5,{ns:true});B(.2,.5,.2,0x6a4a2a,-.5,1.5,-1.5,{ns:true});B(.7,.18,.28,0x3a2418,-.5,1.8,-1.5,{ns:true});   // 법봉
   canvasPlane(1.2,1.6,120,160,(c,w,h)=>{c.fillStyle='#fff6d8';c.fillRect(0,0,w,h);c.strokeStyle='#caa75a';c.lineWidth=6;c.strokeRect(6,6,w-12,h-12);c.fillStyle='#333';c.font="bold 20px 'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('변호사',w/2,60);c.fillText('자격증',w/2,90);c.beginPath();c.arc(w/2,125,16,0,7);c.fillStyle='#cc2f3f';c.fill()},root,-4,3,-5.0+.1);
   const clock=B(.9,.9,.1,0xf6f6f6,.5,4.1,-5+.1,{ns:true});const hand=B(.06,.4,.04,0x222,.5,4.3,-4.88,{ns:true});tick(T=>{hand.rotation.z=-T*.2});

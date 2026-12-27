@@ -99,7 +99,7 @@
     /* VIP 상담실(유리) */
     B(3.4,.08,.08,0xe8c060,-5.0,2.6,.8);B(3.4,2.6,.06,0x9fd8ff,-5.0,1.3,.8,{ns:true}).material=new THREE.MeshLambertMaterial({color:0x9fd8ff,transparent:true,opacity:.2});B(.06,2.6,2.6,0x9fd8ff,-3.3,1.3,2.1,{ns:true}).material=new THREE.MeshLambertMaterial({color:0x9fd8ff,transparent:true,opacity:.2});
     sign(-5.0,2.9,.76,1.6,.4,'VIP 상담실','#2a2e36','#e8c060');
-    B(2.0,.45,.9,0x6a4a3a,-5.6,.28,2.6);B(2.0,.8,.25,0x6a4a3a,-5.6,.65,3.0,{ns:true});B(1.0,.08,.6,0x3a2a20,-4.4,.5,1.8);for(const dx of[-.4,.4])B(.06,.5,.5,0x2a1a10,-4.4+dx,.25,1.8,{ns:true});
+    sofaPair(B,2.0,.45,.9,0x6a4a3a,-5.6,.28,2.6,.8,.25,.65,3.0);B(1.0,.08,.6,0x3a2a20,-4.4,.5,1.8);for(const dx of[-.4,.4])B(.06,.5,.5,0x2a1a10,-4.4+dx,.25,1.8,{ns:true});
     M(cyl(.07,.12,10),0xf4ecdc,-4.3,.62,1.8);
     /* 대기 의자·안내 데스크·팸플릿 */
     for(let k=0;k<4;k++)chair(-1.4+k*.9,2.6,0x2a6a4a,0);addNpc(o,-1.4,2.6,PI,{pose:'sit',age:62,male:false,outfit:OUT(0xd8b0c0,0x3a3a44)});addNpc(o,.4,2.6,PI,{pose:'sit',age:40,male:true,outfit:OUT(0xdfe8ee,0x2a2a38,0x4a4a58)});
