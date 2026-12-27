@@ -22,7 +22,7 @@
     B(.3,.3,.3,0x3a3a42,-1.2,1.34,zb+.8,{ns:true});B(.4,.5,.4,0xe8d8b8,1.8,1.3,zb+.9,{ns:true});
     B(3,.08,1.4,0x1a1a22,0,2.9,.4,{ns:true});
     B(.1,1.4,2,0x1a2a3a,5.2,1.7,.2,{ns:true});glow(.05,1.2,1.8,0x4a6a9a,5.18,1.7,.2,k.root);
-    k.npc(-2.4,zb+2.2,PI,'sit',true,35,GKSPY());k.npc(.8,zb+2.2,PI,'sit',false,28,GKSPY());k.npc(3,zb+2.2,PI,'sit',true,41,GKSPY());
+    k.npc(-2.4,zb+1.6,PI,'sit',true,35,GKSPY());k.npc(.8,zb+1.6,PI,'sit',false,28,GKSPY());k.npc(3,zb+1.6,PI,'sit',true,41,GKSPY());
     k.o.tick=(T)=>{k.root.children.forEach(m=>{if(m.userData&&m.userData.feed)m.userData.feed(T)})};
   })();
   (function(){   // 사이버 상황실
