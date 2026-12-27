@@ -209,7 +209,7 @@ function tSeatNear(ms,x,z,lo,hi,mx){let best=null;for(let r=0;r<=(mx||1.4);r+=.1
 const tSp=a=>a?{x:a.x,y:a.y,z:a.z,yaw:a.yaw,h:a.h}:null;
 function tBakeGet(o){const d=typeof __W3TIDY!=='undefined'&&__W3TIDY[o.key];if(!d||d.n!==(o.npcs||[]).length)return null;const L=o.npcs||[];for(let i=0;i<L.length;i++)if(d.p[i]!==L[i].pose)return null;return d}
 function tBakeApply(o,d){const cx=o.cx||0,sp=o.spots||{};
-  (o.npcs||[]).forEach((n,i)=>{const q=d.v[i];if(!q)return;const g=n.p.g;g.position.set(q[0]+cx,q[1],q[2]);g.rotation.y=q[3];if(q[4])g.scale.setScalar(q[4])});
+  (o.npcs||[]).forEach((n,i)=>{const q=d.v[i];if(!q||n.p.g.userData.ride)return;const g=n.p.g;g.position.set(q[0]+cx,q[1],q[2]);g.rotation.y=q[3];if(q[4])g.scale.setScalar(q[4])});
   const al=sp.sit&&sp.sit===sp.stand;
   if(d.st&&sp.stand)Object.assign(sp.stand,d.st);
   if(d.si&&!al){if(d.sn||!sp.sit)sp.sit=Object.assign({},sp.sit||{},d.si);else Object.assign(sp.sit,d.si)}
@@ -259,7 +259,7 @@ function tidyScene(o){
         if(st!==sp.stand&&tSeatTop(ms,X,st.z,hp)!=null&&edge(X,st.z)){let done=false;for(const r of[.06,.12,.2,.3,.4,.5])if(!done)for(let i=0;i<16;i++){const a2=i*Math.PI/8,nx=X+Math.cos(a2)*r,nz=st.z+Math.sin(a2)*r,t=tSeatTop(ms,nx,nz,hp);if(t!=null&&Math.abs(t-hp)<=.13&&!edge(nx,nz)&&!tCast(ms,nx,hp+.32,nz,new THREE.Vector3(fx,0,fz),.22)){st.x=nx-cx;st.z=nz;done=true;break}}
           if(!done){const tt=tSeatTop(ms,X,st.z,hp);if(tt!=null)tCush(o,st.x,tt-.025,st.z)}}}
       if(st!==sp.stand&&!tSeat(ms,cx+st.x,st.z,.54)&&tBuried(ms,cx+st.x,0,st.z,.95)){const q=tNudge(ms,[],cx+st.x,0,st.z,.95);if(q){st.x=q[0]-cx;st.z=q[1]}}placed.push({x:cx+st.x,y:0,z:st.z})}
-    for(const n of o.npcs||[]){const g=n.p.g,s=g.scale.x||1,pos=g.position;if(LYING[n.pose]||(pos.x===cx&&pos.z===0))continue;   // 가운데(0,0)는 장면이 매 순간 옮기는 사람
+    for(const n of o.npcs||[]){const g=n.p.g,s=g.scale.x||1,pos=g.position;if(g.userData.ride||LYING[n.pose]||(pos.x===cx&&pos.z===0))continue;   // 가운데(0,0)는 장면이 매 순간 옮기는 사람
       if(SITP[n.pose]){if(s<1&&Math.abs(pos.y+.16)<.005)pos.y=.54-.7*s;   // 아이: 몸 크기에 맞춰 앉는 높이를 다시
         {let top=tSeatTop(ms,pos.x,pos.z,pos.y+.7*s);if(top==null){const t2=tSeatTop(ms,pos.x,pos.z,pos.y+.7*s,1.3);if(t2!=null&&t2>.15&&pos.y+.7*s-t2<=1)top=t2}
         if(top==null){const h0=pos.y+.7*s;let tu=null;for(const [dx,dz] of[[0,0],[.15,0],[-.15,0],[0,.15],[0,-.15]]){tRay.set(new THREE.Vector3(pos.x+dx,h0+.6,pos.z+dz),DOWN);tRay.far=.62;const hh=tRay.intersectObjects(ms,false)[0];if(hh&&hh.point.y>h0+.04&&hh.point.y<=h0+.45&&(tu==null||hh.point.y>tu))tu=hh.point.y}if(tu!=null)top=tu}   // 앉은 자리가 의자 면보다 45cm 안쪽으로 낮게 적힌 장면(벤치 속에 파묻힘): 위쪽에서 내려 훑어 면을 찾는다   // 계단 관람석처럼 발 높이로 적은 자리는 1m 아래 면까지 찾아 앉힌다
@@ -301,7 +301,7 @@ function tidyKit(o){
 /* 주인공이 앉는 자리에 의자가 없으면 걸상 하나를 받쳐 준다 */
 let meStool=null;
 window.__tidyDump=o=>{if(!o||!o.t0)return null;const L=o.npcs||[],sp=o.spots||{};
-  return {n:L.length,p:L.map(n=>n.pose),v:L.map((n,i)=>{const g=n.p.g,r=x=>Math.round(x*1000)/1000,t=o.t0.v[i];if(t&&Math.abs(t[0]-g.position.x)+Math.abs(t[1]-g.position.y)+Math.abs(t[2]-g.position.z)+Math.abs(t[3]-g.rotation.y)+Math.abs(t[4]-g.scale.x)<.002)return null;return[r(g.position.x-(o.cx||0)),r(g.position.y),r(g.position.z),r(g.rotation.y),g.scale.x!==1?r(g.scale.x):0]}),
+  return {n:L.length,p:L.map(n=>n.pose),v:L.map((n,i)=>{const g=n.p.g,r=x=>Math.round(x*1000)/1000,t=o.t0.v[i];if(g.userData.ride||t&&Math.abs(t[0]-g.position.x)+Math.abs(t[1]-g.position.y)+Math.abs(t[2]-g.position.z)+Math.abs(t[3]-g.rotation.y)+Math.abs(t[4]-g.scale.x)<.002)return null;return[r(g.position.x-(o.cx||0)),r(g.position.y),r(g.position.z),r(g.rotation.y),g.scale.x!==1?r(g.scale.x):0]}),
     st:tSp(sp.stand),si:tSp(sp.sit),sn:sp.sit&&sp.sit!==o.t0.sit?1:0,
     a:o.root.children.filter(c=>c.userData&&c.userData.tidy).map(c=>c.userData.cu?{k:'c',x:c.position.x,y:c.position.y,z:c.position.z}:{k:'s',h:c.userData.sh,x:c.position.x,y:c.position.y,z:c.position.z})}};
 function meSeat(o){

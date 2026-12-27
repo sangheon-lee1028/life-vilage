@@ -8,6 +8,7 @@ window.__setup=()=>{if(window.__o)return;window.__o=W3D.sync;W3D.sync=()=>true;O
 window.__go=async(k,pose)=>{__setup();const t={look:null,pet:null,act:'x',scene:k,pose:pose||'idle',label:'',outfitKey:'',mood:'',male:true,age:30,wealth:'mid',city:1,season:0,buddies:[]};__o(null);__o(t);
   for(let i=0;i<40;i++){await new Promise(r=>setTimeout(r,120));__o(t);if(W3D.props().scene===k&&!W3D.busy())break}await new Promise(r=>setTimeout(r,250));
   /* 사건 변형의 덤 인물은 첫 몇 프레임 뒤에 빈자리로 옮겨진다: 그때까지 기다린다 */const so=W3D.scenes()[k];if(so&&so.vx&&so.vxHas)for(let i=0;i<60&&!(so.vxFr>=31);i++)await new Promise(r=>setTimeout(r,100));return W3D.props().scene};
+const riding=m=>{for(let a=m;a;a=a.parent)if(a.userData.ride)return true;return false};   // 무대·수레에 실린 사람 자신의 몸은 가구가 아니다
 window.__audit=async keys=>{
   const SIT={sit:1,study:1,game:1,cheers:1},out={},R=new THREE.Raycaster();R.layers.enableAll();
   const V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -15,14 +16,14 @@ window.__audit=async keys=>{
     const hp=(typeof slPoseOf==='function'&&slPoseOf(k))||'idle';await __go(k,hp);const o=W3D.scenes()[k];o.root.updateMatrixWorld(true);
     /* 사건 변형 장면(ev…)은 소품만 따로 가지고 바탕 장면(base)의 가구·사람은 base 쪽에 있다: 둘을 함께 본다 */
     const roots=[o.root];if(o.vx&&o.base&&o.base.root){o.base.root.updateMatrixWorld(true);roots.push(o.base.root)}
-    const ms=[];roots.forEach(rt=>rt.traverse(m=>{if(m.isMesh&&m.visible&&!m.userData.fx&&!(m.parent&&m.parent.userData&&m.parent.userData.carried)&&!(m.material&&m.material.transparent&&m.material.opacity<.6))ms.push(m)}));
+    const ms=[];roots.forEach(rt=>rt.traverse(m=>{if(m.isMesh&&m.visible&&!m.userData.fx&&!riding(m)&&!(m.parent&&m.parent.userData&&m.parent.userData.carried)&&!(m.material&&m.material.transparent&&m.material.opacity<.6))ms.push(m)}));
     const cast=(x,y,z,d,far)=>{R.set(V(x,y,z),d);R.far=far;const h=R.intersectObjects(ms,false)[0];return h?h.distance:null};
     /* 떠 있는지 볼 때만: 유리 통로·유리 바닥처럼 반투명한 발판도 딛는 면으로 친다(날리는 효과 fx 는 뺀다) */
-    const msG=[];roots.forEach(rt=>rt.traverse(m=>{if(m.isMesh&&m.visible&&!m.userData.fx&&!(m.parent&&m.parent.userData&&m.parent.userData.carried))msG.push(m)}));
+    const msG=[];roots.forEach(rt=>rt.traverse(m=>{if(m.isMesh&&m.visible&&!m.userData.fx&&!riding(m)&&!(m.parent&&m.parent.userData&&m.parent.userData.carried))msG.push(m)}));
     const castG=(x,y,z,d,far)=>{R.set(V(x,y,z),d);R.far=far;const h=R.intersectObjects(msG,false)[0];return h?h.distance:null};
     const bad=[],people=[];
     const me=W3D.props();
-    ((o.vx&&o.base&&o.base.npcs?o.base.npcs.map(n=>({n,b:1})):[]).concat((o.npcs||[]).map(n=>({n}))).map(x=>x.n)).forEach((n,i)=>people.push({id:'n'+i,pose:n.pose,x:n.p.g.position.x,y:n.p.g.position.y,z:n.p.g.position.z,yaw:n.p.g.rotation.y,s:n.p.g.scale.x||1,vis:n.p.g.visible}));
+    ((o.vx&&o.base&&o.base.npcs?o.base.npcs.map(n=>({n,b:1})):[]).concat((o.npcs||[]).map(n=>({n}))).map(x=>x.n)).forEach((n,i)=>{const g=n.p.g,q=g.userData.ride?g.getWorldPosition(V(0,0,0)):g.position,w=g.userData.ride?g.getWorldDirection(V(0,0,0)):null;/* ride: 도는 무대·수레에 실린 사람은 방 좌표로 */people.push({id:'n'+i,pose:n.pose,x:q.x,y:q.y,z:q.z,yaw:w?Math.atan2(w.x,w.z):g.rotation.y,s:n.p.g.scale.x||1,vis:g.visible})});
     const sp=o.spots&&o.spots.stand;const heroes=[{id:'주인공',pose:hp,x:me.me[0],y:me.me[1],z:me.me[2],yaw:me.yaw,s:1}];
     const FLR=/^(ocean_|nasa_neutral|film_space|space_|sf_jump|moon_|polar_icebreaker|arch_shipwreck|spec_tanker|acro_gears|fire_inferno|sf_northraid)/,FLT=FLR.test(k)||!!(o.vx&&o.base&&FLR.test(o.base.key||''));/* 물속·우주·달·흔들리는 배·줄에 매달리거나 사다리 위에 있는 장면: 일부러 떠 있거나 물에 잠기는 장면 */
     for(const p of heroes.concat(people)){
