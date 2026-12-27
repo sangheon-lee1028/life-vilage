@@ -1,6 +1,6 @@
 /* ===== 💍 결혼과 아이: 선택으로 정한다 (인생 마을 전용) =====
  *  · 결혼: 저절로 뜨지 않는다. 연애 카드 안의 '결혼 이야기를 꺼낸다'(89d-month-pick.js)에서만. (결혼한다 / 조금 더 사귄다 / 결혼하지 않는다)
- *  · 아이: 결혼한 뒤 가끔 "아이를 가질까?" 선택창이 뜬다. 자녀는 최대 2명. (갖기로 한다 / 입양 / 아직은 둘이 / 아이 없이)
+ *  · 아이: 결혼한 뒤 가끔 "아이를 가질까?" 선택창이 뜬다. 자녀는 최대 2명. (갖기로 한다 / 아직은 둘이 / 아이 없이)
  *  · 예전의 '저절로 프러포즈 결혼' 이벤트는 끈다. */
 const SL_KID_MAX=2;
 const slKids=()=>(S.kidsList||[]).length;
@@ -24,13 +24,11 @@ CH.sl_kid={title:'👶 아이 이야기가 나왔다',grid:1,
  text:s=>{const n=slKids();return n?`가족이 된 ${(s.kidsList[0]||{}).name||'아이'}에게 동생이 있으면 어떨까, 배우자와 이야기를 나눴다. 아이는 최대 ${SL_KID_MAX}명까지 가질 수 있다.`:`배우자와 앞으로의 가족에 대해 이야기를 나눴다. 아이를 맞이하면 행복도 책임도 커진다. 아이는 최대 ${SL_KID_MAX}명까지 가질 수 있다.`},
  opts:s=>[
   {id:'try',label:'💞 아이를 갖기로 한다',desc:'몇 계절 안에 새 식구가 찾아와요 · 비용 약 100만원'},
-  {id:'adopt',label:'🤝 입양을 알아본다',desc:'-150만원 · 3계절 뒤 새 식구를 맞이해요'},
   {id:'wait',label:'💑 아직은 둘이 지낸다',desc:'행복 ↑ · 나중에 다시 이야기가 나와요'},
   {id:'none',label:'🌿 아이 없이 살기로 한다',desc:'둘의 삶을 가꿔요 · 아이 이야기는 더 나오지 않아요'}]};
 EVK.sl_kid=[null,null,null,'newlyhome'];
 APPLY.sl_kid={
  try:()=>{S.planT=6;S.waitT=0;applyFx({happy:4,mental:1});S.hist.push(`${S.year} 💞 아이를 갖기로 마음먹었다`);return '배우자와 마주 앉아 아이를 맞이하기로 마음먹었다. 서로 손을 꼭 잡았다. 앞으로 몇 계절 안에 소식이 올 것이다. (행복 +4, 멘탈 +1)'},
- adopt:()=>{S.adoptT=3;S.waitT=0;applyFx({money:-150,mental:-1,happy:2});S.hist.push(`${S.year} 🤝 입양을 알아보기 시작했다`);return '입양 기관에서 상담을 받았다. 서류와 교육을 거쳐 몇 계절 뒤 새 식구를 만날 수 있다. (-150만원, 행복 +2)'},
  wait:()=>{S.waitT=10;applyFx({happy:3});return '아직은 둘이 시간을 보내기로 했다. 여유로운 신혼의 시간이 이어진다. (행복 +3)'},
  none:()=>{S.noKids=true;S.hist.push(`${S.year} 🌿 아이 없이 살기로 했다`);applyFx({mental:2});return '아이 없이 둘의 삶을 가꾸기로 했다. 각자의 방식으로 행복한 가정이다. (멘탈 +2)'}};
 
@@ -38,7 +36,7 @@ APPLY.sl_kid={
 (function(){
   hookAround('addKid','marry-kids',_ak=>function(s){if(((s||S).kidsList||[]).length>=SL_KID_MAX)return;return _ak.apply(this,arguments)});
   hookAround('familyUpkeep','marry-kids-2',_fu=>function(){
-    if(slKids()>=SL_KID_MAX){S.planT=0;S.adoptT=0}
+    if(slKids()>=SL_KID_MAX)S.planT=0
     return _fu.apply(this,arguments);
   });
   tickStep('marry-kids',function(){
@@ -46,7 +44,7 @@ APPLY.sl_kid={
       if(slBusy())return;
       if(S.marryT>0)S.marryT--;
       /* 아이: 결혼한 뒤, 2명까지 */
-      if(S.married&&!S.noKids&&slKids()<SL_KID_MAX&&!(S.planT>0)&&!(S.adoptT>0)&&!(S.waitT>0)&&!(S.kidAskT>0)&&Math.random()<.08){S.pending='sl_kid';S.kidAskT=6;return}
+      if(S.married&&!S.noKids&&slKids()<SL_KID_MAX&&!(S.planT>0)&&!(S.waitT>0)&&!(S.kidAskT>0)&&Math.random()<.08){S.pending='sl_kid';S.kidAskT=6;return}
       if(S.kidAskT>0)S.kidAskT--;
     }catch(e){console.warn('marry-kids',e)}
     });
