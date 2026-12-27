@@ -123,7 +123,7 @@
     const buz=[];for(let i=0;i<4;i++){const x=-6+i*4;B(1.2,1,1,[0xe8403a,0x3a6ae8,0xf4d83a,0x3aa86a][i],x,.5,0);buz.push(k.M(new THREE.CylinderGeometry(.35,.35,.2,14),0xff2a2a,x,1.1,0));k.npc(x,1,PI,'cheers',i%2===0,24+i*3,i%2?GKOUT(PAL[i+3],0x14141a):JERSEY())}
     const mc=k.npc(10,-1,face(10,-1,0,0),'wave',true,36,SUIT(0xff4ad8,0x14141a));B(.04,.4,.04,0x14141a,9.7,1.4,-.8,{ns:true});
     for(let i=0;i<3;i++){const x=-10+i*10;B(.06,1.6,.06,0x3a3a42,x,.8,6,{ns:true});B(.6,.5,.8,0x14141a,x,1.8,6,{ns:true})}
-    const aud=[];for(let r=0;r<3;r++)for(let c=0;c<14;c++)aud.push({x:-13+c*2,y:r*.4,z:7.4+r*1.4,yaw:PI,top:PAL[(c+r)%8],bottom:0x14141a,ph:c+r});PEOPLE(k,aud,{anim:'cheer'});
+    const aud=[];for(let r=0;r<3;r++)for(let c=0;c<14;c++)aud.push({x:-13+c*2,y:r*.4,z:7.4+r*1.4,yaw:PI,top:PAL[(c+r)%8],bottom:0x14141a,ph:c+r});PEOPLE(k,aud,{anim:'cheer'});for(let r=1;r<3;r++)B(27.4,r*.4,1.4,0x2a1a44,0,r*.2,7.4+r*1.4,{ns:true});
     const subs=['ㅋㅋㅋㅋ','반응속도 0.12초?!','이게 프로다','실화냐','ㄷㄷㄷ','레전드 컨트롤'].map((t,i)=>{const w=Math.max(2,t.length*.42+.6);return canvasPlane(w,.7,Math.round(w*80),56,(c,cw,ch)=>{c.fillStyle='#ffe27a';c.font="bold 44px 'Malgun Gothic',sans-serif";c.textAlign='center';c.strokeStyle='#14141a';c.lineWidth=8;c.strokeText(t,cw/2,44);c.fillText(t,cw/2,44)},k.root,0,0,-1)});
     for(let i=0;i<10;i++){const s=G(2.4,.08,.08,0xff4ad8,-12+i*2.6,7.2,zb+.4,k.root);rgb.push(s)}
     k.ticks.push((T)=>{rgbTick(rgb,T);const u=(T%3)/3;rx.forEach(([m,x],i)=>m.material.color.setHex(u<.6?0xff2a2a:(i===0?0x3aff6a:0xff2a2a)));buz.forEach((b,i)=>{b.position.y=1.1-(Math.sin(T*3+i*1.6)>.85?.1:0)});subs.forEach((s,i)=>{const v=((T*.18+i/subs.length)%1);s.position.set(-8+((i*37)%16),2+v*3.6,-1+((i*13)%3));s.visible=v<.85})});
@@ -152,11 +152,13 @@
 
     B(18,1.6,10,0x14141a,0,.8,-6);const edge=G(18.2,.1,10.2,0x3a6ae8,0,1.5,-6,k.root);rgb.push(edge);
     for(let i=0;i<5;i++)station(k,-6+i*3,-9,0,rgb,i*7,TEAM).position.y=1.6;
-    const cup=grp(k,0,1.6,-5);trophy(cup);
+    const cup=grp(k,0,1.6,-4.2);trophy(cup);
     for(let i=0;i<5;i++){const x=-3+i*1.5;lift(k.npc(x,-5.6,0,i===2?'wave':'clap',i!==1,22+i,JERSEY()),1.6)}
     for(const x of[-19,19]){B(10,6,.4,0x0a0a12,x,9,-14);canvasPlane(9.6,5.6,960,560,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0a1a4a');g.addColorStop(1,'#3a0a14');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='#ffe27a';c.font='bold 90px sans-serif';c.textAlign='center';c.fillText('WORLD',w/2,190);c.fillText('CHAMPIONS',w/2,300);c.fillStyle='#fff';c.font='bold 64px sans-serif';c.fillText('NOVA GAMING',w/2,430)},k.root,x,9,-13.78)}
     logo(k,0,13,zb+1,14,3,'NOVA · WORLDS','#0a0a1a','#ffe27a');
-    const stands=[];for(let r=0;r<7;r++){const a=24+r*1.6,b=15+r*1.3;for(let i=0;i<70+r*6;i++){const t=i/(70+r*6)*PI*2,x=Math.cos(t)*a,z=Math.sin(t)*b-2;if(z<-12||z>6)continue;if(i%2===0)stands.push({x,y:r*.9,z,yaw:Math.atan2(-x,-(z+2)),top:[TEAM,0x3a6ae8,0xf4f4f6,0xffd23f][(i+r)%4],bottom:0x14141a,ph:t*8+r});if(i%3===0){const m=B(2.4,r*.9+.2,1.6,0x14141a,x,(r*.9)/2,z,{ns:true});m.rotation.y=-t}}}PEOPLE(k,stands,{anim:'wave'});
+    const stands=[];for(let r=0;r<7;r++){const a=24+r*1.6,b=15+r*1.3;for(let i=0;i<70+r*6;i++){const t=i/(70+r*6)*PI*2,x=Math.cos(t)*a,z=Math.sin(t)*b-2;if(z<-12||z>6)continue;if(i%2===0)stands.push({x,y:r*.9,z,yaw:Math.atan2(-x,-(z+2)),top:[TEAM,0x3a6ae8,0xf4f4f6,0xffd23f][(i+r)%4],bottom:0x14141a,ph:t*8+r});}}PEOPLE(k,stands,{anim:'wave'});
+    /* 관중석 계단: 줄마다 끊김 없는 띠 (윗면 + 앞벽) */
+    for(let r=1;r<7;r++){const a=24+r*1.6,b=15+r*1.3,h=r*.9,v=[];const P=(t,d,y)=>[Math.cos(t)*(a+d),y,Math.sin(t)*(b+d)-2];const Q=(p,q,s,u)=>v.push(...p,...q,...s,...p,...s,...u);for(let i=0;i<120;i++){const t=i/120*PI*2,t2=(i+1)/120*PI*2,z=Math.sin(t)*b-2;if(z<-13.4||z>7.6)continue;Q(P(t,-.8,h),P(t2,-.8,h),P(t2,.8,h),P(t,.8,h));Q(P(t,-.8,0),P(t2,-.8,0),P(t2,-.8,h),P(t,-.8,h))}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();k.root.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0x14141a,side:THREE.DoubleSide})))}
     const dragon=grp(k,0,14,-4);dragon.name='dragon';const fly=buildDragon(dragon);
     const conf=[];for(let i=0;i<160;i++)conf.push(G(.2,.03,.14,[0xffd23f,0x3a6ae8,0xffffff,TEAM][i%4],0,0,0,k.root));
     const bm=[];for(let i=0;i<12;i++){const t=i/12*PI*2;bm.push(GBEAM(k,Math.cos(t)*22,26,Math.sin(t)*14-2,[0x3a6ae8,0xffe27a,0xffffff][i%3],26,2.2))}

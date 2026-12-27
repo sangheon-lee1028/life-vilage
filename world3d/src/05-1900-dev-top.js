@@ -81,13 +81,13 @@
     /* 책상 · 팀원 (돌파 순간 환호) */
     for(let r=0;r<2;r++){B(24,.1,1.4,0x2a2e3a,-2,.8,2+r*3.4);for(let i=0;i<10;i++){G(k,.6,.36,.03,[0x4aff8a,0x6ad0ff][i%2],-12.6+i*2.3,1.15,1.5+r*3.4)}}
     const team=[];for(let r=0;r<2;r++)for(let i=0;i<10;i++)team.push({x:-12.6+i*2.3,z:3.2+r*3.4,yaw:PI,top:[0x2a2a32,0x3a4a6a,0xf4f4f6,0x5a3a6a,0x2a5a4a][(i+r)%5],bottom:0x2a2a38,ph:i*.6+r});
-    const upd=PEOPLE(k,team,{anim:'still'});const cheerL=team.map(p=>Object.assign({},p,{y:-50}));PEOPLE(k,cheerL,{anim:'cheer'});
+    const upd=PEOPLE(k,team,{anim:'still',instanced:1});const cheerL=team.map(p=>Object.assign({},p,{y:-50}));const upc=PEOPLE(k,cheerL,{anim:'cheer',instanced:1});
     /* 풍선 · 꽃가루 · 케이크 */
     const bal=[];for(let i=0;i<10;i++){const b=SPH(k,.34,[0xff5a7a,0xffd23f,0x6ad0ff,0x4aff8a,0xb88aff][i%5],-16+i*3.4,10.6,-4+(i%3)*2,0x202020);b.scale.y=1.2;bal.push(b)}
     const conf=GCONF(k,{n:160,x:0,w:30,z:0,d:18,h:12,pal:[0xffd23f,0xff5a7a,0x6ad0ff,0xffffff]});
     for(const [x,z,y,f] of[[1.6,-1.4,-.3,1],[-1.6,-1.2,.4,0]])k.npc(x,z,y,'wave',!f,32+x*3,DEV(f?3:0));
     k.lamp(0,9,-4,0xc8e0ff,1.2,30);
     k.ticks.push(T=>{st.t=T;if(Math.floor(T*4)!==st.l){st.l=Math.floor(T*4);ctr.run&&ctr.run();if(st.l%2===0)map.run&&map.run()}
-      const done=cyc()>.62;team.forEach(p=>p.y=done?-50:0);cheerL.forEach(p=>p.y=done?0:-50);upd(T);
+      const done=cyc()>.62;team.forEach(p=>p.y=done?-50:0);cheerL.forEach(p=>p.y=done?0:-50);upd(T);upc(T);
       bal.forEach((b,i)=>b.position.y=(done?6+Math.sin(T+i)*.3:10.6));});GFIN(k)});
 })();

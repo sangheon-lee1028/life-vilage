@@ -35,7 +35,7 @@
     const beams=[];for(let i=0;i<8;i++)beams.push(GBEAM(k,-14+i*4,22,-18+(i%2)*10,[0xfff0c8,0xe8c860][i%2],24,2));
     k.sign('GLOBAL FASHION WEEK · 피날레 · 올해의 디자이너',0,18.6,-24,20,1.4,'#e8c860','#1a1410',56);
     k.lamp(0,12,-14,0xffe8c0,1.6,30);k.lamp(0,10,6,0xffd8a0,.8,40);
-    k.ticks.push(T=>{models.forEach((o,i)=>{const q=(T*.07+o.ph)%1;const out=q<.5;const z=out?-18+q*2*30:12-(q-.5)*2*30;o.p.g.position.set(k.o.cx+(out?-.9:.9),.8,z);o.p.g.rotation.y=out?0:PI});
+    k.ticks.push(T=>{models.forEach((o,i)=>{const q=(T*.07+o.ph)%1;const out=q<.5;const z=out?-16.8+q*2*28.8:12-(q-.5)*2*28.8;o.p.g.position.set(k.o.cx+(out?-1.3:1.3),.8,z);o.p.g.rotation.y=out?0:PI});
       beams.forEach((b,i)=>b.rotation.z=Math.sin(T*.5+i)*.3);ph.forEach((f,i)=>f.visible=Math.sin(T*7+i*9.7)>.9);strip.forEach(s=>s.material.color.setHSL(.12,.8,.8+.1*Math.sin(T*2)));
       mono.scale.setScalar(1+.02*Math.sin(T*1.2));flowers.forEach((f,i)=>f.scale.setScalar(1+.08*Math.sin(T*2+i)))});GFIN(k)}catch(e){console.warn('design-king scene',e)}
 })();

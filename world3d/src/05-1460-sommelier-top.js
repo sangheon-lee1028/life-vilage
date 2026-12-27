@@ -31,7 +31,7 @@
 
   /* ===== 🍽️ 1~2단계: 레스토랑 와인 서빙 — 테이블 옆에서 디캔팅 ===== */
   (function(){
-    const k=init(GK('som_service',18,13,5,0x5a3a2a,0x2a1e1a,0xb8944a,'carpet',{pos:[8.5,5,7.5],look:[0,1.2,-1.6]},{hemi:.6,sun:.3},0x140e0a));const{B,M,zb}=k;
+    const k=init(GK('som_service',18,13,5,0x5a3a2a,0x2a1e1a,0xb8944a,'carpet',{pos:[8.5,5,7.5],look:[0,1.2,-1.6]},{hemi:.6,sun:.3},0x140e0a,{x:0,y:0,z:3.4,yaw:PI}));const{B,M,zb}=k;
     for(const [x,z] of[[-3,-2],[3,-2],[0,2]]){k.M(new THREE.CylinderGeometry(.9,.9,.06,18),0xf4f4f6,x,.82,z);k.M(new THREE.CylinderGeometry(.1,.1,.8,8),0x2a2a2a,x,.4,z);glow(.06,.2,.06,0xffc86a,x,1.0,z,k.root);glass(k,x-.35,.85,z+.2);glass(k,x+.35,.85,z-.2)}
     [[-4,-2,PI/2],[-2,-2,-PI/2],[2,-2,PI/2],[4,-2,-PI/2],[-1,2,PI/2],[1,2,-PI/2]].forEach(([x,z,y],i)=>{k.chair(x,z,0x6a1a2a);k.npc(x,z,y,'sit',i%2===0,30+i*5,i%2?DRESS(PAL[i%8]):SUIT(0x2a2a3a,PAL[i%8]))});
     k.npc(-3,-3.2,0,'idle',true,24,SOM());const dec=k.M(new THREE.SphereGeometry(.22,12,10),0xe8f4f8,-2.5,1.35,-3,0,.5);bottle(k,-3.4,.9,-3.05,0x2a1a14);
