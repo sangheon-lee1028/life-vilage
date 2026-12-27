@@ -105,7 +105,7 @@
     k.ticks.push(T=>{cam.rotation.y=Math.sin(T*.5)*.3;cam.position.x=5+Math.sin(T*.3)*1.2;boom.rotation.y=Math.sin(T*.4)*.1});GFIN(k)});
 
   /* ---------- 5: 헤어 아카데미 시연 강의 — 계단식 강의실, 대형 스크린 클로즈업, 수강생 100명 ---------- */
-  W(()=>{const k=init(GK('hair_academy',24,18,7,0x3a3a46,0x2a2a32,0x1a1a22,'wood',{pos:[0,7,12],look:[0,2,-3]},{hemi:.6,sun:.25},0x14141a,{x:-.8,y:.6,z:-5.1,yaw:PI*.6}));const{B,M,zb}=k;
+  W(()=>{const k=init(GK('hair_academy',24,18,7,0x3a3a46,0x2a2a32,0x1a1a22,'wood',{pos:[3.4,4.6,6.6],look:[-.4,1.7,-4],keep:1},{hemi:.6,sun:.25},0x14141a,{x:-.8,y:.6,z:-5.1,yaw:PI*.6}));const{B,M,zb}=k;k.o.wide=1;
     /* 무대 + 시연 의자 + 모델 */
     B(10,.6,4,0x5a5a62,0,.3,-5.6);B(10.1,.04,4.1,0xc8a060,0,.62,-5.6,{ns:true});
     B(.7,.12,.7,0x14141a,0,1.22,-5.4);B(.7,.7,.12,0x14141a,0,1.58,-5.1);CYL(k,.08,.2,.5,0xb8b8c0,0,.9,-5.4);

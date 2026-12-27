@@ -53,7 +53,7 @@
     k.sign('SEOUL DESIGN POP-UP · 오늘 오픈',SX,5.5,SZ+3.2,8,.8,'#14141a','#ffe27a',44);
     /* 거대한 입체 도형 조형물 */
     const cube=M(new THREE.BoxGeometry(2.2,2.2,2.2),0xffb400,6.2,1.6,-4.2,0x3a2a00);cube.rotation.set(.5,.6,0);
-    const ball=SPH(k,1.4,0xff5a5f,9,1.4,-1.2,0x3a0a0a);
+    const ball=SPH(k,1.4,0xff5a5f,9,1.4,-3.9,0x3a0a0a);
     const ring=M(new THREE.TorusGeometry(1.3,.35,12,32),0x2a5ad8,8.4,3.6,-5.4,0x0a1a3a);
     /* 포토존: 꽃 벽 + 링 조명 */
     B(3.6,3,.2,0xf4f0e8,-11,1.5,-2,{ns:true});for(let i=0;i<40;i++)SPH(k,.2,[0xff8ab8,0xffffff,0xffd23f,0xff5a5f][i%4],-12.6+(i%10)*.36,.4+Math.floor(i/10)*.7,-1.85,[0x4a1a2a,0x2a2a2a,0x4a3a0a,0x4a0a0a][i%4]);
