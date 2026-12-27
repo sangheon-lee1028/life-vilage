@@ -17,15 +17,22 @@ function roomShell(root,W,D,H,floorC,wallC,trim,fk,wk){
   B(W,.28,.34,trim||0xd8cfae,0,.14,-D/2+.02,{ns:true}).userData.wall=1;B(.34,.28,D,trim||0xd8cfae,-W/2+.02,.14,0,{ns:true}).userData.wall=1;
   return B;
 }
-function chair(root,x,z,seat,back){   // 앉는 사람이 -z 를 보고 앉는 의자
-  box(1,.12,1,seat,x,.46,z,root);box(1,.5,.1,back||seat,x,.82,z+.46,root);
-  for(const dx of[-.4,.4])for(const dz of[-.4,.4])box(.1,.42,.1,0x333,x+dx,.21,z+dz,root,{ns:true});
+const propShade=(c,k)=>new THREE.Color(c).multiplyScalar(k).getHex();
+const propRod=(root,rt,rb,h,c,x,y,z)=>{const m=new THREE.Mesh(cylOf(rt,rb,h,10),mat(c));m.position.set(x,y,z);m.castShadow=true;root.add(m);return m};
+function chair(root,x,z,seat,back){   // 앉는 사람이 -z 를 보고 앉는 의자: 나무 틀 + 방석 + 등받이 살. 앉는 면 높이 .52
+  const b=back||seat,fr=propShade(seat,.62);
+  box(1,.08,1,fr,x,.43,z,root);box(.9,.07,.88,seat,x,.485,z-.01,root);
+  for(const dx of[-.41,.41]){for(const dz of[-.41,.41])propRod(root,.058,.04,.4,0x4a3830,x+dx,.2,z+dz);
+    propRod(root,.045,.055,.66,fr,x+dx,.78,z+.45);propRod(root,.06,.06,.05,propShade(b,1.15),x+dx,1.12,z+.45);
+    box(.045,.045,.82,0x4a3830,x+dx,.15,z,root,{ns:true})}
+  box(.96,.18,.09,b,x,1.02,z+.46,root);box(.66,.2,.07,b,x,.83,z+.46,root);
 }
 function schoolChair(root,x,z,col){   // 어른 몸 크기에 맞춘 학교 의자(앉는 사람이 -z 를 본다). (x,z)는 앉는 면의 가운데, 앉는 면 높이 .54 = 기본 앉은 자세의 엉덩이 높이
-  col=col==null?0xd9a84a:col;
-  box(1.15,.12,1.05,col,x,.48,z,root);box(1.15,.62,.1,col,x,.9,z+.5,root);
-  for(const dx of[-.5,.5]){box(.08,.38,.08,0x5a5f68,x+dx,.73,z+.5,root,{ns:true});for(const dz of[-.42,.42])box(.08,.42,.08,0x5a5f68,x+dx,.21,z+dz,root,{ns:true})}
-  box(1.0,.05,.05,0x5a5f68,x,.24,z+.42,root,{ns:true});for(const dx of[-.5,.5])box(.05,.05,.84,0x5a5f68,x+dx,.24,z,root,{ns:true});   // 앞쪽엔 가로대가 없어 정강이가 겹치지 않는다
+  col=col==null?0xd9a84a:col;const fr=0x5a5f68;
+  box(1.15,.07,1.05,col,x,.505,z,root);box(1.05,.05,.95,propShade(col,.7),x,.445,z,root,{ns:true});
+  box(1.15,.24,.09,col,x,1.1,z+.5,root);box(1.15,.18,.09,col,x,.86,z+.5,root);
+  for(const dx of[-.5,.5]){propRod(root,.038,.038,.7,fr,x+dx,.82,z+.54);for(const dz of[-.42,.42]){propRod(root,.04,.04,.42,fr,x+dx,.21,z+dz);propRod(root,.052,.06,.05,0x2a2a30,x+dx,.025,z+dz)}}
+  box(1.0,.05,.05,fr,x,.24,z+.42,root,{ns:true});for(const dx of[-.5,.5])box(.05,.05,.84,fr,x+dx,.24,z,root,{ns:true});   // 앞쪽엔 가로대가 없어 정강이가 겹치지 않는다
 }
 function bookRow(root,x0,y,z,n,dir,hh){const cols=[0xcc4a4a,0x4a7acc,0x4acc8a,0xccb64a,0x9a5acc,0xdd8a3a];for(let i=0;i<n;i++)box(.18,hh||.8,.5,cols[i%6],x0+i*.2*dir,y,z,root,{ns:true})}
 

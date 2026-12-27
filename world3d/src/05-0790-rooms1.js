@@ -4,9 +4,15 @@
 const rmSP=(D)=>({stand:{x:0,y:0,z:D*.1,yaw:.6},sit:{x:0,y:0,z:D*.1,yaw:.6}});
   const rmCAM=(W,D,H)=>({pos:[W*.62,H*1.3,D*.72],look:[0,1.3,-D*.06]});
   function rmR(key,W,D,H,fl,wl,tr,fk,env,bg){const r=homeScene(key,W,D,H,fl,wl,tr,fk,null,rmSP(D),rmCAM(W,D,H),env||{hemi:.8,sun:.4},bg||0xe8e0d0);const L=new THREE.PointLight(0xfff0d8,.8,32);L.position.set(0,H-.5,0);r.root.add(L);r.B.root=r.root;return r}
-  const rmDesk=(B,x,z,c,mon)=>{B(2.2,.12,1,c||0x8a6a45,x,.95,z);for(const dx of[-.95,.95])B(.1,.95,.9,0x5a4028,x+dx,.47,z,{ns:true});if(mon!==false){B(.8,.5,.06,0x15151a,x,1.35,z-.25,{ns:true});glow(.7,.4,.02,0x7bdcff,x,1.35,z-.21,B.root)}};
-  const rmShelf=(B,x,z,w,h,rows,ry)=>{B(w,h,.5,0x5a4028,x,h/2,z);for(let r=0;r<rows;r++)for(let i=0;i<Math.floor(w/.22);i++)B(.17,.6,.34,[0xcc4a4a,0x4a7acc,0x4acc8a,0xccb64a,0x9a5acc,0xdd8a3a][(i+r)%6],x-w/2+.2+i*.22,.5+r*(h/rows),z+.04,{ns:true})};
-  const rmTable=(B,x,z,w,d,c)=>{B(w,.12,d,c||0x7a5232,x,.95,z);for(const dx of[-w/2+.15,w/2-.15])for(const dz of[-d/2+.15,d/2-.15])B(.1,.95,.1,0x4a3020,x+dx,.47,z+dz,{ns:true})};
+  const rmDesk=(B,x,z,c,mon)=>{B(2.2,.1,1,c||0x8a6a45,x,.96,z);B(2.26,.04,1.06,0x5a4028,x,.9,z,{ns:true});   // 상판
+    B(.56,.86,.86,0x6a4a2e,x+.76,.45,z-.02);for(let i=0;i<3;i++){B(.48,.22,.04,c||0x8a6a45,x+.76,.2+i*.27,z+.43,{ns:true});B(.14,.035,.04,0xd8c890,x+.76,.2+i*.27,z+.47,{ns:true})}   // 서랍
+    for(const dz of[-.4,.4])B(.08,.9,.08,0x4a3424,x-.98,.45,z+dz,{ns:true});B(1.3,.34,.04,0x6a4a2e,x-.3,.68,z-.42,{ns:true});
+    if(mon!==false){B(.86,.54,.05,0x15151a,x-.1,1.42,z-.26,{ns:true});glow(.76,.44,.02,0x7bdcff,x-.1,1.42,z-.22,B.root);B(.08,.16,.06,0x2a2a32,x-.1,1.1,z-.27,{ns:true});B(.34,.03,.24,0x2a2a32,x-.1,1.03,z-.24,{ns:true});
+      B(.7,.035,.24,0x2e2e38,x-.14,1.03,z+.18,{ns:true});B(.1,.04,.15,0x2e2e38,x+.36,1.03,z+.2,{ns:true});B(.13,.17,.13,0xd85a4a,x+.72,1.1,z+.1,{ns:true})}};
+  const rmShelf=(B,x,z,w,h,rows,ry)=>{const wood=0x5a4028,side=0x6a4c30,gap=h/rows;B(w,h,.08,0x3e2c1a,x,h/2,z-.2);for(const s of[-1,1])B(.1,h,.5,side,x+s*w/2,h/2,z);B(w+.18,.1,.56,side,x,h+.02,z);
+    for(let r=0;r<rows;r++){const y=.14+r*gap;B(w,.07,.46,wood,x,y,z,{ns:true});
+      for(let i=0;i<Math.floor((w-.12)/.2);i++){if((i*7+r*5)%11===3)continue;const bh=Math.min(.6,gap-.14)*(.78+((i*5+r*3)%4)*.075);B(.165,bh,.32,[0xcc4a4a,0x4a7acc,0x4acc8a,0xccb64a,0x9a5acc,0xdd8a3a][(i+r)%6],x-w/2+.16+i*.2,y+.035+bh/2,z+.05,{ns:true})}}};
+  const rmTable=(B,x,z,w,d,c)=>{B(w,.1,d,c||0x7a5232,x,.96,z);B(w-.24,.09,d-.24,0x5a3a24,x,.87,z,{ns:true});for(const dx of[-w/2+.15,w/2-.15])for(const dz of[-d/2+.15,d/2-.15]){B(.1,.9,.1,0x4a3020,x+dx,.45,z+dz,{ns:true});B(.13,.06,.13,0x2a1c12,x+dx,.03,z+dz,{ns:true})}};
   const rmWin=(B,x,y,z,w,h,c)=>{B(w,h,.2,0xffffff,x,y,z);B(w-.4,h-.4,.1,c||0x9fd3f2,x,y,z+.06,{ns:true})};
   /* 🖥️ 서버실 */
   (function(){const {root,B}=rmR('server_room',14,11,4.2,0x2a2e38,0x2a3040,0x1a1e28,'concrete',{hemi:.55,sun:.2},0x0e1220);B.root=root;const ms=[];

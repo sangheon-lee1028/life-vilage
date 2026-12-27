@@ -8,7 +8,7 @@ function shopBase(key,W,D,H,floor,wall,trim,fk,wk,stand,cam,o2){
   return {root,cx,B,sc};
 }
 const STAFF2=(c)=>({top:c||0xffffff,bottom:0x3a3f52,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x2a2a2a});
-const stool=(B,x,z,c)=>{B(.5,.12,.5,c,x,.7,z);B(.1,.65,.1,0x777,x,.34,z,{ns:true})};
+const stool=(B,x,z,c)=>{B(.5,.1,.5,c,x,.71,z);B(.42,.04,.42,0x4a4a52,x,.64,z,{ns:true});B(.09,.58,.09,0x8a8e96,x,.34,z,{ns:true});B(.3,.03,.3,0x8a8e96,x,.3,z,{ns:true});B(.44,.06,.44,0x3a3a42,x,.03,z,{ns:true})};
 /* ---- 숯불 고깃집: 낮은 천장 + 불판 + 후드 + 육류 진열 냉장고 ---- */
 (function(){
   const {root,B,sc}=shopBase('shop_meat',15,10,4,0x5a4a3a,0xd9c0a0,0x3a2a22,'wood','wood',{x:5.2,y:0,z:-3.4,yaw:0},{pos:[11.5,7.2,9.5],look:[-.2,1.3,-.8]},{bg:0x2a2018});

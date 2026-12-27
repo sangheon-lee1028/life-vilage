@@ -15,6 +15,7 @@ const win=(k,side,a,sky,w,h)=>{w=w||2.2;h=h||1.7;const g=new THREE.Group();k.roo
 /* 책상+의자: (x,z)는 책상 가운데, r=0 이면 앉은 사람이 -z 를 본다. 돌려주는 값이 앉는 자리 */
 const desk=(k,x,z,r,o)=>{o=o||{};const g=new THREE.Group();g.position.set(x,o.y||0,z);g.rotation.y=r||0;k.root.add(g);
   box(1.7,.09,1.0,o.top||0xe0c89a,0,1.1,0,g);for(const dx of[-.76,.76])for(const dz of[-.4,.4])box(.09,1.05,.09,0x6a6e78,dx,.54,dz,g,{ns:true});
+  box(1.56,.05,.66,0x8a8e98,0,.86,-.12,g,{ns:true});box(1.72,.035,1.02,0x8a6a45,0,1.05,0,g,{ns:true});for(const dx of[-.76,.76])for(const dz of[-.4,.4])box(.13,.05,.13,0x2a2a30,dx,.025,dz,g,{ns:true});   // 책 넣는 칸 · 테두리 · 발
   if(!o.noChair)schoolChair(g,0,1.05,o.chair);
   if(!o.bare){box(.6,.04,.44,0xfafaf4,-.3,1.17,.1,g,{ns:true});box(.34,.05,.06,0xd84a4a,.35,1.17,.2,g,{ns:true})}
   return {g,x:x+Math.sin(r||0)*1.05,z:z+Math.cos(r||0)*1.05,yaw:Math.PI+(r||0)}};

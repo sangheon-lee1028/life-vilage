@@ -83,13 +83,13 @@
   (function(){   // 협상 테이블
     const k=GK('negotiation_room',12,8,3.6,0x4a4a56,0xe8e8ee,0x6a6a7a,'carpet');const {B,M,zb}=k;
     B(7,.12,2.2,0x5a3a22,0,.8,-.4);for(const x of[-3,3])for(const z of[-1.2,.4])B(.12,.78,.12,0x3a2a1a,x,.4,z,{ns:true});
-    for(let i=0;i<4;i++){k.chair(-2.4+i*1.6,-1.7,0x2a3a5a);k.chair(-2.4+i*1.6,.9,0x5a2a3a);B(.4,.2,.04,0xf4f4f4,-2.4+i*1.6,.92,-1.1,{ns:true});B(.4,.2,.04,0xf4f4f4,-2.4+i*1.6,.92,.3,{ns:true})}
+    for(let i=0;i<4;i++){const far=new THREE.Group();far.position.set(-2.4+i*1.6,0,-1.85);far.rotation.y=Math.PI;k.root.add(far);chair(far,0,0,0x2a3a5a);k.chair(-2.4+i*1.6,1.05,0x5a2a3a);B(.4,.2,.04,0xf4f4f4,-2.4+i*1.6,.92,-1.1,{ns:true});B(.4,.2,.04,0xf4f4f4,-2.4+i*1.6,.92,.3,{ns:true})}
     k.papers(-1,.9,-.4,4);k.papers(1.4,.9,-.5,3,0xe8e0c8);for(const x of[-.4,.8])M(new THREE.CylinderGeometry(.1,.1,.34,10),0x9ad0f0,x,1.0,-.4,0x1a3a5a,.7);
     for(const x of[-3,3]){B(1.8,2.2,1.4,0x5a6a8a,x,1.1,zb+.8,{ns:true});B(1.5,1.2,.06,0xcfe8f8,x,1.7,zb+1.5,{ns:true}).material=new THREE.MeshLambertMaterial({color:0xcfe8f8,transparent:true,opacity:.3});k.sign('통역',x,2.6,zb+1.55,.8,.3,'#fff','#2a3a5a',16)}
     canvasPlane(1,1,100,100,(c,cw,ch)=>{c.fillStyle='#fff';c.fillRect(0,0,cw,ch);c.strokeStyle='#222';c.lineWidth=5;c.beginPath();c.arc(50,50,42,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(50,50);c.lineTo(50,22);c.moveTo(50,50);c.lineTo(72,58);c.stroke()},k.root,0,2.8,zb+.1);
     k.sign('한·○ 통상 협상',0,3.3,zb+.1,4,.5,'#f4e8c8','#1a2a5a',30);
     k.flag(-5.2,zb+.4,'#fff','#c83a3a',2.6);k.flag(5.2,zb+.4,'#2a4a9a','#f4e8a8',2.6);
-    k.npc(-1.6,-2.4,0,'sit',true,50,GKSUIT());k.npc(.4,-2.4,0,'sit',false,41,GKSUIT(0x3a3a4a));k.npc(-.8,1.6,PI,'sit',true,55,GKSUIT(0x5a2a3a));k.npc(1.6,1.6,PI,'sit',true,46,GKSUIT(0x3a2a2a));
+    k.npc(-2.4,-1.85,0,'sit',true,50,GKSUIT());k.npc(.8,-1.85,0,'sit',false,41,GKSUIT(0x3a3a4a));k.npc(-.8,1.05,PI,'sit',true,55,GKSUIT(0x5a2a3a));k.npc(2.4,1.05,PI,'sit',true,46,GKSUIT(0x3a2a2a));
   })();
   (function(){   // 대사 관저 만찬
     const k=GK('ambassador_residence',16,11,4.6,0x4a6a3a,0x2a2a3a,0x6a5a4a,'grass',null,{hemi:.55,sun:.2},0x14182a);const {B,M,zb}=k;

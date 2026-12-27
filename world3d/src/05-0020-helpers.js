@@ -32,10 +32,30 @@ const sphOf=(r)=>sphG[r]||(sphG[r]=new THREE.SphereGeometry(r,14,10));
 /* 모든 장면이 함께 쓰는 나무: 잎 뭉치를 모은 둥근 나무 */
 const TREEG={};function treeClump(k){if(!TREEG[k]){let s=k?29:11;const R=()=>(s=(s*16807)%2147483647)/2147483647,r=k?.72:1.08,a=[[0,0,0,r*.82]];for(let i=0;i<(k?16:30);i++){const t=R()*6.283,u=Math.acos(2*R()-1),m=.75+R()*.35;a.push([Math.sin(u)*Math.cos(t)*r*m,Math.cos(u)*r*.78*m,Math.sin(u)*Math.sin(t)*r*m,r*(.2+R()*.18)])}TREEG[k]=clumpGeo(a)}return TREEG[k]}
 function treeIn(root,x,z,s,top,top2){s=s||1;const g=new THREE.Group();g.position.set(x,0,z);root.add(g);meshIn(g,cylOf(.2,.34,2.3,8),0x7a5230,0,1.15,0);const c=new THREE.Group();g.add(c);c.scale.setScalar(s);g.children[0].scale.setScalar(s);g.children[0].position.y=1.15*s;meshIn(c,treeClump(0),top||topMat,0,2.75,0).rotation.y=(x*7+z*3)%6.28;meshIn(c,treeClump(1),top2||top2Mat,.1,3.75,.05).rotation.y=(x*3+z*5)%6.28;return g}
-function palmIn(root,x,z,s){s=s||1;const g=new THREE.Group();g.position.set(x,0,z);root.add(g);box(.4*s,3.6*s,.4*s,0x8a6a3a,0,1.8*s,0,g);for(let i=0;i<4;i++){const a=i*Math.PI/2,l=box(.35*s,.12*s,2.2*s,0x3f9a4a,Math.sin(a)*1.0*s,3.7*s,Math.cos(a)*1.0*s,g);l.rotation.y=a;l.rotation.x=.25}return g}
-function pineIn(root,x,z,s,c,snow){s=s||1;const g=new THREE.Group();g.position.set(x,0,z);root.add(g);box(.4*s,1.2*s,.4*s,0x6a4a2a,0,.6*s,0,g);for(let i=0;i<3;i++)meshIn(g,coneOf(1.6*s-i*.4*s,1.8*s,6),c||0x2f6f3a,0,1.6*s+i*1.1*s,0);if(snow)meshIn(g,coneOf(.8*s,.9*s,6),0xffffff,0,4.4*s,0);return g}
-function lampIn(root,x,z){box(.18,3.4,.18,0x4a4a56,x,1.7,z,root);box(.5,.22,.22,0x4a4a56,x+.2,3.4,z,root);glow(.36,.14,.2,0xfff2b0,x+.3,3.28,z,root)}
-function benchIn(root,x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;root.add(g);box(2,.14,.7,0x8a5a2b,0,.6,0,g);box(2,.5,.1,0x8a5a2b,0,.95,-.3,g);box(.12,.6,.6,0x333,-.8,.3,0,g);box(.12,.6,.6,0x333,.8,.3,0,g)}
+/* 야자수: 마디가 있는 휜 줄기 + 늘어지는 잎 + 코코넛 */
+let FROND=null;const frondM={};
+function frondGeo(){if(FROND)return FROND;const N=10,pos=[],idx=[];for(let i=0;i<=N;i++){const t=i/N,w=Math.sin(Math.PI*Math.min(1,t*.92+.06))*.36*(i%2?.62:1),y=Math.sin(t*2.2)*.55-t*t*1.0,z=t*2.3;pos.push(-w,y-.1*w,z,0,y+.06,z,w,y-.1*w,z)}
+  for(let i=0;i<N;i++){const a=i*3;idx.push(a,a+3,a+1,a+1,a+3,a+4,a+1,a+4,a+2,a+2,a+4,a+5)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return FROND=g}
+function palmIn(root,x,z,s){s=s||1;const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);root.add(g);
+  const lean=((x*7+z*3)%2?.34:-.34);for(let i=0;i<8;i++){const t=(i+.5)/8,m=meshIn(g,cylOf(.15,.21,.5,9),i%2?0x9a7448:0x84602e,lean*t*t,.23+i*.45,0);m.rotation.z=-lean*t*.3;m.scale.setScalar(1.12-t*.32)}
+  const top=new THREE.Group();top.position.set(lean,3.66,0);g.add(top);
+  for(let i=0;i<8;i++){const c=i%2?0x3f9a4a:0x54ac50,m=frondM[c]||(frondM[c]=new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide})),f=new THREE.Mesh(frondGeo(),m);f.rotation.order='YXZ';f.rotation.set(i%2?-.32:0,i*Math.PI/4+x,0);f.castShadow=true;top.add(f)}
+  for(let i=0;i<3;i++)meshIn(top,sphOf(.17),0x8a5a2a,Math.cos(i*2.1)*.2,-.14,Math.sin(i*2.1)*.2);return g}
+/* 침엽수: 층층이 퍼진 가지 */
+function pineIn(root,x,z,s,c,snow){s=s||1;const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);root.add(g);meshIn(g,cylOf(.17,.3,1.3,9),0x6a4a2a,0,.65,0);
+  [[1.6,1.5,1.6,.84],[1.33,1.42,2.4,.94],[1.02,1.34,3.18,1.04],[.68,1.25,3.95,1.16]].forEach(([r,h,y,k],i)=>{const m=meshIn(g,coneOf(r,h,13),propShade(c||0x2f6f3a,k),0,y,0);m.rotation.y=i*.7+x;
+    if(snow)meshIn(g,coneOf(r*.52,h*.52,13),0xf4f8ff,0,y+h*.25,0).rotation.y=m.rotation.y});return g}
+function lampIn(root,x,z){const iron=0x42424e;
+  propRod(root,.19,.25,.22,iron,x,.11,z);propRod(root,.1,.13,.2,iron,x,.32,z);propRod(root,.06,.085,3.0,iron,x,1.9,z);propRod(root,.1,.1,.08,0x6a6a76,x,3.36,z);
+  box(.42,.07,.07,iron,x+.2,3.47,z,root);const hood=new THREE.Mesh(coneOf(.3,.24,14),mat(iron));hood.position.set(x+.4,3.4,z);hood.castShadow=true;root.add(hood);
+  glow(.24,.14,.24,0xfff2b0,x+.4,3.22,z,root);propRod(root,.035,.035,.12,iron,x,3.54,z)}
+/* 공원 벤치: 널판 좌석·등받이 + 무쇠 옆틀과 팔걸이. 앉는 면 높이 .67 */
+function benchIn(root,x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;root.add(g);const iron=0x35353d;
+  for(const [dz,c] of[[-.235,0x8a5a2b],[0,0x9a6832],[.235,0x8a5a2b]])box(2,.08,.22,c,0,.63,dz,g);
+  box(2,.16,.07,0x9a6832,0,.9,-.31,g);box(2,.18,.07,0x8a5a2b,0,1.09,-.34,g);
+  for(const dx of[-.93,.93]){box(.09,.6,.09,iron,dx,.3,.27,g);box(.09,1.16,.09,iron,dx,.58,-.29,g);box(.08,.07,.66,iron,dx,.56,0,g,{ns:true});box(.08,.24,.06,iron,dx,.73,.25,g,{ns:true});box(.13,.06,.62,0x6a4424,dx,.87,-.01,g,{ns:true})}
+  return g}
 /* 건물: 앞면이 +z, 기준점 = 앞면 가운데 바닥 */
 function hutIn(root,x,z,w,h,d,wall,roof,o){
   o=o||{};const g=new THREE.Group();g.position.set(x,0,z);if(o.ry)g.rotation.y=o.ry;root.add(g);

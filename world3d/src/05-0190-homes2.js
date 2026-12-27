@@ -4,7 +4,9 @@
 function homeScene(key,W,D,H,fl,wl,tr,fk,wk,spots,cam,env,bg){
   const {root,cx}=newRoot(),B=Bx(root);roomShell(root,W,D,H,fl,wl,tr,fk||'wood',wk);
   const o=regScene(key,{root,cx,spots,cam,env:env||{hemi:.75,sun:.45},bg:bg||0xe8e0d0});return {root,cx,B,o}}
-const bedAt=(B,x,z,w,l,frame,sheet,pillow)=>{B(w,.45,l,frame,x,.23,z);B(w-.2,.3,l-.2,sheet,x,.6,z);B(w*.45,.2,.9,pillow||0xf4f0e8,x,.82,z-l/2+.7,{ns:true})};
+const bedAt=(B,x,z,w,l,frame,sheet,pillow)=>{const pl=pillow||0xf4f0e8;B(w,.3,l,frame,x,.25,z);for(const a of[-1,1])for(const b of[-1,1])B(.14,.12,.14,0x2a1c12,x+a*(w/2-.1),.06,z+b*(l/2-.1),{ns:true});   // 틀과 다리
+  B(w-.16,.3,l-.16,0xf6f2ea,x,.55,z);B(w-.1,.12,l*.62,sheet,x,.73,z+l*.17);B(w-.08,.06,.3,pl,x,.8,z-l*.14,{ns:true});   // 매트리스 · 이불 · 접은 깃
+  B(w*.45,.18,.7,pl,x,.79,z-l/2+.62,{ns:true});B(w+.06,.86,.14,frame,x,.7,z-l/2+.02);B(w+.14,.1,.2,frame,x,1.16,z-l/2+.02,{ns:true});B(w+.06,.42,.12,frame,x,.45,z+l/2-.02)};
 const winAt=(B,x,y,z,w,h,c)=>{B(w,h,.2,0xffffff,x,y,z);B(w-.4,h-.4,.1,c||0x9fd3f2,x,y,z+.06,{ns:true})};
 /* ---- 고시원: 좁고 어두운 한 칸 방 ---- */
 (function(){
