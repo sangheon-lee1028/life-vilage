@@ -209,10 +209,10 @@ function tSeatNear(ms,x,z,lo,hi,mx){let best=null;for(let r=0;r<=(mx||1.4);r+=.1
 const tSp=a=>a?{x:a.x,y:a.y,z:a.z,yaw:a.yaw,h:a.h}:null;
 function tBakeGet(o){const d=typeof __W3TIDY!=='undefined'&&__W3TIDY[o.key];if(!d||d.n!==(o.npcs||[]).length)return null;const L=o.npcs||[];for(let i=0;i<L.length;i++)if(d.p[i]!==L[i].pose)return null;return d}
 function tBakeApply(o,d){const cx=o.cx||0,sp=o.spots||{};
-  (o.npcs||[]).forEach((n,i)=>{const q=d.v[i];if(!q)return;const g=n.p.g;g.position.set(q[0]+cx,q[1],q[2]);g.rotation.y=q[3];if(q[4])g.scale.setScalar(q[4])});
+  (o.npcs||[]).forEach((n,i)=>{const q=d.v[i];if(!q||n.p.g.userData.ride)return;const g=n.p.g;g.position.set(q[0]+cx,q[1],q[2]);g.rotation.y=q[3];if(q[4])g.scale.setScalar(q[4])});
   const al=sp.sit&&sp.sit===sp.stand;
   if(d.st&&sp.stand)Object.assign(sp.stand,d.st);
-  if(d.si&&!al){if(d.sn||!sp.sit)sp.sit=Object.assign({},sp.sit||{},d.si);else Object.assign(sp.sit,d.si)}
+  if(d.si&&(d.sn||!al)){if(d.sn||!sp.sit)sp.sit=Object.assign({},sp.sit||{},d.si);else Object.assign(sp.sit,d.si)}
   for(const a of d.a||[]){if(a.k==='s'){const g=tStool(a.h);g.position.set(a.x,a.y,a.z);o.root.add(g)}else tCush(o,a.x,a.y,a.z)}
   o.meshList=tMeshes(o);o.baked=1;o.tidied=1;o.tidyN=o.meshList.length}
 /* 🌍 바닥 맞춤: 야외 장면의 바닥이 물건에 비해 너무 크면(허허벌판) 물건·카메라 주변으로 줄인다. 큰 물건이 있으면 줄이지 않는다. */
@@ -241,7 +241,13 @@ function fitGround(o){
 function tidyScene(o){
   if(!o||!o.root||o.vx||o.noTidy||!o.npcs&&!o.spots)return;
   if(!window.__TIDY_LIVE){if(o.baked)return;const d=tBakeGet(o);if(d){tBakeApply(o,d);return}}   // 게임: 저장된 결과를 놓고 끝. 저장본이 없거나 장면이 달라졌으면 예전처럼 직접 계산한다
-  if(!o.t0)o.t0={v:(o.npcs||[]).map(n=>[n.p.g.position.x,n.p.g.position.y,n.p.g.position.z,n.p.g.rotation.y,n.p.g.scale.x]),sit:o.spots&&o.spots.sit,stand:o.spots&&o.spots.stand};   // 저장용: 정리 전 모습const nm=tMeshes(o).length;if(o.tidied&&o.tidyN===nm)return;o.tidied=1;o.tidyN=nm;   // 소품이 나중에 더 붙으면(메시 수가 달라지면) 다시 정리한다
+  const nm=tMeshes(o).length;if(o.tidied&&o.tidyN===nm)return;   // 소품이 나중에 더 붙으면(메시 수가 달라지면) 다시 정리한다
+  /* 한 번 훑어서는 덜 끝나는 장면이 있다(앉은 사람 가장자리 맞춤 등): 결과가 그대로일 때까지 되풀이한다 */
+  const sig=()=>JSON.stringify([(o.npcs||[]).map(n=>{const g=n.p.g;return[g.position.x.toFixed(2),g.position.y.toFixed(2),g.position.z.toFixed(2),g.rotation.y.toFixed(2)]}),tSp(o.spots&&o.spots.sit),tSp(o.spots&&o.spots.stand),o.root.children.length]);
+  for(let i=0,last='';i<5;i++){tidyPass(o);const now=sig();if(now===last)break;last=now}
+  o.tidied=1;o.tidyN=tMeshes(o).length}
+function tidyPass(o){
+  if(!o.t0)o.t0={v:(o.npcs||[]).map(n=>[n.p.g.position.x,n.p.g.position.y,n.p.g.position.z,n.p.g.rotation.y,n.p.g.scale.x]),sit:o.spots&&o.spots.sit,stand:o.spots&&o.spots.stand};   // 저장용: 정리 전 모습
   if(o.key&&/^(ms_world_assembly|worldcup_trophy|theater_stage|bar_plaza|magic_theater|magic_cruise|nursing_office|som_harvest|design_finale|acro_firemarket)$/.test(o.key))o.stageUp=1;   // 사람이 무대·단상(1m 안팎) 속에 서 있던 장면: 넓고 평평한 높은 면 위로 올린다
   if(o.key&&/^(ocean_|nasa_neutral|film_space|space_|sf_jump|moon_|polar_icebreaker)/.test(o.key))o.float=1;
   try{const ms=tMeshes(o),placed=[],sp=o.spots||{},cx=o.cx||0;
@@ -259,7 +265,7 @@ function tidyScene(o){
         if(st!==sp.stand&&tSeatTop(ms,X,st.z,hp)!=null&&edge(X,st.z)){let done=false;for(const r of[.06,.12,.2,.3,.4,.5])if(!done)for(let i=0;i<16;i++){const a2=i*Math.PI/8,nx=X+Math.cos(a2)*r,nz=st.z+Math.sin(a2)*r,t=tSeatTop(ms,nx,nz,hp);if(t!=null&&Math.abs(t-hp)<=.13&&!edge(nx,nz)&&!tCast(ms,nx,hp+.32,nz,new THREE.Vector3(fx,0,fz),.22)){st.x=nx-cx;st.z=nz;done=true;break}}
           if(!done){const tt=tSeatTop(ms,X,st.z,hp);if(tt!=null)tCush(o,st.x,tt-.025,st.z)}}}
       if(st!==sp.stand&&!tSeat(ms,cx+st.x,st.z,.54)&&tBuried(ms,cx+st.x,0,st.z,.95)){const q=tNudge(ms,[],cx+st.x,0,st.z,.95);if(q){st.x=q[0]-cx;st.z=q[1]}}placed.push({x:cx+st.x,y:0,z:st.z})}
-    for(const n of o.npcs||[]){const g=n.p.g,s=g.scale.x||1,pos=g.position;if(LYING[n.pose]||(pos.x===cx&&pos.z===0))continue;   // 가운데(0,0)는 장면이 매 순간 옮기는 사람
+    for(const n of o.npcs||[]){const g=n.p.g,s=g.scale.x||1,pos=g.position;if(g.userData.ride||LYING[n.pose]||(pos.x===cx&&pos.z===0))continue;   // 가운데(0,0)는 장면이 매 순간 옮기는 사람
       if(SITP[n.pose]){if(s<1&&Math.abs(pos.y+.16)<.005)pos.y=.54-.7*s;   // 아이: 몸 크기에 맞춰 앉는 높이를 다시
         {let top=tSeatTop(ms,pos.x,pos.z,pos.y+.7*s);if(top==null){const t2=tSeatTop(ms,pos.x,pos.z,pos.y+.7*s,1.3);if(t2!=null&&t2>.15&&pos.y+.7*s-t2<=1)top=t2}
         if(top==null){const h0=pos.y+.7*s;let tu=null;for(const [dx,dz] of[[0,0],[.15,0],[-.15,0],[0,.15],[0,-.15]]){tRay.set(new THREE.Vector3(pos.x+dx,h0+.6,pos.z+dz),DOWN);tRay.far=.62;const hh=tRay.intersectObjects(ms,false)[0];if(hh&&hh.point.y>h0+.04&&hh.point.y<=h0+.45&&(tu==null||hh.point.y>tu))tu=hh.point.y}if(tu!=null)top=tu}   // 앉은 자리가 의자 면보다 45cm 안쪽으로 낮게 적힌 장면(벤치 속에 파묻힘): 위쪽에서 내려 훑어 면을 찾는다   // 계단 관람석처럼 발 높이로 적은 자리는 1m 아래 면까지 찾아 앉힌다
@@ -270,7 +276,7 @@ function tidyScene(o){
         {const yw=g.rotation.y,fx=Math.sin(yw),fz=Math.cos(yw),hy=pos.y+.7*s+.32*s;const F=new THREE.Vector3(fx,0,fz);   // 탁자·등받이에 몸이 붙으면(앞 .22m 안) 의자 면이 남는 만큼 뒤로 물러 앉힌다
           if(tCast(ms,pos.x,hy,pos.z,F,.22)){for(const bk of[.04,.08,.12]){const nx=pos.x-fx*bk,nz=pos.z-fz*bk;if(!tCast(ms,nx,hy,nz,F,.22)&&tSeatTop(ms,nx,nz,pos.y+.7*s)!=null&&tSeatTop(ms,nx-fx*.15,nz-fz*.15,pos.y+.7*s)!=null){pos.x=nx;pos.z=nz;break}}}}
         if(!o.float){const yw=g.rotation.y,fx=Math.sin(yw),fz=Math.cos(yw),sx=fz,sz=-fx,hp=pos.y+.7*s;   // 의자·벤치 가장자리에 걸쳐 앉았으면(양옆 .2m 중 한쪽에 앉는 면이 없으면) 면 위 가까운 자리로 자리만 옮긴다(자세는 그대로)
-          const edge=(x,z)=>{for(const sg of[-1,1]){tRay.set(new THREE.Vector3(x+sx*.2*sg,hp+.3,z+sz*.2*sg),DOWN);tRay.far=.5;if(!tRay.intersectObjects(ms,false)[0])return true}return false};
+          const edge=(x,z)=>{for(const sg of[-1,1])for(const d of[-.005,.005]){tRay.set(new THREE.Vector3(x+sx*.2*sg+fx*d,hp+.3,z+sz*.2*sg+fz*d),DOWN);tRay.far=.5;if(!tRay.intersectObjects(ms,false)[0])return true}return false};   // 앞뒤 끝선에 딱 걸친 자리도 걸침
           const okAt=(x,z)=>{if(edge(x,z))return false;const t=tSeatTop(ms,x,z,hp);return t!=null&&Math.abs(t-hp)<=.13&&!tCast(ms,x,hp+.32*s,z,new THREE.Vector3(fx,0,fz),.22)};
           if(edge(pos.x,pos.z)){let done=false;for(const r of[.06,.12,.2,.3,.4,.5,.65,.8])if(!done)for(let i=0;i<16;i++){const a2=i*Math.PI/8,nx=pos.x+Math.cos(a2)*r,nz=pos.z+Math.sin(a2)*r;if(okAt(nx,nz)&&!placed.some(w=>Math.hypot(w.x-nx,w.z-nz)<.5)){pos.x=nx;pos.z=nz;done=true;break}}
             if(!done){const tt=tSeatTop(ms,pos.x,pos.z,hp);if(tt!=null&&Math.abs(tt-hp)<=.13)tCush(o,pos.x-cx,tt-.025,pos.z)}}}   // 가까이에 넓은 면이 없으면(좁은 스툴) 그 위에 방석을 깔아 앉는 면을 넓힌다
@@ -301,7 +307,8 @@ function tidyKit(o){
 /* 주인공이 앉는 자리에 의자가 없으면 걸상 하나를 받쳐 준다 */
 let meStool=null;
 window.__tidyDump=o=>{if(!o||!o.t0)return null;const L=o.npcs||[],sp=o.spots||{};
-  return {n:L.length,p:L.map(n=>n.pose),v:L.map((n,i)=>{const g=n.p.g,r=x=>Math.round(x*1000)/1000,t=o.t0.v[i];if(t&&Math.abs(t[0]-g.position.x)+Math.abs(t[1]-g.position.y)+Math.abs(t[2]-g.position.z)+Math.abs(t[3]-g.rotation.y)+Math.abs(t[4]-g.scale.x)<.002)return null;return[r(g.position.x-(o.cx||0)),r(g.position.y),r(g.position.z),r(g.rotation.y),g.scale.x!==1?r(g.scale.x):0]}),
+  if(L.some(n=>{const q=n.p.g.position;return !n.p.g.userData.ride&&!(Math.abs(q.x-(o.cx||0))<150&&Math.abs(q.y)<80&&Math.abs(q.z)<150)}))return null;   // 장면 밖으로 튄 좌표는 저장하지 않는다(게임에서 사람이 사라진다)
+  return {n:L.length,p:L.map(n=>n.pose),v:L.map((n,i)=>{const g=n.p.g,r=x=>Math.round(x*1e6)/1e6,t=o.t0.v[i];if(g.userData.ride||t&&Math.abs(t[0]-g.position.x)+Math.abs(t[1]-g.position.y)+Math.abs(t[2]-g.position.z)+Math.abs(t[3]-g.rotation.y)+Math.abs(t[4]-g.scale.x)<.002)return null;return[r(g.position.x-(o.cx||0)),r(g.position.y),r(g.position.z),r(g.rotation.y),g.scale.x!==1?r(g.scale.x):0]}),
     st:tSp(sp.stand),si:tSp(sp.sit),sn:sp.sit&&sp.sit!==o.t0.sit?1:0,
     a:o.root.children.filter(c=>c.userData&&c.userData.tidy).map(c=>c.userData.cu?{k:'c',x:c.position.x,y:c.position.y,z:c.position.z}:{k:'s',h:c.userData.sh,x:c.position.x,y:c.position.y,z:c.position.z})}};
 function meSeat(o){
@@ -367,13 +374,16 @@ const CAM_FIX={
   pharmacy:{keep:1},magic_workshop:{keep:1},pharma_company:{keep:1},monk_bell:{keep:1},rs_profile_room:{keep:1},ryokan_room:{keep:1},design_vrui:{keep:1},cult_vault:{keep:1},
   som_nose:{keep:1},fd_sticker:{keep:1},neon_stream_room:{keep:1},acro_skywalk:{keep:1},rep_seagull:{keep:1},acc_nation:{keep:1},orb_fake_clinic:{keep:1},
   aircraft_cabin:{pos:[-5.4,2.4,1.9],look:[2.6,1.2,-.2],keep:1},
-  jet_dogfight_kill:{pos:[4,4.7,5.8],look:[0,3,-7.2],keep:1},jet_base_strike:{pos:[4,4.7,5.8],look:[0,3,-7.2],keep:1},jet_escape:{pos:[-4,4.7,-5.8],look:[0,3,7.2],keep:1},
+  jet_escape:{pos:[-4,4.7,-5.8],look:[0,3,7.2],keep:1},
   crew_kid_cry:{pos:[2.4,2.9,3.4],look:[1,.8,-3.1],keep:1},crew_emergency:{pos:[2.4,2.9,3.4],look:[1,.8,-3.1],keep:1},
   nurse_pinning:{pos:[-2.6,3.2,-.5],look:[0,2.3,-6],keep:1},singer_beachfest:{pos:[-2.6,4,-13.5],look:[0,2.8,-2],keep:1},
   bb_dugout:{pos:[1.8,2,.7],look:[.3,1.2,5.7],keep:1},diplo_treaty:{keep:1},police:{keep:1},home_oneroom:{keep:1},ice_cave:{keep:1},sport_gym:{pos:[5,4.6,9.5],look:[-2,1.3,0],keep:1},vineyard:{pos:[2,3.6,14],look:[-2,2,-6],keep:1},interview_room:{keep:1},aurora_field:{keep:1},er_ward:{keep:1},wine_auction:{keep:1},restaurant:{keep:1},jet_cockpit:{keep:1},armyfield:{pos:[9,6,15],look:[0,1,0],keep:1},pilot_briefing_class:{pos:[5.6,4.2,7.6],look:[-1.6,1.4,-2.2],keep:1},creator_first_room:{keep:1},overseas_clinic_tent:{keep:1},relief_airlift_apron:{keep:1},road:{pos:[3.5,3.4,6.5],look:[-.8,1.1,.8],keep:1},mall:{pos:[6,4.6,10],look:[-.6,1.2,3],keep:1},sf_jump:{keep:1},build_bridge:{pos:[5,4.6,8.5],look:[1,1.2,1.8],keep:1},art_mural:{pos:[5,3,3],look:[-1,1.6,-4.6],keep:1},mc_warfield:{pos:[-1,5.4,6.5],look:[-5.4,3.4,-2],keep:1},magic_vanish:{pos:[-2.2,4,3],look:[0,2.8,13],keep:1},bk_buzzer_beater:{pos:[6.5,3.4,17.5],look:[.8,1.5,9.5],keep:1},corridor:{keep:1},lobby:{keep:1},banquet_hall:{keep:1},school:{keep:1},boardcafe:{keep:1},date_picnic:{keep:1},clinic:{keep:1},rap_battle:{keep:1},cult_camp:{keep:1},home_goshiwon:{keep:1},home_newly:{keep:1},nursery:{keep:1},daycare:{keep:1},drink_pocha:{keep:1},spy_night:{keep:1},dance_studio:{keep:1},tea_room:{keep:1},ocean_lab:{keep:1},tarmac:{keep:1},locker_room:{keep:1},justice_plaza:{keep:1},iceberg_bay:{keep:1},orchestra_rehearsal:{keep:1},cave_tomb:{keep:1},pageant_dressing:{keep:1},hima_gear_check:{keep:1},rap_mv_garage:{keep:1},mil_general:{keep:1},counsel_sandplay:{keep:1},acc_award:{keep:1},fin_forum:{keep:1},hair_worldcup:{keep:1},rep_cat_tree:{keep:1},gamer_retire:{keep:1},bar_plaza:{keep:1},farm_contract_hall:{keep:1},rap_underpass:{pos:[4,3,.8],look:[-1.2,1.3,-1.6],keep:1},singer_radio:{keep:1},rs_parking_cash:{keep:1},mf_yacht:{keep:1},vp_booth:{keep:1},fd_angel:{keep:1},delivery_run:{pos:[-10.8,2.4,3.2],look:[-.8,1.2,1],keep:1},mc_heli:{pos:[-9.2,2.4,5.6],look:[-.8,1.2,-.3],keep:1},polar_garage:{pos:[3.8,2,4],look:[0,1.1,1.1],keep:1},news_election_center:{pos:[3.4,2.8,9.1],look:[.9,1.6,-2.9],keep:1},
   /* 걷는 주인공을 따라가다 천막·기둥 뒤로 들어가던 곳 */
   sportsday:{pos:[6,11,23],look:[0,.5,-2],keep:1},sport_run:{keep:1},cathedral:{keep:1},build_megadome:{keep:1},nasa_engine_test:{keep:1},rap_legend:{keep:1},spec_tanker:{keep:1},cr_blanket_fort:{keep:1},rs_script_meeting:{keep:1},courthouse_steps:{keep:1},training_tower_yard:{keep:1},ice_core_camp:{keep:1},glacier_crossing:{keep:1},cult_lasttrain:{keep:1},farm_vast:{pos:[-7,8,14],look:[0,.6,-2],keep:1},stakeout:{keep:1},herb_garden:{pos:[1,7.5,13],look:[0,.8,-2],keep:1},factory_line:{keep:1},intro_stage:{keep:1},ocean_sub:{keep:1},volunteer:{pos:[5,7.4,11.5],look:[0,1.1,-1.4],keep:1},home_party:{pos:[5,7,12],look:[0,1,-1],keep:1},sf_yugyuk:{pos:[-9,5,13],look:[-3,1.4,0],keep:1},chef_tv:{pos:[2.5,5,11.5],look:[0,1.5,-3],keep:1},funeral:{pos:[1.5,6.6,11.5],look:[0,1.2,-2.4],keep:1},photobooth:{keep:1},off_carrier:{pos:[13.5,4.6,11],look:[7,.8,-1],keep:1},film_awards:{keep:1},magic_theater:{pos:[9,10,11],look:[1,2.6,-6],keep:1},model_studio:{keep:1},
-  jet_flight_training:{pos:[3.2,5.4,10],look:[.2,3,-4],keep:1}
+  /* 큰 홀에서 주인공이 콩알만 하던 곳: 주인공 뒤쪽 위에서 무대를 본다 */
+  arch_colossus:{pos:[5,4.6,7.6],look:[.7,2.4,-.5],keep:1},gamer_worlds:{pos:[3.1,4.2,10.5],look:[.7,2.3,-.5],keep:1},idol_dome:{pos:[3.5,4.2,10.4],look:[.7,2.3,.1],keep:1},fr_tunnel_inferno:{pos:[7.2,6,49.9],look:[4.2,2,22.4],keep:1},hanm_congress:{pos:[0,7.2,5.6],look:[0,3.3,-6],keep:1},vetn_elephant:{pos:[-2.1,4.2,10.5],look:[-.5,2,-.1],keep:1},phm_research:{pos:[0,4.2,13.2],look:[0,2.3,1.7],keep:1},phm_factory:{pos:[4.6,4.6,11],look:[1,2,2.7],keep:1},dnt_nobel:{pos:[0,7.4,6],look:[0,3.5,-5.7],keep:1},orb_vip_auction:{pos:[-3.4,5.6,3],look:[-2.4,3.2,-5.7],keep:1},orb_endless_floor:{pos:[3.9,11.4,-3.3],look:[-.3,6.9,-9.2],keep:1},rs_celeb_throne:{pos:[-6.2,6.9,5.2],look:[-8,3.8,-3],keep:1},rs_world_hq:{pos:[3.9,11.4,-3.9],look:[-.3,7.2,-9.6],keep:1},vp_gala:{pos:[0,5.8,2.6],look:[0,3.1,-5.7],keep:1},tr_emperor:{pos:[.8,7.8,3.6],look:[0,4.4,-5],keep:1},
+  /* 주인공이 관중·기체·세트에 가려지던 곳 */
+  jet_flight_training:{pos:[3,1.8,8],look:[0,2.8,-3],keep:1},jet_dogfight_kill:{pos:[3,1.8,8],look:[0,2.8,-3],keep:1},jet_base_strike:{pos:[3,1.8,8],look:[0,2.8,-3],keep:1},crowning_ceremony:{pos:[6.6,3.4,3.9],look:[.8,2,.8],keep:1},magic_tv:{pos:[4.5,2.8,-3.1],look:[.6,1.4,.7],keep:1},film_awards:{pos:[-.8,1.6,7],look:[.8,1.5,.6],keep:1},tightrope_stage:{pos:[4.7,2.4,-2.2],look:[.8,1.8,1],keep:1},president_news:{pos:[2,1.6,7.2],look:[.8,1.6,.6],keep:1},gamer_tryout:{pos:[-3.4,2,-4],look:[-2.5,1.3,.8],keep:1},dev_ai_dc:{pos:[-2.7,1.6,6.8],look:[-.1,1.9,.4],keep:1},build_seabridge:{pos:[11.7,1.6,3.6],look:[5.1,3,.8],keep:1},cult_pyramid:{pos:[5.5,4,2.6],look:[-.4,4.6,.8],keep:1},idol_no1_trophy:{pos:[1,4.8,18],look:[0,2,7],keep:1}
 };
 const CAM_FAMS=['shoulder','diag','low','side'];   // 위에서 내려다보는 구도는 뺐다: 눈높이나 아래에서 올려보는 쪽이 더 보기 좋다
 function camHash(k){let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;return h}

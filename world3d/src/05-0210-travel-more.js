@@ -48,7 +48,7 @@ aug('travel_eu',(root,B,o,tick)=>{
   for(const [x,z] of[[-4,8],[1,8.6],[6,8]]){B(.1,1,.1,0x555,x,.5,z,{ns:true});B(.08,.08,1.2,0x222,x,.7,z+.6,{ns:true});meshIn(root,cylOf(.35,.35,.08,10),0x222,x,.4,z-.2,false);meshIn(root,cylOf(.35,.35,.08,10),0x222,x,.4,z+1.2,false)}   // 세워둔 자전거
   const tram=mover(root,g=>{for(let i=0;i<2;i++){box(4,1.9,1.8,0xcc2f3f,i*4.2,0,0,g);box(3.4,.7,1.85,0xbfe8ff,i*4.2,.35,0,g,{ns:true})}},(g,T)=>{g.position.set(((T*5)%60)-30,1.1,-6.4)},tick);
   B(60,.05,.12,0x888,0,.1,-6.4,{ns:true});B(60,.05,.12,0x888,0,.1,-5.6,{ns:true});
-  addNpc(o,9,3.2,-1.2,{pose:'sing',age:30,outfit:{top:0xf0f0f0,bottom:0x1a1a22,jacket:0x1a1a22,tie:0xcc2f3f,skirt:false,ribbon:null,shoe:0x222}});
+  addNpc(o,1.6,1,.3,{pose:'sing',age:30,outfit:{top:0xf0f0f0,bottom:0x1a1a22,jacket:0x1a1a22,tie:0xcc2f3f,skirt:false,ribbon:null,shoe:0x222}});
   addNpc(o,0,0,0,{path:[[-8,4.4],[8,4.4],[8,-3.4],[-8,-3.4]],sp:1.1,d:1,age:25,male:false,outfit:TOUR(0xf4a8c0,0x7a5a8a)});luggage(root,2,6.4,0xcc4a4a);luggage(root,2.8,6.5,0x2a5fa8);
 });
 /* ---- 이집트: 시장 · 낙타 행렬 · 오벨리스크 ---- */

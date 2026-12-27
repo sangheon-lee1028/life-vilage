@@ -53,7 +53,7 @@
     /* 삽질하는 병사들 + 흙더미 + 날아가는 흙덩이 */
     const diggers=[[-11,-.4],[-7.4,-1.1],[-3.4,-.1],[3.6,-.4],[6.4,-1.1],[10.6,-.6]];
     const piles=[],clods=[];diggers.forEach(([x,z],i)=>{k.npc(x,z+1.3,PI+(i%2?.3:-.3),'dig',i%4!==3,20+i*2,SOLD(i%2?0x4a5a3a:0x55653f));
-      const pl=k.M(new THREE.ConeGeometry(.8,.7,10),0x6a4a2a,x+1,.35,z+2.6);piles.push(pl);for(let j=0;j<3;j++)clods.push({m:B(.14,.12,.14,0x5a3a1a,0,0,0,{ns:true}),x,z:z+1.1,tx:x+1,tz:z+2.6,ph:i*.37+j*.33})});
+      const pl=k.M(new THREE.ConeGeometry(.8,.7,10),0x6a4a2a,x+1,.35,z+2.6);piles.push(pl);for(let j=0;j<3;j++)clods.push({m:(m=>(m.userData.fx=1,m))(B(.14,.12,.14,0x5a3a1a,0,0,0,{ns:true})),x,z:z+1.1,tx:x+1,tz:z+2.6,ph:i*.37+j*.33})});
     /* 손수레 · 곡괭이 · 통나무 · 물통 · 천막 · 위장망 */
     const wb=new THREE.Group();wb.position.set(2.6,0,3.6);wb.rotation.y=.6;k.root.add(wb);const WB=Bx(wb);WB(1,.4,.7,0x3a5a3a,0,.55,0);WB(.9,.2,.6,0x5a3a1a,0,.78,0);WB(.06,.06,1.2,0x3a3a3a,-.3,.5,.9);WB(.06,.06,1.2,0x3a3a3a,.3,.5,.9);const wh=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.1,12),new THREE.MeshLambertMaterial({color:0x1a1a1a}));wh.rotation.z=PI/2;wh.position.set(0,.22,-.4);wb.add(wh);
     for(let i=0;i<6;i++)B(3,.24,.24,0x8a6a3a,-6+(i%3)*.04,.12+Math.floor(i/3)*.24,4+(i%3)*.26,{ns:true});

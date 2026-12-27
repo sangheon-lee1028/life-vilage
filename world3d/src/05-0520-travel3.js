@@ -61,10 +61,16 @@
   function walkers(o,loops){for(const [pth,sp,d,male,out] of loops)addNpc(o,0,0,0,{path:pth,sp,d,age:rand(20,45),male,outfit:out})}
   /* ---------- 구역 연결 ---------- */
   const PATH=[[-6,8],[22,8],[44,8],[44,-2],[22,-2],[-22,-2],[-44,-2],[-44,8]];
+  /* 유럽·러시아는 길 위에 분수·자전거·나무·가게가 있어 몸이 뚫고 지나갔다: 피해서 도는 길 */
+  const DETOUR={
+    travel_kr:[[-6,8],[22,8],[44,8],[44,-2],[22,-2],[-22,-2],[-44,-2],[-44,8],[-16,8],[-14,7],[-10,7],[-8,8]],
+    travel_eu:[[-6,8],[-5.5,9.5],[-4,11],[5,11.5],[22,8],[32.5,8.5],[44,8],[44,-2],[22,-2],[12,-3.5],[-22,-2],[-26.5,-3.5],[-44,-3.5],[-45.5,-2],[-44,8],[-12.5,10]],
+    travel_ru:[[-5,8.5],[-1,7.5],[0,6.5],[18,6],[22,8],[44,8],[42,6.5],[43.5,-1.5],[44,-2],[22,-2],[15,5],[9,4.5],[8,3.5],[-9,2],[-13,6],[-14,6.5],[-15,6],[-21.5,-.5],[-22,-2],[-44,-2],[-46.5,5.5],[-44,8],[-11,12],[-6,9.5]]
+  };
   function zone(key,gcol,fn){
     const o=SCENES[key];if(!o)return;const root=o.root,B=Bx(root),ticks=[];
     const gg=new THREE.Mesh(new THREE.BoxGeometry(190,.2,120),typeof gcol==='number'?new THREE.MeshLambertMaterial({color:gcol}):gcol);gg.position.set(0,-.12,-6);root.add(gg);
-    o.path=PATH;o.follow=[7,11,15];
+    o.path=DETOUR[key]||PATH;o.follow=[7,11,15];
     fn({o,root,B,ticks});
     const prev=o.tick;o.tick=(T,a,b)=>{if(prev)prev(T,a,b);for(const f of ticks)f(T)};
   }
@@ -115,12 +121,12 @@
     const bus=makeBus2();bus.position.set(0,0,2.5);root.add(bus);ticks.push(T=>{bus.position.x=((T*6)%90)-50});
     for(const x of[-44,-26]){B(.9,2.4,.9,0xd8362a,x,1.2,-2,{ns:true});B(.7,1.3,.06,0x8ac8e8,x,1.4,-1.52,{ns:true})}
     // 로마: 콜로세움 + 분수 + 베스파
-    lmColosseum(root,36,-16);const f=ZG(root,34,0,-2),fb=bg(f);fb(6,.7,6,0xd8d0c0,0,.35,0);fb(5,.5,5,0x7ad8ff,0,.7,0,{ns:true});fb(.8,2.6,.8,0xd8d0c0,0,1.5,0);const jets=[0,1,2].map(i=>glow(.2,1,.2,0xdff4ff,[0,1.2,-1.2][i],1.4,[0,1.2,-1.2][i],f));ticks.push(T=>jets.forEach((j,i)=>{j.scale.y=.6+Math.abs(Math.sin(T*3+i))*.8}));
+    lmColosseum(root,36,-16);const f=ZG(root,34,0,3),fb=bg(f);fb(6,.7,6,0xd8d0c0,0,.35,0);fb(5,.5,5,0x7ad8ff,0,.7,0,{ns:true});fb(.8,2.6,.8,0xd8d0c0,0,1.5,0);const jets=[0,1,2].map(i=>glow(.2,1,.2,0xdff4ff,[0,1.2,-1.2][i],1.4,[0,1.2,-1.2][i],f));ticks.push(T=>jets.forEach((j,i)=>{j.scale.y=.6+Math.abs(Math.sin(T*3+i))*.8}));
     const vp=g=>{const v=new THREE.Group(),b=bg(v);b(1.6,.7,.6,0x2a8a5a,0,.7,0);b(.5,.8,.5,0x2a8a5a,.6,1.2,0);b(.1,.5,.8,0x222,.8,1.4,0,{ns:true});for(const x of[-.5,.6]){const w=meshIn(v,cylOf(.3,.3,.2,12),0x222,x,.3,0,false);w.rotation.x=Math.PI/2}return v};
-    for(let i=0;i<2;i++){const v=vp();root.add(v);ticks.push(T=>{const a=(T*.35+i*3.14);v.position.set(34+Math.cos(a)*9,0,-2+Math.sin(a)*6);v.rotation.y=-a-Math.PI/2})}
+    for(let i=0;i<2;i++){const v=vp();root.add(v);ticks.push(T=>{const a=(T*.35+i*3.14);v.position.set(34+Math.cos(a)*9,0,3+Math.sin(a)*3.8);v.rotation.y=-a-Math.PI/2})}
     for(const [x,z] of[[-40,6],[28,7],[42,5]])B(1.6,.3,.7,0x8a5a2b,x,.5,z);
     npcs(o,[[-34,6,.3,'film',true,WP(0x2a5fa8)],[-28,6,-.3,'wave',false,SK(0xffffff)],[30,6,Math.PI,'strum',true,WP(0xe8402a)],[40,6,.5,'film',false,SK(0xf4d03a)]]);
-    walkers(o,[[[[-46,6],[-24,6],[-24,0],[-46,0]],1.2,0,false,SK(0x2a5fa8)],[[[26,6],[46,6],[46,0],[26,0]],1.1,4,true,WP(0x2a2a38)]]);
+    walkers(o,[[[[-46,6],[-24,6],[-24,0],[-46,0]],1.2,0,false,SK(0x2a5fa8)],[[[26,7],[46,7],[46,-1],[26,-1]],1.1,4,true,WP(0x2a2a38)]]);
   });
   /* ===== 🇪🇬 이집트 ===== */
   zone('travel_eg',0xe8c878,({o,root,B,ticks})=>{
