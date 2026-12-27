@@ -56,7 +56,7 @@
     for(let i=0;i<4;i++)B(.5,.08,.65,bc[i],-1+i*.7,1.14,-1.6,{ns:true});
     B(1.6,.8,1.2,0xa23a3a,-5.2,.4,1.2);B(1.6,1.2,.3,0xa23a3a,-5.2,1.1,.7);   // 안락의자
     B(.1,1.6,.1,0x333,-5.2,.8,2.4,{ns:true});glow(.7,.5,.7,0xffd88a,-5.2,1.9,2.4,root);
-    B(.2,3,2.4,0xbfe4ff,6.4,2.2,1,{ns:true}).material=new THREE.MeshLambertMaterial({color:0xcfe8ff,transparent:true,opacity:.4});
+    B(.2,3,2.4,0xbfe4ff,-6.4,2.2,1,{ns:true}).material=new THREE.MeshLambertMaterial({color:0xcfe8ff,transparent:true,opacity:.4});
     const dust=[];for(let i=0;i<10;i++)dust.push(glow(.05,.05,.05,0xfff0c8,0,0,0,root));
     o.tick=T=>dust.forEach((m,i)=>{const k=(T*.12+i/10)%1;m.position.set(5.6-k*3+Math.sin(i)*.3,1+Math.sin(i*2+T)*.6+1,1+Math.cos(i)*1.2);m.material.opacity=.5+Math.sin(T+i)*.3;m.material.transparent=true});
     addNpc(o,-1,-.2,.3,{pose:'readst',age:17,male:false,outfit:SK(0xe8d8c0,0x4a5a7a)});addNpc(o,1.6,-.3,-.3,{pose:'readst',age:17,male:true,outfit:ST(0x8a9ab8)});
@@ -170,7 +170,7 @@
     const {root,B,o}=homeScene('club_animal',15,11,5,0x8ab86a,0xd8ecc8,0x7a6a52,'grass',null,{stand:{x:0,y:0,z:1,yaw:Math.PI},sit:{x:0,y:0,z:1,yaw:Math.PI}},CAM(8.4,5,8.2,0,1,-1.4),{hemi:.95,sun:.7},0xbfe4ff);
     for(const x of[-4,-1.6,.8]){B(2,.5,1.2,0x7a5232,x,.25,-3.2);B(1.8,.1,1,0x4a3220,x,.55,-3.2,{ns:true});for(let k=0;k<5;k++){B(.1,.4,.1,0x3f9a4a,x-.7+k*.35,.8,-3.2,{ns:true});B(.22,.22,.22,[0xff5a7a,0xffd23f,0xffffff,0xff8ae8,0xff7a3a][k],x-.7+k*.35,1.1,-3.2,{ns:true})}}   // 화단
     B(2,1.2,1.4,0x9a7a52,4.4,.6,-2.8);B(2.1,.14,1.5,0x6a4a2a,4.4,1.25,-2.8,{ns:true});for(let i=0;i<7;i++)B(.04,1,.04,0xaaa,3.5+i*.28,.7,-2.08,{ns:true});   // 토끼장
-    const rabbits=[[1.6,.4,0],[-1,1.2,1],[3,1,2],[0,2.2,0]].map(([x,z,ci],i)=>{const a=makeAnimal('rabbit',ci);a.g.scale.setScalar(1.5);a.g.position.set(x,0,z);root.add(a.g);return {a,x,z,i}});
+    const rabbits=[[1.6,.4,0],[-1.6,1.4,1],[3,1,2],[0,2.2,0]].map(([x,z,ci],i)=>{const a=makeAnimal('rabbit',ci);a.g.scale.setScalar(1.5);a.g.position.set(x,0,z);root.add(a.g);return {a,x,z,i}});
     B(.5,.5,.5,0x8ab0e8,-3.4,.25,.6);B(.9,.12,.12,0x8ab0e8,-3.1,.6,.6,{ns:true});   // 물뿌리개
     treeIn(root,-6.4,-4.2,1);treeIn(root,6.4,-4.4,1);
     sign(root,'🐾 동물·원예반','#3a5a2a','#fffbe8',0,3.5,-5,3,.7);

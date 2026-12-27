@@ -202,7 +202,18 @@ function hevBuild(k){
   const p=canvasPlane(2.0,1.44,500,360,d.panel,g,0,0,0);p.material=p.material.clone();p.material.transparent=true;p.material.depthTest=false;p.material.fog=false;p.renderOrder=999;
   return HEVG[k]={g,p,tick,d};
 }
+/* 🌫 실내 장면의 바깥 배경: 납작한 한 색 대신 위는 밝고 아래는 깊어지는 번짐 */
+function paintBack(){
+  const o=sceneObj();if(!o||o.bg==null||!scene.background||!scene.background.isColor)return;
+  const hex=scene.background.getHex();if(skyKey===hex)return;skyKey=hex;
+  const p=skyGeo.attributes.position,col=skyGeo.attributes.color,base=new THREE.Color(hex),top=base.clone().lerp(new THREE.Color(0xffffff),.16),low=base.clone().multiplyScalar(.58),a=new THREE.Color();
+  for(let i=0;i<p.count;i++){const y=p.getY(i)/150;
+    if(y>0)a.copy(base).lerp(top,Math.min(1,y*2.2));else a.copy(base).lerp(low,Math.min(1,-y*1.5));
+    col.setXYZ(i,a.r,a.g,a.b)}
+  col.needsUpdate=true;
+}
 function hevLights(){
+  setTimeout(paintBack,0);
   {const o=sceneObj();if(o&&o.lit){const L=o.lit;scene.background=new THREE.Color(L.sky);scene.fog.color.setHex(L.sky);hemi.intensity=L.hemi;hemi.color.setHex(L.hc);sun.intensity=L.sun;sun.color.setHex(L.sc)}}
   if(!hevOn)return;const L=HEV[hevOn].light;
   scene.background=new THREE.Color(L.sky);scene.fog.color.setHex(L.sky);

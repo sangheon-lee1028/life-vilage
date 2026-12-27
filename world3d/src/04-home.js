@@ -1,11 +1,20 @@
 /* ===== 방 안 (집안 형편 3단계) =====
  * 한쪽 벽 두 개만 세운 단면도. 좌표는 방 중심 기준이고 root.position.x 만큼 떨어진 곳에 놓는다.
  * 같은 일(공부·잠)을 해도 부유한 집은 넓고 반짝이고, 어려운 집은 좁고 낡고 어둡다. */
+let _ao=null;
+function aoMat(){if(_ao)return _ao;const c=document.createElement('canvas');c.width=4;c.height=64;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,'rgba(20,12,6,.34)');g.addColorStop(.45,'rgba(20,12,6,.12)');g.addColorStop(1,'rgba(20,12,6,0)');x.fillStyle=g;x.fillRect(0,0,4,64);
+  return _ao=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2})}
 function roomShell(root,W,D,H,floorC,wallC,trim,fk,wk){
   const B=(w,h,d,c,x,y,z,o)=>box(w,h,d,c,x,y,z,root,o);
+  root.userData.room={W,D,H,fk:fk||'wood'};
   B(W,.3,D,surf(fk||'wood',floorC,W,D,4),0,-.15,0);
-  B(W+.6,H,.3,surf(wk||'wall',wallC,W,H,6),0,H/2,-D/2-.15);B(.3,H,D,surf(wk||'wall',wallC,D,H,6),-W/2-.15,H/2,0);
-  B(W,.28,.34,trim||0xd8cfae,0,.14,-D/2+.02,{ns:true});B(.34,.28,D,trim||0xd8cfae,-W/2+.02,.14,0,{ns:true});
+  /* 🏗 방 아래 받침(모형 같은 느낌)과 벽이 만나는 곳의 옅은 그늘·윗몰딩 */
+  {const dk=new THREE.Color(floorC).multiplyScalar(.55).getHex();B(W+.7,.22,D+.55,dk,-.1,-.41,-.02,{ns:true});B(W+1.0,.12,D+.85,0x4a4038,-.1,-.58,-.02,{ns:true});
+    B(W+.62,.14,.4,trim||0xd8cfae,0,H+.02,-D/2-.15,{ns:true}).userData.wall=1;B(.4,.14,D,trim||0xd8cfae,-W/2-.15,H+.02,0,{ns:true}).userData.wall=1;
+    const sh=(pw,ph,x,y,z,rx,rz)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(pw,ph),aoMat());m.position.set(x,y,z);m.rotation.set(rx,0,rz||0);m.userData.fx=1;m.userData.wall=1;m.renderOrder=1;root.add(m)};
+    sh(W,.9,0,.012,-D/2+.45,-Math.PI/2);sh(D,.9,-W/2+.45,.012,0,-Math.PI/2,Math.PI/2);}
+  B(W+.6,H,.3,surf(wk||'wall',wallC,W,H,6),0,H/2,-D/2-.15).userData.wall=1;B(.3,H,D,surf(wk||'wall',wallC,D,H,6),-W/2-.15,H/2,0).userData.wall=1;
+  B(W,.28,.34,trim||0xd8cfae,0,.14,-D/2+.02,{ns:true}).userData.wall=1;B(.34,.28,D,trim||0xd8cfae,-W/2+.02,.14,0,{ns:true}).userData.wall=1;
   return B;
 }
 function chair(root,x,z,seat,back){   // 앉는 사람이 -z 를 보고 앉는 의자

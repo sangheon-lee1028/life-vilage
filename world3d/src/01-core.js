@@ -21,7 +21,9 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  *  모든 장면이 미리 만들어져 있어 물체가 수십만 개라, 이것만으로 프레임마다 하던 계산이 현재 장면 분량으로 줄어든다.
  *  다시 보이게 되면 그 프레임에 updateMatrix 가 다시 돌아 정상 위치로 계산된다. */
 {const _umw=THREE.Object3D.prototype.updateMatrixWorld;THREE.Object3D.prototype.updateMatrixWorld=function(force){if(!this.visible&&this.parent)return;return _umw.call(this,force)}}
-HOST.appendChild(renderer.domElement);renderer.domElement.style.cssText='display:block;width:100%;height:100%';
+HOST.appendChild(renderer.domElement);
+/* 화면 가장자리를 아주 살짝 눌러 가운데(주인공)에 눈이 가게 한다. 누르기·끌기는 그대로 통과한다. */
+{const v=document.createElement('div');v.style.cssText='position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 130% 110% at 50% 45%,rgba(0,0,0,0) 62%,rgba(30,18,30,.2) 100%)';HOST.appendChild(v)}renderer.domElement.style.cssText='display:block;width:100%;height:100%';
 const camera=new THREE.PerspectiveCamera(48,hostW()/hostH(),.1,400);
 const hemi=new THREE.HemisphereLight(0xffffff,0x8fbf6a,.78);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff1dc,.85);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;

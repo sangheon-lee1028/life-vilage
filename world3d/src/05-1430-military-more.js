@@ -37,8 +37,8 @@
     const {root,cx}=newRoot(),B=Bx(root),ticks=[];
     const env=grp(root,0,3,0);const eb=Bx(env);
     const sky=canvasPlane(500,260,800,420,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0a2a8a');g.addColorStop(.55,'#4a9ae8');g.addColorStop(.8,'#a8d8f8');g.addColorStop(1,'#f4f0e0');c.fillStyle=g;c.fillRect(0,0,w,h);const sg=c.createRadialGradient(w*.78,h*.4,4,w*.78,h*.4,150);sg.addColorStop(0,'rgba(255,250,220,1)');sg.addColorStop(1,'rgba(255,250,220,0)');c.fillStyle=sg;c.fillRect(0,0,w,h)},env,0,60,-110);sky.material.fog=false;
-    const cl=[];for(let i=0;i<40;i++)cl.push(eb(10+(i%4)*4,1.4+(i%3),8+(i%3)*4,0xffffff,-70+(i*29)%140,-15-(i%4)*.9,-80+(i*17)%100,{ns:true}));
-    for(let i=0;i<10;i++)cl.push(eb(6,2,5,0xf4f8ff,-60+i*13,6+(i%3)*6,-90,{ns:true}));
+    const cl=[];for(let i=0;i<40;i++)cl.push(cloudify(eb(1,1,1,0xffffff,-70+(i*29)%140,-15-(i%4)*.9,-80+(i*17)%100,{ns:true}),10+(i%4)*4,1.4+(i%3),8+(i%3)*4));
+    for(let i=0;i<10;i++)cl.push(cloudify(eb(1,1,1,0xf4f8ff,-60+i*13,6+(i%3)*6,-90,{ns:true}),6,2,5));
     const jet=(g,col)=>{const j=sharpJet(g,col);j.g.rotation.y=PI/2;return j.eng};
     const lead=grp(root,0,3,0);const fl0=jet(lead,0x7c848e);
     const wm=[];[[-9,1.2,1.5],[9,.6,2.5],[-17,2.0,4]].forEach(([x,y,z],i)=>{const g=grp(root,x,3+y,z);wm.push({g,f:jet(g,0x5c646e),y:3+y,i})});
