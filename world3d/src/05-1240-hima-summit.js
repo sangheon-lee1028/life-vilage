@@ -23,7 +23,7 @@
   /* 하늘 그림판: 안개(fog) 영향 없이 맨 뒤에 깔린다 */
   function sky(root,stops,extra,z){const w=360,h=170;const m=canvasPlane(w,h,720,340,(c,cw,ch)=>{const g=c.createLinearGradient(0,0,0,ch);stops.forEach(([p,col])=>g.addColorStop(p,col));c.fillStyle=g;c.fillRect(0,0,cw,ch);if(extra)extra(c,cw,ch)},root,0,h/2-34,z||-84);m.material.fog=false;return m}
   const reg=(key,root,cx,spots,cam,env,bg)=>regScene(key,{root,cx,spots,cam,env,bg});
-  const cloudSea=(root,B,ticks,col,y,n)=>{const cl=[];for(let i=0;i<n;i++)cl.push(B(8+(i%4)*2.4,1.4,6+(i%3)*2,col,-46+(i*13)%92,y-(i%3)*.9,-24+(i*7)%52,{ns:true}));ticks.push(T=>cl.forEach(m=>{m.position.x+=.012;if(m.position.x>48)m.position.x=-48}))};
+  const cloudSea=(root,B,ticks,col,y,n)=>{const cl=[];for(let i=0;i<n;i++)cl.push(cloudify(B(1,1,1,col,-46+(i*13)%92,y-(i%3)*.9,-24+(i*7)%52,{ns:true}),8+(i%4)*2.4,1.4,6+(i%3)*2));ticks.push(T=>cl.forEach(m=>{m.position.x+=.012;if(m.position.x>48)m.position.x=-48}))};
 
   /* ============ ① 정상 도착 · 태극기 꽂기 ============ */
   (function(){

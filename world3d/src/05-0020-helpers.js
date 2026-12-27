@@ -23,7 +23,7 @@ function prettify(s){
   s.look=Object.assign({},s.look,{grade:'S',faceShape:a(['oval','oval','heart']),noseShape:a(['normal','button']),mouthShape:'smile',eyeShape:a(['big','big','round']),eyeTilt:'flat',eyeGap:'normal',browShape:a(['soft','straight','arched']),brow:'normal',ears:'normal',mole:null,glasses:false,freckles:false})}
 const Bx=(root)=>(w,h,d,c,x,y,z,opt)=>box(w,h,d,c,x,y,z,root,opt);
 const GROUND_KIND={0xa8b890:'grass',0xc9c3b4:'stone',0xbab2a2:'stone',0xe8c878:'sand',0x5a5a62:'asphalt',0xf4f8ff:'snow',0xf2d9a0:'sand',0x6ab85a:'grass',0x8a8a92:'asphalt',0x9aa88a:'grass'};
-function ground(root,w,d,c,y,kind){const k=kind||(typeof c==='number'?GROUND_KIND[c]:null);const m=new THREE.Mesh(geo(w,1,d),typeof c==='number'?(k?surf(k,c,w,d,7):mat(c)):c);m.position.set(0,(y||0)-.5,0);m.receiveShadow=true;root.add(m);return m}
+function ground(root,w,d,c,y,kind){const k=kind||(typeof c==='number'?GROUND_KIND[c]:null);if(k==='snow'&&typeof c==='number')c=new THREE.Color(c).multiply(new THREE.Color(0xdde6f0)).getHex();   /* 눈밭이 하얗게 날아가지 않게 살짝 푸르게 눌러 준다 */const m=new THREE.Mesh(geo(w,1,d),typeof c==='number'?(k?surf(k,c,w,d,7):mat(c)):c);m.position.set(0,(y||0)-.5,0);m.receiveShadow=true;root.add(m);return m}
 function meshIn(root,g,m,x,y,z,sh){const o=new THREE.Mesh(g,typeof m==='number'?mat(m):m);o.position.set(x,y,z);if(sh!==false){o.castShadow=true;o.receiveShadow=true}root.add(o);return o}
 const coneG={},cylG={},sphG={};
 const coneOf=(r,h,n)=>{const k=r+'_'+h+'_'+n;return coneG[k]||(coneG[k]=new THREE.ConeGeometry(r,h,n||4))};

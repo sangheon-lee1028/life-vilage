@@ -270,7 +270,7 @@
     /* 연단 + 꽃 */
     B(1.2,1.3,.7,0x8a5a32,0,1.85,-8.8);k.sign('재단 이사장',0,2.2,-8.44,.9,.22,'#ffd447','#5a3a22',16);for(let i=0;i<6;i++)SPH(k,.22,[0xffffff,0xffb8c8,0xffe080][i%3],-.5+i*.2,2.6,-8.7,0x2a1a1a);
     /* 무대 위 원장님들 (원마다) */
-    for(let i=0;i<8;i++){const x=i<4?-6.6+i*1.2:2.4+(i-4)*1.2;k.chair(x,-10.6,0xffd447);k.npc(x,-10.6,0,'sit',i%2===0,40+i*3,TEACH(PAL[i]))}
+    for(let i=0;i<8;i++){const x=i<4?-6.6+i*1.2:2.4+(i-4)*1.2;addNpc(k.o,x,-9.4,0,{pose:i%3?'idle':'clap',y:1.2,age:40+i*3,male:i%2===0,outfit:TEACH(PAL[i])})}
     /* 원마다 색깔 모자를 쓴 아이들 블록 + 뒤에 부모님 */
     const kids=[];const CAP=[0xe8403a,0x3a6ae8,0xf4d83a,0x3aa86a,0xe8608a];
     for(let b=0;b<5;b++)for(let r=0;r<5;r++)for(let i=0;i<6;i++){const x=-14+b*6+i*.9,z=-4+r*.9;kids.push({x,z,y:0,yaw:PI,top:CAP[b],bottom:0x3a4256,cap:CAP[b],ph:b+i*.3+r*.2})}

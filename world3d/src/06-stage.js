@@ -147,7 +147,9 @@ function paintSky(d){
 }
 skyDome.onBeforeRender=function(r,s,cam){this.matrixWorld.setPosition(cam.position);
   const bg=s.background;this.material.colorWrite=!!(bg&&bg.isColor&&bg.getHex()===skyKey)};
-function showScene(){showSceneBase();hevLights()}
+/* 반대쪽에서 살짝 비추는 보조광: 그림자 진 면도 모양이 드러난다(어두운 장면에서는 같이 약해진다) */
+const rimLight=new THREE.DirectionalLight(0xbcd4ff,.16);scene.add(rimLight);scene.add(rimLight.target);
+function showScene(){showSceneBase();hevLights();const o=sceneObj(),x=o?o.cx:0;rimLight.position.set(x-14,9,-4);rimLight.target.position.set(x,0,4);rimLight.intensity=S.scene==='village'?.1:.22*Math.min(1,hemi.intensity)}
 function showSceneBase(){
   village.visible=S.scene==='village'&&!S.city;city.visible=S.scene==='village'&&!!S.city;if(S.city)setCityLevel(S.city);if(typeof emgGroup!=='undefined')emgGroup.visible=S.scene==='village';showHouse(S.wealth);
   for(const t in WORLD.home)WORLD.home[t].root.visible=(S.scene==='home'&&t===S.wealth);
@@ -167,6 +169,8 @@ function showSceneBase(){
   if(!o||o.bg==null){const d=DUSK[S.season];scene.background.setHex(d[3]);scene.fog.color.setHex(d[3]);scene.fog.near=48;scene.fog.far=165;paintSky(d);
     hemi.color.setHex(0xdccaff);hemi.groundColor.setHex(0x8a6248);hemi.intensity*=.8;sun.color.setHex(0xffd2a8);sun.intensity*=1.12}
   else{if(S.scene!=='pcbang')hemi.color.setHex(0xfff4ea);hemi.groundColor.setHex(0x9a7a68);hemi.intensity=Math.max(hemi.intensity*.9,.52);sun.color.setHex(0xffeedb);sun.intensity*=1.04}
+  /* 밝은 곳의 흰 바닥·벽이 하얗게 날아가지 않게 빛의 합을 누른다 */
+  {const t=hemi.intensity+sun.intensity;if(t>1.46){const k=1.46/t;hemi.intensity*=k;sun.intensity*=k}}
   /* 분위기: 한밤(night)이나 어둡게(dim). 슬프거나 위험한 장면에서 쓴다 */
   const dimLights=f=>{const roots=[...Object.values(SCENES).map(o=>o.root),...Object.values(WORLD.home).map(h=>h.root)];for(const r of roots)for(const l of r.children)if(l.isPointLight){if(l._i0===undefined)l._i0=l.intensity;l.intensity=l._i0*f}};
   dimLights(S.mood==='night'?.3:S.mood==='dim'?.5:S.mood==='space'?.55:1);
@@ -305,6 +309,12 @@ function meSeat(o){
   if(!o||!me||!SITP[S.pose]||!o.meshList)return;const m=me.g.position,hip=m.y+.7*me.g.scale.x;
   if(hip>.35&&!tSeat(o.meshList,m.x,m.z,hip)){meStool=tStool(hip-.01);meStool.position.set(m.x,0,m.z);scene.add(meStool)}
 }
+/* 🪑 아무도 안 앉는 덧댄 의자는 숨긴다: 서 있는 사람 옆에 빈 의자가 덩그러니 남지 않게 */
+function hideIdleStools(o){
+  if(!o||!o.root)return;const b=o.vx&&o.base?o.base:o,who=(b.npcs||[]).concat(o!==b?o.npcs||[]:[]);
+  for(const c of b.root.children){if(!c.userData.tidy||c.userData.cu)continue;const x=c.position.x,z=c.position.z;
+    c.visible=who.some(n=>Math.hypot(n.p.g.position.x-x,n.p.g.position.z-z)<.6)||!!(me&&SITP[S.pose]&&Math.hypot(me.g.position.x-x,me.g.position.z-z)<.6)}
+}
 function place(){
   const o=sceneObj(),pose=S.pose;
   if(o&&o.preacher)o.preacher.g.visible=(pose!=='preach');
@@ -361,6 +371,8 @@ const CAM_FIX={
   crew_kid_cry:{pos:[2.4,2.9,3.4],look:[1,.8,-3.1],keep:1},crew_emergency:{pos:[2.4,2.9,3.4],look:[1,.8,-3.1],keep:1},
   nurse_pinning:{pos:[-2.6,3.2,-.5],look:[0,2.3,-6],keep:1},singer_beachfest:{pos:[-2.6,4,-13.5],look:[0,2.8,-2],keep:1},
   bb_dugout:{pos:[1.8,2,.7],look:[.3,1.2,5.7],keep:1},diplo_treaty:{keep:1},police:{keep:1},home_oneroom:{keep:1},ice_cave:{keep:1},sport_gym:{pos:[5,4.6,9.5],look:[-2,1.3,0],keep:1},vineyard:{pos:[2,3.6,14],look:[-2,2,-6],keep:1},interview_room:{keep:1},aurora_field:{keep:1},er_ward:{keep:1},wine_auction:{keep:1},restaurant:{keep:1},jet_cockpit:{keep:1},armyfield:{pos:[9,6,15],look:[0,1,0],keep:1},pilot_briefing_class:{pos:[5.6,4.2,7.6],look:[-1.6,1.4,-2.2],keep:1},creator_first_room:{keep:1},overseas_clinic_tent:{keep:1},relief_airlift_apron:{keep:1},road:{pos:[3.5,3.4,6.5],look:[-.8,1.1,.8],keep:1},mall:{pos:[6,4.6,10],look:[-.6,1.2,3],keep:1},sf_jump:{keep:1},build_bridge:{pos:[5,4.6,8.5],look:[1,1.2,1.8],keep:1},art_mural:{pos:[5,3,3],look:[-1,1.6,-4.6],keep:1},mc_warfield:{pos:[-1,5.4,6.5],look:[-5.4,3.4,-2],keep:1},magic_vanish:{pos:[-2.2,4,3],look:[0,2.8,13],keep:1},bk_buzzer_beater:{pos:[6.5,3.4,17.5],look:[.8,1.5,9.5],keep:1},corridor:{keep:1},lobby:{keep:1},banquet_hall:{keep:1},school:{keep:1},boardcafe:{keep:1},date_picnic:{keep:1},clinic:{keep:1},rap_battle:{keep:1},cult_camp:{keep:1},home_goshiwon:{keep:1},home_newly:{keep:1},nursery:{keep:1},daycare:{keep:1},drink_pocha:{keep:1},spy_night:{keep:1},dance_studio:{keep:1},tea_room:{keep:1},ocean_lab:{keep:1},tarmac:{keep:1},locker_room:{keep:1},justice_plaza:{keep:1},iceberg_bay:{keep:1},orchestra_rehearsal:{keep:1},cave_tomb:{keep:1},pageant_dressing:{keep:1},hima_gear_check:{keep:1},rap_mv_garage:{keep:1},mil_general:{keep:1},counsel_sandplay:{keep:1},acc_award:{keep:1},fin_forum:{keep:1},hair_worldcup:{keep:1},rep_cat_tree:{keep:1},gamer_retire:{keep:1},bar_plaza:{keep:1},farm_contract_hall:{keep:1},rap_underpass:{pos:[4,3,.8],look:[-1.2,1.3,-1.6],keep:1},singer_radio:{keep:1},rs_parking_cash:{keep:1},mf_yacht:{keep:1},vp_booth:{keep:1},fd_angel:{keep:1},delivery_run:{pos:[-10.8,2.4,3.2],look:[-.8,1.2,1],keep:1},mc_heli:{pos:[-9.2,2.4,5.6],look:[-.8,1.2,-.3],keep:1},polar_garage:{pos:[3.8,2,4],look:[0,1.1,1.1],keep:1},news_election_center:{pos:[3.4,2.8,9.1],look:[.9,1.6,-2.9],keep:1},
+  /* 걷는 주인공을 따라가다 천막·기둥 뒤로 들어가던 곳 */
+  sportsday:{pos:[6,11,23],look:[0,.5,-2],keep:1},sport_run:{keep:1},cathedral:{keep:1},build_megadome:{keep:1},nasa_engine_test:{keep:1},rap_legend:{keep:1},spec_tanker:{keep:1},cr_blanket_fort:{keep:1},rs_script_meeting:{keep:1},courthouse_steps:{keep:1},training_tower_yard:{keep:1},ice_core_camp:{keep:1},glacier_crossing:{keep:1},cult_lasttrain:{keep:1},farm_vast:{pos:[-7,8,14],look:[0,.6,-2],keep:1},stakeout:{keep:1},herb_garden:{pos:[1,7.5,13],look:[0,.8,-2],keep:1},factory_line:{keep:1},intro_stage:{keep:1},ocean_sub:{keep:1},volunteer:{pos:[5,7.4,11.5],look:[0,1.1,-1.4],keep:1},home_party:{pos:[5,7,12],look:[0,1,-1],keep:1},sf_yugyuk:{pos:[-9,5,13],look:[-3,1.4,0],keep:1},chef_tv:{pos:[2.5,5,11.5],look:[0,1.5,-3],keep:1},funeral:{pos:[1.5,6.6,11.5],look:[0,1.2,-2.4],keep:1},photobooth:{keep:1},off_carrier:{pos:[13.5,4.6,11],look:[7,.8,-1],keep:1},film_awards:{keep:1},magic_theater:{pos:[9,10,11],look:[1,2.6,-6],keep:1},model_studio:{keep:1},
   jet_flight_training:{pos:[3.2,5.4,10],look:[.2,3,-4],keep:1}
 };
 const CAM_FAMS=['shoulder','diag','low','side'];   // 위에서 내려다보는 구도는 뺐다: 눈높이나 아래에서 올려보는 쪽이 더 보기 좋다
@@ -385,6 +397,8 @@ function camCandidates(o,m,yaw,sit){
   return out;
 }
 function camPick(o){
+  /* 큰 행사장·경기장(가로 40 이상): 주인공만 따라가면 무대가 안 보여 벽·빈 바닥만 남는다. 장면을 만든 사람이 잡은 넓은 구도를 쓰고 움직임만 얹는다 */
+  if(o.root&&o.root.userData.room&&o.root.userData.room.W>=34){const h=camHash(S.scene);return {fam:'orig',name:'행사장',info:[],mv:['push','truck','crane','pull'][h%4],pos:new THREE.Vector3(o.cx+o.cam.pos[0],o.cam.pos[1],o.cam.pos[2]),look:new THREE.Vector3(o.cx+o.cam.look[0],o.cam.look[1],o.cam.look[2]),r:new THREE.Vector3(1,0,0),ms:null,chest:null}}
   const m=me.g.position.clone(),yaw=me.g.rotation.y,sit=!!SITP[S.pose];
   const ms=camSolids(o),R=CAMP.ray;
   const chest=m.clone();chest.y+=(sit?.95:1.35)*(me.g.scale.y||1);
@@ -414,6 +428,8 @@ function camPick(o){
     const dist=pos.distanceTo(chest);
     let sc=-blk*3.2-Math.abs(dist-tgt)*.2-pulled*.12+(ok?0:-99);
     if(c.fam==='diag'&&!want.diag)sc-=.7;if(c.fam==='low')sc+=.45;{const up=pos.y-chest.y;if(up>3.2)sc-=(up-3.2)*.7}sc+=(want[c.fam]||0);if(c.fam==='orig')sc+=.5;
+    /* 방은 뒷벽(-z)·왼쪽 벽(-x)만 있다: 뚫린 쪽(+x·+z)을 바라보면 허공이 나오므로 크게 깎는다 */
+    if(o.root&&o.root.userData.room){const vx=c.look.x-pos.x,vz=c.look.z-pos.z,vl=Math.hypot(vx,vz)||1;sc-=6*Math.max(0,vx/vl-.42)+6*Math.max(0,vz/vl-.42)}
     let hv=true;{const v=seen(pos,c.look);hv=v.hero;sc+=Math.min(6,v.n)*.3;if(v.big>.55)sc-=(v.big-.55)*8;if(!v.hero)sc-=3}
     info.push([c.name,+sc.toFixed(2),blk,+dist.toFixed(1)]);
     const cur={sc,mv,ms,chest,blk,hv,fam:c.fam,name:c.name,pos,look:c.look.clone(),r:new THREE.Vector3(-Math.cos(yaw),0,Math.sin(yaw))};if(c.fam==='orig')origRes=cur;if(!best||sc>best.sc)best=cur;
@@ -504,7 +520,7 @@ function aimCamera(snap){
 const PLACE_N=new Proxy({village:'마을',home:'집',school:'학교',pcbang:'PC방',office:'회사',campus:'대학교',barracks:'생활관',armyfield:'연병장',sport_gym:'헬스장',sport_soccer:'축구장',sport_baseball:'야구장',sport_basketball:'농구장',sport_swim:'수영장',sport_run:'강변 트랙',travel_kr:'한옥마을',travel_jp:'일본',travel_cn:'중국',travel_eu:'유럽',travel_eg:'이집트',travel_us:'미국',travel_ru:'러시아',travel_br:'브라질',travel_au:'호주'},{get:(t,k)=>t[k]||k});
 function caption(){if(hooks.onChange)hooks.onChange(S)}
 function refresh(snap){
-  showScene();applySeason();{const o=S.scene==='village'?null:sceneObj();if(o){dressScene(o.root,o);if(o.vx&&o.base)dressScene(o.base.root,o.base)}else if(S.scene==='village')dressScene(S.city?city:village);if(o&&!o.follow){tidyScene(o.vx?o.base:o);fitGround(o.vx?o.base:o)}tidyKit(o);place();meSeat(o)}applyExpr();aimCamera(snap);caption();
+  showScene();applySeason();{const o=S.scene==='village'?null:sceneObj();if(o){dressScene(o.root,o);if(o.vx&&o.base)dressScene(o.base.root,o.base)}else if(S.scene==='village')dressScene(S.city?city:village);if(o&&!o.follow){tidyScene(o.vx?o.base:o);fitGround(o.vx?o.base:o)}tidyKit(o);place();meSeat(o);hideIdleStools(o)}applyExpr();aimCamera(snap);caption();
 }
 
 

@@ -20,7 +20,7 @@
     const {root,cx}=newRoot(),B=Bx(root),ticks=[];
     const env=grp(root,0,3,0),eb=Bx(env);
     mkSky(env,[[0,'#06185a'],[.5,'#2a6ad0'],[.85,'#8ac8f4'],[1,'#f4f0e0']],(c,w,h)=>{const sg=c.createRadialGradient(w*.2,h*.38,4,w*.2,h*.38,160);sg.addColorStop(0,'rgba(255,250,220,1)');sg.addColorStop(1,'rgba(255,250,220,0)');c.fillStyle=sg;c.fillRect(0,0,w,h)});
-    const cl=[];for(let i=0;i<34;i++)cl.push(eb(10+(i%4)*4,1.4+(i%3),8+(i%3)*4,0xffffff,-70+(i*29)%140,-15-(i%4)*.9,-80+(i*17)%100,{ns:true}));
+    const cl=[];for(let i=0;i<34;i++)cl.push(cloudify(eb(1,1,1,0xffffff,-70+(i*29)%140,-15-(i%4)*.9,-80+(i*17)%100,{ns:true}),10+(i%4)*4,1.4+(i%3),8+(i%3)*4));
     const lead=grp(root,0,3,0);const L=sharpJet(lead,0x7c848e);L.g.rotation.y=PI/2;
     const fw=grp(root,-11,4,4);const F=sharpJet(fw,0x5c646e);F.g.rotation.y=PI/2;
     const en=grp(root,0,0,0);const E=sharpJet(en,0x5a2228);E.g.rotation.y=PI/2;E.g.scale.setScalar(.95);

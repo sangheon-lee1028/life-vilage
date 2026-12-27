@@ -35,7 +35,7 @@
     meshIn(root,coneOf(9,12,5),0xf4f8ff,12,5,-10,false);meshIn(root,coneOf(9,9,5),0xe4edf6,-16,3.5,-14,false);
     const flag=new THREE.Group();flag.position.set(5.5,1.2,-3);root.add(flag);box(.1,3.4,.1,0xcccccc,0,1.7,0,flag,{ns:true});const flags=[];for(let i=0;i<6;i++)flags.push(box(.9,.5,.05,[0x3a8ae8,0xf4f4f6,0xcc3a3a,0x3aaa6a,0xffd23f,0x3a8ae8][i],.5+i*.5,3.2-i*.05,0,flag,{ns:true}));
     /* 구름 바다 */
-    const cl=[];for(let i=0;i<30;i++)cl.push(B(7+(i%4)*2,1.2,5+(i%3)*2,0xffffff,-36+(i*11)%72,-4-(i%3)*.8,-20+(i*7)%40,{ns:true}));
+    const cl=[];for(let i=0;i<30;i++)cl.push(cloudify(B(1,1,1,0xffffff,-36+(i*11)%72,-4-(i%3)*.8,-20+(i*7)%40,{ns:true}),7+(i%4)*2,1.2,5+(i%3)*2));
     /* 로프 */
     const o=regScene('everest_summit',{root,cx,spots:{stand:{x:2,y:.7,z:2.4,yaw:Math.PI*1.1},sit:{x:2,y:.7,z:2.4,yaw:Math.PI*1.1}},cam:{pos:[8.5,3.6,10],look:[1,3.6,-8]},env:{hemi:1.1,sun:1.1},bg:0x2a68c8});
     const mt=[[-1.6,2.4,Math.PI*.9,0xcc3a3a],[-3.4,2.8,Math.PI*1.1,0x3a8ae8],[0.4,1.8,Math.PI*1.2,0xe8a838]];

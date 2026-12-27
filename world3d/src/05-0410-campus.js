@@ -65,7 +65,7 @@ function schoolSurroundings(root,B,night){
   for(const x of[-34,-22,22,34])treeIn(root,x,16,1.2);
   B(.12,.12,10,0xc8a060,0,.3,-1,{ns:true}).rotation.y=Math.PI/2;   // 줄다리기 줄
   const path=stadiumPath(9,8.25,8.25);
-  const o=regScene('sportsday',{root,cx,big:true,spots:{stand:{x:-9,y:0,z:-8.2,yaw:Math.PI/2}},cam:{pos:[6,20,30],look:[0,0,-1.5]},env:{hemi:.92,sun:.95},bg:0xbfe4ff,path});   // 트랙 전체가 보이고, 아래 선택창에 가리지 않게 위쪽에 놓는다
+  const o=regScene('sportsday',{root,cx,big:true,spots:{stand:{x:-3,y:0,z:-3.6,yaw:0}},cam:{pos:[6,20,30],look:[0,0,-1.5]},env:{hemi:.92,sun:.95},bg:0xbfe4ff,path});   // 트랙 전체가 보이고, 아래 선택창에 가리지 않게 위쪽에 놓는다
   const BL=(a)=>GYM(0x4a7acc,0xf0f0f0),RD=GYM(0xcc4a4a,0xf0f0f0);
   const LANES=[9.9,8.8,7.7,6.6,5.5,9.35];   // 달리는 친구들은 실제 트랙의 레인 위를 달린다
   for(let i=0;i<6;i++){const lr=LANES[i];addNpc(o,0,0,0,{path:stadiumPath(9,lr,lr),sp:2.8+i*.1,d:i*9,age:15+i%3,male:i%2===0,outfit:i%2?RD:BL()})}
@@ -173,7 +173,7 @@ function univCrowd(o,n){for(let i=0;i<n;i++)addNpc(o,-22+(i*7.3)%44,2+(i*5.1)%16
   for(const x of[-18,-12,12,18]){B(4,2.6,2.2,[0xff6a3a,0x3aa8ff,0xffd23f,0x9be07a][Math.abs(x)%4],x,1.6,-1);glow(3.2,1,.1,0xffe08a,x,2.2,.2,root);signT(root,['푸드트럭','치킨','츄러스','음료'][Math.abs(x)%4],x,3.4,.2,3,'#222','#ffd23f',0)}
   bannerLine(root,B,-30,30,4,6.8,34);
   const o=regScene('campus_fest',{root,cx,big:true,spots:{stand:{x:0,y:1.3,z:-7.4,yaw:0},sit:{x:0,y:1.3,z:-7.4,yaw:0}},cam:{pos:[6,8,18],look:[0,3.4,-8]},env:{hemi:.5,sun:.15},bg:0x120a30});
-  o.tick=T=>ls.forEach((l,i)=>{l.intensity=.9+Math.abs(Math.sin(T*2.6+i))*1.6});
+  o.tick=T=>ls.forEach((l,i)=>{l.intensity=.35+Math.abs(Math.sin(T*2.6+i))*.6});
   for(let r=0;r<4;r++)for(let c=0;c<12;c++)addNpc(o,-11+c*2+(r%2)*.7,-2+r*1.6,Math.PI,{pose:(r+c)%3?'wave':'dance',age:20+c%5,male:(r*c)%2>0,outfit:UCAS(r+c)});
   addNpc(o,-2.8,-8.2,0,{pose:'dance',y:1.3,age:22,male:false});addNpc(o,2.8,-8.2,0,{pose:'dance',y:1.3,age:23,male:true});
 })();

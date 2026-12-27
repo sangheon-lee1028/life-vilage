@@ -224,6 +224,147 @@ function dressGlow(root,O,inv,floorTop){
     if(e.q&&e.y>1&&floorTop!=null&&e.big<4){const pool=new THREE.Mesh(POOL_G,haloMat(hex,'p',.3,false));pool.scale.set(size*1.5,1,size*1.5);pool.position.set(0,-(e.y-floorTop)+.056,0);pool.renderOrder=2;pool.userData.extra=1;pool.userData.dressed=1;e.m.add(pool)}
   }
 }
+/* 🪴 네모 상자로 만든 화분 나무를 잎 뭉치와 둥근 화분으로 바꾼다. 갈색 화분 위에 얹힌 초록 상자만 고른다. */
+let LEAF_G=null,POT_G=null;const leafM={},potM={};
+function leafGeo(){
+  if(LEAF_G)return LEAF_G;
+  let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647,base=new THREE.IcosahedronGeometry(1,0),bp=base.attributes.position,bn=base.attributes.normal,pos=[],nor=[],col=[],e=new THREE.Euler(),v=new THREE.Vector3(),n=new THREE.Vector3();
+  const add=(x,y,z,rx,ry,rz,k)=>{e.set(R()*6.3,R()*6.3,R()*6.3);for(let i=0;i<bp.count;i++){v.fromBufferAttribute(bp,i).applyEuler(e);n.fromBufferAttribute(bn,i).applyEuler(e);pos.push(x+v.x*rx,y+v.y*ry,z+v.z*rz);nor.push(n.x,n.y,n.z);col.push(k,k,k)}};
+  add(0,0,0,.4,.42,.4,.82);
+  for(let i=0;i<46;i++){const t=i*2.39996,u=Math.acos(1-2*(i+.5)/46),m=.4+R()*.12,y=Math.cos(u)*m;add(Math.sin(u)*Math.cos(t)*m,y,Math.sin(u)*Math.sin(t)*m,.13+R()*.05,.09+R()*.05,.13+R()*.05,.86+y*.45+R()*.22)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));return LEAF_G=g;
+}
+function potGeo(){
+  if(POT_G)return POT_G;
+  const pts=[[0,-.5],[.34,-.5],[.37,-.44],[.47,.3],[.55,.31],[.55,.5],[.47,.5],[.45,.4],[0,.4]].map(a=>new THREE.Vector2(a[0],a[1]));
+  return POT_G=new THREE.LatheGeometry(pts,20);
+}
+function dressPlants(root,inv){
+  const list=[],mx=new THREE.Matrix4(),p=new THREE.Vector3(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),hs={h:0,s:0,l:0};
+  root.traverse(o=>{if(!o.isMesh||!o.visible||o.userData.dressed||o.userData.extra||o.children.length||!o.geometry||o.geometry.type!=='BoxGeometry'||!o.material||!o.material.isMeshLambertMaterial||o.material.map||o.material.transparent)return;
+    mx.multiplyMatrices(inv,o.matrixWorld);mx.decompose(p,q,sc);const P=o.geometry.parameters,W=P.width*Math.abs(sc.x),H=P.height*Math.abs(sc.y),D=P.depth*Math.abs(sc.z);
+    if(W<.22||W>1.3||D<.22||D>1.3||H<.2||H>1.8||Math.max(W,D)>Math.min(W,D)*1.5||H<Math.min(W,D)*.6)return;
+    o.material.color.getHSL(hs);const hue=hs.h*360;
+    const leaf=hue>85&&hue<165&&hs.s>.22&&hs.l>.18&&hs.l<.62,pot=(hue<45||hue>345)&&hs.s>.18&&hs.l>.18&&hs.l<.7;
+    if(leaf||pot)list.push({o,x:p.x,y:p.y,z:p.z,W,H,D,leaf,hex:o.material.color.getHex()})});
+  const near=(a,b)=>Math.abs(a.x-b.x)<.32&&Math.abs(a.z-b.z)<.32&&Math.abs((a.y-a.H/2)-(b.y+b.H/2))<.28&&b.y<a.y;
+  const leaves=list.filter(e=>e.leaf).sort((a,b)=>a.y-b.y);
+  for(const e of leaves){
+    const under=list.find(b=>!b.leaf&&near(e,b)&&b.W<=e.W+.08&&b.D<=e.D+.08&&b.W<=1&&b.H<=.9&&b.y-b.H/2<1.6);
+    if(under)under.used=1;else if(!leaves.some(b=>b.ok&&near(e,b)))continue;
+    e.ok=1;const o=e.o;o.geometry=leafGeo();o.material=leafM[e.hex]||(leafM[e.hex]=new THREE.MeshLambertMaterial({color:e.hex,vertexColors:true}));
+    o.scale.x*=e.W*1.12;o.scale.y*=e.H*1.12;o.scale.z*=e.D*1.12;o.castShadow=true;o.userData.dressed=1;o.userData.leaf=1}
+  for(const e of list){if(!e.used)continue;const o=e.o;o.geometry=potGeo();o.material=potM[e.hex]||(potM[e.hex]=new THREE.MeshLambertMaterial({color:e.hex}));
+    o.scale.x*=e.W;o.scale.y*=e.H;o.scale.z*=e.D;o.userData.dressed=1}
+}
+/* 🖼️ 휑한 벽에 액자: 창 · 간판 · 가구가 없는 빈 자리에만 건다. 벽에 납작하게 붙여 사람과 겹치지 않는다. */
+const ART=[
+  (c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#8ec8f0');g.addColorStop(1,'#eef8ff');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='#ffe08a';c.beginPath();c.arc(w*.74,h*.26,h*.11,0,7);c.fill();
+    for(const [col,y,a] of[['#7fae7a',.62,.16],['#5a9060',.74,.12]]){c.fillStyle=col;c.beginPath();c.moveTo(0,h);c.lineTo(0,h*y);c.quadraticCurveTo(w*.3,h*(y-a),w*.55,h*y);c.quadraticCurveTo(w*.8,h*(y+a*.6),w,h*(y-.05));c.lineTo(w,h);c.fill()}},
+  (c,w,h)=>{c.fillStyle='#f4ead8';c.fillRect(0,0,w,h);for(const [col,x,y,r] of[['#e8785a',.34,.44,.26],['#4a7ab0',.64,.56,.22],['#e8b848',.56,.3,.13],['#5a9a80',.24,.72,.14]]){c.fillStyle=col;c.beginPath();c.arc(w*x,h*y,h*r,0,7);c.fill()}c.strokeStyle='#2a2a30';c.lineWidth=3;c.beginPath();c.moveTo(w*.1,h*.82);c.lineTo(w*.9,h*.2);c.stroke()},
+  (c,w,h)=>{c.fillStyle='#fbf6ea';c.fillRect(0,0,w,h);c.strokeStyle='#4a6a4a';c.lineWidth=4;c.beginPath();c.moveTo(w*.5,h*.92);c.quadraticCurveTo(w*.44,h*.55,w*.54,h*.14);c.stroke();
+    for(let i=0;i<9;i++){const y=h*(.2+i*.07),s=i%2?1:-1;c.fillStyle=i%3?'#6a9a62':'#8ab874';c.beginPath();c.ellipse(w*.5+s*w*.13,y,w*.13,h*.04,s*-.5,0,7);c.fill()}},
+  (c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#3a3a6a');g.addColorStop(.7,'#e88a6a');g.addColorStop(1,'#ffd098');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='#26243c';for(let i=0;i<9;i++){const bh=h*(.2+((i*53)%37)/100);c.fillRect(i*w/9,h-bh,w/9-2,bh)}c.fillStyle='#ffd870';for(let i=0;i<40;i++)c.fillRect((i*37)%w,h*.68+((i*29)%Math.floor(h*.28)),3,4)},
+  (c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#bfe4f4');g.addColorStop(.55,'#5ab0d0');g.addColorStop(.56,'#2a80a8');g.addColorStop(.8,'#2a80a8');g.addColorStop(.81,'#eed8a8');g.addColorStop(1,'#e8c888');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='#fff';c.beginPath();c.moveTo(w*.34,h*.54);c.lineTo(w*.34,h*.24);c.lineTo(w*.5,h*.54);c.fill();c.fillStyle='#8a4a3a';c.fillRect(w*.26,h*.55,w*.3,h*.05)}
+];
+/* 어두운 무대 · 동굴 · 배 · 현장처럼 액자나 화분이 어울리지 않는 곳 */
+function plainPlace(O){const bg=O&&O.bg;return /tunnel|cave|mine|tomb|ruin|ship|boat|space|sub_|market|site|excav|arena|trench|prison|jail|ware|factory|garage|stage/.test(O&&O.key||'')||(bg!=null&&((bg>>16&255)*.3+(bg>>8&255)*.59+(bg&255)*.11)<80)}
+const OUT_K=/orchard|_track|obstacle|rescue|forest|flood|garden|_ground|_field|_course|greenhouse|training|traffic|border|farm|vineyard|club_animal/;   /* 방 모양이어도 바깥인 곳: 액자·러그를 놓지 않는다 */
+/* 방 틀로 만들었지만 바깥인 곳: 벽과 벽에 붙은 액자를 걷어내고 하늘 · 언덕 · 나무를 둘러 준다 */
+const OPEN_K=/^(orchard|academy_track|obstacle_course|rescue_tower|flood_rescue|forest_fire|farm_plot|farm_field|farm_tiller|farm_tractor|farm_vast|club_animal|polar_penguins|arch_dino|som_icewine|rep_seagull)$/;
+function openSky(root,O,inv){
+  const R=root.userData.room;if(!R||!R.W||(R.W>=34&&!OPEN_K.test(O&&O.key||''))||!(OPEN_K.test(O&&O.key||'')||/grass|snow|sand|dirt|soil|field/.test(R.fk||''))||/^(sm_|he_|hev|home|cat_|dog_)/.test(O&&O.key||''))return;
+  const W=R.W,D=R.D,H=R.H,m4=new THREE.Matrix4(),hide=[];
+  root.traverse(m=>{if(!m.isMesh||!m.geometry||m.userData.person)return;if(m.userData.wall){hide.push(m);return}
+    if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();const b=m.geometry.boundingBox.clone().applyMatrix4(m4.multiplyMatrices(inv,m.matrixWorld));
+    const back=b.max.z<-D/2+.45&&b.min.y>.6,left=b.max.x<-W/2+.45&&b.min.y>.6;if(back||left)hide.push(m)});
+  for(const m of hide)m.visible=false;
+  const flood=/flood/.test(O.key),night=/forest_fire/.test(O.key),lum=O.bg!=null?((O.bg>>16&255)*.3+(O.bg>>8&255)*.59+(O.bg&255)*.11)/255:1,dusk=night||lum<.3,snow=/snow/.test(R.fk)||/polar_penguins|icewine/.test(O.key),sand=/sand|dirt|soil/.test(R.fk)||/arch_dino|rep_seagull/.test(O.key);
+  const g1=night?0x3a3428:flood?0x6a7a74:dusk?0x26362c:snow?0xf2f6fb:sand?0xdcbc88:0x8cc46a,g2=night?0x2c2a22:flood?0x54645e:dusk?0x1c2a24:snow?0xd8e4f2:sand?0xc8a472:0x76ae5a;
+  const add=(geom,c,x,y,z,sx,sy,sz)=>{const m=new THREE.Mesh(geom,mat(c));m.position.set(x,y,z);if(sx)m.scale.set(sx,sy,sz);m.userData.dressed=1;m.userData.extra=1;root.add(m);return m};
+  const ball=new THREE.SphereGeometry(1,20,12);
+  add(new THREE.CylinderGeometry(1,1,1,48),flood?0x6a8aa0:g1,0,-1.1,0,W*2.4,.4,D*2.6);
+  for(let i=0;i<9;i++){const a=Math.PI*(.62+i*.13),rx=W*1.5,rz=D*1.7;add(ball,i%2?g1:g2,Math.cos(a)*rx,-1,Math.sin(a)*rz,5+(i%3)*1.6,2.4+(i*5)%4*.7,4.5)}
+  const trunk=cylOf(.18,.24,1,8),leaf=coneOf(1,1,8);
+  for(let i=0;i<16;i++){const back=i<9,x=back?-W/2-2+i*(W+5)/8:-W/2-2.2-(i%3),z=back?-D/2-2.2-(i%3)*1.1:-D/2+(i-9)*D/6,s=.8+((i*7)%5)*.14;
+    add(trunk,0x6a4a2a,x,.4*s-.6,z,s,s*1.4,s);add(leaf,dusk?0x23402c:[0x3f8a4a,0x4f9a4a,0x367a44][i%3],x,1.5*s-.4,z,1.1*s,2.2*s,1.1*s);add(leaf,dusk?0x2a4a32:snow?0xeef4fa:0x58a852,x,2.5*s-.4,z,.8*s,1.6*s,.8*s)}
+  O.bg=night?0x3a2c28:flood?0x9aacbc:dusk?0x141c34:sand?0xf2dcb8:0xbfdcf8;
+  delete root.userData.room;
+}
+function dressWalls(root,O,inv){
+  const R=root.userData.room;if(!R||!R.W||!R.D||R.H<3.4||plainPlace(O)||OUT_K.test(O&&O.key||'')||/^(sm_|he_|hev)/.test(O&&O.key||''))return;
+  const W=R.W,D=R.D,H=R.H,boxes=[],walls={back:false,left:false},m4=new THREE.Matrix4();
+  root.traverse(m=>{if(!m.isMesh||!m.visible||m.userData.person||!m.geometry)return;if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
+    const b=m.geometry.boundingBox.clone().applyMatrix4(m4.multiplyMatrices(inv,m.matrixWorld)),w=b.max.x-b.min.x,h=b.max.y-b.min.y,d=b.max.z-b.min.z;
+    if(h>2.5&&w>W*.8&&d<.7&&Math.abs((b.min.z+b.max.z)/2+D/2)<.6){walls.back=true;return}
+    if(h>2.5&&d>D*.8&&w<.7&&Math.abs((b.min.x+b.max.x)/2+W/2)<.6){walls.left=true;return}
+    if(m.userData.extra&&!m.userData.wallArt)return;
+    boxes.push(b)});
+  let seed=0;for(const c of String(O&&O.key||'x'))seed=(seed*31+c.charCodeAt(0))>>>0;
+  for(const side of['back','left']){
+    if(!walls[side])continue;
+    const back=side==='back',len=back?W:D,face=back?-D/2:-W/2,busy=[];
+    for(const b of boxes){const near=back?b.min.z:b.min.x;if(near>face+1.1||b.max.y<1.75||b.min.y>3.5)continue;
+      const lo=back?b.min.x:b.min.z,hi=back?b.max.x:b.max.z;if(hi-lo>len*.85&&b.max.y-b.min.y<.4)continue;busy.push([lo-.3,hi+.3])}
+    busy.sort((a,b)=>a[0]-b[0]);
+    const free=[];let at=-len/2+.7;for(const [lo,hi] of busy){if(lo-at>=1.8)free.push([at,lo]);at=Math.max(at,hi)}if(len/2-.7-at>=1.8)free.push([at,len/2-.7]);
+    free.sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]));
+    const spots=[];for(const [a,b] of free){const n=b-a>=5?2:1;for(let i=0;i<n&&spots.length<2;i++)spots.push(a+(b-a)*(i+1)/(n+1))}
+    spots.forEach((u,i)=>{
+      const art=ART[(seed+i*2+(back?0:3))%ART.length],y=Math.min(2.6,H-.9),x=back?u:face+.07,z=back?face+.07:u;
+      const fr=new THREE.Mesh(softGeo(back?1.52:.06,1.16,back?.06:1.52,.02,null),mat((seed+i)%2?0x6a4a30:0x2e2e36));fr.position.set(back?u:face+.04,y,back?face+.04:u);fr.userData.extra=1;fr.userData.dressed=1;fr.userData.wallArt=1;root.add(fr);
+      const pic=canvasPlane(1.36,1,170,125,art,root,x+(back?0:.012),y,z+(back?.012:0),back?0:Math.PI/2);pic.userData.extra=1;pic.userData.dressed=1})
+  }
+}
+/* ☁️ 낮 야외 하늘의 뭉게구름: 먼 곳에 낮게 떠서 천천히 흐른다. 사람 · 물건과는 닿지 않는 거리. */
+let CLOUD_G=null;const CLOUD_M=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.82,fog:false,depthWrite:false});
+function dressClouds(root,O){
+  if(!O||O.bg==null||!O.cam||(root.userData.room)||/^(sm_|he_|space_|moon_|ocean_|film_|nasa_)/.test(O.key||''))return;
+  const lum=((O.bg>>16&255)*.3+(O.bg>>8&255)*.59+(O.bg&255)*.11)/255,blue=(O.bg&255)>(O.bg>>16&255)+20;
+  if(lum<.55||!blue)return;
+  if(!CLOUD_G)CLOUD_G=clumpGeo([[0,0,0,1.5],[1.5,-.2,0,1.1],[-1.6,-.25,.1,1.15],[.7,.55,-.2,1.05],[-.7,.4,.2,.95],[2.7,-.45,0,.7],[-2.8,-.45,0,.75]]);
+  const L=O.cam.look;
+  let seed=7;for(const c of String(O.key))seed=(seed*31+c.charCodeAt(0))%2147483646+1;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  /* 카메라 구도가 어느 쪽을 보든 보이도록 빙 둘러 놓는다 */
+  for(let i=0;i<22;i++){const m=new THREE.Mesh(CLOUD_G,CLOUD_M),an=i/22*6.283+R()*.2,far=50+R()*24,x=L[0]+Math.cos(an)*far,z=L[2]+Math.sin(an)*far,k=1.4+R()*1.6,ph=R()*6;
+    m.position.set(x,6+(i%3)*6+R()*5,z);m.scale.set(k*1.3,k*.62,k);m.rotation.y=Math.atan2(-Math.cos(an),-Math.sin(an));m.userData.extra=1;m.userData.dressed=1;m.userData.fx=1;
+    m.onBeforeRender=()=>{m.position.x=x+Math.sin(performance.now()*.00004+ph)*4};root.add(m)}
+}
+/* 🪴 휑한 방: 사람들이 모인 바닥에 깔개를 깔고, 빈 구석에 화분을 둔다. 가구·사람과 겹치면 놓지 않는다. */
+const RUG_C=[0x9ab8c8,0xd8a890,0xa8c0a0,0xc8b0d0,0xd8c088];
+function dressCorners(root,O,inv){
+  const R=root.userData.room;if(!R||!R.W||!R.D||R.W<9||R.D<8||plainPlace(O)||/^op_|_op$|_op_|surg|icu|lab|morgue|clean/.test(O&&O.key||'')||/^(sm_|he_|hev)/.test(O&&O.key||''))return;
+  const W=R.W,D=R.D,boxes=[],people=[],m4=new THREE.Matrix4();let rugged=false;
+  /* 사람은 root 밖(scene)에 있어서 장면의 인물 목록에서 읽는다 */
+  const ox=root.position.x,oz=root.position.z;for(const n of(O.npcs||[]))if(n.p&&n.p.g)people.push([n.p.g.position.x-ox,n.p.g.position.z-oz]);
+  for(const k in(O.spots||{})){const q=O.spots[k];if(q&&q.x!==undefined)people.push([q.x,q.z])}
+  root.traverse(m=>{
+    if(!m.isMesh||!m.visible||!m.geometry)return;if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
+    const b=m.geometry.boundingBox.clone().applyMatrix4(m4.multiplyMatrices(inv,m.matrixWorld)),w=b.max.x-b.min.x,h=b.max.y-b.min.y,d=b.max.z-b.min.z;
+    if(h<.2&&w>2&&d>1.6&&w<W*.95&&b.max.y>.004&&b.max.y<.4)rugged=true;
+    if(b.max.y>.12&&b.min.y<1.6&&w<W*.8&&d<D*.8)boxes.push(b)});
+  let seed=0;for(const c of String(O&&O.key||'x'))seed=(seed*31+c.charCodeAt(0))>>>0;
+  const flat=(m,y)=>{m.position.y=y;m.receiveShadow=true;m.userData.extra=1;m.userData.dressed=1;root.add(m)};
+  const inner=people.filter(([x,z])=>Math.abs(x)<W/2&&Math.abs(z)<D/2);
+  if(!rugged&&inner.length>=2){
+    const xs=inner.map(p=>p[0]),zs=inner.map(p=>p[1]),x0=Math.max(-W/2+.5,Math.min(...xs)-1.3),x1=Math.min(W/2-.3,Math.max(...xs)+1.3),z0=Math.max(-D/2+.5,Math.min(...zs)-1.2),z1=Math.min(D/2-.3,Math.max(...zs)+1.5);
+    if(x1-x0>2.5&&z1-z0>2&&!/court|police|barracks|army|sport|school|class|exam|cinema|theat|wedding|kitchen|cook|nicu|ward|hospital|clinic|science|lab|factory|garage|farm|pool|ice|stage|locker|bath|onsen|ryokan|hanok|temple|dojo|orchard|_track|obstacle|rescue|forest|flood|garden|_ground|_field|greenhouse|training|traffic|border|vineyard/.test(O.key||'')){const col=RUG_C[seed%RUG_C.length],w=Math.min(x1-x0,6.4),d=Math.min(z1-z0,4.6),edge=new THREE.Mesh(softGeo(w,.016,d,.008,null),mat(col)),mid=new THREE.Mesh(softGeo(w-.5,.02,d-.5,.008,null),mat(new THREE.Color(col).lerp(new THREE.Color(0xfff6ea),.22).getHex()));
+      for(const m of[edge,mid])m.position.set((x0+x1)/2,0,(z0+z1)/2);flat(edge,.012);flat(mid,.016)}}
+  const lm=[0x4a9a48,0x5cae52,0x3d8a44],pm=[0xc8784a,0xe8e0d0,0x6a6a78];
+  [[-W/2+.85,D/2-.85],[-W/2+.85,-D/2+.85],[W/2-.85,D/2-.85],[W/2-.85,-D/2+.85]].forEach(([x,z],i)=>{
+    /* 앞쪽 구석은 카메라 앞을 가릴 수 있어서, 작은 방과 가까운 카메라에서는 비워 둔다 */
+    if(z>0&&(W<13||(O.cam&&Math.hypot(O.cam.pos[0]-ox-x,O.cam.pos[2]-oz-z)<14)))return;
+    if(boxes.some(b=>b.min.x<x+.75&&b.max.x>x-.75&&b.min.z<z+.75&&b.max.z>z-.75))return;
+    if(people.some(([px,pz])=>Math.hypot(px-x,pz-z)<1.6))return;
+    const big=1+((seed>>i)&1)*.25,pot=new THREE.Mesh(potGeo(),mat(pm[(seed+i)%3]));pot.scale.set(.56*big,.48*big,.56*big);pot.position.set(x,.275*big,z);
+    for(const m of[pot]){m.castShadow=true;m.userData.extra=1;m.userData.dressed=1;root.add(m)}
+    [[0,.86,0,.95],[.18,1.12,-.08,.6],[-.14,1.24,.1,.5]].forEach(([dx,y,dz,k],j)=>{const m=new THREE.Mesh(leafGeo(),new THREE.MeshLambertMaterial({color:lm[(i+j)%3],vertexColors:true}));m.scale.setScalar(k*big*.82);m.position.set(x+dx*big,y*big*.86,z+dz*big);m.rotation.y=j*2+i;m.castShadow=true;m.userData.extra=1;m.userData.dressed=1;root.add(m)})})
+}
+/* 납작한 상자 구름을 뭉게구름 모양으로 바꾼다. 크기와 자리는 그대로 */
+let CLOUD_U=null;
+function cloudify(m,w,h,d){
+  if(!CLOUD_U){CLOUD_U=clumpGeo([[0,0,0,.3],[.3,-.04,.03,.22],[-.31,-.05,-.02,.23],[.12,.1,-.2,.2],[-.14,.08,.2,.2],[.1,-.02,.26,.17],[-.08,-.01,-.27,.17]])}
+  m.geometry=CLOUD_U;m.scale.set(w*1.15,h*2.2,d*1.15);m.rotation.y=(w*7+d*3)%6;m.castShadow=false;m.receiveShadow=false;m.userData.dressed=1;return m}
 function dressScene(root,O){
   if(!root||root.userData.dressed)return;root.userData.dressed=1;
   try{
@@ -238,6 +379,11 @@ function dressScene(root,O){
       if(h>=2.4&&((d<=.6&&w>=5)||(w<=.6&&d>=5))&&!o.material.transparent){const back=d<=w;walls.push({back,x:p.x,z:p.z,len:back?w:d,thick:back?d:w,color:o.material.userData.tint!=null?new THREE.Color(o.material.userData.tint):o.material.color})}
       if(h<=.45&&w>=5&&d>=5&&p.y+h/2<=.2&&(!floorBox||w*d>floorBox.area))floorBox={x:p.x,z:p.z,top:p.y+h/2,area:w*d}});
     const indoor=walls.some(w=>w.len>=6);
+    dressPlants(root,inv);
+    dressWalls(root,O,inv);
+    dressCorners(root,O,inv);
+    openSky(root,O,inv);
+    if(!indoor)dressClouds(root,O);
     const walk=o=>{
       if(o.userData.person||o.userData.noDress)return;
       for(const c of o.children)walk(c);

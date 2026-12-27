@@ -14,7 +14,7 @@
     k.npc(1.6,-1.8,PI,'sit',true,34,Object.assign(GKSPY(),{}));k.npc(5,-.8,-PI*.5,'idle',false,29,GKSPY());
   })();
   (function(){   // 잠복 차량
-    const k=GK('stakeout',11,6,3,0x2a2a32,0x3a3a44,0x1a1a22,'concrete',{pos:[5.4,3.6,6.4],look:[0,1,-.4]},{hemi:.55,sun:.15},0x0e0e14);const {B,M,zb}=k;
+    const k=GK('stakeout',11,6,3,0x2a2a32,0x3a3a44,0x1a1a22,'concrete',{pos:[5.4,3.6,6.4],look:[0,1,-.4]},{hemi:.85,sun:.28},0x161622);const {B,M,zb}=k;
     k.lamp(0,2.4,0,0xaac8ff,.6,9);
     B(10,.4,1.2,0x1a1a22,0,1.0,zb+.5);B(10,.12,1.4,0x2a2a32,0,.78,zb+.6);
     for(let i=0;i<5;i++){B(1.6,1,.14,0x15151c,-4+i*2,1.7,zb+.3,{ns:true});canvasPlane(1.4,.82,140,82,FEED(i*3),k.root,-4+i*2,1.7,zb+.38)}

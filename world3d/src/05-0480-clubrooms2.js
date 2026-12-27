@@ -128,7 +128,7 @@
     B(7,.8,.12,0xb08850,0,.4,-5.2);for(let i=0;i<15;i++)B(.1,1.1,.1,0xb08850,-3.5+i*.5,.55,-5.2,{ns:true});   // 나무 울타리
     const bees=[];for(let i=0;i<3;i++)bees.push(glow(.14,.1,.14,0xffd23f,0,0,0,root));
     const bird=glow(.22,.14,.14,0x5a8ad8,0,0,0,root);
-    const hop=[0,2].map((ci,i)=>{const r=makeAnimal('rabbit',ci);r.g.scale.setScalar(1.5);r.g.position.set(-2+i*3,0,1.6);root.add(r.g);return r});
-    ticks.push(T=>{rip.forEach((m,i)=>{const k=(T*.35+i/3)%1;m.scale.set(1+k*4,1,1+k*4);m.material.opacity=.5*(1-k);m.material.transparent=true});bees.forEach((m,i)=>{m.position.set(-1+i*2.2+Math.sin(T*3+i)*.6,1.4+Math.sin(T*4+i*2)*.25,-3+Math.cos(T*2+i)*.9)});bird.position.set(Math.sin(T*.5)*5,3.4+Math.sin(T*1.3)*.3,-2);hop.forEach((r,i)=>{const ang=T*.45+i*3.2,cx0=-2+i*3;r.g.position.set(cx0+Math.cos(ang)*1.1,0,1.6+Math.sin(ang)*.8);r.g.rotation.y=-ang;r.tick(T,'walk',i*2)})});
+    const hop=[0,2].map((ci,i)=>{const r=makeAnimal('rabbit',ci);r.g.scale.setScalar(1.5);r.g.position.set(-2+i*4.4,0,1.6);root.add(r.g);return r});
+    ticks.push(T=>{rip.forEach((m,i)=>{const k=(T*.35+i/3)%1;m.scale.set(1+k*4,1,1+k*4);m.material.opacity=.5*(1-k);m.material.transparent=true});bees.forEach((m,i)=>{m.position.set(-1+i*2.2+Math.sin(T*3+i)*.6,1.4+Math.sin(T*4+i*2)*.25,-3+Math.cos(T*2+i)*.9)});bird.position.set(Math.sin(T*.5)*5,3.4+Math.sin(T*1.3)*.3,-2);hop.forEach((r,i)=>{const ang=T*.45+i*3.2,cx0=-2+i*4.4;r.g.position.set(cx0+Math.cos(ang)*1.1,0,1.6+Math.sin(ang)*.8);r.g.rotation.y=-ang;r.tick(T,'walk',i*2)})});
   });
 })();

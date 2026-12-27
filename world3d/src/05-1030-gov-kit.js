@@ -9,7 +9,7 @@ const GKTRAIN=(c)=>GKOUT(c||0x4a7ac8,0x2a2a3a);
 const GKJUDGE=()=>GKOUT(0x14141a,0x14141a,{jacket:0x14141a});
 function GK(key,W,D,H,fl,wl,tr,fk,cam,env,bg,spot){
   const sp=spot||{x:1,y:0,z:1.8,yaw:GKPI};
-  const {root,B,o}=homeScene(key,W,D,H,fl,wl,tr,fk||'wood',null,{stand:sp,sit:sp},cam||{pos:[W*.62,H*1.25,D*.9],look:[0,1.1,-D*.08]},env||{hemi:.9,sun:.5},bg||0xe8e8ee);
+  const {root,B,o}=homeScene(key,W,D,H,fl,wl,tr,fk||'wood',null,{stand:sp,sit:sp},cam||{pos:[W*.62,H*1.25,D*.9],look:[0,1.1,-D*.08]},env?Object.assign({},env,{hemi:Math.max(env.hemi||0,.82),sun:Math.max(env.sun||0,.24)}):{hemi:.9,sun:.5},bg||0xe8e8ee);   /* 분위기는 색으로 내고, 빛은 형체가 뭉개지지 않을 만큼은 준다 */
   const M=(geo,c,x,y,z,em,op)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:c,emissive:em||0,transparent:op!=null,opacity:op!=null?op:1}));m.position.set(x,y,z);root.add(m);return m};
   const k={root,B,o,M,W,D,H,zb:-D/2+.3};
   k.sign=(text,x,y,z,w,h,fg,bgc,fs,ry)=>canvasPlane(w,h,Math.round(w*100),Math.round(h*100),(c,cw,ch)=>{c.fillStyle=bgc||'#f4f4f6';c.fillRect(0,0,cw,ch);c.fillStyle=fg||'#222';c.font=`bold ${fs||Math.round(ch*.52)}px 'Malgun Gothic',sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,cw/2,ch/2+2)},root,x,y,z,ry);
