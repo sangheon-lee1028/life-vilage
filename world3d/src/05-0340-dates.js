@@ -181,7 +181,7 @@ function tableFor2(key,W,D,H,fl,wl,tr,cam,env,bg,decor){
   for(let i=0;i<6;i++){const x=-12+i*5;B(1.4,2.6,1.4,0xb0b8c0,x,1.3,-18);for(let k=0;k<4;k++)B(.3,.3,.04,0xffe08a,x-.3+(k%2)*.6,1+Math.floor(k/2)*.8,-17.28,{ns:true})}
   for(const [x,z] of[[-14,-2],[14,-2]])B(1,2.4,1,0x555a66,x,1.2,z);
   const sun=new THREE.Mesh(sphOf(3),new THREE.MeshBasicMaterial({color:0xffc070}));sun.position.set(10,5,-28);root.add(sun);
-  const o=regScene('bff_hang',{root,cx,big:true,spots:{sit:{x:-.7,y:0,z:-.6,yaw:0,h:.5},stand:{x:-.7,y:0,z:1.8,yaw:0}},cam:{pos:[4.6,3.6,6.4],look:[0,1.1,-.5]},env:{hemi:.85,sun:.7},bg:0xf6c89a});
+  const o=regScene('bff_hang',{root,cx,big:true,spots:{sit:{x:-.7,y:0,z:-.6,yaw:0,h:.67},stand:{x:-.7,y:0,z:1.8,yaw:0}},cam:{pos:[4.6,3.6,6.4],look:[0,1.1,-.5]},env:{hemi:.85,sun:.7},bg:0xf6c89a});
   addNpc(o,.7,-.6,0,{pose:'sit',age:20,male:undefined,outfit:CASUAL(0xff8a4a,0x3a3f52)});
   addNpc(o,-6,2,.5,{pose:'wave',age:21,male:true});
 })();

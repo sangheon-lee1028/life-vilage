@@ -271,7 +271,7 @@ APPLY.trial={attend:()=>verdict()};
 function showChoice(){
   const el=$('choice');
   if(!S||!S.pending||S.over){el.hidden=true;window._lastChoice=null;return}
-  const c=CH[S.pending];if(!c){S.pending=null;el.hidden=true;return}
+  const c=CH[S.pending];if(!c||(/^gg_(boss|do|target|tour)$/.test(S.pending)&&!S.gang)){S.pending=null;el.hidden=true;return}   /* 조직에서 빠진 뒤에 남은 조직 선택은 버린다 */
   const os0=optsOf(c);
   if(os0.length&&os0.every(o=>o.lock&&o.lock(S))){S.pending=null;addLog('(선택할 수 있는 항목이 없어 다음으로 넘어갔다)','');save();el.hidden=true;return}
   el.hidden=false;

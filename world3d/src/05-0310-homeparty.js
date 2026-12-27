@@ -1,6 +1,6 @@
 /* ===== 친구를 집에 초대: 거실 파티 (피자 · 보드게임 · TV) ===== */
 (function(){
-  const {root,B,o}=homeScene('home_party',14,11,4.6,0xc8a878,0xf8eedc,0xb89a68,'wood',null,{sit:{x:-1.2,y:0,z:1.6,yaw:Math.PI},stand:{x:0,y:0,z:2.4,yaw:Math.PI},bed:{x:-5,y:.96,z:-2}},{pos:[10.5,7.5,9.5],look:[0,1,0]},{hemi:.85,sun:.5});
+  const {root,B,o}=homeScene('home_party',14,11,4.6,0xc8a878,0xf8eedc,0xb89a68,'wood',null,{sit:{x:-1.2,y:0,z:-.4,yaw:0,h:.24},stand:{x:0,y:0,z:2.4,yaw:Math.PI},bed:{x:-5,y:.96,z:-2}},{pos:[10.5,7.5,9.5],look:[0,1,0]},{hemi:.85,sun:.5});
   // TV + 장
   B(3,.8,.6,0x6a4a2a,0,.4,-4.7);B(2.4,1.3,.1,0x15151c,0,1.8,-4.8,{ns:true});const tv=glow(2.2,1.1,.04,0x3a7aff,0,1.8,-4.74,root);
   // 소파 (TV 맞은편 아님, 옆으로)

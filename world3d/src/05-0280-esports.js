@@ -14,7 +14,7 @@
   for(let r=0;r<5;r++){B(18,.5,1.5,0x2a2a3a,0,.25+r*.5,2.2+r*1.4);for(let c=0;c<14;c++){B(.7,.7,.5,[0x4a8aff,0xff4a8a,0xf6f6f0][c%3],-8+c*1.25,.85+r*.5,2.4+r*1.4,{ns:true})}}
   // 조명 빔
   const beams=[];for(const [x,c] of[[-7,0x4a8aff],[-3,0xff4a8a],[3,0x8aff4a],[7,0xffd23f]]){const cg=new THREE.ConeGeometry(1.6,12,16,1,true);cg.translate(0,-6,0);const m=new THREE.Mesh(cg,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.1,depthWrite:false,side:THREE.DoubleSide}));m.position.set(x,H-.4,-2);root.add(m);beams.push(m)}
-  const o=regScene('esports',{root,cx,seats,spots:{sit:{x:-4.6,y:0,z:-D/2+4.35,yaw:0},stand:{x:0,y:0,z:-1.5,yaw:Math.PI}},cam:{near:[12.5,8.4,11],pos:[15,10,13],look:[0,2.4,-2.5]},env:{hemi:.45,sun:.1},bg:0x0a0a14});
+  const o=regScene('esports',{root,cx,seats,spots:{sit:{x:-4.6,y:0,z:-D/2+4.35,yaw:0,h:.7},stand:{x:0,y:0,z:-1.5,yaw:Math.PI}},cam:{near:[12.5,8.4,11],pos:[15,10,13],look:[0,2.4,-2.5]},env:{hemi:.45,sun:.1},bg:0x0a0a14});
   const l=new THREE.PointLight(0xb08aff,1,40);l.position.set(0,6,-2);root.add(l);const l2=new THREE.PointLight(0x4a8aff,.8,30);l2.position.set(-6,4,-3);root.add(l2);
   const TEAM_A={top:0x2a4aff,bottom:0x15151c,jacket:0x2a4aff,tie:null,skirt:false,ribbon:null,shoe:0x222},TEAM_B={top:0xff2a8a,bottom:0x15151c,jacket:0xff2a8a,tie:null,skirt:false,ribbon:null,shoe:0x222};
   for(const s of seats){if(s.side<0&&s.i===1)continue;addNpc(o,s.x,s.z,0,{job:'프로게이머',tint:true,pose:'game',y:0,age:21,male:true,outfit:s.side<0?TEAM_A:TEAM_B})}

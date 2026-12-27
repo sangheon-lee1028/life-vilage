@@ -13,7 +13,7 @@ const ROBE_WHITE={top:0xf2f2f2,jacket:null,bottom:0xf2f2f2,tie:null,skirt:false,
   for(let r=0;r<3;r++)for(let c=0;c<3;c++){const x=-1+c*3.2,z=0+r*2.8;B(2.6,.14,.8,0x9ab8c8,x,.55,z);B(2.6,.7,.12,0x9ab8c8,x,.95,z+.4);for(const dx of[-1.1,1.1])B(.14,.5,.6,0x5a6a7a,x+dx,.25,z,{ns:true})}
   B(.9,.9,.1,0xf6f6f6,5.8,4.2,-D/2+.1,{ns:true});B(.06,.34,.04,0x222,5.8,4.3,-D/2+.16,{ns:true});
   B(.8,1.4,.8,0xdfe8f0,7.2,.7,-4);B(.5,.6,.5,0x6ab8e8,7.2,1.7,-4,{ns:true});B(1,.9,1,0xb06a3a,-7,.45,3);B(1.4,1.6,1.4,0x3f9a4a,-7,1.7,3);
-  const o=regScene('hospital',{root,cx,spots:{sit:{x:2.2,y:0,z:3.2,yaw:Math.PI},stand:{x:-6,y:0,z:-1.5,yaw:.6}},cam:{pos:[12.5,8.4,10],look:[0,1.4,-.4]},env:{hemi:.85,sun:.5},bg:0xe8eef0});
+  const o=regScene('hospital',{root,cx,spots:{sit:{x:2.2,y:0,z:3.05,yaw:Math.PI,h:.6},stand:{x:-6,y:0,z:-1.5,yaw:.6}},cam:{pos:[12.5,8.4,10],look:[0,1.4,-.4]},env:{hemi:.85,sun:.5},bg:0xe8eef0});
   const l=new THREE.PointLight(0xf4fcff,.6,28);l.position.set(0,4.4,1);root.add(l);
   addNpc(o,-3,-5.2,0,{job:'간호사',pose:'idle',age:25,male:false,outfit:{top:0xffffff,jacket:0xf4a8c0,bottom:0xf4a8c0,skirt:true,tie:null,ribbon:null,shoe:0xf4f4f4}});
   addNpc(o,-1.2,3.2,Math.PI,{pose:'sit',age:24});addNpc(o,5.2,3.2,Math.PI,{pose:'sit',age:23,male:false});
@@ -91,7 +91,7 @@ churchRoom('church',false);churchRoom('cathedral',true);
   B(2.2,2.8,.3,0x8a5a2b,0,2.2,-D/2+.2);B(1.4,1.6,.3,0xd9a83a,0,2.8,-D/2+.35);glow(.2,.6,.2,0xffe08a,-1.6,1.1,-D/2+.8,root);glow(.2,.6,.2,0xffe08a,1.6,1.1,-D/2+.8,root);
   const seats=[];for(let r=0;r<2;r++)for(let c=-2;c<=2;c++){const x=c*2.3,z=-.4+r*3;B(1,.22,1,0x6a5a8a,x,.12,z);seats.push({x,z:z+.05,r,c})}
   const me=seats.find(s=>s.r===1&&s.c===0);
-  const o=regScene('zenhall',{root,cx,seats,spots:{sit:{x:me.x,y:-.1,z:me.z,yaw:Math.PI},stand:{x:0,y:0,z:4,yaw:Math.PI}},cam:{pos:[11.5,7.6,9.6],look:[0,1.2,0]},env:{hemi:.75,sun:.4},bg:0xe4d8bc});
+  const o=regScene('zenhall',{root,cx,seats,spots:{sit:{x:me.x,y:-.1,z:me.z,yaw:Math.PI,h:.23},stand:{x:0,y:0,z:4,yaw:Math.PI}},cam:{pos:[11.5,7.6,9.6],look:[0,1.2,0]},env:{hemi:.75,sun:.4},bg:0xe4d8bc});
   o.me=me;const l=new THREE.PointLight(0xffe9b0,.7,26);l.position.set(0,4,1);root.add(l);
   for(const s of seats){if(s===me)continue;addNpc(o,s.x,s.z,Math.PI,{pose:'sit',job:'스님',y:-.1,outfit:ROBE_MONK,male:s.c%2===0,age:30+s.c*3})}
 })();

@@ -14,7 +14,7 @@
   const NEON=[0x4ad8ff,0xff4ad8,0x8aff4a,0xffd23f];
 
   /* ---------- 1: 공개 선발전 ---------- */
-  W(()=>{const k=init(GK('gamer_tryout',20,15,4.6,0x2a2e3a,0x1a1e2a,0x3a4a6a,'concrete',{pos:[7.6,6,9.6],look:[-.4,1.2,-2.2]},{hemi:.7,sun:.3},0x10131c,{x:-3,y:0,z:1.5,yaw:PI}));const{B,zb}=k;
+  W(()=>{const k=init(GK('gamer_tryout',20,15,4.6,0x2a2e3a,0x1a1e2a,0x3a4a6a,'concrete',{pos:[7.6,6,9.6],look:[-.4,1.2,-2.2]},{hemi:.7,sun:.3},0x10131c,{x:-3.6,y:0,z:1.5,yaw:PI}));const{B,zb}=k;
     /* 대형 스크린: 생존 현황 */
     const st={t:0};canvasPlane(9,3.4,900,340,(c,w,h)=>{c.fillStyle='#0a0e1a';c.fillRect(0,0,w,h);c.fillStyle='#4ad8ff';c.font="bold 36px 'Malgun Gothic',sans-serif";c.textAlign='left';c.fillText('OPEN TRYOUT · 프로팀 공개 선발전',24,50);
       c.fillStyle='#ffd447';c.font="bold 26px 'Malgun Gothic',sans-serif";c.fillText('지원자 128명 → 합격 3명',24,92);
@@ -24,8 +24,9 @@
     const ms=[];for(let r=0;r<3;r++)for(let i=0;i<6;i++){const x=-7.4+i*2.6,z=-1.6+r*2.4;if(r===1&&i===1)continue;
       B(1.6,.08,.8,0x3a3e4a,x,.86,z);B(.06,.84,.06,0x2a2a32,x-.7,.42,z,{ns:true});B(.06,.84,.06,0x2a2a32,x+.7,.42,z,{ns:true});
       ms.push(k.mon(x,1.08,z-.2,NEON[(r+i)%4]));G(k,1.3,.02,.5,NEON[(r*2+i)%4],x,.9,z+.1);
-      k.chair(x,z+.7,0x14141a);if(!(r===1&&i===1))k.npc(x,z+.7,PI,'idle',(r+i)%3!==0,18+i+r,JERSEY([0x2a2a3a,0x3a2a2a,0x2a3a3a,0x3a3a2a][(i+r)%4]));
+      k.chair(x,z+.7,0x14141a);if(!(r===1&&i===1))k.npc(x,z+.7,PI,'sit',(r+i)%3!==0,18+i+r,JERSEY([0x2a2a3a,0x3a2a2a,0x2a3a3a,0x3a3a2a][(i+r)%4]));
       k.sign(String(r*6+i+1).padStart(2,'0'),x,1.35,z+1.05,.3,.22,'#14141a','#ffd447',16)}
+    k.o.snapSit=1;k.o.spots.sit={x:-5,y:0,z:1.5,yaw:PI};   /* 주인공은 비워 둔 14번 의자에 앉는다 */
     /* 주인공 자리 (14번): 빈 자리 + 책상 */
     {const x=-5,z=1.5-.0;B(1.6,.08,.8,0x3a3e4a,x,.86,z-.7);k.mon(x,1.08,z-.9,0x4aff8a);k.chair(x,z,0x14141a)}
     /* 스카우트 3명 (클립보드) · 심판 */

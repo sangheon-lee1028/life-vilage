@@ -9,11 +9,14 @@ window.__go=async(k,pose)=>{__setup();const t={look:null,pet:null,act:'x',scene:
   for(let i=0;i<40;i++){await new Promise(r=>setTimeout(r,120));__o(t);if(W3D.props().scene===k&&!W3D.busy())break}await new Promise(r=>setTimeout(r,250));
   /* 사건 변형의 덤 인물은 첫 몇 프레임 뒤에 빈자리로 옮겨진다: 그때까지 기다린다 */const so=W3D.scenes()[k];if(so&&so.vx&&so.vxHas)for(let i=0;i<60&&!(so.vxFr>=31);i++)await new Promise(r=>setTimeout(r,100));return W3D.props().scene};
 const riding=m=>{for(let a=m;a;a=a.parent)if(a.userData.ride)return true;return false};   // 무대·수레에 실린 사람 자신의 몸은 가구가 아니다
-window.__audit=async keys=>{
+/* 게임이 이 장면에서 주인공에게 쓰는 자세들: 기본(slPoseOf) + 사건 연결표(W3_MAP)의 앉는 자세. 학교 사건(sm_*)·성당·진료실처럼 연결표에만 자세가 있는 장면도 앉은 채로 검사한다 */
+window.__poses=k=>{const d=(typeof slPoseOf==='function'&&slPoseOf(k))||'idle',S1={sit:1,study:1,game:1,cheers:1};const m=typeof W3_MAP!=='undefined'?Object.values(W3_MAP).filter(v=>v&&v.scene===k&&S1[v.pose]).map(v=>v.pose):[];return m.length?(S1[d]?[d]:[...new Set([m[0],d])]):[d]};
+window.__audit=async keys=>{const out={};for(const k of keys)for(const hp of __poses(k)){const r=await __audit1([k],hp);if(r[k])out[k]=[...new Set([...(out[k]||[]),...r[k]])]}return out};
+window.__audit1=async(keys,pose)=>{
   const SIT={sit:1,study:1,game:1,cheers:1},out={},R=new THREE.Raycaster();R.layers.enableAll();
   const V=(x,y,z)=>new THREE.Vector3(x,y,z);
   for(const k of keys){
-    const hp=(typeof slPoseOf==='function'&&slPoseOf(k))||'idle';await __go(k,hp);const o=W3D.scenes()[k];o.root.updateMatrixWorld(true);
+    const hp=pose||__poses(k)[0];await __go(k,hp);const o=W3D.scenes()[k];o.root.updateMatrixWorld(true);
     /* 사건 변형 장면(ev…)은 소품만 따로 가지고 바탕 장면(base)의 가구·사람은 base 쪽에 있다: 둘을 함께 본다 */
     const roots=[o.root];if(o.vx&&o.base&&o.base.root){o.base.root.updateMatrixWorld(true);roots.push(o.base.root)}
     const ms=[];roots.forEach(rt=>rt.traverse(m=>{if(m.isMesh&&m.visible&&!m.userData.fx&&!riding(m)&&!(m.parent&&m.parent.userData&&m.parent.userData.carried)&&!(m.material&&m.material.transparent&&m.material.opacity<.6))ms.push(m)}));

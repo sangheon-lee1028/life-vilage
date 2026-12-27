@@ -150,7 +150,7 @@
     for(let i=0;i<6;i++){const x=-7.5+i*3;CYL(k,.5,.5,.2,0x2a2a2a,x,1.1,zb+1.4);const f=glow(.5,.9,.5,[0xff7a1a,0xffb02a][i%2],x,1.65,zb+1.3,k.root);flames.push(f);const fl=new THREE.PointLight(0xff8a3a,.6,4);fl.position.set(x,2,zb+1.6);k.root.add(fl);flames.push(fl);B(.9,.2,.9,0x3a3a3a,x+.1,1.3,zb+1.2)}
     STEAM(k,[[-6,1.6,zb+1.2],[0,1.6,zb+1.2],[6,1.6,zb+1.2]],3,1.6);
     /* 패스(음식 내보내는 선반) + 접시 + 주문표 */
-    B(12,1,1,0xd8dce0,0,.5,0);B(12,.06,1.2,0xf4f4f6,0,1.03,0,{ns:true});glow(12,.1,.6,0xffe0a0,0,2.6,0,k.root);
+    B(12,1,1,0xd8dce0,0,.5,0);B(12,.06,1.2,0xf4f4f6,0,1.03,0,{ns:true});glow(12,.1,.6,0xffe0a0,0,2.6,0,k.root);for(const x of[-5.9,5.9])B(.1,1.56,.1,0x8a8e98,x,1.84,0,{ns:true});   // 보온등 받침 기둥
     for(let i=0;i<7;i++){CYL(k,.32,.28,.06,0xf8f8fa,-5+i*1.6,1.1,0);SPH(k,.14,PAL[(i+2)%8],-5+i*1.6,1.22,0)}
     const tk=[];for(let i=0;i<8;i++){const t=B(.4,.5,.02,0xfff8e0,-5.6+i*1.5,2.2,-.5,{ns:true});tk.push(t)}
     for(let i=0;i<5;i++)k.npc(-6+i*3,zb+2.6,PI,i===2?'stir':(i%2?'stir':'idle'),i!==1,24+i*5,CHEF());
