@@ -11,7 +11,7 @@ function MWAVE(k,x,y,z,col,w,h){canvasPlane(w||1,h||.6,200,120,(c,cw,ch)=>{c.fil
   (function(){   // 3단계: 개원한 내 정신건강의학과 의원
     const k=GK('psych_clinic',18,11,4.4,0xc8b898,0xeef4ee,0x7aa88a,'wood');const {B,M,zb}=k;
     MCOUNTER(k,-4.6,-3.4,4.4,0xe8f0e8);B(5,2,.1,0xf4f8f4,-4.6,2.4,zb+.1,{ns:true});k.sign('○○ 마음 정신건강의학과의원',-4.6,2.4,zb+.2,4.6,.7,'#2a5a3a','#f4fbf4',24);
-    B(4,.5,1.6,0x9ab8a0,3,.25,-2.8);B(4,.8,.4,0x9ab8a0,3,.9,-3.4,{ns:true});B(1.6,.4,1.2,0xc8b898,3,.2,-.8);B(.9,.4,.9,0xe8d8c0,-1,.2,.6);B(.9,.4,.9,0xe8d8c0,.4,.2,.6);
+    sofaPair(B,4,.5,1.6,0x9ab8a0,3,.25,-2.8,.8,.4,.9,-3.4);B(1.6,.4,1.2,0xc8b898,3,.2,-.8);B(.9,.4,.9,0xe8d8c0,-1,.2,.6);B(.9,.4,.9,0xe8d8c0,.4,.2,.6);
     k.plant(-8.2,-4,1.8);k.plant(8,-4.2,1.6);k.plant(-1,-4.6,1.3);B(.9,1.6,.3,0xf4f4f6,7.2,.8,2.6);for(let i=0;i<4;i++)B(.7,.3,.04,[0x9ab8a0,0xe8c8a8,0xa8c8e8][i%3],7.2,.5+i*.35,2.78,{ns:true});
     B(.1,3.4,5,0xcfe8f4,6.4,1.9,3,{ns:true}).material=new THREE.MeshLambertMaterial({color:0xcfe8f4,transparent:true,opacity:.3});B(3.4,.1,4.6,0xf4f4f6,7.6,.05,3,{ns:true});
     B(1.8,.8,.9,0x7a5a3a,7.8,.4,4.2);B(.9,.5,.7,0x9ab8a0,8.2,.65,2.2);k.chair(7.2,4.9,0x8aa88a);k.npc(7.8,4.9,PI,'sit',true,45,MDOC(0x3a8a5a));k.npc(8.2,3,PI*.5,'sit',false,31,MPAT(0xe8a0a0));

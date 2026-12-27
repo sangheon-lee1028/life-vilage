@@ -21,7 +21,7 @@ const CASUAL=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:
   const {root,cx}=newRoot(),B=Bx(root),W=11,D=9,H=4.4;
   roomShell(root,W,D,H,0x2a1f33,0x3a2a4a,0x1a1426,'carpet');
   B(3.6,2.2,.2,0x0e0e14,0,2.7,-D/2+.1);glow(3.3,1.9,.05,0x8a5aff,0,2.7,-D/2+.22,root);canvasPlane(3.2,1.6,320,160,(c,w,h)=>{c.fillStyle='#1b1030';c.fillRect(0,0,w,h);c.fillStyle='#ffd23f';c.font="bold 30px Jua,'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('♪ 오늘의 노래 ♪',w/2,44);c.fillStyle='#fff';c.font="24px Jua,'Malgun Gothic',sans-serif";c.fillText('너와 나의 계절',w/2,90);c.fillStyle='#7ad8ff';c.fillText('♬ ♪ ♬ ♪',w/2,130)},root,0,2.7,-D/2+.26);
-  B(6,.7,1.4,0x4a2a5a,0,.35,2.4);B(6,.9,.3,0x4a2a5a,0,.9,3.2);B(2,.12,1.2,0x3a2a4a,0,1.0,0);
+  sofaPair(B,6,.7,1.4,0x4a2a5a,0,.35,2.4,.9,.3,.9,3.2);B(2,.12,1.2,0x3a2a4a,0,1.0,0);
   const mic=B(.12,.5,.12,0x222,.8,1.35,.1,{ns:true});B(.2,.2,.2,0xc0c0c8,.8,1.7,.1,{ns:true});
   const disco=meshIn(root,sphOf(.5),0xe8e8f4,0,3.9,.5,false);disco.material=new THREE.MeshBasicMaterial({color:0xe8e8f4});
   for(const [c,x,z] of[[0xff4fd8,-3,-2],[0x4fd8ff,3,-2],[0xffd23f,0,1]]){const l=new THREE.PointLight(c,.9,16);l.position.set(x,3.6,z);root.add(l)}

@@ -50,7 +50,7 @@
       const a=Math.floor(st.t/7)%6,b=Math.max(0,Math.floor(st.t/11)%4);c.font="bold 52px sans-serif";c.fillStyle='#ff4a6a';c.fillText(a,w*.3,100);c.fillStyle='#fff';c.fillText(':',w/2,100);c.fillStyle='#4ad8ff';c.fillText(b,w*.7,100);c.font="14px 'Malgun Gothic',sans-serif";c.fillStyle='#9ab';c.fillText('우리 팀   vs   해외 강팀',w/2,135)},k.root,-1,3,zb+.17);const sb=CPS[CPS.length-1];
     canvasPlane(2,1.2,200,120,(c,w,h)=>{c.fillStyle='#c8283a';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font="bold 30px sans-serif";c.textAlign='center';c.fillText('TEAM RED',w/2,72)},k.root,-5.6,3,zb+.06);
     B(1.4,.1,.6,0x8a6a3a,4.2,2.6,zb+.3);B(.6,.04,.4,0xd8b048,4.2,2.66,zb+.3,{ns:true});k.sign('우승 트로피 자리',4.2,3.1,zb+.06,1.4,.3,'#8a6a3a','#e8e4dc',16);
-    B(4,.5,1.2,0x3a4a6a,-3,.25,3.6);B(4,.8,.3,0x3a4a6a,-3,.8,4.1);B(1,.06,1,0xd8a050,-3,.55,2.4);for(let i=0;i<4;i++){const t=k.M(new THREE.CylinderGeometry(.4,.4,.02,3,1,false,i*PI/2,PI/2),0xe8a050,-3,.6,2.4,0x301808)}
+    sofaPair(B,4,.5,1.2,0x3a4a6a,-3,.25,3.6,.8,.3,.8,4.1);B(1,.06,1,0xd8a050,-3,.55,2.4);for(let i=0;i<4;i++){const t=k.M(new THREE.CylinderGeometry(.4,.4,.02,3,1,false,i*PI/2,PI/2),0xe8a050,-3,.6,2.4,0x301808)}
     k.ticks.push(T=>{st.t=T;if(Math.floor(T*2)!==st.l){st.l=Math.floor(T*2);wb.run&&wb.run();sb.run&&sb.run();mons.forEach((m,i)=>{if((i+st.l)%5===0)setC(m,[0x4ad8ff,0xff4a6a,0x4aff8a,0xffd23f][(i+st.l)%4])})}});GFIN(k)});
 
   /* ===================== 🐉 세계 결승 경기장 (4·5) ===================== */

@@ -7,7 +7,7 @@
     const {root,B,o}=homeScene('gang_hq',14,10,4.2,0x3a3040,0x2a2433,0x1a1622,'wood',null,{stand:{x:1.2,y:0,z:2.4,yaw:Math.PI},sit:{x:1.2,y:0,z:2.4,yaw:Math.PI}},{pos:[7.4,4.6,7.6],look:[0,1.2,-.6]},{hemi:.5,sun:.1},0x0e0a14);
     B(3.4,.2,1.8,0x1f6a3a,-1,1.0,-1.2);B(3.6,.3,2,0x4a2a1a,-1,.85,-1.2);for(const dx of[-1.6,1.6])for(const dz of[-.8,.8])B(.2,.9,.2,0x3a2418,-1+dx,.45,-1.2+dz,{ns:true});for(let i=0;i<5;i++)B(.18,.18,.18,[0xe8402a,0xf4f0e0,0x2a8ae8,0xf4d03a,0x222][i],-1.8+i*.4,1.16,-1.2+((i*7)%3-1)*.3,{ns:true});   // 당구대
     B(.05,2,.05,0x6a4a2a,2.5,1.2,-2,{ns:true});   // 큐대
-    B(4,.5,1.2,0x5a2a3a,-4.2,.25,-3.8);B(4,1.1,.3,0x5a2a3a,-4.2,.8,-4.3);B(1.4,.5,3,0x5a2a3a,-6,.25,-2.4);   // 소파
+    sofaPair(B,4,.5,1.2,0x5a2a3a,-4.2,.25,-3.8,1.1,.3,.8,-4.3);B(1.4,.5,3,0x5a2a3a,-6,.25,-2.4);   // 소파
     B(2.6,1.1,.8,0x2a2a32,5,.55,-4.2);for(let i=0;i<6;i++)B(.2,.5,.2,[0x2a8a5a,0x8a4a2a,0xc8c8d0][i%3],4.2+i*.3,1.4,-4.2,{ns:true});   // 바 선반
     const neon=canvasPlane(3,.9,300,90,(c,w,h)=>{c.fillStyle='rgba(0,0,0,0)';c.clearRect(0,0,w,h);c.fillStyle='#ff3a8a';c.font="bold 56px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.shadowColor='#ff3a8a';c.shadowBlur=18;c.fillText('NIGHT',w/2,h/2)},root,-1,3.4,-4.9);neon.material.transparent=true;
     const g1=glow(.6,.6,.6,0xff3a8a,-3,3.3,-3,root),g2=glow(.6,.6,.6,0x3a8aff,3,3.3,-3,root);const l1=new THREE.PointLight(0xff4a9a,.8,12);l1.position.set(-3,3,-2);root.add(l1);const l2=new THREE.PointLight(0x3a8aff,.8,12);l2.position.set(3,3,-2);root.add(l2);

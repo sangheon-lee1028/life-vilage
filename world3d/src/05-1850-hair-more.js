@@ -48,7 +48,7 @@
     /* 파마 약 · 롤 바구니 · 타이머 */
     B(1,.8,.5,0xe8e8ec,5.6,.4,-1);for(let i=0;i<12;i++)CYL(k,.04,.04,.16,PAL[i%8],5.3+(i%6)*.12,.86,-1.1+Math.floor(i/6)*.14,0).rotation.z=PI/2;for(let i=0;i<3;i++)CYL(k,.07,.07,.22,[0xf4f4f6,0xffd447,0x8ad0ff][i],5.3+i*.25,.92,-.8,0);
     /* 대기 소파 · 믹스커피 · 신문 · TV 드라마 */
-    B(3,.5,.8,0xb84a4a,-3,.25,2.4);B(3,.6,.2,0xb84a4a,-3,.7,2.8);for(let i=0;i<3;i++)k.npc(-4+i*1,2.4,PI,'sit',false,68+i*4,GKOUT([0x8a6a9a,0xc8a0a0,0x6a8aa8][i],0x3a3a42));
+    sofaPair(B,3,.5,.8,0xb84a4a,-3,.25,2.4,.6,.2,.7,2.8);for(let i=0;i<3;i++)k.npc(-4+i*1,2.4,PI,'sit',false,68+i*4,GKOUT([0x8a6a9a,0xc8a0a0,0x6a8aa8][i],0x3a3a42));
     B(.8,.05,.5,0x8a6a4a,-3,.42,1.6);for(let i=0;i<3;i++)CYL(k,.05,.04,.1,0xfafaf4,-3.3+i*.3,.5,1.6,0);
     B(1.6,1,.1,0x14141a,4.4,2.6,zb+.1);const tv=canvasPlane(1.5,.9,150,90,(c,w,h)=>{c.fillStyle='#6a8ab8';c.fillRect(0,0,w,h);c.fillStyle='#ffdcc0';c.beginPath();c.arc(60,46,16,0,PI*2);c.fill();c.fillStyle='#3a2a2a';c.fillRect(46,24,28,10);c.fillStyle='#fff';c.font="bold 12px 'Malgun Gothic'";c.fillText('주말 드라마',80,80)},k.root,4.4,2.6,zb+.16);
     /* 말풍선 (웃음) · 간판 · 달력 */

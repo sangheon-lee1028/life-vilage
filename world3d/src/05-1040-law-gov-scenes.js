@@ -43,7 +43,7 @@
     k.flag(-1.9,zb+.3,'#fff','#c83a3a',3.2);k.flag(1.9,zb+.3,'#2a4a9a','#f4e8a8',3.2);
     canvasPlane(5,2.2,500,220,(c,cw,ch)=>{c.fillStyle='#b8d8f0';c.fillRect(0,0,cw,ch);c.fillStyle='#8ab878';for(const [x,y,w,h] of[[40,40,110,70],[170,70,130,90],[320,40,140,60],[120,140,100,50],[360,120,80,70]])c.fillRect(x,y,w,h);c.strokeStyle='#fff';c.lineWidth=2;for(let i=1;i<10;i++){c.beginPath();c.moveTo(i*50,0);c.lineTo(i*50,ch);c.stroke()}},k.root,-5.6,2.4,zb+.1);
     k.sign('대한민국 대사관',4.8,3.4,zb+.1,3.6,.7,'#f4e8c8','#1a2a5a');
-    B(3.2,.6,1,0x2a4a6a,-4.6,.3,1.6);B(3.2,.9,.3,0x2a4a6a,-4.6,.9,2.0);B(1.4,.5,.8,0x2a4a6a,-6.4,.25,.2);B(1.6,.1,1,0x5a3a22,-4.6,.45,.2,{ns:true});
+    sofaPair(B,3.2,.6,1,0x2a4a6a,-4.6,.3,1.6,.9,.3,.9,2.0);B(1.4,.5,.8,0x2a4a6a,-6.4,.25,.2);B(1.6,.1,1,0x5a3a22,-4.6,.45,.2,{ns:true});
     k.plant(6.4,-3.4,1.4);k.plant(-7,3.8,1.2);M(new THREE.SphereGeometry(.5,14,10),0x3a6aa8,4.8,1.1,1.4,0x0a1a3a);B(.1,.7,.1,0xd8b84a,4.8,.4,1.4,{ns:true});
     k.npc(0,-3.3,0,'sit',true,52,GKSUIT());k.npc(-4,.6,PI*.5,'idle',false,45,GKSUIT(0x3a3a4a));k.npc(2.4,1.6,PI,'idle',true,35,GKSUIT(0x4a3a3a));
   })();
@@ -85,7 +85,13 @@
     B(7,.12,2.2,0x5a3a22,0,.8,-.4);for(const x of[-3,3])for(const z of[-1.2,.4])B(.12,.78,.12,0x3a2a1a,x,.4,z,{ns:true});
     for(let i=0;i<4;i++){const far=new THREE.Group();far.position.set(-2.4+i*1.6,0,-1.85);far.rotation.y=Math.PI;k.root.add(far);chair(far,0,0,0x2a3a5a);k.chair(-2.4+i*1.6,1.05,0x5a2a3a);B(.4,.2,.04,0xf4f4f4,-2.4+i*1.6,.92,-1.1,{ns:true});B(.4,.2,.04,0xf4f4f4,-2.4+i*1.6,.92,.3,{ns:true})}
     k.papers(-1,.9,-.4,4);k.papers(1.4,.9,-.5,3,0xe8e0c8);for(const x of[-.4,.8])M(new THREE.CylinderGeometry(.1,.1,.34,10),0x9ad0f0,x,1.0,-.4,0x1a3a5a,.7);
-    for(const x of[-3,3]){B(1.8,2.2,1.4,0x5a6a8a,x,1.1,zb+.8,{ns:true});B(1.5,1.2,.06,0xcfe8f8,x,1.7,zb+1.5,{ns:true}).material=new THREE.MeshLambertMaterial({color:0xcfe8f8,transparent:true,opacity:.3});k.sign('통역',x,2.6,zb+1.55,.8,.3,'#fff','#2a3a5a',16)}
+    for(const x of[-3,3]){const F=0x4a5670,Z=zb+.8;   // 통역 부스: 낮은 앞판 · 유리창 · 지붕 · 책상과 헤드셋
+      B(1.9,.14,1.5,F,x,2.22,Z,{ns:true});for(const s of[-1,1]){B(.1,.95,1.4,F,x+s*.9,.48,Z,{ns:true});B(.09,1.2,.09,F,x+s*.9,1.55,Z+.66,{ns:true});B(.09,1.2,.09,F,x+s*.9,1.55,Z-.66,{ns:true})}
+      B(1.8,.95,.1,0x5a6a8a,x,.48,Z+.68,{ns:true});B(1.6,.6,.03,0x6a7a9a,x,.48,Z+.74,{ns:true});B(1.86,.09,.16,0xc8b898,x,.99,Z+.68,{ns:true});B(.05,1.15,.06,F,x,1.6,Z+.68,{ns:true});
+      B(1.7,1.13,.04,0xcfe8f8,x,1.6,Z+.68,{ns:true}).material=new THREE.MeshLambertMaterial({color:0xcfe8f8,transparent:true,opacity:.22});
+      B(1.6,.07,.6,0x6a4a32,x,.92,Z+.2,{ns:true});B(.44,.3,.04,0x14161c,x-.35,1.24,Z+.2,{ns:true});B(.36,.22,.02,0x7ab8e8,x-.35,1.24,Z+.17,{ns:true});
+      B(.04,.28,.04,0x2a2a30,x+.3,1.09,Z+.3,{ns:true});B(.09,.09,.13,0x14141a,x+.3,1.25,Z+.25,{ns:true});B(.34,.05,.05,0x14141a,x+.45,1.16,Z,{ns:true});for(const s of[-1,1])B(.08,.14,.1,0x14141a,x+.45+s*.17,1.08,Z,{ns:true});
+      k.sign('통역',x,2.6,zb+1.55,.8,.3,'#fff','#2a3a5a',16)}
     canvasPlane(1,1,100,100,(c,cw,ch)=>{c.fillStyle='#fff';c.fillRect(0,0,cw,ch);c.strokeStyle='#222';c.lineWidth=5;c.beginPath();c.arc(50,50,42,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(50,50);c.lineTo(50,22);c.moveTo(50,50);c.lineTo(72,58);c.stroke()},k.root,0,2.8,zb+.1);
     k.sign('한·○ 통상 협상',0,3.3,zb+.1,4,.5,'#f4e8c8','#1a2a5a',30);
     k.flag(-5.2,zb+.4,'#fff','#c83a3a',2.6);k.flag(5.2,zb+.4,'#2a4a9a','#f4e8a8',2.6);

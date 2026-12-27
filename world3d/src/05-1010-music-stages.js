@@ -73,7 +73,7 @@
     const {M}=mk(root);
     B(14,4,.2,0xff9ac8,0,2.6,-4.9);B(4.6,3,.1,0x7ad0ff,-4.2,2.2,-4.7,{ns:true});B(4.6,3,.1,0xffe27a,4.2,2.2,-4.7,{ns:true});
     canvasPlane(5,1,500,100,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#e83a8a';c.font="bold 56px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('🎉 대환장 예능쇼 🎉',w/2,h/2)},root,0,4.4,-4.6);
-    B(6,.45,1.4,0xe84a6a,-1,.225,-2.4);B(6,1,.3,0xe84a6a,-1,.95,-3);o.snapSit=1;B(1.2,.5,.9,0xf8c84a,3.4,.25,-1.2);
+    sofaPair(B,6,.45,1.4,0xe84a6a,-1,.225,-2.4,1,.3,.95,-3);o.snapSit=1;B(1.2,.5,.9,0xf8c84a,3.4,.25,-1.2);
     B(2,.1,1,0xffffff,-4,.5,-.4,{ns:true});B(.1,.5,.1,0xaaa,-4,.25,-.4,{ns:true});
     const laugh=glow(2.6,.7,.1,0xff4a4a,5.6,3.8,-4.4,root);
     for(const x of[-7,7]){B(.2,5.6,.2,0x333,x,2.8,-3,{ns:true});B(1.2,.8,.5,0x222,x,5.2,-3,{ns:true});glow(1.1,.6,.05,0xfff4d8,x,5.2,-2.75,root)}
