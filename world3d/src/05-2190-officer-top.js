@@ -50,15 +50,15 @@
     /* 행진 대열: 전차 6대 → 미사일 차량 4대 → 행진 부대 (앞으로 흘러감) */
     const units=[];const TANK=()=>{const g=new THREE.Group();k.root.add(g);const TB=Bx(g);TB(3.4,1,6,0x4a5a3a,0,.9,0);TB(2.6,.9,2.8,0x55653f,0,1.9,-.3);TB(.24,.24,4,0x3a4a2a,0,2,2.8);TB(.4,.6,6.4,0x1a1a1a,-1.6,.4,0);TB(.4,.6,6.4,0x1a1a1a,1.6,.4,0);return g};
     const MSL=()=>{const g=new THREE.Group();k.root.add(g);const TB=Bx(g);TB(3,1.4,8,0x4a5a3a,0,1.2,0);TB(2.6,1.6,2,0x55653f,0,2.2,3);const m=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,7,12),new THREE.MeshLambertMaterial({color:0xf4f4f0}));m.rotation.x=PI/2+.3;m.position.set(0,3,-1);g.add(m);const n=new THREE.Mesh(new THREE.ConeGeometry(.5,1.4,12),new THREE.MeshLambertMaterial({color:0xc8283a}));n.rotation.x=PI/2+.3;n.position.set(0,4.1,2.4);g.add(n);return g};
-    for(let i=0;i<6;i++)units.push({g:TANK(),x:(i%2?-3.4:3.4),off:i*7});for(let i=0;i<4;i++)units.push({g:MSL(),x:(i%2?-3.4:3.4),off:42+i*9});
-    const march=[];for(let r=0;r<8;r++)for(let c=0;c<6;c++)march.push({x:-5+c*2,z:0,yaw:0,top:[0x4a5a3a,0xf4f4f6,0x2a3a6a][Math.floor(r/3)%3],bottom:0x2a2a32,cap:[0x3a4a2a,0xf4f4f6,0x1a2a4a][Math.floor(r/3)%3],ph:r,_r:r});const mu=PEOPLE(k,march,{anim:'still'});
+    for(let i=0;i<6;i++)units.push({g:TANK(),x:(i%2?-3.4:3.4),off:i*5});for(let i=0;i<4;i++)units.push({g:MSL(),x:(i%2?-3.4:3.4),off:32+i*6});
+    const march=[];for(let r=0;r<8;r++)for(let c=0;c<6;c++)march.push({x:-5+c*2,z:0,yaw:0,top:[0x4a5a3a,0xf4f4f6,0x2a3a6a][Math.floor(r/3)%3],bottom:0x2a2a32,cap:[0x3a4a2a,0xf4f4f6,0x1a2a4a][Math.floor(r/3)%3],ph:r,_r:r});const mu=PEOPLE(k,march,{anim:'still',instanced:1});
     /* 시민 인파 (양쪽 보도) · 꽃가루 · 축하 비행 */
-    const ppl=[];for(const s of[-1,1])for(let r=0;r<4;r++)for(let i=0;i<34;i++)ppl.push({x:s*(10+r*1.1),z:-46+i*1.6,yaw:s>0?-PI/2:PI/2,top:[0xf4f4f0,0xc8283a,0x3a6ae8,0xffd23f,0x3aa86a][(i+r)%5],bottom:0x2a2a38,ph:i*.3+r});PEOPLE(k,ppl,{anim:'cheer'});
+    const ppl=[];for(const s of[-1,1])for(let r=0;r<4;r++)for(let i=0;i<34;i++)ppl.push({x:s*(10+r*1.1),z:-46+i*1.6,yaw:s>0?-PI/2:PI/2,top:[0xf4f4f0,0xc8283a,0x3a6ae8,0xffd23f,0x3aa86a][(i+r)%5],bottom:0x2a2a38,ph:i*.3+r});PEOPLE(k,ppl,{anim:'cheer',instanced:1});
     GCONF(k,{n:240,x:0,w:36,z:-10,d:60,h:28,pal:[0xc8283a,0x3a6ae8,0xffffff,0xffd23f]});
     const jets=[],sm=[];for(let i=0;i<5;i++){const j=JET(k,0xb8bcc4);j.scale.setScalar(.8);jets.push(j);const tr=[];for(let t=0;t<16;t++)tr.push(G(k,.8,.8,.8,[0xc8283a,0xffffff,0x3a6ae8,0xffffff,0xc8283a][i],0,0,0));sm.push(tr)}
     k.sign('국군의 날 시가행진',0,9,8.6,10,1.2,'#fff','#2a3a5a',50);
     k.ticks.push(T=>{units.forEach(u=>{const z=-50+((T*3+u.off)%70);u.g.position.set(u.x,0,z);u.g.visible=z<8});
-      march.forEach(p=>{p.z=-50+((T*3+100+p._r*1.4)%70);p.y=p.z<8?0:-50});mu(T);
+      march.forEach(p=>{p.z=-50+((T*3+56+p._r*1.4)%70);p.y=p.z<8?0:-50});mu(T);
       const q=(T*.08)%1,X=-80+q*160;jets.forEach((j,i)=>{const off=(i-2)*3;j.position.set(X-Math.abs(i-2)*3,30+off*.4,-20+off);j.rotation.y=0;sm[i].forEach((s,t)=>{s.position.set(X-Math.abs(i-2)*3-3-t*1.8,30+off*.4,-20+off);s.visible=t<q*80;s.scale.setScalar(1+t*.1)})})});GFIN(k)});
 
   /* ===================== 🛡️ 지하 전략 지휘통제실 (5) ===================== */

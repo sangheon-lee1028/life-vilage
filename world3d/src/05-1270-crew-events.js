@@ -28,7 +28,7 @@
     for(let r=0;r<L.rows+1;r++)k.win(L.x0-.4+r*L.gx,L.big?2.2:1.75,k.zb+.04,.45,.62,o.sky||0xa8d8f8);
     if(o.bins){const zL=L.ZL[0]-.4,zR=L.ZR[L.ZR.length-1]+.4,yb=L.big?4.0:3.0;for(const z of[zL,zR]){B(wide,.55,1.2,0xf4f6fa,0,yb,z,{ns:true});B(wide,.06,1.2,0xcfd6e0,0,yb-.3,z,{ns:true})}}
     if(L.big){/* 대형기: 앞쪽 비즈니스 구역(흰 시트 + 칸막이) · 천장 조명 띠 · 기둥 */
-      for(let r=0;r<2;r++)for(const z of[L.ZL[0],L.ZL[2],L.ZM[0],L.ZM[3],L.ZR[0],L.ZR[2]]){const x=L.x0-2.6+r*1.9;B(1.1,.45,.7,0xf4f0e8,x,.5,z);B(.2,1.2,.7,0xf4f0e8,x+.5,1.0,z)}
+      for(const z of[L.ZL[0],L.ZL[2],L.ZM[0],L.ZM[3],L.ZR[0],L.ZR[2]]){const x=L.x0-2.3;B(1.1,.45,.7,0xf4f0e8,x,.5,z);B(.2,1.2,.7,0xf4f0e8,x+.5,1.0,z)}
       B(.12,2.6,8,0xcfd6e0,L.x0-1.2,1.4,-1.4,{ns:true});
       for(const a of L.aisles)for(let i=0;i<9;i++)G(1.6,.05,.3,0xfff8e8,L.x0+i*2.6,L.H-.15,a,k.root)}
   }
@@ -96,7 +96,7 @@
 
   /* ============ 🎂 생일 서프라이즈 ============ */
   function birthday(key,L){
-    const ax=L.x0+2.5*L.gx,bz=L.ZR[1],A=L.big?L.AR:L.AL;
+    const ax=L.x0+3*L.gx,bz=L.ZR[1],A=L.big?L.AR:L.AL;
     const k=mk(key,L,{pos:[ax-1.2,L.big?7:4.4,A+(L.big?10.4:8.2)],look:[ax,1,A]},{hemi:1,sun:.45},0xe8e0d0,0x3a4a6a,0xf4ecdc);const{B,M,zb}=k;
     cabin(k,L,[0x3a5aa8,0x2a4a8a],{sky:0xbfe4ff});
     k.sign('HAPPY BIRTHDAY!',ax,L.H-.3,A,4.4,.5,'#fff','#e8608a',26);
@@ -146,13 +146,13 @@
     k.sign('CABIN CREW TRAINING · 비상 탈출 훈련',0,7.4,zb+.2,14,1,'#fff','#1a2a4a',34);
     B(6,2.8,6,0xe8ecf2,-8,1.4,-5);B(6.2,.3,6.2,0x1a2a4a,-8,2.95,-5,{ns:true});B(.2,2.4,3.4,0x15151c,-5,1.8,-5,{ns:true});B(.1,2,2.6,0x8a9ab0,-4.92,1.7,-5,{ns:true});
     for(let i=0;i<4;i++)k.win(-9.4+i*1.4,2,-1.94,.6,.7,0x9fd0ff);
-    const slide=B(8.2,.45,2.2,0xff8a2a,-1,1.6,-5,{ns:true});slide.rotation.z=.36;B(8.2,.2,.3,0xe86a1a,-1,1.9,-6.1,{ns:true}).rotation.z=.36;B(8.2,.2,.3,0xe86a1a,-1,1.9,-3.9,{ns:true}).rotation.z=.36;
+    const slide=B(8.2,.45,2.2,0xff8a2a,-1,1.6,-5,{ns:true});slide.rotation.z=-.36;B(8.2,.2,.3,0xe86a1a,-1,1.9,-6.1,{ns:true}).rotation.z=-.36;B(8.2,.2,.3,0xe86a1a,-1,1.9,-3.9,{ns:true}).rotation.z=-.36;
     B(8,.05,6,0x3a8ae8,9,.05,-4.5,{ns:true});B(7,.3,5,0x6ab4e8,9,.15,-4.5,{ns:true});const raft=B(2.4,.5,1.6,0xff8a2a,9,.5,-4.5,{ns:true});
     for(let i=0;i<6;i++){const x=-6+i*1.1;k.npc(x,2.2,face(x,2.2,-5,-5),i%2?'idle':'wave',i%2===0,23+i,CREW(i%3===0))}
     k.npc(0,4.4,PI,'wave',true,45,GKOUT(0xe8e8ee,0x1a2a4a,{jacket:0x1a2a4a,tie:0xd8b84a}));
     for(const x of[4,5.4]){k.npc(x,2.6,PI*.9,'idle',x>5,24,CREW(x>5));B(.5,.6,.1,0xffa83a,x,1.5,2.4,{ns:true})}
     const sl=addNpc(k.o,-5,-5,PI/2,{job:'승무원',pose:'idle',age:24,male:false,outfit:CREW(true),y:3});
-    k.ticks.push((T)=>{const u=((T*.22)%1),x=-5+u*8,y=3.1-u*2.5;placePerson(sl,k.o.cx+x,Math.max(.4,y),-5,PI/2);raft.position.y=.5+Math.sin(T*1.5)*.05});
+    k.ticks.push((T)=>{const u=((T*.22)%1),x=-5+u*8,y=1.84-(x+1)*.376;placePerson(sl,k.o.cx+x,Math.max(.4,y),-5,PI/2);raft.position.y=.5+Math.sin(T*1.5)*.05});
     k.plant(13,4,2);k.lamp(0,7,0,0xfff8e8,1.1,30);
     GFIN(k);
   })();
