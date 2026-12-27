@@ -14,7 +14,7 @@
   const ACRO=(c)=>GKOUT(c,c,{jacket:c,shoe:0x14141a});
 
   /* ===================== 🔥 야시장 불 저글링 (2) ===================== */
-  W(()=>{const k=init(GK('acro_firemarket',32,24,12,0x3a3430,0x0a0a1a,0x2a2420,'concrete',{pos:[6.4,3.4,7.6],look:[-.6,2.2,-1]},{hemi:.45,sun:.08},0x05050e,{x:0,y:0,z:0,yaw:.4}));const{B,M}=k;
+  W(()=>{const k=init(GK('acro_firemarket',32,24,12,0x3a3430,0x0a0a1a,0x2a2420,'concrete',{pos:[2.6,2.2,2.9],look:[-.4,1.7,-.6],keep:1},{hemi:.45,sun:.08},0x05050e,{x:0,y:0,z:0,yaw:.4}));const{B,M}=k;
     OPEN(k,['#02020a','#0a0a24','#2a1430']);
     /* 노점 줄 (빨간 천막 · 등불 · 김 나는 꼬치) */
     const steam=[],lan=[];for(const s of[-1,1])for(let i=0;i<5;i++){const x=-10+i*5,z=s*6;B(3.6,1,1.6,0x6a4a2a,x,.5,z);B(4,.1,2.2,[0xc8283a,0xe8a020,0x3a6ae8][i%3],x,2.6,z);for(const dx of[-1.8,1.8])B(.08,2.6,.08,0x5a3a2a,x+dx,1.3,z-s*.9,{ns:true});

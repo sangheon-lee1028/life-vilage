@@ -51,7 +51,7 @@
     k.ticks.push(T=>{ring.material.color.setHex(Math.floor(T*2)%2?0xfff4e0:0xffe8f8);bub.forEach((b,i)=>{const t=((T*.18+i/6)%1);b.position.set(-3+i*1.2+Math.sin(T+i)*.3,2.2+t*3.6,-.2);b.visible=t<.92});const n=87+Math.floor(T*.7)%40;if(n!==k._n){k._n=n;drw(n)}catb.position.y=.5+Math.abs(Math.sin(T*2))*.03});GFIN(k)});
 
   /* ---------------------------------------------------------------- 크리에이터 · 초대형 도미노 챌린지 (3-4) */
-  W('cr_domino_arena',()=>{const k=init(GK('cr_domino_arena',70,50,22,0xc8a068,0x1a1c2a,0x0a0a12,'wood',{pos:[14,12,26],look:[0,1,-6]},{hemi:.7,sun:.4},0x14162a,{x:20,y:0,z:14,yaw:PI*1.2}));
+  W('cr_domino_arena',()=>{const k=init(GK('cr_domino_arena',70,50,22,0xc8a068,0x1a1c2a,0x0a0a12,'wood',{pos:[14,12,26],look:[0,1,-6]},{hemi:.7,sun:.4},0x14162a,{x:12,y:0,z:8,yaw:PI*1.25}));
     /* 도미노 : 뱀처럼 휘감는 길을 무지개 색으로 (인스턴스) */
     const rows=14,per=44,N=rows*per,im=new THREE.InstancedMesh(new THREE.BoxGeometry(.18,1.1,.6),new THREE.MeshLambertMaterial({color:0xffffff}),N);im.frustumCulled=false;const col=new THREE.Color(),d=new THREE.Object3D(),P=[];
     for(let r=0;r<rows;r++)for(let c=0;c<per;c++){const i=r*per+c,fw=r%2===0;const x=(fw?c:per-1-c)*.62-13.6,z=-16+r*1.5;P.push([x,z,fw?1:-1]);col.setHSL(i/N,.85,.55);im.setColorAt(i,col)}k.root.add(im);

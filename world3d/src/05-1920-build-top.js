@@ -63,7 +63,7 @@
       gl.forEach((g,i)=>g.visible=Math.sin(T*1.5+i*1.3)>0);ships.forEach((s,i)=>s.position.x=-60+((T*1.5+i*40)%120));gulls.forEach((g,i)=>{const a=T*.4+i;g.position.set(Math.cos(a)*(14+i*2),18+Math.sin(T*2+i)*1.5,DZ-6+Math.sin(a)*8);g.rotation.y=-a;g.scale.x=.6+.4*Math.abs(Math.sin(T*6+i))})});GFIN(k)});
 
   /* ===================== 🏟️ 세계 최대 돔 경기장 지붕 완공 (5) ===================== */
-  W(()=>{const k=init(GK('build_megadome',90,80,40,0x5a9a4a,0x1a2048,0x3a6a3a,'grass',{pos:[48,24,34],look:[0,12,-14]},{hemi:.7,sun:.3},0x1a2048,{x:4,y:0,z:6,yaw:-2.4}));const{B,M}=k;
+  W(()=>{const k=init(GK('build_megadome',90,80,40,0x5a9a4a,0x1a2048,0x3a6a3a,'grass',{pos:[8.2,5.6,5],look:[-2,3,-14],keep:1},{hemi:.7,sun:.3},0x1a2048,{x:2,y:0,z:-2,yaw:-2.4}));const{B,M}=k;
     OPEN(k,['#0a0a2a','#2a2a6a','#6a4a8a','#e88a6a']);
     /* 관중석 고리 + 경기장 잔디 */
     const C={x:0,z:-14};const R=24;const stand=new THREE.Mesh(new THREE.CylinderGeometry(R+6,R,8,64,1,true),new THREE.MeshLambertMaterial({color:0x5a5e6a,side:THREE.DoubleSide}));stand.position.set(C.x,4,C.z);k.root.add(stand);
@@ -81,7 +81,7 @@
     const cranes=[[-34,-30],[34,-24],[-30,10]].map(([x,z])=>CRANE(k,x,z,34,22,0xf4c020));
     /* 경기장 안 관중 · 작업자 */
     const ppl=[];for(let i=0;i<120;i++){const a=i/120*PI*2,r=R-3+(i%3)*1.2;ppl.push({x:C.x+Math.cos(a)*r,z:C.z+Math.sin(a)*r,yaw:Math.atan2(-Math.cos(a),-Math.sin(a)),top:[0xff5a7a,0x6ad0ff,0xffd23f,0xf4f4f6,0x3aa86a][i%5],bottom:0x2a2a38,ph:i})}
-    PEOPLE(k,ppl,{anim:'cheer'});for(let i=0;i<4;i++)k.npc(1+i*1.4,6.6+(i%2),-2.6,i%2?'idle':'wave',i!==2,30+i*5,WORK(i));
+    PEOPLE(k,ppl,{anim:'cheer'});for(let i=0;i<4;i++)k.npc(-3.4+i*1.4,-4.6-(i%2),.7,i%2?'idle':'wave',i!==2,30+i*5,WORK(i));
     /* 불꽃놀이 (완공 순간) */
     const fw=[];for(let f=0;f<6;f++){const g=[];for(let i=0;i<30;i++)g.push(G(k,.4,.4,.4,[0xff5a8a,0xffd23f,0x6aa8ff,0xb86aff,0x4aff8a,0xffffff][f],0,0,0));fw.push({g,x:-30+f*12,y:44+(f%2)*8,z:-30,ph:f*.17})}
     const st={t:0};const sg=k.sign('세계 최대 돔 경기장 「하늘마루」 지붕 완공',0,52,-50,30,2.4,'#ffd23f','#0a0a2a',92);

@@ -113,7 +113,7 @@
       robo.forEach((r,i)=>{r.a1.rotation.z=Math.sin(T*.5+i)*.4;r.a2.rotation.z=Math.sin(T*.7+i*2)*.7;r.a1.rotation.y=T*.2*(i?1:-1)})});GFIN(k)});
 
   /* ===================== 🦖 괴수 블록버스터 (5) ===================== */
-  W(()=>{const k=init(GK('film_kaiju',80,64,40,0x3a3a40,0x0a0e1a,0x2a2a30,'concrete',{pos:[20,10,26],look:[-2,10,-10]},{hemi:.55,sun:.25},0x05070e,{x:6,y:0,z:6,yaw:-2.5}));const{B,M}=k;
+  W(()=>{const k=init(GK('film_kaiju',80,64,40,0x3a3a40,0x0a0e1a,0x2a2a30,'concrete',{pos:[20,10,26],look:[-2,10,-10]},{hemi:.55,sun:.25},0x05070e,{x:4.2,y:0,z:7,yaw:-2.5}));const{B,M}=k;
     OPEN(k,['#05060e','#141a30','#3a2a4a']);
     /* 물탱크 (거대 수조) + 물결 */
     const tank=k.M(new THREE.BoxGeometry(30,.4,18),0x1a3a5a,0,.2,-16,0x0a1a2a);const ripple=[];for(let i=0;i<10;i++){const r=k.M(new THREE.TorusGeometry(2,.08,6,32),0x8ad8ff,0,.45,-16,0x4a8aaa,.6);r.rotation.x=PI/2;ripple.push({r,ph:i/10})}

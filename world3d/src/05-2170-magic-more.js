@@ -35,7 +35,7 @@
       star.forEach((s,i)=>{const a=T*2+i/8*PI*2;s.position.set(.2+Math.cos(a)*.3,2.2+Math.sin(a)*.3,-.2);s.visible=q>.4&&q<.85});steam.forEach(o=>{const p=(T*.4+o.ph)%1;o.m.position.set(o.x,.95+p*.6,-.7);o.m.material.opacity=.4*(1-p)});win.material.color.setHSL(.55,.3,.92+.04*Math.sin(T*9))});GFIN(k)});
 
   /* ===================== 🪞 거울 미로 무대 '분신술' (3) ===================== */
-  W(()=>{const k=init(GK('magic_mirror',28,22,10,0x14101e,0x0a0814,0x1e182a,'tile',{pos:[8,4.4,9],look:[-.6,2.2,-3]},{hemi:.5,sun:.1},0x05040a,{x:0,y:.6,z:-2,yaw:0}));const{B,M,zb}=k;
+  W(()=>{const k=init(GK('magic_mirror',28,22,10,0x14101e,0x0a0814,0x1e182a,'tile',{pos:[4.2,4.2,8],look:[0,1.9,-1.5],keep:1},{hemi:.5,sun:.1},0x05040a,{x:0,y:.6,z:.5,yaw:0}));const{B,M,zb}=k;
     B(28,.2,22,0x05040a,0,10,0,{ns:true});
     /* 무대 · 거울 기둥 8개 (은빛 · 빛 반사 띠) */
     B(14,.6,8,0x1e182a,0,.3,-3);G(k,14,.04,.1,0xb86aff,0,.62,1);
