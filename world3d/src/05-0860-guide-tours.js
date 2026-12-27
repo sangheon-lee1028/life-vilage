@@ -16,7 +16,7 @@
     const o=C.o,b=o.base,cx=b.cx,g=C.g,path=b.path,cfg=CFG[stage];
     if(!path)return;
     /* 가이드(주인공) 소품: 깃발 · 마이크 · 배낭 */
-    const GG=new THREE.Group();g.add(GG);
+    const GG=new THREE.Group();g.add(GG);GG.userData.carried=1;
     box(.06,cfg.pole,.06,0xcfcfd4,.55,cfg.pole/2,.12,GG,{ns:true});box(.1,.1,.1,0xd8b84a,.55,cfg.pole+.04,.12,GG,{ns:true});
     for(const ry of[0,Math.PI]){canvasPlane(1.2,.75,240,150,clothTex(cfg),GG,.55+.62,cfg.pole-.45,.12+(ry?-.01:.01),ry)}
     if(cfg.mic){box(.08,.08,.08,0x15151c,.14,1.74,.3,GG,{ns:true});box(.04,.04,.26,0x15151c,.12,1.74,.2,GG,{ns:true});box(.34,.06,.06,0x15151c,0,1.88,0,GG,{ns:true})}
