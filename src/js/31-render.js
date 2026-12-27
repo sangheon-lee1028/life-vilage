@@ -25,7 +25,7 @@ function render(){
     
     ${S.stage==='prison'&&S.prison?`<p class="warn">⛓️ ${prisonName(S.prison)} 수감 ${S.prison.left}/${S.prison.total}계절 남음 · 품행 ${S.prison.conduct===undefined?50:S.prison.conduct}(${prRank(S.prison.conduct===undefined?50:S.prison.conduct)})${S.prison.added?` · 추가 형량 +${S.prison.added}`:''}${S.prison.hole>0?' · 🔒 독방':''}</p>`:S.felony?'<p>⛓️ 전과가 있어요</p>':''}${(S.delinq>0||S.smoke>0||S.drink>0||S.record>0)?`<p>😈 일탈 ${S.delinq||0}${S.smoke>0?' · 🚬 '+S.smoke:''}${S.drink>0?' · 🍺 '+S.drink:''}${S.record?' · 📋 생활기록부 '+S.record:''}</p>`:''}
     ${S.lead?`<p>🌑 ${S.lead.name} · 신도 ${S.lead.followers}명 · 충성 ${S.lead.loyalty} · 위험 ${Math.round(S.lead.risk)} · 평판 ${S.lead.rep||0} · 카리스마 ${S.lead.charm||0} · 헌금 ${S.lead.fund}만원${(S.lead.mem||[]).filter(m=>!m.ruined).slice(0,3).map(m=>`<br>· ${m.n}(${m.job}): ${m.story}`).join('')}</p>`:''}
-    <p>${S.partner?'연애 중':'연애 x'}</p>
+    <p>${S.married?'💍 결혼':S.partner?'연애 중':'연애 x'}</p>
     ${S.crisis>0?'<p class="warn">⚠️ 주인공이 매우 힘들어해요. 💌 응원이 필요해요.</p>':S.dep>0?'<p class="warn">🌧️ 우울한 시기를 지나고 있어요.</p>':''}`;
   const qn=S.queued?`${ACT[S.queued].i} ${ACT[S.queued].n}`:'없음 (자유행동)';
   $('hint').textContent=(S.crisis>0?'⚠️ 주인공이 많이 힘들어 보여요. 💌 응원이 닿지 않으면 최악의 일이 생길 수 있어요. (현실에서 힘든 마음이 든다면 자살예방 상담전화 109)\n':S.dep>0?'🌧️ 주인공이 우울한 시기를 보내고 있어요. 💌 응원이 도움이 돼요.\n':'')+($('next3')?'':`이번 계절 예정 행동: ${qn} · 속삭임은 계절당 ${MAX_POWER}번까지, 너무 자주 하면 주인공이 지쳐요.`);
