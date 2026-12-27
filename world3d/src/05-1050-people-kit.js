@@ -11,10 +11,13 @@ function PEOPLE(k,list,o){
     list.forEach((p,i)=>{k.o.crowdN=(k.o.crowdN||0)+1;addNpc(k.o,p.x,p.z,p.yaw||0,{pose,y:p.y,age:20+(i*7)%30,male:i%2===0,hair:p.hair,outfit:{top:p.top,bottom:p.bottom!=null?p.bottom:0x2a2a38,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222222,cap:p.cap!=null?p.cap:null}})});
     return ()=>{}}
   /* 인스턴스 관중은 주인공 자리·이미 서 있는 사람 자리를 비워 둔다 (직접 움직이는 무리는 o.instanced 라 건드리지 않음) */
-  if(k.o&&!o.instanced){const cx=k.o.cx||0,sp=k.o.spots||{},keep=[sp.stand,sp.sit].filter(Boolean).map(q=>[q.x,q.y||0,q.z,.65]).concat((k.o.npcs||[]).map(n=>{const g=n.p.g.position;return [g.x-cx,g.y,g.z,.5]}));
-    list=list.filter(p=>!keep.some(q=>Math.hypot(p.x-q[0],p.z-q[2])<q[3]&&Math.abs((p.y||0)-q[1])<1.2));N=list.length;if(!N)return null}
+  if(k.o&&!o.instanced){const cx=k.o.cx||0,sp=k.o.spots||{},keep=[sp.stand,sp.sit].filter(Boolean).map(q=>[q.x,q.y||0,q.z,1.8]).concat((k.o.npcs||[]).map(n=>{const g=n.p.g.position;return [g.x-cx,g.y,g.z,.5]}));
+    /* 주인공에서 카메라 쪽으로 6칸은 좁은 길을 비워, 앞줄에 묻히지 않게 한다 */
+    const cp=k.o.cam&&k.o.cam.pos,q0=sp.stand||sp.sit;let way=null;if(cp&&q0){const dx=cp[0]-q0.x,dz=cp[2]-q0.z,L=Math.hypot(dx,dz)||1;way=p=>{const ax=p.x-q0.x,az=p.z-q0.z,t=(ax*dx+az*dz)/L;return t>0&&t<6&&Math.abs(ax*dz-az*dx)/L<1.1&&Math.abs((p.y||0)-(q0.y||0))<1.2}}
+    list=list.filter(p=>!(way&&way(p))&&!keep.some(q=>Math.hypot(p.x-q[0],p.z-q[2])<q[3]&&Math.abs((p.y||0)-q[1])<1.2));N=list.length;if(!N)return null}
   /* 상자 대신 둥근 모양: 둥근 머리·머리카락, 목, 둥근 몸통, 원통 팔다리, 손, 신발 (전부 인스턴스라 수백 명이어도 가볍다) */
-  const mk=(g,n,basic)=>{const m=new THREE.InstancedMesh(g,basic?new THREE.MeshBasicMaterial({color:0xffffff}):new THREE.MeshLambertMaterial({color:0xffffff}),n);m.frustumCulled=false;k.root.add(m);return m};
+  const mk=(g,n,basic)=>{const m=new THREE.InstancedMesh(g,basic?new THREE.MeshBasicMaterial({color:0xffffff}):new THREE.MeshLambertMaterial({color:0xffffff}),n);m.frustumCulled=false;const ray=m.raycast;m.raycast=(a,b)=>{if(window.__rayCrowd)ray.call(m,a,b)};   // 광선 검사에서 뺀다: 수천 명이면 장면 만들기가 수십 초 멈춘다
+    k.root.add(m);return m};
   const sph=(rx,ry,rz,ws,hs)=>{const g=new THREE.SphereGeometry(1,ws||14,hs||10);g.scale(rx,ry,rz);return g};
   const cyl=(rt,rb,h)=>new THREE.CylinderGeometry(rt,rb,h,10);
   const sit=o.anim==='sit';

@@ -68,7 +68,7 @@
     /* 타종 발코니 (금빛 난간) + 종 + 귀빈 */
     B(16,.6,5,0x2a2016,0,7.1,-12.4);B(16.2,.12,5.2,0xd8b048,0,7.42,-12.4,{ns:true});B(16,7,1,0x1a140e,0,3.5,-14.4);
     for(let i=0;i<17;i++)k.M(new THREE.CylinderGeometry(.06,.08,1,8),0xd8b048,-8+i,7.9,-9.95);B(16,.1,.14,0xd8b048,0,8.42,-9.95,{ns:true});
-    k.sign('LISTING DAY · 상장 기념 타종',0,8.9,-9.8,10,.9,'#ffd23f','#1a140e',44);
+    k.sign('LISTING DAY · 상장 기념 타종',0,6.6,-9.8,10,.9,'#ffd23f','#1a140e',44);
     const bellG=new THREE.Group();bellG.position.set(-1.6,9.6,-11.8);k.root.add(bellG);
     const bell=new THREE.Mesh(new THREE.CylinderGeometry(.35,.75,1.1,24,1,true),new THREE.MeshLambertMaterial({color:0xe8c050,emissive:0x5a4010,side:THREE.DoubleSide}));bellG.add(bell);
     const bt=new THREE.Mesh(new THREE.SphereGeometry(.36,16,10),new THREE.MeshLambertMaterial({color:0xe8c050,emissive:0x5a4010}));bt.position.y=.5;bellG.add(bt);
