@@ -356,7 +356,7 @@
 
   /* ---- 출발대 (3) ---- */
   W('sw_start_block',()=>{const k=init(GK('sw_start_block',50,40,16,0xcfd8e0,0x1a2a46,0x0a1a2a,'stone',{pos:[8,3.6,18],look:[0,1.6,-6]},{hemi:.6,sun:.4},0x0a1a2a,{x:0,y:0,z:12,yaw:PI}));
-    k.M(new THREE.BoxGeometry(40,.5,30),WATER,0,-.3,-10,0x0a2a4a,.9);k.B(40,.5,3,0xe8e8f0,0,.05,5.5,{ns:true});
+    k.M(new THREE.BoxGeometry(40,.5,30),WATER,0,-.21,-10,0x0a2a4a,.9);k.B(40,.5,3,0xe8e8f0,0,.05,5.5,{ns:true});
     /* 출발대 6개 + 선수 6명 웅크림 */
     const sw=[];for(let i=0;i<6;i++){const x=-12.5+i*5,b=new THREE.Group();b.position.set(x,0,4.2);k.root.add(b);bx(b,1.4,1.2,1.1,0x2a2a32,0,.6,0);bx(b,1.4,.12,1.1,[0xe8403a,0xf4f4f6,0x3a6ae8][i%3],0,1.24,.05);bx(b,.12,.6,.12,0xf4d83a,.6,1.3,-.5);
       const m=MAN(k,0x14143a,0x14143a);m.g.position.set(x,1.3,4.2);m.g.rotation.y=PI;m.g.rotation.x=.55;m.aL.rotation.x=-1.6;m.aR.rotation.x=-1.6;m.lL.rotation.x=-.9;m.lR.rotation.x=-.9;sw.push(m);
@@ -388,7 +388,7 @@
 
   /* ---- 🌐 세계 신기록 돔 (4-5 · 웅장) ---- */
   W('sw_world_record',()=>{const k=init(GK('sw_world_record',120,96,48,0xcfd8e0,0x0a0e1c,0x06080e,'stone',{pos:[14,12,44],look:[0,2,-14]},{hemi:.5,sun:.25},0x06080e,{x:0,y:0,z:26,yaw:PI}));
-    k.M(new THREE.BoxGeometry(60,.6,54),0x2aa0e0,0,-.3,-12,0x0a4a8a,.92);const wl=[];for(let i=0;i<=8;i++){const r=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,52),new THREE.MeshLambertMaterial({color:[0xe8403a,0xf4f4f6,0x3a6ae8][i%3]}));r.position.set(-24+i*6,.1,-12);k.root.add(r)}
+    k.M(new THREE.BoxGeometry(60,.6,54),0x2aa0e0,0,-.26,-12,0x0a4a8a,.92);const wl=[];for(let i=0;i<=8;i++){const r=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,52),new THREE.MeshLambertMaterial({color:[0xe8403a,0xf4f4f6,0x3a6ae8][i%3]}));r.position.set(-24+i*6,.1,-12);k.root.add(r)}
     /* 사방 거대한 관중석 */
     STAND(k,0,-44,130,0,-1,12,1,1.3,0,PAL1,'wave');STAND(k,-40,-12,70,1,0,10,1,1.3,PI/2,PAL1);STAND(k,40,-12,70,-1,0,10,1,1.3,-PI/2,PAL1);
     /* 거대 LED 월 : WORLD RECORD */
