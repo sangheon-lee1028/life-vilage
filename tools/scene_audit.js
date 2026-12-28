@@ -12,6 +12,8 @@ const riding=m=>{for(let a=m;a;a=a.parent)if(a.userData.ride)return true;return 
 /* 게임이 이 장면에서 주인공에게 쓰는 자세들: 기본(slPoseOf) + 사건 연결표(W3_MAP)의 앉는 자세. 학교 사건(sm_*)·성당·진료실처럼 연결표에만 자세가 있는 장면도 앉은 채로 검사한다 */
 window.__poses=k=>{const d=(typeof slPoseOf==='function'&&slPoseOf(k))||'idle',S1={sit:1,study:1,game:1,cheers:1};const m=typeof W3_MAP!=='undefined'?Object.values(W3_MAP).filter(v=>v&&v.scene===k&&S1[v.pose]).map(v=>v.pose):[];return m.length?(S1[d]?[d]:[...new Set([m[0],d])]):[d]};
 window.__audit=async keys=>{const out={};for(const k of keys)for(const hp of __poses(k)){const r=await __audit1([k],hp);if(r[k])out[k]=[...new Set([...(out[k]||[]),...r[k]])]}return out};
+/* 화면으로 보고 작은 단상 위가 맞다고 확인한 장면 */
+window.ON_TOP_OK=new Set(['pastor_island','tr_snakes']);   // 배 위·징검다리
 window.__audit1=async(keys,pose)=>{
   const SIT={sit:1,study:1,game:1,cheers:1},out={},R=new THREE.Raycaster();R.layers.enableAll();
   const V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -44,6 +46,8 @@ window.__audit1=async(keys,pose)=>{
           /* 계단·단 윗면이 발보다 살짝 높으면(발이 조금 묻힘) 위에서 쏜 광선이 면 안에서 시작해 놓친다: 더 위에서 쏴 발 근처에 면이 있으면 떠 있는 게 아니다 */
           const d2=castG(p.x,p.y+1,p.z,V(0,-1,0),1.6),sy=d2==null?null:p.y+1-d2;
           if(sy==null||sy<p.y-.5||sy>p.y+.35)bad.push(at+' 공중에 떠 있음')}}
+        /* 주인공이 의자·탁자 같은 작은 가구 위에 서 있는지: 발밑은 바닥보다 높은데 .7 둘레의 절반 이상이 뚝 떨어진다. 작은 단상도 걸리니 화면으로 확인하고 괜찮으면 ON_TOP_OK 에 적는다 */
+        if(p.id==='주인공'&&p.y>.2&&p.y<1.3&&!FLT&&!ON_TOP_OK.has(k)){let drop=0;for(let i=0;i<8;i++){const a=i*Math.PI/4,d3=castG(p.x+Math.cos(a)*.7,p.y+.3,p.z+Math.sin(a)*.7,V(0,-1,0),2);if(d3==null||p.y+.3-d3<p.y-.18)drop++}if(drop>=4)bad.push(at+' 가구 위에 서 있음 '+drop+'/8')}
     }
     const all=heroes.concat(people);for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const a=all[i],b=all[j];if(a.vis===false||b.vis===false)continue;/* 성별에 따라 하나만 보이는 짝은 겹쳐 둬도 된다 */const d=Math.hypot(a.x-b.x,a.z-b.z);if(d<.5&&Math.abs(a.y-b.y)<.9)bad.push(`${a.id}·${b.id} 서로 겹침 ${d.toFixed(2)}`)}
     if(bad.length)out[k]=bad;

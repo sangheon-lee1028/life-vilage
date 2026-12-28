@@ -92,7 +92,7 @@
     B(.04,.5,.04,0x2a2a32,DX+1.45,1.08,DZ-.35,{ns:true});const lh=B(.3,.06,.18,0x2a2a32,DX+1.32,1.34,DZ-.3,{ns:true});G(k,.24,.02,.12,0xfff0c8,DX+1.32,1.3,DZ-.3);
     k.lamp(DX+1.2,1.4,DZ,0xffe0b0,1.1,5);k.lamp(DX,1.4,DZ+.3,0x8ad0ff,.6,4);
     /* 뒤에서 피드백 주는 선배 · 시계 · 화분 */
-    k.npc(DX+2.2,DZ+1.3,-PI*.72,'idle',false,33,GKOUT(0x14141a,0x2a2a2a,{jacket:0x3a3a46}));
+    k.npc(DX-2.4,DZ+1.1,PI*.68,'idle',false,33,GKOUT(0x14141a,0x2a2a2a,{jacket:0x3a3a46}));
     canvasPlane(.7,.7,100,100,(c,w,h)=>{c.fillStyle='#f4f4f6';c.beginPath();c.arc(w/2,h/2,46,0,PI*2);c.fill();c.strokeStyle='#14141a';c.lineWidth=5;c.beginPath();c.moveTo(w/2,h/2);c.lineTo(w/2+18,h/2-24);c.stroke();c.beginPath();c.moveTo(w/2,h/2);c.lineTo(w/2,h/2-36);c.stroke();c.font="bold 12px sans-serif";c.fillStyle='#c83a2a';c.fillText('23:40',w/2-16,h/2+30)},k.root,-7.4,3.3,zb+.1);
     k.plant(7.6,zb+.8,1.1);
     k.sign('디자인팀 · 마감 D-1',4.6,3.6,zb+.12,3.2,.5,'#f4f0e8','#2a2a36',28);
