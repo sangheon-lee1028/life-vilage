@@ -24,7 +24,6 @@ const W3_SETS=[
   ['waterpark','swim',['pool']],
   ['police','sit',['police']],
   ['court','idle',['court']],
-  ['home','sad',['dvhome']],
   ['hospital','sit',['hospital']],
   ['clinic','sit',['clinic','checkup']],
   ['counsel_room','sit',['counseling']],
@@ -69,7 +68,7 @@ const W3_SETS=[
   ['smoke_alley','smoke',['smoke']],
   ['warehouse','lift',['warehouse','delivery','snowwork']],
   ['wedding','idle',['weddingguest']],
-  ['park','walk',['parkwalk','petwalk','petplay','petadopt','cherry','firstsnow','sunrise','newpath']],
+  ['park','walk',['parkwalk','petwalk','petplay','petadopt','cherry','firstsnow','sunrise']],
   ['playground','idle',['playground','bubbles','ballplay','fieldtrip']],
   ['assembly','sit',['assembly','voting','partyroom']],
   ['assembly','preach',['campaign']],
@@ -82,7 +81,7 @@ const W3_SETS=[
   ['gamble','game',['gamble']],
   ['electionnight','idle',['electionnight']],
   ['school','study',['academy']],
-  ['home','idle',['jeonse','leaveform','scamcall']],
+  ['home','idle',['jeonse']],
   ['nursery','idle',['babyroom','bedtime']],
   ['nursery','sit',['babycry']],
   ['kidsroom','idle',['toyplay','kidcook']],
@@ -120,7 +119,7 @@ const W3_SETS=[
   ['graduation','wave',['gradfamily']],['graduation','peace',['gradfriends']],['graduation','idle',['gradletter','gradalone']],
   ['chuseok','sit',['chuseok']],
   ['delivery_run','run',['delivery','sidedelivery']],
-  ['school_committee','idle',['schoolcommittee']],['school_service','walk',['schoolservice']],['school_suspend','sit',['schoolsuspend']],['anger_class','sit',['angerclass']],
+  ['school_committee','idle',['schoolcommittee']],['school_service','walk',['schoolservice']],['school_suspend','sit',['schoolsuspend']],
   ['date_cafe','sit',['datecafe']],['date_book','sit',['datebook']],['date_river','walk',['dateriver']],['date_gallery2','gaze',['dategallery']],['date_picnic','sit',['datepicnic']],['date_tower2','gaze',['datetower']],
   ['studygroup','sit',['studygroup']],['jobfair','walk',['jobfair']],['mbti','sit',['mbti']],['bff_hang','sit',['bffhang']],
   ['shop_cafe','sit',['blind']],
@@ -128,21 +127,12 @@ const W3_SETS=[
   ['home','game',['gamepc','gamestream','gameconsole','gamemobile','secondhand','online']],
   ['home','sit',['drama','heartfelt']],
   ['home','idle',['hobbyart','hobbymusic','hobbyphoto','hobbycook']],
-  ['fight_hit','punch',['hit']],['fight_stab','stab',['murder']],
   ['petshop','idle',['petadopt']],
   ['volunteer','idle',['volunteer']],
   ['shop_cafe','sit',['confess']],
   ['wedding','wave',['marry']],
-  ['school','idle',['dropout']],
-  ['home','sit',['scam']],
-  ['subway','sit',['vanish']],
-  ['assembly','sit',['politics']],
-  ['church','sit',['clergy']],
   ['cult','preach',['cultlead']],
-  ['shop_cafe','game',['sidefree']],
-  ['work_studio','game',['sidecontent']],
   ['village','run',['sidedelivery']],
-  ['teacher_office','idle',['leaveform']],
   ['esports','game',['proesports']],
   ['stadium_soccer','kick',['prosoccer']],
   ['stadium_baseball','swing',['probaseball']],
@@ -154,7 +144,7 @@ const W3_SETS=[
 if(typeof W3_EXTRA!=='undefined')W3_SETS.push(...W3_EXTRA);
 const W3_MAP=(()=>{const m={};for(const [scene,pose,names] of W3_SETS)for(const n of names)m[n]={scene,pose};return m})();
 const W3_SPORT={gym:['sport_gym','lift'],soccer:['sport_soccer','kick'],baseball:['sport_baseball','swing'],basketball:['sport_basketball','shoot'],swim:['sport_swim','swim'],run:['sport_run','run']};
-const W3_MOOD={murder:'dim',hit:'dim',police:'dim',court:'dim',prison:'dim',runaway:'night',gamble:'night',hermit:'dim',dvhome:'dim',cheat:'dim',affair:'dim',scamcall:'dim',bullied:'dim',sad:'dim',sneakers:'dim'};
+const W3_MOOD={police:'dim',court:'dim',prison:'dim',runaway:'night',gamble:'night',hermit:'dim',cheat:'dim',affair:'dim',bullied:'dim',sad:'dim',sneakers:'dim'};
 /* 직업·기업 형태에 따라 일터 3D 가 다르다: [장면, 자리에서의 포즈] */
 const JOB_PLACE={'의사':['clinic','sit'],'간호사':['hospital','idle'],'약사':['pharmacy','idle'],
   '교사':['school','idle'],'강사':['school','idle'],'체육교사':['sport_basketball','idle'],'트레이너':['sport_gym','idle'],
@@ -171,21 +161,6 @@ function world3dTargetRaw(sc){
   if(S.stage==='prison'){   // 수감 중: 독방과 운동장을 번갈아, 재판·조사 장면은 그대로
     if(sc==='court')return {scene:'court',pose:'idle',outfitKey:'prisoner',mood:'dim'};
     if(sc==='police')return {scene:'police',pose:'sit',outfitKey:'prisoner',mood:'dim'};
-    if(sc==='pr_letter')return {scene:'prison_letter',pose:'sit',outfitKey:'prisoner',mood:'dim'};
-    if(sc==='pr_visit')return {scene:'prison_visit',pose:'sit',outfitKey:'prisoner',mood:'dim'};
-    if(sc==='pr_chapel')return {scene:'church',pose:'sit',outfitKey:'prisoner',mood:''};
-    if(sc==='pr_hearing')return {scene:'court',pose:'idle',outfitKey:'prisoner',mood:'dim'};
-    if(sc==='pr_old')return {scene:'prison_old',pose:'sit',outfitKey:'prisoner',mood:''};
-    if(sc==='pr_gang')return {scene:'prison_gang',pose:'idle',outfitKey:'prisoner',mood:'dim'};
-    if(sc==='pr_alone')return {scene:'prison_alone',pose:'sit',outfitKey:'prisoner',mood:'dim'};
-    if(sc==='pr_study')return {scene:'prison_study',pose:'read',outfitKey:'prisoner',mood:''};
-    if(sc==='pr_work')return {scene:'prison_work',pose:'game',outfitKey:'prisoner',mood:''};
-    if(sc==='pr_run')return {scene:'prison_yard',pose:'run',outfitKey:'prisoner',mood:''};
-    if(sc==='pr_escape')return {scene:'prison_escape',pose:'run',outfitKey:'prisoner',mood:''};
-    if(sc==='pr_yard')return {scene:'prison_yard',pose:'walk',outfitKey:'prisoner',mood:''};
-    if(sc==='pr_ward')return {scene:'hospital_ward',pose:'sleep',outfitKey:'prisoner',mood:'dim'};
-    if(sc==='pr_hole')return {scene:'prison',pose:'sit',outfitKey:'prisoner',mood:'night'};
-    if(sc==='pr_cell')return {scene:'prison',pose:'sit',outfitKey:'prisoner',mood:'dim'};
     return (S.mo||0)===1?{scene:'prison_yard',pose:'walk',outfitKey:'prisoner',mood:''}:{scene:'prison',pose:'sit',outfitKey:'prisoner',mood:'dim'};
   }
   let scene,pose,vsc='',vof='';
