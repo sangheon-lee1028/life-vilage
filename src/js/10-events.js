@@ -30,7 +30,7 @@ E(2,s=>sch(s),s=>`반 대항 합창대회에서 지휘자를 맡게 됐다. (인
 /* --- 힘든 시기 --- */
 E(0,s=>false,s=>``),
 E(4,s=>s.mental<=(hasT('sensitive')?55:hasT('optimistic')?35:45)&&s.happy<=(hasT('sensitive')?72:62)&&!(s.dep>0)&&!(s.crisis>0)&&(s.flags.dep||0)<2,s=>`${ga(s.name)} 이유 없이 무기력해졌다. 아무것도 하고 싶지 않고, 웃어도 웃는 게 아니다. 우울증이 찾아왔다. (멘탈 -6)`,{mental:-6},s=>{s.dep=ri(2,4);s.flags.dep=(s.flags.dep||0)+1;s.hist.push(`${s.year} 우울감으로 힘든 시기`)}),
-E(5,s=>s.mental<=30&&s.happy<=35&&!(s.crisis>0)&&(s.flags.crisis||0)<2,s=>`${ga(s.name)} 문득 '다 사라지고 싶다'는 생각이 스쳤다. 아무에게도 말하지 못한 채 밤을 보냈다. 💌 응원을 보내주세요! (멘탈 -5)  ※ 현실에서 이런 마음이 든다면 혼자 견디지 말고 자살예방 상담전화 109 로 연락하세요.`,{mental:-5},s=>{s.crisis=3;s.flags.crisis=(s.flags.crisis||0)+1;s.hist.push(`${s.year} 가장 힘들었던 시기`)}),
+E(5,s=>s.mental<=30&&s.happy<=35&&!(s.crisis>0)&&(s.flags.crisis||0)<2,s=>`${ga(s.name)} 문득 '다 사라지고 싶다'는 생각이 스쳤다. 아무에게도 말하지 못한 채 밤을 보냈다. (멘탈 -5)  ※ 현실에서 이런 마음이 든다면 혼자 견디지 말고 자살예방 상담전화 109 로 연락하세요.`,{mental:-5},s=>{s.crisis=3;s.flags.crisis=(s.flags.crisis||0)+1;s.hist.push(`${s.year} 가장 힘들었던 시기`)}),
 E(3,s=>s.mental<=50,s=>`불면증으로 새벽 4시까지 천장만 봤다. (멘탈 -3, 체력 -3)`,{mental:-3,health:-3}),
 E(3,s=>s.social<=30,s=>`갑자기 밀려드는 외로움. 연락할 사람이 떠오르지 않았다. (행복 -4, 멘탈 -3)`,{happy:-4,mental:-3}),
 E(2,s=>s.mental<=55,s=>`면접·시험·발표 앞에서 심장이 쿵쾅거리고 손이 떨렸다. (멘탈 -3)`,{mental:-3}),
@@ -50,7 +50,6 @@ E(2,s=>civ(s)&&ag(s)>=19,s=>`취미 동호회에 가입해 새 친구들을 사�
 E(2,s=>true,s=>`책 한 권에 푹 빠져 밤을 새웠다. (학업 +3, 멘탈 +3)`,{grade:3,mental:3}),
 E(2,s=>civ(s)&&ag(s)>=17,s=>`헬스장에 등록했다. 첫날은 의욕이 넘쳤다. (체력 +5)`,{health:5,money:-30}),
 E(2,s=>civ(s)&&ag(s)>=15,s=>`다이어트에 도전했다. 닭가슴살은 맛이 없다. (체력 +2, 행복 -1)`,{health:2,happy:-1}),
-E(2,s=>(uni(s)||isJob(s))&&!s.flags.moved,s=>`처음으로 자취를 시작했다. 자유롭지만 빨래는 누가 해주지 않는다. (행복 +4, 멘탈 -2)`,{happy:4,mental:-2,money:-100},s=>{s.flags.moved=1;s.hist.push(`${s.year} 자취 시작`)}),
 E(3,s=>isJob(s)&&!s.flags.firstpay,s=>`첫 월급을 받았다! 부모님께 선물을 사드렸다. (행복 +6, -40만원)`,{happy:6,money:-40},s=>{s.flags.firstpay=1}),
 E(2,s=>outs(s)&&ag(s)>=17,s=>`알바 월급날! 통장에 찍힌 숫자가 반가웠다. (행복 +4, +40만원)`,{happy:4,money:40}),
 E(2,s=>uni(s),s=>`선배가 밥을 사줬다. 나도 언젠간 후배에게 사줘야지. (행복 +3, 인맥 +3)`,{happy:3,social:3}),
@@ -136,7 +135,7 @@ ES('bullied',2,s=>boyS(s)&&(s.bulliedT||0)<=0,s=>`체육복과 가방이 사라�
 ES('bullied',3,s=>boyS(s)&&(s.health<=60||s.social<=45||hasT('shy'))&&!(s.bulliedT>0)&&(s.bulliedCnt||0)<2,s=>`${ga(s.name)} 같은 반 아이들의 표적이 됐다. 괴롭힘이 이어지고 있다… (멘탈 -4)`,{mental:-4},s=>{s.pending='bullied';s.bulliedCnt=(s.bulliedCnt||0)+1}),
 E(2,s=>boyS(s)&&(s.bulliedT||0)<=0&&s.social<=50,s=>`점심시간에 혼자 앉아 밥을 먹었다. (멘탈 -3, 행복 -2)`,{mental:-3,happy:-2}),
 /* --- 생리 (여학생) --- */
-ES('period',4,girlS,s=>`생리통이 심해 하루종일 배를 움켜쥐고 있었다. 💌 따뜻한 응원이 필요하다. (체력 -4, 멘탈 -3, 행복 -2)`,{health:-4,mental:-3,happy:-2}),
+ES('period',4,girlS,s=>`생리통이 심해 하루종일 배를 움켜쥐고 있었다. 누군가의 따뜻한 말이 그리웠다. (체력 -4, 멘탈 -3, 행복 -2)`,{health:-4,mental:-3,happy:-2}),
 ES('period',3,girlS,s=>`생리 전 증후군으로 감정 기복이 심했다. 사소한 일에도 눈물이 났다. (멘탈 -4)`,{mental:-4}),
 E(3,s=>girlS(s)&&sch(s),s=>`체육 시간에 몸이 너무 무거워 조퇴했다. (체력 -3, 학업 -2)`,{health:-3,grade:-2}),
 ES('period',3,girlS,s=>`친구가 몰래 핫팩과 초콜릿을 챙겨줬다. 마음이 따뜻해졌다. (멘탈 +4, 인맥 +2)`,{mental:4,social:2}),
@@ -176,7 +175,6 @@ E(2,s=>jj(s,'디자이너'),s=>`마감 직전에 클라이언트가 수정을 �
 E(3,s=>jj(s,'여행 가이드'),s=>`진상 관광객 때문에 일정이 꼬였지만 침착하게 수습했다. (멘탈 -3, 스펙 +3)`,{mental:-3,spec:3}),
 E(3,s=>jj(s,'여행 가이드'),s=>`현지 맛집을 발굴해 손님들에게 큰 호응을 얻었다. (행복 +6, 인맥 +3, +50만원)`,{happy:6,social:3,money:50}),
 E(2,s=>jj(s,'여행 가이드'),s=>`손님이 감사의 팁과 편지를 남겼다. (행복 +7, +40만원)`,{happy:7,money:40}),
-/* --- 대학원 --- */
 /* --- 시험 준비 --- */
 /* --- 여행 --- */
 E(2,s=>(s.trips||0)>=1&&civ(s),s=>`여행 사진을 정리하다 추억에 잠겼다. 또 떠나고 싶다. (행복 +4)`,{happy:4}),
@@ -292,16 +290,13 @@ function tick(){
   calendarMoment(a,L);
   sfStep(a,L);
   S.queued=null;
-  if(a==='die'){S.log.shift();endLife('order');return}
-  if(a==='selfend'){S.log.shift();endLife('self');return}
-  const mul=S.inspired?1.5:1;S.inspired=false;
   S.lastAct=a;playScene(a);if(a==='travel')pickDest();if(a==='exercise')pickSport();if(a==='amuse'||a==='pool')S.lv=Math.random()<.5?1:0;
   {
     const det=pickDetailOpt(a);const NT=det?det.text(n,S):NARR[a](n);
-    if(wasFree&&!['army'].includes(S.stage))L(WHISPER_TAG+NT,'');else L(NT,'');
+    L(NT,'');
     if(S.stage==='job'&&a==='parttime'){L('야근 수당을 챙겼다. 몸은 힘들다.','')}
-    applyFx(a==='travel'?{...ACT[a].fx,money:-(S.destCost!=null?S.destCost:(DEST[S.dest]||DEST.kr).cost)}:a==='exercise'?(SPORTS[S.sport||'run']||SPORTS.run).fx:ACT[a].fx,mul,MF);
-    if(det){applyFx(det.fx||{},mul,MF);if(det.after)det.after(S);if(det.sc){V.act=det.sc;V.start=performance.now();V.until=V.start+SCENE_MS}}
+    applyFx(a==='travel'?{...ACT[a].fx,money:-(S.destCost!=null?S.destCost:(DEST[S.dest]||DEST.kr).cost)}:a==='exercise'?(SPORTS[S.sport||'run']||SPORTS.run).fx:ACT[a].fx,1,MF);
+    if(det){applyFx(det.fx||{},1,MF);if(det.after)det.after(S);if(det.sc){V.act=det.sc;V.start=performance.now();V.until=V.start+SCENE_MS}}
     if(!wasFree||Math.random()<.5)dailyMomentMaybe(a,L);
     withPartner(a,L);
     if(a==='travel'&&S.destNote){L(S.destNote,'');applyFx({mental:/모자라/.test(S.destNote)?-4:-1});S.destNote=''}
@@ -313,7 +308,7 @@ function tick(){
       else L(`마음은 있었지만 결국 아무 일도 없었다. (행복 -2)`,'');
     }
     if(a==='confess'&&!meetMomentStart(a,L,n)){
-      const p=Math.min(.9,Math.max(.25,.45+S.social/250+S.happy/400+LB()+(hasT('extro')?.1:0)-(hasT('shy')?.1:0)))*(mul>1?1.15:1);
+      const p=Math.min(.9,Math.max(.25,.45+S.social/250+S.happy/400+LB()+(hasT('extro')?.1:0)-(hasT('shy')?.1:0)));
       if(Math.random()<p){S.partner=true;L(`떨리는 목소리로 고백했다… 돌아온 대답은 "응, 나도." 💕 (행복 +12)`,'big');applyFx({happy:12,social:3});S.hist.push(`${S.year} 고백 성공, 연애 시작`)}
       else{L(`용기를 내 고백했지만 거절당했다… (행복 -6, 멘탈 -8)`,'big');applyFx({happy:-6,mental:-8})}
     }
@@ -321,10 +316,10 @@ function tick(){
       S.married=true;S.money=Math.max(0,S.money-150);
       L(`${eun(n)} 연인과 결혼식을 올렸다! 💍 (행복 +15, -150만원)`,'big');applyFx({happy:15,mental:3});S.hist.push(`${S.year} 결혼 (${age()}세)`);
     }
-    {const _d=S.lastDetailId;S.curDetail=_d;lifeAction(a,L,n);S.lastDetailId=_d;decisionAction(a,L,n);S.lastDetailId=_d;familyAction(a,L,n);S.lastDetailId=_d;tragedyAction(a,L,n);S.lastDetailId=_d;clergyAction(a,L,n);S.lastDetailId=_d;prisonAction(a,L,n);S.lastDetailId=null}
+    {const _d=S.lastDetailId;S.curDetail=_d;familyAction(a,L,n);S.lastDetailId=_d;S.lastDetailId=null}
     if(['club','hunting','blind','gwating'].includes(a)&&!meetMomentStart(a,L,n)){
       const base={club:.12,hunting:.18,blind:.35,gwating:.3}[a];
-      const p=Math.min(.6,Math.max(.03,base*.75+S.social/350+S.happy/700+LB()*.5))*(mul>1?1.15:1)*MPF;
+      const p=Math.min(.6,Math.max(.03,base*.75+S.social/350+S.happy/700+LB()*.5))*MPF;
       const where={club:'클럽에서 눈이 맞은 사람과',hunting:'헌팅포차에서 말을 건 사람과',blind:'소개팅 상대와',gwating:'과팅에서 만난 사람과'}[a];
       if(!S.partner&&Math.random()<p){S.partner=true;L(`${where} 마음이 통했다! 💕 (행복 +10)`,'big');applyFx({happy:10});S.hist.push(`${S.year} ${a==='blind'?'소개팅':a==='gwating'?'과팅':a==='hunting'?'헌팅포차':'클럽'}에서 인연을 만났다`)}
       else if(!S.partner)L(a==='blind'?'소개팅 상대와는 어색한 분위기만 흐르다 끝났다. (행복 -1)':a==='gwating'?'과팅에서 이야기는 즐거웠지만 인연은 닿지 않았다.':'즐거운 밤이었지만 특별한 인연은 없었다.','');
@@ -350,7 +345,6 @@ function tick(){
   if((S.mo||0)<2){
     S.mo=(S.mo||0)+1;
     rollEvents(L,a,1,EVP.m);burnoutCheck(L,n);
-    S.power=MAX_POWER;S.cmds=0;
     window._L=null;save();render();return;
   }
   S.mo=0;
@@ -381,7 +375,7 @@ function tick(){
     else applyFx({money:-10});
     if(S.kidsList.some(k=>k.bond<=10))applyFx({mental:-1});
   }
-  petUpkeep(a);lifeUpkeep();decisionUpkeep();familyUpkeep();tragedyUpkeep();darkUpkeep();debtUpkeep();clergyUpkeep();prisonUpkeep();balanceUpkeep();hardshipUpkeep();
+  petUpkeep(a);lifeUpkeep();decisionUpkeep();familyUpkeep();darkUpkeep();debtUpkeep();clergyUpkeep();balanceUpkeep();hardshipUpkeep();
   if(hasT('optimistic')&&S.mental<100)S.mental=cl(S.mental+1);
   if(S.married){applyFx({happy:1});if(S.stage!=='job')S.money=Math.max(0,S.money-20)}
   /* 월급/용돈 */
@@ -396,18 +390,15 @@ function tick(){
   /* 랜덤 이벤트 */
   /* 힘든 시기: 위기 → 신의 응원이 닿으면 회복 */
   if(S.crisis>0){
-    if(S.cheered){
-      L(`누군가 곁에 있다는 따뜻한 기운이 닿았다. ${eun(n)} 용기를 내 속마음을 털어놓고 전문 상담을 받기 시작했다. (멘탈 +15, 행복 +10, 신뢰 +5)`,'big');
-      applyFx({mental:15,happy:10});S.trust=cl(S.trust+5);S.crisis=0;S.dep=Math.max(S.dep||0,1);
-    }else if(--S.crisis<=0){
+    if(--S.crisis<=0){
       if(Math.random()<.4){endLife('crisis');return}
       L(`${eun(n)} 혼자 끙끙 앓았지만, 주변 사람이 이상함을 눈치채고 곁에 있어 주었다. 상담을 받기 시작했다. (멘탈 +8, 행복 +3)`,'big');
       applyFx({mental:8,happy:3});S.dep=Math.max(S.dep||0,1);
     }else{
-      L(`${eun(n)} 여전히 아무에게도 말하지 못하고 있다. 💌 응원이 필요해 보인다. (멘탈 -3)  ※ 자살예방 상담전화 109`,'ev');applyFx({mental:-3});
+      L(`${eun(n)} 여전히 아무에게도 말하지 못하고 있다. (멘탈 -3)  ※ 자살예방 상담전화 109`,'ev');applyFx({mental:-3});
     }
   }else if(S.dep>0){
-    S.dep--;if(S.cheered)S.dep=Math.max(0,S.dep-1);
+    S.dep--;
     if(S.dep>0){L(`우울한 날들이 이어진다. ${n}의 얼굴에서 웃음이 사라졌다. (멘탈 -4, 행복 -4)`,'ev');applyFx({mental:-4,happy:-4})}
     else{L(`${eun(n)} 조금씩 일상을 되찾았다. 오랜만에 웃음이 나왔다. (멘탈 +12, 행복 +8)`,'big');applyFx({mental:12,happy:8})}
   }
@@ -415,7 +406,7 @@ function tick(){
   burnoutCheck(L,n);
   /* 단계 전환 & 시간 */
   advance(L);
-  S.power=MAX_POWER;S.cmds=0;S.cheered=false;
+  
   window._L=null;
   save();render();
 }

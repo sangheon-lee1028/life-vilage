@@ -33,14 +33,6 @@ function idleScene(){
   return 'room';
 }
 const SNAME={room:'🏠 집',school:'🏫 학교',campus:'🎓 캠퍼스',barracks:'🪖 부대',office:'🏢 회사',street:'🌆 거리',library:'📖 도서관',bullied:'😞 괴롭힘',cheat:'💔 충격',police:'🚔 경찰서',court:'⚖️ 재판',prison:'⛓️ 수감 생활',period:'🌙 힘든 날',guide:'🧳 여행 가이드',cabin:'✈️ 기내',sad:'🌧️ 힘든 시기'};
-function drawFx(t){
-  const f=V.fx;
-  if(f==='luck'){for(let i=0;i<14;i++)star((i*37)%W,((t*40+i*23)%H))}
-  else if(f==='trial'){if(Math.floor(t*6)%4===0){cx.globalAlpha=.5;R(0,0,W,H,'#fff');cx.globalAlpha=1}
-    R(100,0,4,20,'#ffe066');R(96,20,4,16,'#ffe066');R(100,36,4,20,'#ffe066');R(96,52,4,12,'#ffe066')}
-  else if(f==='inspire'){R(92,40,10,10,'#ffe066');R(94,50,6,4,'#999');for(let a=0;a<8;a++){const x=97+Math.cos(a*.785)*10,y=45+Math.sin(a*.785)*10;R(x,y,2,2,'#ffe066')}}
-  else if(f==='cheer'){cx.globalAlpha=.3;R(74,0,44,100,'#fff3b0');cx.globalAlpha=1;for(let i=0;i<4;i++)heart(80+i*10,80-((t*20+i*14)%60))}
-}
 const capEl=document.getElementById('cap');
 function frame(){
   requestAnimationFrame(frame);
@@ -61,7 +53,6 @@ function frame(){
     const fl=[[14,106,'stand'],[32,108,'cheer'],[158,106,'stand'],[176,108,'walk'],[8,100,'stand']];
     fl.forEach((f,i)=>char(f[0],f[1],{pose:f[2],t:t+i*.6,dir:f[0]<96?1:-1,l:FR[i%3]}));
   }
-  if(V.fx&&now<V.fxUntil){if(V3)villageFx(V.fx);else drawFx(t)}
   const playing=V.act&&now<V.until;
   {const sn=S.seen||(S.seen={});if(playing&&V.act&&!sn[V.act])sn[V.act]=S.year;if(S.dep>0&&!sn.depression)sn.depression=S.year;if(S.crisis>0&&!sn.crisis)sn.crisis=S.year}   /* 겪은 장면 기록: 엔딩 사진첩에 쓴다 */
   const cap=(playing&&sc==='exercise'&&SPORTS[S.sport])?`${SPORTS[S.sport].ico} ${SPORTS[S.sport].n}`:(playing&&sc==='travel'&&DEST[S.dest])?`✈️ ${DEST[S.dest].n} 여행`:sc==='dept'?`🔬 ${S.major} 실습실`:sc==='campus'&&S.tier?`🎓 ${S.tier}`:(!(V.act&&now<V.until)&&SNAME[sc])||(ACT[sc]?`${ACT[sc].i} ${ACT[sc].n}`:SNAME[sc]);

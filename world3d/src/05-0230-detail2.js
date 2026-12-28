@@ -96,9 +96,7 @@ homeAug('poor',(root,B,h,tick)=>{   // 천장 물방울 · 깜빡이는 전구 �
   tick(steam(root,2.6,.6,-1.9,3,0xb0a890,1,.2,.1));
 });
 /* ======================= 독립·결혼 집 ======================= */
-aug('home_goshiwon',(root,B,o,tick)=>{const b=glow(.2,.2,.2,0xffe09a,0,3.2,-.6,root);tick(T=>setC(b,Math.sin(T*7)>-.5?0xffe09a:0x7a6a40));B(.5,.7,.5,0x8a8a8a,-2.4,.35,2.6);tick(steam(root,-2.4,.8,2.4,3,0xf0f0f0,.8,.15,.1))});
 aug('home_share',(root,B,o,tick)=>{const tv=glow(2,1,.04,0x3a7aff,3.4,1.8,-4.84,root);tick(flick(tv,0x3a7aff,0xe85a8a,2));addNpc(o,0,0,0,{path:[[0,3.7],[5,3.7],[5,4.6],[0,4.6]],sp:.9,d:2,age:24,male:false})});
-aug('home_oneroom',(root,B,o,tick)=>{const s=glow(.9,.6,.03,0x7bdcff,-3.2,1.6,-3.9,root);tick(flick(s,0x7bdcff,0x9aa8ff,3));tick(steam(root,-4.4,1.4,3.6,3,0xf0f0f0,.8,.12,.1))});
 aug('home_jeonse',(root,B,o,tick)=>{const tv=glow(2.8,1.3,.04,0x2a4a8a,-1.4,2.0,-5.84,root);tick(flick(tv,0x2a4a8a,0x8a5a2a,2));B(3,1.2,.8,0x2a2a32,6.2,.6,5);{const w=box(2.8,1,.6,0x6ac8f0,6.2,1.7,5,root,{ns:true});w.position.y=1.7;w.material=w.material.clone();w.material.transparent=true;w.material.opacity=.38;w.material.depthWrite=false}B(2.9,.1,.7,0x2a2a32,6.2,2.25,5,{ns:true});B(2.76,.14,.56,0xc8b08a,6.2,1.27,5,{ns:true});for(const dx of[-1,-.7,.9])B(.09,.5,.09,0x3a9a5a,6.2+dx,1.55,5,{ns:true});const f=[0,1].map(i=>box(.26,.13,.13,[0xff8f3a,0xffd23f][i],6.2,1.7,4.8,root,{ns:true}));tick(T=>f.forEach((m,i)=>{m.position.set(6.2+Math.sin(T*.9+i*2)*1,1.7+Math.sin(T*1.5+i)*.2,4.9)}))});
 aug('home_newly',(root,B,o,tick)=>{B(.5,.6,.5,0xb06a3a,-5.8,.3,3.6);B(.9,.8,.9,0xff8fb8,-5.8,.9,3.6,{ns:true});const c=glow(.26,.26,.26,0xfff2b0,2.3,.95,-5.0,root);tick(T=>setC(c,Math.sin(T*3)>-.4?0xfff2b0:0xffd070))});
 /* ======================= 병원 ======================= */

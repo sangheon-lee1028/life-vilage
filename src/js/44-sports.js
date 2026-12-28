@@ -1,11 +1,11 @@
 /* ====== 운동 종류: 헬스·축구·야구·농구·수영·달리기 ====== */
 const SPORTS={
- gym:{n:'헬스',ico:'🏋️',kw:/헬스|근력|웨이트|PT|벌크/,fx:{health:9,mental:2,happy:2,money:-30}},
- soccer:{n:'축구',ico:'⚽',kw:/축구|풋살/,fx:{health:6,social:5,happy:4,money:-5}},
- baseball:{n:'야구',ico:'⚾',kw:/야구|캐치볼/,fx:{health:5,social:4,happy:4,money:-10}},
- basketball:{n:'농구',ico:'🏀',kw:/농구/,fx:{health:6,social:4,happy:3}},
- swim:{n:'수영',ico:'🏊',kw:/수영|물놀이/,fx:{health:8,mental:3,happy:2,money:-10}},
- run:{n:'달리기',ico:'🏃',kw:/달리|조깅|러닝|구보/,fx:{health:7,mental:3,happy:2}}
+ gym:{n:'헬스',ico:'🏋️',fx:{health:9,mental:2,happy:2,money:-30}},
+ soccer:{n:'축구',ico:'⚽',fx:{health:6,social:5,happy:4,money:-5}},
+ baseball:{n:'야구',ico:'⚾',fx:{health:5,social:4,happy:4,money:-10}},
+ basketball:{n:'농구',ico:'🏀',fx:{health:6,social:4,happy:3}},
+ swim:{n:'수영',ico:'🏊',fx:{health:8,mental:3,happy:2,money:-10}},
+ run:{n:'달리기',ico:'🏃',fx:{health:7,mental:3,happy:2}}
 };
 function pickSport(){let s=S.nextSport;S.nextSport=null;if(!s)s=pick(S.stage==='army'?['soccer','soccer','basketball','basketball','run','gym','baseball']:['gym','gym','soccer','baseball','basketball','swim','run']);S.sport=s}
 NARR.exercise=n=>{

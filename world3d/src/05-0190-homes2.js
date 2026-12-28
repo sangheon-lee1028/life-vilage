@@ -8,19 +8,6 @@ const bedAt=(B,x,z,w,l,frame,sheet,pillow)=>{const pl=pillow||0xf4f0e8;B(w,.3,l,
   B(w-.16,.3,l-.16,0xf6f2ea,x,.55,z);B(w-.1,.12,l*.62,sheet,x,.73,z+l*.17);B(w-.08,.06,.3,pl,x,.8,z-l*.14,{ns:true});   // 매트리스 · 이불 · 접은 깃
   B(w*.45,.18,.7,pl,x,.79,z-l/2+.62,{ns:true});B(w+.06,.86,.14,frame,x,.7,z-l/2+.02);B(w+.14,.1,.2,frame,x,1.16,z-l/2+.02,{ns:true});B(w+.06,.42,.12,frame,x,.45,z+l/2-.02)};
 const winAt=(B,x,y,z,w,h,c)=>{B(w,h,.2,0xffffff,x,y,z);B(w-.4,h-.4,.1,c||0x9fd3f2,x,y,z+.06,{ns:true})};
-/* ---- 고시원: 좁고 어두운 한 칸 방 ---- */
-(function(){
-  const {root,B,o}=homeScene('home_goshiwon',6,8,3.8,0x6a5a46,0xa8a08a,0x5a5040,'concrete',null,{sit:{x:-.9,y:0,z:-1.5,yaw:Math.PI},bed:{x:1.6,y:.96,z:-.1},stand:{x:0,y:0,z:2,yaw:.5}},{pos:[6.2,5,7],look:[0,1.3,-.6]},{hemi:.45,sun:.2},0x3a342a);
-  bedAt(B,1.7,-1.7,1.6,4.2,0x7a6a52,0x8aa0b8);B(1.4,.1,1.3,0xe8e0c8,-1.7,1.0,-3.2);for(const [dx,dz] of[[-.6,-.5],[.6,-.5],[-.6,.5],[.6,.5]])B(.1,.9,.1,0x5a4a38,-1.7+dx,.5,-3.2+dz,{ns:true});
-  B(.7,.5,.5,0x20222a,-1.7,1.35,-3.4,{ns:true});glow(.6,.35,.04,0x7bdcff,-1.7,1.35,-3.14,root);
-  chair(root,-1.7,-1.9,0x555a66,0x555a66);
-  B(.14,.06,.5,0x2a2a2a,-3,1.2,-3.5,{ns:true});B(1.3,1.6,.1,0x7a6a52,-2.4,2,-3.96);   // 좁은 선반
-  B(.1,2,.8,0x8a7a62,3,1,2.2);B(.04,.5,.3,0xe8e0c8,3,2.2,2.2,{ns:true});   // 방 번호 문
-  canvasPlane(.9,.4,90,40,(c,w,h)=>{c.fillStyle='#e8e0c8';c.fillRect(0,0,w,h);c.fillStyle='#333';c.font='bold 26px sans-serif';c.textAlign='center';c.fillText('305호',w/2,30)},root,2.95,2.3,2.2,-Math.PI/2);
-  B(.5,.6,.4,0x8a8a8a,-2.5,.3,2.4);B(.4,.1,.4,0xb04a3a,-2.5,.65,2.4,{ns:true});   // 라면 냄비 · 미니 가스버너 느낌
-  B(.04,.06,5,0x444,-2.8,3,0,{ns:true});for(const [z,c] of[[-2,0xdd6a6a],[0,0x6aa0dd]])B(.06,.7,.5,c,-2.8,2.6,z,{ns:true});
-  const l=new THREE.PointLight(0xffcf7a,.6,12);l.position.set(0,2.8,-.6);root.add(l);
-})();
 /* ---- 쉐어하우스: 공용 거실 + 문 세 개 ---- */
 (function(){
   const {root,B,o}=homeScene('home_share',15,11,4.8,0xc8a878,0xf4ead2,0xb89a68,'wood',null,{sit:{x:-4.8,y:0,z:-3.3,yaw:Math.PI},bed:{x:-5.6,y:.96,z:1.1},stand:{x:1,y:0,z:2.5,yaw:.5}},{pos:[12,8,10],look:[0,1.4,-.4]},{hemi:.8,sun:.5});
@@ -37,19 +24,6 @@ const winAt=(B,x,y,z,w,h,c)=>{B(w,h,.2,0xffffff,x,y,z);B(w-.4,h-.4,.1,c||0x9fd3f
   for(const [x,z,c] of[[-1.4,4.6,0x3f9a4a],[7,4,0x3f9a4a]]){B(.8,.7,.8,0xb06a3a,x,.35,z);B(1,1.3,1,c,x,1.3,z)}
   const l=new THREE.PointLight(0xfff0d0,.7,28);l.position.set(0,4.2,0);root.add(l);
   addNpc(o,3.4,2.6,Math.PI,{pose:'sit',y:.35,age:24,male:false});addNpc(o,6.8,-3.0,Math.PI,{pose:'game',age:23});
-})();
-/* ---- 원룸: 침대 · 주방 일체 · 빨래 건조대 ---- */
-(function(){
-  const {root,B,o}=homeScene('home_oneroom',10,8.5,4.4,0xe8e0d0,0xfafaf6,0xd8d0be,'wood',null,{sit:{x:-3,y:0,z:-2.9,yaw:Math.PI},bed:{x:3.2,y:.96,z:-.2},stand:{x:0,y:0,z:2,yaw:.5}},{pos:[9,6.6,7.8],look:[-.2,1.3,-.8]},{hemi:.85,sun:.5});
-  winAt(B,.2,3.0,-4.25,3,2.2);B(.9,2.6,.2,0xb8d0e8,-1.4,3,-4.1,{ns:true});B(.9,2.6,.2,0xb8d0e8,1.8,3,-4.1,{ns:true});
-  bedAt(B,3.3,-1.7,2.4,4.6,0xb8a888,0xf2f2f6,0xffffff);B(2.4,.2,2.4,0x88a8d0,3.3,.75,-.8,{ns:true});
-  B(3,.12,1.4,0xf4f0e8,-3,1.1,-3.5);for(const [dx,dz] of[[-1.3,-.5],[1.3,-.5],[-1.3,.5],[1.3,.5]])B(.12,1.05,.12,0xb8a888,-3+dx,.55,-3.5+dz,{ns:true});B(1,.7,.06,0x20222a,-3.2,1.6,-3.95,{ns:true});glow(.9,.6,.03,0x7bdcff,-3.2,1.6,-3.9,root);chair(root,-3,-2.1,0xe0a030,0xe0a030);
-  // 일체형 주방: 싱크대 · 미니 냉장고 · 인덕션
-  B(3.2,1.1,.8,0xf4f4f0,-3.4,.55,3.6);B(3.3,.1,.9,0x6a6a72,-3.4,1.15,3.6);B(.7,.1,.5,0xc0c4cc,-4.2,1.25,3.6,{ns:true});B(.6,.04,.6,0x15151c,-2.8,1.2,3.6,{ns:true});B(.9,1.2,.8,0xe8eaee,-5,.6,3.6);
-  // 빨래 건조대 · 현관 신발
-  B(.08,1.6,.08,0x888,2.2,.8,3);B(.08,1.6,.08,0x888,3.8,.8,3);B(1.7,.06,.06,0x888,3,1.6,3,{ns:true});for(const [x,c] of[[2.5,0xdd6a6a],[3,0xf4f0e8],[3.5,0x6aa0dd]])B(.4,.8,.05,c,x,1.15,3,{ns:true});
-  for(const x of[-.2,.3])B(.45,.2,.2,0x555,x,.1,4,{ns:true});
-  const l=new THREE.PointLight(0xfff8f0,.6,22);l.position.set(0,3.8,0);root.add(l);
 })();
 /* ---- 전셋집(아파트): 거실 · 소파 · TV · 식탁 · 큰 창 ---- */
 (function(){

@@ -31,7 +31,6 @@ ES('mt',2,s=>uni(s)&&s.money>=20,s=>`과 MT. 캠프파이어 앞에서 기타 �
 ES('clubfair',2,s=>uni(s),s=>`동아리 박람회에서 이것저것 구경하다 한 곳에 가입했다. (인맥 +5, 행복 +3)`,{social:5,happy:3}),
 ES('teamproject',3,s=>uni(s),s=>`조별과제. 조원 한 명이 잠수를 탔다. 결국 내가 밤새 이어 붙였다. (학업 +2, 멘탈 -4, 체력 -2)`,{grade:2,mental:-4,health:-2}),
 ES('daedongje',2,s=>uni(s),s=>`대동제 주점에서 후배들과 전을 부쳤다. 학교가 하루 종일 들썩였다. (행복 +7, 인맥 +5, -10만원)`,{happy:7,social:5,money:-10}),
-ES('dorm',3,s=>uni(s),s=>`자취방에서 혼자 라면을 끓였다. 조용하지만 이 자유가 좋다. (행복 +2, 멘탈 +1)`,{happy:2,mental:1,money:-5}),
 ES('scholar',2,s=>uni(s)&&s.grade>=65,s=>`성적우수장학금을 받았다! 부모님께 제일 먼저 전화를 드렸다. (행복 +8, +100만원)`,{happy:8,money:100,spec:1}),
 ES('intern',2,s=>uni(s)&&(s.univT||0)>=6,s=>`인턴 첫날. 출입증을 목에 걸자 어른이 된 것 같았다. (스펙 +4, 멘탈 -2)`,{spec:4,mental:-2}),
 ES('profoffice',2,s=>uni(s),s=>`교수님 연구실에서 진로 면담을 했다. 생각지 못한 조언을 들었다. (스펙 +2, 멘탈 +2)`,{spec:2,mental:2}),

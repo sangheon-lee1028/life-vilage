@@ -3,29 +3,16 @@ function invalid(a){
   const st=S.stage;
   if(!ACT[a])return '그런 길은 없어졌어.';
   if(a==='parttime'&&S.year-2000<17)return '아직 알바를 할 나이가 아니야… (고등학생부터)';
-  if(a==='promote'&&S.job&&S.job.tier==='정치')return '의원직은 임기 중에 그만두거나 바꿀 수 없어… (정치 루트는 계속 이어가요)';
-  if(a==='promote'&&S.job&&(S.job.tier==='종교'||S.job.tier==='수행'))return '성직의 길에서는 그럴 수 없어… (성직 루트 패널에서 내려놓을 수 있어요)';
-  if(a==='clergy'&&S.year-2000<19)return '아직 성직의 길을 걷기엔 일러… (19세부터)';
-  if(a==='cultlead'&&!S.lead)return '운영하는 교단이 없는데…';
-  if(a==='promote'){if(st!=='job')return '다니는 회사가 없는데…';if(S.promoCool>0)return '방금 도전했어. 조금 더 성과를 쌓자.'}
   if(a==='familyplan'){if(!S.married)return '결혼한 상태가 아니야. (결혼 후에 가족을 계획해요)';if(S.year-2000<19)return '아직 가족을 늘리기엔 일러… (19세부터)'}
-  if(st==='prison'&&!['study','exercise','rest','die','selfend','prlife'].includes(a))return '교도소(소년원)에서는 그건 못 해…';
-  if(a==='prlife'&&st!=='prison')return '수감 중이 아니에요';
+  if(st==='prison'&&!['study','exercise','rest'].includes(a))return '교도소(소년원)에서는 그건 못 해…';
   if((a==='club'||a==='hunting'||a==='blind')&&S.year-2000<19)return '아직 성인이 아니야… (19세부터)';
   if(a==='gwating'&&st!=='univ')return '과팅은 대학생이 되어야 할 수 있어…';
   if(a==='family'&&!(S.kidsList&&S.kidsList.length))return '아직 함께할 아이가 없어…';
-  if(a==='dvhome'&&!(S.partner||(S.kidsList&&S.kidsList.length)))return '함께 사는 가족이 없는데…';
   if(a==='confess'&&S.partner)return '이미 연인이 있는데…?';
   if(a==='marry'){if(S.married)return '이미 결혼했는데?';if(!S.partner)return '결혼할 사람이 없는데…';if(S.year-2000<20)return '아직 결혼할 나이가 아니야. (20살부터)'}
-  if(st==='army'&&!/^mil_/.test(a)&&!['study','exercise','rest','jobprep','hangout','die','selfend'].includes(a))return '여긴 군대야… 그건 못 해.';
+  if(st==='army'&&!/^mil_/.test(a)&&!['study','exercise','rest','jobprep','hangout'].includes(a))return '여긴 군대야… 그건 못 해.';
   if(a==='jobprep'&&['middle','high'].includes(st)&&S.year<2018)return '스펙은 아직 이르지 않나?';
   return null;
-}
-function obeyChance(a){return 1; // 신의 명령은 절대적
-  let p=.25+S.docile/200+S.trust/200;
-  if(S.likes.includes(a))p+=.2; if(S.dislikes.includes(a))p-=.25;
-  if(S.mental<30)p-=.1; p-=.12*(S.cmds-1);
-  return cl(p,.08,.95);
 }
 function freeChoice(){
   const st=S.stage,opts=[];

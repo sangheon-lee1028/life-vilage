@@ -3,8 +3,6 @@
  * 체형(S.look.body): 운동하면 fit(남자는 어깨가 넓고 근육이 붙고, 여자는 날씬해진다), 운동을 안 하면 fat(살이 붙는다)
  * 꾸준히 운동하면 외모도 한 단계 좋아지고, 19세부터는 성형외과·피부 관리로 외모를 가꿀 수 있다(비용과 부작용 위험이 따른다). */
 Object.assign(ACT,{looks:{n:'외모 가꾸기',i:'💉',fx:{happy:2}}});
-Object.assign(SAY_OK,{looks:['좀 더 예뻐지고 싶어.','거울 앞에서 한숨 쉬던 것도 오늘까지야.']});
-Object.assign(SAY_NO,{looks:['지금은 외모에 쓸 돈이 없어.']});
 NARR.looks=n=>`${ga(n)} 거울 앞에 서서 오랫동안 자기 모습을 바라봤다.`;
 W3_MAP.looksclinic={scene:'beauty_clinic',pose:'sit'};
 W3_MAP.looksspa={scene:'beauty_clinic',pose:'sit'};
@@ -26,7 +24,7 @@ const partLock=k=>()=>S.year-2000<19?'만 19세부터 가능해요':S.money<LOOK
 /* 어느 부위를 고칠지 고르는 창 → 모양을 고르는 창 */
 const dispOpt=(L,k,x)=>{if(k==='skin')return L.skin===x.c;return L[x.k]===x.id||(!L[x.k]&&x.id==='normal')||(x.k==='eyeShape'&&(L.eyeShape||'round')===x.id)};
 DETAIL.looks={title:'💉 외모 가꾸기 (성형·관리는 내 선택이에요)',opts:()=>[
- {id:'care',label:'✂️ 헤어·피부 관리',desc:'-30만원 · 이미지가 좋아져요',kw:/피부\s*관리|스킨케어/,sc:'looksspa',fx:{money:-30,happy:3,social:1},lock:()=>S.money<30?'자금 30만원 필요':null,
+ {id:'care',label:'✂️ 헤어·피부 관리',desc:'-30만원 · 이미지가 좋아져요',sc:'looksspa',fx:{money:-30,happy:3,social:1},lock:()=>S.money<30?'자금 30만원 필요':null,
   text:n=>`${ga(n)} 피부과에서 피부 관리를 받았다. 거울 속 인상이 한결 산뜻해졌다.`,
   after:s=>{s.glowN=(s.glowN||0)+1;if(s.glowN%4===0&&Math.random()<(s.look.grade==='C'?.35:.15)&&gradeUp(s.look,'꾸준한 관리')){addLog('✨ 꾸준히 관리한 보람이 있다. "요즘 뭔가 달라졌다"는 말을 들었다!','big')}}},
  ...Object.entries(LOOK_PARTS).map(([k,v])=>({id:'p_'+k,label:`${v.ico} ${v.n} 성형`,desc:`${v.n} 모양을 직접 골라요 · -${v.cost}만원 · 19세~`,kw:new RegExp(v.n.replace(/\(.*\)/,'')),sc:'looksclinic',fx:{},lock:partLock(k),
@@ -49,7 +47,6 @@ for(const [k,v] of Object.entries(LOOK_PARTS)){
     applyFx({happy:-3,mental:-6,health:-2});
     return `결과가 기대와 달랐다. 붓기가 오래갔고 어색한 느낌이 남았다. 시간이 지나면 나아질 거라는 말을 들었다. (멘탈 -6, 체력 -2, -${v.cost}만원)`}
 }
-{const _cb=ctxBtns;ctxBtns=()=>_cb()+((S&&S.year-2000>=16&&!['army','prison'].includes(S.stage))?'<button data-a="looks" class="qc">💉 외모 가꾸기</button>':'')}
 /* 몸매: 운동·생활에 따라 달라진다 */
 const JOB_FIT={'운동선수':5,'소방관':3};   // 직업별 매달 최소 운동 점수 (운동선수는 운동과 같은 +5, 소방관은 +3)
 function looksStep(a,L){

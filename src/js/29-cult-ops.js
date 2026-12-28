@@ -25,28 +25,12 @@ const clampv=(v,a,b)=>Math.max(a,Math.min(b,v));
 function addMembers(k){const ld=leadInit(),out=[];for(let i=0;i<k;i++){const m=newMember();ld.mem.push(m);out.push(m)}ld.followers+=k;if(ld.mem.length>12)ld.mem=ld.mem.slice(-12);return out}
 function activeMems(){return(S.lead&&S.lead.mem||[]).filter(m=>!m.ruined)}
 
-/* ---------- 운영 메뉴 (선택지가 서로 다른 일이 되도록) ---------- */
-DETAIL.cultlead={group:true,title:'🌑 교단 운영 (신도의 삶이 걸려 있어요)',opts:()=>[
- GOX('cultlead','📣 포교','새 신도를 만나요 · 방법마다 달라요','preach'),
- GOX('cultlead','💰 헌금 독려','돈이 모여요 · 누군가의 삶이 흔들려요','collect'),
- GOX('cultlead','🏕️ 합숙','충성심 · 이탈 · 가족 단절','camp'),
- GOX('cultlead','🧘 수련·집필','교주 본인의 카리스마와 마음','train'),
- GOX('cultlead','🗣️ 신도 상담','사연을 듣고 비밀을 알게 돼요','counsel',()=>activeMems().length?null:'아직 사연을 아는 신도가 없어요 (포교로 신도를 만나요)'),
- GOX('cultlead','🍲 돌봄·봉사','평판이 오르고 위험이 내려가요','care'),
- GOX('cultlead','🏳️ 교단 해산·자수','신도에게 피해를 돌려주고 책임져요','dissolve')]};
 
-/* 말로 시킬 때 알아듣는 단어 */
-function cultIdFromText(t){
-  t=t||'';
-  if(/해산|자수/.test(t))return 'dissolve';if(/상담|사연|고민/.test(t))return 'counsel';if(/돌봄|봉사|급식|병원비/.test(t))return 'care';
-  if(/수련|집필|교리|기도|명상|묵상/.test(t))return 'train';if(/합숙|캠프|수양회/.test(t))return 'camp';if(/헌금|십일조|모금/.test(t))return 'collect';
-  return 'preach';
-}
 
 /* ---------- 실행: 먼저 어떻게 할지 묻는다 ---------- */
 function cultOps(id,L,n){
   const ld=leadInit();if(!ld)return;
-  if(!id||!['preach','collect','camp','train','counsel','care','dissolve'].includes(id))id=cultIdFromText(S.cmdText);
+  if(!['preach','collect','camp','train','counsel','care','dissolve'].includes(id))return;
   if(id==='dissolve'){const loss=Math.min(S.money,ld.fund);S.money-=loss;S.lead=null;S.job=null;S.stage='hunt';S.stageT=0;S.felony=true;applyFx({mental:-8,happy:-4});S.hist.push(`${S.year} 교단을 해산하고 자수했다`);L(`🏳️ 교단을 해산하고 신도들에게 피해를 돌려주기 위해 재산을 내놓았다. 스스로 자수했다. 모든 것을 잃었지만 더 큰 잘못은 멈췄다. (멘탈 -8, 행복 -4, -${loss}만원, 전과)`,'big');playL('police');return}
   if(id==='counsel'){
     const mems=activeMems();if(!mems.length){L('🗣️ 상담할 신도가 아직 없다. 먼저 사람을 만나야 한다.','ev');return}
@@ -138,7 +122,7 @@ APPLY.cl_care={
 /* 운영 후폭풍: 평판이 높으면 신고가 덜 일어난다 (clergyUpkeep 가 참조) */
 const cultHeat=ld=>Math.max(0,(ld.risk||0)-(ld.rep||0)*.35);
 
-/* ---------- 마을에는 행동 메뉴가 없어서, 운영은 가끔 뜨는 선택창으로 한다 (두세 번에 한 번) ---------- */
+/* ---------- 교단 운영은 가끔 뜨는 선택창으로 한다 (두세 번에 한 번) ---------- */
 CH.cl_week={title:'🌑 교단, 이번에는 무엇을 할까?',grid:2,text:s=>{const l=s.lead||{};return `"${l.name||'교단'}" · 신도 ${l.followers||0}명 · 충성 ${l.loyalty||0} · 위험 ${l.risk||0} · 평판 ${l.rep||0}.${(l.loyalty||0)<35?' 충성이 30 아래로 떨어지면 신도들이 떠나요.':''}${cultHeat(l)>25?' 경찰 수사가 가까워지고 있어요.':''}`},opts:[
  {id:'preach',label:'📣 포교',desc:'새 신도를 만나요'},
  {id:'collect',label:'💰 헌금 독려',desc:'돈이 모여요 · 누군가의 삶이 흔들려요'},
@@ -146,9 +130,10 @@ CH.cl_week={title:'🌑 교단, 이번에는 무엇을 할까?',grid:2,text:s=>{
  {id:'counsel',label:'🗣️ 신도 상담',desc:'사연을 듣고 비밀을 알게 돼요',lock:s=>activeMems().length?null:'아직 사연을 아는 신도가 없어요'},
  {id:'care',label:'🍲 돌봄·봉사',desc:'평판 ↑ · 위험 ↓'},
  {id:'train',label:'🧘 수련·집필',desc:'교주 본인의 카리스마를 키워요'},
+ {id:'dissolve',label:'🏳️ 교단 해산·자수',desc:'재산을 내놓고 처벌을 받아요 · 교단은 끝나요'},
  {id:'pass',label:'🛋️ 그냥 둔다',desc:'이번에는 아무것도 벌이지 않아요'}]};
 APPLY.cl_week={pass:()=>'이번에는 아무 일도 벌이지 않고 지켜보기로 했다.'};
-for(const id of ['preach','collect','camp','counsel','care','train'])APPLY.cl_week[id]=()=>{if(S.lead)cultOps(id,(x,c)=>addLog(x,c));return null};
+for(const id of ['preach','collect','camp','counsel','care','train','dissolve'])APPLY.cl_week[id]=()=>{if(S.lead)cultOps(id,(x,c)=>addLog(x,c));return null};
 (function(){
   tickStep('cult-ops',function(){
     try{

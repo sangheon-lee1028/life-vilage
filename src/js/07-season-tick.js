@@ -25,5 +25,5 @@ const YEAR_EVENTS=[
  {y:2016,s:0,ok:s=>true,t:s=>`알파고가 이세돌 9단을 이기는 장면을 지켜봤다. 어쩐지 세상이 바뀌는 느낌이 들었다.`,f:{spec:2}},
  {y:2020,s:0,ok:s=>s.stage==='univ',t:s=>`코로나19로 비대면 수업이 시작됐다. 캠퍼스 낭만은 증발했다. (인맥 -6, 행복 -6, 멘탈 -4)`,f:{social:-6,happy:-6,mental:-4}},
  {y:2020,s:0,ok:s=>s.stage!=='univ',t:s=>`코로나19로 마스크 없이는 못 나가는 세상이 됐다. (멘탈 -3)`,f:{mental:-3}},
- {y:2022,s:3,ok:s=>true,t:s=>`ChatGPT가 세상에 등장했다! ${ga(s.name)} 처음 써보고 눈이 휘둥그레졌다. (학업 +3, 스펙 +3)${$('next3')?'':'  ※ 혹시 신의 속삭임도… AI?'}`,f:{grade:3,spec:3,happy:2}},
+ {y:2022,s:3,ok:s=>true,t:s=>`ChatGPT가 세상에 등장했다! ${ga(s.name)} 처음 써보고 눈이 휘둥그레졌다. (학업 +3, 스펙 +3)`,f:{grade:3,spec:3,happy:2}},
 ];

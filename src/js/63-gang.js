@@ -10,9 +10,7 @@ const gStudent=()=>['middle','high'].includes(S.stage);
 for(const [sc,po,n] of [['fight_brawl','punch','gang_fight'],['fight_stab','stab','gang_blade'],['gang_hq','idle','gang_hq'],['gang_turf','idle','gang_turf']])W3_MAP[n]={scene:sc,pose:po};
 Object.assign(W3_MOOD,{gang_fight:'dim',gang_blade:'dim',gang_hq:'dim',gang_turf:'night'});
 Object.assign(ACT,{gang:{n:'어둠의 세계',i:'🥊',fx:{}}});
-Object.assign(SAY_OK,{gang:['…그쪽 사람들과 어울려 볼까.','힘이 있는 쪽에 서고 싶어.']});Object.assign(SAY_NO,{gang:['그런 데 엮이고 싶지 않아.','싸움은 싫어.']});
 Object.assign(NARR,{gang:n=>S.gang?`${ga(n)} 오늘도 ${gT()} 신분으로 골목을 돌았다.`:`${ga(n)} 소문으로만 듣던 사람들 주변을 맴돌았다.`});
-KEY.unshift(['gang',/조폭|깡패|건달|조직\s*(원|에\s*들|가입)|나와바리|지역\s*왕|일진\s*(무리|과|이랑|들과|이\s*되|가입)/]);
 const gRep=(n)=>{if(S.gang)S.gang.rep=cl(S.gang.rep+n)};
 const gHeat=(n)=>{if(S.gang)S.gang.heat=cl(S.gang.heat+n)};
 const gangWarn=()=>{if(!S.warnedGang){S.warnedGang=1;addLog('※ 이 길은 폭력과 범죄로 이어져요. 맞은 사람에게는 오래 남는 상처가 되고, 처벌·전과·가족과의 단절이 따라와요. 학교폭력은 117, 도움이 필요하면 112·1388로 연락할 수 있어요. (이 이야기에서는 장면을 흉내로만 보여 줘요)','ev')}};
@@ -76,12 +74,9 @@ CH.gg_family.text=()=>S.partner?'연인이 눈물을 글썽이며 말했다. "�
 /* ---------- 달마다 ---------- */
 function gangStep(a,L){
     if(S.over||S.dead||S.pending||['prison','army'].includes(S.stage))return;
-  // 직접 이끈 행동: 속삭임 '일진/조폭'
-  if(a==='gang'){if(!S.gang){S.pending=gStudent()?'gg_invite':(gAge()>=19?'gg_recruit':'gg_invite');L('🥊 소문 속의 사람들이 눈에 들어왔다.','big')}else S.pending=S.gang.tier>=5?'gg_boss':'gg_do';return}
   const g=S.gang;
   if(!g){
     // 자연스러운 접근: 일탈 지수가 높은 학생·성인에게 제안이 온다
-    if(false){if(gStudent()&&!S.gangDeclined){S.pending='gg_invite';L('🥊 교실 뒤쪽 무리가 눈여겨보고 있다.','ev')}else if(!gStudent()&&gAge()>=19&&Math.random()<.5){S.pending='gg_recruit';L('🕶️ 밤거리에서 누군가 말을 걸어 왔다.','ev')}}
     return}
   // 소속 중: 달마다 이름이 조금 쌓이고, 해결되지 않은 주목도는 사고로 이어진다
   gRep(1);
@@ -97,12 +92,10 @@ function gangStep(a,L){
 }
 /* 도감 */
 DEX.push(
- {id:'gang1',cat:'어두운 길',ico:'🥊',name:'일진 무리의 일원',rar:2,hint:'교실 뒤쪽 무리와 어울리기',desc:'센 척이 편했던 시절, 무리에 끼었다. 그 대가는 마음 한구석에 남았다.',test:()=>!!S.gang||S.gangQuit},
+ {id:'gang1',cat:'어두운 길',ico:'🥊',name:'일진 무리의 일원',rar:2,hint:'교실 뒤쪽 무리와 어울리기',desc:'센 척이 편했던 시절, 무리에 끼었다. 그 대가는 마음 한구석에 남았다.',test:()=>!!S.gang},
  {id:'gang2',cat:'어두운 길',ico:'👑',name:'교내 짱',rar:3,hint:'일진 무리에서 맨 앞에 서기',desc:'교내에서 이름을 날렸다. 그러나 왕관은 가볍지 않았다.',test:()=>(S.gang&&S.gang.tier>=2)||(S.hist||[]).some(h=>/교내 짱/.test(h))},
  {id:'gang3',cat:'어두운 길',ico:'🕶️',name:'조폭 행동대원',rar:3,hint:'조직의 스카우트에 응하기',desc:'아지트의 네온 불빛 아래 식구가 되었다.',test:()=>(S.gang&&S.gang.tier>=3)||(S.hist||[]).some(h=>/조폭 행동대원/.test(h))},
  {id:'gang4',cat:'어두운 길',ico:'🔱',name:'정식 조직원',rar:3,hint:'조직에서 정식으로 인정받기',desc:'정식 조직원이 되었다. 위계와 책임이 함께 왔다.',test:()=>(S.gang&&S.gang.tier>=4)||(S.hist||[]).some(h=>/조직원/.test(h)&&/올라섰다|되었다/.test(h))},
  {id:'gang6',cat:'어두운 길',ico:'🏙️',name:'지역왕',rar:4,hint:'조직의 가장 높은 자리에 오르기',desc:'한 지역을 손에 쥐었다. 그러나 그 자리에서 가장 많이 보이는 것은 외로움이었다.',test:()=>(S.gang&&S.gang.tier>=6)||(S.hist||[]).some(h=>/지역왕/.test(h))}
 );
 
-/* 어두운 길 패널에 조직 갈래를 붙인다 */
-{const _o=DETAIL.dark2.opts;DETAIL.dark2.opts=()=>[..._o(),GOX('gang',S.gang?`🥊 ${gT()} — 오늘의 행동`:(gStudent()?'🥊 일진 무리에 어울리기':'🕶️ 조직(조폭)에 접근하기'),S.gang?'싸움 흉내 · 나와바리 · 아지트 · 법적 위험 ↑↑':'폭력·범죄의 길 · 처벌과 상처가 따라요',null,()=>(S.year-2000<13?'아직 일러요':null))]}
