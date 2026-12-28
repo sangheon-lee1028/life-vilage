@@ -10,7 +10,7 @@ const W3_SETS=[
   ['home','study',['study','cram','dormnight','jobprep','excel','budget']],
   ['home','game',['game']],
   ['home','sleep',['rest','restday','period','lawnnap']],
-  ['home','sad',['sad','hermit','runaway','sneakers','cheat','affair']],
+  ['home','sad',['sad','hermit','runaway','sneakers','cheat']],
   ['home','idle',['room','dorm','phone','drama','blackout','ramyeon','online','secondhand','housework','familytalk','babyroom','newlyhome','heartfelt','quarrel','couplefight','makeup','hobbyart','hobbycook','hobbymusic','hobbywrite','hobbyphoto','toyplay','kiddraw','kidcook','storybook','bedtime','babycry']],
   ['school','study',['school','exam','mockexam','nightstudy','lecture','labclass','profoffice','counsel','record','entrance','cafeteria','election','debate','bullied','skipclass','crush','handhold','csatday','csatdone','hsgrad','univgrad','campuscafe','teamproject','gradecheck','scholar','tuition','tutor','clubroom','techlab','seminary']],
   ['pcbang','game',['pcroom','pcjob']],
@@ -220,8 +220,8 @@ function world3dTargetRaw(sc){
   if(scene==='cult'&&cult)pose='preach';
   if(['school_cafeteria','rooftop','teacher_office','science_lab','school_exam'].includes(scene)&&!(sc.slice(0,3)==='tj_'&&S.stage==='job')&&!(sch(S)||uni(S)||['dropM','dropH'].includes(S.stage))){scene=pose==='study'?'home':'village';if(scene==='village')pose='walk'}
   if(scene==='hospital'&&(S.crisis>0||S.dep>0)&&S.stage!=='job'){scene='hospital_ward';pose='sleep'}   // 위기·우울이면 입원 병실
-  if(scene==='home'&&!army&&!['prison'].includes(S.stage)){   // 독립·결혼하면 집이 달라진다
-    if(S.married)scene='home_newly';else if(['goshiwon','share','oneroom','jeonse'].includes(S.home))scene='home_'+S.home;
+  if(scene==='home'&&!army&&!['prison'].includes(S.stage)){   // 전셋집·결혼이면 집이 달라진다
+    if(S.married)scene='home_newly';else if(S.home==='jeonse')scene='home_jeonse';
   }
   const jo=(J&&J.title==='소방관'&&['fire_scene','work_fire'].includes(scene))?'fire':(J&&J.title==='경찰관'&&['patrol','police'].includes(scene)&&S.stage==='job')?'police':'';
   /* 🧥 직업 전용 옷: 일터에서는 옛 장면 옷(방화복·잠수복·승복 등)보다 먼저. 군 복무·상복·우주 유영 옷은 그대로 */

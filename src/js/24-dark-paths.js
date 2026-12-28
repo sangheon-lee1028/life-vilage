@@ -10,9 +10,6 @@ function debtUpkeep(){
   if(S.debt<=0){S.debt=0;addLog('💸 빚을 모두 갚았다. 오랜만에 숨통이 트였다.','ev')}
   if(S.debt>=800&&Math.random()<.25){addLog('독촉 전화가 쉴 새 없이 걸려 온다. 가족에게도 소문이 퍼졌다. (멘탈 -4, 인맥 -3)','ev');S.mental=cl(S.mental-4);S.social=cl(S.social-3)}
 }
-/* ---------- 패널 (폭력 조직·교단) ---------- */
-DETAIL.dark2={group:true,title:'🌑 어두운 길 (선택에는 큰 대가가 따라요)',opts:()=>[
- GOX('clergy','🌑 사이비 교단 세우기 (교주 루트)','신도를 모아 교단을 세워요 · 큰 위험·큰 대가','found',()=>S.lead?'이미 교단이 있어요':(S.year-2000<20?'만 20세부터':(S.social<45?'사람을 끌어당기는 힘이 필요해요 (인맥 45)':null)))]};
 
 /* tick: 도박에 빠진 사람의 충동 */
 function darkUpkeep(){

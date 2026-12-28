@@ -157,14 +157,6 @@
         const line=`${k} 「${(CH[k]&&CH[k].title)||''}」 ${[...d.st].join('·')} 단계에서 ${d.n}번 모두 버려짐`;
         /* 꼭 떠야 하는 갈림길·줄거리는 빨강, 직업 이야기 등은 노랑(판 수가 적으면 우연히 못 나올 수도 있다. 수십 개가 한꺼번에 뜨면 종류 나누기 버그) */
         (/^(sl_|sf_|rt|jd_|hs$|after$|career$)/.test(k)?errs:warns).push((js.has(k)?'직업 이야기 ':'')+line)}
-      /* 아래 메뉴 버튼으로 직접 시킨 일(예: 교단 운영 → 포교)은 그 단계 장면 칸이 다 차도 결과 선택창이 떠야 한다 */
-      try{
-        const setup=()=>{newLife();S.stage='job';S.year=END_YEAR-4;S.job={tier:'종교',title:'교주',pay:0};startLead(S,'세움');const c=clS(S);c.path='cult';c.step=0;
-          S.qb={};S.qb['job'+(window.__jobLvKey?__jobLvKey():0)]={used:{work:9,love:9,play:9},n:20,seen:{}}};
-        setup();const os=DETAIL.cultlead.opts().filter(o=>o.act&&o.detail&&!(o.lock&&o.lock(S))).slice(0,3);
-        for(const o of os){setup();S.queued=o.actId||o.id;S.nextDetail={a:o.actId||o.id,id:o.detail};tick();
-          if(!S.pending)errs.push(`메뉴 버튼으로 시킨 "${o.label}"의 선택창이 장면 개수 제한에 막혀 안 떠요`)}
-      }catch(e){warns.push('메뉴 버튼 점검을 못 함: '+e.message)}
       show({title:'6. 장면 개수 제한에 늘 막히는 이벤트',summary:`${REP*TALENTS.length}판 · 버려진 적 있는 이벤트 ${Object.keys(drop).length}개`,errors:errs,warnings:warns});
     }
     /* 7) 저장 데이터(03b-save-safety.js): 판을 저장했다가 다시 불러와도 그대로인지, 망가진 판을 고칠 수 있는지 */

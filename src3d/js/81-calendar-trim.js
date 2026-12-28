@@ -2,7 +2,7 @@
  * 학교 축제·체육대회는 중학교·고등학교·대학교에서 딱 한 번씩만 나온다. (예전에는 중·고 6년 동안 매년 나왔다)
  * 추석(친척 모임)은 중학교·고등학교에서만 나오고 대학생 때는 나오지 않는다. */
 CH.cl_festival_u={title:'🎪 대학 축제(대동제)',text:()=>'캠퍼스에 천막 주점과 무대가 들어섰다. 올해 대동제는 어떻게 즐길까?',opts:CH.cl_festival.opts.map(o=>({...o}))};
-CH.cl_festival_u.opts[0].label='🍢 과·동아리 주점을 운영한다';CH.cl_festival_u.opts[2].label='🎡 친구들과 주점을 돌며 논다';CH.cl_festival_u.opts[3].label='🏠 일찍 자취방으로 돌아간다';
+CH.cl_festival_u.opts[0].label='🍢 과·동아리 주점을 운영한다';CH.cl_festival_u.opts[2].label='🎡 친구들과 주점을 돌며 논다';CH.cl_festival_u.opts[3].label='🏠 일찍 집으로 돌아간다';
 APPLY.cl_festival_u=APPLY.cl_festival;
 CH.cl_sports_u={title:'🏃 단과대 체육대회',text:()=>'단과대 체육대회 날. 잔디 운동장에 과 점퍼들이 모였다. 어떻게 보낼까?',opts:CH.cl_sports.opts.map(o=>({...o}))};
 CH.cl_sports_u.opts[0].label='🏃 과 대표 이어달리기로 뛴다';CH.cl_sports_u.opts[1].label='⚽ 과 대항 축구·피구에 나간다';CH.cl_sports_u.opts[3].label='🧃 그늘에서 동기와 구경한다';

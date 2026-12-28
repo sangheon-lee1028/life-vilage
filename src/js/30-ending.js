@@ -34,7 +34,7 @@ function endLife(kind){
   const e=$('end');e.hidden=false;
   e.innerHTML=`<div class="box"><div class="endimgwrap"></div><div style="font-size:42px">🕯️</div><h1>${S.full}, ${S.year-2000}세</h1>
    <p><b>${kind==='order'?'신의 뜻에 따라 이야기가 끝났습니다.':kind==='self'?'스스로 내린 선택으로 이야기가 멈췄습니다.':'너무 힘든 시간 끝에 이야기가 멈췄습니다.'}</b></p>
-   <p class="hint">${kind==='order'?'당신의 한마디가 한 사람의 인생을 멈췄습니다. 마음이 바뀌었다면 되돌릴 수 있어요.':kind==='self'?'이야기 속 선택이었지만, 이 무게를 가볍게 보지 말아 주세요. 마음이 바뀌었다면 되돌릴 수 있어요. 주인공은 힘들 때 누군가에게 털어놓고 도움을 받을 수 있었어요.':'💌 응원이 닿지 않았습니다. 힘든 시기에는 곁에서 손을 내밀어 주는 일이 가장 중요합니다.'}</p>
+   <p class="hint">${kind==='order'?'당신의 한마디가 한 사람의 인생을 멈췄습니다. 마음이 바뀌었다면 되돌릴 수 있어요.':kind==='self'?'이야기 속 선택이었지만, 이 무게를 가볍게 보지 말아 주세요. 마음이 바뀌었다면 되돌릴 수 있어요. 주인공은 힘들 때 누군가에게 털어놓고 도움을 받을 수 있었어요.':'힘든 시기에는 곁에서 손을 내밀어 주는 일이 가장 중요합니다.'}</p>
    <ul>${hist}</ul>
    <p class="hint">현실에서 힘든 마음이 든다면 혼자 견디지 말고 <b>자살예방 상담전화 109</b>(24시간)로 연락해 주세요.</p>
    <button class="primary" style="width:100%;margin-bottom:8px" id="undo">⏪ 직전 달로 되돌리기</button>

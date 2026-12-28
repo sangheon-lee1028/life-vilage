@@ -1,5 +1,5 @@
 /* ===== 상태 ===== */
-let S=null,AI_ON=false,LAST=null;
+let S=null,LAST=null;
 const SURN=['김','이','박','최','정','강','조','윤','장','임'];
 const BOY=['민준','서준','도윤','지훈','현우','준호','시우','건우','우진','태양'];
 const GIRL=['서연','지우','하은','수빈','지민','예린','서윤','채원','다은','하린'];
@@ -19,7 +19,7 @@ const FAM={
 const fam=()=>FAM[S.family]||FAM.mid;
 const regOf=()=>REGIONS.find(r=>r.n===S.region)||{tier:0,job:0};
 const regT=()=>regOf().tier*.8;
-const jobBonus=()=>regOf().job+({rich:6,mid:0,poor:-3}[S.family]||0)+((MAJ[S.major]||{}).job||0)+(S.hsType==='tech'&&!S.tier?8:0)+(S.pathBonus||0)+(S.degree?10:0)-(S.record||0)*4-((S.delinq||0)>=50?8:0)-(S.felony?30:0);
+const jobBonus=()=>regOf().job+({rich:6,mid:0,poor:-3}[S.family]||0)+((MAJ[S.major]||{}).job||0)+(S.hsType==='tech'&&!S.tier?8:0)+(S.pathBonus||0)-(S.record||0)*4-((S.delinq||0)>=50?8:0)-(S.felony?30:0);
 let pickFamily=()=>{const r=Math.random();return r<.2?'rich':r<.75?'mid':'poor'};
 let pickRegion=()=>{let t=REGIONS.reduce((s,r)=>s+r.w,0)*Math.random();for(const r of REGIONS){if((t-=r.w)<=0)return r}return REGIONS[1]};
 const TRAITS={
@@ -43,8 +43,8 @@ function newLife(){
   const dislikes=[pool.splice(ri(0,pool.length-1),1)[0]];
   S={male,name:g,full,year:START_YEAR,season:0,mo:0,stage:'middle',stageT:0,prev:null,armyLeft:0,
     grade:ri(35,60),health:ri(55,80),mental:ri(55,80),social:ri(35,65),happy:ri(50,75),spec:ri(0,8),money:30,
-    docile:ri(15,80),trust:30,likes,dislikes,partner:false,married:false,kids:0,dead:null,dep:0,crisis:0,cheered:false,recent:[],dream:null,tier:null,job:null,prog:0,
-    power:MAX_POWER,cmds:0,queued:null,inspired:false,flags:{},hist:[`${START_YEAR} ${full}, 중학교 입학`],log:[],speech:null,over:false};
+    docile:ri(15,80),trust:30,likes,dislikes,partner:false,married:false,kids:0,dead:null,dep:0,crisis:0,recent:[],dream:null,tier:null,job:null,prog:0,
+    queued:null,flags:{},hist:[`${START_YEAR} ${full}, 중학교 입학`],log:[],speech:null,over:false};
   S.look=randomLook(male);
   const reg=pickRegion(),fb=FAM[pickFamily()];
   S.family=Object.keys(FAM).find(k=>FAM[k]===fb);S.region=reg.n;

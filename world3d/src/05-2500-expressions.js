@@ -54,7 +54,7 @@ xadd('t/at','sf_yugyuk obstacle_course cook_service_rush nco_flood bk_timeout');
 xadd('t/ta','armyfield academy_track mil_trench mil_pt army_run');
 xadd('t/tn','sport_run factory_line locker_room');
 xadd('t/th','star_practice everest_base polar_base som_icewine idol_dorm dv_hackathon farm_vast');
-xadd('t/n','sport_gym delivery_run school_service home_goshiwon smoke_alley stakeout dance_studio physio_room field_camp sf_survive pharm_night rp_giant_press nco_gop bb_batting_cage sw_dawn_lane sw_altitude_camp sw_open_water jet_centrifuge academy_gym cook_desert');
+xadd('t/n','sport_gym delivery_run school_service smoke_alley stakeout dance_studio physio_room field_camp sf_survive pharm_night rp_giant_press nco_gop bb_batting_cage sw_dawn_lane sw_altitude_camp sw_open_water jet_centrifuge academy_gym cook_desert');
 xadd('t/a','build_trainee build_roadside');
 xadd('t/s','nrs_isolation nurse_icu');
 xadd('t/st','nrs_call_bells');
@@ -143,7 +143,7 @@ xadd('t/n','barracks prison_study sf_range jet_flight_training sw_start_block ki
 xadd('n/nt','club_coding rooftop teacher_office som_study calm_room psy_case_conf');
 xadd('n/s','gravesite');
 xadd('u/h','alley nasa_neutral_buoyancy');
-xadd('h/n','home_oneroom home_jeonse hair_practice');
+xadd('h/n','home_jeonse hair_practice');
 
 /* ── 🕵️ 장기매매 브로커 ── */
 xadd('n/r','orb_errand_office');xadd('u/r','orb_night_delivery');xadd('r/sn','orb_station_recruit orb_fake_clinic');xadd('s/ra','orb_debt_office');

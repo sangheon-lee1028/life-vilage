@@ -3,7 +3,7 @@
  * 세부 장면(물류센터·편의점·수학 공부 …)은 뒤로 미뤘다. 그런데 고른 행동의 장면이 그냥 집이나 마을 걷기이면
  * 세부 장면은 보여 주기 전에 다음 달로 넘어가 버려, 알바·공부 장면이 거의 보이지 않았다.
  * 이제는 집·마을 걷기 같은 밋밋한 장면이면, 같은 달의 구체적인 장면(세부 장면·이벤트 장면)을 먼저 보여 준다. */
-const SL_BLAND=['home','home_newly','village','home_goshiwon','home_share','home_oneroom','home_jeonse'];
+const SL_BLAND=['home','home_newly','village','home_share','home_jeonse'];
 const SL_DETAIL_FIRST=['hangout'];
 const slSceneOf=a=>{try{const t=world3dTarget(a);return t?t.scene:'village'}catch(e){return 'village'}};
 (function(){

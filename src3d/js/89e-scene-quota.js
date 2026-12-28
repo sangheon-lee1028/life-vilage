@@ -77,9 +77,9 @@
    * 장면 수는 그대로 두고, 이야기와 가장 어울리는 기존 칸에 섞어 다른 이벤트와 번갈아 나오게 한다.
    * 이벤트마다 어울리는 칸을 차례로 적어 두고, 지금 단계에 있는 첫 칸을 쓴다(예: 형편이 어려운 집 아이는 '놀기' 칸이 알바로 다 바뀌어 있다). */
   const LIFE_CAT={
-    lt_elder:['family','play'],      lt_rent:['family','play'],        lt_neighbor:['family','play'],     // 집·이웃 일
+    lt_elder:['family','play'],      lt_neighbor:['family','play'],     // 집·이웃 일
     lt_dream:['career','play'],      lt_vote:['career','play'],                                              // 진로·어른이 되는 일
-    lt_blind:['love','play'],        lt_exgf:['love','play'],                                                // 연애
+    lt_blind:['love','play'],        // 연애
     lt_marathon:['health','play'],                                                                            // 운동
     lt_hosp:['play','family'],       lt_hangang:['play','drink'],      lt_reunion:['play','drink'],       // 친구
     lt_roommate:['play','family'],   lt_kiosk:['play','family'],       lt_wallet:['play','family'],
@@ -124,7 +124,7 @@
   const dropNote=()=>{const l=S.log&&S.log[0]&&S.log[0].l;if(!l)return;for(let i=l.length-1;i>=0;i--)if(l[i].c==='ev'&&!/[+-]\s*\d/.test(l[i].t)){l.splice(i,1);return}};
   window.__qFilter=function(chain){
     if(!S.pending)return;const k=String(S.pending);
-    if(k==='job_life'||/^(cl_grad|sl_gradUniv)/.test(k))return;
+    if(k==='job_life'||k==='salon_ui'||/^(cl_grad|sl_gradUniv)/.test(k))return;
     /* 고등학교 고르기는 중학교 장면으로 센다(중학교 졸업 무렵 나온다) */
     if(k==='hs'&&S.qb&&S.qb.middle){const m=S.qb.middle;m.used.career=(m.used.career||0)+1;m.n++;m.seen.hs=1;S.qEvStep=true;return}
     const b=book();if(!b)return;const q=quota(key());const c=evCat(k);

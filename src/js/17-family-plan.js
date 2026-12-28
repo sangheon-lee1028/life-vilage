@@ -2,10 +2,7 @@
  * 아이는 '낳기'를 직접 시키는 것이 아니라 가족으로 찾아온다. 표현은 일상·감정 위주.
  * 결혼 상태, 19세 이상, 식구 3명까지. 새 식구는 addKid(20-choices.js)로 들어온다. 장면은 77-scenes-family-plan.js */
 Object.assign(ACT,{familyplan:{n:'가족 계획',i:'👨‍👩‍👧',fx:{}}});
-Object.assign(SAY_OK,{familyplan:['우리 가족이 늘어나면 좋겠다.','같이 이야기해 볼까.','새 식구를 맞이할 준비를 해 볼게.']});
-Object.assign(SAY_NO,{familyplan:['아직은 둘이 지내고 싶어.','조금 더 생각해 볼게.']});
 Object.assign(NARR,{familyplan:n=>`${ga(n)} 배우자와 앞으로의 가족에 대해 이야기를 나눴다.`});
-KEY.unshift(['familyplan',/가족\s*계획|아이\s*(를\s*)?(갖|가지|만들|원해)|아기\s*(를\s*)?(갖|가지|만들)|새\s*식구|임신\s*준비/]);
 
 const FAMILY_MAX=3;
 const kidsN=()=>(S.kidsList||[]).length;

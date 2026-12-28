@@ -103,14 +103,14 @@ APPLY.career={};
 /* ---- 해외여행(일본·중국·유럽·이집트·미국)과 여행 가이드·승무원 루트 ---- */
 const DEST={
  kr:{n:'국내',cost:80},
- jp:{n:'일본',cost:150,ov:true,kw:/일본|도쿄|오사카|교토|후지/},
- cn:{n:'중국',cost:130,ov:true,kw:/중국|베이징|상하이|만리장성/},
- eu:{n:'유럽',cost:300,ov:true,kw:/유럽|파리|런던|로마|에펠/},
- eg:{n:'이집트',cost:250,ov:true,kw:/이집트|피라미드|카이로/},
- us:{n:'미국',cost:350,ov:true,kw:/미국|뉴욕|하와이|LA/},
- ru:{n:'러시아',cost:280,ov:true,kw:/러시아|모스크바|시베리아/},
- br:{n:'브라질',cost:330,ov:true,kw:/브라질|리우|삼바/},
- au:{n:'호주',cost:300,ov:true,kw:/호주|시드니|오스트레일리아/}
+ jp:{n:'일본',cost:150,ov:true},
+ cn:{n:'중국',cost:130,ov:true},
+ eu:{n:'유럽',cost:300,ov:true},
+ eg:{n:'이집트',cost:250,ov:true},
+ us:{n:'미국',cost:350,ov:true},
+ ru:{n:'러시아',cost:280,ov:true},
+ br:{n:'브라질',cost:330,ov:true},
+ au:{n:'호주',cost:300,ov:true}
 };
 function pickDest(){
   /* 신이 목적지를 말했으면 무조건 간다(나이·돈이 모자라도). 대신 대가를 치른다. 말하지 않았을 때만 형편에 맞게 고른다. */
@@ -141,14 +141,6 @@ NARR.travel=n=>{
   return pick(T[S.dest||'kr']);
 };
 /* ---- 놀이공원·수영장 / 괴롭힘·일탈 루트 ---- */
-Object.assign(SAY_OK,{
- amuse:['놀이공원이라니! 완전 신난다!','롤러코스터 타러 가자!'],
- pool:['수영장 가자! 물놀이 최고지!','시원하게 놀다 와야겠다.'],
- bully:['…그래. 시키는 대로 할게.'],
- smoke:['…몰래 한 대만.'],
- drink:['…딱 한 잔만.']
-});
-Object.assign(SAY_NO,{amuse:['오늘은 사람 많은 데 싫어.'],pool:['물은 별로야.'],bully:['그건 좀…'],smoke:['그건 안 돼.'],drink:['그건 안 돼.']});
 NARR.amuse=n=>pick([`${ga(n)} 놀이공원에서 롤러코스터를 연달아 탔다! 🎢`,`${eun(n)} 대관람차 위에서 도시의 야경을 내려다봤다. 🎡`,`${ga(n)} 솜사탕을 들고 퍼레이드를 구경했다. 🎠`]);
 NARR.pool=n=>pick([`${ga(n)} 워터파크 슬라이드를 신나게 타고 내려왔다. 💦`,`${eun(n)} 튜브를 타고 유수풀을 둥둥 떠다녔다. 🏖️`,`${ga(n)} 파도풀에서 친구들과 물장구를 쳤다. 🌊`]);
 NARR.bully=n=>`${eun(n)} 무리와 함께 약한 친구를 괴롭혔다. 😠 (일탈)`;
@@ -182,19 +174,13 @@ APPLY.remorse={
  rage:()=>{playD('schoolcommittee');S.delinq=cl((S.delinq||0)+8);S.record=(S.record||0)+1;applyFx({mental:-3});return `화를 냈다가 일이 더 커졌다. (생활기록부 +1, 일탈 지수 +8) 학교 처분: ${penalize()}`}
 };
 CH.quit={title:'🚭 이대로 괜찮을까?',text:s=>`${s.name}의 몸이 보내는 경고가 심상치 않다. 끊어볼까?`,opts:[
-  {id:'try',label:'끊어본다',desc:'의지가 필요해요. 💌 응원이 큰 힘이 돼요'},
+  {id:'try',label:'끊어본다',desc:'의지가 필요해요.'},
   {id:'keep',label:'그냥 계속한다',desc:'몸이 점점 상할 수 있어요'}]};
 APPLY.quit={
  try:()=>{const p=.5-((S.smoke||0)+(S.drink||0))/300+S.trust/300;if(Math.random()<p){S.smoke=0;S.drink=0;applyFx({mental:3,happy:2,health:3});S.hist.push(`${S.year} 담배와 술을 끊었다`);return '독하게 마음먹고 끊어냈다! 몸이 한결 가벼워졌다. (건강 +3)'}S.smoke=Math.max(0,(S.smoke||0)-10);S.drink=Math.max(0,(S.drink||0)-10);applyFx({mental:-3});return '끊으려 했지만 쉽지 않았다. 그래도 조금은 줄었다. (멘탈 -3)'},
  keep:()=>'계속하기로 했다. 몸이 보내는 신호는 외면한 채…'
 };
 /* ---- 밤 문화 · 소개팅 · 과팅 · 연인의 바람 · 범죄와 처벌 ---- */
-Object.assign(SAY_OK,{
- club:['클럽? 한번 가보자!','오늘은 음악에 취해볼래.'],hunting:['한잔하러 가볼까.','오늘 분위기 좋은데?'],
- blind:['소개팅… 떨리지만 나가볼게.','좋은 사람이면 좋겠다.'],gwating:['과팅이라니, 설렌다!','우리 과 친구들이랑 같이 가자.'],
- steal:['…한 번만이야.'],murder:['…돌이킬 수 없겠지.']
-});
-Object.assign(SAY_NO,{club:['시끄러운 건 싫어.'],hunting:['그런 데는 좀…'],blind:['소개팅은 부담돼.'],gwating:['과팅은 쑥스러워.'],steal:['그건 안 돼.'],murder:['그것만은 안 돼.']});
 NARR.club=n=>pick([`${ga(n)} 클럽에서 음악에 몸을 맡기고 밤새 춤췄다. 🪩`,`${eun(n)} 친구들과 클럽 입구에서 줄을 서 들어갔다. 🪩`]);
 NARR.hunting=n=>pick([`${ga(n)} 헌팅포차에서 친구들과 어울렸다. 말을 거는 사람들도 있었다. 🍻`,`${eun(n)} 포장마차 같은 포차에서 시끌벅적한 밤을 보냈다. 🍻`]);
 NARR.blind=n=>pick([`${ga(n)} 소개팅에 나갔다. 어색한 인사가 오갔다. 💝`,`${eun(n)} 떨리는 마음으로 소개팅 카페에 앉았다. 💝`]);
@@ -213,7 +199,6 @@ function ensureKids(){
   if(!S)return;S.kidsList=S.kidsList||[];
   while(S.kids>S.kidsList.length){const male=Math.random()<.5;S.kidsList.push({name:pick(male?KID_M:KID_F),male,born:Math.max(2019,S.year-1),bond:40})}
 }
-Object.assign(SAY_OK,{family:['오늘은 아이랑 놀아줘야지.','아이 웃음소리가 제일 좋아.']});Object.assign(SAY_NO,{family:['오늘은 좀 피곤해…']});
 NARR.family=n=>pick([`${ga(n)} 아이와 블록을 쌓으며 하루종일 놀아줬다. 👨‍👩‍👧`,`${eun(n)} 아이에게 동화책을 읽어줬다. 📖`,`${ga(n)} 아이 손을 잡고 동네를 산책했다. 🌳`]);
 CH.parenting={title:'👶 새 식구, 어떻게 키울까?',text:s=>{const k=(s.kidsList||[])[0];return `${k?k.name:'아이'}${k&&batch(k.name)?'이':'가'} 가족이 되었다. 육아 방식을 정해야 한다.`},opts:[
  {id:'self',label:'직접 돌본다 (육아휴직·전업 육아)',desc:'아이와 유대가 깊어지지만 수입과 커리어가 줄어요'},
@@ -224,7 +209,6 @@ APPLY.parenting={
  daycare:()=>{S.parenting='daycare';S.hist.push(`${S.year} 돌봄 서비스를 이용하기로 했다`);return '어린이집과 돌봄 서비스를 이용하기로 했다. 일과 육아의 균형을 찾아간다.'},
  family:()=>{S.parenting='family';S.hist.push(`${S.year} 양가 도움으로 육아`);return '양가 부모님께 도움을 받기로 했다. 든든하지만 조율이 필요하다.'}
 };
-Object.assign(SAY_OK,{hit:['…한 대만 때리면 돼.']});Object.assign(SAY_NO,{hit:['그건 안 돼.']});
 NARR.hit=n=>`${ga(n)} 홧김에 옆에 있던 친구를 때렸다. 👊 (학교폭력)`;
 const PEN=['서면 사과와 교내 봉사','학교 봉사와 출석 정지','강제 전학 처분'];
 function penalize(){const r=Math.min(Math.max(S.record||1,1),3);if(r===1)playD('schoolservice');else if(r===2)playD('schoolsuspend');if(r===1)applyFx({mental:-2});else if(r===2)applyFx({grade:-4,mental:-3});else applyFx({grade:-6,mental:-5,social:-6});return PEN[r-1]}

@@ -63,6 +63,7 @@
     /* 중·고등학생은 취미·게임, 스무 살부터는 여행·공연 카드가 가끔 낀다. 쇼핑은 드물게 */
     const extra=(list,p)=>{const c=list.filter(a=>ACT[a]&&!has(a)&&!invalid(a)&&(grown()||okq(a)));if(c.length&&out.length<3&&Math.random()<p)out.push(c[Math.floor(Math.random()*c.length)])};
     if(['middle','high'].includes(S.stage))extra(['hobby','game'],.7);
+    if(S.year-2000>=16)extra(['salon','looks'],.1);   /* 미용실·외모 가꾸기 */
     if(grown()){extra(['travel','concert'],.3);extra(['shop'],.08)}   /* 장면 칸과 상관없이 가끔(89e 에서 추가 장면으로 센다) */
     for(let i=0;i<40&&out.length<3;i++){let a;try{a=freeChoice()}catch(e){a='rest'}if(a==='shop')continue;if(a&&ACT[a]&&!has(a)&&!invalid(a)&&okq(a))out.push(a)}
     for(const a of ['rest','study','groupstudy','exercise','hangout','date','work'])if(out.length<3&&!has(a)&&!invalid(a)&&okq(a))out.push(a);
@@ -107,13 +108,13 @@
       const card=(a,ic,n,d,cls)=>`<button class="mc${cls||''}" data-a="${a}"><div class="ic">${ic}</div><b>${n}</b><span>${d}</span></button>`;
       /* 연애 안의 두 번째 선택 */
       /* 두 번째 선택: 운동·친구·알바·연애는 무엇을 할지 고른다(공부·일에 집중은 바로 진행) */
-      const SUB={exercise:'🏃 어떤 운동을 할까?',hangout:'🍻 친구들과 뭘 할까?',parttime:'💼 무슨 알바를 할까?',hobby:'🎨 어떤 취미를 할까?',game:'🎮 어떤 게임을 할까?',shop:'🛍️ 무엇을 살까?',concert:'🎤 어떤 공연을 볼까?',travel:'✈️ 어디로 여행 갈까?',love:'💞 연애 · 무엇을 할까?',date:'💑 어디서 데이트할까?'};
+      const SUB={looks:'💉 어떻게 가꿀까?',exercise:'🏃 어떤 운동을 할까?',hangout:'🍻 친구들과 뭘 할까?',parttime:'💼 무슨 알바를 할까?',hobby:'🎨 어떤 취미를 할까?',game:'🎮 어떤 게임을 할까?',shop:'🛍️ 무엇을 살까?',concert:'🎤 어떤 공연을 볼까?',travel:'✈️ 어디로 여행 갈까?',love:'💞 연애 · 무엇을 할까?',date:'💑 어디서 데이트할까?'};
       const LOVE=['date','confess','blind','gwating','family','familyplan'];
       let subItems=[];
       const open_=m=>{const ok=o=>!(o.lock&&o.lock(S));subItems=[];
         const add=(ic,n,d,v)=>subItems.push({ic,n,d,v});
         const fromDetail=a=>{for(const o of DETAIL[a].opts()){if(!ok(o))continue;const ic=o.label.split(' ')[0],n=o.label.slice(ic.length+1);
-          add(ic,n,o.desc||'',o.act?{act:o.actId||o.id,det:o.detail||null,once:!['amuse','pool'].includes(o.actId||o.id)}:{act:a,det:o.id,sport:a==='exercise'?o.id:null,dest:a==='travel'?o.id:null})}};
+          add(ic,n,o.desc||'',o.act?{act:o.actId||o.id,det:o.detail||null,once:!['amuse','pool'].includes(o.actId||o.id)}:{act:a,det:o.id,sport:a==='exercise'?o.id:null,dest:a==='travel'?o.id:null,once:a==='looks'})}};
         try{
           if(m==='love'){
             if(S.partner&&!invalid('date'))add('💑','데이트한다','어디서 만날지 골라요',{next:'date'});
@@ -146,6 +147,7 @@
         if(a&&LOVE.includes(a)&&mil!==true&&open_('love'))return;
         if(a&&SUB[a]&&!mil&&open_(a))return;
         el.remove();el=null;
+        if(a==='salon')window.__stepOnce=true;   // 미용실은 한 번만 간다
         window.__stepAct=a;res(a)};
       /* 멈춤을 누르거나 다른 창이 끼어들면 닫힌다 */
       const watch=setInterval(()=>{if(!el){clearInterval(watch);return}if(!window.__auto||(S&&S.pending)||(S&&S.over)){clearInterval(watch);if(el){el.remove();el=null}res(null)}},300);

@@ -13,7 +13,7 @@ const page=(g,x,z,c)=>bk(g,.5,.02,.38,c||0xfafaf4,x,.02,z);
 addP(['study'],'table',g=>{for(let i=0;i<4;i++){const b=bk(g,.36,.07,.28,[0xcc4a4a,0x4a7acc,0x4acc8a,0xe0b04a][i],-.46,.05+i*.07,-.02);b.rotation.y=(i-1.5)*.08}page(g,.02,.1,0xfffaf0).scale.set(.84,1,.8);bk(g,.01,.02,.3,0x8a6a4a,.02,.03,.1);const pc=bk(g,.03,.03,.26,0xffe84a,.3,.03,.18);pc.rotation.y=.5;mug(g,.46,-.08,0xe8dcc4)});
 /* 스펙 쌓기: 포트폴리오 태블릿과 서류를 책상 위에 놓는다. 집마다 책상 자리가 달라 [x, 책상면 높이, z]를 정해 둔다 */
 addP(['jobprep'],'table',g=>{bk(g,.55,.03,.42,0x2a2a32,-.42,.02,0);glow(.49,.01,.36,0xff8fb8,-.42,.042,0,g);bk(g,.04,.03,.34,0x333340,-.02,.02,.02);for(let i=0;i<4;i++){const p=bk(g,.34,.012,.42,[0xfff6d8,0xd8f0ff,0xffe0e0,0xfafaf4][i],.4+i*.03,.01+i*.012,0);p.rotation.y=-.08*i}});
-const DESK_AT={'home:rich':[-4.8,1.25,-5.4],'home:mid':[-3.3,1.21,-4.6],'home:poor':[-2.2,1.04,-3.2],home_goshiwon:[-1.7,1.05,-3.2],home_share:[-5,1.16,-4.6],home_oneroom:[-3,1.16,-3.5],home_jeonse:[-6,1.16,-5.6],home_newly:[-4.2,1.16,-4.6]};
+const DESK_AT={'home:rich':[-4.8,1.25,-5.4],'home:mid':[-3.3,1.21,-4.6],'home:poor':[-2.2,1.04,-3.2],home_share:[-5,1.16,-4.6],home_jeonse:[-6,1.16,-5.6],home_newly:[-4.2,1.16,-4.6]};
 /* 게임 */
 addP(['gamepc'],'desk',g=>{const a=glow(.5,.34,.02,0xff4fd8,-.28,.3,-.1,g),b=glow(.5,.34,.02,0x4fd8ff,.28,.3,-.1,g);bk(g,.5,.34,.03,0x15151c,-.28,.3,-.12);bk(g,.5,.34,.03,0x15151c,.28,.3,-.12);bk(g,.7,.02,.18,0x222,0,.03,.12);glow(.5,.01,.12,0xff4fd8,0,.045,.12,g);bk(g,.3,.05,.3,0x15151c,.7,.05,.1);bk(g,.22,.2,.1,0x333,-.7,.12,.1);return{tick:T=>{setC(a,Math.sin(T*3)>0?0xff4fd8:0x8a2a7a);setC(b,Math.sin(T*3+1.5)>0?0x4fd8ff:0x2a7a8a)}}});
 addP(['gameconsole'],'desk',g=>{const tv=glow(.9,.54,.02,0x3a7aff,0,.4,-.12,g);bk(g,.96,.6,.04,0x15151c,0,.4,-.14);bk(g,.3,.04,.2,0x333,0,.04,-.1);for(const dx of[-.3,.3]){bk(g,.16,.04,.1,[0xcc4a4a,0x2a5fa8][dx<0?0:1],dx,.04,.2)}bk(g,.5,.1,.3,0xf6f6f0,.7,.06,.0);return{tick:T=>{setC(tv,[0x3a7aff,0xff6a3a,0x4acc8a,0xffd23f][Math.floor(T*1.2)%4])}}});
@@ -35,7 +35,7 @@ const board=(g,x,z,w,h,draw,ry)=>{bk(g,w+.08,h+.08,.06,0x6a4a2a,x,h/2+.5,z);canv
 const txt=(t,sub,bg)=>(c,w,h)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.font="bold "+Math.floor(h*.32)+"px 'Malgun Gothic',sans-serif";c.fillText(t,w/2,h*.4);c.font=Math.floor(h*.17)+"px 'Malgun Gothic',sans-serif";c.fillText(sub,w/2,h*.75)};
 /* ---- 무대에서 쓰는 관리 ---- */
 const ACTG={};
-const DESK_Y={home_goshiwon:1.07,home_share:1.17,home_oneroom:1.17,home_jeonse:1.17,home_newly:1.17};
+const DESK_Y={home_share:1.17,home_jeonse:1.17,home_newly:1.17};
 function deskY(){if(S.scene==='home')return S.wealth==='rich'?1.27:S.wealth==='poor'?1.08:1.23;return DESK_Y[S.scene]||1.2}
 function updateActProps(){
   const a=S.act,def=a&&ACTP[a],homeLike=S.scene==='home'||S.scene.startsWith('home_');

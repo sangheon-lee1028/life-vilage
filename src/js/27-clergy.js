@@ -2,11 +2,8 @@
  * 종교(25-religion.js)를 열심히 다니면 목사(개신교)·승려(불교) 루트가 열린다. 천주교 사제 루트는 아직 없다.
  * 사이비는 가상의 '새빛 구원회'만 쓰며 실제 종교·단체와 무관하다. 사이비는 신도와 가족의 삶을 무너뜨리는 해로운 것으로 그리고,
  * 위험 신호·탈퇴 선택·대가(체포·재판)를 함께 보여 준다. 교주 루트는 '어두운 길'의 하나다. 장면은 84-scenes-clergy.js. */
-Object.assign(ACT,{clergy:{n:'성직 루트',i:'🕊️',fx:{}},cultlead:{n:'교단 운영',i:'🌑',fx:{}}});
-Object.assign(SAY_OK,{clergy:['이 길이 내 소명인 것 같아.','마음을 정했어.'],cultlead:['사람들이 나를 따르고 있어…']});
-Object.assign(SAY_NO,{clergy:['아직 확신이 서지 않아.'],cultlead:['이건 옳지 않아…']});
-Object.assign(NARR,{clergy:n=>`${ga(n)} 자신의 소명에 대해 오래 생각했다.`,cultlead:n=>`${ga(n)} 교단의 일을 살폈다.`});
-KEY.unshift(['clergy',/교주\s*(가|되|돼|만들)|목사\s*(가|되|돼|루트)|신학|전도사|출가|스님\s*(이|되|돼)|승려|행자|수계|환속|성직/],['cultlead',/교단\s*(운영|해산)|포교|헌금\s*(독려|걷|모)|합숙|신도\s*(상담|돌봄)|교단.*(수련|집필|돌봄|봉사)|사이비\s*교단\s*운영/]);
+Object.assign(ACT,{});
+Object.assign(NARR,{});
 
 const PCOLD={cult:'새빛 구원회'};
 const clS=s=>{s.cl=s.cl||{path:null,step:0,t:0,cap:0};return s.cl};
@@ -48,59 +45,11 @@ function startLead(s,how){
   setJob(s,'종교','교주',0);s.hist.push(`${s.year} 교단 "${s.lead.name}" ${how==='간부'?'간부에서 교주로':'을(를) 세웠다'}`);
   addLog(`🌑 "${s.lead.name}"의 교주가 되었다. 신도들은 나를 믿고 따른다. 그 믿음 위에 삶을 걸었다는 사실이 무겁다. ※ 사이비 교단은 신도와 가족의 삶을 무너뜨리는 범죄가 되기 쉬워요.`,'big');
 }
-DETAIL.cultlead={group:true,title:'🌑 교단 운영 (신도의 삶이 걸려 있어요)',opts:()=>{const L=S.lead||{};return [
- GOX('cultlead','📣 포교','신도를 늘려요 · 위험 ↑','preach'),
- GOX('cultlead','💰 헌금 독려','큰돈 · 신도의 생활이 무너져요 · 위험 ↑↑','collect'),
- GOX('cultlead','🏕️ 합숙 수련','충성심 ↑ · 위험 ↑','camp'),
- GOX('cultlead','🤝 신도 상담·돌봄','위험 ↓ · 양심이 조금 편해져요','care'),
- GOX('cultlead','🏳️ 교단 해산·자수','신도에게 피해를 돌려주고 책임져요','dissolve')]}};
 /* ---------- 성직 루트 패널 ---------- */
 const faithOK=(f,n)=>()=>S.faith===f&&S.rel&&(S.rel[f]||0)>=n?null:`${FAITH[f].n}를 ${n}번 이상 열심히 다녀야 해요`;
 const needStep=(p,st,t)=>()=>{const c=clS(S);return c.path===p&&c.step===st?((c.t||0)>=(t||0)?null:`${t}계절 더 필요해요 (${c.t||0}/${t})`):'이전 단계를 먼저 거쳐요'};
-DETAIL.clergy={group:true,title:'🕊️ 성직 루트 (소명을 따라 걷는 길)',opts:()=>{const c=clS(S),age=S.year-2000;return [
- GOX('clergy','🎓 신학대학원 진학 (목사 루트)','-150만원 · 개신교를 열심히 다녀야 해요 · 19세부터','seminary',()=>c.path?'이미 성직의 길을 걷고 있어요':(age<19?'만 19세부터 입학할 수 있어요':faithOK('christian',3)())),
- GOX('clergy','📖 전도사로 사역','월급 120 · 신학생 2계절 뒤','evangelist',needStep('pastor',1,2)),
- GOX('clergy','✝️ 목사 안수','월급 400 · 전도사 4계절 뒤 · 24세부터','ordain',()=>age<24?'만 24세부터 받을 수 있어요':needStep('pastor',2,4)()),
- GOX('clergy','⛪ 교회 개척','-300만원 · 담임 목사 · 월급 550','plant',()=>S.money<300?'자금 300만원 필요':needStep('pastor',3,0)()),
- GOX('clergy','🙏 설교 준비·심방','정치적 자본 아닌 마음의 자본 ↑ · 멘탈 ↑','pduty',()=>clS(S).path==='pastor'?null:'목사 루트에서만'),
- GOX('clergy','🛕 출가 (승려 루트)','연인·가정이 없을 때 · 불교를 열심히 다녀야 해요 · 19세부터','monkenter',()=>c.path?'이미 성직의 길을 걷고 있어요':(age<19?'만 19세부터 출가할 수 있어요':(S.partner||S.married||(S.kidsList||[]).length?'연인이나 가정이 있으면 출가하기 어려워요':faithOK('buddhist',3)()))),
- GOX('clergy','📿 사미(니)계 수계','출가 2계절 뒤 · 정식 수행자의 첫걸음','novice',needStep('monk',1,2)),
- GOX('clergy','🪷 구족계 수계 (스님)','사미 5계절 뒤 · 20세부터','full',()=>age<20?'만 20세부터 받을 수 있어요':needStep('monk',2,5)()),
- GOX('clergy','🧘 안거 수행·정진','묵언과 참선 · 멘탈 ↑↑','zen',()=>clS(S).path==='monk'?null:'승려 루트에서만'),
- GOX('clergy','⚠️ 교리를 왜곡해 개인 교단을 만든다','타락의 길 · 신도의 삶이 걸려요 · 큰 위험','corrupt',()=>(clS(S).path==='pastor'&&clS(S).step>=3)?null:'목사가 된 뒤에만 보이는 유혹이에요'),
- GOX('clergy','🚪 성직을 내려놓기 (환속·사임)','일상으로 돌아와요','leave',()=>c.path?null:'성직의 길을 걷고 있지 않아요')]}};
 
 /* ---------- 실행 ---------- */
-function clergyAction(a,L,n){
-  if(a!=='clergy'&&a!=='cultlead')return;
-  let id=S.lastDetailId;S.lastDetailId=null;
-  const play=sc=>{V.act=sc;V.start=performance.now();V.until=V.start+SCENE_MS};
-  const c=clS(S);
-  if(a==='clergy'){
-    if(!id){const t=S.cmdText||'';id=/교주|교단/.test(t)?'found':/스님|출가|승려|행자/.test(t)?'monkenter':/환속|내려놓/.test(t)?'leave':/목사|신학|전도사/.test(t)?'seminary':null}
-    const o=[...DETAIL.clergy.opts(),...DETAIL.dark2.opts()].find(o=>o.actId==='clergy'&&o.detail===id),why=o&&o.lock&&o.lock();
-    if(!o||why){L(`지금은 할 수 없다${why?': '+why:''}`,'');return}
-  }
-  if(a==='cultlead'&&S.lead){if(typeof cultOps==='function')cultOps(id,L,n);return}
-  if(a==='cultlead'&&!S.lead)return;
-  if(a!=='clergy')return;
-  if((id==='pduty'||id==='zen')&&clMomentStart(id,L,c)){S.cl=c;return}
-  if(id==='seminary'){c.path='pastor';c.step=1;c.t=0;S.money=Math.max(0,S.money-150);setJob(S,'종교','신학생',40);S.hist.push(`${S.year} 신학대학원에 진학했다`);applyFx({mental:2,spec:3});L('🎓 신학대학원에 진학했다. 성경과 신학, 사람을 섬기는 일을 배워 가는 길이 시작됐다. (스펙 +3, 멘탈 +2, -150만원)','big');play('seminary')}
-  if(id==='evangelist'){c.step=2;c.t=0;setJob(S,'종교','전도사',120);S.hist.push(`${S.year} 전도사로 사역을 시작했다`);applyFx({happy:3,spec:2});L('📖 교육전도사가 되어 아이들과 청년들을 만나기 시작했다. (행복 +3, 스펙 +2)','big');play('pulpit')}
-  if(id==='ordain'){c.step=3;c.t=0;setJob(S,'종교','목사',400);S.hist.push(`${S.year} 목사 안수를 받았다`);applyFx({happy:12,mental:6,spec:4});L('✝️ 목사 안수를 받았다. 원로 목사님들의 안수 기도 아래 무릎을 꿇은 순간 눈물이 흘렀다. 이제 성도들을 섬기는 목사다. (행복 +12, 멘탈 +6, 스펙 +4)','big');play('ordination')}
-  if(id==='plant'){c.step=4;S.money=Math.max(0,S.money-300);setJob(S,'종교','담임 목사',550);S.hist.push(`${S.year} 교회를 개척했다`);applyFx({happy:8,mental:3});L('⛪ 작은 상가 한 칸에서 교회를 개척했다. 첫 주일 예배에는 열두 명이 모였다. (행복 +8, 멘탈 +3, -300만원)','big');play('pulpit')}
-  if(id==='pduty'){c.cap=(c.cap||0)+3;applyFx({mental:3,social:3,happy:2});L('🙏 새벽에 설교를 준비하고 오후에는 어르신 댁을 찾아 심방했다. 작은 위로가 큰 힘이 되는 걸 보았다. (멘탈 +3, 인맥 +3, 행복 +2)','big');play('pulpit')}
-  if(id==='monkenter'){
-    const was=S.partner;S.partner=false;S.married=false;c.path='monk';c.step=1;c.t=0;setJob(S,'수행','행자',0);S.hist.push(`${S.year} 출가하여 행자가 되었다`);
-    applyFx({mental:4,social:-8,happy:-2});L(`🛕 세속의 인연을 내려놓고 출가했다. ${was?'연인과 이별하는 일은 마음이 아팠지만 ':''}머리를 깎고 회색 옷을 입은 순간, 이상하게 마음이 고요해졌다. (멘탈 +4, 인맥 -8)`,'big');play('monkenter')}
-  if(id==='novice'){c.step=2;c.t=0;setJob(S,'수행',S.male?'사미':'사미니',0);S.hist.push(`${S.year} 사미계를 받았다`);applyFx({mental:5,happy:3});L('📿 사미계를 받고 정식 수행자의 첫걸음을 내디뎠다. 계율을 지켜 가겠다고 다짐했다. (멘탈 +5, 행복 +3)','big');play('monkenter')}
-  if(id==='full'){c.step=3;c.t=0;setJob(S,'수행',S.male?'스님 (비구)':'스님 (비구니)',0);S.hist.push(`${S.year} 구족계를 받고 스님이 되었다`);applyFx({mental:8,happy:6});L('🪷 구족계를 받아 정식 스님이 되었다. 계단에서 울려 퍼진 독경 소리가 오래 귓가에 남았다. (멘탈 +8, 행복 +6)','big');play('zenhall')}
-  if(id==='zen'){c.cap=(c.cap||0)+4;applyFx({mental:5,health:-1,social:-1});L('🧘 선방에서 안거에 들어 말없이 앉아 있었다. 처음엔 다리가 저렸지만 어느 순간 생각이 잠잠해졌다. (멘탈 +5, 체력 -1)','big');play('zenhall')}
-  if(id==='corrupt'){startLead(S,'세움');c.path='cult';c.step=0;L('⚠️ 교리를 자기 입맛대로 바꾸어 개인 교단을 세웠다. 성도들을 위하던 마음은 어느새 사라지고 있었다.','big');play('cultsermon')}
-  if(id==='found'){startLead(S,'세움');c.path='cult';c.step=0;play('cultsermon')}
-  if(id==='leave'){const was=S.job&&S.job.title;c.path=null;c.step=0;c.t=0;S.job=null;S.stage='hunt';S.stageT=0;S.hist.push(`${S.year} ${was}의 길을 내려놓고 일상으로 돌아왔다`);applyFx({mental:-3});L(`🚪 ${was||'성직'}의 길을 내려놓고 일상으로 돌아왔다. 아쉬움과 홀가분함이 함께 밀려왔다. (멘탈 -3)`,'big');play('heartfelt')}
-  S.cl=c;
-}
 /* tick: 성직 단계 시간, 교주 수입과 위험, 사이비 모임 후폭풍 */
 function clergyUpkeep(){
   const c=S.cl;if(c&&c.path&&c.path!=='cult')c.t=(c.t||0)+1;

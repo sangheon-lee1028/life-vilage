@@ -27,10 +27,9 @@ minigames/                 직업 미니게임
 tools/route_modules.json   재능별로 나눠 부르는 코드 목록
 assets/                    그림 (events / jobs / endings)
 tools/                     점검·도우미 스크립트
-_archive/                  안 쓰는 옛 파일
 ```
 
-`src/` 에는 예전 2D 판(신의 관전) 코드가 일부 섞여 있어요. 2D 판은 더 만들지 않습니다(`BUILD_GOD=1` 로만 빌드).
+`src/` 는 게임 진행 코드이고 화면은 `src3d/` 가 맡아요. 예전 2D 판(신의 관전)은 없앴습니다.
 
 ## 코드가 합쳐지는 방식
 

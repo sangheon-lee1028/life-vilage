@@ -1,10 +1,7 @@
 """src/ 를 합쳐 결과물을 만든다.   사용법:  python build.py
                                    (로딩 시간 측정용:  PROF=1 python build.py → 파일마다 실행 시각을 window.__PT 에 남긴다)
 
- [신의 관전]  (참고용으로 그대로 둔다)
-   src/style.css · src/body.html · src/js/NN-*.js  → index.html, publish-god-view.html
-
- [인생 마을]  3D 마을이 중심인 새 게임. 같은 게임 엔진(src/js)을 쓰고 화면만 다르다.
+ [인생 마을]  3D 마을이 중심인 게임. 게임 엔진은 src/js, 화면은 src3d.
    src/style.css + src3d/style.css · src3d/body.html · src/js/*.js + src3d/js/*.js + world3d/src(3D)
    → village.html (로컬), publish-village.html (Artifact 게시용, doctype/html/head/body 래퍼 없음)
 """
@@ -421,21 +418,12 @@ def assemble(title, css_files, body_file, js_dirs, outs):
             f.write(text)
     return len(files), len(full), len(publish)
 
-def build():
-    return assemble('신의 관전', ['src/style.css'], 'src/body.html', ['src/js'],
-                    ['index.html', 'publish-god-view.html'])
-
 def build_village():
     return assemble('인생 마을', ['src/style.css', 'src3d/style.css'], 'src3d/body.html',
                     [os.path.join('src', 'js'), os.path.join('src3d', 'js')],
                     ['village.html', 'publish-village.html'])
 
 if __name__ == '__main__':
-    # 신의 관전(index.html)은 더 쓰지 않아 기본으로는 만들지 않는다. 필요하면: BUILD_GOD=1 python build.py
-    # (주의: 마을에서 뺀 직업 코드를 지웠으므로 신의 관전에서는 그 직업들이 빠진다. 지운 코드는 _archive/removed_jobs_20261130/)
-    if os.environ.get('BUILD_GOD') == '1':
-        n, a, b = build()
-        print(f'[신의 관전] js {n}개 → index.html {a:,}자, publish-god-view.html {b:,}자')
     n, a, b = build_village()
     print(f'[인생 마을] js {n}개 → village.html {a:,}자, publish-village.html {b:,}자')
     ts = tidy_bake_stale()
