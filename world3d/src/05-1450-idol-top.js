@@ -69,7 +69,7 @@
 
   /* ===== 🌏 4~5단계: 월드투어 돔 공연 — 응원봉 바다가 한 색으로 물결친다, 이동 무대 ===== */
   (function(){
-    const k=init(GK('idol_dome',60,42,26,0x0a0a14,0x05050c,0xff6ab0,'concrete',{pos:[30,17,30],look:[0,4,-4]},{hemi:.5,sun:.2},0x020208));const{B,M,zb}=k;k.o.wide=1;   // 돔 전체가 보이게 주인공 쪽으로 당기지 않는다
+    const k=init(GK('idol_dome',60,42,26,0x0a0a14,0x05050c,0xff6ab0,'concrete',{pos:[30,17,30],look:[0,4,-4]},{hemi:.5,sun:.2},0x020208,{x:0,y:1.6,z:13,yaw:0}));const{B,M,zb}=k;k.o.wide=1;   // 돔 전체가 보이게 주인공 쪽으로 당기지 않는다
     k.ticks.push(()=>{if(scene.background.setHex)scene.background.setHex(0x020208);scene.fog.color.setHex(0x020208)});
     B(24,2,9,0x14141a,0,1,-14);B(30,16,1,0x0a0a10,0,10,-19);const led=[];for(let c=0;c<14;c++)for(let r=0;r<7;r++)led.push(G(2,2,.06,0xff6ab0,-13+c*2,3+r*2,-18.4,k.root));
     canvasPlane(22,3,1760,240,(c,w,h)=>{c.font='bold 170px sans-serif';c.textAlign='center';const g=c.createLinearGradient(0,0,w,0);g.addColorStop(0,'#ff6ab0');g.addColorStop(.5,'#fff');g.addColorStop(1,'#6ad8ff');c.fillStyle=g;c.fillText('WORLD TOUR · TOKYO DOME',w/2,180)},k.root,0,21.4,-18.3);
