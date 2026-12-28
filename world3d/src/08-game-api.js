@@ -21,21 +21,20 @@ function camCheck(){
   const res=[],keepE=CAMP.enter,keepS=CAMP.scene;CAMP.scene=S.scene;
   for(const t of[0,30]){
     CAMP.enter=performance.now()-t*1000;let pos,look,name='고정';
-    const pc=window.__noCamPreset?null:camPreset(o);
-    if(pc){pos=pc.pos.clone();look=pc.look.clone();name=(pc.name||'')+'/'+(window.__camInfo&&window.__camInfo.mv||'')}
-    else{pos=new V(o.cx+o.cam.pos[0],o.cam.pos[1],o.cam.pos[2]);look=new V(o.cx+o.cam.look[0],o.cam.look[1],o.cam.look[2])}
+    /* 게임이 실제로 놓는 자리를 본다: 구도를 고른 뒤 화면 넓히기·거리 당기기·벽 앞 멈춤까지 거친 것 */
+    aimCamera(true);pos=camGoal.pos.clone();look=camGoal.look.clone();if(CAMP.last)name=(CAMP.last.name||'')+'/'+(window.__camMove||'');
     tc.position.copy(pos);tc.lookAt(look);tc.updateMatrixWorld(true);
     const pt=dy=>{const q=m.clone();q.y+=dy*sc*(sit&&dy<1?.8:1);return q};
     const hd=pt(sit?1.35:1.75).project(tc),ft=pt(.1).project(tc),hf=Math.abs(hd.y-ft.y)/2;
     let blk=0;for(const dy of(sit?[1.35,.95,.35]:[1.75,1.2,.35])){const q=pt(dy),d=q.clone().sub(pos),len=d.length();d.normalize();R.set(pos,d);R.near=.05;R.far=len;
       const h=R.intersectObjects(ms,false);for(const x of h){if(x.distance>len-.35)break;if(len-x.distance<1.2)continue;const sz=new THREE.Box3().setFromObject(x.object).getSize(new V());if(Math.max(sz.x,sz.y,sz.z)>.7&&Math.min(sz.x,sz.y,sz.z)>.12){blk++;if(!window.__camBlk)window.__camBlk=[];window.__camBlk.push({scene:S.scene,sz:[sz.x,sz.y,sz.z].map(v=>+v.toFixed(1)),at:x.point.toArray().map(v=>+v.toFixed(1)),col:x.object.material&&x.object.material.color?x.object.material.color.getHexString():'',op:x.object.material&&x.object.material.opacity,d:+x.distance.toFixed(1)});break}}}
-    const why=[];if(hd.z>1)why.push('주인공이 카메라 뒤');else{if(Math.abs(hd.x)>.9||hd.y>.95||ft.y<-.95)why.push('주인공이 화면 밖/가장자리');}
+    const why=[];if(hd.z>1)why.push('주인공이 카메라 뒤');else{if(Math.abs(hd.x)>.9||hd.y>.95||(sit?pt(.7).project(tc).y:ft.y)<-.95)why.push('주인공이 화면 밖/가장자리');}
     {let hit=0,tot=0;for(let iy=0;iy<7;iy++)for(let ix=0;ix<9;ix++){R.setFromCamera({x:-.9+1.8*ix/8,y:-.9+1.8*iy/6},tc);R.near=.1;R.far=200;tot++;if(R.intersectObjects(ms,false).length)hit++}
     const vf=hit/tot;if(vf<.3)why.push('허공 '+vf.toFixed(2))}
     if(blk>=2)why.push('가려짐 '+blk+'/3');if(hf<.1)why.push('너무 작음 '+hf.toFixed(2));if(hf>.85)why.push('너무 큼 '+hf.toFixed(2));
     res.push({t,name,why,hf:+hf.toFixed(2)});
   }
-  CAMP.enter=keepE;CAMP.scene=keepS;return res;
+  CAMP.enter=keepE;CAMP.scene=keepS;aimCamera(true);return res;
 }
 window.W3D={emg:()=>EMG,scenes:()=>SCENES,props:()=>({g:Object.entries(ACTG).map(([k,v])=>[k,v.g.visible,v.g.position.toArray().map(x=>+x.toFixed(2))]),me:me.g.position.toArray().map(x=>+x.toFixed(2)),yaw:+me.g.rotation.y.toFixed(2),act:S.act,scene:S.scene}),sync,active:()=>ACTIVE,busy:isBusy,view,home:viewHome,resetView,shift:setShift,S,probe:probeCam,camCheck:camCheck,keys:()=>Object.keys(SCENES).map(k=>({k,sit:!!(SCENES[k].spots&&SCENES[k].spots.sit),path:!!SCENES[k].path,bed:!!(SCENES[k].spots&&SCENES[k].spots.bed)}))};
 
