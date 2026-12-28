@@ -44,7 +44,7 @@
 
   /* ================= 4단계-② 등반 루트 브리핑 — 대형 텐트 안, 지형 모형 앞에서 ================= */
   (function(){
-    const k=GK('hima_briefing',22,14,6,0x6a5a4a,0xd87a2a,0xa8501a,'wood',{pos:[12,6.5,11],look:[0,1.2,-2]},{hemi:.85,sun:.4},0xd8c8b0);const {B,M,zb}=k;const ticks=[];
+    const k=GK('hima_briefing',22,14,6,0x6a5a4a,0xd87a2a,0xa8501a,'wood',{pos:[12,6.5,11],look:[0,1.2,-2]},{hemi:.85,sun:.4},0xd8c8b0,{x:5,y:0,z:1.8,yaw:Math.PI});const {B,M,zb}=k;const ticks=[];
     B(22,.2,.2,0x5a3a22,0,5.6,-1,{ns:true});B(22,.2,.2,0x5a3a22,0,5,-6,{ns:true});
     for(let i=0;i<5;i++){B(.04,.5,.04,0x333,-8+i*4,5.35,-1,{ns:true});glow(.4,.5,.4,0xffd88a,-8+i*4,4.9,-1,k.root)}
     B(6.4,.9,4.4,0x5a3a22,0,.45,-2.2);B(5.8,.3,3.8,0x8a6a4a,0,1.05,-2.2);
@@ -54,7 +54,7 @@
     ticks.push(T=>route.forEach((m,i)=>{m.visible=((T*1.2)%8)>i+.5}));
     const ws=k.sign('등반 루트',0,4.6,zb+.2,6,.7,'#fff','#8a3a14',30);
     canvasPlane(10,2.2,1000,220,(c,w,h)=>{c.fillStyle='#f4f0e0';c.fillRect(0,0,w,h);c.fillStyle='#222';c.font="bold 56px 'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('BC → C1 → C2 → C3 → 정상',w/2,90);c.font="40px 'Malgun Gothic',sans-serif";c.fillStyle='#8a3a14';c.fillText('5,364m   6,065m   6,400m   7,200m   8,848m',w/2,160)},k.root,0,2.9,zb+.3);
-    for(let i=0;i<6;i++){const x=-5+i*2;k.chair(x,1.6,0x5a3a22);if(i!==3)k.npc(x,1.6,PI,'sit',i%2===0,26+i*3,GEAR(COL[i%7],0x3a3a44))}
+    for(let i=0;i<6;i++){const x=-5+i*2;k.chair(x,1.6,0x5a3a22);if(i!==5)k.npc(x,1.6,PI,'sit',i%2===0,26+i*3,GEAR(COL[i%7],0x3a3a44))}
     k.npc(-3.6,-4.9,0,'wave',true,45,GEAR(0xcc3a3a));
     for(let i=0;i<4;i++)B(.8,.5,.5,[0x3a8ae8,0xff8a2a,0x3aaa6a,0xcc3a3a][i],-9.2,.3+i*.55,-5.2+((i*3)%2)*.1,{ns:true});
     B(1,1.1,.6,0xcc3a3a,9.4,.55,-5.2);B(1,1.1,.6,0x3a8ae8,9.4,.55,-4.4);k.lamp(0,4.6,-1,0xffd890,1,18);
