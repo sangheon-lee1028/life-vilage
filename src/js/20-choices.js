@@ -186,7 +186,6 @@ NARR.hunting=n=>pick([`${ga(n)} 헌팅포차에서 친구들과 어울렸다. �
 NARR.blind=n=>pick([`${ga(n)} 소개팅에 나갔다. 어색한 인사가 오갔다. 💝`,`${eun(n)} 떨리는 마음으로 소개팅 카페에 앉았다. 💝`]);
 NARR.gwating=n=>pick([`${ga(n)} 과 친구들과 함께 과팅에 나갔다. 🎓`,`${eun(n)} 3대3 과팅에서 게임을 하며 분위기를 풀었다. 🎓`]);
 NARR.steal=n=>`${eun(n)} 무리와 어울려 남의 물건에 손을 댔다. 🕶️ (범죄)`;
-NARR.murder=n=>`${ga(n)} 돌이킬 수 없는 선을 넘었다… ⛓️ (중범죄)`;
 /* ---- 가족: 결혼 후 아이 ---- */
 const KID_M=['하준','도현','이안','지호','민재','서진'],KID_F=['서아','지안','하윤','이서','수아','아린'];
 function addKid(s){
@@ -209,7 +208,6 @@ APPLY.parenting={
  daycare:()=>{S.parenting='daycare';S.hist.push(`${S.year} 돌봄 서비스를 이용하기로 했다`);return '어린이집과 돌봄 서비스를 이용하기로 했다. 일과 육아의 균형을 찾아간다.'},
  family:()=>{S.parenting='family';S.hist.push(`${S.year} 양가 도움으로 육아`);return '양가 부모님께 도움을 받기로 했다. 든든하지만 조율이 필요하다.'}
 };
-NARR.hit=n=>`${ga(n)} 홧김에 옆에 있던 친구를 때렸다. 👊 (학교폭력)`;
 const PEN=['서면 사과와 교내 봉사','학교 봉사와 출석 정지','강제 전학 처분'];
 function penalize(){const r=Math.min(Math.max(S.record||1,1),3);if(r===1)playD('schoolservice');else if(r===2)playD('schoolsuspend');if(r===1)applyFx({mental:-2});else if(r===2)applyFx({grade:-4,mental:-3});else applyFx({grade:-6,mental:-5,social:-6});return PEN[r-1]}
 function prisonName(p){return !p?'교도소':p.kind==='juvie'?'소년원':p.kind==='army'?'육군교도소':'교도소'}

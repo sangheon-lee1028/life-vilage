@@ -9,8 +9,6 @@ const gAge=()=>S.year-2000;
 const gStudent=()=>['middle','high'].includes(S.stage);
 for(const [sc,po,n] of [['fight_brawl','punch','gang_fight'],['fight_stab','stab','gang_blade'],['gang_hq','idle','gang_hq'],['gang_turf','idle','gang_turf']])W3_MAP[n]={scene:sc,pose:po};
 Object.assign(W3_MOOD,{gang_fight:'dim',gang_blade:'dim',gang_hq:'dim',gang_turf:'night'});
-Object.assign(ACT,{gang:{n:'어둠의 세계',i:'🥊',fx:{}}});
-Object.assign(NARR,{gang:n=>S.gang?`${ga(n)} 오늘도 ${gT()} 신분으로 골목을 돌았다.`:`${ga(n)} 소문으로만 듣던 사람들 주변을 맴돌았다.`});
 const gRep=(n)=>{if(S.gang)S.gang.rep=cl(S.gang.rep+n)};
 const gHeat=(n)=>{if(S.gang)S.gang.heat=cl(S.gang.heat+n)};
 const gangWarn=()=>{if(!S.warnedGang){S.warnedGang=1;addLog('※ 이 길은 폭력과 범죄로 이어져요. 맞은 사람에게는 오래 남는 상처가 되고, 처벌·전과·가족과의 단절이 따라와요. 학교폭력은 117, 도움이 필요하면 112·1388로 연락할 수 있어요. (이 이야기에서는 장면을 흉내로만 보여 줘요)','ev')}};

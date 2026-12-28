@@ -13,7 +13,7 @@ const ACT={
  confess:{n:'고백',i:'💘',fx:{happy:2,mental:-2}},
  marry:{n:'결혼',i:'💍',fx:{}},
 
- die:{n:'끝',i:'🕯️',fx:{}},
+
  amuse:{n:'놀이동산',i:'🎢',fx:{happy:9,social:4,mental:3,money:-40,health:-1}},
  pool:{n:'수영장',i:'🏖️',fx:{happy:7,health:2,social:3,mental:2,money:-20}},
  
