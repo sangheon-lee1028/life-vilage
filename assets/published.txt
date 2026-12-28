@@ -26,8 +26,6 @@ endings/ending_univ_f.webp
 endings/ending_univ_m.webp
 events/academy_f.webp
 events/academy_m.webp
-events/affair_f.webp
-events/affair_m.webp
 events/airport_f.webp
 events/airport_m.webp
 events/amuse_f.webp

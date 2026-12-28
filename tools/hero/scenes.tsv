@@ -60,7 +60,6 @@ date_book
 date_picnic			
 bff_hang			
 school_committee			학교폭력대책심의위원회
-anger_class			화가 날 때 / 1. 멈춘다 / 2. 숨을 4초 들이쉰
 school_service			교내 봉사 활동 중
 school_suspend			반 성 문
 delivery_run			치킨 | 분식 | 24H | 피자
@@ -154,9 +153,6 @@ pocha		지역의 왕[1]
 wedding		목사[3]	
 assembly		목사[5]	의 회
 airport		승무원[1]	도쿄 10:20 탑승 중 / 파리 13:45 지연
-prison_study			검정고시 / D-90 합격하자 / 하루 3시간
-prison_work			작 업 장
-prison_escape			
 work_corp		경영 컨설턴트	이번 분기 목표 / 매출 120% / 신규 고객 30  | 안전 수칙 / 정리정돈 / 비상구 확인 / 소화기 위치 | GO! TEAM / 함께라면 가능! | 12 ▲
 work_dev		개발자[1,2]	이번 분기 목표 / 매출 120% / 신규 고객 30  | 안전 수칙 / 정리정돈 / 비상구 확인 / 소화기 위치 | GO! TEAM / 함께라면 가능! | SPRINT 12 · TODO / DOING / DON
 work_law		판사[1,2]	법은 만인에게 평등 / 헌법 제11조 | 민원 안내 / 접수 09:00~18:00 / 방문 상담 | 저작권 · 개인정보 / 보호합시다 | 변호사 사무소
@@ -188,10 +184,6 @@ stadium_soccer		축구선수[1,2]	HOME 1 : 1 AWAY / 67'
 stadium_baseball		야구선수[1,2]	TEAM 1 2 3 4 5 6 7 8 9 R / HOM
 arena_basketball		농구선수[1,2]	86 : 84 / 4Q 0:12
 pool_meet		수영선수[1,2]	1 | 2 | 3 | 4
-prison_old			
-prison_gang			
-prison_alone			
-prison_letter			
 prison_visit			면 회 실
 ill_pox			격리 / 수두 · 7일
 ill_ear			귀의 구조
