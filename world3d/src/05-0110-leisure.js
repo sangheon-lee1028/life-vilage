@@ -43,7 +43,7 @@ const CASUAL=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:
   for(const [x,z,s] of[[-14,8,1.3],[14,8,1.2],[-18,0,1.1],[17,-2,1.2],[0,11,1.2]])treeIn(root,x,z,s);
   for(const [x,z,c] of[[5,3,0x4a7acc],[8,6,0xcc4a4a]]){B(3,.06,2.4,c,x,.1,z,{ns:true})}
   lampIn(root,-10,7.4);lampIn(root,10,-3.6);benchIn(root,7,-2.2,Math.PI);
-  const o=regScene('hangang',{root,cx,big:true,spots:{stand:{x:-3,y:0,z:5,yaw:Math.PI},sit:{x:-4.4,y:0,z:2.5,yaw:Math.PI/2,h:.3}},cam:{pos:[13,9,15],look:[-1,1,1]},env:{hemi:.8,sun:.8},bg:0xf6c8a8,path});
+  const o=regScene('hangang',{root,cx,big:true,spots:{stand:{x:-3,y:0,z:5,yaw:Math.PI},sit:{x:-3.6,y:0,z:2.6,yaw:0,h:.55}},cam:{pos:[13,9,15],look:[-1,1,1]},env:{hemi:.8,sun:.8},bg:0xf6c8a8,path});
   addNpc(o,-2.2,2.5,-1.6,{pose:'sit',male:false,age:21});addNpc(o,-3.2,1.2,Math.PI-.4,{pose:'sit',age:22});
   addNpc(o,0,0,0,{path:[[-10,5.6],[10,5.6],[10,-1.4],[-10,-1.4]],sp:1.4,d:5,male:false});addNpc(o,6.5,3.4,.5,{pose:'idle',age:30,male:false});
 })();

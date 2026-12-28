@@ -37,14 +37,15 @@
     G(.1,2.4,.1,0xe8c25a,-12.4,3,zb+.8,k.root);
     /* 연단 + 긴 테이블 + 마이크 + 명패 */
     B(16,.5,6,0x1a1a26,0,.25,-5.2);B(16.4,.06,6.4,0xe8c25a,0,.52,-5.2,{ns:true});
-    B(1.8,.5,1.5,0x2a2a3a,0,.5,-6.8);B(.6,1.3,.3,0x2a2a3a,0,1.1,-7.5);
+    B(1.4,.5,.9,0x2a2a3a,0,.8,-5.8);B(.6,1.5,.3,0x2a2a3a,0,1.4,-6.45);
+    k.o.snapSit=1;k.o.spots.sit={x:0,y:0,z:-5.8,yaw:0,h:1.05};   /* 주인공은 의자에 앉아 탁자 위로 얼굴이 보이게 */
     B(8.4,.18,1.5,0x6a4a2a,0,1.38,-4.4);B(8.4,1.4,.12,0x4a2e1c,0,.7,-3.7,{ns:true});
     canvasPlane(2.4,.5,240,50,(c,w,h)=>{c.fillStyle='#e8c25a';c.fillRect(0,0,w,h);c.fillStyle='#14142a';c.font="bold 26px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('전설 ○○○ ('+th.name+')',w/2,h/2)},k.root,0,1.15,-3.62);
-    for(let i=0;i<7;i++){const x=-3.4+i*1.15;B(.05,.5,.05,0x14141a,x,1.7,-4.2,{ns:true});G(.12,.12,.12,0x14141a,x,2,-4.2,k.root);G(.12,.22,.12,i%2?0xff3a3a:0x3a8aff,x+.1,1.55,-4.5,k.root)}
+    for(let i=0;i<7;i++){if(i===3)continue;const x=-3.4+i*1.15;B(.05,.5,.05,0x14141a,x,1.7,-4.2,{ns:true});G(.12,.12,.12,0x14141a,x,2,-4.2,k.root);G(.12,.22,.12,i%2?0xff3a3a:0x3a8aff,x+.1,1.55,-4.5,k.root)}
     th.prop({B,M,root:k.root},T);
     /* 반대편 의자: 사회자·대변인 */
-    B(1.5,.5,1.2,0x2a2a3a,-4.2,.5,-6.8);B(1.5,.5,1.2,0x2a2a3a,4.2,.5,-6.8);
-    k.npc(-4.2,-6.8,0,'sit',true,42,GKOUT(0xf4f4f6,0x1a1a2a,{jacket:0x2a2a3a,tie:0xc83a3a}));k.npc(4.2,-6.8,0,'sit',false,36,GKOUT(0xf4f4f6,0x1a1a2a,{jacket:0x6a2a4a,tie:null}));
+    B(1.3,.5,.9,0x2a2a3a,-4.2,.8,-5.8);B(1.3,.5,.9,0x2a2a3a,4.2,.8,-5.8);
+    k.npc(-4.2,-5.8,0,'sit',true,42,GKOUT(0xf4f4f6,0x1a1a2a,{jacket:0x2a2a3a,tie:0xc83a3a}));k.npc(4.2,-5.8,0,'sit',false,36,GKOUT(0xf4f4f6,0x1a1a2a,{jacket:0x6a2a4a,tie:null}));
     /* 기자석 4열 + 질문 손 + 질문지 */
     const rep=[];for(let r=0;r<4;r++){B(26,.3*(r+1)*0+.25,1.6,0x14141e,0,.12+r*.15,3.2+r*2,{ns:true});
       for(let i=0;i<10;i++){const x=-11.4+i*2.53+(r%2)*.7;const ask=((i*3+r*5)%7===0);addNpc(k.o,x,3.2+r*2,PI,{pose:ask?'wave':((i+r)%3===0?'film':'idle'),y:r*.15,age:27+((i*7+r*5)%30),male:(i+r)%3!==1,outfit:GKOUT(0xf4f4f6,0x1a1a2a,{jacket:SUITC[(i+r*2)%6],tie:(i+r)%2?0x2a4a9a:null})});rep.push(k.o.npcs[k.o.npcs.length-1].p)}}
@@ -56,7 +57,7 @@
     const onair=k.sign('ON AIR · LIVE',-12.6,9,zb+.5,5,.9,'#fff','#c8281a',34);
     /* 속보 자막(3종 + 인용 한 마디) */
     const ticker=k.sign('속보  전설의 선수, 마지막 기자회견 생중계',0,9.2,zb+.5,15,1,'#fff','#c8281a',34);
-    const quotes=th.lines.map(t=>balloon(t,k.root,0,2.7,-6.8,{s:1.7}));quotes.forEach(q=>q.visible=false);
+    const quotes=th.lines.map(t=>balloon(t,k.root,0,3.1,-5.8,{s:1.7}));quotes.forEach(q=>q.visible=false);
     /* 양옆 방청객: 선 자세로 빽빽 */
     for(const s of[-1,1])for(let r=0;r<5;r++)for(let i=0;i<3;i++)addNpc(k.o,s*(13.2+i*1.1+(r%2)*.4),2+r*1.6,s*PI*.5+PI*.5*0+(s<0?-PI*.5:PI*.5)*0,{pose:(r+i)%3===0?'cheers':'idle',y:r*.3,age:20+((r*5+i*3)%30),male:(r+i)%2===0,outfit:GKOUT(th.jersey,0x2a3a5a,{jacket:null})});
     /* 사람들이 든 팻말 */

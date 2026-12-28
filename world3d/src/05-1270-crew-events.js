@@ -83,14 +83,13 @@
     const k=mk(key,L,{pos:[L.x0+(L.rows-.5)*L.gx+1.5,L.big?2.3:1.9,A],look:[L.x0-1,L.big?1.8:1.5,A-.1]},{hemi:.55,sun:.15},0x1a2230,0x2a3a5a,0xcfd4dc);const{B,M,zb}=k;
     cabin(k,L,[0x2a5aa8,0x1f4a8a],{sky:0x2a3444,bins:true});
     const fl=G(L.W-1,2.4,.05,0xffffff,0,L.big?2.2:1.8,zb+.12,k.root);fl.visible=false;
-    const clouds=[];for(let i=0;i<(L.big?20:12);i++)clouds.push(M(new THREE.SphereGeometry(.7+(i%3)*.2,10,8),0x4a5060,L.x0+i*(L.W-3)/(L.big?19:11),1.2+((i*3)%5)*.3+(L.big?.8:0),zb-.3));
     fill(k,L,'sit',null,3);
-    const cups=[],zs=SEATS(L);for(let r=0;r<L.rows;r++)cups.push(B(.1,.14,.1,0xf4f4f4,L.x0-.1+r*L.gx,.92,zs[(r*2)%zs.length],{ns:true}));
+    const cups=[],zs=SEATS(L);for(let r=0;r<L.rows;r++)cups.push(B(.1,.14,.1,0xf4f4f4,L.x0-.1+r*L.gx,.92,zs[(r*2)%zs.length],{ns:true}));cups.forEach(c=>c.userData.fx=1);   /* 흔들리는 컵은 날리는 효과 */
     const bins=[];for(let r=0;r<L.rows;r++)bins.push(B(1.3,.3,1.1,0xe8ecf2,L.x0+r*L.gx,(L.big?4.0:3.0)-.5,L.ZL[0]-.4,{ns:true}));
     const sb=G(.8,.28,.04,0xff3a2a,L.x0+3,L.H-.5,A,k.root);k.sign('FASTEN SEAT BELT · 난기류 주의',L.x0+7,L.H-.35,A,4,.35,'#ffd23f','#c8281a',18);
     k.chair(L.x0-2,A,0x1a2a4a);k.npc(L.x0-2,A,-PI/2,'sit',false,29,CREW(true));
     const lt=k.lamp(L.x0+4,L.H-.6,L.ZL[0],0xcfe4ff,.1,16);
-    k.ticks.push((T)=>{const q=Math.floor(T*1.4)%11===0;fl.visible=q&&Math.sin(T*30)>0;lt.intensity=fl.visible?2.5:.1;sb.visible=Math.sin(T*5)>0;cups.forEach((c,i)=>{c.position.y=.95+Math.abs(Math.sin(T*9+i*1.7))*.22;c.rotation.z=Math.sin(T*11+i)*.4});bins.forEach((b,i)=>{b.position.y=(L.big?3.5:2.5)+Math.sin(T*25+i*2)*.025;b.rotation.z=Math.sin(T*19+i)*.012});clouds.forEach((c)=>{c.position.x+=.04;if(c.position.x>L.W/2)c.position.x=-L.W/2+1})});
+    k.ticks.push((T)=>{const q=Math.floor(T*1.4)%11===0;fl.visible=q&&Math.sin(T*30)>0;lt.intensity=fl.visible?2.5:.1;sb.visible=Math.sin(T*5)>0;cups.forEach((c,i)=>{c.position.y=.95+Math.abs(Math.sin(T*9+i*1.7))*.22;c.rotation.z=Math.sin(T*11+i)*.4});bins.forEach((b,i)=>{b.position.y=(L.big?3.5:2.5)+Math.sin(T*25+i*2)*.025;b.rotation.z=Math.sin(T*19+i)*.012})});
     GFIN(k);
   }
 

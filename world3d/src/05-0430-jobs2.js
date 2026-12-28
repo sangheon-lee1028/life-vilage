@@ -48,7 +48,7 @@ const WHITEC=(c)=>({top:c||0xf6f6f6,bottom:0x2a2a38,jacket:null,tie:null,skirt:f
   addNpc(o,-2.6,2.4,.5,{pose:'idle',age:45,male:true,outfit:CASUAL(0x2a2a38,0x15151c)});addNpc(o,2.4,2.8,-.4,{pose:'wave',age:28,male:false,outfit:CASUAL(0xf0f0f0,0x2a2a38)});addNpc(o,3.2,-.6,-1,{pose:'idle',age:32,male:true,outfit:CASUAL(0x4a6a9a,0x2a2a38)});
 })();
 (function(){   // 📹 1인 방송·크리에이터 방
-  const {root,B,o}=homeScene('work_creator',12,8,3.8,0x3a3048,0x5a4a68,0x2a2038,'carpet',null,{sit:{x:0,y:0,z:-.2,yaw:Math.PI},stand:{x:0,y:0,z:.6,yaw:Math.PI}},{pos:[5.6,4.2,5.4],look:[0,1.4,-1.2]},{hemi:.55,sun:.1},0x1a1428);
+  const {root,B,o}=homeScene('work_creator',12,8,3.8,0x3a3048,0x5a4a68,0x2a2038,'carpet',null,{sit:{x:0,y:0,z:-.2,yaw:Math.PI,h:.69},stand:{x:0,y:0,z:.6,yaw:Math.PI}},{pos:[5.6,4.2,5.4],look:[0,1.4,-1.2]},{hemi:.55,sun:.1},0x1a1428);
   B(3.4,.14,1.4,0x2a2a32,0,1.0,-1.6);for(const dx of[-1.5,1.5])B(.12,1,.12,0x222,dx,.5,-1.6,{ns:true});
   for(const [x,c] of[[-.9,0xff4fd8],[.9,0x4fd8ff]]){B(1.1,.7,.06,0x15151c,x,1.7,-2);glow(1,.6,.03,c,x,1.7,-1.96,root)}
   B(.04,.04,.7,0xffffff,0,2.7,-.9,{ns:true}).visible=false;

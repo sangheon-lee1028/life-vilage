@@ -85,7 +85,7 @@ DEX.push({id:'gang_line',cat:'어두운 길',ico:'☠️',name:'돌이킬 수 �
 tickStep('gang-leave-on-job',function(){
   try{
     if(!S||S.over||!S.gang||!S.job||S.job.title==='지역의 왕'||S.slAura==='gang')return;
-    if(/^gg_/.test(String(S.pending||'')))return;   // 조직 선택창이 떠 있으면 그걸 끝낸 뒤에 빠진다(안 그러면 고르는 순간 조직이 없어 오류). 다른 선택창은 상관없다
+    if(/^gg_/.test(String(S.pending||S.heldEv||'')))return;   // 조직 선택창이 떠 있으면 그걸 끝낸 뒤에 빠진다(안 그러면 고르는 순간 조직이 없어 오류). 다른 선택창은 상관없다
     const t=GANG_T[S.gang.tier]||'조직원';
     S.gang=null;
     S.hist.push(`${S.year} 🚪 ${t} 자리를 내려놓고 조직에서 발을 뺐다`);

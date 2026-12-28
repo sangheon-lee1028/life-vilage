@@ -76,7 +76,7 @@
   (function(){
     const {root,cx}=newRoot(),B=Bx(root);
     ground(root,40,40,0x0a1424,0,'asphalt');
-    B(10,.3,8,0x4a4e58,0,.15,0);B(.3,5,8,0x3a3e48,-5,2.6,0);B(10,5,.3,0x3a3e48,0,2.6,-4.4);
+    B(10,.3,8,0x4a4e58,0,-.14,0);B(.3,5,8,0x3a3e48,-5,2.6,0);B(10,5,.3,0x3a3e48,0,2.6,-4.4);
     /* 둥근 현창과 바다 */
     const sea=canvasPlane(8,4.2,800,420,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0a3a6a');g.addColorStop(1,'#020a18');c.fillStyle=g;c.fillRect(0,0,w,h);for(let i=0;i<30;i++){c.fillStyle='rgba(120,200,255,.15)';c.beginPath();c.arc(RND()*w,RND()*h,2+RND()*3,0,7);c.fill()}},root,0,2.7,-4.2);
     const fish=[];for(let i=0;i<14;i++){const g=new THREE.Group();g.position.set(rand(-3,3),rand(1,4.2),-4.1);root.add(g);box(.5,.2,.14,[0x6ad8ff,0x9affd8,0xffd8a0][i%3],0,0,0,g,{ns:true});box(.2,.2,.04,[0x6ad8ff,0x9affd8,0xffd8a0][i%3],-.34,0,0,g,{ns:true});fish.push({g,sp:.4+(i%5)*.15,y:g.position.y,ph:i})}
@@ -85,6 +85,7 @@
     B(7,.9,1.4,0x2a2e38,0,.75,-2.2);for(let i=0;i<12;i++)glow(.24,.12,.1,[0x4aff8a,0xffd23f,0xff4a4a,0x4ab8ff][i%4],-3+i*.55,1.25,-2.7,root);
     canvasPlane(1.8,1.1,180,110,(c,w,h)=>{c.fillStyle='#02100a';c.fillRect(0,0,w,h);c.fillStyle='#4aff8a';c.font="bold 22px monospace";c.fillText('DEPTH',10,30);c.font="bold 40px monospace";c.fillText('3,420m',10,80)},root,-2,1.8,-2.2);
     const o=regScene('ocean_sub',{root,cx,spots:{sit:{x:1.2,y:0,z:-.6,yaw:Math.PI},stand:{x:1.2,y:0,z:-.6,yaw:Math.PI}},cam:{pos:[4.2,3.2,3.4],look:[0,2.2,-3.2]},env:{hemi:.5,sun:.08},bg:0x010610});
+    chair(root,1.2,-.6,0x3a4456,0x3a4456);   /* 조종석 의자: 바닥에 앉지 않게 */
     const L=new THREE.PointLight(0xffe8c0,.9,14);L.position.set(0,4.4,0);root.add(L);const L2=new THREE.PointLight(0x4aa8ff,.8,14);L2.position.set(0,2.6,-3.6);root.add(L2);
     const DS=(c)=>({top:c,bottom:0x2a3a5a,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null});
     addNpc(o,-1.4,-.8,Math.PI,{job:'해양 탐사원',tint:true,pose:'idle',age:38,male:true,outfit:DS(0xe8a838)});addNpc(o,-3.2,-.6,Math.PI,{job:'해양 탐사원',tint:true,pose:'typing',age:29,male:false,outfit:DS(0x3a8ae8)});
