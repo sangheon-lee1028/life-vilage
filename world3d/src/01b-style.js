@@ -380,10 +380,10 @@ function dressScene(root,O){
       if(h<=.45&&w>=5&&d>=5&&p.y+h/2<=.2&&(!floorBox||w*d>floorBox.area))floorBox={x:p.x,z:p.z,top:p.y+h/2,area:w*d}});
     const indoor=walls.some(w=>w.len>=6);
     dressPlants(root,inv);
+    openSky(root,O,inv);const hasSky=dressSky(root,O,inv);
     dressWalls(root,O,inv);
     dressCorners(root,O,inv);
-    openSky(root,O,inv);
-    if(!indoor)dressClouds(root,O);
+    if(!indoor||hasSky)dressClouds(root,O);
     const walk=o=>{
       if(o.userData.person||o.userData.noDress)return;
       for(const c of o.children)walk(c);
