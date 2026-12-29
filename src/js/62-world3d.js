@@ -158,6 +158,7 @@ Object.assign(JOB_PLACE,typeof JOB_PLACE_EXTRA!=='undefined'?JOB_PLACE_EXTRA:{})
 const jobPlace=J=>JOB_PLACE[J.title]||null;
 /* 🤿🚀 주인공이 잠수복·우주복을 입는 곳은 물속과 우주뿐. 잠수정·해저 돔 안, 갑판, 갯벌, 발사대, 귀환 환영식은 평소 옷 */
 const W3_UNDERSEA=['ocean_wreck','ocean_whale','ocean_vent','ocean_squid','ocean_floor','ocean_trench','oc_coral_nursery','tr_wreck'];
+const W3_STATION=['space_station','space_meal','space_call','space_aurora'];   // 정거장 안에서는 헬멧만 벗는다
 const W3_INSPACE=['moon_surface','moon_explore','moon_base','space_walk','space_ufo','space_station','space_meal','space_call','space_aurora','spaceship_ascent','spaceship_return','nasa_neutral_buoyancy'];   // 마지막은 우주복을 입고 하는 물속 무중력 훈련
 function world3dTargetRaw(sc){
   if(!S)return null;
@@ -205,7 +206,7 @@ function world3dTargetRaw(sc){
   /* 🧥 직업 전용 옷: 일터에서는 옛 장면 옷(방화복·잠수복·승복 등)보다 먼저. 군 복무·상복·우주 유영 옷은 그대로 */
   const cn=J&&typeof costumeName==='function'?costumeName(J.title):null,sea=W3_UNDERSEA.includes(scene);
   const mine=!cn||['funeral','memorial','gravesite'].includes(scene)?'':(jo||monk||clergy||(sea&&J.title==='해양 탐사원')||(['space_meal','space_call','space_welcome','astro_celebrate'].includes(scene)&&J.title==='NASA 연구원'))?'c:'+cn:(['waterpark','sport_swim'].includes(scene)&&J.title==='수영선수')?'c:수영선수·경기':'';
-  const out={scene:(vsc&&scene===W3_MAP[sc].scene)?vsc:scene,pose,outfitKey:vof||(sc==='marry'?'wedding':'')||mine||jo||(sea?'dive':null)||(W3_INSPACE.includes(scene)?'astro':null)||((scene==='funeral'||scene==='memorial'||scene==='gravesite')?'mourn':(scene==='waterpark'||scene==='sport_swim')?'swim':army?'army':monk?'monk':cult?'j:cult_leader':clergy?'pastor':(typeof outfitKeyFor==='function'?outfitKeyFor(scene,sc):(S.stage==='job'?'suit':''))),mood:W3_MOOD[sc]||''};
+  const out={scene:(vsc&&scene===W3_MAP[sc].scene)?vsc:scene,pose,outfitKey:vof||(sc==='marry'?'wedding':'')||mine||jo||(sea?'dive':null)||(W3_INSPACE.includes(scene)?(W3_STATION.includes(scene)?'astro_in':'astro'):null)||((scene==='funeral'||scene==='memorial'||scene==='gravesite')?'mourn':(scene==='waterpark'||scene==='sport_swim')?'swim':army?'army':monk?'monk':cult?'j:cult_leader':clergy?'pastor':(typeof outfitKeyFor==='function'?outfitKeyFor(scene,sc):(S.stage==='job'?'suit':''))),mood:W3_MOOD[sc]||''};
   if(out.outfitKey==='c:해양 탐사원'&&!sea)out.outfitKey='casual';   // 공기통·오리발 달린 탐사복은 물속에서만
   return out;
 }
