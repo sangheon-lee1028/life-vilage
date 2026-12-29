@@ -1,7 +1,7 @@
 {
 "01-core.js": "43326fd4da388252cd9efd4928474dfb",
 "01b-style.js": "823ff7ed29d322d42d776fe502d66e5b",
-"01c-grade.js": "69bdd3b6e1e487d2a5eb16b09e0c90c2",
+"01c-grade.js": "d7d0b6c00ed85cae332173b88136cbcd",
 "02-person.js": "175d94a0851485ed28883c24a041eaa3",
 "02b-costumes.js": "398469e41fa73add83b08de3493488c2",
 "03-village.js": "9a91e74d6c4df8683e5b0eeefe626453",
@@ -278,6 +278,6 @@
 "06b-rooms-polish.js": "c2a318ddbaebcbf5bdd553c09f36e716",
 "07-proto-ui.js": "620c35ba1029e89bb321acb53163d20b",
 "08-cover-scenes.js": "42b219f31b8f207bac939dd585941c8e",
-"08-game-api.js": "dd2bf5d3bb7cb0cec2a6192a1ae7a7d6",
+"08-game-api.js": "4ec5f6142497d92523b6f0b3e1315535",
 "08-live-cover.js": "5a45d868c2371e98959ac6e04540fc85"
 }
