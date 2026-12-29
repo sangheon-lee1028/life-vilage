@@ -126,7 +126,7 @@
   })();
   /* ================= 🏊 올림픽 수영 경기장 ================= */
   (function(){
-    const k=GK('olympic_aquatics',46,30,16,0x3a6a8a,0x1a2a46,0x2a3a5a,'concrete',{pos:[27,14,26],look:[-1,.6,-2]},{hemi:.95,sun:.4},0x0c1626);const {B,M,root}=k;
+    const k=GK('olympic_aquatics',46,30,16,0x3a6a8a,0x1a2a46,0x2a3a5a,'concrete',{pos:[27,14,26],look:[-1,.6,-2]},{hemi:.95,sun:.4},0x0c1626,{x:9,y:0,z:11,yaw:PI});const {B,M,root}=k;
     B(46,.06,30,0x8ab8c8,0,.04,0,{ns:true});
     const water=M(new THREE.PlaneGeometry(30,16,30,18),0x2a7ad0,0,.2,0,0x0a2a5a,.8);water.rotation.x=-PI/2;const pos=water.geometry.attributes.position;
     B(31,.4,.6,0x6a7a8a,0,.2,-8.3,{ns:true});B(31,.4,.6,0x6a7a8a,0,.2,8.3,{ns:true});B(.6,.4,17,0x6a7a8a,-15.3,.2,0,{ns:true});B(.6,.4,17,0x6a7a8a,15.3,.2,0,{ns:true});
