@@ -10,6 +10,12 @@
         {transform:`translate(${mx+R(-60,60)}px,${my+R(260,520)}px) rotate(${R(-900,900)}deg) rotateX(${R(540,1400)}deg)`,opacity:0}],{duration:R(1300,2100),easing:'cubic-bezier(.2,.6,.45,1)',fill:'forwards'}).onfinish=()=>d.remove();
     }
   }
+  /* 💢 화면 흔들림: 3D 화면만 짧게 흔든다(글자·단추는 그대로). 가장자리가 비지 않게 살짝 키운다 */
+  window.shake=()=>{
+    const h=document.getElementById('stage3d');if(!h)return;
+    const f=(x,y,r)=>({transform:`translate(${x}px,${y}px) rotate(${r}deg) scale(1.05)`});
+    h.animate([{transform:'none'},f(-18,6,-.7),f(16,-8,.6),f(-13,-5,-.45),f(10,6,.35),f(-6,2,-.2),f(3,-2,.1),{transform:'none'}],{duration:480,easing:'linear'});
+  };
   window.celebrate=()=>{
     const at=(window.W3D&&W3D.heroScreen&&W3D.heroScreen())||{x:innerWidth/2,y:innerHeight*.45};
     const f=el('inset:0;background:#fff;z-index:7');f.animate([{opacity:0},{opacity:.75,offset:.18},{opacity:0}],{duration:420}).onfinish=()=>f.remove();
