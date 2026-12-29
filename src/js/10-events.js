@@ -292,7 +292,8 @@ function tick(){
   S.queued=null;
   S.lastAct=a;playScene(a);if(a==='travel')pickDest();if(a==='exercise')pickSport();if(a==='amuse'||a==='pool')S.lv=Math.random()<.5?1:0;
   {
-    const det=pickDetailOpt(a);const NT=det?det.text(n,S):NARR[a](n);
+    const det=pickDetailOpt(a),say=()=>det?det.text(n,S):NARR[a](n);let NT=say();
+    {const used=S.log.slice(1).filter(t=>t.l.length).slice(0,2).flatMap(t=>t.l.map(x=>x.t));for(let i=0;i<8&&used.includes(NT);i++)NT=say()}   // 한 계절 안에 같은 놀이 문장이 또 나오지 않게
     L(NT,'');
     if(S.stage==='job'&&a==='parttime'){L('야근 수당을 챙겼다. 몸은 힘들다.','')}
     applyFx(a==='travel'?{...ACT[a].fx,money:-(S.destCost!=null?S.destCost:(DEST[S.dest]||DEST.kr).cost)}:a==='exercise'?(SPORTS[S.sport||'run']||SPORTS.run).fx:ACT[a].fx,1,MF);
