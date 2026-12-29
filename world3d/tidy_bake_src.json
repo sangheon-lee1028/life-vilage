@@ -1,7 +1,7 @@
 {
 "01-core.js": "43326fd4da388252cd9efd4928474dfb",
 "01b-style.js": "823ff7ed29d322d42d776fe502d66e5b",
-"01c-grade.js": "b266926ed97337b2fecc020a47794146",
+"01c-grade.js": "69bdd3b6e1e487d2a5eb16b09e0c90c2",
 "02-person.js": "175d94a0851485ed28883c24a041eaa3",
 "02b-costumes.js": "398469e41fa73add83b08de3493488c2",
 "03-village.js": "9a91e74d6c4df8683e5b0eeefe626453",
@@ -274,7 +274,7 @@
 "05-2500-expressions.js": "04137e0918ac76a9f209fe74030f79a8",
 "05-2600-daily-events.js": "e816643c40ce0839c6988eb5c5a0cd48",
 "05-2700-schoolmoods.js": "dbcb616fe5d3877c1d1d52ccf3b25a8e",
-"06-stage.js": "67d70b964421763e662c67392198a7ac",
+"06-stage.js": "9b36c1a1a56b6d9aa37cd4d0dd703e17",
 "06b-rooms-polish.js": "c2a318ddbaebcbf5bdd553c09f36e716",
 "07-proto-ui.js": "620c35ba1029e89bb321acb53163d20b",
 "08-cover-scenes.js": "42b219f31b8f207bac939dd585941c8e",
