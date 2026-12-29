@@ -107,14 +107,14 @@
       const f=Math.sin(T*.7)>.985||Math.sin(T*1.9+1)>.992;lightning.intensity=f?3:0});GFIN(k)});
 
   /* ---- 🏆 월드컵 귀국 카퍼레이드 (4 · 웅장) ---- */
-  W('soc_wc_parade',()=>{const k=init(GK('soc_wc_parade',90,64,44,0x5a5a62,0x8ac0f0,0x4a4a52,'asphalt',{pos:[10,9,30],look:[0,5,-14]},{hemi:1,sun:.9},0x8ac0f0,{x:0,y:0,z:14,yaw:PI}));
+  W('soc_wc_parade',()=>{const k=init(GK('soc_wc_parade',90,64,44,0x5a5a62,0x8ac0f0,0x4a4a52,'asphalt',{pos:[10,9,30],look:[0,5,-14]},{hemi:1,sun:.9},0x8ac0f0,{x:0,y:2.43,z:9,yaw:0}));
     OPEN(k,['#2a6ad8','#8ac8f4','#f4e8d0']);FLOOR(k,260,200,0x4a4a52);
-    k.B(20,.04,200,0x3a3a42,0,.03,-20,{ns:true});for(let i=0;i<30;i++)k.B(.3,.04,2.2,0xf4f4f0,0,.05,-50+i*4,{ns:true});
+    k.B(20,.04,200,0x3a3a42,0,.03,-20,{ns:true});const dash=[];for(let i=0;i<30;i++)dash.push(k.B(.3,.04,2.2,0xf4f4f0,0,.05,-50+i*4,{ns:true}));
     /* 양옆 빌딩 + 현수막 + 인파 */
     for(const s of[-1,1])for(let i=0;i<9;i++){const h=20+(i*9)%22,z=-60+i*11;k.B(12,h,9,[0x8a9aa8,0xa8b0b8,0x7a8a98,0xb8a898][i%4],s*30,h/2,z);for(let j=0;j<Math.floor(h/3);j++)k.B(1.4,1.1,.1,0x3a5a7a,s*24,2+j*3,z+((j+i)%3-1)*2.6,{ns:true});k.sign('🇰🇷 대한민국 월드컵 영웅 환영',s*23.8,h-4,z,8,1.2,'#fff','#c83a3a',30,s>0?-PI/2:PI/2)}
     STAND(k,-13,-45,60,0,1,1,0,0,PI/2,PAL1);for(let r=0;r<3;r++){STAND(k,-12-r*1.4,-48,70,0,1,1,r*.5,0,PI/2,PAL1);STAND(k,12+r*1.4,-48,70,0,1,1,r*.5,0,-PI/2,PAL1)}
     /* 오픈탑 버스 + 선수단 + 트로피 */
-    const bus=new THREE.Group();k.root.add(bus);bx(bus,4.6,1.6,14,0xc8283a,0,1.2,0);bx(bus,4.8,.2,14.2,0xf4f4f6,0,2.1,0);bx(bus,4.4,.25,13.8,0x2a2a32,0,2.3,0);for(const [x,z] of[[-2,-4.5],[2,-4.5],[-2,4.5],[2,4.5]])bx(bus,.5,1.1,1.1,0x14141a,x,.55,z);
+    const bus=new THREE.Group();bus.position.z=6;k.root.add(bus);bx(bus,4.6,1.6,14,0xc8283a,0,1.2,0);bx(bus,4.8,.2,14.2,0xf4f4f6,0,2.1,0);bx(bus,4.4,.25,13.8,0x2a2a32,0,2.3,0);for(const [x,z] of[[-2,-4.5],[2,-4.5],[-2,4.5],[2,4.5]])bx(bus,.5,1.1,1.1,0x14141a,x,.55,z);
     bx(bus,.2,2,.2,0xd8b84a,0,3.4,-6);const tr=new THREE.Mesh(new THREE.CylinderGeometry(.3,.45,1,10),new THREE.MeshLambertMaterial({color:0xffd23f,emissive:0x8a6a10}));tr.position.set(0,3.2,-1);bus.add(tr);
     const pl=[];for(let i=0;i<8;i++){const m=MAN(k,0xc8283a,0x14141a);m.g.position.set(-1.4+(i%2)*2.8,2.4,-5.5+i*1.6);bus.add(m.g);m.g.parent=bus;pl.push(m)}
     k.sign('CHAMPIONS',0,1.4,7.06,4,.8,'#ffd23f','#c8283a',34);
@@ -123,7 +123,7 @@
     for(let i=0;i<14;i++)SPH(k,.9,[0xe8403a,0x3a6ae8,0xf4d83a,0xf4f4f6][i%4],-16+(i%7)*5.2,16+(i%3)*2,-10-(i>6?14:0),0x202020);
     for(let i=0;i<10;i++)k.flag(i%2?-10.5:10.5,-40+i*5,'#fff','#c83a3a',7);
     const ring=GBEAM(k,0,22,-10,0xffe8a0,30,6);
-    k.ticks.push(T=>{const z=((T*1.6)%90)-40;bus.position.set(0,0,-z*.6+10-(z>0?0:0));bus.position.z=14-((T*1.2)%60);pl.forEach((m,i)=>{m.aL.rotation.z=2.6+Math.sin(T*5+i)*.5;m.aR.rotation.z=-2.6-Math.sin(T*5+i+1)*.5;m.g.position.y=2.4+Math.max(0,Math.sin(T*5+i))*.2});tr.rotation.y=T*2;ring.material.opacity=.1+Math.sin(T*2)*.04});GFIN(k)});
+    k.ticks.push(T=>{dash.forEach((m,i)=>{m.position.z=-50+((i*4+T*1.2)%120)});pl.forEach((m,i)=>{m.aL.rotation.z=2.6+Math.sin(T*5+i)*.5;m.aR.rotation.z=-2.6-Math.sin(T*5+i+1)*.5;m.g.position.y=2.4+Math.max(0,Math.sin(T*5+i))*.2});tr.rotation.y=T*2;ring.material.opacity=.1+Math.sin(T*2)*.04});GFIN(k)});
 
   /* ================================================================ ⚾ 야구선수 ================================================================ */
   /* ---- 야간 배팅 케이지 (1-2) ---- */

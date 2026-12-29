@@ -25,6 +25,34 @@ function applySeason(){
   pMat.color.setHex(sea.p);pGeo.setDrawRange(0,sea.pn);points.visible=S.scene==='village'&&sea.pn>0;
 }
 
+/* 🌸🍂❄️🫧 장면 입자: 계절에 따라 야외 장면에만 꽃잎(봄)·낙엽(가을)·눈(겨울), 바닷속에는 공기방울. 마을은 따로 있는 입자를 쓴다. */
+const WX_OUT=new Set(('academy_track accident acro_skywalk actor_hollywood_set actor_open_cinema air_base airshow alley_cat amuse ar_rock_rubbing arch_crown army_bbq armyfield art_mural award_afterparty bb_mlb_opening bff_hang bike_path bk_streetcourt bridge_dusk build_hanok campus campus_fair campus_fest caravan_camp carrier_deck celeb_date checkpoint_road club_animal coffee_farm conv_night counsel_bus counsel_forest coup_night courthouse_steps cr_camping cult_compound cult_drug_deal date_picnic date_river date_tower2 diplo_evac dnt_hospital_ship drive_in_cinema dv_commit_garden eng_hyperloop farm_field farm_harvest farm_paddy farm_plot farm_ranch farm_smart farm_tiller farm_tractor farm_vast farm_weed fd_door fd_escape fd_farm fd_sticker festival_field field_trip_hill fight_brawl fight_hit fight_stab film_action film_period fin_street fire_chief_party gang_turf gravesite hanb_signboard hangang hanm_medical_town hanok_yard harbor harbor_pier herb_garden herbal_pavilion hospital_garden kinder_farm kinder_fire_drill kinder_my_open kinder_sportsday lakeside_bench launch_pad law_chief_party lecture_courtyard lighthouse_cliff live_van location_street mc_dock mc_heli mc_march mc_paintball mc_rooftop mc_warfield memorial mf_field mf_final mf_racetrack mf_yacht mil_range mil_trench mobile_vet_truck model_street nco_gop night_market nrs_quake_camp nurse_field off_cadet_drill opening_ceremony_site orb_cold_dock orb_night_delivery orb_night_port orb_old_van orchard overseas_clinic_tent park pastor_campfire patrol pl_campaign_truck playground pocha pol_street prison_yard psy_center_open rap_cypher red_carpet relief_airlift_apron rep_cat_tree rep_pumpkin road rooftop rooftop_summit ruin_amphitheater school_booth school_gate school_pet_garden school_service sf_battle sf_ceremony sf_firefight sf_infiltrate sf_jump sf_northraid sf_range sf_survive sf_yugyuk singer_rooftop_live singer_stadium sky_terrace smoke_alley soc_wc_parade soc_youth_pitch som_balloon som_harvest sport_baseball sport_run sport_soccer sportsday stadium_baseball stadium_soccer stray_dog_shelter tarmac teacher_field_trip teacher_reunion teacher_suneung temple tr_colossus tr_grave train_station training_ground training_tower_yard travel_cn travel_eu travel_jp travel_kr travel_ru travel_us vet_farmcall vet_rescue_open vet_wildrelease vetn_sanctuary vineyard vp_burn vp_jet vp_parasol vp_van work_farm work_zoo wr_accident wr_ambush wr_bush wr_drone wr_funeral wr_street yacht_deck').split(' ')),WX_SEA=new Set(('ocean_floor ocean_trench ocean_wreck ocean_whale ocean_vent ocean_squid tr_wreck oc_coral_nursery').split(' '));
+const WX_KIND={
+  petal:{n:380,c:[0xffb7cf,0xff9dbd,0xffd3e0],g:()=>new THREE.CircleGeometry(.11,6),sy:.65,v:.9,sway:.7},
+  leaf:{n:240,c:[0xe0762a,0xc94a22,0xe8a92c,0x9a5a28],g:()=>new THREE.CircleGeometry(.13,5),sy:.6,v:1.2,sway:1},
+  snow:{n:520,c:[0xffffff,0xeef6ff],g:()=>new THREE.OctahedronGeometry(.05),sy:1,v:.8,sway:.4},
+  bubble:{n:180,c:[0xd8f6ff,0xffffff],g:()=>new THREE.SphereGeometry(.09,10,8),sy:1,v:-.9,sway:.3,a:.5}};
+const WX_W=32,WX_H=11,WX_D=28,wxMade={},wxM=new THREE.Object3D(),wxWrap=(v,n)=>((v%n)+n)%n;
+function wxBuild(kind){const K=WX_KIND[kind],g=K.g(),per=Math.ceil(K.n/K.c.length);
+  return K.c.map(c=>{const m=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide,transparent:!!K.a,opacity:K.a||1,depthWrite:!K.a,fog:false}),per);
+    m.frustumCulled=false;m.visible=false;scene.add(m);m.userData.d=Array.from({length:per},()=>({x:Math.random()*WX_W,y:Math.random()*WX_H,z:Math.random()*WX_D,s:.6+Math.random()*.9,p:Math.random()*6.3}));return m})}
+function wxKind(){
+  if(S.scene==='village')return null;const o=sceneObj();if(!o)return null;const k=o.vx?o.baseKey:S.scene;
+  return WX_SEA.has(k)?'bubble':WX_OUT.has(k)?['petal',null,'leaf','snow'][S.season]:null}
+function wxTick(T){
+  const kind=wxKind();
+  for(const k in wxMade)if(k!==kind)for(const m of wxMade[k])m.visible=false;
+  if(!kind||!me)return;
+  const K=WX_KIND[kind],c=me.g.position;
+  for(const m of wxMade[kind]||(wxMade[kind]=wxBuild(kind))){m.visible=true;
+    m.userData.d.forEach((q,i)=>{
+      const x=c.x-WX_W/2+wxWrap(q.x+Math.sin(T*.9+q.p)*K.sway-c.x,WX_W),z=c.z-WX_D/2+wxWrap(q.z+Math.cos(T*.7+q.p)*K.sway*.6-c.z,WX_D),y=c.y+wxWrap(q.y-T*K.v*q.s,WX_H);
+      /* 카메라 바로 앞의 것은 크게 찍히므로 감춘다 */
+      const near=Math.hypot(x-camera.position.x,y-camera.position.y,z-camera.position.z)<7;
+      wxM.position.set(x,y,z);wxM.rotation.set(q.p+T*q.s,q.p*2+T*.7,q.p*3);const s=near?0:q.s;wxM.scale.set(s,s*K.sy,s);wxM.updateMatrix();m.setMatrixAt(i,wxM.matrix)});
+    m.instanceMatrix.needsUpdate=true}
+}
+
 /* ---- 인물 ---- */
 function rebuildMe(){
   disposePerson(me);
@@ -387,6 +415,7 @@ function applyView(){
 const CAMP={cache:{},ray:new THREE.Raycaster()};CAMP.ray.layers.enableAll();   // 합쳐 그리려고 층 1로 옮긴 벽·소품도 가림 판정에 넣는다
 /* 카메라를 손으로 고정한 장면: 자동 구도가 잘 안 맞는 곳. pos·look 은 장면 안쪽 좌표(가운데 기준), keep 만 있으면 장면을 만든 사람이 잡은 원래 카메라를 쓴다 */
 const CAM_FIX={
+  law_chief_party:{pos:[5.5,6,1.5],look:[-.5,3.4,-9],keep:1},
   /* 주인공을 앉힌 뒤 등받이에 가리거나 뒷줄에 묻히던 곳: 앞 옆에서 가까이 */
   chairman:{pos:[4.6,3.4,1.8],look:[0,1.1,-2.4],keep:1},drink_pocha:{pos:[5.6,3.3,-.4],look:[1.6,1.1,-4.2],keep:1},tea_room:{pos:[3.6,2.8,4.8],look:[0,.9,.9],keep:1},art_auction:{pos:[3.4,2.6,-.6],look:[.9,1.1,1.8],keep:1},
   /* 자동 구도가 가구·벽에 가리거나 주인공을 놓치던 곳: 장면마다 고정 구도 */
@@ -811,7 +840,7 @@ function frame(now){
   // PC방 모니터 깜빡임
   if(S.scene==='pcbang'){const cols=[0x4fd8ff,0xff4fd8,0x7aff9a,0xffd24f];WORLD.pcbang.mons.forEach((m,i)=>{if(Math.floor(T*2+i*1.3)%5===0)m.material=bas(cols[(Math.floor(T*2)+i)%4])})}
   // 카메라: 마을에서는 걷는 주인공을 따라가고, 방 안에서는 천천히 흔들리는 고정 시점
-  aimCamera(false);   // 매 프레임 목표 카메라를 다시 계산해서, 끌어 돌린 시점과 확대 값이 계속 적용된다
+  aimCamera(false);wxTick(T);   // 매 프레임 목표 카메라를 다시 계산해서, 끌어 돌린 시점과 확대 값이 계속 적용된다
   camNow.pos.lerp(camGoal.pos,.08);camNow.look.lerp(camGoal.look,.1);
   camera.position.copy(camNow.pos);if(S.scene!=='village'){camera.position.x+=Math.sin(T*.25)*.35;camera.position.y+=Math.sin(T*.31)*.12}
   camera.lookAt(camNow.look);
