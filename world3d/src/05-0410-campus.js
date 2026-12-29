@@ -54,26 +54,28 @@ function schoolSurroundings(root,B,night){
 (function(){
   const {root,cx}=newRoot(),B=Bx(root);
   schoolSurroundings(root,B,false);
-  trackPlane(root,.04);
-  goalPost(root,B,-19,0,0);goalPost(root,B,19,0,Math.PI);
-  bleacher(root,B,-27,2,14,5,Math.PI/2,0x4a7acc,0xf0f0f0);bleacher(root,B,27,2,14,5,-Math.PI/2,0xf0f0f0,0xcc4a4a);
+  const Z=7;   // 건물 앞 포장 광장(z -4까지)이 트랙을 덮지 않게 운동장 전체를 남쪽으로 내린다
+  trackPlane(root,.04).position.z=Z;
+  goalPost(root,B,-19,Z,0);goalPost(root,B,19,Z,Math.PI);
+  bleacher(root,B,-27,2+Z,14,5,Math.PI/2,0x4a7acc,0xf0f0f0);bleacher(root,B,27,2+Z,14,5,-Math.PI/2,0xf0f0f0,0xcc4a4a);
   teamTent(root,B,-14,-9,0x4a7acc,'청 팀');teamTent(root,B,-8,-9,0x4a7acc,'청 팀');teamTent(root,B,8,-9,0xcc4a4a,'홍 팀');teamTent(root,B,14,-9,0xcc4a4a,'홍 팀');
   arch(root,B,0,-7.4,12,'제 ○ 회 체 육 대 회','#cc4a4a','#fff');
-  bannerLine(root,B,-30,30,-6,5.6,34);bannerLine(root,B,-30,30,14,5.4,34);
-  for(const x of[-30,30]){B(.2,6,.2,0x8a6a3a,x,3,-6);B(.2,6,.2,0x8a6a3a,x,3,14)}
-  schoolFence(root,B,-30,30,17);hedgeRow(root,B,-30,30,17.8);
-  for(const x of[-34,-22,22,34])treeIn(root,x,16,1.2);
-  B(.12,.12,10,0xc8a060,0,.3,-1,{ns:true}).rotation.y=Math.PI/2;   // 줄다리기 줄
-  const path=stadiumPath(9,8.25,8.25);
-  const o=regScene('sportsday',{root,cx,big:true,spots:{stand:{x:-3,y:0,z:-3.6,yaw:0}},cam:{pos:[6,20,30],look:[0,0,-1.5]},env:{hemi:.92,sun:.95},bg:0xbfe4ff,path});   // 트랙 전체가 보이고, 아래 선택창에 가리지 않게 위쪽에 놓는다
+  bannerLine(root,B,-30,30,-6,5.6,34);bannerLine(root,B,-30,30,14+Z,5.4,34);
+  for(const x of[-30,30]){B(.2,6,.2,0x8a6a3a,x,3,-6);B(.2,6,.2,0x8a6a3a,x,3,14+Z)}
+  schoolFence(root,B,-30,30,17+Z);hedgeRow(root,B,-30,30,17.8+Z);
+  for(const x of[-34,-22,22,34])treeIn(root,x,16+Z,1.2);
+  B(.12,.12,21,0xc8a060,0,.8,Z+2.4,{ns:true}).rotation.y=Math.PI/2;   // 줄다리기 줄
+  const lane=(a,r)=>stadiumPath(a,r,r).map(([x,z])=>[x,z+Z]);
+  const path=lane(9,8.25);
+  const o=regScene('sportsday',{root,cx,big:true,spots:{stand:{x:-3,y:0,z:-3.6+Z,yaw:0}},cam:{pos:[6,22,37],look:[0,0,4]},env:{hemi:.92,sun:.95},bg:0xbfe4ff,path});   // 트랙 전체가 보이고, 아래 선택창에 가리지 않게 위쪽에 놓는다
   const BL=(a)=>GYM(0x4a7acc,0xf0f0f0),RD=GYM(0xcc4a4a,0xf0f0f0);
   const LANES=[9.9,8.8,7.7,6.6,5.5,9.35];   // 달리는 친구들은 실제 트랙의 레인 위를 달린다
-  for(let i=0;i<6;i++){const lr=LANES[i];addNpc(o,0,0,0,{path:stadiumPath(9,lr,lr),sp:2.8+i*.1,d:i*9,age:15+i%3,male:i%2===0,outfit:i%2?RD:BL()})}
+  for(let i=0;i<6;i++){const lr=LANES[i];addNpc(o,0,0,0,{path:lane(9,lr),sp:2.8+i*.1,d:i*9,age:15+i%3,male:i%2===0,outfit:i%2?RD:BL()})}
   /* 주인공이 계주 주자일 때는 엔진이 트랙 경로를 따라 달리게 한다. 노란 원이 주인공의 위치를 알려 준다 */
   {const ring=glow(1.5,.05,1.5,0xffe040,0,.08,0,root);ring.visible=false;o.tick=(T,pose,me)=>{ring.visible=false;if(pose==='run'&&me){ring.visible=true;ring.position.set(me.g.position.x-cx,.08,me.g.position.z)}}}
-  [[-10,2.4,'lift',0],[10,2.4,'lift',1],[-8,2.4,'lift',0],[8,2.4,'lift',1],[-6,2.4,'lift',0],[6,2.4,'lift',1]].forEach(([x,z,p,t],i)=>addNpc(o,x,z+.4,x<0?Math.PI/2:-Math.PI/2,{pose:p,age:15+i%2,male:i%2===0,outfit:t?RD:BL()}));   // 줄다리기
-  for(let r=0;r<4;r++)for(let c=0;c<7;c++)addNpc(o,-29+r*1.0,-3+c*2.1,Math.PI/2,{pose:(r+c)%3?'wave':'sit',y:r*.55,age:15+c%3,male:(r+c)%2===0,outfit:BL()});
-  for(let r=0;r<4;r++)for(let c=0;c<7;c++)addNpc(o,29-r*1.0,-3+c*2.1,-Math.PI/2,{pose:(r+c)%3?'wave':'sit',y:r*.55,age:15+c%3,male:(r+c)%2===1,outfit:RD});
+  [[-10,2.4,'lift',0],[10,2.4,'lift',1],[-8,2.4,'lift',0],[8,2.4,'lift',1],[-6,2.4,'lift',0],[6,2.4,'lift',1]].forEach(([x,z,p,t],i)=>addNpc(o,x,Z+2.8,x<0?Math.PI/2:-Math.PI/2,{pose:p,age:15+i%2,male:i%2===0,outfit:t?RD:BL()}));   // 줄다리기
+  for(let r=0;r<4;r++)for(let c=0;c<7;c++)addNpc(o,-29+r*1.0,Z-3+c*2.1,Math.PI/2,{pose:(r+c)%3?'wave':'sit',y:r*.55,age:15+c%3,male:(r+c)%2===0,outfit:BL()});
+  for(let r=0;r<4;r++)for(let c=0;c<7;c++)addNpc(o,29-r*1.0,Z-3+c*2.1,-Math.PI/2,{pose:(r+c)%3?'wave':'sit',y:r*.55,age:15+c%3,male:(r+c)%2===1,outfit:RD});
   addNpc(o,-1,-9.5,0,{pose:'idle',age:38,male:true,outfit:{top:0xf4f4f4,jacket:0x3a4a6a,bottom:0x2a3040,tie:0xcc4a4a,skirt:false,ribbon:null,shoe:0x222}});addNpc(o,3,-8.5,0,{pose:'wave',age:34,male:false,outfit:CASUAL(0xf0f0f0,0x3a3f52)});
 })();
 /* ====== 축제 반 부스: 학교 앞마당 ====== */
