@@ -111,6 +111,9 @@ const OUTFIT_OF_TITLE={
 const MODEL_SCENES=new Set(['model_studio','teen_runway','model_street','photo_celeb','design_runway','red_carpet']);
 /* 패거리 장면: 일진·양아치가 이 장면에 있으면 양아치 차림 */
 const GANG_SCENES=/^(gang_|fight_|smoke_alley|alley|club$|pocha|gamble)/;
+/* 교복·정장을 벗는 곳(집·아플 때·나들이·데이트)과, 취준생도 차려입는 곳 */
+const OFF_SCENES=/^(home(_newly|_jeonse|_party)?$|hospital_ward$|ill_|date_|(amuse|hangang|cinema|bowling|park|photobooth|mall|restaurant|familymeal|birthdayparty|chuseok)$)/;
+const DRESS_SCENES=/^(wedding$|court$|school|lecture|academy)|interview|lobby|ceremony/;
 /* 일터로 치는 장면: 그 직업의 일터 장면 + 단계 장면 + 사무실 */
 const outfitWorkSet=(()=>{const c={};return t=>{if(c[t])return c[t];const s=new Set(['office']);try{(SL_WORK[t]||[]).forEach(k=>s.add(k))}catch(e){}try{Object.keys((SL_STAGE_PLAN||{})[t]||{}).forEach(k=>s.add(k))}catch(e){}return c[t]=s}})();
 /* 지금 보이는 장면이 직업 이야기·승진·사건 장면인지 (이벤트 장면 키 → 선택창 id) */
@@ -123,6 +126,11 @@ function outfitKeyFor(scene,sc){
     const gangAge=(S.year-2000)<=19&&!(S.stage==='job'&&S.job);
     if(gangAge&&S.gang&&S.gang.tier>=3)return 'j:gang';                       // 조직원·간부·지역왕의 검은 옷
     if(gangAge&&(S.gang||S.delinqRoute)&&GANG_SCENES.test(scene))return 'j:thug';      // 일진·양아치가 패거리 장면에
+    if(S.stage!=='job'||!S.job){
+      if(['dropM','dropH'].includes(S.stage))return 'casual';                      // 학교를 그만두면 교복을 벗는다
+      if(S.stage==='hunt')return sc==='interview'||DRESS_SCENES.test(scene)?'':'casual';   // 취준생 정장은 면접·시험·예식에서만
+      if(!['army','prison'].includes(S.stage)&&OFF_SCENES.test(scene))return 'casual';     // 집·아플 때·나들이는 교복을 벗는다
+    }
     if(S.stage!=='job'||!S.job)return adult&&!['hunt','army','prison'].includes(S.stage)?'casual':'';   // 학생·대학생은 나이대로(교복·캐주얼), 취준생은 정장
     const J=S.job,title=J.title||'';
     const key=OUTFIT_OF_TITLE[title]||(J.tier&&/기업|공기업|공공|은행|사무|정규|계약/.test(J.tier)?'suit':null);
