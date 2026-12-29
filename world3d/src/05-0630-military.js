@@ -51,6 +51,7 @@
     const sold=[];
     for(let r=0;r<5;r++)for(let c=0;c<9;c++){
       const x=-13+c*3.25+(r%2?1.5:0)*(c<8?1:0),z=11+r*3.4;
+      if(r===0&&(c===0||c===8))continue;   // 양옆 전차(x=±13.5)가 서는 자리
       if(r===2&&c===4)continue;   // 주인공이 서는 자리(x=0, z=17.8)
       if(r%2?(c===2||c===5):(c===2||c===6))continue;   // 가로등·보루가 서 있는 자리(양쪽 x≈±5~6.5)는 비워 대열이 지나가며 끼지 않게
       addNpc(o,x,z,Math.PI,{pose:'aim',age:21+((c*5+r*3)%8),male:true,outfit:{top:0x3a4a2a,bottom:0x3a4a2a,jacket:0x3a4a2a,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:0x3a4a2a}});
