@@ -27,6 +27,12 @@ const MOODS={
   home:{t:[1.08,.97,.85],e:.93,s:[.05,.01,-.02],h:[.05,0,-.08],c:1.04,a:1.06,v:.3},
   stage:{s:[.05,-.03,.11],h:[.04,-.01,.03],c:1.18,a:1.28,v:.4},
   wedding:{t:[1.03,.99,.9],e:.96,s:[.03,.01,0],h:[.02,-.01,-.09],c:1.06,a:1.08,v:.3},
+  /* 음지 */
+  callcenter:{t:[.93,1.04,.92],e:.94,s:[-.01,.05,.01],h:[-.02,.05,-.04],c:1.1,a:.62,v:.34,k:.75},
+  hideout:{t:[1.05,1,.84],e:1.04,s:[.02,.045,-.01],h:[.06,.02,-.07],c:1.1,a:.78,v:.38,k:.75},
+  highlife:{t:[1.04,.98,.9],s:[.01,-.02,.07],h:[.05,.02,-.06],c:1.18,a:1.02,v:.46,k:.75},
+  prison:{t:[.93,.98,1.04],e:.92,s:[-.01,0,.04],h:[-.04,-.01,.01],c:1.2,a:.45,v:.42,k:.75},
+  casino:{t:[1.05,.97,.92],e:.93,s:[-.03,.04,-.01],h:[.1,0,-.03],c:1.2,a:1.24,v:.52,k:.75},
   military:{t:[1,.99,.85],e:.92,s:[.01,.02,-.03],h:[.04,0,-.06],c:1.16,a:.62,v:.38},
   /* 스포츠 */
   gym:{t:[1.02,1,.97],s:[-.03,0,.03],h:[.03,.01,-.02],c:1.26,a:.9,v:.34},
@@ -61,6 +67,12 @@ const MOOD_RULES=[
   ['rainnight','dead_drop|rp_stakeout|rp_typhoon_live|soc_rainy_match|ep_jdg_rain|rain_study|tr_smuggle|stakeout'],
   ['sad','funeral|memorial|gravesite|wr_funeral|ep_pol_empty|accident'],
   ['memory','ep_pol_boy|teacher_reunion'],
+  /* 음지 */
+  ['callcenter','vp_(basement|booth|floor|gosiwon|van|compound|parasol|locker)|rs_(oneroom|pcbang|profile_room|script_meeting|selfstudio|cafe_lesson|shutter_office|branch_center)|orb_(debt_office|errand_office|endless_floor)'],
+  ['hideout','gang_(hq|turf)|mc_backroom|orb_(soup_lesson|old_van|station_recruit)|rs_(hidden_door|secret_lounge)|vp_burn|cult_drug_deal|safehouse.*|mf_tunnel'],
+  ['highlife','vp_(tower|jet|island|vault|gala)|rs_(penthouse|world_hq)|orb_(throne_hall|vip_auction)|cult_boardroom|mf_(yacht|racetrack)'],
+  ['prison','prison.*|lockup|detention_visit'],
+  ['casino','gamble|mf_oddsroom'],
   ['sea','ocean_(floor|squid|trench|vent|whale|wreck|sub|cockpit)|oc_coral_nursery|tr_wreck|undersea_dome|polar_subglacial|nasa_neutral_buoyancy'],
   ['space','space_.*|spaceship_.*|moon_.*|film_space_epic'],
   ['dawn','hima_summit_sunrise|sw_dawn_lane|pastor_dawn|mk_dawn_chant|mc_dock|mf_sauna|oc_tidepool|orb_cold_dock|rs_parking_cash|wr_keyboard|soc_youth_pitch|mk_balwoo'],
