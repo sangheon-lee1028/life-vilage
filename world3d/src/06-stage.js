@@ -583,7 +583,7 @@ function refresh(snap){
 let ACTIVE=true,busy=false,pendingT=null,identKey='',wasActive=false;
 let LIVE=null;   // 움직이는 표지(08-live-cover.js)가 켜져 있으면 그 상태
 const fadeEl=document.createElement('div');
-fadeEl.style.cssText='position:absolute;inset:0;background:#1a1530;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:3';
+fadeEl.style.cssText='position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:3';
 HOST.appendChild(fadeEl);
 async function transitionTo(sc,pose,label,instant){
   if(busy){pendingT={sc,pose,label};return}
