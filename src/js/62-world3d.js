@@ -156,6 +156,9 @@ const JOB_PLACE={'의사':['clinic','sit'],'간호사':['hospital','idle'],'약�
   '금융인':['work_fin','game'],'프로게이머':['esports','game'],'축구선수':['stadium_soccer','kick'],'야구선수':['stadium_baseball','swing'],'농구선수':['arena_basketball','shoot'],'수영선수':['pool_meet','swim']};
 Object.assign(JOB_PLACE,typeof JOB_PLACE_EXTRA!=='undefined'?JOB_PLACE_EXTRA:{});
 const jobPlace=J=>JOB_PLACE[J.title]||null;
+/* 🤿🚀 주인공이 잠수복·우주복을 입는 곳은 물속과 우주뿐. 잠수정·해저 돔 안, 갑판, 갯벌, 발사대, 귀환 환영식은 평소 옷 */
+const W3_UNDERSEA=['ocean_wreck','ocean_whale','ocean_vent','ocean_squid','ocean_floor','ocean_trench','oc_coral_nursery','tr_wreck'];
+const W3_INSPACE=['moon_surface','moon_explore','moon_base','space_walk','space_ufo','space_station','space_meal','space_call','space_aurora','spaceship_ascent','spaceship_return','nasa_neutral_buoyancy'];   // 마지막은 우주복을 입고 하는 물속 무중력 훈련
 function world3dTargetRaw(sc){
   if(!S)return null;
   if(S.stage==='prison'){   // 수감 중: 독방과 운동장을 번갈아, 재판·조사 장면은 그대로
@@ -200,9 +203,11 @@ function world3dTargetRaw(sc){
   }
   const jo=(J&&J.title==='소방관'&&['fire_scene','work_fire'].includes(scene))?'fire':(J&&J.title==='경찰관'&&['patrol','police'].includes(scene)&&S.stage==='job')?'police':'';
   /* 🧥 직업 전용 옷: 일터에서는 옛 장면 옷(방화복·잠수복·승복 등)보다 먼저. 군 복무·상복·우주 유영 옷은 그대로 */
-  const cn=J&&typeof costumeName==='function'?costumeName(J.title):null,sea=['ocean_wreck','ocean_whale','ocean_vent','ocean_squid'].includes(scene);
+  const cn=J&&typeof costumeName==='function'?costumeName(J.title):null,sea=W3_UNDERSEA.includes(scene);
   const mine=!cn||['funeral','memorial','gravesite'].includes(scene)?'':(jo||monk||clergy||(sea&&J.title==='해양 탐사원')||(['space_meal','space_call','space_welcome','astro_celebrate'].includes(scene)&&J.title==='NASA 연구원'))?'c:'+cn:(['waterpark','sport_swim'].includes(scene)&&J.title==='수영선수')?'c:수영선수·경기':'';
-  return {scene:(vsc&&scene===W3_MAP[sc].scene)?vsc:scene,pose,outfitKey:vof||(sc==='marry'?'wedding':'')||mine||jo||(['ocean_wreck','ocean_whale','ocean_vent','ocean_squid'].includes(scene)?'dive':null)||(['moon_surface','launch_pad','space_station','space_walk','space_ufo','moon_explore','moon_base','space_meal','nasa_neutral_buoyancy','astro_celebrate','spaceship_ascent','spaceship_return','space_welcome','space_aurora','space_call'].includes(scene)?'astro':null)||((scene==='funeral'||scene==='memorial'||scene==='gravesite')?'mourn':(scene==='waterpark'||scene==='sport_swim')?'swim':army?'army':monk?'monk':cult?'j:cult_leader':clergy?'pastor':(typeof outfitKeyFor==='function'?outfitKeyFor(scene,sc):(S.stage==='job'?'suit':''))),mood:W3_MOOD[sc]||''};
+  const out={scene:(vsc&&scene===W3_MAP[sc].scene)?vsc:scene,pose,outfitKey:vof||(sc==='marry'?'wedding':'')||mine||jo||(sea?'dive':null)||(W3_INSPACE.includes(scene)?'astro':null)||((scene==='funeral'||scene==='memorial'||scene==='gravesite')?'mourn':(scene==='waterpark'||scene==='sport_swim')?'swim':army?'army':monk?'monk':cult?'j:cult_leader':clergy?'pastor':(typeof outfitKeyFor==='function'?outfitKeyFor(scene,sc):(S.stage==='job'?'suit':''))),mood:W3_MOOD[sc]||''};
+  if(out.outfitKey==='c:해양 탐사원'&&!sea)out.outfitKey='casual';   // 공기통·오리발 달린 탐사복은 물속에서만
+  return out;
 }
 /* 3D 마을 전용 판(VILLAGE_MODE)에서는 3D 장면이 없는 곳도 마을에서 걷는 모습으로 보여 준다 */
 function world3dTarget(sc){
