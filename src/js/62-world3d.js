@@ -214,7 +214,7 @@ function world3dTargetRaw(sc){
 function world3dTarget(sc){
   const t=world3dTargetRaw(sc);
   if(t||typeof VILLAGE_MODE==='undefined'||!VILLAGE_MODE)return t;
-  return {scene:'village',pose:'walk',outfitKey:'',mood:W3_MOOD[sc]||''};
+  return {scene:'village',pose:'walk',outfitKey:['hunt','dropM','dropH','univ','job'].includes(S.stage)&&sc!=='interview'?'casual':'',mood:W3_MOOD[sc]||''};
 }
 function world3dSync(sc){
   window.__maskOn=(typeof covid==='function'&&covid());   // 2020년: 모두 마스크를 쓴다
