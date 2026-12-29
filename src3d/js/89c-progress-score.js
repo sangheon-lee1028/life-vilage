@@ -49,7 +49,7 @@
   const GCOL={S:'#ffd23f',A:'#7ae08a',B:'#6ac8ff',C:'#c8c8d8',D:'#f0a060',F:'#ff6a6a'};
   /* ---------- 위쪽 막대 ---------- */
   const st=document.createElement('style');st.textContent=`
-#promoHud{position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:10px;padding:5px 12px;border-radius:99px;background:var(--glass,rgba(20,20,34,.72));border:1px solid rgba(255,255,255,.14);color:#fff;font-size:12px;white-space:nowrap;backdrop-filter:blur(6px);cursor:default;max-width:calc(100vw - 16px)}
+#promoHud{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:10px;padding:5px 12px;border-radius:99px;background:var(--glass,rgba(20,20,34,.72));border:1px solid rgba(255,255,255,.14);color:#fff;font-size:12px;white-space:nowrap;backdrop-filter:blur(6px);cursor:default;max-width:calc(100vw - 16px)}
 #promoHud .pb{width:120px;height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
 #promoHud .pb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6ad8ff,#7ae08a);transition:width .6s}
 #promoHud .pb i.full{background:linear-gradient(90deg,#ffd23f,#ff9a3a)}
