@@ -13,6 +13,7 @@ function render(){
   $('trait').textContent=`${(S.traits||[]).map(t=>TRAITS[t].ico+' '+TRAITS[t].n).join(' · ')}${(S.traits&&S.traits.length)?'  |  ':''}좋아함: ${S.likes.map(a=>ACT[a].n).join(', ')}  |  신뢰 ${S.trust}`+(S.dream?`  |  꿈: ${S.dream}`:'');
   $('stats').innerHTML=STAT.map(([k,l])=>`<div class="st">${l} ${S[k]}<div class="bar"><i class="${S[k]>=70?'hi':S[k]<=25?'lo':''}" style="width:${S[k]}%"></i></div></div>`).join('');
   $('bubble').innerHTML=`<b>${S.name}</b>: ${S.speech||'…'}`;
+  if(window.statPop)statPop();   // 바뀐 능력치를 주인공 머리 위에 띄운다(3D 화면)
   $('hist').innerHTML=S.hist.map(x=>`<li>${x}</li>`).join('');
   const TOTM=(END_YEAR-START_YEAR)*12,done=Math.min(TOTM,((S.year-START_YEAR)*4+S.season)*3+(S.mo||0)),pct=Math.round(done/TOTM*100);
   $('situ').innerHTML=`<div class="st">${AGE_CAP}세까지 ${done}/${TOTM}개월 (${pct}%)<div class="bar"><i style="width:${pct}%"></i></div></div>

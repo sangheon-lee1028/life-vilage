@@ -39,5 +39,8 @@ function camCheck(){
 window.W3D={emg:()=>EMG,scenes:()=>SCENES,props:()=>({g:Object.entries(ACTG).map(([k,v])=>[k,v.g.visible,v.g.position.toArray().map(x=>+x.toFixed(2))]),me:me.g.position.toArray().map(x=>+x.toFixed(2)),yaw:+me.g.rotation.y.toFixed(2),act:S.act,scene:S.scene}),sync,active:()=>ACTIVE,busy:isBusy,view,home:viewHome,resetView,shift:setShift,S,probe:probeCam,camCheck:camCheck,keys:()=>Object.keys(SCENES).map(k=>({k,sit:!!(SCENES[k].spots&&SCENES[k].spots.sit),path:!!SCENES[k].path,bed:!!(SCENES[k].spots&&SCENES[k].spots.bed)}))};
 
 /* 미니게임(minigames/t2_*.js)이 인생 마을 캐릭터를 만들어 움직일 수 있게 연다 */
+/* 주인공 머리 위의 화면 좌표(능력치 팝업용). 장면이 바뀌는 중이거나 화면 밖이면 null */
+window.W3D.heroScreen=()=>{if(!me||!me.g.visible||busy)return null;const v=new THREE.Vector3();me.g.getWorldPosition(v);v.y+=2.1*(me.g.scale.y||1);v.project(camera);
+  if(v.z>1||Math.abs(v.x)>.9||Math.abs(v.y)>.85)return null;const r=renderer.domElement.getBoundingClientRect();return{x:r.left+(v.x+1)/2*r.width,y:r.top+(1-v.y)/2*r.height}};
 window.W3D.person=o=>buildPerson(o);window.W3D.pose=(p,pose,t)=>poseTick(p,pose,t);
 window.W3D.camSnap=()=>{aimCamera(true);return {p:camGoal.pos.toArray(),l:camGoal.look.toArray(),fov:camera.fov,asp:camera.aspect,pick:window.__camInfo&&window.__camInfo.pick}};   // 검사용: 실제로 놓일 카메라 자리
