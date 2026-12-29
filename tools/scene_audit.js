@@ -14,6 +14,8 @@ window.__poses=k=>{const d=(typeof slPoseOf==='function'&&slPoseOf(k))||'idle',S
 window.__audit=async keys=>{const out={};for(const k of keys)for(const hp of __poses(k)){const r=await __audit1([k],hp);if(r[k])out[k]=[...new Set([...(out[k]||[]),...r[k]])]}return out};
 /* 화면으로 보고 작은 단상 위가 맞다고 확인한 장면 */
 window.ON_TOP_OK=new Set(['pastor_island','tr_snakes']);   // 배 위·징검다리
+/* 배·비행기 동체 안이라 '물체 속'이 정상인 장면 */
+window.INSIDE_OK=new Set(['bar_cruise','spec_halo']);
 window.__audit1=async(keys,pose)=>{
   const SIT={sit:1,study:1,game:1,cheers:1},out={},R=new THREE.Raycaster();R.layers.enableAll();
   const V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -26,6 +28,11 @@ window.__audit1=async(keys,pose)=>{
     /* 떠 있는지 볼 때만: 유리 통로·유리 바닥처럼 반투명한 발판도 딛는 면으로 친다(날리는 효과 fx 는 뺀다) */
     const msG=[];roots.forEach(rt=>rt.traverse(m=>{if(m.isMesh&&m.visible&&!m.userData.fx&&!riding(m)&&!(m.parent&&m.parent.userData&&m.parent.userData.carried))msG.push(m)}));
     const castG=(x,y,z,d,far)=>{R.set(V(x,y,z),d);R.far=far;const h=R.intersectObjects(msG,false)[0];return h?h.distance:null};
+    /* 몸이 물체 속에 있는지: 위·아래로 쏴 같은 물체의 면을 양쪽 다 홀수 번 지나면 그 속이다(안쪽 면도 세려고 잠깐 양면으로 바꾼다). 사람 몸은 뺀다 */
+    const bodies=new Set((o.npcs||[]).concat((o.base&&o.base.npcs)||[]).map(n=>n.p.g));const solid=ms.filter(m=>{if(m.isInstancedMesh)return false;for(let a=m;a;a=a.parent)if(bodies.has(a))return false;return true});
+    const inside=(x,y,z)=>{const mats=new Map();solid.forEach(m=>[].concat(m.material).forEach(t=>{if(t&&!mats.has(t)){mats.set(t,t.side);t.side=THREE.DoubleSide}}));
+      const odd=dy=>{R.set(V(x,y,z),V(0,dy,0));R.far=60;const c=new Map();R.intersectObjects(solid,false).forEach(h=>{const l=c.get(h.object)||new Set();l.add(h.distance.toFixed(3));c.set(h.object,l)});return [...c].filter(([,l])=>l.size%2).map(([m])=>m)};
+      const up=odd(1),dn=new Set(odd(-1));mats.forEach((side,t)=>t.side=side);const m=up.find(m=>{if(!dn.has(m))return false;const t=new THREE.Box3().setFromObject(m).getSize(V(0,0,0));return Math.min(t.x,t.z)>.05});   /* 두께 없는 판(빗줄기 등)은 뺀다 */if(!m)return null;const b=new THREE.Box3().setFromObject(m),sz=b.getSize(V(0,0,0));return `${m.geometry.type.replace('Geometry','')} ${sz.x.toFixed(1)}x${sz.y.toFixed(1)}x${sz.z.toFixed(1)} 윗면 ${b.max.y.toFixed(2)}`};
     const bad=[],people=[];
     const me=W3D.props();
     ((o.vx&&o.base&&o.base.npcs?o.base.npcs.map(n=>({n,b:1})):[]).concat((o.npcs||[]).map(n=>({n}))).map(x=>x.n)).forEach((n,i)=>{const g=n.p.g,q=g.userData.ride?g.getWorldPosition(V(0,0,0)):g.position,w=g.userData.ride?g.getWorldDirection(V(0,0,0)):null;/* ride: 도는 무대·수레에 실린 사람은 방 좌표로 */people.push({id:'n'+i,pose:n.pose,x:q.x,y:q.y,z:q.z,yaw:w?Math.atan2(w.x,w.z):g.rotation.y,s:n.p.g.scale.x||1,vis:g.visible})});
@@ -42,6 +49,7 @@ window.__audit1=async(keys,pose)=>{
       else{let hitH=[];for(const h of[.45,.85,1.25]){let n=0;const cy=p.y+h*p.s;if(cy<.12)continue;for(let i=0;i<8;i++){const a=i*Math.PI/4;if(cast(p.x,cy,p.z,V(Math.cos(a),0,Math.sin(a)),.2*p.s)!=null)n++}if(n>=2)hitH.push(h+':'+n)}
         const dn=FLT?null:cast(p.x,p.y+1.3*p.s,p.z,V(0,-1,0),1.0*p.s);if(dn!=null&&p.y+1.3*p.s-dn>Math.max(.25,p.y+.25))hitH.push('속:'+(p.y+1.3*p.s-dn).toFixed(2));
         if(hitH.length)bad.push(at+' 가구에 끼임 '+hitH.join(' '));
+        if(!FLT&&!INSIDE_OK.has(k)&&p.vis!==false){const hs=[.35,.8].map(h=>[h,inside(p.x+.011,p.y+h*p.s,p.z+.013)]).filter(x=>x[1]);if(hs.length)bad.push(at+' 물체 속에 파묻힘 '+hs.map(x=>x[0]).join(' ')+' ['+hs[hs.length-1][1]+']')}
         if(p.y>.15&&!FLT&&castG(p.x,p.y+.25,p.z,V(0,-1,0),.5)==null){
           /* 계단·단 윗면이 발보다 살짝 높으면(발이 조금 묻힘) 위에서 쏜 광선이 면 안에서 시작해 놓친다: 더 위에서 쏴 발 근처에 면이 있으면 떠 있는 게 아니다 */
           const d2=castG(p.x,p.y+1,p.z,V(0,-1,0),1.6),sy=d2==null?null:p.y+1-d2;

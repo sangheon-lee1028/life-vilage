@@ -238,6 +238,25 @@ function fitGround(o){
     const mt=gm.material;if(mt&&mt.map){const m2=mt.clone();m2.map=mt.map.clone();m2.map.needsUpdate=true;m2.map.repeat.set(mt.map.repeat.x*nw/q.width,mt.map.repeat.y*nd/q.depth);m2.userData=Object.assign({},mt.userData);gm.material=m2}
   }catch(e){console.warn('fitGround',e)}
 }
+/* 🧱 물체 속에 파묻힌 선 사람: 무대·시상대(up)는 윗면으로 올리고, 부스·벽·좌석(out)은 뒤쪽부터 가장 가까운 빈 바닥으로 뺀다. tools/scene_audit.js 가 찾은 장면만. */
+const SUNK={cr_fanfest:'up',off_cadet_drill:'up',olympic_podium:'up',pol_assembly:'up',pastor_crusade:'up',rap_legend:'up',singer_rooftop_live:'up',hima_summit_flag:'out',
+  acro_water_circus:'out',bb_dugout:'out',build_tower_plaza:'out',campus_fair:'out',campus_fest:'out',chef_contest:'out',circus_tent:'out',daycare:'out',farm_tractor:'out',film_horror:'out',fire_chief_hq:'out',magic_bar:'out',nasa_engine_test:'out',nursing_office:'out',off_joint_landing:'out',pastor_cantata:'out',psy_keynote:'out',school_hall:'out',shop_meat:'out',supreme_court:'out'};
+function tInside(ms,x,y,z){const mats=new Map();ms.forEach(m=>[].concat(m.material).forEach(t=>{if(t&&!mats.has(t)){mats.set(t,t.side);t.side=THREE.DoubleSide}}));
+  const odd=dy=>{tRay.set(new THREE.Vector3(x+.011,y,z+.013),new THREE.Vector3(0,dy,0));tRay.far=60;const c=new Map();tRay.intersectObjects(ms,false).forEach(h=>{const l=c.get(h.object)||new Set();l.add(h.distance.toFixed(3));c.set(h.object,l)});return [...c].filter(([,l])=>l.size%2).map(([m])=>m)};
+  const up=odd(1),dn=new Set(odd(-1));mats.forEach((side,t)=>t.side=side);return up.find(m=>dn.has(m))||null}
+function tSunk(o){const mode=SUNK[o.key];if(!mode)return;const cx=o.cx||0,bodies=new Set((o.npcs||[]).map(n=>n.p.g));
+  const ms=tMeshes(o).filter(m=>{if(m.isInstancedMesh)return false;for(let a=m;a;a=a.parent)if(bodies.has(a))return false;return true});
+  const hit=(x,y,z,s)=>{for(const h of[.35,.8,1.25]){const m=tInside(ms,x,y+h*s,z);if(m)return m}return null};
+  const who=(o.npcs||[]).filter(n=>!SITP[n.pose]&&!LYING[n.pose]&&!n.p.g.userData.ride).map(n=>({pos:n.p.g.position,yaw:n.p.g.rotation.y,s:n.p.g.scale.x||1,ox:0}));
+  const st=o.spots&&o.spots.stand;if(st&&o.key!=='nursing_office')who.push({pos:st,yaw:st.yaw||0,s:1,ox:cx});
+  const taken=()=>(o.npcs||[]).map(n=>n.p.g.position).map(q=>({q,x:q.x,y:q.y,z:q.z})).concat(st?[{q:st,x:st.x+cx,y:st.y||0,z:st.z}]:[]);
+  for(const w of who){const x=w.pos.x+w.ox,y=w.pos.y||0,z=w.pos.z,m=tInside(ms,x,y+.8*w.s,z)||tInside(ms,x,y+.35*w.s,z);if(!m)continue;   // 검사와 같은 높이만 본다(머리 위 소품 때문에 옮기지 않게)
+    if(mode==='up'){const top=new THREE.Box3().setFromObject(m).max.y;if(top-y<=2.5&&!hit(x,top,z,w.s)){w.pos.y=top;continue}}
+    const others=taken().filter(t=>t.q!==w.pos);let done=false;
+    for(const r of[.4,.6,.8,1,1.3,1.6,2,2.5,3,3.6,4.4,5.2,6.2,7.5]){for(let i=0;i<16&&!done;i++){const a=w.yaw+Math.PI+(i%2?1:-1)*Math.ceil(i/2)*Math.PI/8,nx=x+Math.sin(a)*r,nz=z+Math.cos(a)*r;
+        tRay.set(new THREE.Vector3(nx,y+.5,nz),DOWN);tRay.far=1;const g=tRay.intersectObjects(ms,false)[0];if(!g||Math.abs(g.point.y-y)>.3)continue;
+        if(others.some(t=>Math.hypot(t.x-nx,t.z-nz)<.55&&Math.abs(t.y-g.point.y)<.9)||hit(nx,g.point.y,nz,w.s)||tStandBad(ms,nx,g.point.y,nz,w.s))continue;
+        w.pos.x=nx-w.ox;w.pos.z=nz;w.pos.y=g.point.y;done=true}if(done)break}}}
 function tidyScene(o){
   if(!o||!o.root||o.vx||o.noTidy||!o.npcs&&!o.spots)return;
   if(!window.__TIDY_LIVE){if(o.baked)return;const d=tBakeGet(o);if(d){tBakeApply(o,d);return}}   // 게임: 저장된 결과를 놓고 끝. 저장본이 없거나 장면이 달라졌으면 예전처럼 직접 계산한다
@@ -245,6 +264,7 @@ function tidyScene(o){
   /* 한 번 훑어서는 덜 끝나는 장면이 있다(앉은 사람 가장자리 맞춤 등): 결과가 그대로일 때까지 되풀이한다 */
   const sig=()=>JSON.stringify([(o.npcs||[]).map(n=>{const g=n.p.g;return[g.position.x.toFixed(2),g.position.y.toFixed(2),g.position.z.toFixed(2),g.rotation.y.toFixed(2)]}),tSp(o.spots&&o.spots.sit),tSp(o.spots&&o.spots.stand),o.root.children.length]);
   for(let i=0,last='';i<5;i++){tidyPass(o);const now=sig();if(now===last)break;last=now}
+  try{tSunk(o)}catch(e){console.warn('파묻힘 정리',e)}
   o.tidied=1;o.tidyN=tMeshes(o).length}
 function tidyPass(o){
   if(!o.t0)o.t0={v:(o.npcs||[]).map(n=>[n.p.g.position.x,n.p.g.position.y,n.p.g.position.z,n.p.g.rotation.y,n.p.g.scale.x]),sit:o.spots&&o.spots.sit,stand:o.spots&&o.spots.stand};   // 저장용: 정리 전 모습
@@ -408,6 +428,7 @@ const CAM_FIX={
   pl_debate_stage:{keep:1,hero:[2,3,4.8,-.4,.5,-3.2]},
   pl_liberation_day:{keep:1,hero:[2,3.6,4.8,-.4,.5,-3.2]},
   idol_dome:{keep:1,hero:[1.8,2,5,0,.6,-3]},
+  shop_meat:{keep:1,hero:[2.6,3,4.4,-.5,.2,-1]},
 };
 const CAM_FAMS=['shoulder','diag','low','side'];   // 위에서 내려다보는 구도는 뺐다: 눈높이나 아래에서 올려보는 쪽이 더 보기 좋다
 function camHash(k){let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;return h}
