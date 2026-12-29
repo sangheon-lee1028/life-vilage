@@ -3,11 +3,12 @@
 (()=>{
   let snap=null,queue=[],timer=0,waited=0,party=false,hurt=false;
   /* 성공 연출(색종이)은 기록에 큰 성공이 새로 적혔을 때만. 반응 동작은 능력치가 한꺼번에 크게 바뀌었을 때만 */
-  const WIN=/합격(했|!|선이다)|취업(했|에 성공)|입사(했|!)|승진(했|!|시켰)|우승(했|!|컵)|당선(됐|되었|!|했)|데뷔(했|!)|[금은동]메달(을 땄|!|을 목에)|1위(를 (했|차지)|에 올|!)|대상을 (받|탔)|임용(됐|되었|!)|수상(했|!)|졸업(했|식)|🏆|🥇/;
-  const LOSE=/불합격|실패|떨어|탈락|못 |못했|놓쳤|무산|취소|해고|포기|패배|좌절/;
+  const WIN=/합격(했|!|선이다| 문구)|취업(했|에 성공)|(?<!후배가 )입사(했|!)|승진(했|!|시켰)|(으로|로) 승진|승진$|우승(했|!|컵)|당선(됐|되었|!|했)|데뷔(했|!)|[금은동]메달(을 땄|!|을 목에)|1위(를 (했|차지)|에 올|!)|대상을 (받|탔)|임용(됐|되었|!)|수상(했|!)|졸업(했다|식 날이 왔다)|🏆|🥇/;
+  const LOSE=/불합격|실패|떨어|탈락|못 |못했|놓쳤|무산|취소|해고|포기|패배|좌절|누락|엔딩|🎬|후배|선배|룸메이트/;
   /* 화면 흔들림은 능력치가 크게 내리거나, 사고·싸움·큰 실패가 기록에 새로 적혔을 때 */
-  const HURT=/교통사고|사고(를 당|가 났)|싸움|폭행|다쳤|부상|불합격|탈락|해고|사기(를 )?당|파산|부도|체포|구속|쓰러졌/;
-  const UP=6,DOWN=-8,MIN_GAP=8000;let lastParty=-MIN_GAP;
+  const HURT=/교통사고|사고를 당|몸싸움|싸움에 휘말|싸움이 신고|폭행|다쳤|다쳐|부상으로|부상을 (당|입)|구급차|불합격|탈락|해고(됐|되었|당|!)|사기(를 )?당|파산|부도(가|를|났)|체포|구속(됐|되었)|돌며 쓰러|눈을 뜨니 병원/;
+  /* 너무 자주 나오면 금방 질려서: 능력치 합이 크게 바뀔 때만, 반응·흔들림은 게임 시간 1년에 한 번, 색종이는 세 계절에 한 번까지 (자동 플레이 60판으로 맞춘 값) */
+  const UP=12,DOWN=-12,CALM=4,PARTY=3;let lastAct=-99,lastParty=-99;
   const lines=()=>[...(S.log||[]).slice(0,2).flatMap(g=>(g.l||[]).map(x=>x.t)),...(S.hist||[]).slice(-6)].filter(t=>typeof t==='string');
   const wins=seen=>{let hit=false;for(const t of lines()){if(seen.has(t))continue;seen.add(t);if(WIN.test(t)&&!LOSE.test(t))hit=true;if(HURT.test(t))hurt=true}return hit};
   const read=()=>{const v={money:Math.round(S.money||0)};for(const[k]of STAT)v[k]=Math.round(S[k]||0);return v};
@@ -30,14 +31,16 @@
     if(!at&&waited++<72){timer=setTimeout(flush,250);return}   // 장면이 바뀌는 중이면 끝난 뒤에
     at=at||{x:innerWidth/2,y:innerHeight*.42};waited=0;
     const score=queue.reduce((n,q)=>n+(q.k==='money'?0:q.d),0);
-    if(!party&&(hurt||score<=DOWN)&&window.shake)shake();
-    if(party&&performance.now()-lastParty>MIN_GAP){lastParty=performance.now();if(window.celebrate)celebrate()}
-    else if((score>=UP||score<=DOWN)&&window.W3D&&W3D.react)W3D.react(score>0?'joy':'sad');   // 행복·멘탈은 오를 때 깎여 들어가서 기쁨 기준을 낮게 둔다
+    const now=(S.year||0)*4+(S.season||0);
+    if(party&&now-lastParty>=PARTY){lastParty=now;if(window.celebrate)celebrate()}
+    else if(!party&&now-lastAct>=CALM&&(hurt||score>=UP||score<=DOWN)){lastAct=now;
+      if((hurt||score<=DOWN)&&window.shake)shake();
+      if((score>=UP||score<=DOWN)&&window.W3D&&W3D.react)W3D.react(score>0?'joy':'sad')}
     party=hurt=false;
     queue.sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).splice(0,5).forEach((it,i)=>pop(it,i,at));queue=[]}
   window.statPop=function(){
     if(!S)return;const v=read();
-    if(!snap||snap.S!==S||snap.who!==S.full){snap={S,who:S.full,v,seen:new Set()};wins(snap.seen);queue=[];party=hurt=false;return}   // 새 인생·불러오기 때는 띄우지 않는다
+    if(!snap||snap.S!==S||snap.who!==S.full){snap={S,who:S.full,v,seen:new Set()};wins(snap.seen);queue=[];party=hurt=false;lastAct=lastParty=-99;return}   // 새 인생·불러오기 때는 띄우지 않는다
     for(const k in v){const d=v[k]-snap.v[k];if(!d)continue;
       const label=k==='money'?'💰':STAT.find(s=>s[0]===k)[1],old=queue.find(q=>q.k===k);if(old)old.d+=d;else queue.push({k,d,label})}
     snap.v=v;queue=queue.filter(q=>q.d);if(wins(snap.seen))party=true;
