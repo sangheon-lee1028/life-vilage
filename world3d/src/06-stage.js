@@ -641,6 +641,7 @@ const QSTEPS=[Math.min(window.devicePixelRatio||1,1.75),1.25,1,.8];let qStep=0,q
 function qualityWatch(gap,now){
   if(now-qT0<12000||gap>250)return;   // 처음 12초(로딩)와 탭 전환 같은 긴 멈춤은 빼고 잰다
   qN++;qSum+=gap;if(qN<90)return;const avg=qSum/qN;qN=0;qSum=0;
+  if(avg>45&&GRADE_ON){GRADE_ON=0;console.info('[w3d] 느려서 색보정을 끔 (평균',Math.round(avg),'ms)');return}   // 화질을 낮추기 전에 색보정부터 끈다
   if(avg>45&&qStep<QSTEPS.length-1){qStep++;const r=Math.min(QSTEPS[qStep],QSTEPS[0]);renderer.setPixelRatio(r);const v=new THREE.Vector2();renderer.getSize(v);renderer.setSize(v.x,v.y,false);console.info('[w3d] 화질 한 단계 낮춤 → 해상도 배율',r,'(평균',Math.round(avg),'ms)')}
 }
 /* 🌱 떠다니는 먼지·빛 알갱이: 방 안이든 밖이든 공기가 살아 있는 느낌 (카메라가 보는 곳 주변에만, 아주 옅게) */
@@ -804,7 +805,7 @@ function frame(now){
     const shaft=mk(new THREE.BoxGeometry(.07,.34,.07),0x24e85a);shaft.position.y=.67;
     const coneO=mk(new THREE.ConeGeometry(.17,.5,10),0x0a5a20,1.15);coneO.rotation.x=Math.PI;coneO.position.y=.22;coneO.renderOrder=999;
     const shaftO=mk(new THREE.BoxGeometry(.07,.34,.07),0x0a5a20,1.15);shaftO.position.y=.67;shaftO.renderOrder=999;
-    g.add(coneO,shaftO,cone,shaft);scene.add(g);window.__meArrow=g}
+    g.add(coneO,shaftO,cone,shaft);gradeOver.add(g);window.__meArrow=g}
   {const ar=window.__meArrow;
    if(me&&me.g.visible&&!S.over&&!window.__titleOrbit&&S.scene!=='intro_stage'){const gs=me.g.scale.y||1,dx=camera.position.x-me.g.position.x,dy=camera.position.y-me.g.position.y,dz=camera.position.z-me.g.position.z,dist=Math.sqrt(dx*dx+dy*dy+dz*dz),k=Math.max(.7,Math.min(3.2,dist/10));
      window.__meBB=window.__meBB||new THREE.Box3();const bb=window.__meBB.setFromObject(me.g);   // 누워 있거나 앉아 있어도 몸 위에 오도록 실제 높이를 잰다
@@ -814,6 +815,8 @@ function frame(now){
   try{pbTick(pbPeople(curO))}catch(e){window.__noBatch=1;console.warn('사람 조각 합치기 오류',e)}
   if(LIVE&&LIVE.tick)LIVE.tick(now);
   renderer.render(scene,camera);
+  if(!LIVE)gradeDraw(S.scene==='village'?['spring','summer','autumn','snow'][S.season]||'day':moodOf(S.scene))   // 표지는 그대로 둔다
+  renderer.autoClear=false;renderer.render(gradeOver,camera);renderer.autoClear=true;
   if(LIVE&&LIVE.after)LIVE.after();
 }
 
