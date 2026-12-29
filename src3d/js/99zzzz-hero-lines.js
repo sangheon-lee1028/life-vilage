@@ -44,12 +44,15 @@ function heroSpot(key,sc,t){
   return key;
 }
 /* 지금 장면에서 말할 사건 대사: 그 장면의 사건 → 장면이 없는 사건 → 장면이 나오지 않을 사건 순서 */
-function heroTake(sc){
+/* 입 밖으로 낸 말은 누구에게 하는 말이라, 그 사건의 장면이 아니면 집·마을·병원에서만 한다(체육대회에서 "많이 아파?" 방지). 속생각은 어디서나 */
+const HERO_ANY=/^(home|village$|hospital|ill_)/;
+function heroTake(sc,scene){
+  const ok=x=>String(x.line).startsWith('(')||HERO_ANY.test(scene);
   const q=HERO.queue;if(!q.length)return null;
   const act=V.act&&performance.now()<V.until?V.act:null,later=V.queue||[];
   let i=q.findIndex(x=>x.sc&&(x.sc===act||x.sc===sc));
-  if(i<0)i=q.findIndex(x=>!x.sc);
-  if(i<0)i=q.findIndex(x=>!later.includes(x.sc));
+  if(i<0)i=q.findIndex(x=>!x.sc&&ok(x));
+  if(i<0)i=q.findIndex(x=>!later.includes(x.sc)&&ok(x));
   return i<0?null:q.splice(i,1)[0].line;
 }
 function heroStep(sc){
@@ -65,7 +68,7 @@ function heroStep(sc){
   }
   if(!HERO.fresh&&mark===HERO.scene)return;
   HERO.fresh=false;HERO.scene=mark;
-  const ev=heroTake(sc);if(ev){heroSay(ev);return}
+  const ev=heroTake(sc,key);if(ev){heroSay(ev);return}
   const k=heroSpot(key,sc,t),e=HERO_SC[k];if(!e)return;
   const lines=heroPick(e,typeof age==='function'&&age()>=20),n=HERO.seen[k]||0;
   HERO.seen[k]=n+1;heroSay(lines[n%lines.length]);
