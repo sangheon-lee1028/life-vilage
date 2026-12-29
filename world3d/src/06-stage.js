@@ -747,10 +747,27 @@ function pbPeople(curO){
   if(curO){for(const n of curO.npcs||[])l.push(n.p);if(curO.vx&&!curO.empty&&curO.base.npcs)for(const n of curO.base.npcs)l.push(n.p);
     const o=curO.vx?curO.base:curO;for(const w of WALKERS2)if(w.o===o)l.push(w.p)}
   return l}
+/* 🙌 주인공 반응 동작: 'joy' 폴짝 뛰며 만세 · 'sad' 고개 푹. 앉아 있으면 뛰지 않고 윗몸만 움직인다 */
+let REACT=null;
+function react(kind){if(!me)return;const face=REACT?REACT.face:me.face&&me.face.cur;REACT={kind,t0:performance.now(),face};setExpr(me,kind==='joy'?'happy':'sad')}
+function reactTick(now,pose){
+  if(!REACT)return null;const e=(now-REACT.t0)/1000,D=REACT.kind==='joy'?1.8:2.2;
+  if(e>D){setExpr(me,REACT.face||'neutral');REACT=null;return null}
+  const k=Math.min(1,e/.15,(D-e)/.25),mix=(o,p,v)=>{o[p]+=(v-o[p])*k},a=me.arms,sit=['sit','study','game','cheers','read'].includes(pose);
+  if(pose==='sleep'||pose==='nap'||pose==='swim')return null;
+  if(REACT.kind==='joy'){
+    const w=Math.sin(e*18)*.05;   // 팔은 머리 옆으로 곧게 위로
+    const sp=sit?.42:.5,ax=sit?-2.55:-3.02;mix(a[0].rotation,'x',ax+w);mix(a[1].rotation,'x',ax+w);mix(a[0].rotation,'z',-sp);mix(a[1].rotation,'z',sp);mix(me.head.rotation,'x',-.12);mix(me.head.rotation,'y',0);mix(me.body.rotation,'x',0);
+    if(sit)return null;
+    const hop=e<1.35?Math.abs(Math.sin(e/.45*Math.PI)):0;me.legs.forEach((l,i)=>l.rotation.z=(i?1:-1)*.16*hop*k);
+    const y=me.g.position.y;me.g.position.y=y+hop*.55*k;return y}
+  mix(me.head.rotation,'x',.66);mix(me.head.rotation,'y',Math.sin(e*7)*.16);mix(me.body.rotation,'x',.2);
+  mix(a[0].rotation,'x',.12);mix(a[1].rotation,'x',.12);mix(a[0].rotation,'z',.06);mix(a[1].rotation,'z',-.06);
+  return null}
 function frame(now){
   requestAnimationFrame(frame);
   const busy=S.scene==='village'||['walk','run','swim'].includes(S.pose)||window.__titleOrbit;   /* 표지(LIVE)는 느린 움직임이라 30장으로 충분하다 */
-  if(!busy&&now-lastDraw<1000/FPS_CALM-2)return;
+  if(!busy&&!REACT&&now-lastDraw<1000/FPS_CALM-2)return;
   if(lastDraw)qualityWatch(now-lastDraw,now);lastDraw=now;
   const dt=Math.min(.05,(now-last)/1000);last=now;
   if(!ACTIVE)return;
@@ -767,6 +784,7 @@ function frame(now){
   let pose=S.pose;
   if(S.scene==='village'&&pose!=='walk')pose='idle';
   poseTick(me,pose==='sleep'?'sleep':pose,T);
+  const hopY=reactTick(now,pose);   // 뛰어오른 높이는 그린 뒤에 되돌린다
   updateActProps();updateHev();
   {const cp=curO&&curO.couple,okc=cp&&buddies.length&&['sit','idle','walk','run','wave','peace','gaze','cheers'].includes(S.pose),ok=ACTIVE&&(okc||(!cp&&buddyOK()));
    const y=me.g.rotation.y,lx=Math.cos(y),lz=-Math.sin(y),fx=Math.sin(y),fz=Math.cos(y);
@@ -818,6 +836,7 @@ function frame(now){
   if(!LIVE)gradeDraw(S.scene==='village'?['spring','summer','autumn','snow'][S.season]||'day':moodOf(S.scene))   // 표지는 그대로 둔다
   renderer.autoClear=false;renderer.render(gradeOver,camera);renderer.autoClear=true;
   if(LIVE&&LIVE.after)LIVE.after();
+  if(hopY!==null)me.g.position.y=hopY;
 }
 
 rebuildMe();rebuildNpcs();refresh(true);
