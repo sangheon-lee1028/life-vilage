@@ -38,8 +38,10 @@ function wxBuild(kind){const K=WX_KIND[kind],g=K.g(),per=Math.ceil(K.n/K.c.lengt
     m.frustumCulled=false;m.visible=false;scene.add(m);m.userData.d=Array.from({length:per},()=>({x:Math.random()*WX_W,y:Math.random()*WX_H,z:Math.random()*WX_D,s:.6+Math.random()*.9,p:Math.random()*6.3}));return m})}
 function wxKind(){
   if(S.scene==='village')return null;const o=sceneObj();if(!o)return null;const k=o.vx?o.baseKey:S.scene;
+  if(SKY_PLACE[k]==='war'||/^(sf_bazooka|sf_northraid|jet_base_strike)$/.test(k))return null;   /* 전쟁터에는 꽃잎·낙엽·눈을 날리지 않는다 */
   return WX_SEA.has(k)?'bubble':WX_OUT.has(k)?['petal',null,'leaf','snow'][S.season]:null}
 function wxTick(T){
+  {const o=S.scene==='village'?null:sceneObj();if(o){skySeasonTint(o.root,S.season);if(o.vx&&o.base)skySeasonTint(o.base.root,S.season)}}
   const kind=wxKind();
   for(const k in wxMade)if(k!==kind)for(const m of wxMade[k])m.visible=false;
   if(!kind||!me)return;
