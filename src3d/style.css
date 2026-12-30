@@ -95,6 +95,8 @@ body.hl .mid{left:10px}body.hr .mid{right:10px}
 /* ===== 버튼 칸 가로 고정: 연표·기록을 접고 펴도 너비가 변하지 않는다 ===== */
 .mid,body.hl .mid,body.hr .mid{left:50%;right:auto;transform:translateX(-50%);width:clamp(520px,calc(100vw - 690px),900px)}
 @media(max-width:1100px){.mid,body.hl .mid,body.hr .mid{left:50%;right:auto;width:min(760px,calc(100vw - 16px))}}
+/* 좁은 창에서는 열려 있는 옆 창(300px)을 피해서: 선택지가 옆 창 밑에 가려지지 않게 */
+@media(min-width:761px) and (max-width:1100px){.mid,body.hl .mid,body.hr .mid{left:318px;right:318px;width:auto;transform:none}body.hr .mid{left:8px}body.hl .mid{right:8px}}
 
 /* ===== 버튼 줄이 두 줄로 꺾이지 않게: 한 줄에 다 들어가도록 작게 ===== */
 

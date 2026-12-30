@@ -672,8 +672,8 @@ const QSTEPS=[Math.min(window.devicePixelRatio||1,1.75),1.25,1,.8];let qStep=0,q
 function qualityWatch(gap,now){
   if(now-qT0<12000||gap>250)return;   // 처음 12초(로딩)와 탭 전환 같은 긴 멈춤은 빼고 잰다
   qN++;qSum+=gap;if(qN<90)return;const avg=qSum/qN;qN=0;qSum=0;
-  if(avg>45&&GRADE_ON){GRADE_ON=0;console.info('[w3d] 느려서 색보정을 끔 (평균',Math.round(avg),'ms)');return}   // 화질을 낮추기 전에 색보정부터 끈다
-  if(avg>45&&qStep<QSTEPS.length-1){qStep++;const r=Math.min(QSTEPS[qStep],QSTEPS[0]);renderer.setPixelRatio(r);const v=new THREE.Vector2();renderer.getSize(v);renderer.setSize(v.x,v.y,false);console.info('[w3d] 화질 한 단계 낮춤 → 해상도 배율',r,'(평균',Math.round(avg),'ms)')}
+  if(avg>45&&qStep<QSTEPS.length-1){qStep++;const r=Math.min(QSTEPS[qStep],QSTEPS[0]);renderer.setPixelRatio(r);const v=new THREE.Vector2();renderer.getSize(v);renderer.setSize(v.x,v.y,false);console.info('[w3d] 화질 한 단계 낮춤 → 해상도 배율',r,'(평균',Math.round(avg),'ms)')}
+  else if(avg>45&&GRADE_ON){GRADE_ON=0;console.info('[w3d] 느려서 색보정을 끔 (평균',Math.round(avg),'ms)')}   // 해상도를 끝까지 낮춰도 느릴 때만 색보정을 끈다
 }
 /* 🌱 떠다니는 먼지·빛 알갱이: 방 안이든 밖이든 공기가 살아 있는 느낌 (카메라가 보는 곳 주변에만, 아주 옅게) */
 const DUST_N=70,dustGeo=new THREE.BufferGeometry(),dustPos=new Float32Array(DUST_N*3),dustSeed=[];
