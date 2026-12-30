@@ -121,7 +121,7 @@ function moodOf(key){
   if(moodCache[key])return moodCache[key];
   const r=MOOD_RULES.find(([,re])=>re.test(key));return moodCache[key]=r?r[0]:'base'}
 /* 🔦 어두운 밤 장면에서는 사람만 제 색으로 살짝 빛나게 한다(배경은 그대로). 물건과 재질을 같이 쓰므로 사람용 재질을 따로 만들어 바꿔 끼운다 */
-const LIFT_OF={night:.42,rainnight:.34};
+const LIFT_OF={night:.21,rainnight:.17};
 const liftCache={};
 function liftMat(m,k){
   if(!m||!m.isMeshLambertMaterial||m.userData.lift)return m;
