@@ -413,6 +413,7 @@ function dressScene(root,O){
     };
     walk(root);
     if(indoor)dressRoom(root,walls,glass,floorBox);else dressOutdoor(root,O,inv);
+    dressFloor(root,O);
     dressGlow(root,O,inv,floorBox?floorBox.top:null);
     if(blobs.length){
       const pos=[],uvs=[],idx=[];

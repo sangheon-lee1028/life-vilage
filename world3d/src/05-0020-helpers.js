@@ -80,15 +80,30 @@ function lazyPerson(spec,kid){
     while(r.g.children.length)p.g.add(r.g.children[0]);
     p.body=r.body;p.legs=r.legs;p.arms=r.arms;p.head=r.head;p.male=r.male;p.age=r.age;p.mask=r.mask;p.face=r.face;p.tilt=r.tilt;if(kid)kidify(p);blobShadow(p);return p};
   return p}
+/* 👕 장면 사람 옷 섞기: 옷을 따로 정하지 않은 사람은 후드 · 카디건 · 줄무늬 따위로, 흔한 정장은 색만 바꾼다. 직업복 · 정해 둔 옷 · 주인공은 그대로. RND 를 쓰지 않아 배치는 안 바뀐다 */
+const SUIT_PLAIN=[0x3a3f52,0x3a3a4a,0x2a2a3a,0x2a3a5a,0x3a4a6a];
+function varyOutfit(of,casual,key){
+  let h=2166136261;for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619)}h>>>=0;
+  if(casual){const t=of.top,d=shade(t,.78),v=h%6;
+    if(v===1)return {...of,jacket:t,hood:t,cord:0xf0ece0,pocket:true};                  // 후드
+    if(v===2)return {...of,top:0xfff4e8,jacket:t,open:true};                            // 카디건
+    if(v===3)return {...of,top:0xf4efe4,stripe:d};                                      // 줄무늬
+    if(v===4)return {...of,stripe:0x2e4a5a,band:true,armF:'skin'};                      // 반팔 띠 무늬
+    if(v===5)return {...of,top:0xf6f2ea,jacket:t,open:true,zip:0xc8ccd4,pocket:true};   // 점퍼
+    return of}
+  if(of.tie&&of.jacket!=null&&of.jacket===of.bottom&&SUIT_PLAIN.includes(of.jacket)){const c=[of.jacket,0x2c3448,0x5a5e68,0x4a3a30,0x34423c][h%5];
+    return {...of,jacket:c,bottom:c,tie:[of.tie,0x2a5a8a,0x8a2a3a,0x3a6a4a][(h>>>8)%4]}}
+  return of}
 function addNpc(o,x,z,yaw,opt){
   opt=opt||{};const spec={male:opt.male!==undefined?opt.male:RND()<.5,age:opt.age||Math.round(rand(14,26)),look:opt.look||faceTraits(),body:opt.body||(()=>{const r=RND();return r<.16?'fat':r<.4?'fit':'normal'})(),grade:opt.grade||(()=>{const r=RND();return r<.22?'A':r<.78?'B':'C'})(),skin:pick1(NPC_SKIN),hair:opt.hair!==undefined?opt.hair:pick1(NPC_HAIR),outfit:opt.outfit||{top:pick1([0xe0a050,0x6a9a6a,0x8a6ad0,0xd06a6a,0x5a8de0,0xf0a8c0]),bottom:pick1([0x3a4256,0x5a6a98,0x4a4a56]),jacket:null,tie:null,skirt:false,ribbon:null}};
+  if(!opt.job)spec.outfit=varyOutfit(spec.outfit,!opt.outfit,o.key+'|'+x+'|'+z+'|'+spec.age+'|'+spec.male);
   if(opt.job){spec.costume=opt.job;if(!opt.age)spec.age=Math.round(rand(24,34));spec.noProp=true;const of=opt.outfit;if(opt.tint&&of)spec.tint=of.jacket!=null?of.jacket:of.top}
   if(o.pretty)prettify(spec);
   const p=lazyPerson(spec,!!(opt.scale&&opt.scale<.7));
   if(opt.fam)(o.fam=o.fam||[]).push({p,role:opt.fam,idx:opt.famIdx||0,g:opt.famG});   // 배우자·우리 아이 자리
   if(opt.scale)p.g.scale.setScalar(opt.scale);scene.add(p.g);p.g.visible=false;
   if(opt.path){WALKERS2.push({p,o,path:opt.path,d:opt.d||rand(0,40),sp:opt.sp||1.6,lane:opt.lane||0,swim:!!opt.swim,y:opt.y,fr:opt.follow})}
-  else{const pose=opt.pose||'idle',sit=['sit','study','game','cheers'].includes(pose),y=opt.y!==undefined?opt.y:(sit?.54-P_HIP*p.g.scale.x:0);
+  else{const pose=opt.pose||'idle',sit=['sit','study','game','cheers','read'].includes(pose),y=opt.y!==undefined?opt.y:(sit?.54-P_HIP*p.g.scale.x:0);
     placePerson(p,o.cx+x,y,z,yaw||0,pose==='sleep');(o.npcs=o.npcs||[]).push({p,pose,off:RND()*9,fixed:true})}
   return p}
 

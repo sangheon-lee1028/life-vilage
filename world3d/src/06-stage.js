@@ -210,7 +210,7 @@ function showSceneBase(){
 }
 /* 🪑 겹침 정리: 장면을 처음 열 때 한 번. 가구에 파묻히거나 서로 겹친 사람은 옆 빈자리로 옮기고,
  * 아무것도 없는 곳에 앉은 사람 밑에는 걸상을 놓는다(공중에 앉지 않게). */
-const SITP={sit:1,study:1,game:1,cheers:1},LYING={sleep:1,nap:1,swim:1},tRay=new THREE.Raycaster(),DOWN=new THREE.Vector3(0,-1,0);tRay.layers.enableAll();   // 합치면서 층을 옮긴 소품도 검사한다
+const SITP={sit:1,study:1,game:1,cheers:1,read:1},LYING={sleep:1,nap:1,swim:1},tRay=new THREE.Raycaster(),DOWN=new THREE.Vector3(0,-1,0);tRay.layers.enableAll();   // 합치면서 층을 옮긴 소품도 검사한다
 function tMeshes(o){const l=[];o.root.updateMatrixWorld(true);o.root.traverse(m=>{if(m.isMesh&&m.visible&&!(m.material&&m.material.transparent&&m.material.opacity<.6))l.push(m)});return l}
 const tCast=(ms,x,y,z,dir,far)=>{tRay.set(new THREE.Vector3(x,y,z),dir);tRay.far=far;return tRay.intersectObjects(ms,false).length>0};
 function tBuried(ms,x,y,z,s){for(const h of[.55,.9,1.25]){let n=0;const cy=y+h*s;for(let i=0;i<8;i++){const a=i*Math.PI/4;if(tCast(ms,x,cy,z,new THREE.Vector3(Math.cos(a),0,Math.sin(a)),.17*s))n++}
@@ -368,8 +368,8 @@ function meSeat(o){
 }
 /* 🪑 아무도 안 앉는 덧댄 의자는 숨긴다: 서 있는 사람 옆에 빈 의자가 덩그러니 남지 않게 */
 function hideIdleStools(o){
-  if(!o||!o.root)return;const b=o.vx&&o.base?o.base:o,who=(b.npcs||[]).concat(o!==b?o.npcs||[]:[]);
-  for(const c of b.root.children){if(!c.userData.tidy||c.userData.cu)continue;const x=c.position.x,z=c.position.z;
+  if(!o||!o.root)return;const b=o.vx&&o.base?o.base:o,who=(b.npcs||[]).concat(o!==b?o.npcs||[]:[]).filter(n=>SITP[n.pose]);   // 지나가는 사람은 세지 않는다
+  for(const c of b.root.children){if(!c.userData.tidy||c.userData.cu)continue;const x=c.position.x+(b.cx||0),z=c.position.z;   // 덧댄 의자는 장면 안 좌표, 사람은 전체 좌표
     c.visible=who.some(n=>Math.hypot(n.p.g.position.x-x,n.p.g.position.z-z)<.6)||!!(me&&SITP[S.pose]&&Math.hypot(me.g.position.x-x,me.g.position.z-z)<.6)}
 }
 function place(){
