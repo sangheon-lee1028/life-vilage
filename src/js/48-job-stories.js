@@ -45,6 +45,13 @@ function Q(title,id,qtitle,setup,opts,intro){
 }
 /* 몇 달 뒤 돌아오는 "그 뒤 이야기" */
 function CB(flag,title,text,fx){JCB.push({flag,title,text,fx:fx||{}})}
+/* 직급을 말하는 이야기는 그 단계에 오른 뒤에만 나온다. 제목이 🌟·👑 이면 마지막 단계, 그 밖의 것은 아래 표. (JS_MINLV 로 따로 적은 값이 더 높으면 그 값) */
+const JS_RANK={'미용사|🧴 내 이름의 헤어 제품':4,'운동선수|🏟️ 개막식 기수':2,'변호사|🏆 법무법인 대표':4,'외교관|🏛️ 외교부 장관 취임':4,'정보요원|🏛️ 정보기관 국장':4,'회계·세무사|🏛️ 회계법인 대표 취임':4,
+  '개발자|🦄 테크 스타트업 대표':4,'아이돌|🏆 레전드 그룹':4,'극지 연구원|🌍 극지 연구소장':4,'해양 탐사원|🌐 해양 탐사 대장':4,'바리스타|🏪 카페 브랜드 대표':4,'소믈리에|🏆 마스터의 와인':4,'미스코리아|🌍 글로벌 대회 대표':4,
+  '경찰관|🏢 경찰서장 연말 인사':3,'승무원|🎤 첫 기내 방송':2,'미용사|🌟 연예인 지명 예약':0,'외교관|🌟 노벨 평화상 후보 추천':0};
+function jsMinLv(t,id){
+  const n=(CH[id]&&CH[id].title)||'',v=JS_RANK[t+'|'+n];
+  return Math.max(JS_MINLV[id]||0,v!==undefined?v:/^(🌟|👑)/.test(n)&&typeof ROUTES!=='undefined'&&ROUTES[t]?4:0)}
 function jobStoryStep(a,L){
   if(S.pending||S.over||S.stage!=='job'||!S.job)return;
   S.jfCool=(S.jfCool||0)-1;if(S.jfCool>0)return;
@@ -53,7 +60,7 @@ function jobStoryStep(a,L){
   if(cb&&(S.year>jf[cb.flag]||(S.season>0||S.mo>0))){delete jf[cb.flag];playD(actOfJob(S.job.title));L(cb.text,'big');applyFx(cb.fx);S.jfCool=2;return}
   if(Math.random()>.22)return;
   const lvNow=typeof rtOf==='function'?rtOf(S.job.title).lv:0;
-  const list=(JSTORY[S.job.title]||[]).filter(q=>!(S.jdone||[]).includes(q.id)&&!((JS_MINLV[q.id]||0)>lvNow)&&!(typeof jsCut==='function'&&jsCut(S.job.title,q.id)));/* ✂️ 뺀 이야기(48b-job-story-cut.js)는 나오지 않는다 */if(!list.length){S.jdone=[];return}
+  const list=(JSTORY[S.job.title]||[]).filter(q=>!(S.jdone||[]).includes(q.id)&&!(jsMinLv(S.job.title,q.id)>lvNow)&&!(typeof jsCut==='function'&&jsCut(S.job.title,q.id)));/* ✂️ 뺀 이야기(48b-job-story-cut.js)는 나오지 않는다 */if(!list.length){S.jdone=[];return}
   const q=pick(list);(S.jdone=S.jdone||[]).push(q.id);
   S.pending=q.id;S.jfCool=2;L(q.intro,'big');
 }

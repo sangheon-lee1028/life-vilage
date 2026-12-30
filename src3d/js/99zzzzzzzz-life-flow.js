@@ -227,7 +227,7 @@ LCBK('jobfair_card','🏢 박람회에서 받은 명함의 담당자에게 문�
     ['🤝 팀원 한 명 한 명 마음을 다잡아 준다','팀워크','social','출발 직전 모두의 어깨를 두드려 줬다. 작전 뒤 "너 덕분에 믿고 움직였다"는 말을 들었다.','분위기를 풀려다 오히려 긴장이 커졌다. 그래도 끝까지 서로를 믿고 움직였다.']],600,'jg_sfnorth');
   /* --- 직업별 한 번씩 꺼내기 --- */
   const lvOf=(job)=>typeof rtOf==='function'?rtOf(job).lv:0;
-  const rank=(job,id)=>(typeof jsCut==='function'&&jsCut(job,id)?2:0)+((JS_MINLV[id]||0)>lvOf(job)?1:0);
+  const rank=(job,id)=>(typeof jsCut==='function'&&jsCut(job,id)?2:0)+(jsMinLv(job,id)>lvOf(job)?1:0);
   const baseOf=(job)=>{const m={};for(const [j,qt,spec] of EVD){if(j!==job)continue;const b=spec.split('|')[0];if(!TARGET.has(b))continue;
     const id=(JSTORY[job]||[]).map(q=>q.id).find(i=>CH[i]&&CH[i].title.includes(qt));if(id)(m[b]=m[b]||[]).push(id)}
     const jm={'NASA 연구원':['moon_surface','jg_moon'],'특수부대':['sf_northraid','jg_sfnorth']}[job];
