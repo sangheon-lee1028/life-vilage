@@ -91,7 +91,53 @@ const EVPROPS={
     const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,transparent:true}));sp.scale.set(.8,.48,1);sp.position.set(.5,1.9,0);sp.renderOrder=900;sp.userData.extra=1;g.add(sp);
     return T=>{const q=T*7;hop.position.y=Math.abs(Math.sin(q))*.13;legs.forEach((l,i)=>l.rotation.z=Math.sin(q+(i===1||i===2?Math.PI:0))*.5);
       head.rotation.z=Math.sin(T*2.3)*.14;tail.rotation.x=Math.sin(T*11)*.6;sp.visible=(T%3.2)<1.7}}}
+,
+  /* ---- 일반 직업 사건: 일터가 여러 곳이라 주인공 옆(rel)에 놓는다 ---- */
+  /* 🏦 100원짜리 동전 3천 개 */
+  coins:{rel:[1.2,0,.5],make(g){
+    evB(g,1.3,.06,1,0x2a6a4a,0,.03,0);for(let i=0;i<110;i++){const r=Math.sqrt((i*.618)%1)*.55,a=i*2.4,y=.09+Math.max(0,.55-r)*.9*((i*.37)%1);const c=evC(g,.09,.09,.035,i%4?0xc8ced8:0xe8ecf4,Math.cos(a)*r,y,Math.sin(a)*r*.8,12);c.rotation.z=((i*.29)%1-.5)*.7}
+    for(const [x,col] of[[-.62,0xf08ab0],[.62,0x8ac0f0]]){const b=evS(g,.22,col,x,.3,.25);b.scale.x=1.25;evC(g,.07,.07,.08,col,x+.28,.3,.25).rotation.z=Math.PI/2;for(const s of[-1,1])evB(g,.08,.1,.05,col,x+.1,.52,.25+s*.1)}
+    const sp=evText('짤랑~',.85,.5,'#fff','#222',true);sp.position.set(0,1.4,0);g.add(sp);return T=>{sp.visible=(T%3)<1.7}}},
+  /* 🥐 통을 넘친 반죽 */
+  dough:{rel:[1.3,0,.3],make(g){
+    evC(g,.55,.45,.6,0x8a929c,0,.3,0,24);const D=0xf4e2bc,balls=[[0,.72,0,.52],[.34,.82,.12,.3],[-.32,.86,-.08,.34],[.08,1.06,-.1,.3],[.52,.5,.22,.2],[.6,.2,.34,.17],[-.55,.55,.2,.18],[.72,.07,.5,.2]].map(([x,y,z,r])=>({m:evS(g,r,D,x,y,z),r}));
+    const sp=evText('부글부글',.95,.55,'#fff','#222',true);sp.position.set(0,1.85,0);g.add(sp);
+    return T=>{balls.forEach((b,i)=>b.m.scale.setScalar(1+Math.sin(T*2.4+i*1.3)*.07));sp.visible=(T%3)<1.7}}},
+  /* 🖼️ 거꾸로 걸린 그림 · 🎨 파리가 앉은 그림 · 🖍️ 눈이 짝짝이인 원화: 이젤에 얹은 큰 그림 */
+  upside:{rel:[1.3,0,.2],make(g){const tick=evEasel(g,(c,w,h)=>{c.translate(w,h);c.rotate(Math.PI);c.fillStyle='#9ad0f4';c.fillRect(0,0,w,h);c.fillStyle='#5aa84a';c.fillRect(0,h*.68,w,h*.32);c.fillStyle='#f4d030';c.beginPath();c.arc(w*.8,h*.2,26,0,7);c.fill();
+      c.fillStyle='#e8d0a0';c.fillRect(w*.22,h*.42,w*.36,h*.32);c.fillStyle='#c8402a';c.beginPath();c.moveTo(w*.17,h*.43);c.lineTo(w*.4,h*.2);c.lineTo(w*.63,h*.43);c.fill();c.fillStyle='#6a3a1a';c.fillRect(w*.36,h*.56,w*.09,h*.18)});
+    const sp=evText('거꾸로…?',1,.55,'#fff','#222',true);sp.position.set(0,2.45,0);g.add(sp);return T=>{tick(T);sp.visible=(T%3)<1.8}}},
+  fly:{rel:[1.3,0,.2],make(g){evEasel(g,(c,w,h)=>{c.fillStyle='#f4efe2';c.fillRect(0,0,w,h);for(const [col,x,y,r] of[['#d8402a',.3,.35,46],['#2a5ab8',.66,.6,58],['#f0b820',.56,.26,28]]){c.fillStyle=col;c.beginPath();c.arc(w*x,h*y,r,0,7);c.fill()}c.strokeStyle='#222';c.lineWidth=7;c.beginPath();c.moveTo(20,h*.8);c.bezierCurveTo(w*.3,h*.4,w*.6,h,w-20,h*.3);c.stroke()});
+    const f=new THREE.Group();evS(f,.1,0x14141a,0,0,0).scale.x=1.4;evS(f,.06,0xc8302a,.14,.02,0);const wg=[-1,1].map(s=>evB(f,.13,.012,.16,0xdcecff,-.02,.08,s*.1));g.add(f);
+    const sp=evText('윙~',.7,.44,'#fff','#222',true);g.add(sp);
+    return T=>{const q=T%5,a=T*3;if(q<2.6)f.position.set(Math.cos(a)*.75,1.5+Math.sin(a*1.7)*.35,.45+Math.sin(a)*.25);else f.position.set(.12,1.42,.13);wg.forEach((w,i)=>w.rotation.x=(i?1:-1)*(q<2.6?.3+Math.abs(Math.sin(T*30))*.6:.15));sp.position.set(f.position.x+.3,f.position.y+.45,f.position.z);sp.visible=q<2.6}}},
+  eyes:{rel:[-.5,0,1.5],make(g){evEasel(g,(c,w,h)=>{c.fillStyle='#fdfaf2';c.fillRect(0,0,w,h);c.fillStyle='#5a3418';c.beginPath();c.arc(w/2,h*.46,86,Math.PI,0);c.fill();c.fillStyle='#ffd8b0';c.beginPath();c.arc(w/2,h*.52,74,0,7);c.fill();
+      const eye=(x,r)=>{c.fillStyle='#fff';c.beginPath();c.arc(x,h*.48,r,0,7);c.fill();c.strokeStyle='#222';c.lineWidth=4;c.stroke();c.fillStyle='#222';c.beginPath();c.arc(x,h*.49,r*.5,0,7);c.fill()};eye(w*.39,34);eye(w*.63,12);c.strokeStyle='#a83a3a';c.lineWidth=5;c.beginPath();c.arc(w/2,h*.66,20,.2,Math.PI-.2);c.stroke()});
+    const sp=evText('앗, 짝눈!',1,.55,'#fff','#222',true);sp.position.set(0,2.45,0);g.add(sp);return T=>{sp.visible=(T%3)<1.8}}},
+  /* 🛋️ 인사를 받는 상담실 화분 */
+  plant:{rel:[-.6,0,1.2],make(g){
+    evC(g,.3,.22,.42,0xc86a3a,0,.21,0);evC(g,.33,.33,.08,0xa8502a,0,.44,0);const top=new THREE.Group();top.position.y=.48;g.add(top);
+    for(let i=0;i<9;i++){const a=i*.7,l=evS(top,.2,i%2?0x3a9a4a:0x52b45a,Math.cos(a)*.2,.2+(i%3)*.17,Math.sin(a)*.15);l.scale.set(1.2,.7,.8)}evS(top,.24,0x46a850,0,.62,0);
+    for(const s of[-1,1]){evS(top,.07,0xffffff,s*.1,.62,.22);evS(top,.035,0x14141a,s*.1,.62,.28)}
+    const sp=evText('안녕~',.85,.5,'#fff','#222',true);sp.position.set(0,1.65,0);g.add(sp);return T=>{top.rotation.z=Math.sin(T*2.2)*.12;sp.visible=(T%3)<1.7}}},
+  /* ✈️ 기내에서 노래하는 아기 */
+  baby:{rel:[-1.3,0,1.6],make(g){
+    evB(g,.6,.45,.6,0x2a4a8a,0,.22,0);evB(g,.6,.6,.12,0x2a4a8a,0,.72,-.3);const b=new THREE.Group();b.position.y=.45;g.add(b);
+    const body=evS(b,.24,0xfff0b0,0,.2,0);body.scale.y=1.15;const head=evS(b,.22,0xffd8b0,0,.62,0);evS(b,.04,0x14141a,-.08,.66,.19);evS(b,.04,0x14141a,.08,.66,.19);evS(b,.06,0xa83a3a,0,.55,.2);evS(b,.06,0x5a3418,0,.86,0);
+    const notes=[0,1,2].map(i=>{const n=evText(i%2?'♬':'♪',.42,.36,'#fff','#c83a8a',true);g.add(n);return n});
+    return T=>{b.rotation.z=Math.sin(T*4)*.1;notes.forEach((n,i)=>{const q=(T*.4+i/3)%1;n.position.set(Math.sin(i*2.4+q*4)*.6,1.35+q*1.1,.1);n.visible=q<.85})}}},
+  /* 🐩 새 머리가 마음에 안 드는 푸들 */
+  poodle:{rel:[1.2,0,.5],make(g){
+    const W=0xf8f4ee,P=0xe8a0b8;for(const [x,z] of[[-.24,.14],[-.24,-.14],[.24,.14],[.24,-.14]]){evC(g,.045,.045,.36,0xe8d8cc,x,.22,z);evS(g,.1,W,x,.08,z)}
+    evS(g,.27,W,-.14,.48,0).scale.x=1.2;evS(g,.3,W,.22,.56,0);evC(g,.03,.03,.3,0xe8d8cc,-.48,.66,0).rotation.z=.6;evS(g,.11,W,-.58,.8,0);
+    const head=new THREE.Group();head.position.set(.42,.86,0);g.add(head);evS(head,.19,0xfaf6f0,0,.05,0);evS(head,.15,W,0,.27,0);evS(head,.09,0xe8d8cc,.19,-.01,0);evS(head,.035,0x14141a,.28,.01,0);for(const s of[-1,1]){evS(head,.12,W,-.04,.02,s*.2);evS(head,.028,0x14141a,.15,.1,s*.09)}
+    evB(head,.14,.08,.05,P,-.02,.4,.08);evB(head,.14,.08,.05,P,-.02,.4,-.08);
+    const sp=evText('흥!',.7,.44,'#fff','#222',true);sp.position.set(.2,1.75,0);g.add(sp);return T=>{const q=T%3.2,away=q<1.8;head.rotation.y+=((away?-1.4:0)-head.rotation.y)*.2;sp.visible=away}}}
 };
+/* 이젤에 얹은 큰 그림 */
+function evEasel(g,paint){const W=0x8a5f30;for(const x of[-.5,.5]){const l=evB(g,.07,1.7,.07,W,x,.82,0);l.rotation.z=x>0?.14:-.14}evB(g,.07,1.6,.07,W,0,.75,-.35).rotation.x=.3;evB(g,1.2,.07,.16,W,0,.68,.06);
+  evB(g,1.24,.96,.08,0x3a2410,0,1.2,.04);const cv=document.createElement('canvas');cv.width=256;cv.height=192;paint(cv.getContext('2d'),256,192);
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(1.12,.84),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));m.position.set(0,1.2,.09);m.userData.extra=1;g.add(m);return ()=>{}}
 const EVPROP_LIVE={};
 function evPropTick(act,o,T){
   const at=String(act||'').indexOf('@'),name=at<0?'':String(act).slice(at+1);
@@ -99,5 +145,5 @@ function evPropTick(act,o,T){
   const d=EVPROPS[name];if(!d||!o)return;
   let p=EVPROP_LIVE[name];
   if(!p){const g=new THREE.Group();p=EVPROP_LIVE[name]={g,tick:d.make(g)};scene.add(g)}
-  p.g.position.set((o.cx||0)+d.at[0],d.at[1],d.at[2]);p.g.rotation.y=d.yaw||0;p.g.scale.setScalar(d.size||1);p.g.visible=true;p.tick(T);
+  if(d.rel){if(!me)return;p.g.position.set(me.g.position.x+d.rel[0],d.rel[1],me.g.position.z+d.rel[2])}else p.g.position.set((o.cx||0)+d.at[0],d.at[1],d.at[2]);p.g.rotation.y=d.yaw||0;p.g.scale.setScalar(d.size||1);p.g.visible=true;p.tick(T);
 }
