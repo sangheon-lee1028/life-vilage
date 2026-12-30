@@ -12,12 +12,12 @@
     for(let i=0;i<5;i++)B(.5,.7,.5,0xe8c870,-5.6+i*2.8,2.7,-8,{ns:true});
     B(3,1.4,1.8,0x5a3a22,9,.7,-3);B(3.2,.14,2,0x7a5a32,9,1.45,-3,{ns:true});   // 증인석
     for(const x of[-3.4,3.4]){B(3.2,.9,1.2,0x5a3a22,x,.5,.6);B(3.4,.1,1.4,0x7a5a32,x,1,.6,{ns:true});for(let k=0;k<3;k++)B(.5,.04,.35,0xf4f4f4,x-.8+k*.8,1.07,.6,{ns:true})}
-    for(let r=0;r<5;r++)for(const sx of[-1,1])B(3.4,.5,1,0x6a4a2a,sx*5.6,.3,5+r*1.6,{ns:true});
+    for(let r=0;r<5;r++)for(const sx of[-1,1])B(3.4,.5,.42,0x6a4a2a,sx*5.6,.3,5.04+r*1.6,{ns:true});
     for(const sx of[-1,1]){B(.1,6,.1,0xcccccc,sx*11,3.6,-9.6,{ns:true});B(2.4,1.6,.05,sx<0?0xcc3a3a:0x3a8ae8,sx*11+(sx<0?1.2:-1.2),6.4,-9.6,{ns:true})}
     const chand=[];for(let i=0;i<3;i++){for(let k=0;k<6;k++)chand.push(glow(.4,.4,.4,0xfff0c0,Math.cos(k)*1.1,10.6,-6+i*5+Math.sin(k)*1.1,root));B(.06,2,.06,0x888,0,11.5,-6+i*5,{ns:true})}
     [[-4,0],[0,0],[4,0]].forEach(([x],i)=>addNpc(o,x,-8.4,0,{job:'법조인',pose:'idle',y:1.4,age:55+i*4,male:i!==1,outfit:ROBE}));
     addNpc(o,-3.4,-.4,0,{pose:'read',age:42,male:true,outfit:SUIT(0x3a4a6a)});addNpc(o,3.4,-.4,0,{pose:'read',age:38,male:false,outfit:SUIT(0x2a2a32)});addNpc(o,9,-3.6,Math.PI*.5,{pose:'idle',y:.7,age:33,male:true,outfit:CL(0x6a8aa8)});
-    for(let r=0;r<4;r++)for(const sx of[-1,1])for(let i=0;i<3;i++)addNpc(o,sx*(4.6+i*1.1),5+r*1.6,Math.PI,{pose:(r+i)%2?'idle':'read',y:.5,age:25+((i*7+r*3)%35),male:(i+r)%2===0,outfit:CL([0xe8a0b8,0x6a8aa8,0xc8b080,0x8a6aaa,0x3a4a6a][(i+r)%5])});
+    for(let r=0;r<4;r++)for(const sx of[-1,1])for(let i=0;i<3;i++)addNpc(o,sx*(4.6+i*1.1),5+r*1.6,Math.PI,{pose:(r+i)%2?'sit':'read',y:-.15,age:25+((i*7+r*3)%35),male:(i+r)%2===0,outfit:CL([0xe8a0b8,0x6a8aa8,0xc8b080,0x8a6aaa,0x3a4a6a][(i+r)%5])});
     const L=new THREE.PointLight(0xfff0d0,1,32);L.position.set(0,9,-2);root.add(L);
     o.tick=T=>{chand.forEach((m,i)=>setC(m,Math.sin(T*1.4+i)>-.9?0xfff0c0:0xc8b070));L.intensity=.95+Math.sin(T*.8)*.06};
   })();

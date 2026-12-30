@@ -12,7 +12,7 @@
     B(.4,6,22,0x3a4a6a,-15,3,-1);for(let r=0;r<5;r++)B(5,.5,22,[0x4a5a8a,0x3a4a7a][r%2],-13-r*1.1,.35+r*.55,-1);   // 관람석(스카우터석)
     canvasPlane(14,2.4,980,168,(c,w,h)=>{c.fillStyle='#14234a';c.fillRect(0,0,w,h);c.fillStyle='#ffd23f';c.font="bold 72px 'Malgun Gothic',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('전국 소년체전',w/2,h/2)},root,0,8.4,-10.6);
     canvasPlane(5,2,500,200,(c,w,h)=>{c.fillStyle='#050a14';c.fillRect(0,0,w,h);c.fillStyle='#ff4a4a';c.font="bold 90px monospace";c.textAlign='center';c.fillText('12 : 08',w/2,h*.58);c.fillStyle='#7bdcff';c.font="bold 30px monospace";c.fillText('PRELIM',w/2,h*.9)},root,10,7,-10.6);
-    const sc=[0,1,2,3].map(i=>addNpc(o,-14.5-i*1.1+0,3.6-i*3.4,Math.PI*.5,{pose:i%2?'read':'idle',y:1.7+i*.55,age:42+i*3,male:i%2===0,outfit:SUIT(i%2?0x3a4a6a:0x2a2a32)}));
+    const sc=[0,1,2,3].map(i=>addNpc(o,-11.95-([1,2,3,0][i]-1)*1.1,3.6-i*3.4,Math.PI*.5,{pose:i%2?'read':'sit',y:.45+([1,2,3,0][i]-1)*.55,age:42+i*3,male:i%2===0,outfit:SUIT(i%2?0x3a4a6a:0x2a2a32)}));
     const ring2=[];for(let i=0;i<5;i++){const p=addNpc(o,0,0,0,{pose:'run',age:16,male:i%2===0,body:'fit',outfit:{top:[0xcc3a3a,0x3a8ae8,0x3aaa6a][i%3],bottom:0x1a1a2a,jacket:null,tie:null,skirt:false,ribbon:null,shoe:0xffffff,cap:null}});ring2.push({p,ph:i/5*6.28})}
     addNpc(o,5,-3,Math.PI,{pose:'idle',age:45,male:true,outfit:{top:0xcc3a3a,bottom:0x2a2a38,jacket:0xcc3a3a,tie:null,skirt:false,ribbon:null,shoe:0xffffff,cap:null}});
     addNpc(o,-4,5.2,Math.PI*1.1,{pose:'wave',age:38,male:false,outfit:{top:0xf4f0e8,bottom:0x2a2a38,jacket:0x2a2a32,tie:null,skirt:false,ribbon:null,shoe:0x222,cap:null}});

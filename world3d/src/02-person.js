@@ -464,6 +464,9 @@ function buildPerson(o){
     const m=new THREE.Mesh(g,mat(col));m.castShadow=m.receiveShadow=true;body.add(m);return m};
   if(FEM)BODYR=.5;   // 여자 상의: 덜 빵빵한 단정한 실루엣
   const trunk=torso(out.jacket?.486*tw:.45*tw,out.jacket?.335*td:.3*td,out.jacket||out.top),front0=body.children.length;
+  if(out.stripe){const base=out.jacket||out.top,key=trunk.geometry.uuid+'|'+base+'|'+out.stripe+(out.band?'|b':'');let gg=TC['st|'+key];   // 줄무늬 · 가운데 띠: 몸통 둘레에 색을 칠한다
+    if(!gg){gg=trunk.geometry.clone();const ps=gg.attributes.position,cs=new Float32Array(ps.count*3),a=new THREE.Color(base),b=new THREE.Color(out.stripe);for(let i=0;i<ps.count;i++){const y=ps.getY(i),c=(out.band?y>.93&&y<1.09:Math.floor((y-.655)/.081)%2===1)?b:a;cs[i*3]=c.r;cs[i*3+1]=c.g;cs[i*3+2]=c.b}gg.setAttribute('color',new THREE.BufferAttribute(cs,3));TC['st|'+key]=gg}
+    trunk.geometry=gg;trunk.material=window.__STM||(window.__STM=Object.assign(mat(0xffffff).clone(),{vertexColors:true}))}
   if(out.jacketUp&&out.jacket){const gg=trunk.geometry.clone(),ps=gg.attributes.position,cs=new Float32Array(ps.count*3),cu=new THREE.Color(out.jacketUp),cl=new THREE.Color(out.jacket),cc=new THREE.Color();
     for(let i=0;i<ps.count;i++){const yc=1.0+.13*Math.pow(1-Math.min(1,Math.abs(ps.getX(i))/.24),1.5);cc.copy(cl).lerp(cu,sm01(yc-.012,yc+.012,ps.getY(i)));cs[i*3]=cc.r;cs[i*3+1]=cc.g;cs[i*3+2]=cc.b}
     gg.setAttribute('color',new THREE.BufferAttribute(cs,3));trunk.geometry=gg;trunk.material=Object.assign(mat(0xffffff).clone(),{vertexColors:true})}   // 윗도리 색 구획: 어깨·가슴 위는 다른 색   // front0 뒤로 붙는 앞면 장식은 곡면을 따라 휜다
