@@ -21,15 +21,13 @@ def w3d_defer(name, code, fi, out_split):
 
 def w3d_js(out_split=False):
     W3D_BLOCKS.clear()
-    """world3d/src 의 3D 월드 모듈(01~06, 08)을 하나의 함수로 감싸서 붙인다. 07(시안 화면)은 제외."""
+    """world3d/src 의 3D 월드 모듈을 하나의 함수로 감싸서 붙인다."""
     d = os.path.join(ROOT, 'world3d', 'src')
     if not os.path.isdir(d):
         return ''
     parts = []
     for fi, f in enumerate(sorted(glob.glob(os.path.join(d, '[0-9]*.js')))):
         name = os.path.basename(f)
-        if name.startswith('07'):
-            continue
         src = open(f, encoding='utf-8').read()
         if is_deferrable(name, src):
             # ⚡ 장면 하나(또는 여럿)를 만드는 독립 묶음은 화면이 뜬 뒤 틈틈이 실행한다(아래 DEFER_TAIL)
@@ -76,7 +74,7 @@ def scene_map_stale():
     hp = os.path.join(ROOT, 'world3d', 'scene_map_src.json')
     old = json.load(open(hp, encoding='utf-8')) if os.path.exists(hp) else {}
     now = w3d_src_hashes()
-    return sorted(k for k in set(old) | set(now) if old.get(k) != now.get(k) and not k.startswith('07'))
+    return sorted(k for k in set(old) | set(now) if old.get(k) != now.get(k))
 def scene_map_fresh():
     mp = os.path.join(ROOT, 'world3d', 'scene_map.json')
     m = json.load(open(mp, encoding='utf-8')) if os.path.exists(mp) else {}
