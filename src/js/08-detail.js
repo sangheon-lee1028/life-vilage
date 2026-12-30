@@ -53,8 +53,6 @@ const GOPT=(act,label,desc)=>({id:act,act:true,label,desc,lock:()=>invalid(act)}
 DETAIL.love={group:true,title:'💞 누구를 만날까요?',opts:()=>[GOPT('confess','💘 고백하기','마음을 전해요. 성공할지는 몰라요'),GOPT('blind','💝 소개팅','연인을 만날 기회 (19세~)'),GOPT('gwating','🎓 과팅','대학생 전용 단체 소개'),GOPT('club','🪩 클럽','행복·인맥 ↑, 체력 ↓ (19세~)'),GOPT('hunting','🍻 헌팅포차','새 인연을 찾아요 (19세~)'),GOPT('marry','💍 결혼하기','연인이 있고 18세 이상')]};
 const DFLAG={kr:'🇰🇷',jp:'🇯🇵',cn:'🇨🇳',eu:'🇪🇺',eg:'🇪🇬',us:'🇺🇸',ru:'🇷🇺',br:'🇧🇷',au:'🇦🇺'};
 const detailLocked=a=>(a==='parttime'&&S.stage==='job')||(S.stage==='army'&&!['study','exercise','rest','jobprep'].includes(a));
-const hasDetail=a=>!!DETAIL[a]&&!detailLocked(a);
-function detailLabel(a,id){const o=DETAIL[a]&&DETAIL[a].opts().find(o=>o.id===id);return o?o.label.replace(/^\S+\s/,''):id}
 /* tick 이 호출: 이번 턴에 적용할 세부(없으면 가능한 것 중 무작위). builtin(여행·운동)은 null. */
 function pickDetailOpt(a){
   const d=S.nextDetail;S.nextDetail=null;S.lastDetailId=d&&d.a===a?d.id:null;

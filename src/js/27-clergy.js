@@ -46,8 +46,6 @@ function startLead(s,how){
   addLog(`🌑 "${s.lead.name}"의 교주가 되었다. 신도들은 나를 믿고 따른다. 그 믿음 위에 삶을 걸었다는 사실이 무겁다. ※ 사이비 교단은 신도와 가족의 삶을 무너뜨리는 범죄가 되기 쉬워요.`,'big');
 }
 /* ---------- 성직 루트 패널 ---------- */
-const faithOK=(f,n)=>()=>S.faith===f&&S.rel&&(S.rel[f]||0)>=n?null:`${FAITH[f].n}를 ${n}번 이상 열심히 다녀야 해요`;
-const needStep=(p,st,t)=>()=>{const c=clS(S);return c.path===p&&c.step===st?((c.t||0)>=(t||0)?null:`${t}계절 더 필요해요 (${c.t||0}/${t})`):'이전 단계를 먼저 거쳐요'};
 
 /* ---------- 실행 ---------- */
 /* tick: 성직 단계 시간, 교주 수입과 위험, 사이비 모임 후폭풍 */

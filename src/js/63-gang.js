@@ -4,7 +4,6 @@
  * S.gang = {tier:1~6, rep:0~100, heat:0~100, crew}  (1 일진 · 2 교내 짱 · 3 조폭(행동대원) · 4 조직원 · 5 간부 · 6 지역왕) */
 const GANG_T=['','일진','교내 짱','조폭 행동대원','조직원','간부','지역왕'];
 const GANG_ICO=['','🥊','👑','🕶️','🔱','💼','🏙️'];
-const gT=()=>S.gang?GANG_T[S.gang.tier]:'';
 const gAge=()=>S.year-2000;
 const gStudent=()=>['middle','high'].includes(S.stage);
 for(const [sc,po,n] of [['fight_brawl','punch','gang_fight'],['fight_stab','stab','gang_blade'],['gang_hq','idle','gang_hq'],['gang_turf','idle','gang_turf']])W3_MAP[n]={scene:sc,pose:po};
