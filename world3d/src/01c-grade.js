@@ -120,6 +120,20 @@ const moodCache={};
 function moodOf(key){
   if(moodCache[key])return moodCache[key];
   const r=MOOD_RULES.find(([,re])=>re.test(key));return moodCache[key]=r?r[0]:'base'}
+/* 🔦 어두운 밤 장면에서는 사람만 제 색으로 살짝 빛나게 한다(배경은 그대로). 물건과 재질을 같이 쓰므로 사람용 재질을 따로 만들어 바꿔 끼운다 */
+const LIFT_OF={night:.42,rainnight:.34};
+const liftCache={};
+function liftMat(m,k){
+  if(!m||!m.isMeshLambertMaterial||m.userData.lift)return m;
+  const id=m.uuid+'|'+k;let c=liftCache[id];
+  if(!c){c=liftCache[id]=m.clone();c.userData={lift:1,from:m};
+    if(m.vertexColors)c.emissive.setRGB(k*.3,k*.3,k*.3);else{c.emissive.copy(m.color).multiplyScalar(k);if(m.map)c.emissiveMap=m.map}}
+  return c}
+function liftPeople(root,mood){
+  const k=window.__LIFT_OFF?0:LIFT_OF[mood]||0;
+  const paint=m=>{if(!m.isMesh||Array.isArray(m.material))return;const src=m.material.userData.from||m.material,want=k?liftMat(src,k):src;if(m.material!==want)m.material=want};
+  const walk=o=>{if(!o.visible)return;if(o.userData.person){if(k||o.userData.liftK){o.userData.liftK=k;o.traverse(paint)}return}for(const c of o.children)walk(c)};
+  walk(root)}
 const gradeOver=new THREE.Scene();   // 색보정을 받지 않고 위에 따로 그리는 것(주인공 화살표)
 const gradeQuad=(()=>{
   const u={map:{value:null},tint:{value:new THREE.Vector3()},post:{value:new THREE.Vector3()},sh:{value:new THREE.Vector3()},hi:{value:new THREE.Vector3()},ex:{value:1},keep:{value:0},con:{value:1},sat:{value:1},vig:{value:0}};

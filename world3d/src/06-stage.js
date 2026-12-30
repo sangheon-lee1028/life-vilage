@@ -861,6 +861,7 @@ function frame(now){
      ar.visible=true;ar.scale.setScalar(k);ar.position.set((bb.min.x+bb.max.x)/2,bb.max.y+.25*k+Math.sin(T*4)*.1*k,(bb.min.z+bb.max.z)/2)}
    else ar.visible=false}
   if(S.scene!=='village'&&curO&&curO.root){try{batchTick(curO.root);if(curO.vx&&curO.base.root)batchTick(curO.base.root)}catch(e){window.__noBatch=1;console.warn('소품 합치기 오류',e)}}
+  if(!LIVE)liftPeople(scene,S.scene==='village'?'':moodOf(S.scene));
   try{pbTick(pbPeople(curO))}catch(e){window.__noBatch=1;console.warn('사람 조각 합치기 오류',e)}
   if(LIVE&&LIVE.tick)LIVE.tick(now);
   renderer.render(scene,camera);
