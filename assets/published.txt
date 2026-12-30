@@ -36,8 +36,6 @@ events/armyfair_f.webp
 events/armyfair_m.webp
 events/armystudy_f.webp
 events/armystudy_m.webp
-events/artistRoom_f.webp
-events/artistRoom_m.webp
 events/assembly_f.webp
 events/assembly_m.webp
 events/babycry_f.webp
@@ -52,10 +50,6 @@ events/bedtime_f.webp
 events/bedtime_m.webp
 events/birthday_f.webp
 events/birthday_m.webp
-events/bizclose_f.webp
-events/bizclose_m.webp
-events/bizopen_f.webp
-events/bizopen_m.webp
 events/bowling_f.webp
 events/bowling_m.webp
 events/campaign_f.webp
@@ -86,10 +80,6 @@ events/photobooth_f.webp
 events/photobooth_m.webp
 events/playground_f.webp
 events/playground_m.webp
-events/pr_escape_f.webp
-events/pr_escape_m.webp
-events/pr_study_f.webp
-events/pr_study_m.webp
 events/prison_f.webp
 events/prison_m.webp
 events/subway_f.webp
@@ -116,8 +106,6 @@ endings/ending_family_f.webp
 endings/ending_family_m.webp
 events/accident_f.webp
 events/accident_m.webp
-events/breakup_f.webp
-events/breakup_m.webp
 events/bullied_f.webp
 events/bullied_m.webp
 events/burnout_f.webp
@@ -130,8 +118,6 @@ events/depression_f.webp
 events/depression_m.webp
 events/divorce_f.webp
 events/divorce_m.webp
-events/duiroad_f.webp
-events/duiroad_m.webp
 events/funeral_f.webp
 events/funeral_m.webp
 events/gamble_f.webp
@@ -162,12 +148,6 @@ events/photoshoot_f.webp
 events/photoshoot_m.webp
 events/police_f.webp
 events/police_m.webp
-events/pr_alone_f.webp
-events/pr_alone_m.webp
-events/pr_letter_f.webp
-events/pr_letter_m.webp
-events/pr_old_f.webp
-events/pr_old_m.webp
 events/proesports_f.webp
 events/proesports_m.webp
 events/proposal_f.webp

@@ -1,7 +1,7 @@
 {
 "01-core.js": "43326fd4da388252cd9efd4928474dfb",
 "01b-style.js": "fd5d73a574e859a5f3a6cbacacb58fdb",
-"01c-grade.js": "ca1a43177c261e2c33f13b617882a64f",
+"01c-grade.js": "0355fe420131dc3fb320e617e5930d04",
 "01d-sky.js": "81153944db54f2d37470545578dde2c5",
 "01e-floor.js": "474f2d46fdc73394681acdbaacb654dc",
 "02-person.js": "e722b338099f6acf7a4356f6b9a86a0e",
@@ -278,7 +278,6 @@
 "05-2700-schoolmoods.js": "dbcb616fe5d3877c1d1d52ccf3b25a8e",
 "06-stage.js": "c60e34445ff6110c5bba0ba4264dac6f",
 "06b-rooms-polish.js": "c2a318ddbaebcbf5bdd553c09f36e716",
-"07-proto-ui.js": "620c35ba1029e89bb321acb53163d20b",
 "08-cover-scenes.js": "42b219f31b8f207bac939dd585941c8e",
 "08-game-api.js": "052b13dfb035a9d69aa280abebfba063",
 "08-live-cover.js": "5a45d868c2371e98959ac6e04540fc85"
