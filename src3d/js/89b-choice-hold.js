@@ -28,6 +28,8 @@ window.__afterChoiceMs=4000;
   const evScene=k=>{try{if(window.__darkScene&&__darkScene[k])return __darkScene[k];if(k==='career'&&S&&S.year4>0&&W3_MAP['ev:campus'])return 'ev:campus';   // 4학년은 아직 졸업 전이다
     return EV_ACT[k]||(typeof EVK!=='undefined'&&EVK[k]&&EVK[k][3])||(typeof LSCENE!=='undefined'&&LSCENE[k])||(window.EVSC&&EVSC[k]&&EVSC[k][0])||fromApply(k)||null}catch(e){return null}};
   window.__evScene=evScene;
+  /* 저장해 둔 판을 이어서 할 때: 고르던 선택창이 남아 있으면 그 사건 장면부터 보여 준다(그냥 두면 평소 장면 위에 선택창이 뜬다) */
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#opCont'))setTimeout(()=>{if(S&&!S.over&&S.pending)showEvScene()},0)},true);
   const CHAIN=/_(w|l|end)$/;
   function showEvScene(){const sc=evScene(S.pending);if(sc){V.act=sc;V.start=performance.now();V.until=V.start+120000;S.evSet=String(S.pending)}}
   /* 맡아 둔 이벤트를 꺼낸다: 이벤트 장면으로 바꾸고 선택창을 띄운다 */
