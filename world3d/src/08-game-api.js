@@ -36,7 +36,7 @@ function camCheck(){
   }
   CAMP.enter=keepE;CAMP.scene=keepS;aimCamera(true);return res;
 }
-window.W3D={emg:()=>EMG,scenes:()=>SCENES,props:()=>({g:Object.entries(ACTG).map(([k,v])=>[k,v.g.visible,v.g.position.toArray().map(x=>+x.toFixed(2))]),me:me.g.position.toArray().map(x=>+x.toFixed(2)),yaw:+me.g.rotation.y.toFixed(2),act:S.act,scene:S.scene}),sync,active:()=>ACTIVE,busy:isBusy,view,home:viewHome,resetView,shift:setShift,S,probe:probeCam,camCheck:camCheck,keys:()=>Object.keys(SCENES).map(k=>({k,sit:!!(SCENES[k].spots&&SCENES[k].spots.sit),path:!!SCENES[k].path,bed:!!(SCENES[k].spots&&SCENES[k].spots.bed)}))};
+window.W3D={emg:()=>EMG,scenes:()=>SCENES,props:()=>({g:Object.entries(ACTG).map(([k,v])=>[k,v.g.visible,v.g.position.toArray().map(x=>+x.toFixed(2))]),me:me.g.position.toArray().map(x=>+x.toFixed(2)),yaw:+me.g.rotation.y.toFixed(2),act:S.act,scene:S.scene}),sync,active:()=>ACTIVE,busy:isBusy,view,home:viewHome,resetView,shift:setShift,meScreen:()=>{if(!me||!me.g.visible)return null;const h=hostH(),v=new THREE.Vector3(),at=up=>{v.copy(me.g.position);v.y+=up;v.project(camera);return (1-v.y)/2*h};return {head:at(2*(me.g.scale.y||1)),feet:at(0)}},S,probe:probeCam,camCheck:camCheck,keys:()=>Object.keys(SCENES).map(k=>({k,sit:!!(SCENES[k].spots&&SCENES[k].spots.sit),path:!!SCENES[k].path,bed:!!(SCENES[k].spots&&SCENES[k].spots.bed)}))};
 
 /* 미니게임(minigames/t2_*.js)이 인생 마을 캐릭터를 만들어 움직일 수 있게 연다 */
 /* 주인공 머리 위의 화면 좌표(능력치 팝업용). 장면이 바뀌는 중이거나 화면 밖이면 null */

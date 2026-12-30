@@ -21,8 +21,14 @@ window.__W3D_SHIFT=.1;   // 3D 화면 중심을 조금 위로: 아래쪽 버튼 
   setTimeout(()=>{if(window.W3D){Object.assign(W3D.home,baseView());W3D.resetView()}},60);
 })();
 
-/* 3D 화면의 중심을 '패널에 가려지지 않은 빈 곳'의 가운데로 맞춘다 */
+/* 3D 화면의 중심을 '패널에 가려지지 않은 빈 곳'의 가운데로 맞춘다.
+ * 선택창이 떠 있는데 주인공 발이 그 아래로 가려지면, 머리가 위 막대에 닿지 않는 만큼까지 시점을 더 올린다 */
 (function(){
+  let cur=null,goal=[0,0],tm=0;
+  const ease=()=>{cur=cur?[cur[0]+(goal[0]-cur[0])*.25,cur[1]+(goal[1]-cur[1])*.25]:goal.slice();
+    if(Math.abs(goal[0]-cur[0])<1&&Math.abs(goal[1]-cur[1])<1){cur=goal.slice();clearInterval(tm);tm=0}
+    W3D.shift(cur[0],cur[1])};
+  const aim=(x,y)=>{goal=[x,y];if(!cur){ease();return}if(!tm)tm=setInterval(ease,30)};
   function recenter(){
     if(!window.W3D||!W3D.shift)return;
     const iw=innerWidth,ih=innerHeight,mid=document.querySelector('.mid');if(!mid)return;
@@ -31,7 +37,14 @@ window.__W3D_SHIFT=.1;   // 3D 화면 중심을 조금 위로: 아래쪽 버튼 
     for(const c of mid.children){if(c.hidden)continue;const r=c.getBoundingClientRect();if(r.height>0)bottom=Math.min(bottom,r.top)}
     const top=document.querySelector('.topbar').getBoundingClientRect().bottom+6;
     const cy=(top+Math.max(top+80,bottom-8))/2,cx=(m.left+m.right)/2;
-    W3D.shift(iw/2-cx,ih/2-cy);
+    let sy=ih/2-cy;
+    const ch=document.getElementById('choice');
+    if(ch&&!ch.hidden&&W3D.meScreen&&getComputedStyle(ch).visibility!=='hidden'){
+      const r=ch.getBoundingClientRect(),p=r.height>0&&W3D.meScreen();
+      if(p){const now=cur?cur[1]:sy,need=p.feet+now-(r.top-16),room=p.head+now-(top+24);   // 지금 올린 만큼을 되돌려 계산
+        sy=Math.max(sy,Math.min(need,room,sy+ih*.24))}
+    }
+    aim(iw/2-cx,sy);
   }
   setInterval(recenter,350);addEventListener('resize',recenter);setTimeout(recenter,120);
 })();
