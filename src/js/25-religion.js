@@ -3,7 +3,6 @@
  * 같은 종교를 여러 번 찾으면 그 종교가 '나의 종교'로 자리 잡고(S.faith), 4번째에 세례·수계·영세를 받는다.
  * 장면은 82-scenes-religion.js */
 
-const FAITH={christian:{n:'개신교',place:'교회',ico:'⛪',rite:'세례'},buddhist:{n:'불교',place:'절',ico:'🛕',rite:'수계'},catholic:{n:'천주교',place:'성당',ico:'⛪',rite:'영세'}};
 /* 종교 행사는 믿는 종교와 계절에 따라 달라진다 */
 
 /* ---------- 이어지는 이벤트 ---------- */

@@ -62,7 +62,6 @@ for(const k of Object.keys(MAJ))APPLY.major[k]=()=>{S.major=k;applyFx(MAJ[k].fx)
 for(const t of TIERS)APPLY.admit[t.n]=()=>{enterUniv(addLog,S.admitMode||'normal',null,t.n);return null};
 const optsOf=c=>typeof c.opts==='function'?c.opts(S):c.opts;
 /* ---- 졸업 이후 진로: 직업별 정보(이름·급여). 선택지는 99zzzzzzz-dark-jobs.js 가 만든다 ---- */
-const remain=()=>(END_YEAR-S.year)*4-S.season;
 const PATHS={
  '컴퓨터공학':[
   {id:'it',label:'IT 기업 개발자로 취업',kind:'hunt',title:'개발자',bonus:8,desc:'개발자 직군으로 취업을 준비해요'}],

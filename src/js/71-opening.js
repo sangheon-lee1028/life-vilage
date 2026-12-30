@@ -32,9 +32,6 @@ function openingScreen(had){
       if(!gl){release();return}
       stillT=setTimeout(release,10000);liveStart(name)};
     const liveOff=()=>{clearTimeout(liveTry);release();root.classList.remove('live');if(window.W3D&&W3D.coverStop)W3D.coverStop()};
-    function modal(title,html){
-      const m=document.createElement('div');m.className='opmodal';m.innerHTML=`<div class="opmbox"><h3>${title}</h3><div class="opmbody">${html}</div><button class="opb main opmok">확인</button></div>`;
-      root.appendChild(m);m.querySelector('.opmok').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()}}
     /* 1) 타이틀 */
     function title(){
       clearTimeout(timer);clearInterval(tipT);root.onclick=null;root.className=cover?'title cover':'title';

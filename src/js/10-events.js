@@ -108,9 +108,7 @@ E(2,s=>s.married&&(s.kids||0)>0,s=>`아이가 첫 걸음마를 뗐다! 이 맛�
 E(2,s=>s.married&&ag(s)<=24&&s.mental>=40,s=>`반대하시던 부모님이 마음을 열고 "잘 살아라"며 응원해주셨다. (행복 +6, 멘탈 +4, +100만원)`,{happy:6,mental:4,money:100}),
 E(1,s=>s.married&&ag(s)<=26,s=>`신혼부부 전세자금 대출이 승인됐다. 빚은 늘었지만 우리 집이 생겼다. (+300만원, 멘탈 -2)`,{money:300,mental:-2})
 );
-const R_=n=>s=>s.region===n;
 EVENTS.push(
-/* --- 지역 --- */
 /* --- 부유한 집안 --- */
 E(3,s=>s.family==='rich'&&sch(s),s=>`비싼 과외와 학원 덕분에 성적이 올랐지만 숨이 막혔다. (학업 +5, 멘탈 -2)`,{grade:5,mental:-2}),
 E(2,s=>s.family==='rich'&&civ(s),s=>`친구들에게 한턱 크게 쐈다. 인기가 폭발했다. (인맥 +4, -50만원)`,{social:4,money:-50}),
@@ -423,7 +421,6 @@ function tierOf(){
 const TIERS=[{n:'서울대',lv:0,b:35},{n:'고려대',lv:1,b:30},{n:'연세대',lv:1,b:30},{n:'서울권 대학',lv:2,b:18},{n:'경기권 대학',lv:3,b:9},{n:'지방권 대학',lv:4,b:3},{n:'2년제 대학',lv:5,b:-2}];
 const TDESC={'서울대':'최고의 명문. 스펙·취업 최상, 경쟁도 최상이에요','고려대':'명문 사학. 강한 인맥과 높은 취업률','연세대':'명문 사학. 폭넓은 인맥과 높은 취업률','서울권 대학':'서울의 대학. 인프라와 취업에 유리해요','경기권 대학':'수도권 대학. 균형 잡힌 무난한 선택','지방권 대학':'지방 대학. 생활비 부담이 적고 학업에 집중하기 좋아요','2년제 대학':'전문대. 2년 만에 졸업하고 빠르게 취업해요'};
 const lvOf=n=>(TIERS.find(t=>t.n===n)||{lv:5}).lv;
-const uniBonus=()=>(TIERS.find(t=>t.n===S.tier)||{b:0}).b;
 function startAdmission(L,mode){
   const t=tierOf()||'2년제 대학';S.admit=t;S.admitMode=mode;S.pending='admit';
   L(`${eun(S.name)} 입시 결과를 받아들었다. ${t}까지 합격선이다!`,'big');

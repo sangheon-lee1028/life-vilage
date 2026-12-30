@@ -19,7 +19,6 @@ const FAM={
 const fam=()=>FAM[S.family]||FAM.mid;
 const regOf=()=>REGIONS.find(r=>r.n===S.region)||{tier:0,job:0};
 const regT=()=>regOf().tier*.8;
-const jobBonus=()=>regOf().job+({rich:6,mid:0,poor:-3}[S.family]||0)+((MAJ[S.major]||{}).job||0)+(S.hsType==='tech'&&!S.tier?8:0)+(S.pathBonus||0)-(S.record||0)*4-((S.delinq||0)>=50?8:0)-(S.felony?30:0);
 let pickFamily=()=>{const r=Math.random();return r<.2?'rich':r<.75?'mid':'poor'};
 let pickRegion=()=>{let t=REGIONS.reduce((s,r)=>s+r.w,0)*Math.random();for(const r of REGIONS){if((t-=r.w)<=0)return r}return REGIONS[1]};
 const TRAITS={
