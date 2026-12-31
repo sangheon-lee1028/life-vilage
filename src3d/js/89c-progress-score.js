@@ -49,13 +49,13 @@
   const GCOL={S:'#ffd23f',A:'#7ae08a',B:'#6ac8ff',C:'#c8c8d8',D:'#f0a060',F:'#ff6a6a'};
   /* ---------- 위쪽 막대 ---------- */
   const st=document.createElement('style');st.textContent=`
-#promoHud{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:10px;padding:5px 12px;border-radius:99px;background:var(--glass,rgba(20,20,34,.72));border:1px solid rgba(255,255,255,.14);color:#fff;font-size:12px;white-space:nowrap;backdrop-filter:blur(6px);cursor:default;max-width:calc(100vw - 16px)}
+#promoHud{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:10px;padding:5px 12px;border-radius:99px;background:var(--glass);color:#fff;font-size:12px;white-space:nowrap;backdrop-filter:blur(6px);cursor:default;max-width:calc(100vw - 16px)}
 #promoHud .pb{width:120px;height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
-#promoHud .pb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6ad8ff,#7ae08a);transition:width .6s}
-#promoHud .pb i.full{background:linear-gradient(90deg,#ffd23f,#ff9a3a)}
-#promoHud .gr{font-weight:800;padding:0 7px;border-radius:7px;background:rgba(0,0,0,.35)}
+#promoHud .pb i{display:block;height:100%;border-radius:99px;background:#f7f3ea;transition:width .6s}
+#promoHud .pb i.full{background:#ffd447}
+#promoHud .gr{font-weight:800;padding:0 7px;color:#ffd447}
 #promoHud .sep{opacity:.35}
-#promoTip{position:fixed;top:88px;left:50%;transform:translateX(-50%);z-index:9;background:rgba(14,14,26,.94);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 14px;font-size:12px;line-height:1.7;min-width:220px;display:none}
+#promoTip{position:fixed;top:88px;left:50%;transform:translateX(-50%);z-index:9;background:#201c18;color:#f7f3ea;border:1px solid rgba(247,243,234,.12);border-radius:12px;padding:10px 14px;font-size:12px;line-height:1.7;min-width:220px;display:none}
 #promoHud:hover+#promoTip,#promoTip:hover{display:block}
 body.oping #promoHud,body.isheet #promoHud{visibility:hidden}
 @media (max-width:560px){#promoHud{top:48px;font-size:11px;gap:6px}#promoHud .pb{width:70px}}

@@ -1,127 +1,94 @@
-
-/* ===== 인생 마을: 3D 세계가 화면 전체. 연표·기록·버튼은 투명한 패널로 위에 떠 있다 ===== */
-:root{--glass:rgba(255,253,248,.88)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(28,26,36,.86)}}
-:root[data-theme="dark"]{--glass:rgba(28,26,36,.86)}
+/* ===== 인생 마을: 3D 세계가 화면 전체. 연표·기록·버튼은 그 위에 반투명하게 뜬다 =====
+ * 색은 어두운 바탕 하나 + 크림 글자 + 노란 강조 하나. 상자 테두리와 장식은 두지 않아 마을이 보이게 한다. */
+body{--card:#201c18;--bg:#2b2621;--ink:#f7f3ea;--sub:#cfc8b8;--line:rgba(247,243,234,.12);--gold:#ffd447;--gold2:#3a3220;--blue:#a9c4e8;--good:#a8d5a2;--bad:#ef9a8c;--glass:rgba(22,19,16,.74);
+  overflow:hidden;background:#bfe4ff;color:#f7f3ea;font:13px/1.4 'Noto Sans KR','Malgun Gothic',sans-serif;word-break:keep-all;color-scheme:dark}
 html,body{height:100%}
-body{overflow:hidden;background:#bfe4ff}
 #app{position:relative;max-width:none;height:100vh;height:100dvh;padding:0;margin:0;overflow:hidden}
-#stage3d{position:fixed;inset:0;z-index:0;opacity:1;pointer-events:auto;background:#bfe4ff}
+#stage3d{position:fixed;inset:0;z-index:0;background:#bfe4ff}
 #scene,.simg{display:none}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.primary,.tb[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#2a1a08}
 
-.topbar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:14px;padding:6px 12px;border-radius:99px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.18);max-width:calc(100vw - 20px)}
+/* 위 줄 */
+.topbar{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:10px;padding:3px 10px;border-radius:99px;background:var(--glass);backdrop-filter:blur(6px);max-width:calc(100vw - 20px)}
 .topbar .brand{text-align:center;white-space:nowrap}
-.topbar .date{font-size:16px;line-height:1.2}.topbar .stage{font-size:12px;line-height:1.2}
-.tb{padding:6px 11px;font-size:13px;border-radius:99px;white-space:nowrap}
-.tb[aria-pressed="true"]{background:var(--gold);color:#fff;border-color:var(--gold)}
-#cap{position:fixed;left:50%;top:62px;transform:translateX(-50%);z-index:6;bottom:auto;font-size:13px}
+.topbar .date{font:400 17px/1.2 'Do Hyeon','Noto Sans KR',sans-serif}
+.topbar .stage{font-size:11px;line-height:1.2;color:var(--sub)}
+.tb{padding:4px 9px;font-size:12px;border-radius:99px;white-space:nowrap}
+.topbar .tb{background:transparent;border:0}
+.topbar .tb:hover{background:rgba(247,243,234,.1)}
+#cap{position:fixed;left:50%;top:48px;bottom:auto;transform:translateX(-50%);z-index:6;font-size:12px;padding:2px 8px;background:var(--glass)}
 #cap:empty{display:none}
 
-.panel{position:fixed;top:10px;bottom:10px;z-index:7;overflow:auto;width:290px;padding:10px;border-radius:18px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(6px);box-shadow:0 6px 24px rgba(0,0,0,.2)}
-.panel .card{background:transparent;margin-bottom:10px}
-.left{right:10px;left:auto}.right{left:10px;right:auto;width:330px}
-.tlcard .tl{max-height:none}
-#log{max-height:none}
-
-.mid{position:fixed;left:312px;right:352px;bottom:10px;top:66px;z-index:6;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;pointer-events:none;min-width:0}
-.mid>*{pointer-events:auto}
-.mid .bubble{margin:0;background:rgba(18,16,26,.8);color:#f4f0e8;border:1px solid rgba(255,255,255,.14);border-radius:14px;font-size:15px;padding:10px 14px;min-height:0;backdrop-filter:blur(4px)}
-.mid .bubble:empty{display:none}
-.mid .bubble b{color:#f3d98b}
-#choice{margin:0;overflow:auto;max-height:62vh;min-height:0}
-#choice .box{box-shadow:0 8px 30px rgba(0,0,0,.45)}
-.dock{flex:0 0 auto;max-height:42vh;overflow:auto;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px 12px;backdrop-filter:blur(6px);box-shadow:0 6px 24px rgba(0,0,0,.2)}
-.dock .chat{margin-bottom:2px}
-
-#auto,#fast{width:auto;margin:0;padding:10px 14px;font-size:14px;white-space:nowrap}
-
-body.hl .left{display:none}body.hl .mid{left:10px}
-body.hr .right{display:none}body.hr .mid{right:10px}
-@media(max-width:1100px){
-  .left,.right{top:62px;width:min(340px,88vw);bottom:10px;z-index:9}
-  .mid,body.hl .mid,body.hr .mid{left:10px;right:10px}
-  .dock{max-height:46vh}
-  .chat{flex-wrap:wrap}
-  .topbar{gap:8px;padding:5px 8px}.tb{padding:5px 8px;font-size:12px}
-  @media(max-width:420px){.tb .tl{display:none}}
-  #restart{font-size:0;padding:5px 7px}#restart::before{content:'🔄';font-size:12px}
-  .topbar{gap:4px;padding:4px 6px;max-width:calc(100vw - 8px)}.tb{padding:5px 6px;font-size:11px}.topbar .date{font-size:13px}.topbar .stage{font-size:10px}
-}
-
-/* ===== 조밀하게: 칸은 내용만큼만, 공백 없이 ===== */
-body{font-size:13px;line-height:1.4}
-.panel{top:10px;bottom:auto;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);width:236px;padding:6px 8px;border-radius:14px}
-.right{width:272px}
-.panel .card{padding:6px 4px;margin:0 0 4px;border:0;border-bottom:1px solid var(--line);border-radius:0}
-.panel .card:last-of-type{border-bottom:0}
-h3{margin:0 0 4px;font-size:12px}
-.who{gap:8px}
-.avatar{width:40px;height:40px;font-size:26px}
-.avatar small{font-size:13px}
-.who h2{font-size:15px}.who p{font-size:11.5px;line-height:1.3}
-.trait{margin:5px 0 0;font-size:11px;line-height:1.35}
-.left .stats,.stats{grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:6px}
-.st{font-size:11px}
-.bar{height:5px;margin-top:2px}
-.tl{padding-left:14px;font-size:11.5px;line-height:1.35}.tl li{margin:1px 0}
-#situ p{margin:2px 0;font-size:11.5px;line-height:1.35}
+/* 옆 판: 바깥 상자 없이 칸만. 기록·연표는 남는 높이를 다 쓰고 넘치면 칸 안에서 굴려 본다 */
+.panel{position:fixed;top:10px;bottom:10px;z-index:7;width:240px;display:flex;flex-direction:column;gap:8px}
+.left{right:10px;left:auto}.right{left:10px;right:auto}
+.panel .card{background:var(--glass);border:0;border-radius:12px;padding:12px 14px;margin:0;backdrop-filter:blur(6px)}
+.panel h3{flex:none;margin:0 0 8px;font:400 17px 'Do Hyeon','Noto Sans KR',sans-serif}
+.panel .logcard,.panel .tlcard{flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:6px}
+#log,#hist{flex:1;min-height:0;max-height:none;overflow:auto;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:rgba(247,243,234,.28) transparent}
+#hist{list-style:none;margin:0;padding-left:0;font-size:12px;line-height:1.5}
+#hist li,#hist li:last-child{color:var(--sub);font-weight:400;padding:4px 0;margin:0;border-top:1px solid var(--line)}
+#hist li:first-child{color:var(--ink);border-top:0}
 #log .turn{margin:0 0 5px;padding-bottom:5px}
-#log h4{margin:0 0 1px;font-size:11.5px}
-#log p{margin:1px 0;font-size:12px;line-height:1.35}
+#log h4{margin:0 0 1px;font-size:11.5px;font-weight:500;color:var(--sub)}
+#log p,#log p.ev,#log p.god{margin:1px 0;font-size:12px;line-height:1.55;color:var(--ink)}
+#situ p{margin:0;font-size:12px;line-height:1.55}
+.who{gap:8px}
+.avatar{width:40px;height:40px;font-size:26px;background:rgba(247,243,234,.1)}
+.avatar small{font-size:13px}
+.who h2{font:400 19px 'Do Hyeon','Noto Sans KR',sans-serif}.who p{font-size:11.5px;line-height:1.3;color:var(--sub)}
+.trait{margin:8px 0 0;font-size:11px;line-height:1.35;color:var(--sub)}
+.left .stats,.stats{grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:6px}
+.st{font-size:11.5px;color:var(--sub)}
+.bar{height:4px;margin-top:2px;background:rgba(247,243,234,.16)}
+.bar i,.bar i.hi{background:#e9e2d0}
 .badge{font-size:10.5px;margin:2px 0}
-.mid{left:258px;right:294px;top:56px}
-.mid .bubble{font-size:13px;line-height:1.4;padding:6px 10px;border-radius:10px;max-height:5.6em;overflow:auto}
-#choice{max-height:58vh}
-.dock{padding:6px 8px;max-height:36vh;border-radius:12px}
-.dock .chat{gap:6px;margin:0}
+.card button:not(.tb){background:transparent;border:0;border-block:1px solid var(--line);border-radius:0;color:var(--ink);width:100%;text-align:left;padding:8px 0;animation:none}
 
-.dock button,.dock .chat button{padding:6px 10px;font-size:12.5px;border-radius:8px}
-#auto,#fast{padding:6px 11px;font-size:12.5px}
+/* 가운데: 말 칸 · 선택창 · 아래 버튼. 연표·기록을 접고 펴도 너비가 변하지 않는다 */
+.mid{position:fixed;left:50%;right:auto;transform:translateX(-50%);width:clamp(520px,calc(100vw - 690px),900px);top:56px;bottom:10px;z-index:6;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;pointer-events:none;min-width:0}
+.mid>*{pointer-events:auto}
+.mid .bubble{margin:0;min-height:0;max-height:5.6em;overflow:auto;background:var(--glass);border:0;border-radius:10px;font-size:13px;line-height:1.4;padding:6px 10px;text-align:center;backdrop-filter:blur(4px)}
+.mid .bubble:empty{display:none}
+.mid .bubble b{color:var(--gold)}
 
-.topbar{top:8px;gap:10px;padding:3px 10px}
-.topbar .date{font-size:14px}.topbar .stage{font-size:11px}
-.tb{padding:4px 9px;font-size:12px}
-
-#cap{top:48px;font-size:12px;padding:2px 8px}
-body.hl .mid{left:10px}body.hr .mid{right:10px}
+body.hl .left,body.hr .right{display:none}
 @media(max-width:1100px){
-  .left,.right{top:54px;width:min(300px,88vw);bottom:auto;max-height:calc(100vh - 64px)}
-  .mid,body.hl .mid,body.hr .mid{left:8px;right:8px;top:50px}
-  .dock{max-height:40vh}
-
-  .tb{padding:4px 7px;font-size:11.5px}
+  .left,.right{top:54px;z-index:9}
+  .mid,body.hl .mid,body.hr .mid{width:min(760px,calc(100vw - 16px))}
 }
-
-/* ===== 버튼 칸 가로 고정: 연표·기록을 접고 펴도 너비가 변하지 않는다 ===== */
-.mid,body.hl .mid,body.hr .mid{left:50%;right:auto;transform:translateX(-50%);width:clamp(520px,calc(100vw - 690px),900px)}
-@media(max-width:1100px){.mid,body.hl .mid,body.hr .mid{left:50%;right:auto;width:min(760px,calc(100vw - 16px))}}
-/* 좁은 창에서는 열려 있는 옆 창(300px)을 피해서: 선택지가 옆 창 밑에 가려지지 않게 */
-@media(min-width:761px) and (max-width:1100px){.mid,body.hl .mid,body.hr .mid{left:318px;right:318px;width:auto;transform:none}body.hr .mid{left:8px}body.hl .mid{right:8px}}
-
-/* ===== 버튼 줄이 두 줄로 꺾이지 않게: 한 줄에 다 들어가도록 작게 ===== */
+/* 좁은 창에서는 열려 있는 옆 창을 피해서: 선택지가 옆 창 밑에 가려지지 않게 */
+@media(min-width:761px) and (max-width:1100px){.mid,body.hl .mid,body.hr .mid{left:258px;right:258px;width:auto;transform:none}body.hr .mid{left:8px}body.hl .mid{right:8px}}
 
 /* 결과(엔딩) 창은 모든 패널 위에 */
-#end{z-index:50;place-items:start center;padding-top:28px}
-#ask{z-index:60}
+#end{z-index:50;place-items:start center;padding-top:28px;backdrop-filter:blur(6px)}
+#ask{z-index:60;backdrop-filter:blur(6px)}
+#ask .box,#end .box{background:var(--card);border:1px solid var(--line);border-radius:16px}
+#end h1,#end h2,#end h3,#ask h2{font-family:'Do Hyeon','Noto Sans KR',sans-serif;font-weight:400}
+#end h1{color:var(--gold)}
 
-/* ===== 선택칸 컴팩트: 장면을 가리지 않게 작고 낮게 (설명은 작은 글씨 한 줄, 2열 배치) ===== */
-#choice{max-height:32vh}
-#choice .box{padding:8px 10px;border-radius:12px;max-height:32vh;background:rgba(18,16,26,.86);backdrop-filter:blur(4px);color:#f4f0e8}
-#choice .box h2{font-size:14px;margin:0 0 2px;line-height:1.25}
-#choice .box>p{font-size:12px;line-height:1.35;margin:0 0 5px;opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#choice .box{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px}
-#choice .box>h2,#choice .box>p{grid-column:1/-1}
-#choice .opt{margin:0;padding:6px 9px;font-size:12.5px;line-height:1.25;border-radius:9px;min-width:0;overflow:hidden}
-#choice .opt b{font-size:12.5px}
+/* ===== 선택칸: 글은 자르지 않고 다 보여 준다. 길면 칸 안에서 굴린다 ===== */
+#choice{margin:0;min-height:0;max-height:56vh;overflow:auto;scrollbar-width:thin}
+#choice .box{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:none;overflow:visible;padding:14px;border:0;border-radius:14px;background:var(--glass);box-shadow:none;backdrop-filter:blur(8px);color:var(--ink)}
+#choice .box>h2,#choice .box>p{grid-column:1/-1;text-align:center}
+#choice .box h2{font:400 21px/1.3 'Do Hyeon','Noto Sans KR',sans-serif;margin:0;color:var(--gold)}
+#choice .box>p{font-size:13px;line-height:1.6;margin:0}
+#choice .opt{margin:0;padding:9px 12px;min-width:0;line-height:1.3;text-align:center;border:1px solid var(--line);border-radius:10px;background:rgba(247,243,234,.07);color:var(--ink)}
+#choice .opt:hover:not(:disabled),#choice .opt:focus-visible{border-color:var(--gold);background:rgba(255,212,71,.12)}
+#choice .opt b{display:block;font:400 16px/1.35 'Do Hyeon','Noto Sans KR',sans-serif}
 #choice .opt br{display:none}
-#choice .opt span{display:block;font-size:10.5px;margin-top:1px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media(max-width:600px){#choice .box{grid-template-columns:1fr}#choice,#choice .box{max-height:30vh}}
+#choice .opt span{display:block;font-size:11.5px;line-height:1.45;margin-top:3px;color:var(--sub)}
+/* 세 칸짜리(동아리·대회 등) */
+#choice .box.grid3{grid-template-columns:repeat(3,1fr);gap:6px}
+#choice .box.grid3 .opt{padding:8px}
+@media(max-width:600px){#choice .box,#choice .box.grid3{grid-template-columns:1fr}}
 
 /* ===== 📖 도감 ===== */
 #dexov{position:fixed;inset:0;z-index:60;background:rgba(8,6,16,.72);display:flex;align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(4px)}
 #dexov[hidden]{display:none}
-.dextoast{position:fixed;left:50%;top:70px;transform:translate(-50%,-14px);z-index:70;background:rgba(24,20,36,.96);border:2px solid #f0c040;border-radius:14px;padding:10px 18px;color:#fff;display:flex;gap:10px;align-items:center;opacity:0;transition:.35s;pointer-events:none}
-.dextoast.on{opacity:1;transform:translate(-50%,0)}.dextoast b{color:#f0c040}
+.dextoast{position:fixed;left:50%;top:70px;transform:translate(-50%,-14px);z-index:70;background:#201c18;border:1px solid rgba(247,243,234,.12);border-radius:14px;padding:10px 18px;color:#fff;display:flex;gap:10px;align-items:center;opacity:0;transition:.35s;pointer-events:none}
+.dextoast.on{opacity:1;transform:translate(-50%,0)}.dextoast b{color:#ffd447}
 .dexnew{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.dexnew span{border:2px solid var(--rc);border-radius:99px;padding:3px 10px;font-size:13px}
 
 /* ===== 📖 도감: 왼쪽은 갈래와 진행도, 오른쪽은 칸 목록 ===== */
@@ -171,41 +138,30 @@ body.hl .mid{left:10px}body.hr .mid{right:10px}
 .dxrec{font-size:12.5px;color:#a9a293;line-height:1.7;margin-top:6px}
 @media (max-width:720px){.dexbox{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.dxside{border-right:0;max-height:34vh}.dxnav{flex-direction:row;flex-wrap:wrap}.dxstat{display:none}}
 
-/* ===== 동아리 선택: 3열 × 4행 격자 ===== */
-#choice .box.grid3{grid-template-columns:repeat(3,1fr);gap:4px 5px}
-#choice .box.grid3 .opt{padding:4px 6px;text-align:center;min-height:0;line-height:1.15}
-#choice .box.grid3 .opt b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#choice .box.grid3 .opt span{display:block;font-size:9.5px;margin-top:0;white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;line-height:1.3}
-#choice .box.grid3,#choice:has(.grid3){max-height:none}
-@media(max-width:600px){#choice .box.grid3{grid-template-columns:repeat(3,1fr)}#choice:has(.grid3),#choice .box.grid3{max-height:62vh}#choice .box.grid3{grid-template-columns:repeat(2,1fr)}#choice .box.grid3 .opt span{font-size:9px}}
-/* 선택 패널(알바·공부·여행 등) 칸을 작게: 3열 안팎의 촘촘한 격자 */
-
-/* 지켜보기 버튼 줄: 큰 창에서도 찌그러지지 않게 — 입력칸은 윗줄 전체, 버튼은 글자가 줄바꿈되지 않고 아랫줄에 나란히 */
-.dock .chat{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
-
-.dock .chat button{flex:0 1 auto;white-space:nowrap;width:auto;min-width:0}
-
-/* 행운·시련·영감·응원은 지켜보기 줄 오른쪽 끝의 작은 버튼으로, 이번 계절 안내 줄은 숨김 → 독이 낮고 가로로 길게 */
-
-/* 행운·시련·영감·응원: 오른쪽 끝에 세로로 쌓은 작은 버튼 */
-.dock{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:start}
-.dock .chat{grid-column:1}
-
-/* 속삭이기 칸 최소화: 입력칸과 버튼을 한 줄에 작게 */
-.dock .chat{gap:4px}
-
-.dock .chat button{padding:3px 9px;font-size:11.5px;border-radius:7px;height:26px;line-height:1}
+/* 아래 버튼 줄 */
+.dock{flex:0 0 auto;display:flex;justify-content:center;max-height:36vh;overflow:auto}
+.dock .chat{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:0}
+.dock .chat button{flex:0 1 auto;white-space:nowrap;width:auto;min-width:0;height:30px;line-height:1;padding:0 16px;font-size:12.5px;border:0;border-radius:8px;background:var(--glass)}
 
 /* 미용실 선택 화면 */
 .salonui .shead{font-size:12.5px;font-weight:700;margin:8px 0 4px}.salonui .shead span{font-weight:400;opacity:.7;font-size:11px}
 .salonui .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:5px;max-height:20vh;overflow:auto}
 .salonui .sbtn{padding:6px 4px;font-size:12px;border-radius:9px;border:1px solid var(--line)}
-.salonui .sbtn.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.salonui .sbtn.on{background:var(--gold);color:#2a1a08;border-color:var(--gold);font-weight:700}
 .salonui .cg{display:flex;flex-wrap:wrap;gap:7px}
 .salonui .cbtn{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.5);padding:0}
 .salonui .cbtn.on{outline:3px solid var(--gold);outline-offset:1px}
-.salonui .sbar{display:flex;align-items:center;gap:6px;margin-top:8px;position:sticky;bottom:-4px;background:var(--card,rgba(24,20,34,.96));padding:4px 0}.salonui .sbar span{flex:1;font-size:12px}
+.salonui .sbar{display:flex;align-items:center;gap:6px;margin-top:8px;position:sticky;bottom:-4px;background:var(--card);padding:4px 0}.salonui .sbar span{flex:1;font-size:12px}
 .salonui .sbar button{padding:6px 12px;font-size:12.5px;border-radius:9px}
+
+/* 알림 · 재능 창 · 인생 사진 */
+#mixToast{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.tlbox{background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--ink)}
+.tlhd b,.lphd b{font-family:'Do Hyeon','Noto Sans KR',sans-serif;font-weight:400}
+.tljobs span{background:rgba(247,243,234,.08);border:1px solid var(--line);color:var(--ink)}
+.lpbox{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:none;color:var(--ink)}
+#lpov{backdrop-filter:blur(6px)}
+.lsbox{background:rgba(247,243,234,.06)}
 
 /* ===== 오프닝 / 타이틀 ===== */
 #opening{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f4f0e8;transition:opacity .8s;font-family:inherit;overflow:hidden}
@@ -226,11 +182,11 @@ body.hl .mid{left:10px}body.hr .mid{right:10px}
 @keyframes oplg{from{opacity:0;transform:translateY(-40px) scale(.6)}to{opacity:1;transform:none}}
 
 .opmenu{display:flex;flex-direction:column;gap:8px;width:min(320px,80vw);margin-top:26px}
-.opm{display:flex;align-items:center;gap:12px;text-align:left;padding:11px 18px;font-size:17px;font-weight:700;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(20,16,44,.55);color:#f4f0e8;cursor:pointer;backdrop-filter:blur(5px);transition:transform .15s,background .15s,border-color .15s}
-.opm i{font-style:normal;width:1.4em;text-align:center}
-.opm:hover{transform:translateX(8px);background:rgba(60,48,120,.7);border-color:#ffe08a}
-.opm.main{background:linear-gradient(90deg,#ffd86a,#e8a030);border-color:#ffe9a0;color:#3a2606;box-shadow:0 6px 22px rgba(232,160,48,.4)}
-.opm.main:hover{background:linear-gradient(90deg,#ffe48a,#f0b040)}
+.opm{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 22px;font:400 20px 'Do Hyeon','Noto Sans KR',sans-serif;border-radius:12px;border:1px solid rgba(247,243,234,.16);background:rgba(22,19,16,.78);color:#f7f3ea;cursor:pointer;backdrop-filter:blur(5px);transition:transform .15s,border-color .15s}
+.opm i{display:none}
+.opm:hover{transform:translateX(8px);border-color:#ffd447}
+.opm.main{background:#ffd447;border-color:#ffd447;color:#2a1a08}
+.opm.main:hover{background:#ffd447}
 
 /* 오프닝 대사 */
 #opening.intro{background:rgba(8,6,24,.86);cursor:pointer}
@@ -271,9 +227,9 @@ body.oping .topbar,body.oping .panel,body.oping .mid,body.oping #cap{visibility:
 @media (max-width:560px){.lpgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.lpimg{height:92px}}
 
 /* 🌟 재능 */
-#talentchip{display:flex;align-items:center;gap:8px;width:100%;margin:6px 0 2px;padding:7px 10px;border-radius:12px;border:1.5px solid rgba(240,192,64,.7);background:linear-gradient(135deg,rgba(90,60,140,.55),rgba(60,40,100,.55));color:#fff;cursor:pointer;text-align:left;font:inherit}
-#talentchip span{font-size:20px}#talentchip b{flex:1;font-size:13px}#talentchip i{font-style:normal;font-size:11px;opacity:.75}
-#talentchip:hover{border-color:#f0c040;background:linear-gradient(135deg,rgba(110,76,170,.7),rgba(76,52,124,.7))}
+#talentchip{display:flex;align-items:center;gap:8px;width:100%;margin:6px 0 2px;padding:8px 0;border:0;border-block:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);cursor:pointer;text-align:left;font:inherit}
+#talentchip span{font-size:20px}#talentchip b{flex:1;font-size:13px}#talentchip i{font-style:normal;font-size:11px;color:var(--sub)}
+#talentchip:hover{border-color:var(--gold)}
 #tlov{position:fixed;inset:0;z-index:60;background:rgba(8,6,16,.72);display:flex;align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(4px)}
 #tlov[hidden]{display:none}
 .tlbox{width:min(520px,100%);border-radius:20px;background:radial-gradient(120% 80% at 50% 0%,rgba(60,44,96,.97),rgba(20,16,32,.98));border:2px solid rgba(240,192,64,.55);padding:16px 18px 20px;color:#f4eefc}
