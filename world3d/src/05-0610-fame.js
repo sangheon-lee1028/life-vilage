@@ -59,14 +59,14 @@
   })();
   /* 📸 연예인 화보 촬영 */
   (function(){
-    const {root,cx,B,o}=homeScene('photo_celeb',20,14,6,0x2a2a32,0x1a1a22,0x15151c,'concrete',null,{stand:{x:0,y:0,z:3.4,yaw:Math.PI},sit:{x:0,y:0,z:3.4,yaw:Math.PI}},{pos:[6.4,3.4,9.6],look:[0,1.7,-1.6]},{hemi:.75,sun:.1},0x0c0c12);
+    const {root,cx,B,o}=homeScene('photo_celeb',20,14,6,0x2a2a32,0x1a1a22,0x15151c,'concrete',null,{stand:{x:0,y:0,z:-4.2,yaw:0},sit:{x:0,y:0,z:-4.2,yaw:0}},{pos:[6.4,3.4,9.6],look:[0,1.7,-1.6]},{hemi:.75,sun:.1},0x0c0c12);
     canvasPlane(10,5,200,100,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#f4a8c8');g.addColorStop(1,'#a8c8f4');c.fillStyle=g;c.fillRect(0,0,w,h)},root,0,2.8,-6.6);B(10,.05,4,0xf4d0e0,0,.04,-4.4,{ns:true});   // 배경지
-    const boxes=[];for(const [x,z,c] of[[-4.2,0,0xfff4e0],[4.4,-.6,0xe0f0ff],[0,-4.6,0xffffff]]){B(.1,2.6,.1,0x555,x,1.3,z,{ns:true});B(1.4,1.4,.5,0x20202a,x,2.8,z,{ns:true});boxes.push(glow(1.2,1.2,.1,c,x,2.8,z+.3,root))}
+    const boxes=[];for(const [x,z,c] of[[-4.2,0,0xfff4e0],[4.4,-.6,0xe0f0ff],[0,-6,0xffffff]]){B(.1,2.6,.1,0x555,x,1.3,z,{ns:true});B(1.4,1.4,.5,0x20202a,x,2.8,z,{ns:true});boxes.push(glow(1.2,1.2,.1,c,x,2.8,z+.3,root))}
     B(.1,2.2,.1,0x666,-2,1.1,1,{ns:true});B(1.6,2,.06,0xf4f4f6,-2,1.2,1.2,{ns:true});   // 반사판
     B(3,1.6,.2,0x15151c,6.4,1.4,-1.6,{ns:true});canvasPlane(2.6,1.3,260,130,(c,w,h)=>{c.fillStyle='#e8c8d8';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.fillRect(w*.38,h*.15,w*.24,h*.7)},root,6.4,1.4,-1.48);   // 모니터
     B(.1,1.8,.1,0x888,-7.4,.9,-2,{ns:true});B(2.6,.08,.08,0x888,-6.2,1.7,-2,{ns:true});for(let i=0;i<5;i++)B(.06,1,.4,[0xcc4a6a,0x3a5a8a,0xe8c040,0x222,0xf4f4f4][i],-6.8+i*.5,1.1,-2,{ns:true});   // 의상 행거
     const L=new THREE.PointLight(0xffe8f0,1.2,26);L.position.set(0,5,1);root.add(L);
-    addNpc(o,0,-4.4,0,{pose:'peace',age:24,male:false,outfit:OUT(0xcc2f5a,0xcc2f5a,null,true)});o.npcs[o.npcs.length-1].off=0;   // 모델(연예인)
+    addNpc(o,.6,-2,Math.PI,{pose:'film',age:34,male:true,outfit:OUT(0x222,0x2a2a32)});   // 사진사(주인공이 모델)
     addNpc(o,-5.6,-2.2,Math.PI/2,{pose:'idle',age:31,male:false,outfit:OUT(0x222,0x222)});addNpc(o,5.2,-2.6,-Math.PI/2,{pose:'idle',age:28,male:true,outfit:OUT(0x2a2a32,0x222)});
     const fl=glow(2,2,2,0xffffff,0,2,4.4,root);fl.visible=false;
     o.tick=T=>{const k=T%2.4;fl.visible=k<.06||(k>.3&&k<.35)||(k>.6&&k<.66);boxes.forEach((m,i)=>setC(m,fl.visible?0xffffff:[0xfff4e0,0xe0f0ff,0xffffff][i]))};

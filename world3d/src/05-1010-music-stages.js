@@ -79,7 +79,7 @@
     for(const x of[-7,7]){B(.2,5.6,.2,0x333,x,2.8,-3,{ns:true});B(1.2,.8,.5,0x222,x,5.2,-3,{ns:true});glow(1.1,.6,.05,0xfff4d8,x,5.2,-2.75,root)}
     B(1,.8,.8,0x1a1a1a,-6,1.1,2.4,{ns:true});B(.1,1,.1,0x333,-6,.55,2.4,{ns:true});
     addNpc(o,-2.4,-2.0,0,{pose:'sit',age:42,male:true,outfit:OUT(0x6a8aff,0x2a2a38)});addNpc(o,.8,-2.0,0,{pose:'cheers',age:36,male:false,outfit:OUT(0xff8ab0,0x3a3a4a)});
-    for(let i=0;i<10;i++)addNpc(o,-5.6+i*1.2,3.4,PI,{pose:'clap',age:20+i*2,male:i%3===0,outfit:OUT([0xf08aa8,0x8ac8f0,0xf0d870,0xa8e0a0][i%4],0x2a2a38)});
+    for(let i=0;i<10;i++){addNpc(o,-5.6+i*1.2,3.4,PI,{pose:['clap','idle','wave','clap','idle'][i%5],age:20+i*2,male:i%3===0,outfit:OUT([0xf08aa8,0x8ac8f0,0xf0d870,0xa8e0a0][i%4],0x2a2a38)});o.npcs[o.npcs.length-1].off=i*.7}   // 박수·손 흔들기·구경을 섞고 박자를 어긋나게
     o.tick=(T)=>{try{laugh.material.color.setHex(Math.sin(T*3)>0?0xff4a4a:0xffe84a)}catch(e){}};
   })();
 })();
