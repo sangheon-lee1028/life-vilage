@@ -126,6 +126,16 @@ const EVPROPS={
     const body=evS(b,.24,0xfff0b0,0,.2,0);body.scale.y=1.15;const head=evS(b,.22,0xffd8b0,0,.62,0);evS(b,.04,0x14141a,-.08,.66,.19);evS(b,.04,0x14141a,.08,.66,.19);evS(b,.06,0xa83a3a,0,.55,.2);evS(b,.06,0x5a3418,0,.86,0);
     const notes=[0,1,2].map(i=>{const n=evText(i%2?'♬':'♪',.42,.36,'#fff','#c83a8a',true);g.add(n);return n});
     return T=>{b.rotation.z=Math.sin(T*4)*.1;notes.forEach((n,i)=>{const q=(T*.4+i/3)%1;n.position.set(Math.sin(i*2.4+q*4)*.6,1.35+q*1.1,.1);n.visible=q<.85})}}},
+  /* 👶 집에 놓는 아기 침대 (새 식구, 어떻게 키울까) */
+  cradle:{rel:[1.25,0,.2],make(g){
+    const W=0xc89a5a;for(const x of[-.6,.6])for(const z of[-.32,.32])evB(g,.07,.8,.07,W,x,.4,z);
+    evB(g,1.2,.08,.64,W,0,.3,0);evB(g,1.14,.12,.58,0xf8f4ee,0,.4,0);
+    for(const z of[-.32,.32]){evB(g,1.2,.06,.05,W,0,.76,z);for(let i=1;i<6;i++)evB(g,.03,.42,.03,W,-.6+i*.2,.54,z)}
+    for(const x of[-.6,.6])evB(g,.06,.34,.64,W,x,.62,0);
+    const body=evS(g,.2,0xf4a8c0,.1,.52,0);body.scale.set(1.9,.75,1.15);const head=evS(g,.19,0xffd8b0,-.34,.6,0);
+    for(const z of[-.07,.07])evB(g,.02,.012,.05,0x3a2418,-.34,.79,z);evS(g,.035,0x8ac0f0,-.25,.77,0);evS(g,.07,0x5a3418,-.5,.66,0);
+    const sp=evText('응애!',.8,.48,'#fff','#c83a8a',true);sp.position.set(0,1.45,0);g.add(sp);
+    return T=>{head.position.y=.6+Math.sin(T*2)*.01;sp.visible=(T%3)<1.7}}},
   /* 🐩 새 머리가 마음에 안 드는 푸들 */
   poodle:{rel:[1.2,0,.5],make(g){
     const W=0xf8f4ee,P=0xe8a0b8;for(const [x,z] of[[-.24,.14],[-.24,-.14],[.24,.14],[.24,-.14]]){evC(g,.045,.045,.36,0xe8d8cc,x,.22,z);evS(g,.1,W,x,.08,z)}

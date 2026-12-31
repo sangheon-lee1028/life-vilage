@@ -22,7 +22,8 @@ window.__afterChoiceMs=4000;
     /* 교실만 되풀이되던 학교 선택창은 내용에 맞는 다른 곳에서 */
     lt_club:'campus_fair',lt_newkid:'school_hall',lt_newkid_w:'school_cafeteria',lt_newkid_l:'rooftop',lt_newkid_end:'playground',cbg_senior:'playground',lt_pet_w:'vet_consult'};
   /* 집에서 겪는 일은 활동 이름으로 잡아야 지금 사는 집이 나온다 */
-  Object.assign(EV_ACT,{cheat:'cheat',dm_lonely:'rest',parenting:'rest',army:'cheat',admit:'cheat'});
+  Object.assign(EV_ACT,{cheat:'cheat',dm_lonely:'rest',parenting:'familytalk@cradle',army:'cheat',admit:'cheat'});
+  try{Object.defineProperty(W3_MAP,'familytalk@cradle',{get:()=>W3_MAP.familytalk,enumerable:true,configurable:true})}catch(e){}   // 아기를 곁에 둔 집 장면
   try{for(const [k,sc] of Object.entries(SHOW)){const key='ev:'+sc;if(!W3_MAP[key])W3_MAP[key]={scene:sc,pose:typeof slPoseOf==='function'?slPoseOf(sc):'idle'};EV_ACT[k]=key}}catch(e){console.warn('ev-show',e)}
   const PARSED={};
   const fromApply=k=>{if(k in PARSED)return PARSED[k];let r=null;try{const a=APPLY[k];const fs=typeof a==='function'?[a]:a?Object.values(a):[];for(const f of fs){if(typeof f!=='function')continue;const m=/playD\('([^']+)'\)/.exec(f.toString());if(m){r=m[1];break}}}catch(e){}return PARSED[k]=r};
