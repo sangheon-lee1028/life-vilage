@@ -117,7 +117,7 @@
     coffee(root,B,ticks,7,-4.6);plant(root,B,-7.4,-4.4,1);clock(root,B,3.6,4.4,-5.4);
     B(1,.9,.8,0x3a3f4a,-7,.45,3.4);for(let i=0;i<3;i++)B(.3,.2,.3,[0xe84a4a,0x4ad08a,0xffd23f][i],-7.2+i*.3,1.05,3.4,{ns:true});   // 전화기 뱅크
     ticks.push(T=>led.forEach((m,i)=>setC(m,Math.floor(T*2.4+i*.7)%3===0?0xff5a5a:Math.floor(T*2.4+i)%5===0?0xffd23f:0x4ad08a)));
-    walker(o,[[-4,5.2],[6,5.2],[6,4.2],[-4,4.2]],1.4,0,SU(0xffffff,0x1f2433,0x1f2433,0x2a5fa8),true);
+    walker(o,[[-4,3.6],[6,3.6],[6,3.0],[-4,3.0]],1.4,0,SU(0xffffff,0x1f2433,0x1f2433,0x2a5fa8),true);
     walker(o,[[-6.5,0],[-6.5,4.8],[-5.8,4.8],[-5.8,0]],1.0,3,SKT(0xf6f6f6,0x1f2433),false);
   });
 })();
