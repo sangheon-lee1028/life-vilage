@@ -194,11 +194,7 @@ function run(root,ctx){return new Promise(resolve=>{
   wrap.__test={get state(){return state},get min(){return min},get risk(){return risk},bets,hits,pick:i=>pick(i),get opts(){return opts.map(o=>o.b.textContent)},tick};
   hudDraw();raf=requestAnimationFrame(frame);
 
-  overlay(`<h2>⚽ 오즈 브레이커</h2>
-    <p>오늘 각본은 3개.<br><b style="color:#ffd447">2개만 성공</b>시키면 된다.</p>
-    <p>경기는 저절로 흐른다.<br>일이 생기면 멈추니 <b>둘 중 하나</b>만 고르면 된다.<br>⭐ 표시는 추천이다.</p>
-    <p>😰 흔들리는 선수는 붙들고<br>🚨 위험이 높으면 손을 뗀다. (100% 면 체포)</p>
-    <p style="color:#ffe9a8">W S 고르기 · K 결정</p>`,[['⚽ 킥오프 (K)',kickoff]]);
+  overlay(`<h2 class="howh">⚽ 오즈 브레이커</h2><p>오늘 각본은 셋. 둘만 성공하면 된다.<br>경기는 흐르고, 일이 생기면 멈춘다.</p><p>W S 고르기 · K 결정 (⭐은 추천)<br>흔들리는 선수는 붙들고, 위험이 높으면 손을 떼라.</p>`,[['시작하기 (K)',kickoff]]);
 })}
 window.MINIGAMES=window.MINIGAMES||{};
 window.MINIGAMES.t2_odds={title:'오즈 브레이커',run};

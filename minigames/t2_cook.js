@@ -354,7 +354,7 @@ function run(root,ctx){return new Promise(resolve=>{
   function loop(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;try{step(dt);draw()}catch(e){console.warn('[요리사 게임]',e);cleanup();resolve(null);return}raf=requestAnimationFrame(loop)}
   window.__cookDbg={keys,joy,step,draw,kdown,kup,startGame,cleanup,get state(){return state},get di(){return di},get si(){return si},get job(){return job},get mist(){return mist},get stars(){return stars},get seqT(){return seqT}};
   startGame();state='ready';bubble.classList.remove('on');big.classList.remove('on');
-  overlay(`<h2>🔥 요리사 게임</h2><p>저녁 손님 세 팀! <b>직접</b> 썰고, 볶고, 굽고, 담아 내세요.</p><ul><li>🍳 <b>볶음밥 · 스테이크 · 수플레 팬케이크</b></li><li><b>W A S D</b> 손 움직이기 · <b>K</b> 썰기 / 웍 돌리기 / 뒤집기 / 내려놓기</li><li>태우거나 삐뚤게 하면 손님 <b>별점</b>이 깎여요. 시간 제한은 없어요</li></ul>`,'▶ 영업 시작',()=>{ac();startGame()});
+  overlay(`<h2 class="howh">🔥 저녁 영업 전쟁</h2><p>손님 세 팀이 앉았다. 볶음밥, 스테이크, 수플레.<br>직접 썰고 볶고 구워 내라!</p><p>W A S D 손 움직이기 · K 썰기 / 돌리기 / 뒤집기 / 내놓기<br>태우거나 삐뚤면 별점이 깎인다.</p>`,'시작하기 (K)',()=>{ac();startGame()});
   raf=requestAnimationFrame(loop);
 })}
 window.MINIGAMES=window.MINIGAMES||{};

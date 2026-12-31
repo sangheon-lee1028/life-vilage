@@ -317,9 +317,7 @@ function run(root,ctx){return new Promise(resolve=>{
   window.__pasDbg={step:d=>{step(d);scenery(d)},render:()=>{draw();renderer.render(scene,cam)},press,release,aim,keys,toPhase,answer:right=>answer(opts.findIndex(o=>o.right===right)),
     get state(){return state},get phase(){return phase},get faith(){return faith},get ring(){return ring},get burned(){return burned},get prays(){return prays},get nOpts(){return opts.length},
     get target(){const p=spirit?spirit.g.position:flying.find(f=>f.t>.5)?flying.find(f=>f.t>.5).p.g.position:sigil?sigil.s.position:null;if(!p)return null;scene.updateMatrixWorld();const s=screen(p);return{x:s.x/W*2-1,y:1-s.y/H*2,flying:!spirit&&flying.some(f=>f.t>.5)}},cleanup:()=>cleanup()};
-  overlay(`<h2>⛪ 새벽의 구마</h2><p>한밤중에 장로님이 문을 두드렸다.<br>“아이가 이상해요. 다락방 침대에서 <b style="color:#ff8a7a">떠오릅니다.</b>”</p>
-    <div class="card">① 붉은 <b>표식</b>을 성광으로 태운다<br>② 악령의 속삭임에 <b>흔들리지 않는 대답</b>을 고른다<br>③ 고리가 겹칠 때 K, <b>기도</b>를 이어 간다<br>④ 튀어나온 악령을 <b>빛으로 붙잡아</b> 없앤다</div>
-    <div class="card"><b>W A S D</b> 십자가 겨누기 (마우스·끌기도 가능)<br><b>K</b> 누르고 있으면 성광<br>날아오는 물건은 빛으로 쳐낸다 · ✝ 5칸을 다 잃으면 실패</div>`,'▶ 다락방 문을 연다 (K)',()=>{ac();startDrone();bell(.5);state='play';phase='wait';sub('demon','“…누가 왔지? 목사 냄새가 나는군.”',2.6);pending={t:2.8,fn:()=>toPhase('sigil')}});
+  overlay(`<h2 class="howh">⛪ 새벽의 구마</h2><p>장로님이 문을 두드렸다. "아이가 떠오릅니다."<br>다락방의 그것을 몰아내라!</p><p>W A S D 겨누기 · K 성광 / 기도 (누르고 있기)<br>날아오는 물건은 빛으로 쳐내라. ✝ 다섯을 잃으면 실패.</p>`,'시작하기 (K)',()=>{ac();startDrone();bell(.5);state='play';phase='wait';sub('demon','“…누가 왔지? 목사 냄새가 나는군.”',2.6);pending={t:2.8,fn:()=>toPhase('sigil')}});
   raf=requestAnimationFrame(frame);
 })}
 window.MINIGAMES=window.MINIGAMES||{};

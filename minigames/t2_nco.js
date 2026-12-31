@@ -476,22 +476,7 @@ function run(root,ctx){return new Promise(resolve=>{
   function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;try{step(dt);draw()}catch(e){console.warn('[부사관 게임]',e);cleanup();resolve(null);return}raf=requestAnimationFrame(loop)}
   function startGame(){state='play';wv=-1;say('📦 보급고에서 물자를 챙겨 전방으로!',2.4)}
   window.__ncoDbg={P,posts,en,mort,cr,items,keys,STN,act,deliver,step:dt=>{step(dt);},draw,get state(){return state},get wv(){return wv},get brk(){return brk},get spawnQ(){return spawnQ},finish:(a,b)=>finish(a,b),cleanup:()=>cleanup(),cam};
-  rdFont();overlay(`<div class="ibgw"><svg class="ibg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" style="overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
-<filter id="ngl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<filter id="ngs" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
-<linearGradient id="nsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1c14"/><stop offset=".55" stop-color="#8a5a34"/><stop offset="1" stop-color="#d89a56"/></linearGradient>
-<radialGradient id="nvg" cx="50%" cy="55%" r="75%"><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".9"/></radialGradient></defs>
-<rect width="800" height="600" fill="url(#nsk)"/><rect y="250" width="800" height="350" fill="#3a2a1a"/>
-<ellipse cx="560" cy="200" rx="120" ry="60" fill="#ffb060" opacity=".5" filter="url(#ngs)"/>
-<g fill="#1a120a"><rect x="40" y="215" width="150" height="46" rx="6"/><rect x="330" y="215" width="150" height="46" rx="6"/><rect x="620" y="215" width="150" height="46" rx="6"/></g>
-<g fill="#7a6240"><rect x="40" y="215" width="150" height="14" rx="5"/><rect x="330" y="215" width="150" height="14" rx="5"/><rect x="620" y="215" width="150" height="14" rx="5"/></g>
-<g filter="url(#ngl)"><circle cx="115" cy="198" r="9" fill="#ffcc33"/><circle cx="405" cy="198" r="9" fill="#ff4a3a"/><circle cx="695" cy="198" r="9" fill="#4cdc6a"/></g>
-<path d="M0 340 Q200 320 400 345 T800 340 L800 380 Q600 372 400 388 T0 380Z" fill="#150d07"/>
-<g stroke="#ff2a1a" fill="none" filter="url(#ngl)"><ellipse cx="250" cy="450" rx="110" ry="34" stroke-width="5"/><ellipse cx="250" cy="450" rx="64" ry="20" stroke-width="3" fill="#ff2a1a" fill-opacity=".28"/><ellipse cx="610" cy="520" rx="80" ry="24" stroke-width="4"/></g>
-<g fill="#ffe08a" opacity=".85" filter="url(#ngl)"><polygon points="140,80 150,150 128,150"/><polygon points="660,50 668,130 650,130"/><polygon points="420,70 428,120 412,120"/></g>
-<g fill="#070503"><ellipse cx="420" cy="520" rx="40" ry="14" opacity=".5"/><rect x="398" y="440" width="44" height="78" rx="14"/><circle cx="420" cy="420" r="17"/><rect x="396" y="398" width="48" height="14" rx="6"/><rect x="380" y="454" width="30" height="36" fill="#b8841a"/></g>
-<g fill="#ff9a40" filter="url(#ngs)" opacity=".7"><circle cx="560" cy="330" r="40"/><circle cx="150" cy="310" r="26"/></g>
-<rect width="800" height="600" fill="url(#nvg)"/></svg></div><div class="ic" style="--a:#ffb23a;--b:#ffe08a"><div class="ihd"><span class="tag">FRONTLINE · SUPPLY RUN</span><h2>🪖 부사관 게임</h2></div><p class="lead">포화 속을 뛰어 <b>탄약·포탄·구급함</b>을 전방 진지에 전달하라!</p><ul class="rl"><li><i>1</i><span><b>W A S D</b> 이동 · <b>Space</b> 점프(구덩이·참호 틈·모래주머니) · <b>K</b> 짊어지기/투입 (한 번에 1개, 들면 느려진다)</span></li><li><i>2</i><span>🟨 탄약 → 좌측 기관총 · 🟥 포탄 → 중앙 대전차 · 🟩 구급함 → 우측 의무 거점</span></li><li class="w"><i>!</i><span><b>붉은 원</b>은 박격포 탄착 예고. 게이지가 차기 전에 벗어나라. 맞으면 물자를 떨어뜨린다</span></li><li class="w"><i>!</i><span>진지 한 곳이라도 함락되거나 쓰러지면 패배 · 5차 공세를 버티면 승리</span></li></ul></div>`,'▶ 시작',()=>{ac();startGame()});
+  rdFont();overlay(`<h2 class="howh">🪖 보급병의 새벽</h2><p>전방 진지의 탄약이 바닥났다.<br>포화를 뚫고 전달해 다섯 번의 공세를 버텨라!</p><p>W A S D 달리기 · Space 점프 · K 들기 / 넣기<br>노랑 왼쪽, 빨강 가운데, 초록 오른쪽. 붉은 원은 박격포다!</p>`,'시작하기 (K)',()=>{ac();startGame()});
   raf=requestAnimationFrame(loop);
 })}
 window.MINIGAMES=window.MINIGAMES||{};

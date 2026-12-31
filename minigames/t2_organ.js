@@ -320,11 +320,7 @@ function run(root,ctx){return new Promise(resolve=>{
     const dt=Math.min(.05,(now-last)/1000);last=now;step(dt);renderer.render(scene,cam);raf=requestAnimationFrame(frame)}
   wrap.__test={P,step:n=>step(n),exits,goal:[gx,gz],grid:G,tx,tz,cOf,rOf,keys,get state(){return state},get time(){return time},draw:()=>renderer.render(scene,cam)};
   step(0);raf=requestAnimationFrame(frame);
-  overlay(`<h2>🧊 콜드 박스</h2>
-    <p>새벽이 오기 전, 이 냉각 박스를 <b style="color:#ffd23a">노란 빛기둥의 은신처</b>까지 옮겨라. 제한 시간 ${Math.floor(GOLD/60)}분 ${GOLD%60}초.</p>
-    <p>🌡️ 박스는 시간이 갈수록 따뜻해진다. 10℃면 끝.</p>
-    <p>👁️ 순찰차·CCTV·행인의 시야를 피해라. 초록 고리 안에 가만히 서면 안 보인다.<br>🚧 길 곳곳이 막혀 있다. 노란 화살표는 방향일 뿐, 길은 직접 찾아라.<br>📦 계단을 밟거나 벽에 부딪히면 박스가 흔들린다.</p>
-    <p style="color:#ffe9a8">WASD 이동 · K 시작</p>`,'박스를 든다',()=>{state='play';say('🧊 은신처는 북동쪽. 막힌 길은 돌아가라!',3)});
+  overlay(`<h2 class="howh">🧊 콜드 박스</h2><p>해 뜨기 전에 냉각 상자를 노란 빛기둥까지.<br>제한 시간 ${Math.floor(GOLD/60)}분 ${GOLD%60}초.</p><p>W A S D 이동 · 초록 고리에 가만히 서면 숨기<br>시선을 피해라. 부딪히면 흔들리고 10℃면 끝.</p>`,'시작하기 (K)',()=>{state='play';say('🧊 은신처는 북동쪽. 막힌 길은 돌아가라!',3)});
 })}
 window.MINIGAMES=window.MINIGAMES||{};
 window.MINIGAMES.t2_organ={title:'콜드 박스',run};

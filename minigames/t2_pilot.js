@@ -350,8 +350,7 @@ function run(root,ctx){return new Promise(resolve=>{
     raf=requestAnimationFrame(frame)}
   function launch(){if(state!=='deck')return;state='launch';deckT=0;noise(2.4,200,'lowpass',.7,2400);tone(60,2.2,.25,'sawtooth',260);radio('갑판','캐터펄트 발진! 건투를 빈다!',2.6)}
   window.__plDbg={P,foes,foeMsl,msl,keys,step,draw,launch,press,fire:press,get state(){return state},get kills(){return kills},get wave(){return wave},get locked(){return locked},get warn(){return !!warn},get dodged(){return dodged},render:()=>{draw();renderer.render(scene,cam)},cleanup:()=>cleanup()};
-  overlay(`<h2>✈️ 전투기 조종사</h2><p>당신은 오늘의 요격 조종사.<br>항공모함에서 떠올라 <b style="color:#ffd447">적 편대 3개 파도</b>를 막아라.</p>
-    <div class="card"><b>W S</b> 기수 올리기 · 내리기<br><b>A D</b> 좌우 선회<br><b>K</b> 발사 (누르고 있으면 기총)<br>◆ 적을 가운데 원에 두면 <b>LOCK ON</b> → K 로 미사일<br>⚠ 미사일 경고가 뜨면 <b>A 나 D 를 꾹</b> 눌러 피한다</div>`,'▶ 갑판으로 (K)',()=>{ac();engine();state='deck';radio('편대장','기체 점검 끝. 준비되면 발진해!',5)});
+  overlay(`<h2 class="howh">✈️ 요격 출격</h2><p>항공모함에서 떠올라<br>적 편대의 세 번 공격을 막아라!</p><p>W A S D 조종 · K 기총 / 조준되면 미사일<br>미사일 경고가 뜨면 A나 D를 꾹 눌러 피해라.</p>`,'시작하기 (K)',()=>{ac();engine();state='deck';radio('편대장','기체 점검 끝. 준비되면 발진해!',5)});
   raf=requestAnimationFrame(frame);
 })}
 window.MINIGAMES=window.MINIGAMES||{};
