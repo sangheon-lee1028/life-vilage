@@ -26,11 +26,14 @@ button:focus-visible{outline:2px solid ${ACC};outline-offset:2px}
 body.hl .left,body.hr .right{display:none}
 .panel .card{background:${BG}!important;border:0!important;border-radius:12px!important;padding:12px 14px!important;margin:0!important;box-shadow:none!important;backdrop-filter:blur(6px)}
 .panel h3{font:400 17px ${F};margin:0 0 8px}
-.panel .card:has(#log),.panel .tlcard{max-height:calc(50vh - 130px);min-height:120px;overflow:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(#000 80%,transparent)}
-.panel .card:has(#log):hover,.panel .tlcard:hover{-webkit-mask-image:none;mask-image:none}
-#hist{display:flex;flex-direction:column-reverse;justify-content:flex-end;list-style:none;padding:0!important}
-#hist li{color:${SUB}!important;font-weight:400!important;font-size:12px;line-height:1.5;padding:4px 0;margin:0!important;border-top:1px solid ${HAIR}}
-#hist li:last-child{color:${INK}!important;border-top:0}
+/* 기록·연표: 남는 높이를 다 쓰고, 넘치면 칸 안에서 굴려 본다 */
+.panel{bottom:10px!important;max-height:none!important}
+.panel .card:has(#log),.panel .tlcard{flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:6px!important}
+.panel h3{flex:none}
+#log,#hist{flex:1;min-height:0;overflow:auto;max-height:none;padding-bottom:8px!important;scrollbar-width:thin;scrollbar-color:rgba(247,243,234,.28) transparent}
+#hist{list-style:none;padding-left:0!important;margin:0}
+#hist li,#hist li:last-child{color:${SUB}!important;font-weight:400!important;font-size:12px;line-height:1.5;padding:4px 0;margin:0!important;border-top:1px solid ${HAIR}}
+#hist li:first-child{color:${INK}!important;border-top:0}
 #log h4{color:${SUB}!important;font-weight:500;font-size:11.5px}
 #log p,#log p.ev,#log p.god{color:${INK}!important;font-size:12px;line-height:1.55}
 #situ p{font-size:12px!important;line-height:1.55!important;margin:0!important}
@@ -77,7 +80,7 @@ body.hl .left,body.hr .right{display:none}
 
 /* 알림·결과·보관함 창 */
 #ask,#end,#dexov,#lpov{backdrop-filter:blur(6px)}
-#ask .box,#end .box,.lpbox,.dexbox{background:${SOLID}!important;border:1px solid ${HAIR}!important;border-radius:16px!important;box-shadow:none!important;color:${INK}}
+#ask .box,#end .box,.lpbox{background:${SOLID}!important;border:1px solid ${HAIR}!important;border-radius:16px!important;box-shadow:none!important;color:${INK}}
 #ask h2,#end h1,#end h2,#end h3{font-family:${F};font-weight:400}
 #end h1{color:${ACC}}
 .tlbox{background:${SOLID}!important;border:1px solid ${HAIR}!important;border-radius:16px!important;box-shadow:none!important;color:${INK}!important}
@@ -86,12 +89,7 @@ body.hl .left,body.hr .right{display:none}
 .lsbox{background:rgba(247,243,234,.06)!important}
 .dextoast,#mixToast{background:${SOLID}!important;border:1px solid ${HAIR}!important;box-shadow:none!important;border-radius:12px!important;color:${INK}!important}
 .dextoast b{color:${ACC}}
-.dexhd b,.dxdet h3,.lphd b{font-family:${F};font-weight:400}
-.dxc{background:rgba(247,243,234,.04)!important;box-shadow:none!important;animation:none!important}
-.dxc.on{background:rgba(247,243,234,.09)!important;border:1px solid var(--rc)!important}
-.dxc:hover{transform:none!important}
-.dexbar i{background:${ACC}!important}
-.dxbig{filter:none!important}
+.lphd b{font-family:${F};font-weight:400}
 `;document.head.appendChild(st);
 
   /* 글 앞에 붙은 장식 이모지를 화면에서만 걷는다. 그림 하나뿐인 칸(얼굴·도감 그림)과 집 형편 표시는 그대로 둔다. */

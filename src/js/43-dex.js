@@ -103,30 +103,32 @@ function dexGrid(){
   const d=dexLoad(),nw=new Set(S&&S.dexNew||[]),q=dexQ.trim();
   const list=DEX.filter(e=>(dexTab==='전체'||e.cat===dexTab)&&(!dexRar||e.rar===dexRar)&&(dexFilter==='all'||(dexFilter==='have')===!!d[e.id])&&(!q||(d[e.id]&&(e.name+e.desc).includes(q))||e.hint.includes(q)||(d[e.id]&&e.name.includes(q)))).sort((a,b)=>(!!d[b.id])-(!!d[a.id])||b.rar-a.rar);
   if(!list.length)return '<p class="dxempty">조건에 맞는 칸이 없어요.</p>';
-  return list.map(e=>{const u=d[e.id],col=DEX_COLOR[e.rar],p=dexProg(e),bar=p?`<div class="dxp"><i style="width:${Math.min(100,Math.round(p[0]/p[1]*100))}%"></i></div><small>${p[0]} / ${p[1]}</small>`:'';
-    return u?`<button type="button" class="dxc on r${e.rar}" data-dexcard="${e.id}" style="--rc:${col}">${nw.has(e.id)?'<i class="dxnew">NEW</i>':''}<div class="dxico">${e.ico}</div><b>${e.name}</b><span class="dxr">${DEX_RN[e.rar]} ${'★'.repeat(e.rar)}</span><p>${e.desc}</p></button>`:`<button type="button" class="dxc r${e.rar}" data-dexcard="${e.id}" style="--rc:${col}"><div class="dxico lock">❔</div><b>???</b><span class="dxr">${DEX_RN[e.rar]} ${'★'.repeat(e.rar)}</span><p>${e.hint}</p>${bar}</button>`}).join('');
+  return list.map(e=>{const u=d[e.id],col=DEX_COLOR[e.rar],p=dexProg(e),bar=p?`<div class="dxp"><i style="width:${Math.min(100,Math.round(p[0]/p[1]*100))}%"></i></div>`:'';
+    return `<button type="button" class="dxc${u?' on':''}" data-dexcard="${e.id}" style="--rc:${col}">${u&&nw.has(e.id)?'<i class="dxnew">NEW</i>':''}<span class="dxico">${u?e.ico:'?'}</span><span><b>${u?e.name:'???'}</b><p>${u?e.desc:e.hint}</p><span class="dxr">${DEX_RN[e.rar]}</span>${!u&&p?`<small>${p[0]} / ${p[1]}</small>${bar}`:''}</span></button>`}).join('');
 }
 function dexDetail(){
   const e=DEX.find(x=>x.id===dexSel);if(!e)return '';
   const d=dexLoad(),u=d[e.id],col=DEX_COLOR[e.rar],p=dexProg(e);
   const cnt=Object.keys(d).length,order=u?Object.values(d).filter(x=>x.at<=u.at).length:0;
-  return `<div class="dxdet" style="--rc:${col}"><button type="button" class="tb" data-dexback>← 목록</button>
-   <div class="dxbig ${u?'on':''}">${u?e.ico:'❔'}</div><h3>${u?e.name:'???'}</h3><div class="dxr big">${DEX_RN[e.rar]} ${'★'.repeat(e.rar)} · ${e.cat}</div>
+  return `<div class="dxdet" style="--rc:${col}"><button type="button" class="dxchip" data-dexback>← 목록</button>
+   <div class="dxbig ${u?'on':''}">${u?e.ico:'?'}</div><h3>${u?e.name:'???'}</h3><div class="dxr big">${DEX_RN[e.rar]}, ${e.cat}</div>
    <p class="dxdesc">${u?e.desc:'아직 발견하지 못한 칸이에요.'}</p>
-   <div class="dxhint"><b>🔎 도전 힌트</b><span>${e.hint}</span></div>
-   ${p?`<div class="dxhint"><b>📊 진행도</b><span>${p[0]} / ${p[1]}</span></div><div class="dxp big"><i style="width:${Math.min(100,Math.round(p[0]/p[1]*100))}%"></i></div>`:''}
-   ${u?`<div class="dxrec">📅 ${u.y}년 · ${u.a}세 · ${u.n||'이름 없음'}의 인생에서<br>${order}번째로 등록한 칸 (전체 ${cnt}칸 중)</div>`:''}</div>`;
+   <div class="dxhint"><b>도전 힌트</b><span>${e.hint}</span></div>
+   ${p?`<div class="dxhint"><b>진행도</b><span>${p[0]} / ${p[1]}</span></div><div class="dxp"><i style="width:${Math.min(100,Math.round(p[0]/p[1]*100))}%"></i></div>`:''}
+   ${u?`<div class="dxrec">${u.y}년, ${u.a}세의 ${u.n||'이름 없는 사람'} 인생에서<br>${order}번째로 등록한 칸 (전체 ${cnt}칸 중)</div>`:''}</div>`;
 }
 function dexDraw(){
   const ov=document.getElementById('dexov');if(!ov)return;
   const d=dexLoad(),have=DEX.filter(e=>d[e.id]).length,pct=Math.round(have/DEX.length*100),m=metaLoad();
-  const rc=[1,2,3,4,5].map(r=>{const all=DEX.filter(e=>e.rar===r),h=all.filter(e=>d[e.id]).length;return `<button type="button" class="dxchip${dexRar===r?' on':''}" data-dexrar="${r}" style="--rc:${DEX_COLOR[r]}">${DEX_RN[r]} ${h}/${all.length}</button>`}).join('');
-  const tabs=DEX_CATS.map(c=>{const all=c==='전체'?DEX:DEX.filter(e=>e.cat===c);if(c!=='전체'&&!all.length)return '';const h=all.filter(e=>d[e.id]).length;return `<button class="tb${c===dexTab?' on':''}" data-dextab="${c}" type="button">${c} <small>${h}/${all.length}</small></button>`}).join('');
+  const rc=[1,2,3,4,5].map(r=>{const all=DEX.filter(e=>e.rar===r),h=all.filter(e=>d[e.id]).length;return `<button type="button" class="dxchip${dexRar===r?' on':''}" data-dexrar="${r}" style="--rc:${DEX_COLOR[r]}"><i></i>${DEX_RN[r]} ${h}/${all.length}</button>`}).join('');
+  const tabs=DEX_CATS.map(c=>{const all=c==='전체'?DEX:DEX.filter(e=>e.cat===c);if(c!=='전체'&&!all.length)return '';const h=all.filter(e=>d[e.id]).length;return `<button class="${c===dexTab?'on':''}" data-dextab="${c}" type="button">${c}<small>${h}/${all.length}</small></button>`}).join('');
   const fl=[['all','전체'],['have','획득'],['miss','미획득']].map(([k,l])=>`<button type="button" class="dxchip${dexFilter===k?' on':''}" data-dexf="${k}">${l}</button>`).join('');
-  ov.innerHTML=`<div class="dexbox"><div class="dexhd"><div><b>📖 인생 도감</b><div class="dxrank">🏅 ${dexTitle(pct)}</div></div><span>${have} / ${DEX.length} <em>(${pct}%)</em></span><button data-dexclose class="tb" type="button">✕</button></div>
-   <div class="dexbar"><i style="width:${pct}%"></i>${[25,50,75].map(x=>`<u style="left:${x}%"></u>`).join('')}</div>
-   <div class="dxstat"><span>🌱 완주한 인생 <b>${m.lives}</b>번</span><span>💼 경험한 직업 <b>${metaJobs()}</b>종</span><span>🎞️ 겪은 장면 <b>${Object.keys(m.seen).length}</b>가지</span></div>
-   ${dexSel?dexDetail():`<div class="dxrow">${rc}</div><div class="dextabs">${tabs}</div><div class="dxrow"><input id="dxq" class="dxsearch" type="search" placeholder="🔍 이름 · 힌트 검색" value="${dexQ.replace(/"/g,'&quot;')}">${fl}</div><div class="dexgrid" id="dxgrid">${dexGrid()}</div>`}</div>`;
+  const close='<button data-dexclose class="dxclose" type="button" aria-label="닫기">✕</button>';
+  ov.innerHTML=`<div class="dexbox"><aside class="dxside"><div><h2>인생 도감</h2><div class="dxrank">${dexTitle(pct)}</div></div>
+   <div><div class="dxcount">${have}<small>/ ${DEX.length}칸 (${pct}%)</small></div><div class="dexbar"><i style="width:${pct}%"></i></div></div>
+   <nav class="dxnav">${tabs}</nav>
+   <dl class="dxstat"><dt>완주한 인생</dt><dd>${m.lives}번</dd><dt>경험한 직업</dt><dd>${metaJobs()}종</dd><dt>겪은 장면</dt><dd>${Object.keys(m.seen).length}가지</dd></dl></aside>
+   <section class="dxmain">${dexSel?`<div class="dxtools" style="justify-content:flex-end">${close}</div>${dexDetail()}`:`<div class="dxtools"><input id="dxq" class="dxsearch" type="search" placeholder="이름이나 힌트 검색" value="${dexQ.replace(/"/g,'&quot;')}">${fl}${close}</div><div class="dxrow">${rc}</div><div class="dexgrid" id="dxgrid">${dexGrid()}</div>`}</section></div>`;
 }
 /* 화면 갱신 때마다 도감 확인 + 결과 화면에 이번 인생에서 새로 채운 칸 보여 주기 */
 (function(){hookAround('render','dex',r=>function(){try{dexScan()}catch(e){}return r.apply(this,arguments)})})();
