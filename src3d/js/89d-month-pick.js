@@ -72,15 +72,15 @@
   }
   const st=document.createElement('style');st.textContent=`
 #monthPick{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:12;display:flex;flex-direction:column;align-items:center;gap:8px;max-width:calc(100vw - 16px)}
-#monthPick h3{margin:0;padding:4px 14px;border-radius:99px;background:rgba(14,14,26,.82);color:#fff;font-size:14px}
+#monthPick h3{margin:0;padding:6px 18px;border-radius:12px;background:var(--glass);color:#ffd447;font:400 21px 'Do Hyeon','Noto Sans KR',sans-serif}
 #monthPick .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-#monthPick .mc{width:150px;padding:10px 10px;border-radius:14px;border:2px solid rgba(255,255,255,.2);background:rgba(20,20,36,.9);color:#fff;cursor:pointer;text-align:center;transition:transform .12s,border-color .12s}
-#monthPick .mc:hover{transform:translateY(-3px);border-color:#ffd23f}
-#monthPick .mc .ic{font-size:30px;line-height:1.1}#monthPick .mc b{display:block;font-size:14px;margin:2px 0}#monthPick .mc span{display:block;font-size:11px;opacity:.85;line-height:1.35}
-#monthPick .mc.sm{width:128px;padding:8px}#monthPick .mc.sm .ic{font-size:24px}
+#monthPick .mc{width:164px;padding:16px 12px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:#f7f3ea;cursor:pointer;text-align:center}
+#monthPick .mc:hover,#monthPick .mc:focus-visible{border-color:#ffd447;background:rgba(48,41,30,.86)}
+#monthPick .mc .ic{display:none}#monthPick .mc b{display:block;font:400 21px 'Do Hyeon','Noto Sans KR',sans-serif;margin:0 0 8px}#monthPick .mc span{display:block;font-size:12.5px;line-height:1.6;color:#cfc8b8}
+#monthPick .mc.sm{width:136px;padding:10px 8px}#monthPick .mc.sm b{font-size:17px;margin-bottom:4px}
 #monthPick .row{max-width:min(720px,calc(100vw - 16px))}
-#monthPick .mc.work{border-color:rgba(122,224,138,.6)}
-#monthPick .auto{padding:4px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(14,14,26,.7);color:#fff;font-size:12px;cursor:pointer}
+#monthPick .mc.work{border-color:#ffd447}#monthPick .mc.work b{color:#ffd447}
+#monthPick .auto{padding:6px 14px;border-radius:10px;border:0;background:var(--glass);color:#f7f3ea;font-size:12px;cursor:pointer}
 @media (max-height:700px){#monthPick{bottom:84px;gap:5px}#monthPick .mc.sm{width:118px;padding:5px 6px}#monthPick .mc.sm .ic{font-size:18px}#monthPick .mc.sm b{font-size:13px;margin:0}#monthPick .mc.sm span{font-size:10px;line-height:1.25}}
   #monthPick{max-height:calc(100vh - 150px);overflow-y:auto;padding:4px 6px}
 @media (max-width:560px){#monthPick{bottom:110px}#monthPick .mc{width:104px;padding:8px 6px}#monthPick .mc .ic{font-size:24px}}`;
