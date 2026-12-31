@@ -11,4 +11,8 @@
     put(q.id,scene);
   }
   put('ne_4pomg9','moon_surface');put('ne_7b9gfx','sf_northraid');   // NASA 달 착륙 · 특수부대 북부 급습(사건은 뒤에서 등록돼 번호로 적는다)
+  /* 📺 가수·래퍼·아이돌 방송 사건: 고르기 전부터 그 방송 장면을 보여 준다(결과 장면과 열쇠를 다르게 두어야 결과도 4초 보인다) */
+  for(const t of MDT)for(let k=0;k<4;k++)for(const [kind,scene] of[['show','music_show'],['var','variety_set'],['ad','photo_celeb']]){
+    const id=`md_${t}_${kind}_${k}`;if(CH[id])put(id,scene);
+  }
 })();
