@@ -71,7 +71,7 @@ const OUTFIT_SET={
   writer:OF(0xf4f0e0,0x4a4a56,{jacket:0x3f6a7a}),
   quietcasual:OF(0x4a4a5a,0x2a2a3a,{jacket:0x6a6a7a}),
   /* 교육 · 돌봄 · 상담 */
-  teacher:OF(0xf4f4f6,0x3a3a46,{jacket:0x8a6a4a,f:{skirt:true}}),
+  teacher:OF(0xf4f4f6,0x3a3a46,{jacket:0x4a5a8a,f:{skirt:true}}),
   counsel:OF(0xf4f0e8,0x4a4a56,{jacket:0x6a8a7a}),
   kinder:OF(0xfff8e0,0x5a6a8a,{jacket:0xf4a0c0}),
   /* 요리 · 서비스 */

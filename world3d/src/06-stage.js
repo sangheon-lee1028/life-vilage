@@ -819,7 +819,7 @@ function frame(now){
   updateActProps();updateHev();
   {const cp=curO&&curO.couple,okc=cp&&buddies.length&&['sit','idle','walk','run','wave','peace','gaze','cheers'].includes(S.pose),ok=ACTIVE&&(okc||(!cp&&buddyOK()));
    const y=me.g.rotation.y,lx=Math.cos(y),lz=-Math.sin(y),fx=Math.sin(y),fz=Math.cos(y);
-   buddies.forEach((b,bi)=>{const show=ok&&(!okc||bi===0)&&!(b.kid&&curO&&curO.fam&&curO.fam.some(f=>f.role==='kid'));   // 장면에 우리 아이 자리가 따로 있으면 곁에 따라다니는 아이는 숨긴다(두 번 나오지 않게)
+   buddies.forEach((b,bi)=>{const show=ok&&(!okc||bi===0)&&!(b.kid&&curO&&curO.fam&&curO.fam.some(f=>f.role==='kid'))&&!(b.kid&&String(S.act).endsWith('@cradle'));   // 장면에 우리 아이 자리가 따로 있으면 곁에 따라다니는 아이는 숨긴다(두 번 나오지 않게)
    b.p.g.visible=show;if(!show)return;const m=me.g.position,sd=okc?cp.side:b.side,bk=okc?cp.back:b.back;placePerson(b.p,m.x+lx*sd-fx*bk,okc?m.y:0,m.z+lz*sd-fz*bk,y+(okc&&cp.turn?Math.PI:0));poseTick(b.p,pose==='peace'?'peace':pose,T+b.off)});
    if(curO&&curO.coupleHide)curO.coupleHide.forEach(q=>{q.g.visible=!(ok&&okc)})}
   updatePet(dt,T,curO);
