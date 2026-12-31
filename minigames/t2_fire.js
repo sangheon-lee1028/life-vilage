@@ -396,19 +396,7 @@ function run(root,ctx){return new Promise(resolve=>{
   function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;try{step(dt);draw()}catch(e){console.warn('[소방관 게임]',e);cleanup();resolve(null);return}raf=requestAnimationFrame(loop)}
   function startGame(){state='play';say('🔥 불길을 꺼라! 화점 뿌리까지!',2.6)}
   window.__fireDbg={P,h,em,fuel,wet,core,kind,COLS,ROWS,I,keys,step:dt=>step(dt),draw,get state(){return state},get burnN(){return burnN},get emN(){return emN},get charN(){return charN},totalFloor,wx,wz,finish:(a,b)=>finish(a,b),cleanup:()=>cleanup(),debris,hyd};
-  rdFont();overlay(`<div class="ibgw"><svg class="ibg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" style="overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
-<filter id="fgl" x="-45%" y="-45%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<filter id="fgs" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
-<radialGradient id="fvg" cx="50%" cy="55%" r="75%"><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".9"/></radialGradient>
-<linearGradient id="ffl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd24a"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#c0200a"/></linearGradient></defs>
-<rect width="800" height="600" fill="#140c0a"/><polygon points="0,0 800,0 580,200 220,200" fill="#241612"/><polygon points="0,600 800,600 580,380 220,380" fill="#2a1c14"/><polygon points="0,0 220,200 220,380 0,600" fill="#33241a"/><polygon points="800,0 580,200 580,380 800,600" fill="#33241a"/><rect x="220" y="200" width="360" height="180" fill="#0c0807"/>
-<ellipse cx="400" cy="300" rx="260" ry="120" fill="#ff6a1a" opacity=".35" filter="url(#fgs)"/>
-<g filter="url(#fgl)"><path d="M300 380 Q290 290 320 250 Q330 300 350 270 Q360 220 380 200 Q400 260 420 240 Q440 300 460 260 Q480 300 470 380Z" fill="url(#ffl)"/><path d="M80 560 Q70 450 110 400 Q130 470 150 430 Q170 380 190 360 Q210 450 230 560Z" fill="url(#ffl)" opacity=".9"/><path d="M600 560 Q600 470 640 430 Q660 490 690 450 Q710 400 730 390 Q750 470 760 560Z" fill="url(#ffl)" opacity=".9"/></g>
-<g fill="#cfe8ff" opacity=".8"><circle cx="360" cy="400" r="3"/><circle cx="390" cy="410" r="2.5"/><circle cx="420" cy="405" r="3"/><circle cx="450" cy="415" r="2"/><circle cx="500" cy="420" r="2.5"/></g>
-<g filter="url(#fgl)"><path d="M430 520 Q520 470 600 410" stroke="#9fd6ff" stroke-width="14" fill="none" opacity=".75"/><path d="M430 520 Q520 470 600 410" stroke="#fff" stroke-width="4" fill="none"/></g>
-<g fill="#e8e8e8" opacity=".35" filter="url(#fgs)"><circle cx="600" cy="380" r="40"/><circle cx="560" cy="350" r="30"/><circle cx="640" cy="350" r="28"/></g>
-<g fill="#070403"><ellipse cx="400" cy="548" rx="46" ry="14" opacity=".5"/><rect x="376" y="460" width="48" height="82" rx="14"/><circle cx="400" cy="440" r="18"/><path d="M380 436 Q400 408 420 436Z" fill="#e8c020"/><rect x="418" y="476" width="30" height="10" rx="4" transform="rotate(-24 418 476)"/></g>
-<rect width="800" height="600" fill="url(#fvg)"/></svg></div><div class="ic" style="--a:#ff7a2a;--b:#ffd27a"><div class="ihd"><span class="tag">APARTMENT FIRE · RESCUE</span><h2>🚒 소방관 게임</h2></div><p class="lead">고압 물줄기로 <b>불길의 뿌리</b>부터 밀어 끄고, 꺼진 자리의 <b>잔불</b>까지 지워라!</p><ul class="rl"><li><i>1</i><span><b>W A S D</b> 이동 · <b>Space</b> 점프(불타는 잔해·전선 스파크) · <b>K</b> 또는 <b>좌클릭</b> 방수 (길게 누르면 계속)</span></li><li><i>2</i><span>꺼져도 <b>붉은 잔불</b>이 남으면 다시 번진다 — 물을 한 번 더 맞혀 완전히 끈다</span></li><li><i>3</i><span><b>수압 게이지</b>: 쏘면 줄고, 복도의 <b>빨간 소화전</b> 옆에서 빠르게 찬다</span></li><li class="w"><i>!</i><span>천장 잔해(주황 원)와 번쩍이는 전선을 조심 · 건물이 45% 타거나 체력이 바닥나면 패배</span></li></ul></div>`,'▶ 시작',()=>{ac();startGame()});
+  rdFont();overlay(`<h2 class="howh">🚒 아파트 화재</h2><p>불길이 복도를 삼키고 있다.<br>뿌리부터 끄고 잔불까지 잡아라!</p><p>W A S D 이동 · Space 점프 · K 물 쏘기 (길게)<br>수압은 빨간 소화전 옆에서 찬다. 천장 잔해와 전선을 조심!</p>`,'시작하기 (K)',()=>{ac();startGame()});
   raf=requestAnimationFrame(loop);
 })}
 window.MINIGAMES=window.MINIGAMES||{};

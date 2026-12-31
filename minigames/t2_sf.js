@@ -386,22 +386,7 @@ function run(root,ctx){return new Promise(resolve=>{
   }
   function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;try{step(dt);renderer.render(scene,cam)}catch(e){console.warn('[특수부대 게임]',e);cleanup();resolve(null);return}raf=requestAnimationFrame(loop)}
   window.__sfDbg={P,ents,doors,rooms,G,get state(){return state},get killed(){return killed},get exitOn(){return exitOn},step,finish:(a,b)=>finish(a,b),cast,los,cam,fire,hurt,cleanup:()=>{cleanup()}};
-  rdFont();overlay(`<div class="ibgw"><svg class="ibg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" style="overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
-<filter id="sgl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<filter id="sgs" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
-<radialGradient id="sgv" cx="50%" cy="50%" r="75%"><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".9"/></radialGradient></defs>
-<rect width="800" height="600" fill="#08090d"/>
-<polygon points="0,0 800,0 560,190 240,190" fill="#14161c"/><polygon points="0,600 800,600 560,360 240,360" fill="#1c1812"/><polygon points="0,0 240,190 240,360 0,600" fill="#25251c"/><polygon points="800,0 560,190 560,360 800,600" fill="#25251c"/><rect x="240" y="190" width="320" height="170" fill="#0e1014"/>
-<g stroke="#4a4630" stroke-width="1.5" opacity=".6"><line x1="0" y1="0" x2="240" y2="190"/><line x1="800" y1="0" x2="560" y2="190"/><line x1="0" y1="600" x2="240" y2="360"/><line x1="800" y1="600" x2="560" y2="360"/><line x1="400" y1="360" x2="400" y2="600"/><line x1="320" y1="360" x2="180" y2="600"/><line x1="480" y1="360" x2="620" y2="600"/><line x1="260" y1="420" x2="540" y2="420"/><line x1="200" y1="500" x2="600" y2="500"/></g>
-<g fill="#0a0a0c" stroke="#3a3626" stroke-width="2"><rect x="40" y="230" width="90" height="250" rx="2"/><rect x="670" y="230" width="90" height="250" rx="2"/></g><g fill="#6a4a2a"><rect x="52" y="250" width="66" height="214"/><rect x="682" y="250" width="66" height="214"/></g>
-<rect x="690" y="250" width="50" height="214" fill="#ffe9a0" opacity=".25" filter="url(#sgs)"/><polygon points="682,250 640,290 640,430 682,464" fill="#ffd27a" opacity=".14"/>
-<rect x="344" y="200" width="112" height="154" fill="#05060a" stroke="#4a4630" stroke-width="2"/><rect x="352" y="206" width="96" height="140" fill="#6a4a2a" opacity=".85"/><circle cx="436" cy="282" r="4" fill="#c8a040"/>
-<g filter="url(#sgl)"><line x1="260" y1="520" x2="410" y2="278" stroke="#ff3a30" stroke-width="6" opacity=".95"/><line x1="260" y1="520" x2="410" y2="278" stroke="#ff9a90" stroke-width="2"/><circle cx="410" cy="278" r="9" fill="#ff4a3a"/><circle cx="410" cy="278" r="26" fill="#ff2a20" opacity=".3"/></g>
-<g fill="#cfd0d8" opacity=".55"><circle cx="300" cy="460" r="2.5"/><circle cx="330" cy="410" r="2"/><circle cx="360" cy="360" r="2.5"/><circle cx="318" cy="440" r="1.6"/><circle cx="380" cy="320" r="2"/><circle cx="470" cy="470" r="2"/><circle cx="520" cy="410" r="1.6"/></g>
-<g fill="#0a0b0e"><ellipse cx="248" cy="520" rx="34" ry="22"/><rect x="226" y="446" width="44" height="86" rx="14"/><circle cx="248" cy="430" r="16"/><rect x="255" y="470" width="86" height="12" rx="3" transform="rotate(-38 255 470)"/></g>
-<g fill="#ff5a48" filter="url(#sgl)" opacity=".9"><circle cx="395" cy="268" r="3.5"/><circle cx="415" cy="268" r="3.5"/></g>
-<g fill="#ffe08a" opacity=".85" filter="url(#sgl)"><polygon points="500,380 518,372 512,392"/><polygon points="170,430 186,424 182,442"/></g>
-<rect width="800" height="600" fill="url(#sgv)"/></svg></div><div class="ic" style="--a:#ff5a48;--b:#ffd27a"><div class="ihd"><span class="tag">CQB · ROOM CLEARING</span><h2>🎯 특수부대 게임</h2></div><p class="lead">낡은 아파트에 진입해 <b>레이저 한 줄</b>로 방을 소탕하라!</p><ul class="rl"><li><i>1</i><span><b>W A S D</b> 이동 — 레이저는 가는 방향 · <b>K</b> 또는 <b>좌클릭</b> 사격</span></li><li><i>2</i><span>엄폐물 틈새를 레이저로 정확히 맞춘 뒤 쏜다</span></li><li><i>3</i><span>총구 섬광이 보이면 <b>엄폐물 뒤로 숨는다</b> · 방탄복 입은 적은 <b>3발</b></span></li><li class="w"><i>!</i><span>인질은 쏘지 마라 · 모든 방을 소탕하고 초록빛 구출 지점으로</span></li></ul></div>`,'▶ 시작',()=>{ac();startGame()});
+  rdFont();overlay(`<h2 class="howh">🎯 인질 구출 작전</h2><p>낡은 아파트에 인질이 잡혀 있다.<br>방을 하나씩 소탕하라!</p><p>W A S D 이동 (가는 쪽을 겨눈다) · K 사격<br>총구가 번쩍이면 숨어라. 인질은 절대 쏘지 마라!</p>`,'시작하기 (K)',()=>{ac();startGame()});
   raf=requestAnimationFrame(loop);
 })}
 window.MINIGAMES=window.MINIGAMES||{};

@@ -285,10 +285,7 @@ function run(root,ctx){return new Promise(resolve=>{
     raf=requestAnimationFrame(frame)}
   wrap.__test={get state(){return state},get cur(){return cur},get lives(){return lives},get got(){return got},pick:i=>pick(i),get opts(){return opts.map(o=>o.b.textContent)},tick,TONES};
   setVictim(people[0]);reveal(null);hudDraw();raf=requestAnimationFrame(frame);
-  overlay([
-    `<h2>📞 보이스 파서</h2><p>창문 없는 콜 룸. 본부장이 뒤에 서 있다.</p><p>“오늘은 세 통이야.<br><b style="color:#ffd447">두 통만 건져도 돼.</b>”</p><p>당신은 <b>듣는 사람</b>이다.<br>말보다 <b>전화 너머의 소리</b>가 상대의 상황을 알려 준다.</p>`,
-    `<h2>🎮 하는 법</h2><div class="card">① 📞 전화를 건다<br>② 👂 상대의 말과 <b>들리는 소리 2개</b>를 본다<br>③ 🃏 상황에 맞는 <b>카드 1장</b>을 고른다<br>④ 📍 상대 쪽 화면이 켜지며 정답이 보인다</div><div class="card"><b>예를 들면</b><br>📺 TV 소리 + 🚪 문소리<br>→ 곁에 누가 있다 → <b style="color:#ffd447">🤫 은밀</b></div><p>시간제한은 없다. 천천히 골라도 된다.</p>`,
-    `<h2>📖 단서 수첩</h2><div class="card">🤫 <b>은밀</b> — 곁에 누가 있다<br>🧊 <b>냉철</b> — 따져 묻고 있다<br>🕊️ <b>안심</b> — 겁에 질렸다<br>🔀 <b>전환</b> — 밖에서 누가 말린다</div><p>한 통에 <b>두 번</b> 맞히면 성공.<br>❤️ 모두 <b>세 번</b> 틀리면 112 신고.<br>첫 통화는 힌트가 켜져 있고, 그 뒤에는 💡 3번.</p><p style="color:#ffe9a8">누르기 · W S 고르기 · K 결정</p>`],'📇 첫 번호 보기 (K)',brief);
+  overlay([`<h2 class="howh">📞 보이스 파서</h2><p>창문 없는 콜 룸. "세 통 중 두 통만 건져."<br>전화 너머 소리 2개를 듣고 맞는 카드를 골라라.</p><p>🤫 은밀: 곁에 누가 있다 · 🧊 냉철: 따져 묻는다<br>🕊️ 안심: 겁에 질렸다 · 🔀 전환: 밖에서 말린다<br>W S 고르기 · K 결정 (세 번 틀리면 신고당한다)</p>`],'시작하기 (K)',brief);
 })}
 window.MINIGAMES=window.MINIGAMES||{};
 window.MINIGAMES.t2_voice={title:'보이스 파서',run};

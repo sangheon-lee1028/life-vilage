@@ -227,7 +227,7 @@ function run(root,ctx){return new Promise(resolve=>{
     draw();raf=requestAnimationFrame(frame)}
   window.__blendDbg={ING,ORDERS,score,doK,keys,step:dt=>{clock+=dt;step(dt)},draw,cleanup,go:(x,z)=>{px=x;pz=z},tanks,get n(){return n},get state(){return state},get phase(){return insPhase},get tox(){return tox},get det(){return det},get money(){return money},get oi(){return oi},get end(){return end}};
   mixColor();hud();top.innerHTML='';raf=requestAnimationFrame(frame);
-  overlay(`<h2>🧪 가짜 식품 공장</h2><p>윗선: <b style="color:#ffd447">"진짜처럼만 보이면 돼. 싸게!"</b></p><div class="card">① 원료통 앞에서 <b>K</b> — 솥에 한 국자 던지기<br>② <b>10국자</b>로 막대를 <b style="color:#ffe65a">노란 칸</b>에 맞추고 🔔<br>③ 검수관이 오면 <b>⚗️ 화학 통에 천 덮기</b><br>　👀 돌아볼 때 움직이면 들킨다!</div><p>진짜 원액은 비싸다. 화학은 싸지만 위험하다.<br><b>W A S D</b> 걷기 · <b>K</b></p>`,'▶ 장사 시작 (K)',()=>startOrder(0));
+  overlay(`<h2 class="howh">🧪 가짜 식품 공장</h2><p>윗선이 말한다. "진짜처럼만 보이면 돼. 싸게!"<br>10국자로 색과 맛을 맞춰 검수를 속여라.</p><p>W A S D 걷기 · K 국자 던지기 / 종 치기 / 화학 통 덮기<br>검수관이 돌아볼 때 움직이면 들킨다.</p>`,'시작하기 (K)',()=>startOrder(0));
 })}
 window.MINIGAMES=window.MINIGAMES||{};
 window.MINIGAMES.t2_blend={title:'레시피 블렌더',run};

@@ -276,9 +276,7 @@ function run(root,ctx){return new Promise(resolve=>{
   window.__rapDbg={step:d=>{step(d);scenery(d)},render:()=>{draw(0);renderer.render(scene,cam)},press,release,answer:right=>choose(opts.findIndex(o=>o.right===right)),
     get state(){return state},get phase(){return phase},get hype(){return hype},get round(){return round},get nOpts(){return opts.length},get power(){return power},
     get next(){const n=notes.find(n=>!n.done);return n&&phase==='rap'?n.t-songT:null},cleanup:()=>cleanup()};
-  overlay(`<h2>🎤 막차 랩 배틀</h2><p>자정 넘은 2호선. 사이퍼를 주름잡는 <b style="color:#9ae8ff">MC 철근</b>이<br>마이크를 내밀며 웃는다. “신인, 해 볼래?”</p>
-    <div class="card">① 상대의 디스를 <b>듣고</b><br>② 내 첫 줄과 <b>라임이 맞는</b> 받아치기를 고르고<br>③ 흘러오는 가사를 <b>박자에 맞춰</b> 뱉는다<br>④ 3라운드 끝에 함성이 <b>50% 이상</b>이면 마이크 드롭!</div>
-    <div class="card"><b>K</b> 랩 · 결정 (화면 누르기도 가능)<br><b>W S</b> 가사 고르기 · 🔊 소리를 켜면 훨씬 재밌다</div>`,'▶ 마이크를 잡는다 (K)',()=>{ac();state='play';T=0;eight=-1;cheer(.6);startListen()});
+  overlay(`<h2 class="howh">🎤 막차 랩 배틀</h2><p>자정의 2호선, MC 철근이 마이크를 내민다.<br>3라운드 끝에 함성 50%를 넘겨라!</p><p>W S 라임 맞는 받아치기 고르기 · K 박자에 맞춰 랩<br>상대의 디스를 잘 듣고 골라라.</p>`,'시작하기 (K)',()=>{ac();state='play';T=0;eight=-1;cheer(.6);startListen()});
   raf=requestAnimationFrame(frame);
 })}
 window.MINIGAMES=window.MINIGAMES||{};

@@ -132,7 +132,7 @@ function run(root,ctx){return new Promise(resolve=>{
     addEventListener('keydown',kk,true);ovOff=()=>{removeEventListener('keydown',kk,true);o.remove()};mk(s);
   }
   function intro(){
-    menu(`<h2>⛏️ 야간 반출: 짐꾼 분배</h2><div class="card">파낸 유물을 <b>해 뜨기 전(05:00)</b>에 트럭까지 옮긴다.<br>윗선에 바칠 돈 <b>${QUOTA}만원</b>을 못 채우면 빚이 된다.<br>🚨 발각도 100% = 단속반에 포위.</div><div class="card"><b>W A S D</b> 걷기 · <b>K 길게</b> 불 끄고 숨죽이기<br><b>J</b> 은닉처 맡기기·찾기 / 그 밖에서는 <b>긴급 투기</b><br>🌿 덤불 속에서 K = 완전히 숨기<br>무거우면 느리고 지친다. 멈춰 서면 숨을 돌린다.</div>`,[['▶ 짐 꾸리기 (K)',()=>pack(0)]]);
+    menu(`<h2 class="howh">⛏️ 야간 반출</h2><p>해 뜨기 전(05:00)에 유물을 트럭까지.<br>윗선 몫 ${QUOTA}만원을 못 채우면 빚이 된다.</p><p>W A S D 걷기 · K 길게 숨죽이기 (덤불에선 완전히 숨기) · J 맡기기 / 버리기<br>무거우면 느려진다. 발각도 100%면 포위.</p>`,[['시작하기 (K)',()=>pack(0)]]);
   }
   /* ---- 1단계: 짐 꾸리기 ---- */
   const TO=['✋ 두고 감','🎒 1차 배낭','📦 은닉처(2차)'],PADS=()=>3-items.filter(x=>x.pad).length;

@@ -256,11 +256,7 @@ function run(root,ctx){return new Promise(resolve=>{
     const dt=Math.min(.05,(now-last)/1000);last=now;step(dt);renderer.render(scene,cam);raf=requestAnimationFrame(frame)}
   wrap.__test={P,guards,grid:G,exits,ledger:[lx,lz],tx,tz,cOf,rOf,keys,step,act,behind,target,field,get state(){return state},get alarmed(){return alarmed},draw:()=>renderer.render(scene,cam)};
   step(0);raf=requestAnimationFrame(frame);
-  overlay(`<h2>🔫 사일런트 트리거</h2>
-    <p>밀거래 조직의 야적장에서 <b style="color:#ff6a7a">검은 장부</b>를 빼내 와라. 정산 목표 <b style="color:#ffd447">${GOAL.toLocaleString()}만원</b>.</p>
-    <p>🤫 눈치 못 챈 상대의 <b>등 뒤에서 K</b> = 조용히 제압<br>🎯 <b>멈춰서 K</b> = 정밀 사격 · 🏃 <b>걸으며 K</b> = 난사(시끄럽고 덜 맞는다)</p>
-    <p>🔥 연달아 쏘면 총이 걸린다. 🔔 경보 100%면 증원.<br>🧬 흔적 100%면 끝. 탄피는 밟아서 주워라.<br>💰 총알·부상·흔적은 정산에서 깎인다.</p>
-    <p style="color:#ffe9a8">WASD 이동 · K 행동</p>`,'잠입 (K)',()=>{state='play';say('📕 장부는 북동쪽 두목의 작업장에 있다',3)});
+  overlay(`<h2 class="howh">🔫 사일런트 트리거</h2><p>밀거래 야적장에서 검은 장부를 빼내라.<br>총알과 흔적은 모두 돈에서 깎인다.</p><p>W A S D 이동 · K 등 뒤 제압 / 멈춰서 정밀 사격<br>시끄러우면 증원이 온다. 흔적이 100%면 끝.</p>`,'시작하기 (K)',()=>{state='play';say('📕 장부는 북동쪽 두목의 작업장에 있다',3)});
 })}
 window.MINIGAMES=window.MINIGAMES||{};
 window.MINIGAMES.t2_merc={title:'사일런트 트리거',run};

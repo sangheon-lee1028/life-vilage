@@ -377,7 +377,7 @@ function run(root,ctx){return new Promise(resolve=>{
   function loop(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;try{step(dt);draw()}catch(e){console.warn('[미스코리아 게임]',e);cleanup();resolve(null);return}raf=requestAnimationFrame(loop)}
   window.__mkDbg={keys,joy,step,draw,kdown,kup,press:press_,startGame,cleanup,ringS,R1,R2,R3,R4,me,get state(){return state},get st(){return st},get mist(){return mist},get att(){return att},get rank(){return crownRank}};
   startGame();state='ready';bubble.classList.remove('on');big.classList.remove('on');showOnly();balE.style.display='none';hint='생중계 시작 전';
-  overlay(`<h2>👑 ${TITLE} 게임</h2><p>온 국민이 지켜보는 생중계! <b>모든 시선을 내게</b> 모으세요.</p><ul><li><b>1부 런웨이</b> — A D 로 하이힐 균형, 별 자리에서 링이 겹칠 때 K</li><li><b>2부 인터뷰</b> — A D 로 대답을 고르고 K, 말하는 동안 K 를 톡톡</li><li><b>3부 플래시</b> — 불 켜지는 쪽으로 W A S D, 마지막은 K 꾹</li><li>시간 제한은 없어요. 실수가 적을수록 <b>진(眞)</b></li></ul>`,'▶ 무대 위로',()=>{ac();startGame()});
+  overlay(`<h2 class="howh">👑 생중계의 밤</h2><p>온 국민이 지켜본다.<br>런웨이, 인터뷰, 플래시 세 무대에서 시선을 모아라!</p><p>A D 균형·대답 고르기 · W A S D 플래시 쪽 보기 · K 결정<br>실수가 적을수록 진(眞)에 가까워진다.</p>`,'시작하기 (K)',()=>{ac();startGame()});
   raf=requestAnimationFrame(loop);
 })}
 window.MINIGAMES=window.MINIGAMES||{};

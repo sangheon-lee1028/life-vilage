@@ -374,24 +374,7 @@ function run(root,ctx){return new Promise(resolve=>{
   }
   function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;try{step(dt);renderer.render(scene,cam)}catch(e){console.warn('[스님 게임]',e);cleanup();resolve(null);return}raf=requestAnimationFrame(loop)}
   window.__monkDbg={P,stones,SEC,get state(){return state},get time(){return time},step,lvl,surf,finish:(a,b)=>finish(a,b),sweep,cam,cleanup:()=>{cleanup()}};
-  rdFont();overlay(`<div class="ibgw"><svg class="ibg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" style="overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
-<filter id="mgl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<filter id="mgs" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
-<linearGradient id="mgk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a88b8"/><stop offset=".5" stop-color="#e8cdb8"/><stop offset="1" stop-color="#ffe6c0"/></linearGradient>
-<linearGradient id="mgw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8fa8"/><stop offset="1" stop-color="#14566e"/></linearGradient>
-<radialGradient id="mgv" cx="50%" cy="50%" r="75%"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#021018" stop-opacity=".75"/></radialGradient></defs>
-<rect width="800" height="600" fill="url(#mgk)"/><circle cx="560" cy="170" r="110" fill="#fff2c8" opacity=".5" filter="url(#mgs)"/><circle cx="560" cy="170" r="42" fill="#fff6d8"/>
-<path d="M0,260 L110,170 L210,235 L330,140 L450,230 L560,185 L690,250 L800,170 L800,330 L0,330Z" fill="#a9bccb" opacity=".8"/><path d="M0,300 L90,230 L200,290 L330,210 L470,300 L620,235 L800,300 L800,360 L0,360Z" fill="#7f9aa8" opacity=".9"/>
-<g><rect x="340" y="236" width="120" height="8" fill="#3a3a44"/><rect x="326" y="226" width="148" height="10" rx="3" fill="#2a2a34"/><rect x="352" y="244" width="8" height="52" fill="#a8301e"/><rect x="440" y="244" width="8" height="52" fill="#a8301e"/><rect x="340" y="262" width="120" height="6" fill="#a8301e"/></g>
-<g filter="url(#mgl)" fill="#ffd27a"><circle cx="372" cy="290" r="4"/><circle cx="428" cy="290" r="4"/></g>
-<polygon points="320,308 480,308 520,330 280,330" fill="#9a9a92"/><polygon points="280,330 520,330 560,350 240,350" fill="#8a8a82"/>
-<g fill="#2f6a3a"><polygon points="40,360 90,200 140,360"/><polygon points="60,360 110,240 160,360" fill="#347a42"/><polygon points="660,360 710,190 760,360"/><polygon points="690,360 740,235 790,360" fill="#347a42"/><polygon points="170,360 215,255 260,360" fill="#3b8a4a"/><polygon points="560,360 600,265 640,360" fill="#3b8a4a"/></g>
-<rect x="0" y="350" width="800" height="250" fill="url(#mgw)"/>
-<g stroke="#bfefff" stroke-width="2" fill="none" opacity=".5"><path d="M20,400 q40,-8 80,0 t80,0"/><path d="M300,380 q40,-8 80,0 t80,0"/><path d="M520,430 q40,-8 80,0 t80,0"/><path d="M90,480 q40,-8 80,0 t80,0"/><path d="M420,520 q40,-8 80,0 t80,0"/></g>
-<g><ellipse cx="170" cy="420" rx="70" ry="24" fill="#6d726b"/><ellipse cx="170" cy="412" rx="66" ry="20" fill="#8a8e86"/><ellipse cx="350" cy="470" rx="62" ry="22" fill="#4e6a44"/><ellipse cx="350" cy="463" rx="58" ry="18" fill="#6a8a5a"/><ellipse cx="520" cy="420" rx="60" ry="22" fill="#6d726b"/><ellipse cx="520" cy="413" rx="56" ry="18" fill="#8a8e86"/><ellipse cx="660" cy="500" rx="80" ry="28" fill="#4e6a44"/><ellipse cx="660" cy="492" rx="76" ry="22" fill="#6a8a5a"/><ellipse cx="240" cy="540" rx="90" ry="30" fill="#8a8e86"/></g>
-<g fill="#fff" opacity=".9"><ellipse cx="120" cy="438" rx="90" ry="7" opacity=".6"/><ellipse cx="400" cy="500" rx="110" ry="8" opacity=".5"/><circle cx="90" cy="392" r="9"/><circle cx="114" cy="388" r="12"/><circle cx="140" cy="394" r="8"/></g>
-<g fill="#ffd27a" opacity=".9"><circle cx="30" cy="570" r="5"/><circle cx="60" cy="585" r="4" fill="#fff"/><circle cx="740" cy="575" r="5" fill="#d9a0ff"/><circle cx="770" cy="560" r="4" fill="#ff9fc0"/><circle cx="700" cy="590" r="4" fill="#fff"/></g>
-<rect width="800" height="600" fill="url(#mgv)"/></svg></div><div class="ic" style="--a:#7ee0c3;--b:#ffd27a"><div class="ihd"><span class="tag">STONES &amp; STREAM</span><h2>🪷 스님 게임</h2></div><p class="lead">감로수를 쏟지 말고 <b>불어난 계곡</b>을 건너라!</p><ul class="rl"><li><i>1</i><span><b>W A S D</b> 이동 · <b>Space</b> 점프 — 징검다리를 건넌다</span></li><li><i>2</i><span><b>하얀 물결</b>이 오면 큰 바위로 피하고, 빠지면 건넌다</span></li><li><i>3</i><span><b>이끼 바위</b>는 미끄럽다 — 반대 방향키로 멈춘다</span></li><li class="w"><i>!</i><span>휩쓸리면 구간 출발점으로 · 물병 💧 5모금</span></li></ul></div>`,'▶ 시작',()=>{ac();startGame()});
+  rdFont();overlay(`<h2 class="howh">🪷 감로수 건너기</h2><p>계곡물이 불어났다. 감로수를 쏟지 말고<br>절까지 건너가라!</p><p>W A S D 걷기 · Space 징검다리 점프<br>흰 물결은 큰 바위에서 피하고, 이끼 바위에선 반대로 눌러 멈춰라.</p>`,'시작하기 (K)',()=>{ac();startGame()});
   raf=requestAnimationFrame(loop);
 })}
 window.MINIGAMES=window.MINIGAMES||{};

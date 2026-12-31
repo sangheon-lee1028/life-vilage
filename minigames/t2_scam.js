@@ -228,11 +228,8 @@ function run(root,ctx){return new Promise(resolve=>{
   wrap.__test={get state(){return state},get day(){return day},get aff(){return aff},get sus(){return sus},get funds(){return funds},get mood(){return mood},get today(){return today},get persona(){return P},facts,pick:i=>pick(i),get opts(){return opts.map(o=>({t:o.b.textContent,off:!!o.off}))},tick};
   hudDraw();raf=requestAnimationFrame(frame);
 
-  overlay(`<h2>🎭 페이크 뮤즈</h2>
-    <p>조직이 준 기한은 <b>${DAYS}일</b>, 상납금은 <b style="color:#ffd447">${GOAL.toLocaleString()}만원</b>.<br>가수 <b>하리</b>(가상 인물)에게 가짜 사람으로 다가간다.</p>
-    <p>📱 SNS를 읽고 <b>언제</b> 연락할지 정한다.<br>💬 상태에 맞는 말로 호감을 쌓는다.<br>🔍 설정이나 앞서 한 말과 어긋나면 추궁당한다.<br>💰 부탁은 이를수록, 클수록 의심을 산다.</p>
-    <p style="color:#ffe9a8">W S 고르기 · K 결정</p><p><b>어떤 사람인 척할까?</b></p>`,
-    PERSONA.map(o=>[`${o.n}<small>${o.place} · ${o.job} · ${o.hobby} · ${o.polite?'존댓말':'반말'}</small>`,()=>{P=o;hudDraw();line('sys','가짜 계정을 만들었다. 첫 답장이 왔다.');newDay()}]));
+  overlay(`<h2 class="howh">🎭 페이크 뮤즈</h2><p>기한 ${DAYS}일, 상납금 ${GOAL.toLocaleString()}만원.<br>가짜 사람이 되어 가수 하리(가상 인물)에게 다가간다.</p><p>W S 고르기 · K 결정<br>말이 어긋나거나 부탁이 이르면 의심받는다.</p>`,[['시작하기 (K)',()=>overlay(`<h2>🎭 어떤 사람인 척할까?</h2><p>W S 고르기 · K 결정</p>`,
+    PERSONA.map(o=>[`${o.n}<small>${o.place} · ${o.job} · ${o.hobby} · ${o.polite?'존댓말':'반말'}</small>`,()=>{P=o;hudDraw();line('sys','가짜 계정을 만들었다. 첫 답장이 왔다.');newDay()}]))]]);
 })}
 window.MINIGAMES=window.MINIGAMES||{};
 window.MINIGAMES.t2_scam={title:'페이크 뮤즈',run};

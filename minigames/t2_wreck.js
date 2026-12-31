@@ -271,11 +271,7 @@ function run(root,ctx){return new Promise(resolve=>{
     renderer.render(scene,cam);raf=requestAnimationFrame(frame)}
   wrap.__test={get state(){return state},get phase(){return phase},get symp(){return symp},get contra(){return contra},get law(){return law},get money(){return money},get cur(){return cur},get slot(){return slot},get cs(){return cs},pick:i=>pick(i),get opts(){return opts.map(o=>o.b.textContent)},tick,CASES,ACTS};
   papers.forEach(p=>p.visible=false);hudDraw();raf=requestAnimationFrame(frame);
-  overlay([
-    `<h2>📹 더블 플립: 렉카의 눈물</h2><p>남을 저격해 조회수를 벌던 당신.<br>오늘 아침, <b style="color:#ff8aa0">화살이 돌아왔다.</b></p><p>이번엔 <b>피해자인 척</b>해서 여론을 뒤집어야 한다.</p>`,
-    `<h2>🎮 하는 법</h2><div class="card"><b>① 해명문 조립</b><br>유출된 증거를 읽고, 문장 3개를 고른다.<br>증거를 부정하면 바로 들통난다.</div><div class="card"><b>② 라이브 방송</b><br>질문 5개에 대응을 고른다.<br>😢 실망한 팬 · ⚖️ 헛소문<br>👉 “누가 시켰냐” · 🌀 남 이야기 궁금</div>`,
-    `<h2>📊 게이지</h2><div class="card">💜 <b>동정 여론</b> — 끝날 때 <b>${NEED}% 이상</b>이면 성공<br>🧩 <b>모순</b> — 100% 면 주작 확정<br>⚖️ <b>법적 압박</b> — 100% 면 고소장<br>고소·폭로를 자주 쓰면 압박이 오른다.</div><p style="color:#ffe9a8">누르기 · W S 고르기 · K 결정 · 💡 힌트 2번</p>`,
-    {html:`<h2>🔥 어떤 역풍인가</h2>${CASES.map(c=>`<div class="card"><b>${c.n}</b><br>${c.story}</div>`).join('')}`,choices:CASES.map(c=>[c.n,()=>startCase(c)])}],'',()=>{});
+  overlay([`<h2 class="howh">📹 더블 플립</h2><p>남을 저격하던 당신에게 화살이 돌아왔다.<br>피해자인 척 여론을 뒤집어라!</p><p>해명문 문장 셋을 고르고, 방송 질문 다섯에 답한다<br>W S 고르기 · K 결정. 동정은 ${NEED}% 이상, 모순과 고소는 100%면 끝.</p>`],'시작하기 (K)',()=>overlay([{html:`<h2>🔥 어떤 역풍인가</h2>${CASES.map(c=>`<div class="card"><b>${c.n}</b><br>${c.story}</div>`).join('')}`,choices:CASES.map(c=>[c.n,()=>startCase(c)])}],'',()=>{}));
 })}
 window.MINIGAMES=window.MINIGAMES||{};
 window.MINIGAMES.t2_wreck={title:'더블 플립',run};

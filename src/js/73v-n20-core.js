@@ -12,7 +12,7 @@ function N20(d){
     EXTRA_PICON[t]=d.ico;EXTRA_PLINE[t]=d.line;JOB_PLACE_EXTRA[t]=d.place;
     const p={id:d.njid,label:d.label,kind:d.kind||'hunt',title:t,seasons:d.seasons||4,need:d.need||0,diff:d.diff||0,pay:d.pay||500,bonus:d.bonus||2,hp:d.hp||0,desc:d.desc};
     (window.COMMON_PATHS=window.COMMON_PATHS||[]).push(p);
-    DEX.push({id:'job:'+t,cat:'직업',ico:d.ico,name:t,rar:d.rar||3,hint:d.desc.split(' · ')[0]+'를 걷는 길',desc:d.line+'.',test:()=>S.job&&S.job.title===t});
+    DEX.push({id:'job:'+t,cat:'직업',ico:d.ico,name:t,rar:d.rar||3,hint:d.desc.split(' · ')[0]+'를 걷는 길',desc:d.line?d.line+'.':d.desc,test:()=>S.job&&S.job.title===t});
     EVENTS.push(ES('job_'+d.njid,2.2,s=>s.stage==='job'&&s.job&&s.job.title===t,()=>d.start[0],d.start[1]));
     JXACT[t]='job_'+d.njid;JOB_PLACE[t]=d.place;
   }
@@ -22,5 +22,5 @@ function N20(d){
   d.st.forEach((q,lv)=>RT(t,lv,q[0],q[1],q[2],'job',n20cv(q[3]),BP[lv],ML[lv]));
   NE(t,d.fin[0],d.fin[1],n20cv(d.fin[2]),d.fin[3]||5000,'job');
   for(const e of d.ev)NE(t,e[0],e[1],n20cv([e[2],e[3],e[4]]),e[5]||0,'job');
-  DEX.push({id:'n20_'+(d.njid||d.t)+'_top',cat:'직업',ico:d.ico,name:d.stages[4],rar:5,hint:`${t} 루트를 끝까지 걷기`,desc:d.line+'.',test:()=>rtOf(t).lv>=4});
+  DEX.push({id:'n20_'+(d.njid||d.t)+'_top',cat:'직업',ico:d.ico,name:d.stages[4],rar:5,hint:`${t} 루트를 끝까지 걷기`,desc:d.line?d.line+'.':`${t} 길의 끝, ${d.stages[4]} 자리에 올랐다.`,test:()=>rtOf(t).lv>=4});
 }

@@ -289,7 +289,7 @@ function run(root,ctx){return new Promise(resolve=>{
   function loop(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;try{step(dt);draw()}catch(e){console.warn('[미용사 게임]',e);cleanup();resolve(null);return}raf=requestAnimationFrame(loop)}
   window.__hrDbg={keys,joy,step,draw,kdown,kup,startGame,cleanup,get state(){return state},get idx(){return idx},get job(){return jobK()},get locks(){return locks},get mist(){return mist},get ty(){return ty},set ty(v){ty=v},get yaw(){return yaw},set yaw(v){yaw=v},get prog(){return prog},TOL};
   startGame();state='ready';bubble.classList.remove('on');big.classList.remove('on');
-  overlay(`<h2>💇 미용사 게임</h2><p>손님 4명의 머리를 <b>직접</b> 자르고, 물들이고, 말아 주세요!</p><ul><li><b>A D</b> 의자 돌리기 · <b>W S</b> 손 높이 · <b>K 꾹</b> 도구 쓰기</li><li>✂️ <b>노란 점선</b>에 선을 맞추고 K를 누른 채 빙 돌리면 싹 잘려요</li><li>🎨 염색은 얼굴에 안 묻게 · 🔥 고데기는 한곳에 오래 대지 않기</li></ul>`,'▶ 가게 열기',()=>{ac();startGame()});
+  overlay(`<h2 class="howh">💇 예약 손님 넷</h2><p>오늘 손님은 네 명.<br>직접 자르고, 물들이고, 말아라!</p><p>A D 의자 돌리기 · W S 손 높이 · K 꾹 도구 쓰기<br>점선을 넘게 자르거나 얼굴에 묻히거나 태우면 실수.</p>`,'시작하기 (K)',()=>{ac();startGame()});
   raf=requestAnimationFrame(loop);
 })}
 window.MINIGAMES=window.MINIGAMES||{};

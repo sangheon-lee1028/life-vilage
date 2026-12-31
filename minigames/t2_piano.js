@@ -366,18 +366,7 @@ function run(root,ctx){return new Promise(resolve=>{
   function startGame(){state='play';ac();say('🎼 악보 끝 겹세로줄까지 연주하라!',2.6);sndBar()}
   window.__piaDbg={P,plats,WALLS,PICKS,picks,keys,step:dt=>step(dt),draw,get state(){return state},get shift(){return shift},get off(){return off},get mistakes(){return mistakes},get cp(){return cpIdx},finish:()=>finish(true),cleanup:()=>cleanup(),setShift,noteMeshes,respawn};
   P.y=LINEY[1]+.07;
-  rdFont();overlay(`<div class="ibgw"><svg class="ibg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" style="overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
-<radialGradient id="pvg" cx="50%" cy="50%" r="75%"><stop offset=".35" stop-color="#3a2412" stop-opacity="0"/><stop offset="1" stop-color="#1a0e06" stop-opacity=".85"/></radialGradient>
-<filter id="pbl"><feGaussianBlur stdDeviation="2"/></filter></defs>
-<rect width="800" height="600" fill="#e0cb9a"/><g opacity=".5"><ellipse cx="120" cy="120" rx="120" ry="70" fill="#b08a50" filter="url(#pbl)"/><ellipse cx="700" cy="480" rx="140" ry="90" fill="#a07a40" filter="url(#pbl)"/></g>
-<g stroke="#2a1a0e" stroke-width="5" opacity=".9"><line x1="0" y1="220" x2="800" y2="220"/><line x1="0" y1="260" x2="800" y2="260"/><line x1="0" y1="300" x2="800" y2="300"/><line x1="0" y1="340" x2="800" y2="340"/><line x1="0" y1="380" x2="800" y2="380"/></g>
-<g stroke="#2a1a0e" stroke-width="5"><line x1="580" y1="214" x2="580" y2="386"/></g><g fill="#17100b"><rect x="720" y="214" width="14" height="172"/><rect x="700" y="214" width="5" height="172"/><circle cx="676" cy="280" r="6"/><circle cx="676" cy="320" r="6"/></g>
-<g fill="#17100b"><ellipse cx="220" cy="320" rx="26" ry="19" transform="rotate(-20 220 320)"/><rect x="241" y="240" width="5" height="80"/><ellipse cx="330" cy="280" rx="26" ry="19" transform="rotate(-20 330 280)"/><rect x="351" y="200" width="5" height="80"/><path d="M356 200 q40 20 26 60" stroke="#17100b" stroke-width="5" fill="none"/></g>
-<path d="M210 300 Q320 170 460 270" stroke="#17100b" stroke-width="6" fill="none"/><path d="M470 360 Q530 330 570 380" stroke="#17100b" stroke-width="6" fill="none"/>
-<g><circle cx="470" cy="300" r="34" fill="#f0b030" opacity=".35"/><g transform="translate(470 300)" stroke="#17100b" stroke-width="5" fill="none"><line x1="-6" y1="-24" x2="-6" y2="24"/><line x1="8" y1="-20" x2="8" y2="28"/><line x1="-18" y1="-4" x2="20" y2="-12" stroke-width="9"/><line x1="-18" y1="12" x2="20" y2="4" stroke-width="9"/></g></g>
-<g fill="#17100b" transform="translate(110 330)"><ellipse cx="0" cy="40" rx="22" ry="12" opacity=".4"/><rect x="-14" y="-20" width="28" height="52" rx="10"/><circle cx="0" cy="-34" r="12"/></g>
-<text x="620" y="130" font-size="70" fill="#2a1a0e" opacity=".5" font-family="serif">♪ ♫</text>
-<rect width="800" height="600" fill="url(#pvg)"/></svg></div><div class="ic" style="--a:#c8902a;--b:#f4dc9a"><div class="ihd"><span class="tag">LIVING SCORE · PLATFORMER</span><h2>🎹 피아니스트 게임</h2></div><p class="lead">살아 움직이는 <b>오선지</b> 위를 달려 악보 끝 <b>겹세로줄</b>까지 완주하라!</p><ul class="rl"><li><i>1</i><span><b>A D</b> 이동 · <b>Space</b> 점프(길게 누르면 높이) · <b>S</b> 줄 아래로 · 줄과 음표 머리는 아래에서 뚫고 위에서 밟는다</span></li><li><i>2</i><span><b>♯</b> 는 악보 전체를 반 칸 <b>위로</b>, <b>♭</b> 는 반 칸 <b>아래로</b> — 쉼표 절벽의 좁은 틈을 지나는 열쇠</span></li><li><i>3</i><span><b>스타카토</b>(점 음표)는 밟으면 튕겨 오르고, <b>이음줄</b>은 미끄러지듯 빠르게 흐른다</span></li><li class="w"><i>!</i><span>떨어지면 마지막 마디선부터 · 막히면 <b>R</b> · 밟는 높이마다 피아노 음이 울린다</span></li></ul></div>`,'▶ 연주 시작',()=>{startGame()});
+  rdFont();overlay(`<h2 class="howh">🎹 살아 있는 악보</h2><p>오선지가 꿈틀거리며 길이 되었다.<br>끝의 겹세로줄까지 완주하라!</p><p>A D 달리기 · Space 점프 · S 줄 아래로 · R 다시<br>♯♭는 악보를 위아래로 옮긴다. 떨어지면 마지막 마디선부터.</p>`,'시작하기 (K)',()=>{startGame()});
   raf=requestAnimationFrame(loop);
 })}
 window.MINIGAMES=window.MINIGAMES||{};
