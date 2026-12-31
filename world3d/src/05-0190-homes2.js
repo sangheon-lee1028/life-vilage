@@ -45,7 +45,7 @@ const winAt=(B,x,y,z,w,h,c)=>{B(w,h,.2,0xffffff,x,y,z);B(w-.4,h-.4,.1,c||0x9fd3f
 })();
 /* ---- 신혼집: 더블 침대 · 웨딩 사진 · 작은 소파 ---- */
 (function(){
-  const {root,B,o}=homeScene('home_newly',14,11,4.8,0xd8b88a,0xfff0f0,0xe8c8c8,'wood',null,{sit:{x:-4.2,y:0,z:-3.6,yaw:Math.PI},bed:{x:4.4,y:.96,z:-1.8},stand:{x:0,y:0,z:2,yaw:.5}},{pos:[11.5,8,9.5],look:[-.2,1.5,-.8]},{hemi:.85,sun:.55},0xf4e8e0);
+  const {root,B,o}=homeScene('home_newly',14,11,4.8,0xd8b88a,0xfff0f0,0xe8c8c8,'wood',null,{sit:{x:-4.2,y:0,z:-3.6,yaw:Math.PI},bed:{x:4.4,y:.96,z:-1.8},stand:{x:1.9,y:0,z:.5,yaw:.5}},{pos:[11.5,8,9.5],look:[-.2,1.5,-.8]},{hemi:.85,sun:.55},0xf4e8e0);
   winAt(B,-1.6,3.2,-5.45,3.2,2.4,0xbfe4ff);B(.9,2.8,.2,0xf4b8c8,-3.6,3,-5.3,{ns:true});B(.9,2.8,.2,0xf4b8c8,.4,3,-5.3,{ns:true});
   bedAt(B,4.4,-3.2,3.2,4.6,0xb88a5a,0xfff6f6,0xffffff);B(3,.18,2.6,0xf48aa8,4.4,.8,-2.4,{ns:true});B(.7,.7,.7,0xb88a5a,2.3,.35,-5.0);B(.7,.7,.7,0xb88a5a,6.5,.35,-5.0);glow(.3,.3,.3,0xfff2b0,2.3,.95,-5.0,root);glow(.3,.3,.3,0xfff2b0,6.5,.95,-5.0,root);
   canvasPlane(2.2,1.6,220,160,(c,w,h)=>{c.fillStyle='#fff6f0';c.fillRect(0,0,w,h);c.fillStyle='#e8a8b8';c.font='70px serif';c.textAlign='center';c.fillText('♥',w/2,100);c.fillStyle='#8a6a5a';c.font="22px 'Malgun Gothic',sans-serif";c.fillText('우리의 첫날',w/2,140)},root,4.4,3.2,-D11()+.1);
