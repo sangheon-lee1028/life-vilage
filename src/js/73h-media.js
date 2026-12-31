@@ -1,6 +1,6 @@
 /* ===== 📺 가수 · 래퍼 · 아이돌의 방송 활동: 음악방송(뮤직 라이브) · 예능 · 광고(CF) · 아이돌 안무 연습 =====
  * 루트 단계가 올라갈수록 더 큰 방송·더 큰 광고가 들어오고 출연료·광고료가 커진다. (실제 방송 이름 대신 가상의 '뮤직 라이브'를 쓴다) */
-for(const [k,sc,po] of [['md_show','music_show','idle'],['md_var','tv_studio','idle'],['md_ad','photo_celeb','idle'],['idol_dance','star_practice','dance']])W3_MAP[k]={scene:sc,pose:po};
+for(const [k,sc,po] of [['md_show','music_show','idle'],['md_var','variety_set','idle'],['md_ad','photo_celeb','idle'],['idol_dance','star_practice','dance']])W3_MAP[k]={scene:sc,pose:po};
 const MDT=['가수','래퍼','아이돌'];
 const MD_SHOW=['지역 라이브 음악방송','지상파 음악방송 「뮤직 라이브」','연말 가요 축제 무대','월드 뮤직 어워즈 무대'];
 const MD_VAR=['케이블 예능','인기 토크 예능 게스트 출연','고정 예능 패널','국민 예능 메인 게스트'];
