@@ -23,7 +23,7 @@ window.__audit1=async(keys,pose)=>{
     const hp=pose||__poses(k)[0];await __go(k,hp);const o=W3D.scenes()[k];o.root.updateMatrixWorld(true);
     /* 사건 변형 장면(ev…)은 소품만 따로 가지고 바탕 장면(base)의 가구·사람은 base 쪽에 있다: 둘을 함께 본다 */
     const roots=[o.root];if(o.vx&&o.base&&o.base.root){o.base.root.updateMatrixWorld(true);roots.push(o.base.root)}
-    const ms=[];roots.forEach(rt=>rt.traverse(m=>{if(m.isMesh&&m.visible&&!(m.parent&&m.parent.userData.tidy&&!m.parent.visible)&&!m.userData.fx&&!riding(m)&&!(m.parent&&m.parent.userData&&m.parent.userData.carried)&&!(m.material&&m.material.transparent&&m.material.opacity<.6))ms.push(m)}));
+    const ms=[];roots.forEach(rt=>rt.traverse(m=>{if(m.isMesh&&m.visible&&!(m.parent&&m.parent.userData.tidy&&!m.parent.visible)&&!m.userData.fx&&!m.userData.water/* 물은 가구가 아니다 */&&!riding(m)&&!(m.parent&&m.parent.userData&&m.parent.userData.carried)&&!(m.material&&m.material.transparent&&m.material.opacity<.6))ms.push(m)}));
     const cast=(x,y,z,d,far)=>{R.set(V(x,y,z),d);R.far=far;const h=R.intersectObjects(ms,false)[0];return h?h.distance:null};
     /* 떠 있는지 볼 때만: 유리 통로·유리 바닥처럼 반투명한 발판도 딛는 면으로 친다(날리는 효과 fx 는 뺀다) */
     const msG=[];roots.forEach(rt=>rt.traverse(m=>{if(m.isMesh&&m.visible&&!m.userData.fx&&!riding(m)&&!(m.parent&&m.parent.userData&&m.parent.userData.carried))msG.push(m)}));
