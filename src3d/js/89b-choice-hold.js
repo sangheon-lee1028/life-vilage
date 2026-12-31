@@ -18,15 +18,18 @@ window.__afterChoiceMs=4000;
     dm_group:'studygroup',dm_allnight:'study_room',dm_slump:'library',dm_show:'work_studio',
     dm_offer:'shop_conv',dm_coworker:'shop_conv',dm_customer:'shop_conv',
     tough:'rooftop',cultInvite:'park',lt_exam_help_l:'teacher_office',
+    lt_cafe:'study_cafe',police:'police',trial:'court',
     /* 교실만 되풀이되던 학교 선택창은 내용에 맞는 다른 곳에서 */
     lt_club:'campus_fair',lt_newkid:'school_hall',lt_newkid_w:'school_cafeteria',lt_newkid_l:'rooftop',lt_newkid_end:'playground',cbg_senior:'playground',lt_pet_w:'vet_consult'};
   /* 집에서 겪는 일은 활동 이름으로 잡아야 지금 사는 집이 나온다 */
-  Object.assign(EV_ACT,{cheat:'cheat',dm_lonely:'rest',army:'cheat',admit:'cheat'});
+  Object.assign(EV_ACT,{cheat:'cheat',dm_lonely:'rest',parenting:'rest',army:'cheat',admit:'cheat'});
   try{for(const [k,sc] of Object.entries(SHOW)){const key='ev:'+sc;if(!W3_MAP[key])W3_MAP[key]={scene:sc,pose:typeof slPoseOf==='function'?slPoseOf(sc):'idle'};EV_ACT[k]=key}}catch(e){console.warn('ev-show',e)}
   const PARSED={};
   const fromApply=k=>{if(k in PARSED)return PARSED[k];let r=null;try{const a=APPLY[k];const fs=typeof a==='function'?[a]:a?Object.values(a):[];for(const f of fs){if(typeof f!=='function')continue;const m=/playD\('([^']+)'\)/.exec(f.toString());if(m){r=m[1];break}}}catch(e){}return PARSED[k]=r};
+  /* 사건 전용 장면이 없으면 지금 다니는 일터·학교를 보여 준다(그냥 두면 직전에 하던 데이트·운동 화면 위에 선택창이 뜬다) */
+  const hereScene=()=>{const a=!S?null:S.stage==='job'?(S.title&&actOfJob(S.title)):S.stage==='middle'||S.stage==='high'?'ev:school_hall':S.stage==='univ'?'ev:campus':null;return a&&W3_MAP[a]?a:null};
   const evScene=k=>{try{if(window.__darkScene&&__darkScene[k])return __darkScene[k];if(k==='career'&&S&&S.year4>0&&W3_MAP['ev:campus'])return 'ev:campus';   // 4학년은 아직 졸업 전이다
-    return EV_ACT[k]||(typeof EVK!=='undefined'&&EVK[k]&&EVK[k][3])||(typeof LSCENE!=='undefined'&&LSCENE[k])||(window.EVSC&&EVSC[k]&&EVSC[k][0])||fromApply(k)||null}catch(e){return null}};
+    return EV_ACT[k]||(typeof EVK!=='undefined'&&EVK[k]&&EVK[k][3])||(typeof LSCENE!=='undefined'&&LSCENE[k])||(window.EVSC&&EVSC[k]&&EVSC[k][0])||fromApply(k)||hereScene()}catch(e){return null}};
   window.__evScene=evScene;
   /* 저장해 둔 판을 이어서 할 때: 고르던 선택창이 남아 있으면 그 사건 장면부터 보여 준다(그냥 두면 평소 장면 위에 선택창이 뜬다) */
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#opCont'))setTimeout(()=>{if(S&&!S.over&&S.pending)showEvScene()},0)},true);
