@@ -121,7 +121,7 @@ const EVPROPS={
     for(const s of[-1,1]){evS(top,.07,0xffffff,s*.1,.62,.22);evS(top,.035,0x14141a,s*.1,.62,.28)}
     const sp=evText('안녕~',.85,.5,'#fff','#222',true);sp.position.set(0,1.65,0);g.add(sp);return T=>{top.rotation.z=Math.sin(T*2.2)*.12;sp.visible=(T%3)<1.7}}},
   /* ✈️ 기내에서 노래하는 아기 */
-  baby:{rel:[-1.3,0,1.6],make(g){
+  baby:{rel:[1.35,0,0],size:1.5,make(g){
     evB(g,.6,.45,.6,0x2a4a8a,0,.22,0);evB(g,.6,.6,.12,0x2a4a8a,0,.72,-.3);const b=new THREE.Group();b.position.y=.45;g.add(b);
     const body=evS(b,.24,0xfff0b0,0,.2,0);body.scale.y=1.15;const head=evS(b,.22,0xffd8b0,0,.62,0);evS(b,.04,0x14141a,-.08,.66,.19);evS(b,.04,0x14141a,.08,.66,.19);evS(b,.06,0xa83a3a,0,.55,.2);evS(b,.06,0x5a3418,0,.86,0);
     const notes=[0,1,2].map(i=>{const n=evText(i%2?'♬':'♪',.42,.36,'#fff','#c83a8a',true);g.add(n);return n});

@@ -7,7 +7,7 @@
     ['애니메이터','눈이 짝짝이다','eyes'],['심리상담사','식물에게 먼저','plant'],['파일럿','노래를 시작했다','baby'],['반려동물 미용사','푸들이','poodle']]){
     const q=(JSTORY[job]||[]).find(x=>CH[x.id].title.includes(title));
     if(!q){console.warn('job-props: 사건 없음',job,title);continue}
-    const act=actOfJob(job),key=act+'@'+prop;
+    const act=EVK[q.id]?EVK[q.id][3]:actOfJob(job),key=act+'@'+prop;   // 장소를 바꾼 사건은 그 장면 위에
     Object.defineProperty(W3_MAP,key,{get:()=>W3_MAP[act]&&Object.assign({},W3_MAP[act]),configurable:true,enumerable:false});
     EVK[q.id]=[key,key,key,key];
   }
