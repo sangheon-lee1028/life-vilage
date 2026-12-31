@@ -144,7 +144,7 @@
   })();
   (function(){   // 수난 구조 (홍수)
     const k=GK('flood_rescue',18,12,5,0x5a7a9a,0x8a98a8,0x4a5a6a,'concrete',{pos:[10.6,6,10.4],look:[0,.4,-.8]},{hemi:.75,sun:.35},0x8a98a8,{x:3.4,y:0,z:1.8,yaw:Math.PI});const {B,M,zb}=k;
-    const water=M(new THREE.PlaneGeometry(18,12,24,16),0x4a6a8a,0,.5,0,0x0a1a2a,.82);water.rotation.x=-PI/2;
+    const water=M(new THREE.PlaneGeometry(18,12,24,16),0x4a6a8a,0,.5,0,0x0a1a2a,.82);water.rotation.x=-PI/2;water.userData.water=1;   /* 물은 딛는 면이 아니다(정리 규칙이 사람을 물 위로 올리지 않게) */
     const pos=water.geometry.attributes.position;
     for(const [x,z] of[[-6,-3],[-2.4,-4],[5,-3.4]]){B(3,2.2,2.4,0xc8b898,x,.6,z);B(3.4,.3,2.8,0x8a4a3a,x,1.85,z);B(.6,.9,.1,0x2a2a32,x,1.4,z+1.22,{ns:true})}
     B(.3,2.6,.3,0x4a3a2a,7.4,1.3,-4);for(let i=0;i<5;i++)B(.5,.12,.3,0x8a6a4a,7.4,1.8+i*.1,-3.6+i*.5,{ns:true});
