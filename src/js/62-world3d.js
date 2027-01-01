@@ -190,7 +190,7 @@ function world3dTargetRaw(sc){
     const teach=S.stage==='job'&&(sc.slice(0,3)==='tj_'||!!(S.job&&/교사/.test(S.job.title)));   // 선생님 사건(tj_)은 학교 안 그대로
     if((scene==='school'||scene.slice(0,3)==='sm_')&&!(sch(S)||uni(S)||['dropM','dropH'].includes(S.stage))&&!teach)scene='home';
     if(scene==='campus'&&!uni(S))scene='village';
-    if(['barracks','armyfield'].includes(scene))return null;
+    if(['barracks','armyfield'].includes(scene)&&!(J&&/^(장교|부사관|특수부대)$/.test(J.title)))return null;   // 직업 군인의 부대는 보여 준다
     if(scene==='office'&&S.stage!=='job')scene='home',pose=pose==='game'?'study':'idle';
   }
   if(S.crisis>0||S.dep>0){if(scene==='home'||scene==='school'||scene==='barracks'||scene.slice(0,3)==='sm_'){scene=army?'barracks':'home';pose='sad'}}
