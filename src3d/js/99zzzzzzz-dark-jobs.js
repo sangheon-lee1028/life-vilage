@@ -94,7 +94,7 @@
   /* 나쁜 길은 학창 시절에 일탈을 해 본 사람에게만 열린다(일탈 지수) */
   const NEED=15;
   const darkOpt=(open)=>({id:'dark',label:`🌑 ${darkName()}`,desc:`나쁜 길 · 일탈 ${NEED} 이상 · 한번 들어서면 돌아올 수 없어요`,
-    lock:s=>open||(s.delinq||0)>=NEED?null:`😈 일탈 ${NEED} 이상 필요해요 (지금 ${Math.round(s.delinq||0)})`});
+    lock:s=>open||(s.delinq||0)>=NEED?null:`😈 학창 시절 무리와 어울려 일탈 ${NEED} 이상이면 열려요 (지금 ${Math.round(s.delinq||0)})`});
 
   /* ---------- 꿈 직업 시작 ---------- */
   const DIRECT=['n_soccer','n_baseball','n_basket','n_swim','idol','actor','singer','rapper','n_gamer','creator'];
