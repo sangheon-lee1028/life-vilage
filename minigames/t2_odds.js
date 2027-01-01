@@ -65,6 +65,20 @@ function run(root,ctx){return new Promise(resolve=>{
   const ring=new THREE.Mesh(new THREE.RingGeometry(2,2.1,36),white);ring.rotation.x=-Math.PI/2;ring.position.y=.03;scene.add(ring);
   for(const s of[-1,1]){for(const z of[-1.6,1.6])BX(.14,1.7,.14,white,s*11.6,.85,z);BX(.14,.14,3.34,white,s*11.6,1.7,0);BX(.05,1.6,3.2,MB(0xffffff,{transparent:true,opacity:.18}),s*12.4,.8,0)}
   for(let row=0;row<3;row++){BX(26,.5,1,ML(0x3a4250),0,.25+row*.6,-8.2-row);for(let x=-12;x<=12;x+=.9)BX(.45,.55,.3,ML([0xd8503a,0x3a7ad8,0xf4d03a,0xe8e8f0,0x8a5ac8][Math.floor(Math.random()*5)]),x+Math.random()*.2,.8+row*.6,-8.2-row)}
+  /* 트랙과 광고판 · 골망 · 코너 깃발 · 조명탑 · 벤치 · 지붕 */
+  {const flatP=(geo,mt,x,y,z)=>{const m=new THREE.Mesh(geo,mt);m.rotation.x=-Math.PI/2;m.position.set(x,y,z);scene.add(m);return m};
+    flatP(new THREE.PlaneGeometry(40,26),ML(0x8a4a3a),0,-.22,0);flatP(new THREE.PlaneGeometry(26,15),ML(0x2f7a3c),0,-.19,0);
+    for(const z of[8.6,9.6])flatP(new THREE.PlaneGeometry(40,.08),MB(0xd8c0b0),0,-.17,z);
+    const ad=(t,bg,fg)=>{const c=document.createElement('canvas');c.width=256;c.height=48;const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,256,48);g.fillStyle=fg;g.font='900 28px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,128,25);return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)})};
+    const ads=[ad('마을 은행','#1a4a9a','#fff'),ad('시원 콜라','#c82a3a','#fff'),ad('LIFE VILLAGE','#14141c','#ffd447'),ad('든든 건설','#e8e4d8','#2a2a34'),ad('빠른 택배','#ffd447','#2a1a0e')];
+    for(let i=0;i<7;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(3.5,.65),ads[i%5]);m.position.set(-10.9+i*3.62,.33,-7.25);scene.add(m)}
+    const net=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.45});
+    for(const s of[-1,1]){const p=[];for(let z=-1.6;z<=1.61;z+=.4)p.push(s*11.6,1.7,z,s*12.4,1.5,z,s*12.4,1.5,z,s*12.4,0,z);for(let y=0;y<=1.51;y+=.375)p.push(s*12.4,y,-1.6,s*12.4,y,1.6);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));scene.add(new THREE.LineSegments(g,net));
+      for(const z of[-6.6,6.6]){BX(.06,1,.06,white,s*11.5,.5,z);BX(.4,.26,.04,MB(0xffd447),s*11.5-s*.2,.9,z)}
+      for(const x of[s*11.52,s*8.4])BX(.1,.03,x===s*8.4?6.4:.1,white,x,.021,0);for(const z of[-3.2,3.2])BX(3.1,.03,.1,white,s*9.95,.021,z);
+      const tx=s*14.6,tz=-9.4;BX(.3,7,.3,ML(0x6a7080),tx,3.5,tz);BX(2.4,1.3,.3,ML(0x3a4050),tx,7.4,tz);for(let r=0;r<2;r++)for(let k=0;k<4;k++)BX(.4,.4,.1,MB(0xfffbe0),tx-.8+k*.54,7.1+r*.55,tz+.2);
+      BX(3.4,.16,1.2,ML(0x2a3a6a),s*4,1.5,8.2);for(const dx of[-1.6,1.6])BX(.12,1.5,.12,ML(0x8a90a0),s*4+dx,.75,8.7);BX(3.2,.16,.5,ML(0x8a6a40),s*4,.4,8.2)}
+    BX(27,.18,1.6,ML(0x2a3040),0,3.1,-10.6);for(let x=-12;x<=12;x+=4)BX(.16,3.1,.16,ML(0x5a6272),x,1.55,-11.2)}
   const person=o=>{let p=null;if(W3.person){try{p=W3.person(o)}catch(e){p=null}}
     if(!p){const g=new THREE.Group();BX(.7,1.1,.4,ML((o.outfit&&o.outfit.top)||0x3a6fb0),0,1.2,0,g);BX(.55,.55,.55,ML(0xffdcc0),0,2.05,0,g);p={g,body:new THREE.Group(),head:new THREE.Group(),legs:[],arms:[]}}
     scene.add(p.g);return p};

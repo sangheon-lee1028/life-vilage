@@ -77,6 +77,20 @@ function run(root,ctx){return new Promise(resolve=>{
   /* 창밖 비행기 */
   BX(24,1.7,.06,MB(0x9ad8f8),0,3.1,-18.2);
   {const p=G(null,-5,3.0,-18.05);BX(3.6,.55,.1,MB(0xf8f8fc),0,0,0,p);BX(.5,.9,.1,MB(0x3a78d8),-1.7,.55,0,p);BX(1.2,.2,.12,MB(0xc8d0dc),.1,-.3,.02,p);for(let i=0;i<8;i++)BX(.18,.14,.12,MB(0x3a5a8a),-.9+i*.3,.08,.01,p)}
+  /* 안내 바닥선 · 기둥 · 광고판 · 출발 전광판 · 화분 · 짐수레 */
+  {const F="'Noto Sans KR','Malgun Gothic',sans-serif";
+    const pl=(w,h,px,draw,x,y,z,ry,flatY)=>{const c=document.createElement('canvas');c.width=px;c.height=Math.round(px*h/w);draw(c.getContext('2d'),c.width,c.height);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,color:0xe8e8e8}));m.position.set(x,y,z);if(flatY)m.rotation.x=-Math.PI/2;else m.rotation.y=ry||0;scene.add(m);return m};
+    for(const s of[-1,1]){BX(.14,.012,30,0xf0c040,s*11.2,.012,-2.5);BX(.14,.012,30,0x4a8ad8,s*10.8,.012,-2.5)}
+    const arrow=(g,w,h)=>{g.fillStyle='rgba(74,138,216,.55)';g.beginPath();g.moveTo(w/2,8);g.lineTo(w-14,h*.55);g.lineTo(w*.66,h*.55);g.lineTo(w*.66,h-8);g.lineTo(w*.34,h-8);g.lineTo(w*.34,h*.55);g.lineTo(14,h*.55);g.fill()};
+    for(const z of[.9,-1.7,-7,-12.6])pl(.9,1.3,96,arrow,0,.022,z,0,true);
+    for(const z of[5,-2,-9,-15.5])for(const s of[-1,1]){CY(.36,.36,3.4,0xe8ecf2,s*12.4,1.7,z);CY(.42,.42,.16,0x8a98b0,s*12.4,.1,z);CY(.42,.42,.14,0x8a98b0,s*12.4,3.3,z)}
+    const ad=(bg,t,u)=>(g,w,h)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.strokeStyle='#fff';g.lineWidth=8;g.strokeRect(4,4,w-8,h-8);g.fillStyle='#fff';g.textAlign='center';g.font='900 46px '+F;g.fillText(t,w/2,h*.48);g.font='700 26px '+F;g.fillText(u,w/2,h*.78)};
+    [[5,'#2a8ab0','제주 바다','이번 여름엔 여기!'],[-2,'#c86a4a','교토 단풍','천 년의 골목길'],[-9,'#6a5ab0','파리의 밤','직항 주 3회'],[-15.5,'#3a8a5a','알프스','눈 덮인 봉우리']].forEach(([z,c,t,u],i)=>{pl(2.8,1.3,384,ad(c,t,u),-12.82,1.25,z+2.2,Math.PI/2);pl(2.8,1.3,384,ad(c,t,u),12.82,1.25,z-2.2,-Math.PI/2)});
+    const dep=(g,w,h)=>{g.fillStyle='#10141c';g.fillRect(0,0,w,h);g.fillStyle='#ffb020';g.font='900 30px '+F;g.fillText('✈ 출발 DEPARTURES',20,40);g.font='700 23px '+F;[['10:20','도쿄','탑승중'],['10:55','방콕','수속중'],['11:30','파리','지연'],['12:05','시드니','정시']].forEach((r,i)=>{g.fillStyle='#e8ecf4';g.fillText(r[0],24,80+i*32);g.fillText(r[1],160,80+i*32);g.fillStyle=r[2]==='지연'?'#ff5a4a':'#4aff8a';g.fillText(r[2],320,80+i*32)})};
+    for(const x of[-9,9])pl(4,1.7,448,dep,x,2.9,-18.14);
+    for(const [x,z] of[[-11.9,9.8],[11.9,9.8],[-11.9,1.2],[11.9,-5],[-11.9,-12.4],[11.9,-12.4]]){CY(.45,.35,.7,0x6a6e7a,x,.35,z);SP(.55,0x4a9a50,x,1.15,z);SP(.34,0x5aaa58,x+.2,1.65,z)}
+    for(const [x,z,c] of[[-10,5.6,0xe84a3a],[10.2,6.4,0x3a78d8],[-9.6,-1.6,0x4ab870]]){BX(1.1,.14,.75,0x9aa0ac,x,.28,z);BX(.08,.9,.6,0x9aa0ac,x-.55,.75,z);for(const a of[-.4,.4])for(const b of[-.28,.28])CY(.12,.12,.1,0x1a1a20,x+a,.12,z+b).rotation.x=Math.PI/2;BX(.8,.5,.55,c,x+.05,.6,z);BX(.6,.34,.45,0xf0b840,x,1.02,z)}}
+
   /* 구역 칸막이: 가운데 문만 열고 닫는다 */
   const rail=z=>{for(const s of[-1,1]){BX(11.4,.1,.1,0x3a4a6a,s*7.3,.85,z);for(let x=1.7;x<13;x+=2.2)CY(.07,.09,.9,0xc8ccd4,s*x,.45,z)}
     for(const s of[-1,1])BX(.25,1.5,.3,0x8a98b0,s*1.55,.75,z);

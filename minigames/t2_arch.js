@@ -157,6 +157,20 @@ function run(root,ctx){return new Promise(resolve=>{
     if(ch==='G'){gemPos={x,z}}
     if(ch==='M')patrol.push({x,z,r,c});
   }
+  /* 바닥 살림: 모래 더미 · 해골과 뼈 · 구석 항아리 · 시작/보석 자리 문양 (밟고 지나는 장식) */
+  {const decal=(s,map,x,y,z,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(s,s),new THREE.MeshLambertMaterial({map,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.rotation.z=ry||0;m.position.set(x,y,z);m.receiveShadow=true;scene.add(m)};
+    const sand=canvasTex(128,128,(g,w,h)=>{const gr=g.createRadialGradient(64,64,6,64,64,62);gr.addColorStop(0,'rgba(232,204,144,.85)');gr.addColorStop(1,'rgba(232,204,144,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle='rgba(120,90,50,.5)';for(let i=0;i<60;i++)g.fillRect(24+(i*37)%80,24+(i*53)%80,2,2)});
+    const crack=canvasTex(128,128,(g)=>{g.strokeStyle='rgba(40,24,10,.75)';g.lineWidth=2.5;g.beginPath();g.moveTo(8,30);g.lineTo(44,52);g.lineTo(58,46);g.lineTo(82,82);g.lineTo(120,94);g.moveTo(44,52);g.lineTo(34,90);g.moveTo(82,82);g.lineTo(74,116);g.stroke()});
+    const seal=canvasTex(256,256,(g)=>{g.strokeStyle='#e8c050';g.lineWidth=8;for(const r of[116,80]){g.beginPath();g.arc(128,128,r,0,7);g.stroke()}g.strokeStyle='#2a8a9a';for(let i=0;i<12;i++){const a=i*Math.PI/6;g.beginPath();g.moveTo(128+Math.cos(a)*86,128+Math.sin(a)*86);g.lineTo(128+Math.cos(a)*110,128+Math.sin(a)*110);g.stroke()}g.beginPath();g.ellipse(128,128,56,28,0,0,7);g.stroke();g.fillStyle='#e8c050';g.beginPath();g.arc(128,128,15,0,7);g.fill()});
+    const bone=M(0xe8e0c8),clay=M(0xb0643a),band=M(0x2a6a7a);
+    const put=(geo,mt,x,y,z)=>{const m=new THREE.Mesh(geo,mt);m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m};
+    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const ch=tile(r,c);if('#phCGS'.includes(ch))continue;const x=tx(c),z=tz(r),k=(r*37+c*19)%13;
+      if(k===1||k===6)decal(T*.9,sand,x+((r%3)-1)*.3,.012,z+((c%3)-1)*.3);
+      if(k===3||k===9)decal(T*.85,crack,x,.014,z,(r+c)%4*Math.PI/2);
+      if(k===5){put(new THREE.SphereGeometry(.2,10,8),bone,x+.5,.16,z-.35);for(const s of[-1,1])put(new THREE.SphereGeometry(.05,6,5),M(0x2a1c10),x+.5+s*.08,.18,z-.17);for(const [dx,dz,a] of[[.1,.35,.6],[-.25,.15,-.9]]){const b=put(new THREE.BoxGeometry(.6,.07,.09),bone,x+dx,.05,z+dz);b.rotation.y=a}}
+      const dx=tile(r,c-1)==='#'?-1:tile(r,c+1)==='#'?1:0,dz=tile(r-1,c)==='#'?-1:tile(r+1,c)==='#'?1:0;
+      if(dx&&dz&&(r+c)%2===0){const px=x+dx*(T/2-.34),pz=z+dz*(T/2-.34);put(new THREE.CylinderGeometry(.24,.16,.55,10),clay,px,.28,pz);put(new THREE.CylinderGeometry(.25,.25,.08,10),band,px,.38,pz);put(new THREE.CylinderGeometry(.12,.16,.16,10),clay,px,.63,pz)}}
+    decal(T*.96,seal,startPos.x,.02,startPos.z);decal(T*1.7,seal,gemPos.x,.018,gemPos.z)}
   /* 입구 빛기둥 · 보석 받침대 · 횃불 */
   const exitBeam=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.6,7,16,1,true),new THREE.MeshBasicMaterial({color:0xfff2b0,transparent:true,opacity:.3,side:THREE.DoubleSide,depthWrite:false}));
   exitBeam.position.set(startPos.x,3.5,startPos.z+T*.6);scene.add(exitBeam);

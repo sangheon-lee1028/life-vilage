@@ -95,6 +95,22 @@ function run(root,ctx){return new Promise(resolve=>{
   {const g=G(null,8.6,0,4.4);BX(1.2,1.7,.8,0x9a6a44,0,.85,0,g);for(const y of[.5,1.1])BX(1.0,.04,.02,0x5a3a24,0,y,-.41,g)}
   for(const [x,z,c] of[[-4,2,0xd8d0c0],[4.2,1.6,0xc8d8c0],[.8,3.4,0xe8c8c8],[-6,-2.2,0xd0c8e0],[6.2,-2,0xe8e0b0]]){const p=BX(rnd(.35,.6),.03,rnd(.3,.5),c,x,.03,z);p.rotation.y=rnd(0,3)}
 
+  /* 벽지 · 창문과 커튼 · 액자 · 옷걸이 · 책장 · 러그 무늬 */
+  {
+  const deco=(w,h,px,draw,x,y,z,ry,rx)=>{const c=document.createElement('canvas');c.width=px;c.height=Math.round(px*h/w);draw(c.getContext('2d'),c.width,c.height);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(c),transparent:true}));m.position.set(x,y,z);if(rx){m.rotation.x=-Math.PI/2;m.rotation.z=ry||0}else m.rotation.y=ry||0;m.receiveShadow=true;scene.add(m);return m};
+    const F="'Noto Sans KR','Malgun Gothic',sans-serif";
+    for(let x=-9;x<=9.1;x+=.9)BX(.22,3.9,.01,0xe8d0ba,x,3.0,-5.145);BX(19,.95,.05,0xc89a78,0,.47,-5.14);BX(19,.1,.09,0x9a6a4a,0,.98,-5.13);
+    const win=(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#8ac8f4');gr.addColorStop(1,'#dff0fc');g.fillStyle=gr;g.fillRect(12,12,w-24,h-24);g.fillStyle='#fff';for(const [x,y,r] of[[60,60,20],[84,52,26],[108,62,18]]){g.beginPath();g.arc(x,y,r,0,7);g.fill()}g.fillStyle='#8ab47a';g.beginPath();g.arc(70,h+30,80,0,7);g.arc(200,h+40,90,0,7);g.fill();g.fillStyle='#fff';g.fillRect(w/2-5,12,10,h-24)};
+    deco(2.4,1.8,256,win,9.43,2.6,-1.4,-Math.PI/2);
+    for(const s of[-1,1]){BX(.12,2.3,.6,0xe88a8a,9.38,2.55,-1.4+s*1.45)}BX(.1,.1,3.7,0x8a5a3a,9.38,3.75,-1.4);
+    const frame=k=>(g,w,h)=>{g.fillStyle='#8a5a3a';g.fillRect(0,0,w,h);g.fillStyle=['#fff3d8','#dff0e8'][k];g.fillRect(12,12,w-24,h-24);g.fillStyle='#3a2a24';g.textAlign='center';g.font='900 34px '+F;if(k){g.fillText('첫인상은',w/2,80);g.fillText('3초!',w/2,126)}else{g.fillStyle='#f6c8a0';g.beginPath();g.arc(70,90,30,0,7);g.arc(150,80,34,0,7);g.arc(110,130,26,0,7);g.fill();g.fillStyle='#3a2a24';g.font='700 24px '+F;g.fillText('우리 가족',w/2,172)}};
+    deco(1.4,1.25,224,frame(0),-5.1,3.0,-5.08);deco(1.4,1.25,224,frame(1),1.7,3.5,-5.08);
+    BX(.1,.1,2.6,0x8a5a3a,-9.2,2.7,.4);for(const dz of[-1.25,1.25])BX(.1,2.7,.1,0x8a5a3a,-9.2,1.35,.4+dz);[0x3a6a8a,0xc8a060,0x7a4a6a,0x4a7a5a].forEach((c,i)=>{const z=-.5+i*.6;BX(.03,.25,.03,0x666670,-9.2,2.55,z);BX(.16,1.05,.48,c,-9.2,1.9,z)});
+    for(const y of[.9,1.7,2.5]){BX(.5,.09,2.4,0x9a6a44,-9.2,y,-3.3);for(let i=0;i<8;i++)BX(.34,.5-(i%3)*.08,.2,[0x3a6ab0,0xc85a4a,0x4a8a5a,0xe8b040][i%4],-9.2,y+.29-(i%3)*.04,-4.3+i*.27)}
+    const rug=(g,w,h)=>{g.strokeStyle='#f4ecdc';g.lineWidth=10;g.strokeRect(14,14,w-28,h-28);g.lineWidth=4;g.strokeRect(34,34,w-68,h-68);g.fillStyle='rgba(244,236,220,.7)';for(let i=0;i<7;i++){const x=70+i*(w-140)/6;g.beginPath();g.moveTo(x,h/2-22);g.lineTo(x+18,h/2);g.lineTo(x,h/2+22);g.lineTo(x-18,h/2);g.fill()}};
+    deco(5.4,3.6,512,rug,0,.026,1.8,0,1);
+    for(const [x,z] of[[9,1.8],[-1.7,-4.8]]){CY(.28,.22,.45,0xc8784a,x,.23,z);SP(.36,0x4a9a50,x,.75,z);SP(.22,0x5aaa58,x+.15,1.05,z)}}
+
   /* ---- 바닥의 옷 ---- */
   const MODEL={
     top(g,w){const c=w.c;BX(.62,.7,.24,c,0,.55,0,g);for(const s of[-1,1])BX(.18,.62,.2,c,s*.42,.55,0,g).rotation.z=s*.28;if(w.o.jacket){BX(.2,.42,.02,0xf4f4f4,0,.68,.125,g);for(const s of[-1,1])BX(.08,.45,.02,shadeC(c,1.35),s*.12,.68,.135,g).rotation.z=s*.22}else if(w.o.hood){SP(.2,c,0,.95,-.08,g,[1,.8,.8]);BX(.3,.18,.02,shadeC(c,.8),0,.38,.13,g)}else for(const y of[.3,.42])BX(.62,.04,.01,shadeC(c,.85),0,y,.125,g);BX(.5,.04,.04,0x8a8a90,0,1.0,0,g);CY(.02,.02,.3,0x8a8a90,0,1.12,0,g)},

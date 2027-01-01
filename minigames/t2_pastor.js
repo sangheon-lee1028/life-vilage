@@ -93,6 +93,21 @@ function run(root,ctx){return new Promise(resolve=>{
   [[-4.6,.6,-2.4,0],[4.6,.6,-2.2,0],[-5.4,2.6,-3.9,1],[5.4,2.6,-3.9,1],[4.2,2.7,-4.1,2],[-2.2,3,-4.1,1]].forEach(([x,y,z,k])=>{const g=mkProp(k);g.position.set(x,y,z);scene.add(g);props.push({g,home:g.position.clone(),k})});
   for(const x of[-5.4,5.4,4.2,-2.2])BX(null,1.1,.1,.5,ML(0x2a1a10),x,x===4.2||x===-2.2?(x<0?2.82:2.34):2.48,-4.15);
 
+  /* 낡은 융단 · 분필 원 · 거미줄 · 책장 · 액자 · 궤짝 · 들보 */
+  {const rug=ctex(512,320,(g,w,h)=>{g.fillStyle='#4a1c24';g.fillRect(0,0,w,h);g.strokeStyle='#a8844a';g.lineWidth=10;g.strokeRect(14,14,w-28,h-28);g.lineWidth=3;g.strokeRect(34,34,w-68,h-68);g.fillStyle='rgba(168,132,74,.55)';for(let x=60;x<w-50;x+=40)for(const y of[56,h-56]){g.beginPath();g.moveTo(x,y-10);g.lineTo(x+10,y);g.lineTo(x,y+10);g.lineTo(x-10,y);g.fill()}for(let i=0;i<700;i++){g.fillStyle='rgba(0,0,0,.25)';g.fillRect((i*137.5)%w,(i*71.3)%h,3,3)}});
+    const r=mesh(new THREE.PlaneGeometry(7.4,4.4),new THREE.MeshLambertMaterial({map:rug}),null,0,.012,-1.3);r.rotation.x=-Math.PI/2;
+    const chalk=ctex(512,512,g=>{g.strokeStyle='rgba(225,225,240,.55)';g.lineWidth=5;for(const rr of[244,216]){g.beginPath();g.arc(256,256,rr,0,7);g.stroke()}g.lineWidth=4;for(let i=0;i<12;i++){const a=i*Math.PI/6;g.save();g.translate(256+Math.cos(a)*230,256+Math.sin(a)*230);g.rotate(a+Math.PI/2);g.beginPath();g.moveTo(0,-11);g.lineTo(0,11);g.moveTo(-7,-4);g.lineTo(7,-4);g.stroke();g.restore()}});
+    const c=mesh(new THREE.PlaneGeometry(6.6,6.6),new THREE.MeshBasicMaterial({map:chalk,transparent:true,opacity:.6,depthWrite:false}),null,0,.02,-1.4);c.rotation.x=-Math.PI/2;
+    const web=ctex(256,256,g=>{g.strokeStyle='rgba(220,220,235,.5)';g.lineWidth=1.6;const A=[0,.22,.48,.76,1.05,1.32,1.57];for(const a of A){g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*250,Math.sin(a)*250);g.stroke()}for(let rr=34;rr<240;rr+=30){g.beginPath();A.forEach((a,i)=>{const x=Math.cos(a)*rr,y=Math.sin(a)*rr;if(!i)g.moveTo(x,y);else{const m=(a+A[i-1])/2;g.quadraticCurveTo(Math.cos(m)*rr*.84,Math.sin(m)*rr*.84,x,y)}});g.stroke()}});
+    const wm=new THREE.MeshBasicMaterial({map:web,transparent:true,depthWrite:false});
+    for(const s of[-1,1]){const m=mesh(new THREE.PlaneGeometry(2.2,2.2),wm,null,s*5.7,4.9,-4.12);m.scale.x=-s}
+    const dark=ML(0x2a1a10);
+    for(const s of[-1,1]){BX(null,1.5,3.4,.5,dark,s*6,1.7,-3.9);for(let r2=0;r2<4;r2++){BX(null,1.34,.07,.54,ML(0x4a3018),s*6,.5+r2*.8,-3.88);for(let k=0;k<7;k++)BX(null,.13,.44+(k%3)*.07,.34,ML([0x6a2a2a,0x2a3a5a,0x2a4a3a,0x7a6a3a][(k+r2)%4]),s*6-.54+k*.18,.76+r2*.8,-3.72)}}
+    const port=k=>ctex(96,120,(g,w,h)=>{g.fillStyle='#8a6a34';g.fillRect(0,0,w,h);g.fillStyle=['#241c22','#1c2228'][k];g.fillRect(8,8,w-16,h-16);g.fillStyle='#b8a498';g.beginPath();g.arc(48,50,18,0,7);g.fill();g.fillStyle='#14101a';g.fillRect(24,70,48,40);g.beginPath();g.arc(48,42,19,Math.PI,0);g.fill()});
+    [[-2.2,4.3],[2.3,4.2]].forEach(([x,y],k)=>{const m=mesh(new THREE.PlaneGeometry(.9,1.15),new THREE.MeshLambertMaterial({map:port(k)}),null,x,y,-4.38);m.rotation.z=(k?-1:1)*.06});
+    BX(null,1.5,.8,.8,ML(0x3a2414),5.2,.4,-1.2);BX(null,1.56,.12,.86,ML(0x5a3c20),5.2,.84,-1.2);for(const x of[4.65,5.75])BX(null,.08,.84,.84,ML(0x8a7040),x,.42,-1.2);
+    for(const s of[-1,1])BX(null,.3,.3,9,ML(0x1c120c),s*4.4,6.6,-.4)}
+
   /* ---- 아이(빙의) ---- */
   const person=o=>{let p=null;if(W3.person){try{p=W3.person(o)}catch(e){p=null}}
     if(!p){const g=new THREE.Group();BX(g,.6,.9,.36,ML(o.outfit.top),0,1,0);BX(g,.5,.5,.5,ML(o.skin),0,1.75,0);p={g,arms:[],head:null,fake:true}}return p};

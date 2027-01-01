@@ -68,6 +68,20 @@ function run(root,ctx){return new Promise(resolve=>{
     const meat=G(null,x,1.15,TZ+.2);const mt=M(0xe86a6a);for(const [a,b] of[[-.19,-.12],[.19,-.1],[0,.18]]){const m=BX(.3,.08,.2,mt,a,0,b,meat);BX(.3,.012,.04,0xfff0e8,0,.046,0,m)}meat.visible=false;
     const tag=label('',x,1.75,TZ+.7,null,1.9);tag.visible=false;
     return{x,meat,mt,tag,st:0,t:0,smoke:[0,1,2].map(()=>{const s=SP(.12,new THREE.MeshLambertMaterial({color:0xd8d8d8,transparent:true,opacity:.5,depthWrite:false}),x,1.3,TZ+.2);s.castShadow=false;s.visible=false;return s})}});
+  /* 벽 차림표 · 술 냉장고 · 등불 · 신발 놓는 자리 */
+  {
+  const deco=(w,h,px,draw,x,y,z,ry,rx)=>{const c=document.createElement('canvas');c.width=px;c.height=Math.round(px*h/w);draw(c.getContext('2d'),c.width,c.height);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(c),transparent:true}));m.position.set(x,y,z);if(rx){m.rotation.x=-Math.PI/2;m.rotation.z=ry||0}else m.rotation.y=ry||0;m.receiveShadow=true;scene.add(m);return m};
+    const F="'Noto Sans KR','Malgun Gothic',sans-serif";
+    const menu=(g,w,h)=>{g.fillStyle='#5a2a1a';g.fillRect(0,0,w,h);g.fillStyle='#fff4d8';g.fillRect(10,10,w-20,h-20);g.fillStyle='#8a2a1a';g.textAlign='center';g.font='900 40px '+F;g.fillText('차 림 표',w/2,58);g.fillStyle='#3a2410';g.font='700 26px '+F;['삼겹살 14,000','목살 14,000','된장찌개 6,000','계란찜 4,000','공기밥 1,000'].forEach((t,i)=>g.fillText(t,w/2,110+i*40))};
+    deco(2.4,2.4,320,menu,-9.43,2.5,-1.6,Math.PI/2);
+    const soju=(g,w,h)=>{g.fillStyle='#fff4d8';g.fillRect(0,0,w,h);g.strokeStyle='#c8402a';g.lineWidth=10;g.strokeRect(5,5,w-10,h-10);g.fillStyle='#c8402a';g.textAlign='center';g.font='900 44px '+F;g.fillText('오늘도',w/2,70);g.fillText('수고했어!',w/2,128);g.fillStyle='#3a8a5a';g.fillRect(w/2-20,160,40,86);g.fillRect(w/2-9,138,18,30)};
+    deco(1.7,2.2,256,soju,9.43,2.6,-2,-Math.PI/2);
+    
+    for(const x of[-8,-3,3,8]){BX(.03,.5,.03,0x3a2a1a,x,4.3,-5.4);SP(.34,MB(0xff8a4a),x,3.85,-5.4,null,[1,1.15,1]);CY(.18,.18,.08,0x5a2a1a,x,4.22,-5.4);CY(.18,.18,.08,0x5a2a1a,x,3.48,-5.4)}
+    BX(.9,2.3,1.6,0xc8402a,-8.9,1.15,-4.4);BX(.06,1.7,1.35,MB(0xbfe4f4),-8.43,1.3,-4.4);for(const y of[.65,1.2,1.75])for(let i=0;i<5;i++){CY(.07,.07,.36,i%2?0x3a8a5a:0x8a5a2a,-8.36,y+.18,-4.9+i*.26)}
+    for(const [x,z] of[[8.6,-4.6],[-8.6,4.4]]){CY(.5,.45,.9,0x8a5a36,x,.45,z);CY(.52,.52,.07,0x5a3a22,x,.7,z);CY(.52,.52,.07,0x5a3a22,x,.22,z)}
+    BX(2.6,.06,1.5,0x6a4a30,7.8,.04,4.7);for(let i=0;i<4;i++)for(const s of[-.13,.13])BX(.2,.14,.5,[0x22222a,0x6a3a22,0xf4f0ea,0x3a4a6a][i],6.9+i*.6+s,.13,4.7)}
+
   /* 반찬 */
   for(const x of[-4.6,-1.4,1.4,4.6]){CY(.17,.13,.08,0xf8f4ec,x-.2,.96,TZ+.25);CY(.13,.13,.04,0x8ab84a,x-.2,1.0,TZ+.25);CY(.14,.1,.07,0xf8f4ec,x+.22,.955,TZ+.45);CY(.1,.1,.04,0xd8483a,x+.22,.99,TZ+.45);CY(.07,.07,.34,0x3a8a5a,x+.55,1.09,TZ-.2);CY(.03,.04,.12,0x3a8a5a,x+.55,1.32,TZ-.2)}
 

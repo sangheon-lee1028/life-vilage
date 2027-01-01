@@ -57,6 +57,21 @@ function run(root,ctx){return new Promise(resolve=>{
   BX(19,.2,12,0x8a96a8,0,-.1,.3);for(let x=-9;x<9.5;x+=1.5)BX(.03,.012,12,0x7a8698,x,.006,.3);
   BX(19,4.6,.3,0xd8d4c8,0,2.2,-5.85);BX(.3,4.6,12,0xc8c4b8,-9.6,2.2,.3);BX(.3,4.6,12,0xc8c4b8,9.6,2.2,.3);
   BX(3,1.8,.06,0xf8f8f4,5.6,2.6,-5.68);label('회의 10분 전!',5.6,2.9,-5.55,null,2.6,'#e84a3a','#fff');
+  /* 방 꾸미기: 카펫 타일, 창, 문, 화이트보드, 책장, 정수기 */
+  {const P=(w,h,map,x,y,z,o)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial(Object.assign({map},o||{})));m.position.set(x,y,z);m.receiveShadow=true;scene.add(m);return m};
+    const floor=P(18.9,11.8,tex(756,472,(g,w,h)=>{for(let y=0;y*48<h;y++)for(let x=0;x*48<w;x++){g.fillStyle=['#5f7496','#6c82a4','#667a9c'][(x*3+y*5)%3];g.fillRect(x*48,y*48,48,48);g.fillStyle='rgba(255,255,255,.07)';for(let i=4;i<48;i+=8)(x+y)%2?g.fillRect(x*48+i,y*48,2,48):g.fillRect(x*48,y*48+i,48,2)}}),0,.016,.3);floor.rotation.x=-Math.PI/2;
+    P(18.9,4.6,tex(756,184,(g,w,h)=>{g.fillStyle='#e6dcc6';g.fillRect(0,0,w,h);g.fillStyle='#b98a5a';g.fillRect(0,h-44,w,44);g.fillStyle='rgba(0,0,0,.16)';for(let x=0;x<w;x+=42)g.fillRect(x,h-44,2,44);g.fillStyle='#8a6038';g.fillRect(0,h-48,w,5)}),0,2.3,-5.69);
+    const city=tex(240,150,(g,w,h)=>{g.fillStyle='#f8f4ea';g.fillRect(0,0,w,h);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#86c4ee');gr.addColorStop(1,'#e4f4ff');g.fillStyle=gr;g.fillRect(8,8,w-16,h-16);for(let i=0;i<8;i++){const bh=40+(i*41%60);g.fillStyle=i%2?'#8aa0bc':'#a8b8cc';g.fillRect(10+i*28,h-10-bh,24,bh);g.fillStyle='#f8f4d8';for(let y=h-bh;y<h-20;y+=14){g.fillRect(14+i*28,y,5,6);g.fillRect(24+i*28,y,5,6)}}g.fillStyle='#f8f4ea';g.fillRect(w/2-3,8,6,h-16)});
+    for(const x of [-7.2,-4.4])P(2.4,1.5,city,x,2.9,-5.66,{emissive:0x333333});
+    P(2.6,1.4,tex(260,140,(g,w,h)=>{g.fillStyle='#8a8a94';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.fillRect(6,6,w-12,h-12);g.strokeStyle='#2a78d8';g.lineWidth=4;g.beginPath();g.moveTo(24,108);g.lineTo(62,84);g.lineTo(100,94);g.lineTo(146,44);g.stroke();g.fillStyle='#e84a3a';for(let i=0;i<4;i++)g.fillRect(168+i*20,112-i*18,13,i*18+8);g.fillStyle='#2a2a34';g.font='bold 18px sans-serif';g.fillText('주간 회의',22,30)}),-1.2,2.9,-5.66);
+    /* 수레가 드나드는 문 */
+    BX(2.0,3.1,.08,0x7a5436,2.2,1.55,-5.66);BX(1.7,2.9,.06,0x9a6e46,2.2,1.45,-5.6);BX(.5,.7,.03,MB(0xbfe4f4),2.2,2.2,-5.56);BX(.1,.1,.1,0xd8b848,2.8,1.4,-5.55);
+    /* 책장과 서류철 */
+    for(const x of [-8.6,8.2]){BX(1.6,2.2,.4,0x8a6a48,x,1.1,-5.48);for(let r=0;r<3;r++){BX(1.46,.55,.02,0x4a3624,x,.45+r*.68,-5.27);for(let k=0;k<8;k++)BX(.13,.42+(k%3)*.04,.22,[0xd8483a,0x2a78d8,0x2a9a5a,0xe8c040][(k+r)%4],x-.6+k*.17,.42+r*.68,-5.22)}}
+    /* 정수기 · 화분 · 시계 */
+    BX(.55,1.1,.5,0xf0f0f4,4.0,.55,-5.4);CY(.24,.24,.55,MB(0x8ac8f0,{transparent:true,opacity:.75}),4.0,1.4,-5.4);BX(.08,.08,.08,0x2a78d8,3.88,.85,-5.13);BX(.08,.08,.08,0xe84a3a,4.12,.85,-5.13);
+    for(const [x,z] of [[-9.25,-2.2],[9.0,-5.0]]){CY(.34,.26,.5,0xc87a4a,x,.25,z);for(let k=0;k<6;k++)SP(.3-k*.015,[0x3a8a4a,0x4aa85a][k%2],x+((k%3)-1)*.14,.7+k*.14,z+((k%2)-.5)*.14)}
+    P(.8,.8,tex(96,96,(g)=>{g.fillStyle='#3a3a44';g.beginPath();g.arc(48,48,47,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(48,48,40,0,7);g.fill();g.strokeStyle='#3a3a44';g.lineWidth=5;g.beginPath();g.moveTo(48,48);g.lineTo(48,20);g.moveTo(48,48);g.lineTo(70,48);g.stroke()}),.6,3.8,-5.66,{transparent:true})}
   /* 복사기 */
   const cop=G(null,COP.x,0,COP.z);BX(2.6,1.15,1.5,0xe4e4ea,0,.6,0,cop);BX(2.7,.22,1.6,0x5a5a66,0,1.28,0,cop);const lid=BX(2.3,.16,1.3,0xf0f0f4,0,1.5,-.05,cop);
   BX(1.5,.1,.06,0x18181c,-.2,.95,.76,cop);BX(1.5,.06,.6,0xc8c8d0,-.2,.85,.95,cop);BX(.6,.3,.06,0x2a2a34,.85,1.0,.77,cop);const lampM=MB(0x4aff8a);SP(.09,lampM,1.05,1.08,.82,cop);

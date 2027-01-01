@@ -131,6 +131,20 @@ function run(root,ctx){return new Promise(resolve=>{
     BX(L,.5,.35,M(0x5a4228),(p[0]+p[1])/2,.18,p[2]-.1);BX(L,.5,.35,M(0x5a4228),(p[0]+p[1])/2,.18,p[3]+.1);
     const wd=BX(L,.001,D,MB(0xff6a20,{transparent:true,opacity:.12}),(p[0]+p[1])/2,.07,(p[2]+p[3])/2)}
   for(const b of BRIDGES){BX(b[1]-b[0],.14,2.8,plank,(b[0]+b[1])/2,.1,1.8)}
+  /* 땅바닥: 포탄 자국 · 웅덩이 · 바퀴 자국 · 탄피 · 마른 풀 · 부서진 나무 · 드럼통 */
+  {const decal=(map,w,d,x,y,z,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshLambertMaterial({map,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.rotation.z=ry||0;m.position.set(x,y,z);scene.add(m);return m};
+    const crater=canvasTex(128,128,(g)=>{const gr=g.createRadialGradient(64,64,6,64,64,62);gr.addColorStop(0,'rgba(18,10,4,.8)');gr.addColorStop(.5,'rgba(30,18,8,.6)');gr.addColorStop(.72,'rgba(150,120,80,.5)');gr.addColorStop(1,'rgba(90,66,40,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);g.fillStyle='rgba(40,28,14,.7)';for(let i=0;i<26;i++){const a=i*2.4,r=40+(i*7)%22;g.fillRect(64+Math.cos(a)*r,64+Math.sin(a)*r,4,4)}});
+    const pud=canvasTex(128,128,(g)=>{g.fillStyle='rgba(120,140,150,.45)';g.beginPath();g.ellipse(64,64,58,34,.3,0,7);g.fill();g.strokeStyle='rgba(220,235,240,.4)';g.lineWidth=3;g.beginPath();g.ellipse(52,58,24,10,.3,0,7);g.stroke()});
+    const track=canvasTex(64,256,(g)=>{g.fillStyle='rgba(30,18,8,.45)';for(let y=0;y<256;y+=16){g.fillRect(6,y,14,9);g.fillRect(44,y,14,9)}});
+    const inTrench=(z)=>Math.abs(z-(ZP+2.2))<3.4||Math.abs(z-(ZD-1.5))<3.2;
+    for(let i=0;i<46;i++){const x=-34+(i*17.3)%68,z=-40+(i*11.7)%60;if(inTrench(z))continue;const s=2+(i%4)*.9;decal(i%3===2?pud:crater,s,s,x,.012+(i%7)*.001,z,i)}
+    for(const [x,z,ry] of[[-24,-22,.4],[3,-30,-.3],[23,-16,.9],[-9,-34,0]])decal(track,2.6,13,x,.022,z,ry);
+    const shell=new THREE.CylinderGeometry(.07,.07,.34,6),brass=M(0xd4a840);
+    for(let i=0;i<90;i++){const c=new THREE.Mesh(shell,brass);c.position.set(-18+(i*7.13)%36,.09,ZP-1+(i*3.37)%6);c.rotation.set(Math.PI/2,0,i*1.7);scene.add(c)}
+    const grass=new THREE.ConeGeometry(.1,.55,4),gm=M(0x8a7a3a);
+    for(let i=0;i<70;i++){const x=-36+(i*23.9)%72,z=-44+(i*9.31)%66;if(inTrench(z))continue;for(let q=0;q<3;q++){const c=new THREE.Mesh(grass,gm);c.position.set(x+(q-1)*.18,.24,z+(q%2)*.14);c.rotation.z=(q-1)*.4;scene.add(c)}}
+    for(const [x,z] of[[-34,-26],[-29,-38],[33,-28],[28,-40],[-36,4],[36,2]]){const wd=M(0x2a1c10);BX(.6,3.2,.6,wd,x,1.6,z);BX(.24,1.5,.24,wd,x+.5,2.6,z).rotation.z=-.8;BX(.2,1.1,.2,wd,x-.45,2,z).rotation.z=.9}
+    for(const [x,z] of[[-33,14],[-31.6,15.4],[33,13],[31.4,15],[34,16]]){CY(.65,.65,1.5,M(0x4a5a3a),x,.75,z,null,14);CY(.68,.68,.1,M(0x2a2a22),x,1.15,z,null,14);CY(.68,.68,.1,M(0x2a2a22),x,.35,z,null,14)}}
   /* 경고 표지 */
   for(const sx of [-31,31])BX(.3,2,.3,M(0x888),sx,1,-3);
   /* 보급고 */
@@ -150,6 +164,14 @@ function run(root,ctx){return new Promise(resolve=>{
     else{BX(.8,.55,.6,M(it.col),0,0,0,g);BX(.84,.08,.64,M(0x2a2a22),0,.2,0,g);BX(.84,.08,.64,M(0x2a2a22),0,-.2,0,g);
       if(type==='med'){BX(.34,.1,.07,MB(0xffffff),0,.02,.33,g);BX(.1,.34,.07,MB(0xffffff),0,.02,.33,g)}else{BX(.5,.06,.07,M(0x2a2a22),0,.05,.32,g)}}
     g.scale.setScalar(sc||1);return g}
+
+  /* 보급고: 바닥 구획 글자 · 담장 위 모래주머니와 등불 · 사이 탄약 상자 */
+  {const stencil=(t,col)=>canvasTex(256,128,(g)=>{g.strokeStyle=col;g.lineWidth=8;g.setLineDash([22,12]);g.strokeRect(8,8,240,112);g.setLineDash([]);g.fillStyle=col;g.font='900 54px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,128,66)});
+    for(const s of STN){const m=new THREE.Mesh(new THREE.PlaneGeometry(4.6,2.1),new THREE.MeshBasicMaterial({map:stencil(s.type==='ammo'?'탄 약':s.type==='shell'?'포 탄':'구 급','rgba(255,244,214,.9)'),transparent:true,depthWrite:false}));
+      m.rotation.x=-Math.PI/2;m.position.set(s.x,.1,ZD+4.3);scene.add(m)}
+    const bag=[M(0x9a845a),M(0x86724c)],wz=ZD+6.3;
+    for(let i=0,x=-19.2;x<=19.2;x+=1.3,i++){const b=BX(1.2,.4,.62,bag[i%2],x,1.31,wz);b.rotation.y=((i%3)-1)*.08;if(i%6===3){CY(.16,.16,.42,M(0x2a2a22),x,1.72,wz,null,8);CY(.11,.11,.22,MB(0xffd070),x,1.72,wz,null,8);CY(.2,.2,.08,M(0x2a2a22),x,1.96,wz,null,8)}}
+    for(const x of[-17,-12,-5.6,5.6,12,17].filter(x=>STN.every(s=>Math.abs(s.x-x)>3.4))){BX(1.5,.7,1,M(0x55603a),x,.36,ZD+4.6);BX(1.55,.1,1.05,M(0x2a2a22),x,.56,ZD+4.6);BX(1.2,.5,.8,M(0x6a744a),x+.15,.96,ZD+4.6).rotation.y=.18}}
 
   /* ---- 캐릭터 ---- */
   const look=ctx.look||SS.look||null;

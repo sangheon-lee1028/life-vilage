@@ -138,6 +138,15 @@ function run(root,ctx){return new Promise(resolve=>{
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(kind[I(c,r)]===2){let near=false;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const rr=r+a,cc=c+b;if(rr>=0&&cc>=0&&rr<ROWS&&cc<COLS&&kind[I(cc,rr)]!==2)near=true}if(!near)continue;BX(T,1.9,T,wm,wx(c),.95,wz(r));BX(T+.04,.12,T+.04,M(0x2a2420),wx(c),1.93,wz(r))}
   for(let c=3;c<COLS-2;c+=6){const gx=wx(c);BX(2.4,1.1,.06,MB(0xff9a3a,{transparent:true,opacity:.75}),gx,1.15,T+.04);BX(2.6,.12,.1,M(0x2a2018),gx,1.75,T+.05);BX(2.6,.12,.1,M(0x2a2018),gx,.55,T+.05)}
   for(const d of DOORS){const x=wx(d[0]),z=wz(d[1]);BX(.18,1.9,T,M(0x4a3020),x-T/2+.09,.95,z);BX(.18,1.9,T,M(0x4a3020),x+T/2-.09,.95,z)}
+  /* 벽 윗면 마감 · 액자 · 바닥에 흩어진 살림 (밟고 지나간다) */
+  {const cap_=M(0x3a2e24),trim=MB(0xb8905a);const art=[0,1,2].map(k=>canvasTex(96,72,(g,w,h)=>{g.fillStyle='#5a3a1e';g.fillRect(0,0,w,h);g.fillStyle=['#8ab8d8','#e8c890','#c8a0b8'][k];g.fillRect(7,7,w-14,h-14);g.fillStyle=['#4a7a4a','#a85a3a','#5a4a8a'][k];g.beginPath();g.moveTo(7,h-7);g.lineTo(36,26);g.lineTo(58,h-7);g.lineTo(72,36);g.lineTo(w-7,h-7);g.fill();g.fillStyle='#fff4b0';g.beginPath();g.arc(72,20,7,0,7);g.fill()}));
+    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const i=I(c,r);if(kind[i]===2){let near=false;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const rr=r+a,cc=c+b;if(rr>=0&&cc>=0&&rr<ROWS&&cc<COLS&&kind[I(cc,rr)]!==2)near=true}if(!near)continue;
+          BX(T,.08,T,cap_,wx(c),1.94,wz(r));if(r+1<ROWS&&kind[I(c,r+1)]!==2){BX(T,.04,.07,trim,wx(c),1.99,wz(r)+T/2-.04);if((c*7+r*3)%4===0){const p=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.82),new THREE.MeshLambertMaterial({map:art[(c+r)%3]}));p.position.set(wx(c),1.2,wz(r)+T/2+.015);scene.add(p)}}continue}
+        if(kind[i]!==0||core[i])continue;const k=(c*31+r*17)%19,x=wx(c),z=wz(r);
+        if(k===1)for(let q=0;q<3;q++)BX(.34,.015,.46,M(0xd8d0c0),x-.4+q*.35,.02+q*.004,z-.3+q*.28).rotation.y=q*1.4+c;
+        else if(k===5)for(const s of[-1,1]){BX(.2,.1,.42,M(0x7a3a2a),x+s*.16,.05,z+s*.05).rotation.y=c+s*.25}
+        else if(k===9){for(let q=0;q<3;q++)BX(.44,.09,.32,M([0x3a5a8a,0x8a3a4a,0x4a7a4a][q]),x+.4,.05+q*.09,z+.4).rotation.y=q*.4+r}
+        else if(k===13){const cu=BX(.55,.14,.55,M([0x8a4a6a,0x4a6a8a][c%2]),x-.35,.08,z+.35);cu.rotation.y=r}}}
   /* 가구 */
   const furn=[];
   FURN.forEach((f,k)=>{const x=wx(f[0]),z=wz(f[1]),i=I(f[0],f[1]),t=k%3;let m;

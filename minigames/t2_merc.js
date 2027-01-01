@@ -64,6 +64,24 @@ function run(root,ctx){return new Promise(resolve=>{
     const x=tx(c),z=tz(r),h=(r*5+c*11)%9,H=1.7+(h%3)*.5,col=ccol[(Math.floor(r/2)*3+Math.floor(c/2))%5];
     const m=BX(T*.98,H,T*.98,ML(col),x,H/2,z),extra=[];for(let k=-1;k<=1;k++)extra.push(BX(.08,H*.86,.05,ML(0x1a1e22),x+k*.6,H/2,z+T/2));
     walls.push({m,x,z,col,extra})}
+  /* 야적장 바닥: 콘크리트 판 · 노란 선 · 기름 얼룩 · 웅덩이 · 맨홀 */
+  {const PX=40,c=document.createElement('canvas');c.width=COLS*PX;c.height=ROWS*PX;const g=c.getContext('2d');g.fillStyle='#4a5056';g.fillRect(0,0,c.width,c.height);
+    for(let i=0;i<9000;i++){g.fillStyle=i%2?'rgba(255,255,255,.07)':'rgba(0,0,0,.2)';g.fillRect((i*137.51)%c.width,(i*71.37)%c.height,2,2)}
+    g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=2;for(let x=0;x<=c.width;x+=PX*2){g.beginPath();g.moveTo(x,0);g.lineTo(x,c.height);g.stroke()}for(let y=0;y<=c.height;y+=PX*2){g.beginPath();g.moveTo(0,y);g.lineTo(c.width,y);g.stroke()}
+    const solid=(r,k)=>r<0||k<0||r>=ROWS||k>=COLS||tile(r,k)==='#';
+    for(let r=0;r<ROWS;r++)for(let k=0;k<COLS;k++){if(solid(r,k))continue;const x=k*PX,y=r*PX;g.fillStyle='rgba(240,190,40,.55)';
+      if(solid(r-1,k))g.fillRect(x,y+3,PX,3);if(solid(r+1,k))g.fillRect(x,y+PX-6,PX,3);if(solid(r,k-1))g.fillRect(x+3,y,3,PX);if(solid(r,k+1))g.fillRect(x+PX-6,y,3,PX);
+      const h=(r*31+k*17)%23;if(h===2){g.fillStyle='rgba(10,8,6,.5)';g.beginPath();g.ellipse(x+20,y+20,15,11,.7,0,7);g.fill()}
+      else if(h===6){g.fillStyle='rgba(110,160,220,.34)';g.beginPath();g.ellipse(x+20,y+20,17,9,.3,0,7);g.fill()}
+      else if(h===10){g.fillStyle='#262a30';g.beginPath();g.arc(x+20,y+20,9,0,7);g.fill();g.strokeStyle='#6a7078';g.lineWidth=2;g.stroke()}
+      else if(h===15){g.strokeStyle='rgba(240,190,40,.45)';g.lineWidth=5;for(let q=0;q<4;q++){g.beginPath();g.moveTo(x+4+q*10,y+30);g.lineTo(x+14+q*10,y+10);g.stroke()}}
+      else if(h===19){g.fillStyle='rgba(235,235,225,.35)';g.font='bold 22px monospace';g.textAlign='center';g.fillText(String.fromCharCode(65+(r%6))+(k%9),x+20,y+28)}}
+    const f=new THREE.Mesh(new THREE.PlaneGeometry(COLS*T,ROWS*T),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(c)}));f.rotation.x=-Math.PI/2;f.position.y=.005;scene.add(f)}
+  /* 컨테이너 지붕 골 · 테두리 (가릴 때 함께 사라지게 extra 에 담는다) */
+  walls.forEach((w,i)=>{const H=w.m.position.y*2,x=w.x,z=w.z,add=m=>(w.extra.push(m),m),rim=ML(0x2a2e34),rib=ML(w.col);
+    for(const s of[-1,1]){add(BX(T*.98,.12,.14,rim,x,H+.06,z+s*(T*.49-.07)));add(BX(.14,.12,T*.98,rim,x+s*(T*.49-.07),H+.06,z))}
+    for(let k=-2;k<=2;k++)add(BX(.16,.07,T*.8,rib,x+k*.44,H+.035,z));
+    if(i%7===3)add(BX(1.1,.5,.8,ML(0x8a6a3a),x,H+.3,z))});
   for(const [c,r] of[[1,6],[7,12],[13,6],[18,16],[2,20],[14,20],[18,1],[7,25]]){const x=tx(c)-T*.45,z=tz(r)-T*.45;BX(.1,3,.1,ML(0x3a3e48),x,1.5,z);BX(.4,.16,.4,MB(0xfff0c0),x,3.05,z);
     const d=new THREE.Mesh(new THREE.CircleGeometry(2.4,18),MB(0xfff0c0,{transparent:true,opacity:.1,depthWrite:false}));d.rotation.x=-Math.PI/2;d.position.set(x+1,.02,z+1);scene.add(d)}
   const lx=tx(LEDGER[0]),lz=tz(LEDGER[1]);BX(1.3,.7,.8,ML(0x5a4030),lx,.35,lz);const ledger=BX(.6,.18,.45,MB(0xff4a5a),lx,.8,lz);

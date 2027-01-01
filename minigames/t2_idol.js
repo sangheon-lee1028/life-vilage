@@ -190,6 +190,13 @@ function run(root,ctx){return new Promise(resolve=>{
   BX(22,.3,.3,M(0x1a1430),0,6.6,-6.2);for(let i=0;i<9;i++)SPH(.22,MB([0xff4aa8,0x4ae0ff,0xffd447][i%3]),-10+i*2.5,6.4,-6.1);
   BX(1.5,3.4,1.4,M(0x14101e),-10.6,1.7,-6.3);BX(1.5,3.4,1.4,M(0x14101e),10.6,1.7,-6.3);
   const beams=[];for(let i=0;i<5;i++){const geo=new THREE.CylinderGeometry(.05,1.3,8,14,1,true);geo.translate(0,-4,0);const m=new THREE.Mesh(geo,MA([0xff4aa8,0x4ae0ff,0xffd447,0xff4aa8,0x4ae0ff][i],.07));m.position.set(-8+i*4,6.5,-6);m.userData.ph=i*1.3;scene.add(m);beams.push(m)}
+  /* 무대 바닥 별 · 색종이 · 스피커 탑 · 옆 전광판 · 발밑 조명 */
+  {const star=canvasTex(512,512,(g)=>{const c=256;g.strokeStyle='rgba(255,220,120,.75)';g.lineWidth=8;g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?96:236;g.lineTo(c+Math.cos(a)*r,c+Math.sin(a)*r)}g.closePath();g.stroke();g.fillStyle='rgba(255,90,190,.22)';g.fill()});
+    flat(new THREE.PlaneGeometry(5.6,5.6),new THREE.MeshBasicMaterial({map:star,transparent:true,depthWrite:false}),0,.055,0);
+    for(let i=0;i<150;i++){const x=-10.3+(i*7.37)%20.6,z=-6.3+(i*3.91)%12.6;flat(new THREE.PlaneGeometry(.18,.1),MB([0xff4aa8,0x4ae0ff,0xffd447,0x8aff9a,0xc89aff][i%5]),x,.015,z).rotation.z=i*1.9}
+    for(const s of[-1,1]){for(const z of[-3.6,.2,4]){const x=s*12.2;for(let k=0;k<3;k++){BX(1.4,1.1,1.3,M(0x16121f),x,.56+k*1.14,z);for(const dy of[-.24,.26]){const c=CY(dy<0?.3:.17,dy<0?.3:.17,.08,M(0x3a3450),x-s*.72,.56+k*1.14+dy,z,scene,16);c.rotation.z=Math.PI/2}}BX(1.44,.07,1.34,MB(s<0?0xff4aa8:0x4ae0ff),x,3.46,z)}
+        for(let k=0;k<14;k++)BX(.18,.34,.3,MB([0xff4aa8,0xffd447,0x4ae0ff][(k+(s>0?1:0))%3]),s*14.2,.3+k*.42,-6.4)}
+    for(let i=0;i<22;i++){const x=-10.5+i;BX(.5,.16,.3,M(0x1a1628),x,.1,7.05);SPH(.09,MB(i%2?0xfff0c0:0xff9ad0),x,.22,7.0)}}
   /* 레일 */
   BX(.3,.12,10,M(0x2a2540),-10.7,.06,0);BX(.3,.12,10,M(0x2a2540),10.7,.06,0);BX(17,.12,.3,M(0x2a2540),0,.06,7.3);
   /* 객석 */

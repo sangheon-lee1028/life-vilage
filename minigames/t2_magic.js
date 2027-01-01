@@ -130,6 +130,17 @@ function run(root,ctx){return new Promise(resolve=>{
   for(const sz of[-1,1])BX(.5,8.2,.5,gold,0,4,sz*(H*T/2+1.5));BX(.5,.5,H*T+3.4,gold,0,8,0);BX(.5,.5,H*T+3.4,gold,0,.1,0);
   for(let i=0;i<7;i++){const o=new THREE.Mesh(new THREE.SphereGeometry(.34,10,8),gold);o.position.set(0,8.4,(i-3)*(H*T+3)/6);scene.add(o)}
   const mglow=new THREE.PointLight(0xcfe8ff,.9,16);mglow.position.set(0,4,0);scene.add(mglow);
+  /* 별무늬 바닥 · 무대 테두리 전구 · 옆 커튼 · 모자와 카드 */
+  {const sky=canvasTex(1024,720,(g,w,h)=>{g.fillStyle='#231630';g.fillRect(0,0,w,h);for(let i=0;i<190;i++){const x=(i*137.5)%w,y=(i*71.3)%h,r=2+i%4;g.fillStyle=i%7?'rgba(255,220,140,.4)':'rgba(140,220,255,.55)';g.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,q=k%2?r*.8:r*2.6;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.fill()}g.strokeStyle='rgba(224,176,64,.28)';g.lineWidth=5;for(const r of[150,240,330]){g.beginPath();g.arc(w/2,h/2,r,0,7);g.stroke()}});
+    const f=new THREE.Mesh(new THREE.PlaneGeometry(56,40),new THREE.MeshLambertMaterial({map:sky}));f.rotation.x=-Math.PI/2;f.position.y=-.015;f.receiveShadow=true;scene.add(f);
+    const bulb=new THREE.SphereGeometry(.13,8,6),bm=[0xfff0b0,0xff9a60].map(c=>new THREE.MeshBasicMaterial({color:c}));
+    const put=(x,z,i)=>{const m=new THREE.Mesh(bulb,bm[i%2]);m.position.set(x,.14,z);scene.add(m)};
+    for(const x0 of[xL,xM]){const x1=x0+W*T+.25,hz=H*T/2+.25;let i=0;for(let x=x0-.25;x<=x1+.01;x+=(x1-x0+.25)/10){put(x,-hz,i);put(x,hz,i);i++}for(let z=-hz;z<=hz+.01;z+=hz/4){put(x0-.25,z,i);put(x1,z,i);i++}}
+    const ex=Math.max(Math.abs(xL),Math.abs(xM+W*T))+2.2;
+    for(const s of[-1,1]){for(let i=0;i<6;i++)BX(.9,11-i*.1,1.5,M(i%2?0x8a1428:0x6a0c1e),s*(ex+2.4+(i%2)*.3),5.5,-H*T/2-4+i*1.4,null,false);BX(1.2,.3,8.6,gold,s*(ex+2.3),3.4,-H*T/2-.5,null,false);
+      const hx=s*ex,hz=H*T/2-.6;BX(2,.12,2,M(0x14101c),hx,.06,hz);const hat=new THREE.Mesh(new THREE.CylinderGeometry(.62,.55,1.2,20),M(0x14101c));hat.position.set(hx,.7,hz);scene.add(hat);const band=new THREE.Mesh(new THREE.CylinderGeometry(.6,.58,.24,20),M(0xc83a4a));band.position.set(hx,.42,hz);scene.add(band);
+      for(const k of[-1,1]){BX(.16,.8,.1,M(0xf4f0f4),hx+k*.18,1.6,hz).rotation.z=-k*.18}
+      for(let i=0;i<5;i++){const c=canvasTex(64,92,(g,w,h)=>{g.fillStyle='#fffaf0';g.fillRect(0,0,w,h);g.font='44px serif';g.textAlign='center';g.fillStyle=i%2?'#c82a3a':'#14101c';g.fillText(['♠','♥','♣','♦','♠'][i],32,60);g.font='bold 18px serif';g.fillText('A',12,20)});const m=new THREE.Mesh(new THREE.PlaneGeometry(.9,1.3),new THREE.MeshLambertMaterial({map:c}));m.rotation.x=-Math.PI/2;m.rotation.z=(i-2)*.3*s;m.position.set(hx+(i-2)*.42,.03+i*.004,-H*T/2+1.4+Math.abs(i-2)*.16);scene.add(m)}}}
   /* 붉은 벨벳 커튼(뒤) · 관객석(앞) */
   for(let i=0;i<14;i++){const c=BX(2.4,13,.8,M(i%2?0x8a1428:0x6a0c1e),-16+i*2.5,6.5,-H*T/2-7,null,false);c.scale.x=.9+.1*Math.sin(i)}
   BX(60,2,2,M(0x4a0a16),0,12,-H*T/2-6.8,null,false);

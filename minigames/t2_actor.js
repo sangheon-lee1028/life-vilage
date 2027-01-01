@@ -164,6 +164,16 @@ function run(root,ctx){return new Promise(resolve=>{
   /* 장식 카메라 · 슬레이트 */
   const dcam=new THREE.Group();dcam.position.set(-8.8,0,5.6);scene.add(dcam);[[-.3,-.3],[.3,-.3],[0,.4]].forEach(p=>BX(.06,1.3,.06,M(0x44464e),p[0],.65,p[1],dcam));BX(.8,.55,1.1,M(0x15151a),0,1.5,0,dcam);const dcl=CY(.2,.2,.5,M(0x0a0a10),0,1.5,-.8,dcam,10);dcl.rotation.x=Math.PI/2;const dled=new THREE.Mesh(US,MB(0xff3030));dled.scale.setScalar(.07);dled.position.set(.3,1.82,.2);dcam.add(dled);
   const dcam2=dcam.clone();dcam2.position.set(8.8,0,5.6);dcam2.rotation.y=-.3;scene.add(dcam2);dcam.rotation.y=.3;
+  /* 촬영장 꾸밈: 바닥 별 · 커튼 · 전구 · 감독 의자 · 조명 스탠드 */
+  {const star=canvasTex(512,512,(g,w,h)=>{const c=256;g.strokeStyle='rgba(255,214,110,.55)';g.lineWidth=7;for(const r of[236,214]){g.beginPath();g.arc(c,c,r,0,7);g.stroke()}g.fillStyle='rgba(255,214,110,.16)';g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?80:200;g.lineTo(c+Math.cos(a)*r,c+Math.sin(a)*r)}g.closePath();g.fill();g.stroke();for(let i=0;i<24;i++){const a=i*Math.PI/12;g.fillStyle='rgba(255,240,190,.7)';g.beginPath();g.arc(c+Math.cos(a)*225,c+Math.sin(a)*225,5,0,7);g.fill()}});
+    flat(new THREE.PlaneGeometry(9,9),new THREE.MeshBasicMaterial({map:star,transparent:true,depthWrite:false}),0,.012,-.2);
+    const curtain=canvasTex(256,128,(g,w,h)=>{for(let x=0;x<w;x+=4){const v=Math.sin(x/w*Math.PI*16);g.fillStyle=`rgb(${120+v*55|0},${18+v*10|0},${44+v*18|0})`;g.fillRect(x,0,4,h)}g.fillStyle='#e0b848';g.fillRect(0,h-16,w,7)});
+    {const p=new THREE.Mesh(new THREE.PlaneGeometry(23,2),M(0xffffff,{map:curtain}));p.position.set(0,6.4,-7.7);scene.add(p)}
+    for(let i=0;i<30;i++){const b=new THREE.Mesh(US,MB(i%2?0xfff2b0:0xffb060));b.scale.setScalar(.11);b.position.set(-11+i*.76,5.62,-7.35);scene.add(b)}
+    for(const sd of[-1,1]){const x=sd*10.2;
+      for(const dz of[-.35,.35])for(const dx of[-.35,.35])BX(.08,.9,.08,M(0x8a6a4a),x+dx,.45,1.4+dz);BX(.9,.1,.85,M(0xc83a4a),x,.92,1.4);BX(.1,.7,.85,M(0xc83a4a),x+sd*.42,1.35,1.4);
+      for(const z of[-4.6,3.4]){CY(.05,.05,2.6,M(0x4a4e58),x+sd*.3,1.3,z,null,8);CY(.5,.5,.08,M(0x2a2c34),x+sd*.3,.04,z);BX(.4,.7,.9,M(0x1a1c24),x+sd*.3,2.75,z);BX(.06,.54,.74,MB(0xfff4d8),x+sd*.07,2.75,z)}
+      for(let k=0;k<3;k++)BX(.9,.22,.9,M([0x3a4a6a,0x6a3a4a,0x3a5a4a][k]),x,.12+k*.23,-2)}}
   /* 큰 원형 조명(Act 3) */
   const bigC=new THREE.Group();scene.add(bigC);bigC.visible=false;flat(new THREE.RingGeometry(5.0,5.35,64),MA(0xffe9a8,.8),0,.07,0,bigC);flat(new THREE.CircleGeometry(5.0,48),MA(0xffe9a8,.1),0,.05,0,bigC);const bigBeam=new THREE.Mesh(new THREE.CylinderGeometry(5,5.2,10,32,1,true),MA(0xffe9a8,.06));bigBeam.position.y=5;bigC.add(bigBeam);
   /* 그림자 */

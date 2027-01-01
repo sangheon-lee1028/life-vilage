@@ -166,6 +166,18 @@ function run(root,ctx){return new Promise(resolve=>{
   function crowdUpdate(t){crowd.forEach((p,i)=>{const j=cheer>.02?Math.max(0,Math.sin(t*8+p.ph))*.6*cheer:0;dummy.position.set(p.x,p.y+j,p.z);dummy.updateMatrix();cB.setMatrixAt(i,dummy.matrix);dummy.position.y=p.y+.75+j;dummy.updateMatrix();cH.setMatrixAt(i,dummy.matrix)});cB.instanceMatrix.needsUpdate=true;cH.instanceMatrix.needsUpdate=true}
   const board=canvasTex(512,128,(g,w,h)=>{g.fillStyle='#10163a';g.fillRect(0,0,w,h);g.fillStyle='#7ab0ff';g.font='bold 54px sans-serif';g.textAlign='center';g.fillText('GRAND FINAL',w/2,64);g.fillStyle='#ffd23f';g.font='bold 34px sans-serif';g.fillText('ARCANE ARENA · SET 5',w/2,108)});
   for(const [x,z,ry] of [[0,-34,0],[34,0,-Math.PI/2],[-34,0,Math.PI/2]]){const bd=new THREE.Mesh(new THREE.PlaneGeometry(24,6),new THREE.MeshBasicMaterial({map:board}));bd.position.set(x,12,z);bd.rotation.y=ry;scene.add(bd);BX(25,7,.4,M(0x0c1024),x*1.0,12,z+(ry===0?-.4:0))}
+  /* 바닥 육각 무늬 · 라인 LED · 바깥 선수석 · 깃발 · 조명 기둥 빛 */
+  {const hex=canvasTex(1024,1024,(g)=>{g.strokeStyle='rgba(110,190,255,.2)';g.lineWidth=2;const R=38,H=R*Math.sqrt(3);for(let c=0,x=0;x<1070;x+=R*1.5,c++)for(let y=(c%2)*H/2;y<1070;y+=H){g.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;g.lineTo(x+Math.cos(a)*R,y+Math.sin(a)*R)}g.closePath();g.stroke();if((c*7+Math.round(y/H))%11===0){g.fillStyle='rgba(255,110,200,.14)';g.fill()}}
+      const tri=(z,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(512,z-70);g.lineTo(572,z+34);g.lineTo(452,z+34);g.closePath();g.fill()};tri(132,'rgba(255,90,140,.35)');tri(892,'rgba(80,220,255,.35)')});
+    const f=new THREE.Mesh(new THREE.CircleGeometry(R_ARENA-.4,48),new THREE.MeshBasicMaterial({map:hex,transparent:true,depthWrite:false}));f.rotation.x=-Math.PI/2;f.position.y=.015;scene.add(f);
+    for(const [r,c] of[[R_ARENA+1.05,0xff4aa8],[R_ARENA+4.6,0x4ae0ff],[R_ARENA+6.4,0x6a5aff]]){const t=new THREE.Mesh(new THREE.TorusGeometry(r,.09,6,90),MB(c));t.rotation.x=Math.PI/2;t.position.y=.02;scene.add(t)}
+    const apron=new THREE.Mesh(new THREE.RingGeometry(R_ARENA+.8,R_ARENA+7.4,64),M(0x161a38));apron.rotation.x=-Math.PI/2;apron.position.y=-.3;scene.add(apron);
+    for(let i=0;i<20;i++){const a=i/20*6.283+.05,r=R_ARENA+3,x=Math.cos(a)*r,z=Math.sin(a)*r,col=i%2?0xff4aa8:0x4ae0ff;const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=Math.atan2(-x,-z);scene.add(g);
+      BX(2.2,.14,.9,M(0x2a2f55),0,.7,0,g);BX(2,.65,.1,M(0x1a1d38),0,.33,.38,g);BX(1,.6,.07,M(0x10121f),0,1.2,.1,g);BX(.9,.5,.02,MB(col),0,1.2,.05,g);BX(.6,.06,.2,MB(0xd8e0ff),0,.8,-.2,g);BX(.6,1.2,.16,M(col),0,.7,-.85,g);BX(2.24,.05,.05,MB(col),0,.62,.46,g)}
+    const flagT=c=>canvasTex(96,192,(g,w,h)=>{g.fillStyle=c;g.beginPath();g.moveTo(0,0);g.lineTo(w,0);g.lineTo(w,h-34);g.lineTo(w/2,h);g.lineTo(0,h-34);g.fill();g.fillStyle='#fff';g.font='900 56px sans-serif';g.textAlign='center';g.fillText('★',w/2,92)});
+    const FT=[flagT('#c8307a'),flagT('#1a7ab0')];
+    for(let i=0;i<10;i++){const a=i/10*6.283+.2+.314,r=R_ARENA+5.6,x=Math.cos(a)*r,z=Math.sin(a)*r;BX(.14,5,.14,M(0x8a90c8),x,2.5,z);const m=new THREE.Mesh(new THREE.PlaneGeometry(1.5,3),new THREE.MeshBasicMaterial({map:FT[i%2],transparent:true,side:THREE.DoubleSide}));m.position.set(x,3.4,z);m.rotation.y=Math.atan2(-x,-z);scene.add(m)}}
+
   /* 넥서스 코어 */
   const nexus={g:new THREE.Group(),x:0,z:-13.5,hp:300,maxhp:300,kind:'nexus',alive:true,frost:0,shock:0,slow:0,stag:0,shield:true,r:1.6,name:'넥서스',flash:0};
   nexus.g.position.set(0,0,-13.5);scene.add(nexus.g);CY(2.2,2.8,1,M(0x30346a),0,.5,0,nexus.g,8);

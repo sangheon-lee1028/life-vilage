@@ -91,6 +91,19 @@ function run(root,ctx){return new Promise(resolve=>{
   const myJet=mkJet(0xaeb9cc,0x55627e);myJet.position.set(0,16.6,100);deck.add(myJet);
   for(const s of[-1,1]){BX(myJet,.3,2.2,.3,ML(0x222228),s*2,-2,2.5);mesh(new THREE.SphereGeometry(.55,8,6),ML(0x111114),myJet,s*2,-2.9,2.5)}BX(myJet,.3,2.2,.3,ML(0x222228),0,-2,-6);
   const parked=mkJet(0x8a94a8,0x424c66);parked.position.set(-22,16.6,20);parked.rotation.y=.5;deck.add(parked);
+  /* 갑판: 분사 가림판 · 갑판 번호 · 고정 고리 · 무장 수레 · 견인차 · 안전망 · 레이더 */
+  {const D=13.52,dk=ML(0x22262e),yl=MB(0xffd447),rd=MB(0xe0503a);
+    for(const x of[-5,0,5]){const b=BX(deck,4.8,3,.4,ML(0x3a424c),x,14.6,122);b.rotation.x=.5;BX(b,4.4,.3,.5,yl,0,1.3,0)}
+    const num=ctx2=>ctex(256,256,g=>{g.fillStyle='#f4f4f4';g.font='900 170px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ctx2,128,136)});
+    const n=mesh(new THREE.PlaneGeometry(16,16),new THREE.MeshBasicMaterial({map:num('07'),transparent:true,depthWrite:false}),deck,-18,D+.08,66);n.rotation.x=-Math.PI/2;
+    for(let z=-100;z<=125;z+=12)for(const x of[-25,-15,15])mesh(new THREE.CylinderGeometry(.35,.35,.08,8),dk,deck,x,D,z);
+    for(const x of[-13,13])for(let z=-100;z<120;z+=6)BX(deck,.6,.06,3,rd,x,D+.02,z);
+    for(const [x,z] of[[17,96],[19,72],[-24,88]]){BX(deck,3,.6,5,ML(0xd8a030),x,14.1,z);for(let i=-1;i<=1;i++){const m=mesh(new THREE.CylinderGeometry(.3,.3,5.4,8),ML(0xe8ecf2),deck,x+i*.8,14.7,z);m.rotation.x=Math.PI/2;BX(deck,.5,.5,.6,rd,x+i*.8,14.7,z-2.6)}for(const dx of[-1.6,1.6])for(const dz of[-1.8,1.8]){const w=mesh(new THREE.CylinderGeometry(.5,.5,.4,10),dk,deck,x+dx,13.9,z+dz);w.rotation.z=Math.PI/2}}
+    for(const [x,z] of[[-19,108],[18,48]]){BX(deck,3.4,1.4,6,ML(0xe8c030),x,14.5,z);BX(deck,3,1.4,2,ML(0x2a3a5a),x,15.8,z+1.6);glow(deck,x,16.9,z+1.6,2)}
+    for(let z=-140;z<=128;z+=8)for(const x of[-31.6,31.6]){BX(deck,.25,2.2,.25,ML(0xc8ccd4),x,14.4,z);BX(deck,.12,.12,8,ML(0xc8ccd4),x,15.4,z+4)}
+    const dish=mesh(new THREE.SphereGeometry(4,14,8,0,6.283,0,1),ML(0xd8dee8),deck,27,56,22);dish.material.side=THREE.DoubleSide;dish.rotation.x=1.9;
+    for(let r=0;r<2;r++)for(let i=0;i<5;i++)BX(deck,.2,2,2.4,MB(0xbfe4ff),19.9,30+r*6,20+i*4.6);
+    const flag=BX(deck,.2,3,5,rd,27,66,32.6)}
   const look=ctx.look||SS.look||null,male=ctx.male!==undefined?ctx.male:(SS.male!==undefined?SS.male:true);
   let pilot=null,crew=null;
   try{if(W3.person){pilot=W3.person({male,age:Math.max(24,Math.min(36,SS.age||30)),skin:look&&look.skin?look.skin:0xffdcc0,hair:look&&look.hair?look.hair:undefined,look,costume:'전투기 조종사',noProp:true,outfit:{top:0x5a6a44,bottom:0x4a5a38,shoe:0x222018,jacket:0x6a7a4e,tie:null,ribbon:null,skirt:false}});

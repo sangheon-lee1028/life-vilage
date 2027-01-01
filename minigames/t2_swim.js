@@ -241,6 +241,14 @@ function run(root,ctx){return new Promise(resolve=>{
       const tri=new THREE.BufferGeometry();tri.setAttribute('position',new THREE.Float32BufferAttribute([0,1.1,0,0,5.5,0,0,1.1,-2.4, 0,1.1,.15,0,4.6,.15,0,1.1,1.9],3));tri.computeVertexNormals();g.add(new THREE.Mesh(tri,M([0xffffff,0xffe27a,0xff8a6a][i%3],{side:THREE.DoubleSide,emissive:0x333333})));bobbers.push({g,ph:i})}
     {const g=new THREE.Group();g.position.set(-36,0,-FIN-18);scene.add(g);CY(3.4,4.4,2,M(0x7a7e88),0,1,0,g,12);for(let k=0;k<5;k++)CY(1.5-k*.14,1.64-k*.14,2.2,M(k%2?0xff3a2a:0xf8f8f8),0,3+k*2.2,0,g,14);const l=glowS(0xfff0a0,7);l.position.y=14.4;g.add(l)}}
   for(let i=0;i<40;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.09,6,5),MB(0xdffaff,{transparent:true,opacity:.8}));m.visible=false;scene.add(m);deco.bub.push({m,life:0})}
+  /* 응원 배와 깃발 부표 · 열기구 · 구름 · 출발 부잔교 */
+  {const COL=[0xff4a5a,0xffd23f,0x4ac86a,0x4a8aff,0xc06aff];
+    for(let i=0,z=-6;z>-FIN;z-=22,i++)for(const s of[-1,1]){const x=s*(XW+3.4);CY(.5,.6,.5,M(0xffffff),x,.1,z,null,10);CY(.06,.06,3.2,M(0xe8e8f0),x,1.9,z,null,6);const f=BX(1.1,.65,.05,MB(COL[(i+(s>0?2:0))%5]),x+.6,3.1,z);
+      if(i%2===(s>0?0:1)){const bx=s*(XW+7.5),bz=z-9;BX(2.2,.7,3.6,M(COL[(i+1)%5]),bx,.25,bz);BX(2.3,.18,3.7,M(0xffffff),bx,.66,bz);for(let k=0;k<3;k++){BX(.45,.7,.35,M(COL[(i+k+2)%5]),bx,1.1,bz-1.1+k*1.1);SP(.24,M(0xffdcc0),bx,1.66,bz-1.1+k*1.1);BX(.1,.55,.1,M(0xffdcc0),bx-s*.3,1.6,bz-1.1+k*1.1).rotation.z=s*.5}}}
+    for(const s of[-1,1]){BX(3,.35,12,M(0xb8905a),s*(XW+4.6),.15,4);for(let k=0;k<5;k++){CY(.18,.18,1,M(0x6a4a2a),s*(XW+3.3),.4,-1+k*2.6,null,8);BX(.5,.8,.4,M(COL[k]),s*(XW+4.8),.75,-.4+k*2.4);SP(.26,M(0xffdcc0),s*(XW+4.8),1.42,-.4+k*2.4)}}
+    for(const [x,y,z,k] of[[-30,17,-110,0],[26,22,-150,1],[-18,26,-240,3],[34,16,-300,4],[8,30,-380,2]]){const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);const b=SP(4,M(COL[k],{emissive:COL[k],emissiveIntensity:.3}),0,0,0,g);b.scale.y=1.15;for(let j=0;j<4;j++){const t=new THREE.Mesh(new THREE.TorusGeometry(4.02,.28,6,24),MB(0xffffff));t.rotation.y=j*Math.PI/4;t.scale.y=1.15;g.add(t)}BX(1.6,1.2,1.6,M(0x8a6436),0,-6.6,0,g);for(const dx of[-.7,.7])BX(.08,2.4,.08,M(0x6a5a4a),dx,-5,0,g)}
+    const cm=MB(0xffffff,{transparent:true,opacity:.85,fog:false});
+    for(let i=0;i<16;i++){const g=new THREE.Group();g.position.set((i%2?1:-1)*(22+(i*17)%50),13+(i*7)%16,-60-i*38);scene.add(g);for(let k=0;k<5;k++){const p=SP(2.2+(k%3),cm,(k-2)*2.6,(k%2)*1.1,0,g);p.scale.y*=.6}}}
   function animDeco(t){
     const cz=Math.round((P.z-60)/1.6)*1.6;water.position.z=cz;waterTex.offset.y=-t*.03-cz*20/WL;
     const pos=waterGeo.attributes.position,col=waterGeo.attributes.color;for(let i=0;i<pos.count;i++){const x=pos.getX(i),wz=cz-pos.getY(i),h=swell(x,wz,t);pos.setZ(i,h);const k=clamp(.82+h*1.6,.55,1.15);col.setXYZ(i,k*.92,k,k*1.02)}pos.needsUpdate=true;col.needsUpdate=true;waterGeo.computeVertexNormals();

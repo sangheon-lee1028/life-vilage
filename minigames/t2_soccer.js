@@ -109,7 +109,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.domElement.className='main';wrap.appendChild(renderer.domElement);
   const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a1226);scene.fog=new THREE.Fog(0x0a1226,70,170);
   const cam=new THREE.PerspectiveCamera(50,1,.1,220);
-  scene.add(new THREE.HemisphereLight(0xcfe0ff,0x3a6a3a,1.15));
+  scene.add(new THREE.HemisphereLight(0xcfe0ff,0x2a5a30,.88));
   const sun=new THREE.DirectionalLight(0xfff4dc,.9);sun.position.set(14,40,16);scene.add(sun);
   const M=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o||{}));
   const MB=(c,o)=>new THREE.MeshBasicMaterial(Object.assign({color:c},o||{}));
@@ -180,6 +180,17 @@ function run(root,ctx){return new Promise(resolve=>{
   crowdUpdate(0);
   /* 조명탑 */
   for(const [x,z] of [[-27,-58],[27,-58],[-27,20],[27,20]]){CY(.35,.5,24,M(0x3a3f4c),x,12,z,null,8);BX(5,2.4,.6,MB(0xfffbe0),x*.9,24.5,z+(z<0?2:-2)).lookAt(0,0,-20)}
+  /* 코너 깃발 · 벤치 · 전광판 · 지붕과 조명 · 응원 현수막 · 밤하늘 별 */
+  {for(const s of[-1,1]){CY(.05,.05,1.5,M(0xf4f4f4),s*XW,.75,ZG,null,6);const f=new THREE.Mesh(new THREE.PlaneGeometry(.6,.4),MB(0xffd447,{side:THREE.DoubleSide}));f.position.set(s*XW-s*.32,1.3,ZG);scene.add(f)}
+    const scr=canvasTex(512,192,(g,w,h)=>{g.fillStyle='#0a0f22';g.fillRect(0,0,w,h);g.strokeStyle='#4a7aff';g.lineWidth=8;g.strokeRect(6,6,w-12,h-12);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#ffd447';g.font="900 46px 'Do Hyeon','Noto Sans KR',sans-serif";g.fillText('결 승 전',w/2,52);g.fillStyle='#fff';g.font="900 78px sans-serif";g.fillText('0 : 0',w/2,130)});
+    const sc=new THREE.Mesh(new THREE.PlaneGeometry(14,5.2),new THREE.MeshBasicMaterial({map:scr}));sc.position.set(0,10.4,ZG-14);scene.add(sc);BX(14.8,6,.4,M(0x1a1f30),0,10.4,ZG-14.3);for(const x of[-5,5])BX(.5,10,.5,M(0x2a3040),x,3,ZG-14.5);
+    const ban=(t,c)=>canvasTex(256,64,(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font="900 34px 'Do Hyeon','Noto Sans KR',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(t,w/2,34)});
+    const BN=[ban('할 수 있다!','#c8202a'),ban('인생 한 골','#1a4ab0'),ban('GO! GO!','#14803a')];
+    for(const s of[-1,1]){BX(3,.25,PL+4,M(0x2a3148),s*(XW+12.4),8.6,(PZ0+PZ1)/2);for(let z=PZ0+3,i=0;z<PZ1;z+=7,i++){BX(.25,8.6,.25,M(0x3a4258),s*(XW+13.4),4.3,z);const l=new THREE.Mesh(new THREE.BoxGeometry(.3,.18,1.6),MB(0xfff6d0));l.position.set(s*(XW+11),8.4,z);scene.add(l)}
+      for(let z=PZ0+9,i=0;z<PZ1-4;z+=13,i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(5,1.25),new THREE.MeshBasicMaterial({map:BN[(i+(s>0?1:0))%3],side:THREE.DoubleSide}));m.position.set(s*(XW+3.38),1.75,z);m.rotation.y=-s*Math.PI/2;scene.add(m)}
+      const bx=s*(XW+2.7),bz=8;BX(1.2,.12,5,M(0x2a4a8a),bx,1.6,bz);for(const dz of[-2.4,2.4])BX(.1,1.6,.1,M(0xc8ccd8),bx,.8,bz+dz);BX(.6,.16,4.6,M(0x8a6a40),bx,.45,bz)}
+    const n=260,p=new Float32Array(n*3);for(let i=0;i<n;i++){p[i*3]=rnd(-90,90);p[i*3+1]=rnd(14,60);p[i*3+2]=rnd(-130,-90)}const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(p,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.5,fog:false})))}
+
   /* ---- 캐릭터 ---- */
   const look=ctx.look||SS.look||null;
   const male=ctx.male!==undefined?ctx.male:(SS.male!==undefined?SS.male:true);

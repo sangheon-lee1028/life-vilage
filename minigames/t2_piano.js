@@ -193,6 +193,16 @@ function run(root,ctx){return new Promise(resolve=>{
   const floaters=[];const symTx=['♪','♫','♩','♬'].map(s=>canvasTex(96,96,(g)=>{g.font='bold 80px serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgba(60,36,16,.9)';g.fillText(s,48,52)}));
   for(let i=0;i<46;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:symTx[i%4],transparent:true,opacity:rnd(.1,.22),depthWrite:false}));const s=rnd(1.2,3);sp.scale.set(s,s,1);sp.position.set(rnd(-5,END+8),rnd(-3,14),rnd(-3.5,-2));scene.add(sp);floaters.push({sp,ph:Math.random()*9,y0:sp.position.y})}
   for(let i=0;i<22;i++){const m=new THREE.Mesh(new THREE.CircleGeometry(rnd(.5,2),14),MB(0x3a2412,{transparent:true,opacity:rnd(.06,.14)}));m.position.set(rnd(-5,END+8),rnd(-4,14),-3.9);scene.add(m)}
+  /* 배경 그림(아주 옅게): 덩굴 장식 · 촛대 · 봉랍 · 그랜드 피아노 · 건반 띠 */
+  {const art=(w,h,draw)=>canvasTex(w,h,(g)=>{g.strokeStyle=g.fillStyle='#7a5228';g.lineCap='round';draw(g,w,h)});
+    const vine=art(512,160,(g)=>{g.lineWidth=5;g.beginPath();g.moveTo(10,80);g.bezierCurveTo(110,-10,180,170,256,80);g.bezierCurveTo(330,-10,400,170,502,80);g.stroke();g.lineWidth=3;for(let i=0;i<8;i++){const x=40+i*62,y=80+(i%2?28:-28);g.beginPath();g.arc(x,y,17,0,5);g.stroke();g.beginPath();g.ellipse(x+24,y+(i%2?16:-16),14,6,i%2?.6:-.6,0,7);g.fill()}});
+    const candle=art(192,384,(g)=>{g.lineWidth=12;g.beginPath();g.moveTo(96,370);g.lineTo(96,190);g.moveTo(34,150);g.quadraticCurveTo(40,240,96,236);g.quadraticCurveTo(152,240,158,150);g.stroke();g.fillRect(48,362,96,14);for(const [x,y] of[[34,150],[96,130],[158,150]]){g.fillRect(x-9,y-50,18,50);g.beginPath();g.moveTo(x,y-92);g.quadraticCurveTo(x+17,y-60,x,y-52);g.quadraticCurveTo(x-17,y-60,x,y-92);g.fill()}g.beginPath();g.moveTo(96,188);g.lineTo(96,130);g.stroke()});
+    const piano=art(384,320,(g)=>{g.beginPath();g.moveTo(40,120);g.lineTo(190,120);g.bezierCurveTo(210,60,340,60,344,150);g.lineTo(344,180);g.lineTo(40,180);g.fill();g.beginPath();g.moveTo(44,112);g.lineTo(300,14);g.lineTo(340,130);g.lineTo(326,132);g.lineTo(294,34);g.lineTo(60,120);g.fill();for(const x of[66,200,322])g.fillRect(x,178,14,110);g.fillStyle='#f0e0b8';for(let x=48;x<190;x+=12)g.fillRect(x,150,9,24)});
+    const seal=art(128,128,(g)=>{g.fillStyle='#8a2a1e';g.beginPath();for(let i=0;i<24;i++){const a=i*Math.PI/12,r=54+(i%2)*7;g.lineTo(64+Math.cos(a)*r,64+Math.sin(a)*r)}g.fill();g.fillStyle='#e8c8a0';g.font='bold 58px serif';g.textAlign='center';g.textBaseline='middle';g.fillText('♫',64,66)});
+    const put=(map,w,h,x,y,op)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map,transparent:true,opacity:op,depthWrite:false,fog:false}));m.position.set(x,y,-3.8);scene.add(m)};
+    for(let x=-4,i=0;x<END+12;x+=12,i++){put(vine,11,3.4,x,11.9,.5);put(vine,11,3.4,x+6,-2.9,.4);
+      if(i%3===0)put(piano,7,5.8,x+3,2.4,.24);else if(i%3===1)put(candle,2.6,5.2,x+3,2.2,.3);else put(seal,2.4,2.4,x+3,8.2,.55)}
+    for(let x=-8,i=0;x<END+14;x+=.9,i++){BX(.82,1.5,.1,MB(0xf6ead0),x,-5.1,-2);if([1,1,0,1,1,1,0][i%7])BX(.46,.9,.1,MB(0x3a2616),x+.45,-4.8,-1.9)}}
   /* 건반 느낌의 하단 장식 */
   for(let k=0;k<END/1.8+6;k++){BX(1.7,.08,.8,MB(0xf0e4c4),k*1.8,-6.6,-1)}
 

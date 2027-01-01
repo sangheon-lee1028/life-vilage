@@ -95,6 +95,13 @@ function run(root,ctx){return new Promise(resolve=>{
   /* 만국기와 청사초롱 */
   for(const [z,y0] of[[-4.5,4.1],[-6.4,4.5]])for(let i=0;i<30;i++){const x=-10+i*.69,y=y0+Math.sin(i*.6)*.22;if(i%3){const f=CY(0,.19,.36,[0xff5a6a,0xffd447,0x5ac8ff,0x8ae86a][i%4],x,y-.16,z);f.rotation.x=Math.PI;f.scale.z=.15}else{SP(.17,MB(i%2?0xff6a5a:0x6a8aff),x,y-.22,z,null,[1,1.25,1]);glow(.9,'rgba(255,190,110,.6)').position.set(x,y-.22,z+.1)}}
   for(const [x,c] of[[-4.5,0xffb060],[4.5,0xff80b0],[0,0xfff0c0]]){const l=new THREE.PointLight(c,.55,9);l.position.set(x,3.2,x?2.4:-1);scene.add(l)}
+  /* 옆 노점과 먹는 자리 · 나무 상자와 통 · 알전구 줄 · 깔개 무늬 */
+  {for(let x=-7.6;x<=7.7;x+=.95)for(const z of[.75,4.65]){const m=BX(.3,.012,.3,0xf0c860,x,.036,z);m.rotation.y=Math.PI/4;m.castShadow=false}
+    for(const s of[-1,1]){for(const [z,r] of[[-2.6,0],[.4,1]]){const x=s*10.2;CY(.62,.62,.08,r?0xc8945a:0xb8804a,x,.72,z);CY(.07,.09,.7,0x6a4a34,x,.36,z);for(const a of[-1,1]){CY(.24,.24,.1,0xd85a4a,x+a*.86,.45,z);CY(.05,.06,.42,0x6a4a34,x+a*.86,.21,z)}CY(.12,.09,.2,0xfff4e0,x-.15,.86,z);CY(.12,.09,.2,0xff8a8a,x+.22,.86,z+.15)}
+      for(const [dx,dz,h] of[[0,0,.62],[.75,.1,.5],[.3,-.05,1.05]]){BX(.68,.06,.68,0xc89a62,s*9.3+dx*s,h,4.4+dz);BX(.64,.5,.64,0x9a6a40,s*9.3+dx*s,h-.27,4.4+dz)}
+      for(const dz of[0,.85]){CY(.38,.34,.9,0x8a5a36,s*8.9,.45,-3.3+dz);CY(.4,.4,.07,0x4a3a34,s*8.9,.72,-3.3+dz);CY(.4,.4,.07,0x4a3a34,s*8.9,.2,-3.3+dz)}
+      CY(.07,.09,3.4,0x5a5270,s*9.4,1.7,-4.2);CY(.07,.09,3.4,0x5a5270,s*9.4,1.7,2.4);
+      for(let i=0;i<=16;i++){const z=-4.2+i*6.6/16,y=3.35-Math.sin(i/16*Math.PI)*.5;BX(.025,.025,.43,0x2a2430,s*9.4,y+.1,z);const b=SP(.1,MB([0xffe8a0,0xffb0a0,0xa0e0ff][i%3]),s*9.4,y,z);b.castShadow=false}}}
   /* 구경꾼 */
   const crowd=[[0xd86a8a,1],[0x5a9a8a,0],[0xc8a04a,1],[0x6a6ac8,0]].map(([c,m],i)=>({x:-9+i*5.4,d:i%2?1:-1,z:-3.5-(i%2)*.5,v:.7+i*.12,p:folk(m,24+i*6,c,0x34344a,1.7)}));
   BX(10.4,.55,.9,0xb8603a,0,.27,TZ);BX(10.6,.08,1.0,0xf0d8a8,0,.59,TZ);

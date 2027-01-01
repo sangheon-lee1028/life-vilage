@@ -57,6 +57,14 @@ function run(root,ctx){return new Promise(resolve=>{
   /* ================= 마을 ================= */
   const ground=(x0,x1,c,z0,z1)=>BX(x1-x0,.2,(z1==null?11:z1)-(z0==null?-11:z0),c,(x0+x1)/2,-.1,((z0==null?-11:z0)+(z1==null?11:z1))/2);
   const bld=(x,z,w,h,c)=>{const g=G(null,x,0,z);BX(w,h,2,c,0,h/2,0,g);BX(w+.3,.25,2.3,0x5a4a4a,0,h+.1,0,g);for(let y=1.2;y<h-.6;y+=1.3)for(let i=-w/2+.8;i<w/2-.4;i+=1.3)BX(.7,.7,.04,MB(0xbfe4f4),i,y,1.02,g)};
+  /* 먼 도시 · 가로수 · 구름 */
+  for(let i=0;i<46;i++){const x=-10+i*3.1,h=5+(i*7%9)*.75,z=-14-(i%3)*1.4;BX(2.7,h,1.6,[0x9ab0d0,0xa8bcd8,0x8aa0c4][i%3],x,h/2,z);for(let y=1.4;y<h-.6;y+=1.2)BX(1.9,.34,.04,MB(0xd8ecfa),x,y,z+.82);if(i%4===0)BX(.9,.6,.9,0x7a8cb0,x,h+.3,z)}
+  BX(146,.2,14,0x8a9a7a,58,-.22,-14);
+  for(let x=-3;x<58;x+=5.4){CY(.14,.18,1.6,0x7a5234,x,.8,-8.4);SP(.85,0x5aa45a,x,2.2,-8.4);SP(.6,0x6ab868,x+.45,2.75,-8.25);SP(.5,0x4a9450,x-.5,2.6,-8.5)}
+  for(let i=0;i<14;i++){const x=-6+i*10,y=9+(i%3)*1.1;for(const [dx,r] of[[0,1],[1.1,.75],[-1.1,.7]])SP(r,MB(0xf4f9ff),x+dx,y,-18,null,[1.2,.6,.5])}
+  [[-2,0xe86a4a],[4,0x3aa878],[11,0x4a78c8],[17,0xd8a030],[24,0xb85a9a]].forEach(([x,c])=>{for(let i=0;i<6;i++)BX(.5,.1,1,i%2?0xf8f4ec:c,x-1.25+i*.5,1.75,-4.95);BX(3,.22,.06,c,x,1.62,-4.44)});
+  for(const x of[1,8,14,20.5,27.5]){CY(.05,.06,2.6,0x4a4a52,x,1.3,-4.2);BX(.5,.18,.3,0x3a3a42,x,2.66,-4.2);BX(.34,.06,.2,MB(0xfff0b0),x,2.54,-4.2)}
+  for(let x=-3;x<29;x+=3.2){CY(.2,.15,.35,0xc87a50,x,.86,5);SP(.24,[0xe86a8a,0xf0c040,0x8a6ad8][Math.abs(Math.round(x))%3],x,1.16,5)}
   /* 1. 골목 (x -4 ~ 30) */
   ground(-6,30,0xc8b8a4);for(let x=-4;x<30;x+=2)BX(.04,.02,9,0xb0a08c,x,.01,0);
   for(const [x,w,h,c] of[[-2,5,4,0xe0a080],[4,6,5,0xd8c8a0],[11,5,3.6,0xa8c0a0],[17,6,4.6,0xc8a0b8],[24,5,4,0xa8b0d0]])bld(x,-6.4,w,h,c);
@@ -69,6 +77,16 @@ function run(root,ctx){return new Promise(resolve=>{
     for(const [x,z] of at){const g=G(null,x,0,z);SP(.22,0x8a92a8,0,.3,0,g,[1.4,1,1]);SP(.13,0x6a7290,.26,.52,0,g);SP(.07,0x3aa08a,.2,.44,0,g,[1,1.3,1.4]);CY(0,.04,.12,0xe8a040,.42,.5,0,g).rotation.z=-Math.PI/2;for(const s of[-1,1]){CY(.02,.02,.16,0xd86a5a,.02,.08,s*.08,g);SP(.03,0x140c10,.33,.56,s*.08,g)}
       const wg=[-1,1].map(s=>{const w=G(g,0,.36,s*.18);BX(.36,.05,.26,0x5a627a,-.04,0,s*.06,w);return w});g.rotation.y=rnd(0,6.3);birds.push({g,x,z,wg,fly:0,ph:rnd(0,6)})}}
   let flockGone=false;
+  /* 바닥 무늬: 골목 보도블록 · 정류장 블록 · 로비 타일 (구덩이 아래에 깔린다) */
+  {const paving=(cols,bw,bh,line)=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=line;g.fillRect(0,0,256,256);for(let y=0,r=0;y<256;y+=bh,r++)for(let x=-(r%2)*bw/2,k=0;x<256;x+=bw,k++){g.fillStyle=cols[(r*3+((k%(256/bw))+256/bw)%(256/bw))%cols.length];g.fillRect(x+2,y+2,bw-4,bh-4)}return c};
+    const lay=(cv,x0,x1,z0,z1,unit,y)=>{const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set((x1-x0)/unit,(z1-z0)/unit);t.anisotropy=4;const m=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),new THREE.MeshLambertMaterial({map:t}));m.rotation.x=-Math.PI/2;m.position.set((x0+x1)/2,y,(z0+z1)/2);m.receiveShadow=true;scene.add(m)};
+    const brick=paving(['#cdb79c','#c4a88c','#d6c2a6','#bfa084'],64,32,'#9c8872');
+    lay(brick,-6,30,-5.4,4.6,3.2,.022);lay(paving(['#a8948a','#9c8880'],128,128,'#807068'),-6,30,-1.2,1.2,2.4,.023);
+    lay(paving(['#c4c0b8','#b6b2aa','#ccc8c0'],64,64,'#98948c'),40,58,-4.5,11,3,.004);
+    lay(paving(['#eae3d8','#d8cfc0'],128,128,'#c0b6a6'),92,122,-5.2,11,3.2,.004);
+    for(let i=0;i<34;i++){const x=-5+i*1.03,z=i%2?3.9+(i%3)*.2:-4.7-(i%3)*.15;BX(.16,.02,.1,[0xe8b84a,0xd8784a,0x8aa85a][i%3],x,.035,z).rotation.y=i*1.7}
+    for(const x of[2,10,16,26]){CY(.42,.42,.01,0x6a625a,x,.03,3.2);CY(.32,.32,.012,0x847a70,x,.031,3.2)}}
+
   /* 2. 횡단보도 (x 30 ~ 40) */
   ground(30,40,0x4a4a54);for(let z=-2;z<=2;z+=.8)BX(7.6,.02,.42,0xf4f4f0,35,.012,z);for(const x of[31,39])BX(.16,.02,22,0xf4f4f0,x,.011,0);for(let z=-10;z<11;z+=1.6)if(Math.abs(z)>2.6)BX(.14,.02,.8,0xf0c020,35,.012,z);
   const lamp=(x,z)=>{CY(.07,.09,3,0x4a4a52,x,1.5,z);BX(.5,.95,.4,0x2a2a30,x,3.3,z);return{r:SP(.15,MB(0x5a1a1a),x,3.52,z+.22),g:SP(.15,MB(0x1a4a2a),x,3.1,z+.22),tag:label('멈춤',x,4.2,z,null,1.5,'#e84a3a','#fff')}};

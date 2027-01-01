@@ -159,6 +159,19 @@ function run(root,ctx){return new Promise(resolve=>{
   const pil=[[-10,-2.6],[-3.0,2.0],[3.6,.4],[10.5,.8],[-3.2,-5.6],[3.6,5.2]];pil.forEach(([x,z])=>addBlock(x,z,1.2,1.2,2.2,0x3a4466));
   const furn=[[-11.4,-4.4,3.0,1.1,.9,0x4a3a5a],[-12.0,5.0,2.6,1.2,1.0,0x3a4a5a],[-1.2,6.2,2.6,1.1,1.0,0x4a3a3a],[4.8,-4.4,2.4,1.1,1.0,0x3a4a5a],[10.4,-2.4,1.2,2.6,1.0,0x4a3a5a],[11.8,4.6,1.2,2.4,1.0,0x3a4a3a],[-9,-6.0,1.1,1.6,1.0,0x3a3a4a],[-2.2,-1.0,2.6,1.1,.9,0x4a4a5a],[9.2,6.8,2.6,1.0,.9,0x3a4a5a]];
   furn.forEach(([x,z,w,d,h,c])=>addBlock(x,z,w,d,h,c));
+  /* 꾸밈: 책상 위 물건 · 기둥 머리 · 바닥 구역 · 바깥벽 · 도시 야경 */
+  {const dk=M(0x141826),scr=c=>M(c,{emissive:c,emissiveIntensity:.7}),paper=M(0xc8ccd8),leaf=M(0x2f7a58),pot=M(0x8a5a4a);
+    furn.forEach(([x,z,w,d,h],i)=>{const long=w>=d,a=(long?w:d)*.28;BX(w+.08,.07,d+.08,M(0x7a86a8),x,h+.03,z);
+      BX(long?.6:.08,.42,long?.08:.6,dk,x-(long?a:0),h+.3,z-(long?0:a));BX(long?.5:.02,.3,long?.02:.5,scr(i%2?0x2ac8a8:0x3a8aff),x-(long?a:-.06),h+.31,z-(long?-.06:a));
+      BX(.36,.03,.26,paper,x+(long?.1:0),h+.09,z+(long?.1:.1));if(i%2){CY(.14,.11,.2,pot,x+(long?a:0),h+.17,z+(long?0:a),scene,8);SPH(.2,leaf,x+(long?a:0),h+.42,z+(long?0:a))}else BX(.3,.18,.24,M(0x9a4a5a),x+(long?a:0),h+.16,z+(long?0:a))});
+    pil.forEach(([x,z])=>{BX(1.4,.14,1.4,M(0x5a6a98),x,2.27,z);BX(1.3,.16,1.3,M(0x222a44),x,.08,z);BX(1.22,.06,1.22,scr(0x2a6aff),x,1.9,z)});
+    const zone=(x,z,w,d,col)=>flat(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({map:canvasTex(256,256,(g,W,H)=>{g.fillStyle=col;g.globalAlpha=.14;g.fillRect(0,0,W,H);g.globalAlpha=.6;g.strokeStyle=col;g.lineWidth=4;g.strokeRect(6,6,W-12,H-12);}),transparent:true,depthWrite:false}),x,.012,z);
+    zone(-10.4,0,7.4,15.6,'#7a9aff');zone(-3,0,6.4,15.6,'#4ae0c0');zone(3.75,0,6,15.6,'#c88aff');zone(10.7,0,6.8,15.6,'#ffb45a');
+    const wm=M(0x222a46),win=canvasTex(128,96,(g,w,h)=>{g.fillStyle='#0a1230';g.fillRect(0,0,w,h);for(let i=0;i<6;i++){const bh=28+(i*37%46);g.fillStyle='#16224a';g.fillRect(i*22,h-bh,19,bh);g.fillStyle='#ffd88a';for(let y=h-bh+5;y<h-6;y+=11)if((y+i)%3)g.fillRect(i*22+4+(y%2)*7,y,4,5)}g.strokeStyle='#5a6a9a';g.lineWidth=6;g.strokeRect(0,0,w,h);g.beginPath();g.moveTo(w/2,0);g.lineTo(w/2,h);g.stroke()});
+    BX(29.6,2.4,.3,wm,0,1.2,-8.65);for(let x=-12;x<=12;x+=4){const m=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.7),new THREE.MeshBasicMaterial({map:win}));m.position.set(x,1.3,-8.49);scene.add(m)}
+    for(const sx of[-14.65,14.65]){BX(.3,.9,17.6,wm,sx,.45,0);BX(.34,.08,17.6,scr(0x2a6aff),sx,.94,0)}BX(29.6,.5,.3,wm,0,.25,8.65);
+    const roof=M(0x10162a),lit=MB(0xffd88a),cool=MB(0x7ac8ff);
+    for(let i=0;i<70;i++){const side=i%4,x=side<2?(side?1:-1)*rnd(17.5,34):rnd(-32,32),z=side<2?rnd(-18,18):(side===2?-rnd(12,24):rnd(11.5,20)),w=rnd(2,5),d=rnd(2,5),h=rnd(.6,3);BX(w,h,d,roof,x,h/2-2.6,z);for(let k=0;k<4;k++)BX(.3,.06,.3,k%2?lit:cool,x+rnd(-w/2.4,w/2.4),h-2.55,z+rnd(-d/2.4,d/2.4))}}
   /* 도청 단말기 */
   const TERM=[{x:-11.5,z:-6.4,n:'회의 테이블'},{x:-2.6,z:4.9,n:'서버 단말기'},{x:3.4,z:-6.5,n:'비밀 금고'},{x:11.4,z:6.4,n:'통신 단말기'}].map(t=>Object.assign(t,{done:false}));
   TERM.forEach(t=>{BX(1.4,.6,.9,M(0x2a3a6a),t.x,.3,t.z);t.scr=BX(1.0,.04,.6,M(0x3a9aff,{emissive:0x2a8aff,emissiveIntensity:1}),t.x,.64,t.z);t.ring=flat(new THREE.RingGeometry(1.2,1.4,32),MA(0x3a9aff,.5),t.x,.08,t.z);t.out=flat(new THREE.RingGeometry(.97,1.0,40),MA(0xffffff,0),t.x,.1,t.z)});

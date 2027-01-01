@@ -182,6 +182,19 @@ function run(root,ctx){return new Promise(resolve=>{
   palette(-GW/2-3,0);palette(GW/2+3,-4);
   const motes=[];for(let i=0;i<26;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.22,.22),MB(0xffffff,{transparent:true,opacity:.25}));m.position.set(rnd(-GW/2,GW/2),rnd(1,8),rnd(CZ0,CZ0+GH));scene.add(m);motes.push(m)}
 
+  /* 화실 나무 바닥 · 물감 얼룩 · 붓통과 물감통 · 겹쳐 둔 캔버스 · 액자 */
+  {const wood=canvasTex(512,512,(g,w,h)=>{for(let i=0;i<8;i++){g.fillStyle=['#3a2a1e','#43301f','#35261a','#3e2c1d'][i%4];g.fillRect(0,i*64,w,64);g.fillStyle='#1a100a';g.fillRect(0,i*64,w,3);g.fillRect((i*197)%w,i*64,3,64)}for(let i=0;i<700;i++){g.fillStyle='rgba(255,214,160,.08)';g.fillRect((i*137.5)%w,(i*71.3)%h,10+i%24,1)}});wood.wrapS=wood.wrapT=THREE.RepeatWrapping;wood.repeat.set(7,6);
+    const f=new THREE.Mesh(new THREE.PlaneGeometry(GW+44,GH+30),new THREE.MeshLambertMaterial({map:wood}));f.rotation.x=-Math.PI/2;f.position.set(0,-.86,cz);scene.add(f);
+    const splash=c=>canvasTex(128,128,(g)=>{g.fillStyle=c;g.beginPath();g.arc(64,64,30,0,7);g.fill();for(let i=0;i<16;i++){const a=i*2.4,r=34+(i*11)%26;g.beginPath();g.arc(64+Math.cos(a)*r,64+Math.sin(a)*r,3+i%6,0,7);g.fill()}});
+    const SC=['#e8453c','#f2c230','#3aa0e8','#4ac04a','#d05ad0'].map(splash);
+    for(let i=0;i<26;i++){const s=i%2?1:-1,x=s*(GW/2+2.4+(i*1.9)%8),z=cz-GH/2+(i*3.7)%(GH+4),m=new THREE.Mesh(new THREE.PlaneGeometry(1.6+(i%3)*.5,1.6+(i%3)*.5),new THREE.MeshBasicMaterial({map:SC[i%5],transparent:true,opacity:.75,depthWrite:false}));m.rotation.x=-Math.PI/2;m.rotation.z=i;m.position.set(x,-.83+i*.001,z);scene.add(m)}
+    const col=[0xe8453c,0xf2c230,0x3aa0e8,0x4ac04a,0xd05ad0];
+    for(const s of[-1,1]){const x=s*(GW/2+3.6);for(let k=0;k<4;k++){const z=cz+3+k*.95,px=x+(k%2)*.5;CY(.42,.4,.8,M(0xc8ccd4),px,-.45,z,null,14);CY(.36,.36,.06,MB(col[(k+(s>0?2:0))%5]),px,-.04,z,null,14)}
+      CY(.55,.45,1.1,M(0x4a6a8a),x+s*1.6,-.3,cz-7,null,14);for(let k=0;k<7;k++){const b=CY(.05,.05,1.5,M(0x8a6a40),x+s*1.6+((k%3)-1)*.18,.8,cz-7+((k%2)-.5)*.3,null,6);b.rotation.z=((k%3)-1)*.22;const t=SP(.12,MB(col[k%5]),x+s*1.6+((k%3)-1)*.34,1.52,cz-7+((k%2)-.5)*.3)}
+      for(let k=0;k<3;k++){const c=BX(2.4-k*.2,.18,3-k*.25,M(0xe8e0cc),s*(GW/2+6.6),-.74+k*.2,cz+7.4);c.rotation.y=s*.15*k;BX(1.9-k*.2,.02,2.4-k*.25,MB(col[(k*2+1)%5]),s*(GW/2+6.6),-.64+k*.2,cz+7.4).rotation.y=s*.15*k}}
+    const art=k=>canvasTex(128,96,(g,w,h)=>{g.fillStyle=['#2a4a7a','#d8a83a','#4a7a5a','#8a3a4a'][k];g.fillRect(0,0,w,h);for(let i=0;i<40;i++){g.fillStyle=['#f2c230','#e8453c','#f4f0e0','#3aa0e8','#4ac04a'][(i+k)%5];g.beginPath();g.ellipse((i*47+k*13)%w,(i*29)%h,4+i%9,3+i%5,i,0,7);g.fill()}g.strokeStyle='#c89a30';g.lineWidth=12;g.strokeRect(0,0,w,h)});
+    [-18,-14.6,14.6,18].forEach((x,k)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(3,2.3),new THREE.MeshBasicMaterial({map:art(k)}));m.position.set(x,4.2+(k%2)*2.4,CZ0-3.4);scene.add(m)})}
+
   /* ---- 그리드 상태 ---- */
   const own=new Uint8Array(NC),trailSet=new Uint8Array(NC);
   let ownCount=0,trail=[],drawing=false,startPos={x:0,z:10},pending=null,pendT=0,revealQ=[],ovDirty=true;

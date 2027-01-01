@@ -85,6 +85,20 @@ function run(root,ctx){return new Promise(resolve=>{
   const glow1=new THREE.PointLight(0xff2a8a,1,13);glow1.position.set(-3,3.6,-2);scene.add(glow1);const glow2=new THREE.PointLight(0x2ad8ff,1,13);glow2.position.set(3,3.6,-2);scene.add(glow2);
   const spotL=new THREE.PointLight(0xffe0b0,.8,8);spotL.position.set(0,3.8,.6);scene.add(spotL);
 
+  /* 광고판 · 바닥 타일과 쓰레기 · 선반 가방 · 노선도 · 비상문 표시 */
+  {const ad=(bg,fg,t,sub)=>ctex(320,96,(g,w,h)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.font="900 40px 'Do Hyeon','Noto Sans KR',sans-serif";g.fillText(t,w/2,38);g.font="20px 'Noto Sans KR',sans-serif";g.fillText(sub,w/2,74);g.strokeStyle=fg;g.lineWidth=3;g.strokeRect(6,6,w-12,h-12)});
+    const ADS=[ad('#e8e0c8','#2a2a3a','꿀잠 베개','오늘 밤은 푹'),ad('#c83a6a','#ffffff','인생 라디오','막차와 함께'),ad('#1a6a7a','#dffaff','영어 한 달','마을 학원'),ad('#e8b830','#2a1a0e','야식 치킨','새벽 2시까지')].map(map=>MB(0xb8b8c4,{map}));
+    for(const s of[-1,1])for(let i=0,z=-10.5;z<=1.5;z+=3,i++){const m=mesh(new THREE.PlaneGeometry(2.4,.72),ADS[(i+(s>0?2:0))%4],null,s*3.76,3.72,z);m.rotation.y=-s*Math.PI/2}
+    const tile=ctex(256,640,(g,w,h)=>{for(let y=0;y<h;y+=32)for(let x=0;x<w;x+=32){g.fillStyle=((x+y)/32)%2?'#2a2c36':'#33363f';g.fillRect(x,y,32,32)}for(let i=0;i<500;i++){g.fillStyle=i%3?'rgba(255,255,255,.12)':'rgba(0,0,0,.3)';g.fillRect((i*137.5)%w,(i*71.3)%h,3,3)}});
+    const f=mesh(new THREE.PlaneGeometry(8,20),new THREE.MeshLambertMaterial({map:tile}),null,0,.005,-3);f.rotation.x=-Math.PI/2;
+    for(const x of[-.9,.9])BX(null,.07,.02,20,MB(0xe8c030),x,.03,-3);
+    for(let i=0;i<14;i++){const p=mesh(new THREE.PlaneGeometry(.24,.32),ML([0xd8d4c8,0xe8c030,0xc86a7a][i%3]),null,((i*1.37)%2.8)-1.4,.022,-10+(i*2.11)%12);p.rotation.x=-Math.PI/2;p.rotation.z=i*1.7}
+    for(const [x,z] of[[-.55,-5.2],[.7,-8.4],[-.65,1.2]])mesh(new THREE.CylinderGeometry(.09,.09,.26,10),ML(0xc83a3a),null,x,.14,z);
+    for(const s of[-1,1]){BX(null,.5,.06,14,ML(0x8a90a0),s*3.62,3.1,-4);for(let i=0;i<5;i++)BX(null,.38,.34+(i%2)*.14,.6,ML([0x8a3a4a,0x2a5a6a,0x6a5a2a,0x3a3a5a,0x2a6a3a][(i+(s>0?1:0))%5]),s*3.6,3.32+(i%2)*.07,-10+i*2.7)}
+    const map=ctex(512,64,(g,w,h)=>{g.fillStyle='#f0ece0';g.fillRect(0,0,w,h);g.strokeStyle='#2a9a5a';g.lineWidth=7;g.beginPath();g.moveTo(20,32);g.lineTo(w-20,32);g.stroke();for(let i=0;i<11;i++){g.fillStyle=i===7?'#e0403a':'#fff';g.beginPath();g.arc(30+i*45,32,8,0,7);g.fill();g.lineWidth=3;g.stroke()}});
+    mesh(new THREE.PlaneGeometry(4.4,.55),MB(0xb8b8c4,{map}),null,0,3.9,-12.3);
+    for(const x of[-2.5,2.5]){BX(null,1.7,3.3,.08,ML(0x454a5e),x,1.75,-12.35);BX(null,1.1,1.2,.05,MB(0x10142c),x,2.5,-12.3);BX(null,.5,.2,.05,MB(0x4adf7a),x,3.65,-12.3)}}
+
   /* ---- 사람 ---- */
   const look=ctx.look||SS.look||null,male=ctx.male!==undefined?ctx.male:(SS.male!==undefined?SS.male:true);
   function person(o,h){let p=null;if(W3.person){try{p=W3.person(o)}catch(e){p=null}}

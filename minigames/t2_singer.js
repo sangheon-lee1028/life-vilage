@@ -105,6 +105,17 @@ function run(root,ctx){return new Promise(resolve=>{
   const micRing=new THREE.Mesh(new THREE.RingGeometry(1.3,1.5,36),MB(0xffd878,{transparent:true,opacity:.35,side:THREE.DoubleSide}));micRing.rotation.x=-Math.PI/2;micRing.position.y=.53;scene.add(micRing);
   const micLight=new THREE.PointLight(0xffd878,.5,10);micLight.position.set(0,2.4,.4);scene.add(micLight);
 
+  /* 무대 문양과 발밑 촛불 · 돌길 · 낡은 휘장 · 촛대 */
+  {const inlay=canvasTex(512,512,(g)=>{g.translate(256,256);g.strokeStyle='rgba(255,214,120,.75)';g.lineWidth=5;for(const r of[84,176,244]){g.beginPath();g.arc(0,0,r,0,7);g.stroke()}g.fillStyle='rgba(255,214,120,.4)';for(let i=0;i<8;i++){g.save();g.rotate(i*Math.PI/4);g.beginPath();g.moveTo(0,-172);g.lineTo(19,-100);g.lineTo(0,-86);g.lineTo(-19,-100);g.closePath();g.fill();g.restore()}g.fillStyle='rgba(255,230,170,.75)';g.font='40px serif';g.textAlign='center';g.textBaseline='middle';for(let i=0;i<12;i++){const a=i*Math.PI/6;g.fillText('♪♫♩♬'[i%4],Math.cos(a)*210,Math.sin(a)*210)}});
+    const d=new THREE.Mesh(new THREE.CircleGeometry(5.9,48),new THREE.MeshBasicMaterial({map:inlay,transparent:true,opacity:.75,depthWrite:false}));d.rotation.x=-Math.PI/2;d.position.y=.515;scene.add(d);
+    for(let i=0;i<22;i++){const a=i/22*6.283,x=Math.cos(a)*5.9,z=Math.sin(a)*5.9;BX(.1,.22,.1,M(0xe8dcc0),x,.62,z,null,false);const f=new THREE.Mesh(new THREE.SphereGeometry(.075,6,6),MB(0xffc860));f.position.set(x,.8,z);f.scale.y=1.6;scene.add(f)}
+    const slab=[M(0x6a6470),M(0x5a5662)];
+    for(let i=0;i<58;i++){const t=i%2?1:-1,k=i>>1,x=t*(7.4+k*.95),z=2+Math.sin(k*.5)*1.4+(k%3)*.25;if(k>24)break;const s=new THREE.Mesh(new THREE.CylinderGeometry(.62,.68,.06,6),slab[i%2]);s.position.set(x,.03,z);s.rotation.y=i;s.receiveShadow=true;scene.add(s)}
+    const ban=c=>canvasTex(128,320,(g,w,h)=>{g.fillStyle=c;g.beginPath();g.moveTo(0,0);g.lineTo(w,0);g.lineTo(w,h-20);g.lineTo(w*.75,h-56);g.lineTo(w*.5,h);g.lineTo(w*.25,h-44);g.lineTo(0,h-10);g.fill();g.strokeStyle='#c8a050';g.lineWidth=8;g.strokeRect(10,10,w-20,h-90);g.fillStyle='#e8c878';g.font='72px serif';g.textAlign='center';g.fillText('♫',w/2,130)});
+    const BT=[ban('#6a1a2a'),ban('#2a2250')];
+    for(let i=0;i<6;i++){const a=Math.PI*(.2+i*.12),r=16,m=new THREE.Mesh(new THREE.PlaneGeometry(1.7,4.2),new THREE.MeshLambertMaterial({map:BT[i%2],transparent:true,side:THREE.DoubleSide}));m.position.set(Math.cos(a)*r,3.1+1.6,-Math.sin(a)*r);m.lookAt(0,m.position.y,0);scene.add(m)}
+    for(const [x,z] of[[-8.6,9.4],[8.6,9.4],[-11.4,2.5],[11.4,2.5],[-19,11],[19,13]]){BX(.16,2,.16,M(0x2a242a),x,1,z,null,false);BX(1.2,.1,.1,M(0x2a242a),x,1.9,z,null,false);for(const dx of[-.55,0,.55]){BX(.1,.26,.1,M(0xe8dcc0),x+dx,2.08,z,null,false);const f=new THREE.Mesh(new THREE.SphereGeometry(.09,6,6),MB(0xffc860));f.position.set(x+dx,2.32,z);f.scale.y=1.7;scene.add(f)}}}
+
   /* ---- 박자에 맞춰 솟는 발판 · 샹들리에 ---- */
   const PIL=[],CHD=[];
   function mkPillar(x,z,ph){const g=new THREE.Group();scene.add(g);const body=BX(2.2,6,2.2,M(0x5a6278),0,-3,0,g);

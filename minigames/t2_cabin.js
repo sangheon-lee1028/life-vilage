@@ -190,6 +190,16 @@ function run(root,ctx){return new Promise(resolve=>{
   for(let r=0;r<ROWS;r++){const t=canvasTex(64,48,(g,w,h)=>{g.fillStyle='rgba(120,170,255,.55)';g.font='bold 34px sans-serif';g.textAlign='center';g.fillText(String(r+1),32,36)});[-1,1].forEach(sd=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.5,.38),MB(0xffffff,{map:t,transparent:true}));m.rotation.x=-Math.PI/2;m.position.set(sd*.46,.06,RZ(r)+.8);scene.add(m)})}
   /* 천장 무드등(바 형태, 시야 아래 쪽) */
   const moods=[];for(let r=0;r<ROWS*2;r++){const m=BX(.12,.05,.9,MB(0x6aa0ff),0,3.15,2+r*1.5);moods.push(m)}
+  /* 기체 바깥: 별 · 구름 · 날개 */
+  {const cl=canvasTex(128,128,(g,w,h)=>{for(let i=0;i<14;i++){const x=rnd(30,98),y=rnd(45,83),r=rnd(14,30),gr=g.createRadialGradient(x,y,2,x,y,r);gr.addColorStop(0,'rgba(190,205,255,.34)');gr.addColorStop(1,'rgba(190,205,255,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}});
+    for(let i=0;i<90;i++){const sd=i%2?1:-1,m=new THREE.Mesh(new THREE.PlaneGeometry(rnd(7,15),rnd(5,10)),new THREE.MeshBasicMaterial({map:cl,transparent:true,depthWrite:false,fog:false,opacity:rnd(.5,.95)}));m.rotation.x=-Math.PI/2;m.position.set(sd*rnd(4,30),-rnd(5,9),rnd(-18,56));scene.add(m)}
+    const st=new Float32Array(1500);for(let i=0;i<500;i++){st[i*3]=rnd(-45,45);st[i*3+1]=rnd(-16,-11);st[i*3+2]=rnd(-30,60)}const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(st,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xcfe0ff,size:.16,fog:false})));
+    const skin=new THREE.MeshLambertMaterial({color:0xb8c4dc,emissive:0x202c4a,fog:false}),dark=new THREE.MeshLambertMaterial({color:0x6a7898,emissive:0x101830,fog:false});
+    for(const sd of[-1,1]){BX(.5,1.5,46.6,skin,sd*3.4,.1,21.1);BX(.54,.22,46.6,new THREE.MeshBasicMaterial({color:0x3a78d8}),sd*3.4,.5,21.1);
+      for(let i=0;i<9;i++){const w=7-i*.62;BX(1.35,.22,w,skin,sd*(4.3+i*1.32),-.5-i*.02,14+i*.95)}
+      for(const k of[6.2,10]){const e=CY(.75,.6,3.2,dark,sd*k,-1.35,12.6+(k-6)*.6,scene,18);e.rotation.x=Math.PI/2;const lip=CY(.8,.8,.25,skin,sd*k,-1.35,10.9+(k-6)*.6,scene,18);lip.rotation.x=Math.PI/2}
+      SPH(.22,new THREE.MeshBasicMaterial({color:sd<0?0xff3a3a:0x3aff7a,fog:false}),sd*15.9,-.45,21.6)}
+    SPH(1.6,new THREE.MeshBasicMaterial({color:0xfff2d0,fog:false}),-22,-9,-14)}
   /* 스프라이트·그림자 */
   const shTex=canvasTex(64,64,(g,w,h)=>{const gr=g.createRadialGradient(32,32,2,32,32,30);gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
   const mkShadow=(r)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(r*2,r*2),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.04;scene.add(m);return m};

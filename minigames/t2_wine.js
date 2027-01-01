@@ -106,6 +106,21 @@ function run(root,ctx){return new Promise(resolve=>{
   const dust=[];{const g=new THREE.BufferGeometry();const n=420,pos=new Float32Array(n*3);for(let i=0;i<n;i++){pos[i*3]=R(-BOUND,BOUND);pos[i*3+1]=R(.5,9);pos[i*3+2]=R(-BOUND,BOUND);dust.push(i)}g.setAttribute('position',new THREE.BufferAttribute(pos,3));
     const pm=new THREE.Points(g,new THREE.PointsMaterial({color:0xffb0b8,size:.16,map:tex,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(pm);dust.pm=pm}
 
+  /* 바닥의 잔 자국과 덩굴 문양 · 둘레의 오크통 · 포도송이 · 덩굴 기둥 */
+  {const L=BOUND*2+4,ft=(()=>{const c=document.createElement('canvas');c.width=c.height=1024;const g=c.getContext('2d');for(let i=0;i<120;i++){const x=(i*389+(i>>2)*71)%1024,y=(i*227+90+(i>>3)*53)%1024,r=7+i%5*3;g.strokeStyle='rgba(255,120,140,'+(.12+(i%3)*.05)+')';g.lineWidth=2+i%3;g.beginPath();g.arc(x,y,r,i,i+5.2);g.stroke()}
+      g.strokeStyle='rgba(160,210,120,.14)';g.lineWidth=2;for(let i=0;i<46;i++){let x=(i*311+(i>>2)*97)%1024,y=(i*173+(i>>3)*41)%1024;g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+60,y-50,x+90,y+70,x+160,y+10);g.stroke();for(let k=0;k<3;k++){g.fillStyle='rgba(160,210,120,.15)';g.beginPath();g.ellipse(x+40+k*45,y+(k%2?14:-10),8,5,k,0,7);g.fill()}}
+      g.strokeStyle='rgba(232,190,110,.28)';g.lineWidth=4;for(const r of[120,132,300]){g.beginPath();g.arc(512,512,r,0,7);g.stroke()}return new THREE.CanvasTexture(c)})();
+    const f=new THREE.Mesh(new THREE.PlaneGeometry(L,L),new THREE.MeshBasicMaterial({map:ft,transparent:true,depthWrite:false}));f.rotation.x=-Math.PI/2;f.position.y=.035;scene.add(f);
+    const out=new THREE.Mesh(new THREE.PlaneGeometry(L+40,L+40),M(0x24070d));out.rotation.x=-Math.PI/2;out.position.y=-.05;scene.add(out);
+    const E=BOUND+3.4,at=(side,u)=>side===0?[u,-E]:side===1?[u,E]:side===2?[-E,u]:[E,u];
+    const barrel=(x,y,z,ry)=>{const g=new THREE.Group();g.position.set(x,y+1,z);g.rotation.y=ry;scene.add(g);const b=new THREE.Mesh(new THREE.CylinderGeometry(1,1,2.1,14),M(0x7a4426));b.rotation.z=Math.PI/2;g.add(b);for(const dx of[-.75,0,.75]){const t=new THREE.Mesh(new THREE.TorusGeometry(1.02,.07,6,18),M(0x2a2024));t.rotation.y=Math.PI/2;t.position.x=dx;g.add(t)}};
+    const berry=new THREE.SphereGeometry(.34,10,8),gm=[M(0x8a3a9a,{emissive:0x2a0a3a}),M(0x6a2a7a,{emissive:0x1a0528}),M(0xa8c85a,{emissive:0x1a2a05})];
+    for(let side=0;side<4;side++){const ry=side<2?0:Math.PI/2;let n=0;for(let u=-BOUND;u<=BOUND;u+=6.5,n++){const [x,z]=at(side,u);
+        if(n%2===0){barrel(x,0,z,ry);if(n%4===0){barrel(x,1.75,z,ry)}}
+        else{CY_(x,z);for(let k=0;k<14;k++){const row=k<5?0:k<9?1:k<12?2:3,idx=k-[0,5,9,12][row],cnt=[5,4,3,2][row];const m=new THREE.Mesh(berry,gm[(n+side)%3===0?2:(n+side)%2]);m.position.set(x+(ry?0:(idx-(cnt-1)/2)*.55),5.2-row*.5,z+(ry?(idx-(cnt-1)/2)*.55:0));scene.add(m)}
+          const lf=new THREE.Mesh(new THREE.CircleGeometry(.8,6),M(0x4a8a3a,{side:THREE.DoubleSide}));lf.position.set(x,5.9,z);lf.rotation.set(-.6,ry,0);scene.add(lf)}}}
+    function CY_(x,z){const s=new THREE.Mesh(new THREE.CylinderGeometry(.12,.18,5.6,7),M(0x4a2a1a));s.position.set(x,2.8,z);scene.add(s)}}
+
   /* ---- 사람(주인공) ---- */
   const look=ctx.look||SS.look||null;
   const male=ctx.male!==undefined?ctx.male:(SS.male!==undefined?SS.male:true);

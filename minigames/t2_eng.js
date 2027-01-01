@@ -158,6 +158,14 @@ function run(root,ctx){return new Promise(resolve=>{
   flat(new THREE.PlaneGeometry(100,80),M(0x1a1c20),0,-.05,0);
   const hzT=canvasTex(256,32,(g,w,h)=>{g.fillStyle='#111';g.fillRect(0,0,w,h);g.fillStyle='#f2c81a';for(let x=-32;x<w+32;x+=32){g.beginPath();g.moveTo(x,h);g.lineTo(x+16,h);g.lineTo(x+32,0);g.lineTo(x+16,0);g.fill()}});hzT.wrapS=THREE.RepeatWrapping;
   [[0,-9.2,29,.5],[0,9.2,29,.5],[-14.5,0,.5,18.4],[14.5,0,.5,18.4]].forEach(([x,z,w,d])=>{const t=hzT.clone();t.wrapS=THREE.RepeatWrapping;t.repeat.set(Math.max(w,d)/2,1);t.needsUpdate=true;const m=flat(new THREE.PlaneGeometry(Math.max(w,d),.5),MB(0xffffff,{map:t}),x,.02,z);if(d>w)m.rotation.z=Math.PI/2});
+  /* 바닥 도색: 작업 구역 · 보행선 · 안내 글자 · 드럼통과 공구함 */
+  {const paint=canvasTex(1024,640,(g,w,h)=>{const X=x=>(x+14.5)/29*w,Z=z=>(z+9.2)/18.4*h;g.strokeStyle='rgba(242,200,26,.75)';g.lineWidth=7;g.setLineDash([26,14]);g.strokeRect(X(-12),Z(-7),X(12)-X(-12),Z(7)-Z(-7));g.setLineDash([]);
+      g.fillStyle='rgba(30,120,90,.35)';g.fillRect(X(-14.2),Z(-1),X(-7)-X(-14.2),Z(1)-Z(-1));g.fillRect(X(7),Z(-1),X(14.2)-X(7),Z(1)-Z(-1));
+      g.fillStyle='rgba(255,255,255,.55)';for(const s of[-1,1])for(let k=0;k<5;k++){const x=X(s*(8+k*1.3));g.beginPath();g.moveTo(x+s*14,Z(0));g.lineTo(x-s*8,Z(-.6));g.lineTo(x-s*8,Z(.6));g.fill()}
+      g.font='900 34px sans-serif';g.textAlign='center';g.fillStyle='rgba(242,200,26,.8)';g.fillText('DANGER · 회전체 주의',X(0),Z(6.2));g.fillText('ZONE A',X(-9),Z(-5));g.fillText('ZONE B',X(9),Z(-5));
+      for(const [x,z] of[[-5,3],[6,-4],[10,5],[-10,6],[2,-6]]){const gr=g.createRadialGradient(X(x),Z(z),4,X(x),Z(z),60);gr.addColorStop(0,'rgba(10,8,6,.22)');gr.addColorStop(1,'rgba(10,8,6,0)');g.fillStyle=gr;g.fillRect(X(x)-70,Z(z)-70,140,140)}});
+    flat(new THREE.PlaneGeometry(29,18.4),new THREE.MeshBasicMaterial({map:paint,transparent:true,depthWrite:false}),0,.012,0);
+    for(const s of[-1,1]){[[6.2,0xc8a020],[7,0x2a6ac8],[7.8,0xc84a2a]].forEach(([z,c])=>{CY(.4,.4,1.1,M(c),s*15.8,.55,z,null,14);CY(.42,.42,.08,M(0x2a2e34),s*15.8,.8,z,null,14)});BX(1.1,.7,2,M(0xc83a2a),s*15.9,.35,-6.8);BX(1.15,.12,2.05,M(0x8a929c),s*15.9,.76,-6.8)}}
   /* 뒷벽 · 배관 · 탱크 · 관제실 */
   BX(40,10,.6,M(0x3a4048),0,5,-11.5);for(let i=0;i<9;i++)BX(.4,10,.8,M(0x2a3038),-18+i*4.5,5,-11.1);
   [[1.2,.9,0xc84a2a],[3.0,.6,0x3a7ac8],[4.4,.5,0x6a7a3a]].forEach(([y,r,c])=>{const p=CY(r*.5,r*.5,40,M(c),0,y+1.5,-10.6,null,12);p.rotation.z=Math.PI/2;for(let i=0;i<8;i++){const f=CY(r*.6,r*.6,.2,M(0x9a9aa0),-17+i*5,y+1.5,-10.6,null,12);f.rotation.z=Math.PI/2}});

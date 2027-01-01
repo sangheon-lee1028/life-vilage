@@ -198,6 +198,16 @@ function run(root,ctx){return new Promise(resolve=>{
     const fl2=BX(.06,3,.06,M(0xdddddd),-6,1.5,-1,bs);BX(.9,.55,.04,MB(0x4ad8ff),-5.55,2.8,-1,bs)
   }
   /* 눈보라 */
+  /* 얼음 둘레 표시 깃대 · 펭귄 무리 · 텐트와 썰매 · 고래 꼬리 */
+  {for(let z=Z0;z<=Z0+GH+.1;z+=GH/5)for(const x of[X0-.55,X0+GW+.55]){CY(.05,.05,1.1,M(0x40506a),x,.5,z,null,6);BX(.42,.26,.04,MB((Math.round(z)%2)?0xff5a3a:0xffb02a),x+.22,.94,z)}
+    const bk=M(0x1c2434),wh=M(0xf8fbff),or=M(0xff9a2a);
+    const peng=(x,z,s,ry)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;g.scale.setScalar(s);scene.add(g);const b=SP(.42,bk,0,.55,0,g);b.scale.set(1,1.4,.9);const t=SP(.34,wh,0,.5,.12,g);t.scale.set(.9,1.3,.8);SP(.27,bk,0,1.18,0,g);for(const e of[-1,1]){SP(.07,wh,e*.1,1.24,.22,g);SP(.035,bk,e*.1,1.24,.29,g);BX(.16,.06,.26,or,e*.15,.03,.14,g);BX(.09,.55,.22,bk,e*.45,.62,0,g).rotation.z=e*.3}BX(.14,.08,.2,or,0,1.12,.3,g)};
+    for(const [s,z] of[[-1,Z0+3],[1,Z0+5],[-1,Z0+GH-3]]){const cx=s<0?X0-3.6:X0+GW+3.6;CY(2.1,2.4,.5,M(0xeaf6ff),cx,-.25,z,null,9);peng(cx-.7,z-.3,1.15,-s*1.2);peng(cx+.5,z+.5,.95,-s*.7);peng(cx+.6,z-.8,.75,-s*1.6)}
+    const tz=Z0+GH-6,tx=X0-6.5;CY(3.4,3.8,.5,M(0xf0f8ff),tx,-.24,tz,null,10);const tent=new THREE.Mesh(new THREE.ConeGeometry(1.7,2,4),M(0xff8a2a));tent.position.set(tx-.6,1,tz);tent.rotation.y=.8;scene.add(tent);BX(.5,.9,.1,M(0x3a2a1a),tx-.35,.45,tz+1).rotation.y=.35;
+    for(const dz of[-.35,.35])BX(2,.08,.1,M(0x7a5a3a),tx+1.7,.18,tz+1+dz);BX(1.4,.5,.6,M(0x2a6ab0),tx+1.6,.5,tz+1);BX(.7,.35,.5,M(0xd8402a),tx+1.5,.9,tz+1);
+    const wg=new THREE.Group();wg.position.set(X0+GW+9,-.3,Z0+4);wg.rotation.y=.6;scene.add(wg);const sk=M(0x28425e);CY(.25,.5,2.2,sk,0,1,0,wg,8);for(const e of[-1,1]){const f=SP(.7,sk,e*.75,2.2,0,wg);f.scale.set(1.3,.35,.5);f.rotation.z=e*.35}
+    for(let i=0;i<9;i++){const r=new THREE.Mesh(new THREE.RingGeometry(.5+i*.04,.62+i*.04,16),MB(0xcfeaff,{transparent:true,opacity:.35,depthWrite:false}));r.rotation.x=-Math.PI/2;r.position.set((i%2?1:-1)*(Math.abs(X0)+3+(i*1.9)%8),-.33,Z0+2+(i*3.7)%GH);scene.add(r)}}
+
   const SN=600,snPos=new Float32Array(SN*3);for(let i=0;i<SN;i++){snPos[i*3]=rnd(-24,24);snPos[i*3+1]=rnd(.3,12);snPos[i*3+2]=rnd(-14,18)}
   const snGeo=new THREE.BufferGeometry();snGeo.setAttribute('position',new THREE.BufferAttribute(snPos,3));const snow=new THREE.Points(snGeo,new THREE.PointsMaterial({color:0xffffff,size:.16,transparent:true,opacity:.8,depthWrite:false}));scene.add(snow);
 

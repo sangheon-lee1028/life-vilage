@@ -72,6 +72,21 @@ function run(root,ctx){return new Promise(resolve=>{
   for(const y of[1.4,2.6]){BX(2.6,.1,.6,0x9a7a5a,-7.6,y,-5.8);for(let i=0;i<5;i++)CY(.14,.16,.55,[0x8ae8c8,0xe8a0c8,0xf0d060,0x8ab8ff,0xc8a0f0][i],-8.6+i*.5,y+.33,-5.8)}
   {const g=new THREE.Group();g.position.set(8.8,0,-4.4);g.rotation.y=-.5;scene.add(g);CY(.05,.05,1.2,0x666666,0,.6,0,g);SP(.3,0xf4f0e0,0,2.1,0,g);for(let i=0;i<4;i++)BX(.62-i*.07,.08,.24,0xf4f0e0,0,1.62-i*.18,0,g);BX(.1,.8,.1,0xf4f0e0,0,1.3,0,g);for(const s of[-1,1])SP(.06,0x222222,s*.1,2.14,.27,g)}
 
+  /* 벽 게시물 · 시계 · 옆벽 선반과 표본 · 벽 아랫단 · 바닥 안전선 */
+  {const pl=(w,h,map,x,y,z,ry)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map,color:0xe4e4e4}));p.position.set(x,y,z);p.rotation.y=ry||0;scene.add(p)};
+    const poster=(bg,t,draw)=>tex(256,192,g=>{g.fillStyle=bg;g.fillRect(0,0,256,192);g.strokeStyle='#3a4a5a';g.lineWidth=8;g.strokeRect(0,0,256,192);g.fillStyle='#1c2a3a';g.textAlign='center';g.font="900 28px 'Noto Sans KR','Malgun Gothic',sans-serif";g.fillText(t,128,38);draw(g)});
+    const pt=poster('#fffaf0','주 기 율 표',g=>{const C=['#f4a0a0','#f4d080','#a0d8a0','#a0c8f4','#d0b0f0'];for(let r=0;r<5;r++)for(let c=0;c<10;c++){if(r<2&&c>0&&c<8)continue;g.fillStyle=C[(c+(r>2?1:0))%5];g.fillRect(18+c*22,56+r*24,20,22)}});
+    const sf=poster('#fff3c0','안 전 수 칙',g=>{g.textAlign='left';g.font="700 21px 'Noto Sans KR','Malgun Gothic',sans-serif";['✔ 보안경 쓰기','✔ 뛰지 않기','✔ 냄새는 손부채로','✔ 끝나면 정리'].forEach((t,i)=>g.fillText(t,34,78+i*30))});
+    const at=poster('#e8f4ff','원자 모형',g=>{g.strokeStyle='#3a6ac8';g.lineWidth=4;for(const a of[0,1.05,2.1]){g.beginPath();g.ellipse(128,114,80,26,a,0,7);g.stroke()}g.fillStyle='#e8503a';g.beginPath();g.arc(128,114,14,0,7);g.fill()});
+    pl(2,1.5,pt,3.2,2.9,-6.02);pl(1.5,1.5,sf,-5.2,2.9,-6.02);
+    pl(2.4,1.8,at,-9.83,2.8,-2.6,Math.PI/2);pl(2.4,1.8,sf,9.83,2.8,2.4,-Math.PI/2);
+    const ck=tex(128,128,g=>{g.fillStyle='#fff';g.beginPath();g.arc(64,64,60,0,7);g.fill();g.strokeStyle='#2a3a4a';g.lineWidth=8;g.stroke();g.lineWidth=6;g.beginPath();g.moveTo(64,24);g.lineTo(64,64);g.lineTo(92,78);g.stroke()});
+    {const c=new THREE.Mesh(new THREE.CircleGeometry(.48,24),new THREE.MeshBasicMaterial({map:ck}));c.position.set(8.2,4.3,-6.02);scene.add(c)}
+    for(const s of[-1,1]){BX(.06,1.1,13,0x9ab0a4,s*9.84,.55,.2);BX(.12,.1,13,0x6a8a7a,s*9.8,1.14,.2)}BX(19.6,1.1,.06,0x9ab0a4,0,.55,-6.02);BX(19.6,.1,.12,0x6a8a7a,0,1.14,-5.98);
+    for(const y of[1.9,3.1]){BX(.5,.1,3.2,0x9a7a5a,-9.6,y,2.6);for(let i=0;i<6;i++){const z=1.25+i*.54;CY(.19,.19,.5,new THREE.MeshLambertMaterial({color:[0xbfe8d8,0xe8d8a8,0xd8c8f0][i%3],transparent:true,opacity:.7}),-9.6,y+.3,z);CY(.2,.2,.08,0x4a4a52,-9.6,y+.59,z);SP(.1,[0x5a8a4a,0xc87a8a,0x8a6a4a][(i+(y>2?1:0))%3],-9.6,y+.24,z)}}
+    for(let y=1.4;y<=3.6;y+=1.1){BX(.5,.1,2.6,0x9a7a5a,9.6,y,-2.6);for(let i=0;i<7;i++)BX(.34,.6-(i%3)*.08,.22,[0x8a3a3a,0x3a5a8a,0x4a7a4a,0xc8a040][(i+Math.round(y))%4],9.6,y+.35-(i%3)*.04,-3.6+i*.3)}
+    for(const z of[-3.9,5.6])BX(17,.012,.14,0xe8c030,0,.012,z);for(let i=0;i<40;i++)BX(.22,.014,.16,0x2a2a2a,-8.4+i*.43,.014,5.6)}
+
   /* ---- 실험대 · 비커 · 버너 ---- */
   const BK={x:-.7,z:-1.3},KNOB={x:1.5,z:-1.3};
   BX(5,.16,1.7,0x2e3a40,.3,1.06,-1.5);BX(4.7,.98,1.4,0x8a98a0,.3,.49,-1.5);

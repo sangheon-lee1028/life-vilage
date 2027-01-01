@@ -153,6 +153,8 @@ function run(root,ctx){return new Promise(resolve=>{
     g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.moveTo(0,Z(7.4));g.lineTo(w,Z(7.4));g.stroke();
     g.font='bold 54px sans-serif';g.textAlign='center';g.fillStyle='rgba(255,255,255,.55)';g.fillText('1 ON 1',X(0),Z(-2.2));
     g.font='bold 26px sans-serif';g.fillStyle='rgba(255,226,120,.8)';g.fillText('3점선 밖 2점 · 안쪽 1점',X(0),Z(-0.6))});
+  {const g=courtTex.image.getContext('2d'),cx=300,cy=(7.4+14)*40;g.save();g.globalAlpha=.9;g.fillStyle='#24468f';g.beginPath();g.arc(cx,cy,86,0,7);g.fill();g.lineWidth=7;g.strokeStyle='#ffd23f';g.stroke();g.fillStyle='#e8762a';g.beginPath();g.arc(cx,cy,44,0,7);g.fill();g.strokeStyle='#3a1a06';g.lineWidth=4;g.beginPath();g.moveTo(cx-44,cy);g.lineTo(cx+44,cy);g.moveTo(cx,cy-44);g.lineTo(cx,cy+44);g.arc(cx-62,cy,44,-.75,.75);g.stroke();g.beginPath();g.arc(cx+62,cy,44,Math.PI-.75,Math.PI+.75);g.stroke();g.font='bold 20px sans-serif';g.textAlign='center';g.fillStyle='#fff';g.fillText('LIFE VILLAGE',cx,cy-56);g.fillText('ARENA',cx,cy+72);g.restore();
+    g.fillStyle='#24468f';g.fillRect(0,0,14,880);g.fillRect(586,0,14,880)}
   courtTex.anisotropy=4;
   const court=new THREE.Mesh(new THREE.PlaneGeometry(15,22),new THREE.MeshLambertMaterial({map:courtTex}));court.rotation.x=-Math.PI/2;court.position.set(0,0,-2.6);scene.add(court);
   const apron=new THREE.Mesh(new THREE.PlaneGeometry(80,80),M(0x1a1d30));apron.rotation.x=-Math.PI/2;apron.position.set(0,-.02,-6);scene.add(apron);
@@ -167,6 +169,12 @@ function run(root,ctx){return new Promise(resolve=>{
   const sbCv=document.createElement('canvas');sbCv.width=512;sbCv.height=160;const sbX=sbCv.getContext('2d'),sbTex=new THREE.CanvasTexture(sbCv);
   const sb=new THREE.Mesh(new THREE.PlaneGeometry(9,2.8),new THREE.MeshBasicMaterial({map:sbTex}));sb.position.set(0,9.2,-18.4);scene.add(sb);BX(9.4,3.2,.3,M(0x10121e),0,9.2,-18.6);
   function drawSB(){sbX.fillStyle='#05070f';sbX.fillRect(0,0,512,160);sbX.fillStyle='#8ab0ff';sbX.font='bold 28px sans-serif';sbX.textAlign='center';sbX.fillText('나',110,36);sbX.fillStyle='#ff9a8a';sbX.fillText('에이스',402,36);sbX.fillStyle='#ffd23f';sbX.font='bold 84px monospace';sbX.fillText(String(myPts),110,128);sbX.fillText(String(opPts),402,128);sbX.fillStyle='#fff';sbX.font='bold 22px sans-serif';sbX.fillText('먼저 '+TARGET+'점',256,60);sbX.font='bold 56px monospace';sbX.fillText(':',256,120);sbTex.needsUpdate=true}
+  /* 광고판 · 선수 벤치 · 우승 깃발 */
+  {const ad=(t,c)=>canvasTex(256,64,(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='900 30px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,128,34);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(8,6,w-16,3);g.fillRect(8,h-9,w-16,3)});
+    const ads=[ad('인생 마을','#c8303a'),ad('LIFE VILLAGE','#2456b8'),ad('🏀 SLAM','#d88a18'),ad('BANK 새싹','#1a8a5a')];
+    for(const s of[-1,1])for(let i=0;i<6;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(3.6,.9),new THREE.MeshBasicMaterial({map:ads[(i+(s>0?2:0))%4]}));m.position.set(s*8.85,.46,-11.8+i*3.7);m.rotation.y=-s*Math.PI/2;scene.add(m);BX(.1,1,3.66,M(0x10121e),s*8.93,.5,-11.8+i*3.7)}
+    for(const s of[-1,1]){BX(.8,.14,4.6,M(0x8a909c),s*8.15,.45,2);for(const dz of[-2,2])BX(.6,.4,.14,M(0x3a3e4a),s*8.15,.2,2+dz);for(let i=0;i<3;i++){BX(.35,.3,.5,M(s<0?0x2a5cd6:0xd8382e),s*8.1,.66,.7+i*.9);CY(.09,.09,.32,M(0x6ad8ff),s*8.15,.68,3.4+i*.3,null,8)}
+      for(let i=0;i<3;i++){const x=s*(6.6+i*2.5),c=[0x8a1a2a,0x1a3a8a,0x8a1a2a][i];BX(1.7,3,.08,M(c),x,8.4,-23);BX(1.9,.14,.14,M(0xd8b040),x,9.95,-23);BX(.8,.8,.1,MB(0xffd23f),x,8.9,-22.94).rotation.z=Math.PI/4;for(let k=0;k<2;k++)BX(1.2,.16,.1,MB(0xf4f0e0),x,7.9-k*.4,-22.94)}}}
   const crowd=[],tiers=[[-10.4,0],[10.4,0],[0,-20]];
   for(let r=0;r<4;r++){BX(1.6,.5+r*.9,34,M(0x232842),-10.2-r*1.5,(.5+r*.9)/2,-4);BX(1.6,.5+r*.9,34,M(0x232842),10.2+r*1.5,(.5+r*.9)/2,-4);BX(30,.5+r*.9,1.6,M(0x232842),0,(.5+r*.9)/2,-19.4-r*1.5)}
   for(let r=0;r<4;r++)for(let i=0;i<22;i++){crowd.push({x:-10.2-r*1.5,y:.5+r*.9+.35,z:-17+i*1.55,ph:rnd(0,6)},{x:10.2+r*1.5,y:.5+r*.9+.35,z:-17+i*1.55,ph:rnd(0,6)});if(i<18)crowd.push({x:-13.5+i*1.55,y:.5+r*.9+.35,z:-19.4-r*1.5,ph:rnd(0,6)})}

@@ -166,6 +166,16 @@ function run(root,ctx){return new Promise(resolve=>{
   const board=new THREE.Mesh(new THREE.PlaneGeometry(AW,AH),new THREE.MeshBasicMaterial({map:bgTex}));board.rotation.x=-Math.PI/2;board.position.set(0,0,(BZ0+BZ1)/2);scene.add(board);
   BX(AW+.8,.6,.4,M(0x2a2d44),0,-.1,BZ0-.2);BX(AW+.8,.6,.4,M(0x2a2d44),0,-.1,BZ1+.2);BX(.4,.6,AH+.8,M(0x2a2d44),BX0-.2,-.1,(BZ0+BZ1)/2);BX(.4,.6,AH+.8,M(0x2a2d44),BX1+.2,-.1,(BZ0+BZ1)/2);
   BX(AW+10,.8,AH+10,M(0x14151f),0,-.5,(BZ0+BZ1)/2);
+  /* 작업 책상: 나무 상판 · 연필 · 컬러칩 · 머그 · 삼각자 · 지우개 */
+  {const wood=canvasTex(1024,640,(g,w,h)=>{for(let y=0,r=0;y<h;y+=40,r++){for(let x=-(r*173%300);x<w;x+=300){g.fillStyle=['#8a6048','#7c5440','#966a50'][(r+((x/300)|0)+3)%3];g.fillRect(x,y,298,38);g.fillStyle='rgba(255,225,190,.12)';g.fillRect(x,y,298,3)}g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,y+38,w,2)}});
+    const top=new THREE.Mesh(new THREE.PlaneGeometry(AW+10,AH+10),M(0xffffff,{map:wood}));top.rotation.x=-Math.PI/2;top.position.set(0,-.09,(BZ0+BZ1)/2);scene.add(top);
+    const cz=(BZ0+BZ1)/2,rx=BX1+2.3,lx=BX0-2.3;
+    [[0xf0c030,rx,-2,.12],[0xe8504a,rx+.75,-1.4,-.08],[0x3a9ad8,rx+1.5,-2.4,.2]].forEach(([c,x,z,a])=>{const g=new THREE.Group();g.position.set(x,.15,cz+z);g.rotation.y=a;scene.add(g);const b=CY(.25,.25,5.4,M(c),0,0,0,g,6);b.rotation.x=Math.PI/2;const t=new THREE.Mesh(new THREE.ConeGeometry(.25,.7,6),M(0xe8c89a));t.position.z=3.05;t.rotation.x=Math.PI/2;g.add(t);const tip=new THREE.Mesh(new THREE.ConeGeometry(.08,.24,6),M(0x2a2a30));tip.position.z=3.35;tip.rotation.x=Math.PI/2;g.add(tip);const e=CY(.26,.26,.5,M(0xf08aa0),0,0,-2.95,g,8);e.rotation.x=Math.PI/2});
+    [0xff4a6a,0xff9a3a,0xffd23f,0x5ad87a,0x3ac0e8,0x5a6af0,0xa85ae0].forEach((c,i)=>{const g=new THREE.Group();g.position.set(lx+.2,.0+i*.03,cz+4.6);g.rotation.y=-.9+i*.3;scene.add(g);BX(.8,.05,3,M(0xffffff),0,0,-1.5,g);BX(.74,.06,1.7,M(c),0,.01,-2.1,g)});
+    {const x=lx-.2,z=cz-3.5;CY(.95,.85,1.5,M(0xf4f0e8),x,.65,z,null,22);CY(.82,.82,.05,M(0x5a3418),x,1.41,z,null,22);const h=new THREE.Mesh(new THREE.TorusGeometry(.48,.14,8,18),M(0xf4f0e8));h.position.set(x-1,.7,z);scene.add(h);BX(.5,.08,1.2,M(0xff2bd6),x,.7,z+.9)}
+    {const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(3.2,0);s.lineTo(0,3.2);s.lineTo(0,0);const hole=new THREE.Path();hole.moveTo(.6,.6);hole.lineTo(1.6,.6);hole.lineTo(.6,1.6);hole.lineTo(.6,.6);s.holes.push(hole);const m=new THREE.Mesh(new THREE.ShapeGeometry(s),new THREE.MeshLambertMaterial({color:0x7ae0ff,transparent:true,opacity:.65}));m.rotation.x=-Math.PI/2;m.position.set(rx-.6,.05,cz+6);scene.add(m)}
+    BX(1.6,.5,.9,M(0xf4f4f8),lx,.16,cz+.5).rotation.y=.4;BX(.6,.52,.92,M(0x3a6ad8),lx+.4,.17,cz+.34).rotation.y=.4;
+    for(let i=0;i<5;i++){const p=BX(1.5,.06,1.5,M([0xffe27a,0xff9ac0,0x9ae8c0,0xffe27a,0x9ad8ff][i]),i<3?lx+((i%2)*.5):rx+.4,-.02+i*.012,cz+(i<3?-7+i*1.9:2+(i-3)*1.9));p.rotation.y=(i-2)*.23}}
   /* 눈금자 */
   const ruler=canvasTex(1024,48,(g,w,h)=>{g.fillStyle='#2a2d44';g.fillRect(0,0,w,h);g.fillStyle='#aab';g.font='14px monospace';for(let x=0;x<w;x+=32){g.fillRect(x,h-(x%128?10:20),2,x%128?10:20);if(!(x%128))g.fillText(String(x/128*32*8/8*8),x+4,16)}});
   const rl=new THREE.Mesh(new THREE.PlaneGeometry(AW,1.3),new THREE.MeshBasicMaterial({map:ruler}));rl.rotation.x=-Math.PI/2;rl.position.set(0,.02,BZ0-1.2);scene.add(rl);
