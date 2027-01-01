@@ -119,10 +119,10 @@ function run(root,ctx){return new Promise(resolve=>{
   /* ---- 주인공 ---- */
   let me=null;try{me=W3.person({noProp:true,male:ctx.male!==false,age:16,look:ctx.look,outfit:Object.assign({},SS.outfit||{})})}catch(e){}
   if(!me){const g=new THREE.Group();BX(.5,.9,.34,0x2a3a6a,0,.65,0,g);BX(.42,.42,.42,0xffdcc0,0,1.35,0,g);me={g}}
-  else{const hb=new THREE.Box3().setFromObject(me.g),H=Math.max(1,hb.max.y-hb.min.y);me.g.scale.multiplyScalar(2.15/H)}
-  scene.add(me.g);
+  else{const hb=new THREE.Box3().setFromObject(me.g),H=Math.max(1,hb.max.y-hb.min.y);me.g.scale.multiplyScalar(2.85/H)}
+  window.mgBright(me.g);scene.add(me.g);
   const P={x:0,z:1,yaw:Math.PI,stun:0,safe:0};
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(.62,.07,8,28),new THREE.MeshBasicMaterial({color:0x2ac8ff}));ring.rotation.x=-Math.PI/2;scene.add(ring);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.76,.1,8,32),new THREE.MeshBasicMaterial({color:0x2ac8ff}));ring.rotation.x=-Math.PI/2;scene.add(ring);
   const aim=new THREE.Mesh(new THREE.TorusGeometry(.85,.08,8,4),new THREE.MeshBasicMaterial({color:0xff7a1a}));aim.rotation.x=-Math.PI/2;aim.rotation.z=Math.PI/4;aim.visible=false;scene.add(aim);
 
   /* ---- 거대 지우개 ---- */
@@ -187,7 +187,7 @@ function run(root,ctx){return new Promise(resolve=>{
     if(W3.pose&&me.g.children.length)try{W3.pose(me,carry?'carry':moving?'walk':'idle',t)}catch(e){}
     ring.position.set(P.x,.03,P.z);
     blocks.forEach(b=>{
-      if(b===carry){b.m.position.set(P.x,2.75+(moving?Math.abs(Math.sin(t*9))*.08:0),P.z);b.m.rotation.y=P.yaw}
+      if(b===carry){b.m.position.set(P.x,3.45+(moving?Math.abs(Math.sin(t*9))*.08:0),P.z);b.m.rotation.y=P.yaw}
       else if(b.fly){b.fly=Math.min(1,b.fly+dt*1.8);const k=b.fly,f=b.from;b.m.position.set(f.x+(b.home.x-f.x)*k,f.y+(.5-f.y)*k+Math.sin(k*Math.PI)*3,f.z+(b.home.z-f.z)*k);b.m.rotation.y+=dt*9;if(k>=1){b.fly=0;b.m.rotation.y=0}}});
     const n=state==='play'?near():null;aim.visible=!!n;if(n){aim.position.set(n.x,.06+(n.kind==='block'?1.15:0),n.z);aim.scale.setScalar(1+Math.sin(t*8)*.06)}
     /* 지우개: 기다림 → 빨간 줄 예고 → 지나감 */
