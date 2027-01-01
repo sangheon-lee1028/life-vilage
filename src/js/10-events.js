@@ -200,19 +200,19 @@ E(2,s=>s.felony&&civ(s),s=>`과거의 낙인이 문득 떠올라 마음이 무�
 E(2,s=>s.felony&&civ(s),s=>`과거를 딛고 새 출발을 다짐했다. (멘탈 +3, 일탈 지수 -5)`,{mental:3},s=>{s.delinq=Math.max(0,(s.delinq||0)-5)})
 );
 const kidIn=(s,a,b)=>(s.kidsList||[]).find(k=>s.year-k.born>=a&&s.year-k.born<=b);
-const gaN=k=>`${k.name}${batch(k.name)?'이':'가'}`;
+const gaN=k=>ga(nim(k.name));
 EVENTS.push(
 /* --- 아이와 함께하는 시간 --- */
 ES('family',3,s=>kidIn(s,0,1)&&civ(s),s=>`${gaN(kidIn(s,0,1))} 밤새 울어서 한숨도 못 잤다. 그래도 품에 안으면 금세 잠잠해졌다. (체력 -5, 멘탈 -4)`,{health:-5,mental:-4}),
 ES('family',2,s=>kidIn(s,0,1)&&civ(s),s=>`${gaN(kidIn(s,0,1))} 처음으로 활짝 웃어 주었다. 세상이 환해졌다. (행복 +8)`,{happy:8}),
 ES('family',2,s=>kidIn(s,1,2)&&civ(s),s=>`${gaN(kidIn(s,1,2))} 처음으로 "아빠, 엄마"라고 불렀다. 눈물이 핑 돌았다. (행복 +10)`,{happy:10}),
 ES('hospital',2,s=>kidIn(s,1,3)&&civ(s),s=>`${gaN(kidIn(s,1,3))} 열이 나서 응급실에 갔다. 가슴이 철렁했다. (-30만원, 멘탈 -5)`,{money:-30,mental:-5}),
-ES('daycare',2,s=>kidIn(s,2,4)&&civ(s),s=>`${eun(kidIn(s,2,4).name)} 어린이집에 적응 중이다. 헤어질 때마다 눈물바다다. (멘탈 -3)`,{mental:-3}),
-ES('family',3,s=>kidIn(s,2,5)&&civ(s),s=>`주말에 ${kidIn(s,2,5).name}와(과) 놀이터에서 하루를 보냈다. (행복 +6, 체력 -2)`,{happy:6,health:-2},s=>{(s.kidsList||[]).forEach(k=>k.bond=cl((k.bond||40)+4))}),
-ES('amuse',2,s=>kidIn(s,3,6)&&civ(s),s=>`어린이날, 온 가족이 놀이공원에 갔다. ${kidIn(s,3,6).name}의 웃음소리가 가득했다. (행복 +8, -40만원)`,{happy:8,money:-40},s=>{s.lv=0}),
+ES('daycare',2,s=>kidIn(s,2,4)&&civ(s),s=>`${eun(nim(kidIn(s,2,4).name))} 어린이집에 적응 중이다. 헤어질 때마다 눈물바다다. (멘탈 -3)`,{mental:-3}),
+ES('family',3,s=>kidIn(s,2,5)&&civ(s),s=>`주말에 ${nim(kidIn(s,2,5).name)}와 놀이터에서 하루를 보냈다. (행복 +6, 체력 -2)`,{happy:6,health:-2},s=>{(s.kidsList||[]).forEach(k=>k.bond=cl((k.bond||40)+4))}),
+ES('amuse',2,s=>kidIn(s,3,6)&&civ(s),s=>`어린이날, 온 가족이 놀이공원에 갔다. ${nim(kidIn(s,3,6).name)}의 웃음소리가 가득했다. (행복 +8, -40만원)`,{happy:8,money:-40},s=>{s.lv=0}),
 ES('recital',2,s=>kidIn(s,4,6)&&civ(s),s=>`유치원 재롱잔치에서 ${gaN(kidIn(s,4,6))} 무대에 섰다. 눈물이 핑 돌았다. (행복 +9)`,{happy:9}),
 ES('hangul',2,s=>kidIn(s,5,7)&&civ(s),s=>`${gaN(kidIn(s,5,7))} 한글을 깨쳐 삐뚤빼뚤한 편지를 써 주었다. (행복 +9)`,{happy:9}),
-ES('schoolbag',2,s=>kidIn(s,5,8)&&civ(s),s=>`초등학교 입학 준비로 ${kidIn(s,5,8).name}의 책가방을 샀다. 시간이 참 빠르다. (행복 +4, -30만원)`,{happy:4,money:-30}),
+ES('schoolbag',2,s=>kidIn(s,5,8)&&civ(s),s=>`초등학교 입학 준비로 ${nim(kidIn(s,5,8).name)}의 책가방을 샀다. 시간이 참 빠르다. (행복 +4, -30만원)`,{happy:4,money:-30}),
 ES('couplefight',3,s=>s.kidsList&&s.kidsList.length&&s.married&&civ(s),s=>`육아 문제로 부부 사이가 예민해졌다. (멘탈 -4, 행복 -2)`,{mental:-4,happy:-2}),
 E(3,s=>(s.kidsList||[]).some(k=>k.bond<=15)&&civ(s),s=>`${eun((s.kidsList||[]).find(k=>k.bond<=15).name)} 요즘 나와 거리를 두는 것 같다. 아이와 시간을 더 내야겠다. (멘탈 -3)`,{mental:-3}),
 E(3,s=>(s.kidsList||[]).some(k=>k.bond>=70)&&civ(s),s=>`${gaN((s.kidsList||[]).find(k=>k.bond>=70))} 세상에서 제일 좋아하는 사람이 나라고 말해 주었다. (행복 +8)`,{happy:8})

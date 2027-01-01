@@ -128,7 +128,12 @@ setTimeout(window.__dayPlace,0);   // 뒤 파일에서 붙는 직업 사건까�
     ['영화관에서 손을 잡고','cinema'],['돗자리를 펴고','date_picnic'],['노을 진 강변을','date_river'],['미술관에서 그림','date_gallery'],
     ['북카페에서','date_cafe'],['카페에서 시간 가는 줄','date_cafe'],['소개팅 카페에','date_cafe'],['성형외과 상담실','beauty_clinic'],
     ['미용실 의자에','beauty_salon'],['동물병원에 데려','vet'],['장바구니를 채우고','home'],['이불 속에서 간식','home'],['거실 한쪽에서 홈트','home'],
-    ['집에 오니 불이 꺼져','home'],['밤늦게까지 문제집','study_room'],['도서관 구석에','library'],['공원을 한 바퀴','park']];
+    ['집에 오니 불이 꺼져','home'],['밤늦게까지 문제집','study_room'],['도서관 구석에','library'],['공원을 한 바퀴','park'],
+    ['온라인 수업 화면','home'],['일요일 저녁, 문득','home'],['중고거래로 안 쓰는','home'],['우편함에 두툼한','front_door'],['사진 한 장을 올렸는데','home'],
+    ['드라마를 정주행','home'],['좋아하는 간식을 주었다','home'],['주식 평가금','home'],['보유 종목이','home'],['충동구매였다','home'],['배우자에게 들켰다','home'],
+    ['선물을 한참 고민하며','mall'],['운동화를 드디어','mall'],['해 질 무렵 골목','alley'],['레이저와 필러','beauty_clinic'],['미용실 문을 열고','beauty_salon'],
+    ['학교 축제가 열렸다','school_booth'],['동아리 박람회가','school_booth'],['부원 모집에 나섰다','school_booth'],['선배가 졸업하는 날','school_hall'],
+    ['모닥불 앞에 둘러앉','caravan_camp'],['추석이 돌아왔다','familymeal'],['단과대 체육대회','sportsday'],['살이 붙었다','home']];
   const n=s=>s.replace(/[^가-힣0-9A-Za-z]/g,''),K=T.map(p=>[n(p[0]),p[1]]);
   let seen=null;
   tickStep('text-place',()=>{

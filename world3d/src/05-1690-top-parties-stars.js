@@ -133,7 +133,7 @@
 
   /* ================= 🎤 가수 4: 노을 지는 도심 옥상 게릴라 라이브 ================= */
   try{(function(){
-    const k=OUT('singer_rooftop_live',0x5a5a62,'stone',SKY([[0,'#2a2a6a'],[.45,'#e8604a'],[.8,'#f8b86a'],[1,'#ffe0b0']]),{pos:[0,7,17],look:[0,3.4,-4]},{x:0,y:.6,z:-3,yaw:0},{hemi:.8,sun:.6},0xf0a070);const{B,M}=k;
+    const k=OUT('singer_rooftop_live',0x5a5a62,'stone',SKY([[0,'#2a2a6a'],[.45,'#e8604a'],[.8,'#f8b86a'],[1,'#ffe0b0']]),{pos:[0,11,15],look:[0,2.4,-4]},{x:0,y:.6,z:-3,yaw:0},{hemi:.8,sun:.6},0xf0a070);const{B,M}=k;
     /* 옥상 바닥 + 난간 */
     B(30,.2,20,0x7a7a82,0,.1,0,{ns:true});for(let i=0;i<16;i++)B(.12,1.1,.12,0xcfcfd8,-15+i*2,.65,10,{ns:true});B(30,.08,.08,0xcfcfd8,0,1.2,10,{ns:true});
     skyline(k,-30,16,4,0x4a3a58,false);skyline(k,-44,22,8,0x3a2e48,false);
