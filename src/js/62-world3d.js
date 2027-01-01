@@ -187,7 +187,7 @@ function world3dTargetRaw(sc){
     const sm=scene.slice(0,3)==='sm_';
     if(sm||['home','school','pcbang','campus','office'].includes(scene)){scene='barracks';pose=pose==='sleep'?'sleep':pose==='study'?'study':'idle'}
   }else{
-    const teach=sc.slice(0,3)==='tj_'&&S.stage==='job';   // 선생님 사건(tj_)은 학교 안 그대로
+    const teach=S.stage==='job'&&(sc.slice(0,3)==='tj_'||!!(S.job&&/교사/.test(S.job.title)));   // 선생님 사건(tj_)은 학교 안 그대로
     if((scene==='school'||scene.slice(0,3)==='sm_')&&!(sch(S)||uni(S)||['dropM','dropH'].includes(S.stage))&&!teach)scene='home';
     if(scene==='campus'&&!uni(S))scene='village';
     if(['barracks','armyfield'].includes(scene))return null;
