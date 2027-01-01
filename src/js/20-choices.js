@@ -21,12 +21,6 @@ const CH={
   {id:'sports',label:'체육고',desc:'체력과 운동 특기. 체대 진학이나 운동의 길을 노려요'},
   {id:'special',label:'특목고 (외고·과학고)',desc:'치열한 공부 경쟁. 스펙과 학업에 유리하지만 멘탈 부담이 커요',lock:s=>s.grade<58?'학업 58 이상이어야 입학할 수 있어요':null}]},
  after:{title:'🎓 졸업 후, 어떤 길로 갈까?',text:s=>`${eun(s.name)} 고등학교(${HS[s.hsType||'general'].n})를 졸업했다. 앞으로의 진로를 정해야 한다.`,opts:[]},
- admit:{title:'🎓 어느 대학에 갈까?',text:s=>`수능 결과, ${s.admit}까지 합격선이다. 합격한 대학 중에서 골라야 한다.`,opts:s=>TIERS.map(t=>({id:t.n,label:t.n,desc:TDESC[t.n],lock:()=>t.lv<lvOf(s.admit)?'합격선 미달':null}))},
- major:{title:'📚 어떤 학과를 선택할까?',text:s=>`${eun(s.name)} ${s.tier||'대학'}에 입학했다. 학과를 골라야 한다.`,opts:s=>
-  Object.keys(MAJ).map(k=>({id:k,label:k,desc:MAJ[k].desc,lock:()=>{
-    if(MAJ[k].need&&s.grade<MAJ[k].need)return `학업 ${MAJ[k].need} 이상 필요`;
-    if(MAJ[k].four&&s.tier==='2년제 대학')return '4년제 대학에만 있어요';
-    return null}}))},
  univ2:{title:'🌱 대학 생활의 중반, 무엇에 집중할까?',text:s=>`${eun(s.name)} 어느덧 대학 2학년이다. 남은 시간을 어떻게 쓸까?`,opts:[
   {id:'grind',label:'학점 올인',desc:'학업을 크게 올려요. 멘탈 소모가 커요'},
   {id:'contest',label:'대외활동·공모전',desc:'스펙과 인맥을 쌓아요'},
@@ -44,8 +38,6 @@ const APPLY={
   special:()=>{S.hsType='special';applyFx({grade:8,spec:4,mental:-5,social:-2});S.hist.push(`${S.year} 특목고 입학`);return '특목고에 입학했다. 치열한 경쟁이 시작된다. (학업 +8, 스펙 +4, 멘탈 -5)'}
  },
  after:{},
- major:{},
- admit:{},
  univ2:{
   grind:()=>{applyFx({grade:10,mental:-5,happy:-3});S.hist.push(`${S.year} 학점 올인`);return '도서관에 살며 학점에 올인했다. (학업 +10, 멘탈 -5)'},
   contest:()=>{applyFx({spec:6,social:4,mental:-2});S.hist.push(`${S.year} 대외활동·공모전`);return '대외활동과 공모전에 도전했다. (스펙 +6, 인맥 +4)'},
@@ -58,8 +50,8 @@ const APPLY={
   nco:()=>{S.armyType='nco';S.armyLeft=10;S.hist.push('부사관 지원');return '부사관에 지원했다. 복무가 길어지지만 월급이 높다. (10계절)'}
  }
 };
-for(const k of Object.keys(MAJ))APPLY.major[k]=()=>{S.major=k;applyFx(MAJ[k].fx);if(k==='의학·약학'&&S.univLen>8)S.univLen=(UNIV_LEN<16?UNIV_LEN:20);S.hist.push(`${S.year} 학과: ${k}`);return `${k}과(와) 학과를 선택했다.`};
-for(const t of TIERS)APPLY.admit[t.n]=()=>{enterUniv(addLog,S.admitMode||'normal',null,t.n);return null};
+APPLY.major={};
+for(const k of Object.keys(MAJ))APPLY.major[k]=()=>{S.major=k;applyFx(MAJ[k].fx);if(k==='의학·약학')S.univLen=(UNIV_LEN<16?UNIV_LEN:20);S.hist.push(`${S.year} 학과: ${k}`);return `${k}과(와) 학과를 선택했다.`};
 const optsOf=c=>typeof c.opts==='function'?c.opts(S):c.opts;
 /* ---- 졸업 이후 진로: 직업별 정보(이름·급여). 선택지는 99zzzzzzz-dark-jobs.js 가 만든다 ---- */
 const PATHS={

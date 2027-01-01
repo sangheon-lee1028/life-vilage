@@ -21,6 +21,9 @@ async function saveRepair(){
   for(let v=from+1;v<=SAVE_V;v++){try{SAVE_MIGRATE[v]&&SAVE_MIGRATE[v](S)}catch(e){fix.push(`판 버전 ${v} 로 옮기다 오류: ${e.message}`)}}
   if(from<SAVE_V){S.v=SAVE_V;if(from>0)fix.push(`판 버전 ${from} → ${SAVE_V}`)}
   if(from>SAVE_V)fix.push(`이 판은 더 새 버전(${from})에서 저장됐어요. 일부가 맞지 않을 수 있어요.`);
+  /* 대학·학과 고르기는 없앴다: 그 창에서 저장한 판은 바로 입학시킨다 */
+  if(S.pending==='admit'){S.pending=null;startAdmission(addLog,'normal');fix.push('대학에 바로 입학했어요')}
+  if(S.pending==='major'){S.pending=null;APPLY.major[majorOfPlan()]();fix.push('학과를 직업에 맞춰 정했어요')}
   /* 2) 없어진 선택창: 다른 재능 묶음에 있을 수도 있으니 모두 불러와 본 뒤에도 없으면 비운다 */
   const lost=id=>id&&typeof id==='string'&&!CH[id];
   if((lost(S.pending)||lost(S.heldEv)||(S.chainQs||[]).some(q=>lost(q&&q.id)))&&window.routeLoadAll){try{await routeLoadAll()}catch(e){}}

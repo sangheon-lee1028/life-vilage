@@ -2,6 +2,11 @@
 /* ⏩ 빨리 넘기기: 세 달 / 1년 지켜보기, ▶ 자동 진행(선택창이 뜨면 기다렸다가 이어서), ⚡ 빠르게(장면을 짧게) */
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const speedMs=()=>{const b=window.__fast?[450,480]:[800,870],f=window.__sceneFloor||0;return [Math.max(b[0],f?f+500:0),Math.max(b[1],f?f+1000:0)]};   // 마을 판은 장면을 최소 3초(__sceneFloor)   // [장면 길이, 다음 달까지 간격]
+/* 장면 없이 넘기는 달에 할 일: 지치면 휴식, 아니면 마지막에 고른 일(직장인은 일). 둘 다 없으면 평소 자유 행동(null) */
+window.__quietAct=function(){
+  if(S.mental<30||S.health<30)return 'rest';
+  if(S.lastPick&&!invalid(S.lastPick))return S.lastPick;
+  return S.stage==='job'&&!invalid('work')?'work':null};
 async function autoPlay(){
   const btn=$('auto');
   if(window.__auto){window.__auto=false;return}
@@ -15,11 +20,12 @@ async function autoPlay(){
     if(window.__mgDue&&window.__mgDue()){await window.__runMinigame(S.mgDue);continue}   // 단계가 바뀌는 순간의 미니게임(89f)
     /* 이 단계(학년·승진 단계)의 장면을 다 봤으면 남은 달은 장면 없이 빨리 넘긴다. 중요한 이벤트가 오면 멈춘다(89e __qSkip) */
     if(window.__noMonthPick&&window.__qSkip&&window.__qSkip()){const sv={a:V.act,s:V.start,u:V.until};S.qEvOnly=true;
-      for(let k=0;k<3;k++){if(!window.__qSkip())break;const tired=S.mental<30||S.health<30;if(!S.queued)S.queued=tired?'rest':(S.stage==='job'&&!invalid('work')?'work':null);tick();if(S.over||S.pending||S.heldEv)break;V.act=sv.a;V.start=sv.s;V.until=sv.u;V.queue=[]}
+      for(let k=0;k<3;k++){if(!window.__qSkip())break;if(!S.queued)S.queued=window.__quietAct();tick();if(S.over||S.pending||S.heldEv)break;V.act=sv.a;V.start=sv.s;V.until=sv.u;V.queue=[]}
       if(window.__skipToast)window.__skipToast();await sleep(150);continue}
     {const hold=window.__afterChoiceMs||0,since=performance.now()-(window.__choiceDoneAt||-1e9);if(hold>0&&since<hold){await sleep(hold-since);continue}}   // 고른 직후에는 결과 장면을 잠깐 보여 주고 다음 달로(마을 판: __afterChoiceMs)
     if(window.__silentStep&&window.__silentStep()){await sleep(150);continue}
     window.__stepAct=null;window.__stepOnce=false;if(window.__beforeStep){const w=window.__beforeStep();if(w){await w;if(!window.__auto||!S||S.over)break;if(S.pending||S.heldEv)continue}}   // 마을 판: 이번 걸음에 할 일을 먼저 고른다(89d-month-pick.js)
+    if(window.__stepAct&&!window.__stepOnce)S.lastPick=window.__stepAct;
     const cfg=window.__sceneCfg?window.__sceneCfg():null;SCENE_MS=cfg?cfg.scene:speedMs()[0];const n2=cfg?cfg.tps:window.__stepOnce?1:(window.__tps||1);for(let k=0;k<n2;k++){const sv={a:V.act,s:V.start,u:V.until,q:V.queue};if(window.__stepOnce&&k>0)S.queued='rest';else if(window.__stepAct&&!S.queued&&!(typeof invalid==='function'&&invalid(window.__stepAct)))S.queued=window.__stepAct;const sd=window.__stepDetail;if(sd&&S.queued===sd.a){S.nextDetail={a:sd.a,id:sd.id};if(sd.sport)S.nextSport=sd.sport;if(sd.dest)S.nextDest=sd.dest}tick();if(S.over||S.pending||S.heldEv)break;if(window.__stepOnce?k>0:k<n2-1){V.act=sv.a;V.start=sv.s;V.until=sv.u;V.queue=sv.q}}   // 한 번만 하는 일은 첫 달 장면을 남긴다
       if(window.__finishSeason)window.__finishSeason();if(!S.pending)V.queue=[];await sleep(cfg?cfg.wait:speedMs()[1])}}
   finally{window.__auto=false;try{window.__releaseHeld&&window.__releaseHeld(true)}catch(e){}SCENE_MS=old;if(btn)btn.textContent='▶ 자동 진행';try{render()}catch(e){}}

@@ -10,7 +10,7 @@
  * 한 번 고른 선택창은 같은 인생에서 다시 뜨지 않는다. 그 자리는 아직 안 본 사건이 차지한다.
  * 사건이 아닌 것(승진 시험 재도전, 진로 고르기, 직접 누른 행동의 '어떻게 할까', 조직 활동, 가게·수감 생활)은 다시 뜬다. */
 (()=>{
-  const AGAIN=/^(mt_|gg_|pr_|job_life$|hs$|after$|admit$|major$|career$|univ2$|sl_(plan|army|debt)|police|trial)/;
+  const AGAIN=/^(mt_|gg_|pr_|job_life$|hs$|after$|career$|univ2$|sl_(plan|army|debt)|police|trial)/;
   let PROMO=null;
   const promo=id=>{if(!PROMO){PROMO=new Set();try{for(const v of Object.values(RTID))for(const x of [].concat(v))PROMO.add(x);
     for(const R of Object.values(ROUTES))if(R.branchId)PROMO.add(R.branchId)}catch(e){PROMO=null;return false}}
@@ -136,13 +136,14 @@
 })();
 
 /* ################ 구역 5: gang-invite ################ */
-/* ===== 🥊 고1 때 일진 무리의 제안 (인생 마을 전용) =====
+/* ===== 🥊 중학교 때 일진 무리의 제안 (인생 마을 전용) =====
  * 예전엔 학생 때 제안이 자동으로 뜨지 않아서(63-gang.js 의 `if(false)`), 비행 청소년 길(학폭위·봉사·정학·분노 조절 수업·싸움 장면)이 한 번도 열리지 않았다.
- * 고등학교 1학년 때(단계 앞 3분의 1) 한 인생에 한 번 'gg_invite'(일진 무리의 제안)가 찾아온다.
+ * 중학교 때(놓치면 고등학교 앞부분에) 한 인생에 한 번 'gg_invite'(일진 무리의 제안)가 찾아온다.
  *  · 함께 다니기로 하면 gangJoin(1) → 비행 청소년 길 시작(63-gang.js 가 그 뒤 이야기를 이어 간다)
  *  · 거절하거나 선생님께 알리면 평범한 길로 간다 */
 {tickStep('일진-제안',function(){
-  try{if(S&&S.stage==='high'&&!S.gang&&!S.gangAsked&&!S.pending&&!S.heldEv&&!S.over&&!S.dead&&S.stageT>=1&&S.stageT<=8&&(S.stageT>=6||Math.random()<.4)){
+  try{const late=S&&S.stage==='high'?6:4;
+  if(S&&['middle','high'].includes(S.stage)&&!S.gang&&!S.gangAsked&&!S.pending&&!S.heldEv&&!S.over&&!S.dead&&S.stageT>=1&&S.stageT<=late+2&&(S.stageT>=late||Math.random()<.4)){
     /* 일진 길 코드(63-gang.js)는 재능별 묶음이라 법·행정 재능이 아니면 아직 안 불러와 있다 → 불러오고 다음 달에 다시 시도 */
     if(!CH.gg_invite){try{routeEnsure(['gang'])}catch(e){}return}
     S.gangAsked=1;S.pending='gg_invite';
