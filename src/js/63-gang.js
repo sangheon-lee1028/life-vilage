@@ -31,8 +31,8 @@ function gangBust(L,note){
 /* ---------- 선택 이야기 ---------- */
 const GGQ=(id,title,text,opts)=>{CH[id]={title,text:typeof text==='function'?text:()=>text,opts:opts.map((o,i)=>({id:'o'+i,label:o[0],desc:o[1]}))};APPLY[id]={};opts.forEach((o,i)=>APPLY[id]['o'+i]=o[3])};
 /* 합류 제안 */
-GGQ('gg_invite','🥊 일진 무리의 제안','쉬는 시간, 교실 뒤쪽 무리가 다가왔다. "너 괜찮아 보인다. 우리랑 다니자." 옆에서 아이들이 눈치를 보고 있다. 어떻게 할까?',[
- ['🤝 함께 다니기로 한다','학폭 위험 ↑ · 일탈이 쌓이면 나쁜 길도 열려요','',()=>{gangJoin(1);applyFx({social:3,happy:2,grade:-3,mental:-2});playD('gang_hq');return '무리에 끼는 순간 복도가 달라 보였다. 그런데 웃는 얼굴들 사이에서 마음 한쪽이 불편했다. (인맥 +3, 학업 -3, 멘탈 -2)'}],
+GGQ('gg_invite','🥊 일진 무리의 제안','쉬는 시간, 교실 뒤쪽 무리가 옥상으로 불렀다. "너 괜찮아 보인다. 우리랑 다니자." 옆에서 아이들이 눈치를 보고 있다. 어떻게 할까?',[
+ ['🤝 함께 다니기로 한다','학폭 위험 ↑ · 일탈이 쌓이면 나쁜 길도 열려요','',()=>{gangJoin(1);applyFx({social:3,happy:2,grade:-3,mental:-2});playD('ev:rooftop');return '무리에 끼는 순간 복도가 달라 보였다. 그런데 웃는 얼굴들 사이에서 마음 한쪽이 불편했다. (인맥 +3, 학업 -3, 멘탈 -2)'}],
  ['🙅 거절한다','평범한 길','',()=>{applyFx({mental:2});S.delinq=Math.max(0,(S.delinq||0)-2);return '"난 됐어"라고 했다. 한동안 눈총을 받았지만 마음은 편했다. (멘탈 +2)'}],
  ['🗣️ 선생님께 알린다','무리의 압박을 신고해요','',()=>{applyFx({mental:1,social:-2});return '담임 선생님께 조용히 이야기했다. 상담이 이어졌고, 무리는 한동안 나를 피했다. (멘탈 +1, 인맥 -2)'}]]);
 GGQ('gg_recruit','🕶️ 조직의 스카우트','밤거리에서 낯선 형이 명함도 없이 말을 걸었다. "일 좀 해 볼래? 돈은 확실히 줘." 옆 승합차 안에 몇 명이 앉아 있다. 어떻게 할까?',[
