@@ -85,6 +85,19 @@ function run(root,ctx){return new Promise(resolve=>{
     return{nm,x,c,i,p,tag:label('❗',x,2.5,-3.7,null,1.9,'#ffd447','#2a1a08'),talked:false,done:false}});
   for(const x of[-10.6,-5,0,5,10.6]){CY(.12,.16,1.3,0x8a6a4a,x,.65,-5.9);SP(.75,0x5a9a5a,x,1.7,-5.9)}
   for(const x of[-9.6,9.6]){CY(.06,.08,2.8,0x4a4a54,x,1.4,4.4);SP(.2,MB(0xfff2b0),x,2.9,4.4)}
+  /* 보도블록 · 가게 진열창 · 만국기 · 벤치와 우체통 · 꽃 화단 · 구름 */
+  {const flatB=(w,d,c,x,y,z)=>{const m=BX(w,.012,d,c,x,y,z);m.castShadow=false;return m};
+    for(let i=0;i<30;i++)for(let j=0;j<9;j++){const x=-11.6+i*.8+(j%2)*.4,z=-4.3+j*.55;flatB(.76,.51,[0xb4beb4,0xa8b2aa,0xbcc4ba][(i*5+j*3)%3],x,-.004,z)}
+    for(let i=0;i<30;i++)for(let j=0;j<5;j++){const x=-11.6+i*.8+(j%2)*.4,z=4.25+j*.55;flatB(.76,.51,[0xb4beb4,0xa8b2aa,0xbcc4ba][(i*3+j*5)%3],x,-.004,z)}
+    for(let x=-1.6;x<=1.7;x+=.55)flatB(.3,2.9,0xf4f4f4,x+10,.03,2.3);
+    SHOP.forEach(([nm,x,c],i)=>{for(const a of[-1.35,1.35]){BX(1.1,1.15,.06,0xffffff,x+a,1.75,-4.98);BX(.96,1.0,.03,MB(0xbfe4f4),x+a,1.75,-4.94);BX(.96,.07,.04,c,x+a,1.55,-4.91);for(let k=0;k<3;k++)BX(.2,.26,.05,[0xffd447,0xff8ab0,0x8ae8c8,0xc89aff][(k+i)%4],x+a-.28+k*.28,1.72,-4.9)}
+      for(const a of[-2.0,2.0]){CY(.22,.16,.36,0xc8784a,x+a,.18,-3.9);SP(.28,0x4a9a50,x+a,.55,-3.9);for(let k=0;k<3;k++)SP(.07,[0xff6a8a,0xffd447,0xffffff][k],x+a-.16+k*.16,.72+(k%2)*.08,-3.7)}});
+    for(let i=0;i<40;i++){const x=-11+i*.56,y=4.35+Math.sin(i*.55)*.16;const f=CY(0,.17,.32,[0xff5a6a,0xffd447,0x5ac8ff,0x8ae86a][i%4],x,y,-4.2);f.rotation.x=Math.PI;f.scale.z=.15;BX(.57,.025,.025,0x6a5a4a,x,y+.18,-4.2)}
+    for(const x of[-11,11]){BX(1.8,.12,.6,0x9a6a44,x,.5,-2.2);BX(1.8,.5,.1,0x9a6a44,x,.85,-2.48);for(const a of[-.75,.75])BX(.1,.5,.5,0x4a4a54,x+a,.25,-2.2)}
+    BX(.6,.95,.5,0xd8403a,10.9,.62,.1);BX(.66,.14,.56,0xa82a2a,10.9,1.15,.1);BX(.34,.06,.02,0x2a1a1a,10.9,.88,.37);
+    for(const x of[-9,-5,-1,3,7]){BX(2.0,.16,.5,0x8a6a4a,x,.06,5.1);for(let k=0;k<6;k++){SP(.18,0x4a9a4a,x-.8+k*.32,.26,5.1);SP(.08,[0xff6a8a,0xffd447,0xffffff,0xc89aff][(k+(x+9)/4)%4|0],x-.8+k*.32,.46,5.1)}}
+    for(const [x,y,z] of[[-10,7.2,-13],[1,8.2,-14],[10,6.8,-12]])for(let k=0;k<4;k++){const m=SP(.8+(k%2)*.35,MB(0xffffff),x+k,y+(k%2)*.3,z,null,[1,.65,.6]);m.castShadow=false}}
+
   /* ---- 어젯밤의 진실 ---- */
   const order=shuffle([0,1,2,3]);const ansPos=Math.floor(Math.random()*4),ans=order[ansPos];
   const paid=order.map((s,k)=>k===ansPos?true:k>ansPos?false:(k===0||Math.random()<.5));

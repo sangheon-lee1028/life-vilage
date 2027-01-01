@@ -149,6 +149,18 @@ function run(root,ctx){return new Promise(resolve=>{
   for(let i=0;i<14;i++){const x=-8+i*1.23,y=platTop+4+Math.sin(i*.9)*.25;const c=new THREE.Mesh(new THREE.SphereGeometry(.34,8,6),MB(lcols[i%5]));c.position.set(x,y,tz+1);c.scale.y=1.2;scene.add(c);
     const l2=new THREE.Mesh(new THREE.SphereGeometry(.6,8,6),MB(lcols[i%5],{transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false}));l2.position.copy(c.position);scene.add(l2)}
 
+  /* 둑의 흙길 · 디딤돌 · 풀숲 · 연잎 · 단풍과 벚나무 · 대나무 · 다람쥐 바위 */
+  {const path=canvasTex(128,128,(g,w,h)=>{g.fillStyle='#b39a70';g.fillRect(0,0,w,h);for(let i=0;i<300;i++){g.fillStyle=i%2?'rgba(90,70,44,.3)':'rgba(255,240,200,.28)';g.beginPath();g.arc(rnd()*w,rnd()*h,1+rnd()*2.4,0,7);g.fill()}});path.wrapS=path.wrapT=THREE.RepeatWrapping;
+    const slab=M(0xc9c4b4),tuft=new THREE.ConeGeometry(.09,.42,4),tm=[M(0x4a7a38),M(0x6a9a48),M(0x8aac58)];
+    BANKS.forEach((b,i)=>{const len=b.z0-b.z1,zc=(b.z0+b.z1)/2;const t=path.clone();t.needsUpdate=true;t.repeat.set(1,len/3);
+      const p=new THREE.Mesh(new THREE.PlaneGeometry(3,len-1.2),new THREE.MeshLambertMaterial({map:t}));p.rotation.x=-Math.PI/2;p.position.set(0,BH+.012,zc);p.receiveShadow=true;scene.add(p);
+      for(let z=b.z0-1.1,k=0;z>b.z1+.8;z-=1.5,k++){const s=new THREE.Mesh(new THREE.CylinderGeometry(.55,.6,.05,7),slab);s.position.set((k%2?.35:-.35),BH+.035,z);s.rotation.y=k;s.receiveShadow=true;scene.add(s)}
+      for(let k=0;k<46;k++){const sx=k%2?1:-1,x=sx*(2.1+rnd()*8.6),z=b.z1+.6+rnd()*(len-1.2);for(let q=0;q<3;q++){const c=new THREE.Mesh(tuft,tm[(k+q)%3]);c.position.set(x+(q-1)*.13,BH+.18,z+(q%2)*.1);c.rotation.z=(q-1)*.3;scene.add(c)}}
+      for(const sx of[-1,1]){const x=sx*(8.6+rnd()),z=zc+(rnd()-.5)*Math.max(0,len-3);const kind=(i+(sx>0?1:0))%3;
+        if(kind===2){for(let k=0;k<7;k++){const bx=x+(rnd()-.5)*1.6,bz=z+(rnd()-.5)*1.6,hh=3+rnd()*2;BX(.14,hh,.14,M(0x7aa848),bx,BH+hh/2,bz);for(let q=0;q<3;q++)BX(.5,.06,.18,M(0x8ac058),bx+(q-1)*.22,BH+hh-q*.5,bz,null,false).rotation.z=(q-1)*.5}}
+        else{BX(.34,2,.34,M(0x6a4a30),x,BH+1,z);const cs=kind?[0xffb8cc,0xffd0de,0xf49ab4]:[0xd8582e,0xe8893a,0xc03a2a];for(let k=0;k<7;k++){const f=new THREE.Mesh(new THREE.IcosahedronGeometry(.75+rnd()*.3,0),M(cs[k%3]));f.position.set(x+Math.cos(k*.9)*.8*(k?1:0),BH+2.4+(k%3)*.35,z+Math.sin(k*.9)*.8*(k?1:0));f.castShadow=true;scene.add(f)}}}});
+    const pad=new THREE.CircleGeometry(.5,12,.4,5.7),pm=M(0x3f8a4a,{side:THREE.DoubleSide});
+    SEC.forEach(s=>{for(let k=0;k<14;k++){const sx=k%2?1:-1,x=sx*(7.6+rnd()*3.2),z=s.z1+rnd()*(s.z0-s.z1);const m=new THREE.Mesh(pad,pm);m.rotation.x=-Math.PI/2;m.rotation.z=rnd()*6;m.position.set(x,.09,z);m.scale.setScalar(.6+rnd()*.7);scene.add(m);if(k%4===0){const f=new THREE.Mesh(new THREE.ConeGeometry(.2,.26,6),M(0xff9ac0));f.position.set(x,.24,z);scene.add(f)}}})}
   /* ---- 징검다리 ---- */
   const mossM=new THREE.MeshPhongMaterial({map:rockTex(true),color:0x9aa88a,specular:0x9fdfc0,shininess:60,emissive:0x05140a});
   const dryM=new THREE.MeshLambertMaterial({map:rockTex(false)});

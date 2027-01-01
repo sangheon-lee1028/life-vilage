@@ -92,6 +92,25 @@ function run(root,ctx){return new Promise(resolve=>{
   for(const s of[-1,1]){for(const [z,r] of[[-3.4,.62],[-1.7,.42],[.2,.55],[2.2,.4]]){SP(r,0x5a9a4a,s*(WX+1.0),r*.6,z);SP(r*.6,0x6aae58,s*(WX+1.55),r*.45,z+.5)}
     CY(.14,.18,1.2,0x8a6a48,s*(WX+2.3),.6,-2.6);SP(.9,0x4a8a48,s*(WX+2.3),1.7,-2.6)}
   for(const [x,z,w,h] of[[6.0,3.6,.9,.6],[6.15,4.55,.65,.45],[-6.1,4.1,.8,.55]]){BX(w,h,w*.8,0xc8a070,x,h/2,z);BX(w*.18,.02,w*.82,0xe8d0a0,x,h+.01,z)}
+  /* 마룻결 · 벽지 아랫단 · 커튼 · 골목길과 이삿짐 트럭 · 이웃집 · 울타리 · 꽃 · 구름 */
+  {const line=(w,d,c,x,y,z)=>{const m=BX(w,.004,d,c,x,y,z);m.castShadow=false;return m};
+    for(let c=0;c<NC;c++)for(let r=0;r<NR;r++)for(let k=-1;k<=1;k+=2)line(CS-.1,.018,0xbc9a6c,cx(c),.022,cz(r)+k*CS/6);
+    BX(NC*CS+.4,.42,.04,0xc8a888,0,.21,WZ+.12);BX(NC*CS+.4,.06,.07,0x9a7a5a,0,.45,WZ+.13);
+    {const x=(cx(WIN[0][0])+cx(WIN[1][0]))/2;for(const s of[-1,1]){BX(.34,1.25,.06,0xf09a8a,x+s*1.34,1.33,WZ+.18);BX(.4,.1,.1,0xd87a6a,x+s*1.34,1.05,WZ+.2)}BX(3.2,.08,.08,0x8a6a48,x,2.0,WZ+.16)}
+    /* 앞 골목 */
+    line(30,2.0,0x7a7e88,0,.0,7.5);for(let x=-13;x<14;x+=1.8)line(.8,.09,0xffe080,x,.006,7.5);line(30,.18,0xd8d4c8,0,.012,6.45);
+    /* 이삿짐 트럭 */
+    {const g=G(null,-7.85,0,1.4);g.rotation.y=-Math.PI/2+.06;g.scale.setScalar(.74);BX(2.6,1.5,1.6,0xf4f4f8,-.5,1.15,0,g);BX(2.62,.3,1.62,0x3a8ad8,-.5,1.0,0,g);BX(1.1,1.15,1.6,0x3a8ad8,1.4,.95,0,g);BX(.04,.5,1.3,MB(0xbfe4ff),1.97,1.2,0,g);BX(4,.18,1.5,0x3a3a44,.2,.4,0,g);
+      for(const a of[-1.25,1.4])for(const b of[-.82,.82]){const w=CY(.34,.34,.22,0x1a1a20,a,.34,b,g);w.rotation.x=Math.PI/2;const h=CY(.14,.14,.24,0xc8ccd4,a,.34,b,g);h.rotation.x=Math.PI/2}}
+    /* 이웃집 */
+    for(let i=0;i<7;i++){const x=-11.4+i*3.8,h=1.7+(i*5%3)*.4,z=WZ-2.9;BX(2.8,h,1.6,[0xf2c8a8,0xc8d8f0,0xf0e0a0,0xd8c8e8,0xc8e8c8][i%5],x,h/2,z);const r=CY(0,2.15,1.0,[0xc85a4a,0x5a7ab8,0x8a6a5a][i%3],x,h+.5,z);r.rotation.y=Math.PI/4;r.scale.z=.6;for(const a of[-.65,.65])BX(.6,.55,.05,MB(0xbfe4f4),x+a,h*.6,z+.82)}
+    for(let x=-12;x<=12;x+=.55){BX(.12,.6,.1,0xf4f0e4,x,.3,WZ-1.2)}BX(24,.08,.06,0xf4f0e4,0,.42,WZ-1.2);
+    /* 오른쪽 작은 텃밭과 자전거 */
+    for(let i=0;i<24;i++){const x=7.6+(i%6)*.55,z=3.6+Math.floor(i/6)*.55;SP(.13,0x5aaa4a,x,.13,z);SP(.07,[0xff8ab0,0xffd447,0xffffff,0xc89aff][(i+Math.floor(i/6))%4],x,.28,z)}
+    {const g=G(null,8.8,0,1.0);g.rotation.y=1.2;for(const a of[-.55,.55]){const t=put(new THREE.Mesh(new THREE.TorusGeometry(.34,.05,8,24),M(0x2a2a30)),a,.38,0,g)}BX(1.0,.07,.07,0xe84a3a,0,.6,0,g);BX(.07,.45,.07,0xe84a3a,-.3,.55,0,g);BX(.28,.07,.14,0x2a2a30,-.3,.8,0,g);BX(.07,.55,.07,0xe84a3a,.5,.62,0,g);BX(.06,.06,.5,0x2a2a30,.5,.92,0,g)}
+    for(let i=0;i<70;i++){const x=(i%2?1:-1)*(6.6+(i*3.31)%6),z=-3.6+(i*2.17)%9.4;SP(.06,[0xffffff,0xffd84a,0xff8ab0][i%3],x,.03,z)}
+    for(const [x,y,z] of[[-9,6,-12],[2,7,-13],[11,5.6,-11]])for(let k=0;k<4;k++){const m=SP(.7+(k%2)*.3,MB(0xffffff),x+k*.9,y+(k%2)*.3,z,null,[1,.65,.6]);m.castShadow=false}}
+
   /* 벽에 붙은 확인 벨 */
   const BELL={x:cx(DOOR[0])+(flip?-1.6:1.6),z:cz(5)+CS/2+.55};CY(.08,.1,1.0,0x8a8a92,BELL.x,.5,BELL.z);BX(.4,.3,.2,0xe84a3a,BELL.x,1.1,BELL.z);const bellTag=label('🔔 다 놨다!',BELL.x,1.65,BELL.z,null,1.8);
   /* ---- 가구 ---- */

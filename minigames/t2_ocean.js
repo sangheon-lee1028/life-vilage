@@ -162,6 +162,20 @@ function run(root,ctx){return new Promise(resolve=>{
   /* 암벽 외곽 (시각용) */
   {const mat=M(0x1c2a38,{flatShading:true});for(let i=0;i<44;i++){const a=i/44*Math.PI*2,rx=21,rz=17;const m=new THREE.Mesh(new THREE.DodecahedronGeometry(2.4+hash(i)*1.8,0),mat);m.position.set(Math.cos(a)*rx+(hash(i+7)-.5)*2,1,Math.sin(a)*rz+1+(hash(i+3)-.5)*2);m.scale.y=1.8;m.rotation.set(hash(i),hash(i+1)*6,0);scene.add(m)}}
 
+  /* 해저 장식: 바닥 무늬와 가장자리 발광 산호 (암초 위치는 드러내지 않는다) */
+  {const glowMap=canvasTex(1024,768,(g,w,h)=>{g.strokeStyle='rgba(60,150,190,.16)';g.lineWidth=3;for(let y=20;y<h;y+=34){g.beginPath();for(let x=0;x<=w;x+=16){const yy=y+Math.sin(x*.02+y)*9+Math.sin(x*.007+y*.3)*14;x?g.lineTo(x,yy):g.moveTo(x,yy)}g.stroke()}
+      const star=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<10;i++){const a=i/10*6.283,rr=i%2?r*.42:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.fill()};
+      for(let i=0;i<46;i++)star(hash(i+11)*w,hash(i+31)*h,5+hash(i+5)*8,['rgba(255,120,90,.5)','rgba(190,120,255,.45)','rgba(90,220,200,.45)'][i%3]);
+      for(let i=0;i<900;i++){g.fillStyle='rgba(120,230,255,'+(.12+hash(i+2)*.4)+')';g.fillRect(hash(i)*w,hash(i+900)*h,2,2)}});
+    const fp=new THREE.Mesh(new THREE.PlaneGeometry(44,34),new THREE.MeshBasicMaterial({map:glowMap,transparent:true,opacity:.65,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));fp.rotation.x=-Math.PI/2;fp.position.set(0,.02,1);scene.add(fp);
+    const COL=[0x2aa890,0x7a4ac8,0xc85a7a,0x2a78c8,0x3ab86a];const glowM=COL.map(c=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.62}));
+    const cone=new THREE.ConeGeometry(.09,1,6),ball=new THREE.SphereGeometry(.14,8,6);
+    for(let i=0;i<54;i++){const a=i/54*Math.PI*2+hash(i+40)*.08,k=.84+hash(i+41)*.07,x=Math.cos(a)*21*k,z=Math.sin(a)*17*k+1,mt=glowM[i%5],kind=i%3;
+      for(let j=0;j<4+(i%3);j++){const dx=(hash(i*9+j)-.5)*1.3,dz=(hash(i*9+j+3)-.5)*1.1;
+        if(kind===0){const hh=.5+hash(i+j)*.8,m=new THREE.Mesh(cone,mt);m.scale.y=hh;m.position.set(x+dx,hh/2,z+dz);m.rotation.z=(hash(j+i)-.5)*.6;scene.add(m)}
+        else{const m=new THREE.Mesh(ball,mt);m.position.set(x+dx,.14+(kind===1?j*.07:0),z+dz);m.scale.setScalar(kind===1?1.1:.7);scene.add(m)}}}
+    const ray=canvasTex(64,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'rgba(90,170,220,0)');gr.addColorStop(.5,'rgba(90,170,220,.5)');gr.addColorStop(1,'rgba(90,170,220,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);const f=g.createLinearGradient(0,0,0,h);f.addColorStop(0,'rgba(0,0,0,0)');f.addColorStop(1,'rgba(0,0,0,1)');g.globalCompositeOperation='destination-out';g.fillStyle=f;g.fillRect(0,0,w,h)});
+    for(let i=0;i<6;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(2.4+hash(i+60)*2,14),new THREE.MeshBasicMaterial({map:ray,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));m.position.set(-17+i*6.6,6,-9+hash(i+61)*8);m.rotation.z=.28;scene.add(m)}}
   /* ---- 소나로 드러나는 오브젝트 ---- */
   const revs=[];
   const wireMat=()=>new THREE.LineBasicMaterial({color:0x4ae8ff,transparent:true,opacity:0,depthWrite:false});

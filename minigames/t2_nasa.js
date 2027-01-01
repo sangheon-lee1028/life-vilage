@@ -191,6 +191,16 @@ function run(root,ctx){return new Promise(resolve=>{
   const STN=260,stp=new Float32Array(STN*3);for(let i=0;i<STN;i++){stp[i*3]=rnd(-34,34);stp[i*3+1]=rnd(-6,-2);stp[i*3+2]=rnd(-22,26)}
   const stg=new THREE.BufferGeometry();stg.setAttribute('position',new THREE.BufferAttribute(stp,3));scene.add(new THREE.Points(stg,new THREE.PointsMaterial({color:0xffffff,size:.22,transparent:true,opacity:.85,depthWrite:false})));
 
+  /* 먼 나선은하 · 고리 행성 · 달 · 반짝 별 · 성좌선 (격자 바깥 배경) */
+  {const flatS=(map,s,x,y,z,op,add)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(s,s),new THREE.MeshBasicMaterial({map,transparent:true,opacity:op||1,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);scene.add(m);return m};
+    const spiral=c=>canvasTex(256,256,(g)=>{g.translate(128,128);const gr=g.createRadialGradient(0,0,2,0,0,60);gr.addColorStop(0,'rgba(255,245,220,.95)');gr.addColorStop(1,'rgba(255,245,220,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,60,0,7);g.fill();for(let a=0;a<2;a++)for(let i=0;i<260;i++){const t=i/260,r=8+t*112,an=a*Math.PI+t*6.2+((i*37)%11-5)*.035;g.fillStyle='rgba('+c+','+(1-t)*.85+')';g.beginPath();g.arc(Math.cos(an)*r,Math.sin(an)*r,1+((i*13)%5)*.7*(1-t*.5),0,7);g.fill()}});
+    const planet=(a,b,ring)=>canvasTex(256,256,(g)=>{const gr=g.createRadialGradient(100,96,8,128,128,70);gr.addColorStop(0,a);gr.addColorStop(1,b);g.fillStyle=gr;g.beginPath();g.arc(128,128,66,0,7);g.fill();g.save();g.clip();g.fillStyle='rgba(255,255,255,.14)';for(let y=76;y<190;y+=24)g.fillRect(50,y,160,8);g.restore();if(ring){g.strokeStyle='rgba(255,224,170,.85)';g.lineWidth=9;g.beginPath();g.ellipse(128,132,118,30,-.35,-.25,Math.PI+.25);g.stroke()}});
+    flatS(spiral('150,190,255'),13,X0-7,-3,Z0+3,.85,true);flatS(spiral('255,150,220'),9,X1+7,-3.5,Z1-3,.75,true);
+    flatS(planet('#ffd8a0','#8a4a2a',true),8.5,X1+6.5,-2.5,Z0+1.5);flatS(planet('#a8e0ff','#1a4a8a'),5,X0-6,-2.4,Z1-1);flatS(planet('#e8e8f0','#5a5a6a'),2.4,X0-2.5,-2.4,Z1+3.5);
+    const spark=canvasTex(64,64,(g)=>{const gr=g.createRadialGradient(32,32,0,32,32,10);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);g.fillStyle='rgba(200,230,255,.8)';g.fillRect(31,2,2,60);g.fillRect(2,31,60,2)});
+    const pts=[];for(let i=0;i<34;i++){const x=(X0-9)+(i*13.7)%((X1-X0)+18),z=(Z0-6)+(i*7.9)%((Z1-Z0)+12);flatS(spark,.8+(i%4)*.35,x,-2.2,z,.8,true);if(x<X0-1||x>X1+1)pts.push(x,-2.3,z)}
+    const lg=new THREE.BufferGeometry();const lp=[];for(let i=0;i+5<pts.length;i+=3){if(Math.hypot(pts[i]-pts[i+3],pts[i+2]-pts[i+5])<9)lp.push(pts[i],pts[i+1],pts[i+2],pts[i+3],pts[i+4],pts[i+5])}lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));scene.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x8ab0ff,transparent:true,opacity:.4,depthWrite:false})))}
+
   /* ---- 시공간 격자 (질량 주변으로 휘어진다) ---- */
   const GN=60,GM=40,GXs=(X1-X0+4)/GN,GZs=(Z1-Z0+4)/GM;const gBase=[];
   for(let j=0;j<=GM;j++)for(let i=0;i<=GN;i++)gBase.push([X0-2+i*GXs,Z0-2+j*GZs]);

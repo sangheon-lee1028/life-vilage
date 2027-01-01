@@ -152,6 +152,15 @@ function run(root,ctx){return new Promise(resolve=>{
   for(let i=0;i<26;i++){const e=i%2?1:-1,ax=Math.random()<.5;const x=ax?rnd(-17,17):e*rnd(16.4,17.6),z=ax?e*rnd(10.8,11.3):rnd(-10,10);
     if(Math.random()<.5){CY(.28,.28,.7,M(pick([0x2a2a6a,0x1a1a1a,0x6a2a2a])),x,.35,z,null,12);CY(.29,.29,.05,M(0xbababa),x,.71,z,null,12)}else BX(.7,.25,.35,M(0xc8b890),x,.13,z)}
   for(let i=0;i<4;i++)BX(1.2,.25,7,M(0x1a1a22),-17.6+i*.01,.13,-6+i*0,null);
+  /* 케이스 벽 · RGB 띠 · 램 · 냉각팬 */
+  {const cas=M(0x22262e);
+    for(const s of[-1,1]){BX(.8,1.4,25,cas,s*19.2,.7,0);BX(39.2,1.4,.8,cas,0,.7,s*12.9)}
+    const rgb=[0xff3a8a,0xffa030,0xffe23a,0x3aff9a,0x3ac8ff,0x8a6aff];
+    for(let i=0;i<24;i++){const c=MB(rgb[i%6]);BX(1.5,.08,.2,c,-17.7+i*1.54,1.44,-12.9)}
+    for(let i=0;i<14;i++)for(const s of[-1,1])BX(.2,.08,1.6,MB(rgb[(i+(s>0?3:0))%6]),s*19.2,1.44,-11.4+i*1.75);
+    for(let i=0;i<4;i++){const x=17.7+i*.0,z=-7.5+i*4.6;BX(.35,.9,4,M(0x1a4a7a),x,.45,z);BX(.45,.25,4.1,M(0xc8ccd8),x,1.0,z);for(let k=0;k<5;k++)BX(.4,.45,.5,M(0x14161a),x,.5,z-1.5+k*.75);BX(.5,.1,4,MB(rgb[i+1]),x,1.16,z)}
+    for(const x of[-14.5,14.5]){const z=-11.6;BX(3.4,.6,1.9,M(0x3a3e48),x,.3,z);CY(.9,.9,.12,M(0x14161c),x,.66,z,null,22);for(let k=0;k<7;k++){const b=BX(.8,.06,.26,M(0x8a92a4),x+Math.cos(k*.9)*.42,.75,z+Math.sin(k*.9)*.42);b.rotation.y=-k*.9+.4}CY(.22,.22,.18,MB(0x3ac8ff),x,.78,z,null,12)}
+    for(let i=0;i<9;i++)BX(.28,1.1,2,M(0xb8bcc8),-18.3+0*i,.55,-9+i*.42+ 5)}
   /* 중앙 커널 칩 */
   const kern=new THREE.Group();kern.position.set(0,0,-.6);scene.add(kern);
   BX(3.2,.3,3.2,M(0x22262c),0,.15,0,kern);for(let i=0;i<10;i++){[-1,1].forEach(s=>{BX(.1,.06,.3,M(0xd8c070),-1.4+i*.31,.04,s*1.75,kern);BX(.3,.06,.1,M(0xd8c070),s*1.75,.04,-1.4+i*.31,kern)})}

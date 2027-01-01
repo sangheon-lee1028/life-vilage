@@ -170,6 +170,28 @@ function run(root,ctx){return new Promise(resolve=>{
     {const g=new THREE.Group();g.position.set(2.4,1.5,-.6);g.rotation.z=.6;room.add(g);const a=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.36,16),M(0xff6a6a));a.position.y=.18;g.add(a);const b=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.36,16),M(0xffffff));b.position.y=-.18;g.add(b);SPH(.18,M(0xff6a6a),0,.36,0,g);SPH(.18,M(0xffffff),0,-.36,0,g)}
     CY(.32,.24,.5,M(0xffffff),-5,.25,1.6,room,12);for(let k=0;k<5;k++)SPH(rnd(.25,.38),M(pick([0x3a9a5a,0x4aa84a])),-5+rnd(-.2,.2),.7+k*.13,1.6+rnd(-.2,.2),room)}
 
+  /* 방 꾸미기: 길을 막지 않게 벽에 붙이거나 바닥에 납작하게 */
+  {const P=(w,h,map,x,y,z,ry,o)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial(Object.assign({map},o||{})));m.position.set(x,y,z);m.rotation.y=ry||0;room.add(m);return m};
+    const flat=(w,d,map,x,y,z,o)=>{const m=P(w,d,map,x,y,z,0,o);m.rotation.x=-Math.PI/2;return m};
+    const walls=map=>{P(12,6,map,0,3,-4.89);P(9.9,6,map,-5.89,3,.05,Math.PI/2);P(9.9,6,map,5.89,3,.05,-Math.PI/2)};
+    const win=(x,y,z,ry,sky)=>P(2.2,1.7,canvasTex(220,170,(g,w,h)=>{g.fillStyle='#f4ecd8';g.fillRect(0,0,w,h);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,sky[0]);gr.addColorStop(1,sky[1]);g.fillStyle=gr;g.fillRect(10,10,w-20,h-20);
+      g.fillStyle=sky[2];for(let i=0;i<7;i++){g.fillRect(12+i*29,h-60-(i*37%50),24,48+(i*37%50))}g.fillStyle='#f4ecd8';g.fillRect(w/2-4,8,8,h-16);g.fillRect(8,h/2-4,w-16,8)}),x,y,z,ry,{emissive:0x333333});
+    const clock=(x,y)=>P(.8,.8,canvasTex(96,96,(g)=>{g.fillStyle='#4a3a34';g.beginPath();g.arc(48,48,47,0,7);g.fill();g.fillStyle='#fffaf0';g.beginPath();g.arc(48,48,40,0,7);g.fill();g.fillStyle='#4a3a34';for(let i=0;i<12;i++){const a=i*Math.PI/6;g.fillRect(48+Math.sin(a)*33-2,48-Math.cos(a)*33-2,4,4)}g.lineWidth=5;g.strokeStyle='#4a3a34';g.beginPath();g.moveTo(48,48);g.lineTo(48,22);g.moveTo(48,48);g.lineTo(68,56);g.stroke()}),x,y,-4.84,0,{transparent:true});
+    walls(canvasTex(512,256,(g,w,h)=>{g.fillStyle='#e7dcc6';g.fillRect(0,0,w,h);g.strokeStyle='rgba(160,130,90,.22)';g.lineWidth=2;for(let x=0;x<w;x+=24){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}
+      g.fillStyle='#4f8f7a';g.fillRect(0,h-56,w,56);g.strokeStyle='#cfe8dc';for(let y=h-56;y<h;y+=18)for(let x=(y%36?12:0);x<w;x+=24)g.strokeRect(x,y,24,18)}));
+    flat(11.8,9.9,canvasTex(472,396,(g,w,h)=>{g.fillStyle='#cfc0a4';g.fillRect(0,0,w,h);for(let i=0;i<2600;i++){g.fillStyle=['#a8917a','#e8ddc8','#8a9a8a','#b87a6a'][i%4];g.fillRect((i*137.5)%w,(i*71.3)%h,3+i%3,3)}g.strokeStyle='rgba(110,90,70,.35)';g.lineWidth=2;for(let x=0;x<=w;x+=59){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let y=0;y<=h;y+=59){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}}),0,.012,.05);
+    flat(3.4,1.5,canvasTex(170,75,(g,w,h)=>{g.fillStyle='#2f6f5c';g.fillRect(0,0,w,h);g.strokeStyle='#e8ddc0';g.lineWidth=4;g.strokeRect(7,7,w-14,h-14);g.fillStyle='#e8ddc0';g.fillRect(w/2-20,h/2-7,40,14);g.fillRect(w/2-7,h/2-20,14,40)}),.4,.022,1.1);
+    /* 옆벽: 약재 서랍장 */
+    const drawers=canvasTex(320,256,(g,w,h)=>{g.fillStyle='#6a4428';g.fillRect(0,0,w,h);for(let r=0;r<6;r++)for(let c=0;c<8;c++){const x=c*40+3,y=r*42+4;g.fillStyle=(r+c)%3?'#a8763e':'#b98748';g.fillRect(x,y,34,36);g.fillStyle='#f4e8cc';g.fillRect(x+7,y+6,20,11);g.fillStyle='#3a2416';g.fillRect(x+10,y+10,14,2);g.beginPath();g.arc(x+17,y+27,3,0,7);g.fill()}});
+    for(const s of [-1,1]){BX(.3,2.6,3.6,M(0x6a4428),s*5.75,1.3,-2.6,room);P(3.5,2.5,drawers,s*5.58,1.3,-2.6,-s*Math.PI/2);[[-3.7,0x8ac8ff],[-2.6,0xf4e0a0],[-1.5,0x9ae8b8]].forEach(([z,c])=>{CY(.2,.2,.42,M(c),s*5.7,2.81,z,room,12);CY(.14,.14,.08,M(0x7a5a3a),s*5.7,3.06,z,room,10)})}
+    win(5.86,4.1,.4,-Math.PI/2,['#ffc98a','#fff0d8','#a86a5a']);
+    /* 뒷벽: 음료 냉장고, 시계, 안내판 */
+    BX(1.1,2.3,.5,M(0x4a7ac8),-4.7,1.15,-4.6,room);P(.9,1.8,canvasTex(90,180,(g,w,h)=>{g.fillStyle='#dff2ff';g.fillRect(0,0,w,h);for(let r=0;r<4;r++){g.fillStyle='#8aa8c0';g.fillRect(0,r*45+40,w,5);for(let k=0;k<5;k++){g.fillStyle=['#e86a5a','#f0c040','#5ab87a','#7a5ab8'][(r+k)%4];g.fillRect(5+k*17,r*45+12,12,28)}}}),-4.7,1.3,-4.33,0,{emissive:0x446688});
+    clock(5.2,4.0);
+    P(1.3,1.6,canvasTex(130,160,(g,w,h)=>{g.fillStyle='#fffaf0';g.fillRect(0,0,w,h);g.fillStyle='#2a8a6a';g.fillRect(0,0,w,34);g.fillStyle='#fff';g.font='bold 18px sans-serif';g.textAlign='center';g.fillText('복약 안내',65,24);g.fillStyle='#3a4a44';g.font='bold 15px sans-serif';['식후 30분','하루 세 번','물과 함께'].forEach((t,i)=>{g.fillText(t,65,66+i*34);g.fillRect(24,74+i*34,82,2)})}),5.0,2.2,-4.84);
+    /* 조제대 위 계산대 */
+    BX(.7,.3,.45,M(0x4a4a58),-2.0,1.36,-.6,room);BX(.45,.36,.08,M(0x2a2a34),-2.0,1.66,-.75,room);P(.36,.26,canvasTex(36,26,(g)=>{g.fillStyle='#7ae8c8';g.fillRect(0,0,36,26);g.fillStyle='#1a4a3a';g.fillRect(5,6,24,3);g.fillRect(5,14,16,3)}),-2.0,1.67,-.705,0,{emissive:0x225544});
+    BX(5.0,.08,.06,M(0x5ac8a8),.4,.86,-.08,room);BX(1.6,.34,.03,M(0x5ac8a8),.4,.5,-.09,room);BX(.14,.26,.02,M(0xffffff),.4,.5,-.065,room);BX(.26,.14,.02,M(0xffffff),.4,.5,-.064,room)}
   /* ================= 약물 전달 실험 플로어 ================= */
   const lab3=new THREE.Group();scene.add(lab3);
   const FW=20,FL=28,ZI=-5;

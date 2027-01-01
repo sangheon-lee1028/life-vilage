@@ -181,11 +181,27 @@ function run(root,ctx){return new Promise(resolve=>{
     [[-5,-3.6],[5,-3.8],[4.6,3.4]].forEach(([x,z],i)=>{CY(.32,.24,.5,M(0xc8784a),x,.25,z,room,12);for(let k=0;k<5;k++)SPH(rnd(.25,.38),M(pick([0x3a8a4a,0x4a9a3a,0x2f7a3a])),x+rnd(-.2,.2),.7+k*.13,z+rnd(-.2,.2),room)});
     CY(.03,.03,2.4,M(0x3a3a3a),-3.2,1.2,-1.6,room,6);CY(.4,.25,.45,M(0xfff0d0),-3.2,2.45,-1.6,room,16);{const l=glow(0xffd8a0,3.5,.55);l.position.set(-3.2,2.4,-1.6);room.add(l);const pl=new THREE.PointLight(0xffc880,.8,9);pl.position.set(-3.2,2.3,-1.6);room.add(pl)}}
 
+  /* 벽 아랫단 · 그림 · 선반 · 옷걸이 · 천장 등 · 쌓인 책 */
+  {const trim=M(0xc8a878),low=M(0xdcc49c);
+    BX(11.8,1.3,.05,low,0,.65,-4.87,room);BX(11.8,.09,.09,trim,0,1.33,-4.85,room);for(let x=-5.4;x<=5.5;x+=1.2)BX(.06,1.2,.06,trim,x,.65,-4.84,room);
+    for(const s of[-1,1]){BX(.05,1.3,9.8,low,s*5.87,.65,0,room);BX(.09,.09,9.8,trim,s*5.85,1.33,0,room);for(let z=-4.4;z<=4.5;z+=1.2)BX(.06,1.2,.06,trim,s*5.84,.65,z,room)}
+    const art=k=>canvasTex(160,120,(g,w,h)=>{g.fillStyle=['#cfe4f0','#f6e0c8','#dcead0','#eadcf0'][k];g.fillRect(0,0,w,h);if(k%2===0){g.fillStyle='#6a9a6a';g.beginPath();g.moveTo(0,120);g.lineTo(50,50);g.lineTo(90,120);g.fill();g.fillStyle='#4a7a8a';g.beginPath();g.moveTo(50,120);g.lineTo(110,38);g.lineTo(160,120);g.fill();g.fillStyle='#f4c04a';g.beginPath();g.arc(128,30,14,0,7);g.fill()}else{for(let i=0;i<6;i++){g.fillStyle=['#e8806a','#f4c04a','#6aa8c8','#a88ac8'][(i+k)%4];g.beginPath();g.arc(28+(i%3)*52,34+Math.floor(i/3)*52,20,0,7);g.fill()}}g.strokeStyle='#7a5a3a';g.lineWidth=9;g.strokeRect(0,0,w,h)});
+    const hang=(k,x,y,z,ry,w,h)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),MB(0xffffff,{map:art(k)}));m.position.set(x,y,z);m.rotation.y=ry;room.add(m)};
+    hang(0,4.75,3.1,-4.87,0,1.5,1.15);hang(1,5.86,3.2,-1.6,-Math.PI/2,1.9,1.4);hang(2,5.86,3.5,1.5,-Math.PI/2,1.2,.9);hang(3,-5.86,3.2,-.4,Math.PI/2,1.9,1.4);hang(1,-5.86,3.4,2.6,Math.PI/2,1.1,.85);
+    BX(1.5,.08,.4,trim,-1.6,2.55,-4.7,room);CY(.13,.1,.22,M(0xc8784a),-2.1,2.7,-4.7,room,10);SPH(.2,M(0x4a9a3a),-2.1,2.96,-4.7,room);for(let k=0;k<4;k++)BX(.11,.38,.26,M([0x8a2a2a,0x2a5a8a,0x3a6a3a,0xc8a84a][k]),-1.5+k*.13,2.78,-4.7,room);
+    CY(.05,.07,2.2,M(0x6a4a2a),5.3,1.1,-3,room,8);CY(.35,.4,.08,M(0x6a4a2a),5.3,.04,-3,room,14);for(const a of[0,2.1,4.2])SPH(.08,M(0x6a4a2a),5.3+Math.cos(a)*.2,2.1,-3+Math.sin(a)*.2,room);BX(.5,.9,.18,M(0x4a5a7a),5.16,1.55,-2.86,room);
+    CY(.05,.05,.7,M(0x8a6a4a),0,5.7,-1,room,6);CY(.28,.7,.4,M(0xf4e4c0),0,5.25,-1,room,20);
+    
+    for(let k=0;k<5;k++)BX(.6-k*.03,.11,.45,M([0x8a2a2a,0x2a5a8a,0xc8a84a,0x3a6a3a,0x5a3a7a][k]),-4.9,.06+k*.115,-2.6,room).rotation.y=(k%3-1)*.16}
+  /* 마음의 바닥: 옅은 만다라 */
+  const mandT=canvasTex(512,512,(g)=>{g.translate(256,256);g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=3;for(const r of[46,110,190,244]){g.beginPath();g.arc(0,0,r,0,7);g.stroke()}for(let i=0;i<16;i++){g.save();g.rotate(i*Math.PI/8);g.beginPath();g.moveTo(0,-110);g.quadraticCurveTo(34,-150,0,-190);g.quadraticCurveTo(-34,-150,0,-110);g.stroke();g.beginPath();g.arc(0,-217,11,0,7);g.stroke();if(i%2===0){g.beginPath();g.moveTo(0,-46);g.quadraticCurveTo(22,-78,0,-108);g.quadraticCurveTo(-22,-78,0,-46);g.stroke()}g.restore()}});
+
   /* ================= 내면 심상 플로어 ================= */
   const mind=new THREE.Group();scene.add(mind);
   const floorT=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#ffffff';g.fillRect(0,0,w,h);for(let i=0;i<2600;i++){const c=rnd(-30,0)|0;g.fillStyle=`rgba(${220+c},${220+c},${230+c},.5)`;g.beginPath();g.arc(rnd(0,w),rnd(0,h),rnd(1,4),0,7);g.fill()}g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=2;for(let r=40;r<256;r+=44){g.beginPath();g.arc(256,256,r,0,7);g.stroke()}});
   const floorM=M(0x3a3048,{map:floorT});{const f=new THREE.Mesh(new THREE.CircleGeometry(12.4,64),floorM);f.rotation.x=-Math.PI/2;mind.add(f)}
   const edgeM=MA(0xb88aff,.35);{const e=new THREE.Mesh(new THREE.RingGeometry(12.3,12.7,64),edgeM);e.rotation.x=-Math.PI/2;e.position.y=.02;mind.add(e)}
+  {const m=new THREE.Mesh(new THREE.CircleGeometry(12,64),new THREE.MeshBasicMaterial({map:mandT,color:0xc8a8ff,transparent:true,opacity:.16,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.008;mind.add(m)}
   /* 떠다니는 섬 조각 · 먹구름 */
   const isles=[];for(let i=0;i<9;i++){const a=i/9*TAU+rnd(-.2,.2),r=rnd(15,20);const g=new THREE.Group();g.position.set(Math.cos(a)*r,rnd(-2,3),Math.sin(a)*r);mind.add(g);const c=new THREE.Mesh(new THREE.ConeGeometry(rnd(1,1.8),rnd(1.5,3),7),M(0x4a3a5a));c.rotation.x=Math.PI;g.add(c);const top=CY(rnd(1.1,1.9),rnd(1.1,1.9),.2,M(0x5a4a6a),0,.8,0,g,8);isles.push({g,top,ph:rnd(0,6)})}
   const clouds=[];for(let i=0;i<14;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:softT,color:0x3a2a4a,transparent:true,depthWrite:false,opacity:.8}));s.scale.set(rnd(6,10),rnd(3,4.5),1);s.position.set(rnd(-16,16),rnd(6,9),rnd(-14,4));mind.add(s);clouds.push({s,v:rnd(.2,.5)})}

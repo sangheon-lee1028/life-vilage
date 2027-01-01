@@ -172,6 +172,14 @@ function run(root,ctx){return new Promise(resolve=>{
   (function scale(){const g=new THREE.Group();g.position.set(-1.6,1.8,-6.6);scene.add(g);CY(.04,.04,.9,M(0xe8c040),0,.5,0,g,6);BX(1.1,.05,.05,M(0xe8c040),0,.95,0,g);BX(.4,.04,.4,M(0xffe27a),-.5,.7,0,g);BX(.4,.04,.4,M(0xffe27a),.5,.7,0,g)})();
   /* 방청석 난간 */
   BX(24,.7,.2,wd2,0,.35,6.9);
+  /* 바닥 융단 · 벽 초상화와 깃발 · 모서리 화분 · 벽등 */
+  {const rug=canvasTex(1024,600,(g,w,h)=>{g.fillStyle='#6a1e28';g.fillRect(0,0,w,h);g.strokeStyle='#d8b050';g.lineWidth=12;g.strokeRect(16,16,w-32,h-32);g.lineWidth=4;g.strokeRect(40,40,w-80,h-80);g.beginPath();g.arc(w/2,h/2,190,0,7);g.stroke();g.beginPath();g.arc(w/2,h/2,160,0,7);g.stroke();g.fillStyle='rgba(216,176,80,.5)';for(let x=76;x<w-60;x+=44)for(const y of[62,h-62]){g.save();g.translate(x,y);g.rotate(Math.PI/4);g.fillRect(-8,-8,16,16);g.restore()}g.font='900 190px serif';g.textAlign='center';g.textBaseline='middle';g.fillText('⚖',w/2,h/2+6)});
+    flat(new THREE.PlaneGeometry(21.6,12),new THREE.MeshLambertMaterial({map:rug,transparent:true,opacity:.6,depthWrite:false}),0,.012,0);
+    const face=k=>canvasTex(128,160,(g,w,h)=>{g.fillStyle='#c8a050';g.fillRect(0,0,w,h);g.fillStyle=['#3a4a5a','#4a3a3a','#3a4a3a','#4a3a52'][k];g.fillRect(10,10,w-20,h-20);g.fillStyle='#1a1418';g.fillRect(30,108,68,42);g.fillStyle='#f0c8a4';g.beginPath();g.arc(64,74,26,0,7);g.fill();g.fillStyle=['#e8e4d8','#3a2a20','#8a8a90','#1a1418'][k];g.beginPath();g.arc(64,64,28,Math.PI,0);g.fill();g.fillStyle='#fff';g.beginPath();g.moveTo(52,108);g.lineTo(64,128);g.lineTo(76,108);g.fill()});
+    [-9.6,-7.4,7.4,9.6].forEach((x,k)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1.4,1.75),new THREE.MeshBasicMaterial({map:face(k)}));m.position.set(x,5.2,-8.88);scene.add(m)});
+    for(const s of[-1,1]){BX(1.1,2.6,.08,M(0x7a1e2a),s*3.6,5.1,-8.86);BX(1.26,.12,.14,M(0xd8b050),s*3.6,6.45,-8.86);const e=new THREE.Mesh(new THREE.CircleGeometry(.32,20),MB(0xd8b050));e.position.set(s*3.6,5.4,-8.8);scene.add(e);
+      for(const z of[-6.2,5.4]){CY(.4,.3,.6,M(0x8a4a30),s*11.2,.3,z,null,12);for(let k=0;k<9;k++)SPH(.34,M(k%2?0x3a7a44:0x4a9050),s*11.2+((k%3)-1)*.22,.85+k*.12,z+((k%2)-.5)*.3)}
+      for(let k=0;k<3;k++){const z=-7+k*5.4;BX(.18,.5,.3,M(0xc8a050),s*12.3,3.9,z);SPH(.2,MB(0xffe8a8),s*12.15,4.25,z)}}}
   /* 타임라인 눈금 */
   const LANES=[{n:'증인 A',z:-4.2,c:0x5ab0ff,s:'#5ab0ff'},{n:'증인 B',z:-1.4,c:0xffb454,s:'#ffb454'},{n:'증인 C',z:1.4,c:0x7aff9a,s:'#7aff9a'},{n:'CCTV 기록',z:4.2,c:0xc89aff,s:'#c89aff'}];
   const XM=m=>(m-600)*.15;

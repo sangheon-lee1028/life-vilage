@@ -153,6 +153,13 @@ function run(root,ctx){return new Promise(resolve=>{
   flat(new THREE.PlaneGeometry(26,15.6),M(0xffffff,{map:floorT}),0,0,0);
   flat(new THREE.PlaneGeometry(90,70),MB(0x050b14),0,-.05,0);
   {const em=M(0x1a2a40),tr=M(0x3ac0ff,{emissive:0x0a4a80});BX(26.6,.4,.3,em,0,.2,8);BX(26.6,.4,.3,em,0,.2,-8);BX(.3,.4,16,em,-13.2,.2,0);BX(.3,.4,16,em,13.2,.2,0);BX(26.6,.05,.32,tr,0,.42,8);BX(26.6,.05,.32,tr,0,.42,-8);BX(.32,.05,16,tr,-13.2,.42,0);BX(.32,.05,16,tr,13.2,.42,0)}
+  /* 바닥 세계지도 · 서버 랙 · 황소와 곰 */
+  {const map=canvasTex(1024,600,(g,w,h)=>{const land=[[200,190,120,80],[290,390,60,110],[500,170,80,55],[540,340,75,100],[700,190,170,95],[830,420,75,50]];for(const [cx,cy,rx,ry] of land){for(let x=cx-rx;x<=cx+rx;x+=11)for(let y=cy-ry;y<=cy+ry;y+=11){const d=((x-cx)/rx)**2+((y-cy)/ry)**2;if(d<1-((x*7+y*13)%5)*.09){g.fillStyle='rgba(90,190,255,.42)';g.beginPath();g.arc(x,y,3.4,0,7);g.fill()}}}
+      g.strokeStyle='rgba(255,208,90,.55)';g.lineWidth=2.5;for(const [a,b] of[[0,2],[2,4],[0,1],[4,5],[2,3]]){const p=land[a],q=land[b];g.beginPath();g.moveTo(p[0],p[1]);g.quadraticCurveTo((p[0]+q[0])/2,Math.min(p[1],q[1])-90,q[0],q[1]);g.stroke()}for(const p of land){g.fillStyle='#ffd447';g.beginPath();g.arc(p[0],p[1],7,0,7);g.fill()}});
+    flat(new THREE.PlaneGeometry(25.6,15),new THREE.MeshBasicMaterial({map,transparent:true,opacity:.6,depthWrite:false}),0,.008,0);
+    for(const sd of[-1,1]){for(let i=0;i<5;i++){const z=-6.4+i*3.1,x=sd*17.2;BX(1.5,3,1.9,M(0x18222e),x,1.5,z);for(let k=0;k<7;k++)for(let j=0;j<3;j++)BX(.04,.12,.2,MB([0x3ae08a,0x3ac0ff,0xffd447,0x24303e][(i*3+k*5+j)%4]),x-sd*.76,.5+k*.36,z-.5+j*.5)}
+      const x=sd*15.6,z=7,c=M(sd<0?0xd8a838:0x8a5a48);BX(2,.4,1.7,M(0x2a3444),x,.2,z);BX(1.5,.8,.8,c,x,1.1,z);BX(.7,.65,.7,c,x-sd*.95,1.4,z);for(const dx of[-.55,.55])for(const dz of[-.25,.25])BX(.22,.35,.22,c,x+dx,.55,z+dz);
+      for(const dz of[-.28,.28])if(sd<0)BX(.16,.45,.12,M(0xf4e8c8),x-sd*1.05,1.9,z+dz);else{const ear=new THREE.Mesh(US,c);ear.scale.setScalar(.18);ear.position.set(x-sd*.9,1.8,z+dz);scene.add(ear)}}}
   /* 홀로그램 차트 벽 */
   const chartT=canvasTex(1024,256,(g,w,h)=>{g.fillStyle='#04101e';g.fillRect(0,0,w,h);g.strokeStyle='rgba(80,160,255,.15)';for(let x=0;x<w;x+=32){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let y=0;y<h;y+=32){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
     let v=130;for(let i=0;i<64;i++){const o=v;v=clamp2(v+rnd(-22,22),40,220);const up=v<o;g.strokeStyle=g.fillStyle=up?'#3ae08a':'#ff4a5a';const x=i*16+4;g.fillRect(x,Math.min(o,v),9,Math.max(2,Math.abs(o-v)));g.beginPath();g.moveTo(x+4.5,Math.min(o,v)-rnd(4,14));g.lineTo(x+4.5,Math.max(o,v)+rnd(4,14));g.stroke()}

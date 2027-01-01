@@ -175,6 +175,18 @@ function run(root,ctx){return new Promise(resolve=>{
   /* 광장 연석 문양 */
   {const m=M(0xe8dcc0);const ring=new THREE.Mesh(new THREE.RingGeometry(4.6,5.1,40),MB(0xe8dcc0,{transparent:true,opacity:.6}));ring.rotation.x=-Math.PI/2;ring.position.set(-8,.04,8);scene.add(ring)}
 
+  /* 광장 돌길 · 원형 모자이크 · 잔디 화단 · 바깥 벤치와 만국기 */
+  {const flatD=(w,d,map,x,y,z,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshLambertMaterial({map,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.rotation.z=ry||0;m.position.set(x,y,z);scene.add(m)};
+    const path=canvasTex(512,64,(g,w,h)=>{g.fillStyle='#e0d0ae';g.fillRect(0,0,w,h);g.strokeStyle='rgba(120,96,64,.5)';g.lineWidth=2;for(let x=0;x<w;x+=28){g.strokeRect(x,6,28,26);g.strokeRect(x+14,32,28,26)}g.fillStyle='#a8845a';g.fillRect(0,0,w,6);g.fillRect(0,h-6,w,6)});
+    const way=(x0,z0,x1,z1,wd,y)=>flatD(Math.hypot(x1-x0,z1-z0)+wd,wd,path,(x0+x1)/2,y,(z0+z1)/2,-Math.atan2(z1-z0,x1-x0));
+    way(-13.5,11,-8,8,2.4,.012);way(-8,8,-17,-8.2,2.6,.013);way(-17,-8.2,7,-9.5,2.6,.014);way(7,-9.5,19,-9.5,2.6,.015);way(7,-9.5,22,7.4,2.4,.016);way(-8,8,22,7.4,2.4,.017);
+    const rose=(c1,c2)=>canvasTex(512,512,(g)=>{const c=256;[[250,c1],[212,'#efe2c4'],[168,c2],[120,'#efe2c4'],[70,c1]].forEach(([r,f])=>{g.fillStyle=f;g.beginPath();g.arc(c,c,r,0,7);g.fill()});g.fillStyle=c2;for(let i=0;i<16;i++){const a=i*Math.PI/8;g.beginPath();g.moveTo(c+Math.cos(a)*248,c+Math.sin(a)*248);g.lineTo(c+Math.cos(a+.16)*150,c+Math.sin(a+.16)*150);g.lineTo(c+Math.cos(a-.16)*150,c+Math.sin(a-.16)*150);g.fill()}});
+    flatD(9.6,9.6,rose('#b8724a','#4a7a8a'),-8,.022,8);flatD(8,8,rose('#8a6a9a','#b8724a'),-17,.023,-8.2);flatD(7.6,7.6,rose('#4a7a8a','#c89a4a'),7,.024,-9.5);flatD(7.4,7.4,rose('#5a8a5a','#b8724a'),22,.025,7.4);flatD(7,7,rose('#2a6aa8','#e0b050'),19,.026,-9.5);
+    const bed=canvasTex(256,128,(g,w,h)=>{g.fillStyle='#8a7a5a';g.fillRect(0,0,w,h);g.fillStyle='#5a9a44';g.fillRect(7,7,w-14,h-14);for(let i=0;i<90;i++){g.fillStyle=['#ff7a9a','#ffd447','#fff','#c89aff'][i%4];g.beginPath();g.arc(16+(i*47)%(w-32),16+(i*29)%(h-32),4,0,7);g.fill()}});
+    [[-19,1.8],[-3,-6.6],[2.5,10.2],[16,1.8],[-16,12.4],[24,-6]].forEach(([x,z],i)=>flatD(3.4,1.6,bed,x,.03,z,i%2?.25:-.2));
+    for(let i=0;i<12;i++){const x=-24+i*4.4;BX(1.7,.14,.55,M(0x8a5a34),x,.5,14.4);BX(1.7,.5,.12,M(0x8a5a34),x,.82,14.7);for(const dx of[-.7,.7])BX(.14,.5,.5,M(0x3a3a40),x+dx,.25,14.4);CY(.07,.07,3.2,M(0x3a3a44),x+2.2,1.6,14.2,null,6);SP(.22,MB(0xfff0b8),x+2.2,3.3,14.2);
+      for(let k=0;k<7;k++){const f=new THREE.Mesh(new THREE.ConeGeometry(.2,.4,3),M([0xe8483a,0xffd447,0x3a8ad8,0x4ab860][(i+k)%4]));f.position.set(x+2.2+.3+k*.6,3.0-Math.sin((k+.5)/7*Math.PI)*.35,14.2);f.rotation.z=Math.PI;f.scale.z=.15;scene.add(f)}}}
+
   /* ---- 건물 · 소품 ---- */
   const facT=canvasTex(128,256,(g,w,h)=>{g.fillStyle='#d9c8a8';g.fillRect(0,0,w,h);for(let r=0;r<6;r++)for(let c=0;c<3;c++){g.fillStyle='#3a4a5a';g.fillRect(14+c*38,16+r*40,22,26);g.fillStyle='#8aa8c0';g.fillRect(16+c*38,18+r*40,18,10)}});facT.wrapS=facT.wrapT=THREE.RepeatWrapping;
   const PAST=[0xe8c9a0,0xd9a89a,0xc9d4a8,0xa8c4d9,0xe0d090,0xcaa8c8];

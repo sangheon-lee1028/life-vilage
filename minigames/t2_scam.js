@@ -71,6 +71,23 @@ function run(root,ctx){return new Promise(resolve=>{
   const sky=MB(0x1a1e3a);BX(2.4,1.8,.08,sky,-3.6,3.4,-2.86);BX(2.5,.08,.1,ML(0x6a5a80),-3.6,3.4,-2.8);BX(.08,1.9,.1,ML(0x6a5a80),-3.6,3.4,-2.8);
   for(const [x,y,c] of[[3.6,3.8,0xe05aa0],[4.7,2.6,0x5ac8e0]]){BX(.9,1.2,.05,MB(c),x,y,-2.87);BX(.5,.1,.06,MB(0xffffff),x,y-.35,-2.83)}
   BX(5.2,.16,1.7,ML(0x6a4a34),0,1.3,-.9);for(const x of[-2.4,2.4])BX(.16,1.3,1.5,ML(0x4a3424),x,.65,-.9);
+  /* 원룸 꾸밈 */
+  {
+    const cv=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);return new THREE.CanvasTexture(c)};
+    const pl=(par,w,h,map,x,y,z,o)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial(Object.assign({map},o||{})));m.position.set(x,y,z);par.add(m);return m};
+    const flat=(par,w,d,map,x,y,z,o)=>{const m=pl(par,w,d,map,x,y,z,o);m.rotation.x=-Math.PI/2;return m};
+    const wood=(cols)=>cv(1024,704,(g,w,h)=>{for(let y=0,r=0;y<h;y+=44,r++){for(let x=-(r*131%240);x<w;x+=240){g.fillStyle=cols[(r+(x/240|0)+3)%3];g.fillRect(x,y,238,42);g.fillStyle='rgba(255,230,200,.1)';g.fillRect(x,y,238,3)}g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,y+42,w,2)}});
+    const rug=(c1,c2)=>cv(256,176,(g,w,h)=>{g.fillStyle=c1;g.fillRect(0,0,w,h);g.strokeStyle=c2;g.lineWidth=7;g.strokeRect(10,10,w-20,h-20);g.lineWidth=3;g.strokeRect(24,24,w-48,h-48);g.beginPath();g.ellipse(w/2,h/2,52,34,0,0,7);g.stroke()});
+    const paper=cv(512,256,(g,w,h)=>{g.fillStyle='#4a4270';g.fillRect(0,0,w,h);g.fillStyle='rgba(255,255,255,.07)';for(let x=0;x<w;x+=30)g.fillRect(x,0,12,h);g.fillStyle='#2e2844';g.fillRect(0,h-56,w,56);g.fillStyle='#7a6a9a';g.fillRect(0,h-60,w,5)});
+    pl(scene,16,8,paper,0,4,-2.89);const lw=pl(scene,12,8,paper,-5.89,4,0);lw.rotation.y=Math.PI/2;
+    flat(scene,16,12,wood(['#6a4a40','#5c4038','#745246']),0,.012,0);flat(scene,5.4,3.4,rug('#7a3a6a','#f0b0d0'),-.4,.024,.7);
+    const lights=[0xffd447,0xff6aa0,0x6ad8ff,0x8aff9a];for(let i=0;i<26;i++){const x=-5.4+i*.44,y=5.0-Math.abs(Math.sin(i*.5))*.28;BX(.09,.12,.06,MB(lights[i%4]),x,y,-2.78)}
+    const cork=cv(320,240,(g,w,h)=>{g.fillStyle='#6a4a30';g.fillRect(0,0,w,h);g.fillStyle='#b8925a';g.fillRect(10,10,w-20,h-20);const pos=[[30,26],[130,40],[228,24],[50,132],[158,136],[240,120]];g.strokeStyle='#d83a3a';g.lineWidth=3;g.beginPath();pos.forEach(([x,y],i)=>i?g.lineTo(x+32,y+12):g.moveTo(x+32,y+12));g.stroke();pos.forEach(([x,y],i)=>{g.fillStyle='#fffaf0';g.fillRect(x,y,64,76);g.fillStyle=['#8ac8f0','#f0b0c8','#f0d888','#a8e0b0'][i%4];g.fillRect(x+6,y+6,52,48);g.fillStyle='#4a3a34';g.beginPath();g.arc(x+32,y+26,10,0,7);g.fill();g.fillRect(x+18,y+36,28,16);g.fillStyle='#d83a3a';g.beginPath();g.arc(x+32,y+4,5,0,7);g.fill()})});
+    pl(scene,1.9,1.4,cork,3.9,3.4,-2.76);
+    for(const y of[1.9,2.9]){BX(1.6,.09,.45,ML(0x8a6a50),-4.6,y,-2.65);for(let i=0;i<4;i++){const x=-5.2+i*.42;if((i+(y>2?1:0))%2){BX(.24,.5,.28,ML([0xe86a8a,0x6ab0e8,0xf0c860][i%3]),x,y+.3,-2.65)}else{BX(.28,.26,.24,ML(0xd8a878),x,y+.17,-2.65);BX(.2,.18,.2,ML(0xd8a878),x,y+.39,-2.65);for(const k of[-1,1])BX(.07,.07,.07,ML(0xb88858),x+k*.08,y+.52,-2.65)}}}
+    for(const [x,c] of[[-2.35,0x3ae89a],[-2.05,0xe8c040],[2.25,0x3a9ae8]]){BX(.14,.34,.14,ML(c),x,1.55,-.5);BX(.08,.05,.08,ML(0xd8d8e0),x,1.75,-.5)}BX(.34,.28,.34,ML(0xe84a3a),1.95,1.52,-.9);BX(.38,.04,.38,ML(0xf4f0e0),1.95,1.68,-.9);
+    BX(2.2,.5,2.4,ML(0x4a3a5a),4.9,.25,-1.4);BX(2.1,.22,2.3,ML(0x7a6ab0),4.9,.6,-1.4);BX(1.5,.24,.55,ML(0xe8e4f8),4.9,.82,-2.25);BX(1.3,.1,.9,ML(0x9a4a7a),5.1,.76,-.6);
+    BX(.5,.6,.5,ML(0xc87a50),-4.8,.3,-1.8);for(let i=0;i<7;i++)BX(.4-i*.03,.16,.4-i*.03,ML(i%2?0x3a8a50:0x4aa060),-4.8+((i%3)-1)*.14,.7+i*.15,-1.8)}
   /* 큰 화면(대상의 방송) + 보조 화면 */
   BX(2.5,2.15,.12,ML(0x14121e),0,2.6,-1.65);const scr=MB(0x4a2a6a);BX(2.3,1.95,.04,scr,0,2.6,-1.57);BX(.2,.35,.2,ML(0x222030),0,1.5,-1.65);
   for(const s of[-1,1]){const m=BX(1.3,.85,.08,ML(0x14121e),s*2,1.95,-1.2);m.rotation.y=-s*.45;const f=BX(1.18,.73,.03,MB(0x223a5a),0,0,.06,m);for(let k=0;k<4;k++)BX(.7-(k%2)*.25,.06,.02,MB(0x7ac8ff),-.15,.24-k*.16,.03,f)}

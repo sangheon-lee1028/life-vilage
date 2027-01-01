@@ -133,6 +133,14 @@ function run(root,ctx){return new Promise(resolve=>{
   /* 사진기자 */
   const press=[];for(const s of[-1,1])for(let i=0;i<5;i++){const g=new THREE.Group();g.position.set(s*(3.2+rnd(0,.3)),-.65,-3+i*1.9);g.rotation.y=-s*1.2;scene.add(g);BX(.6,1.0,.4,M(0x1a1a24),0,.5,0,g);SP(.23,.23,.23,M(0xd8a882),0,1.22,0,g);BX(.42,.3,.34,M(0x0c0c10),0,1.15,.34,g);const f=sprite(0xffffff,1.6,0,0,0,0);f.position.set(g.position.x-s*.45,.75,g.position.z);press.push({f,t:0,s})}
   const popFlash=(n,side)=>{const pool=press.filter(p=>!side||p.s===side);for(let i=0;i<n;i++)pool[Math.floor(Math.random()*pool.length)].t=rnd(.08,.2)};
+  /* 런웨이 꽃길 · 금빛 선 · 꽃 기둥 · 드레이프 커튼 · 샹들리에 */
+  {const flatG=(geo,mt,x,y,z)=>{const m=new THREE.Mesh(geo,mt);m.rotation.x=-Math.PI/2;m.position.set(x,y,z);scene.add(m);return m};
+    const gold=M(0xd8a828,{emissive:0x4a3400});
+    for(const s of[-1,1])flatG(new THREE.PlaneGeometry(.1,22),MB(0xffd447),s*2.05,.012,-5);
+    for(let i=0;i<120;i++){const s=i%2?1:-1,x=s*(1.5+((i*.37)%.75)),z=-15+(i*2.71)%21;flatG(new THREE.CircleGeometry(.07+(i%3)*.03,6),MB([0xff8ac8,0xffd0e4,0xffd447,0xffffff][i%4]),x,.016+(i%5)*.001,z).rotation.z=i}
+    for(const s of[-1,1]){for(const z of[-12.5,-7,-1.5]){const x=s*3.25;CY(.22,.3,1.5,gold,x,.1,z,null,12);CY(.46,.3,.28,gold,x,.98,z,null,14);for(let k=0;k<16;k++)SP(.16,.16,.16,M([0xff6aa8,0xffffff,0xff9ac8,0xffd447][k%4]),x+Math.cos(k*2.4)*.34*(k%3?1:.5),1.2+(k%4)*.1,z+Math.sin(k*2.4)*.34*(k%3?1:.5));SP(.22,.16,.22,M(0x3a7a4a),x,1.12,z)}
+        for(let i=0;i<6;i++)CY(.62,.75,13,M(i%2?0x7a1e5a:0x5a1448),s*(14.6+i*1.1),6,-16.9+(i%2)*.4,null,10)}
+    for(const x of[-9.4,9.4]){CY(.03,.03,3,gold,x,12,-14,null,6);for(let r=0;r<3;r++){const rr=1.5-r*.45,y=10.5-r*.55;const t=new THREE.Mesh(new THREE.TorusGeometry(rr,.06,8,28),gold);t.rotation.x=Math.PI/2;t.position.set(x,y,-14);scene.add(t);for(let k=0;k<10;k++){const a=k*.628;SP(.1,.18,.1,MB(0xfff4d0),x+Math.cos(a)*rr,y-.3,-14+Math.sin(a)*rr)}}}}
   /* 스포트라이트 */
   const spot=new THREE.Group();scene.add(spot);const cone=CY(.35,1.35,12,MA(0xffe8b0,.085),0,6,0,spot,32,true);
   const disc=new THREE.Mesh(new THREE.CircleGeometry(1.35,48),MA(0xffe0a0,.36));disc.rotation.x=-Math.PI/2;disc.position.y=.03;spot.add(disc);

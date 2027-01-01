@@ -178,6 +178,15 @@ function run(root,ctx){return new Promise(resolve=>{
   const bn=canvasTex(1024,256,(g,w,h)=>{g.fillStyle='#10223a';g.fillRect(0,0,w,h);g.fillStyle='#ffd23f';g.font='bold 78px sans-serif';g.textAlign='center';g.fillText('긴급 기자회견',w/2,120);g.fillStyle='#fff';g.font='bold 40px sans-serif';g.fillText('진실을 밝힌다 · 대국민 공개 브리핑',w/2,190);g.fillStyle='rgba(255,255,255,.08)';for(let i=0;i<20;i++)g.fillRect(i*52,0,26,h)});
   const back=new THREE.Mesh(new THREE.PlaneGeometry(26,6.5),new THREE.MeshBasicMaterial({map:bn}));back.position.set(0,6,Z0-3.4);scene.add(back);BX(27,7.5,.5,M(0x0c1020),0,6,Z0-3.8);
   BX(8,1.1,3,M(0x6a5036),0,.55,Z0-1.2);BX(2.6,1.7,1.2,M(0x3a2a1c),0,1.4,Z0-1.4);for(const x of[-.7,0,.7])CY(.05,.05,.5,M(0x222),x,2.5,Z0-1.0,null,5);
+  /* 붉은 융단 · 바닥 문양 · 차단봉 · 깃발 · 조명 트러스 */
+  {const pl=(w,d,map,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshLambertMaterial({map,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);scene.add(m)};
+    const carpet=canvasTex(128,512,(g,w,h)=>{g.fillStyle='#8a2232';g.fillRect(0,0,w,h);for(let i=0;i<700;i++){g.fillStyle=i%2?'rgba(255,255,255,.05)':'rgba(0,0,0,.09)';g.fillRect((i*53)%w,(i*97)%h,3,3)}g.fillStyle='#e0b850';for(const x of[7,w-13])g.fillRect(x,0,6,h)});
+    pl(4.6,Z1-Z0,carpet,0,.012,(Z0+Z1)/2);
+    const seal=canvasTex(256,256,(g,w,h)=>{g.strokeStyle='rgba(255,220,130,.85)';g.lineWidth=7;for(const r of[116,92]){g.beginPath();g.arc(128,128,r,0,7);g.stroke()}g.fillStyle='rgba(255,220,130,.85)';g.font='900 58px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('PRESS',128,132)});
+    pl(4,4,seal,0,.016,(Z0+Z1)/2);
+    for(const s of[-1,1]){const x=s*(XW+.55);for(let z=Z0+1;z<Z1;z+=2.6){CY(.06,.06,1,M(0xd8b858),x,.5,z);CY(.22,.26,.1,M(0xb89840),x,.05,z);SP(.11,M(0xe8c868),x,1.04,z);if(z+2.6<Z1)BX(.07,.09,2.6,M(0xa82a40),x,.86,z+1.3)}
+      for(let k=0;k<3;k++){const fx=s*(5.2+k*1.05);CY(.05,.05,3.6,M(0xd8d8e0),fx,1.8,Z0-2.1);BX(.8,1.5,.05,M([0x2a4a9a,0xf0ece0,0xa83040][k]),fx+.42,2.7,Z0-2.1)}
+      BX(.14,.14,Z1-Z0,M(0x4a4e60),s*(XW+1),6.1,(Z0+Z1)/2);for(let i=0;i<5;i++){BX(.5,.35,.5,M(0x1a1c26),s*(XW+1),5.85,Z0+i*5);BX(.34,.06,.34,MB(0xfff0c0),s*(XW+1),5.65,Z0+i*5)}}}
   /* TV 중계 카메라 · 붐 마이크 · 스포트라이트 · 연설자 */
   function tvCam(x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);for(const a of[-.5,0,.5])CY(.05,.05,1.5,M(0x222),a*.6,.75,a*.4,g,5).rotation.z=a*.5;BX(.9,.6,1.4,M(0x2a2e38),0,1.7,0,g);CY(.28,.34,.7,M(0x111),0,1.7,.95,g,10).rotation.x=Math.PI/2;SP(.1,MB(0xff2a2a),.3,2.05,-.4,g);BX(.5,.25,.5,M(0x3a3e48),0,2.15,-.3,g);return g}
   tvCam(-XW-.8,-3,Math.PI/2*.9);tvCam(XW+.8,-1,-Math.PI/2*.9);tvCam(-XW-.8,5,Math.PI/2*.9);tvCam(XW+.8,6.5,-Math.PI/2*.9);

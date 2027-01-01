@@ -149,6 +149,16 @@ function run(root,ctx){return new Promise(resolve=>{
   flat(new THREE.PlaneGeometry(90,60),MB(0x141826),0,-.05,0);
   BX(54.6,.5,.4,M(0x3a4258),0,.25,16.2);BX(54.6,.5,.4,M(0x3a4258),0,.25,-16.2);BX(.4,.5,32.8,M(0x3a4258),-27.2,.25,0);BX(.4,.5,32.8,M(0x3a4258),27.2,.25,0);
 
+  /* 지도 위 도로 · 건널목 · 다리 · 공원과 연못 · 동네 이름 · 나침반 */
+  {const ov=canvasTex(1728,1024,(g,w,h)=>{const X=x=>(x+27)*32,Z=z=>(z+16)*32;
+      const road=(x1,z1,x2,z2,wd)=>{g.lineCap='butt';g.strokeStyle='rgba(110,112,122,.55)';g.lineWidth=wd;g.beginPath();g.moveTo(X(x1),Z(z1));g.lineTo(X(x2),Z(z2));g.stroke();g.strokeStyle='rgba(255,236,150,.85)';g.lineWidth=4;g.setLineDash([20,18]);g.stroke();g.setLineDash([])};
+      for(const [x,z,rx,rz] of[[-18,-9,5,3],[14,9,5,3.4],[-9,10,4,3],[19,-7,4,3]]){g.fillStyle='rgba(126,176,104,.62)';g.beginPath();g.ellipse(X(x),Z(z),rx*32,rz*32,0,0,7);g.fill();g.fillStyle='rgba(100,170,220,.8)';g.beginPath();g.ellipse(X(x+1),Z(z),rx*10,rz*9,0,0,7);g.fill();for(let i=0;i<16;i++){g.fillStyle=['#4a8a4a','#5a9a50','#ff9ac0'][i%3];g.beginPath();g.arc(X(x)+Math.cos(i*2.4)*rx*(16+i%4*4),Z(z)+Math.sin(i*2.4)*rz*(16+i%4*4),9,0,7);g.fill()}}
+      road(-27,-7,27,-7,52);road(-27,7,27,7,52);road(-9,-16,-9,16,44);road(9,-16,9,16,44);road(-27,16,-9,-7,30);
+      g.fillStyle='rgba(255,255,255,.8)';for(const x of[-9,9])for(const z of[-7,7])for(let i=-3;i<=3;i++){g.fillRect(X(x)+i*10-3,Z(z)-52,6,20);g.fillRect(X(x)+i*10-3,Z(z)+32,6,20)}
+      g.font='900 40px sans-serif';g.textAlign='center';g.textBaseline='middle';[['청년동',-19,-13],['시장골',-19,11],['새마을',0,-10],['행복동',0,10],['강변구',19,-13],['학원가',19,13],['산업단지',-19,0],['역세권',17,2]].forEach(([t,x,z])=>{g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=8;g.strokeText(t,X(x),Z(z));g.fillStyle='rgba(60,62,80,.85)';g.fillText(t,X(x),Z(z))});
+      g.save();g.translate(X(-23.5),Z(13.5));g.fillStyle='#c84a3a';for(let i=0;i<4;i++){g.rotate(Math.PI/2);g.beginPath();g.moveTo(0,-56);g.lineTo(11,0);g.lineTo(-11,0);g.fill()}g.fillStyle='#f4f0e0';g.beginPath();g.arc(0,0,14,0,7);g.fill();g.restore()});
+    flat(new THREE.PlaneGeometry(54,32),M(0xffffff,{map:ov,transparent:true,depthWrite:false}),0,.012,0)}
+
   /* ---- 도시 건물 ---- */
   const BLD=[];
   const winTex=(base,lit,dark)=>canvasTex(128,256,(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let y=12;y<h-10;y+=24)for(let x=10;x<w-10;x+=26){g.fillStyle=Math.random()<.4?lit:dark;g.fillRect(x,y,16,15)}g.fillStyle='rgba(0,0,0,.12)';g.fillRect(0,0,w,6)});

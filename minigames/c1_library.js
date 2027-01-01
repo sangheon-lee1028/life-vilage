@@ -79,6 +79,17 @@ function run(root,ctx){return new Promise(resolve=>{
     const pts=[lo,far(lo),far(hi),hi];
     const sh=new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],-p[1])));const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),MB(0x2a6aff,{transparent:true,opacity:.2,depthWrite:false,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.y=.03;scene.add(m)});
 
+  /* 옆벽 책장 · 초상화 · 바닥 별자리 융단 · 지구본과 사다리 · 책 더미 */
+  {const wood=0x4a2e1e,trim=0x8a5a36;
+    for(const s of[-1,1]){for(const z of[-3.6,.4,4.4]){BX(.4,3,2.6,wood,s*9.65,1.5,z);for(const y of[.35,1.25,2.15]){BX(.5,.08,2.7,trim,s*9.55,y-.05,z);for(let bz=-1.15;bz<1.15;bz+=.2){const h=rnd(.4,.56);BX(.14,h,.15,bookCol[Math.floor(Math.random()*6)],s*9.4,y+h/2,z+bz)}}BX(.52,.14,2.75,trim,s*9.55,3.05,z)}}
+    const star=tex(512,800,g=>{g.fillStyle='#5a1e34';g.fillRect(0,0,512,800);g.strokeStyle='#d8b060';g.lineWidth=12;g.strokeRect(14,14,484,772);g.lineWidth=3;g.strokeRect(36,36,440,728);const P=[[120,140],[200,220],[330,180],[400,290],[290,360],[150,430],[230,540],[380,500],[320,660],[140,640]];g.strokeStyle='rgba(216,176,96,.6)';g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.fillStyle='#ffe2a0';P.forEach(([x,y],i)=>{g.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,r=k%2?5:14+(i%3)*4;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}g.fill()})});
+    {const r=new THREE.Mesh(new THREE.PlaneGeometry(5,8),new THREE.MeshLambertMaterial({map:star}));r.rotation.x=-Math.PI/2;r.position.set(0,.028,1.6);r.receiveShadow=true;scene.add(r)}
+    const port=k=>tex(96,120,g=>{g.fillStyle='#c8a050';g.fillRect(0,0,96,120);g.fillStyle=['#2a3a2a','#3a2a3a'][k];g.fillRect(8,8,80,104);g.fillStyle='#e8c4a0';g.beginPath();g.arc(48,50,18,0,7);g.fill();g.fillStyle='#14101a';g.fillRect(24,70,48,42);g.fillStyle=['#e8e4d8','#3a2a1a'][k];g.beginPath();g.arc(48,43,20,Math.PI,0);g.fill()});
+    [[-8.6,0],[8.6,1]].forEach(([x,k])=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.4),new THREE.MeshLambertMaterial({map:port(k)}));p.position.set(x,2.9,-6.42);scene.add(p)});
+    CY(.2,.26,.1,0xc8a040,.2,1.1,-3.95);CY(.03,.03,.3,0xc8a040,.2,1.28,-3.95);{const e=new THREE.Mesh(new THREE.SphereGeometry(.3,16,12),M(0x3a7ac8));e.position.set(.2,1.62,-3.95);scene.add(e);const t=new THREE.Mesh(new THREE.TorusGeometry(.36,.025,6,24),M(0xd8a840));t.position.copy(e.position);t.rotation.z=.4;scene.add(t)}
+    for(const x of[-4.6,-3.9]){const r=BX(.1,3.6,.1,trim,x,1.75,-6.1);r.rotation.x=.08}for(let y=.4;y<3.4;y+=.45)BX(.7,.07,.09,trim,-4.25,y,-6.1+(1.75-y)*.08);
+    for(const [x,z,n] of[[-8.9,-5.7,5],[8.9,-5.7,4],[-8.9,6.2,3],[8.9,6.2,5]])for(let i=0;i<n;i++)BX(.8,.16,.6,bookCol[(i+n)%6],x,.08+i*.17,z).rotation.y=(i%3-1)*.22}
+
   /* ---- 사람 ---- */
   const person=(o,H,col)=>{let p=null;try{p=W3.person(o)}catch(e){}
     if(!p){const g=new THREE.Group();BX(.5,.9,.34,col,0,.65,0,g);BX(.42,.42,.42,0xffdcc0,0,1.35,0,g);p={g}}

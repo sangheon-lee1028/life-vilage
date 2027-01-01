@@ -192,6 +192,20 @@ function run(root,ctx){return new Promise(resolve=>{
   PADS.forEach(x=>{});const padM=[];PADS.forEach(x=>{const m=new THREE.Mesh(new THREE.CircleGeometry(1.1,24),MA(0x4aa0ff,.35));m.rotation.x=-Math.PI/2;m.position.set(x,.07,PADZ);scene.add(m);const r=new THREE.Mesh(new THREE.RingGeometry(1.0,1.15,28),MA(0x9ad0ff,.8));r.rotation.x=-Math.PI/2;r.position.set(x,.08,PADZ);scene.add(r);padM.push({m,r,x})});
   /* 크레인(장식) */
   const crane=new THREE.Group();crane.position.set(-12.4,0,-5.2);scene.add(crane);BX(1.6,.8,1.6,M(0x4a4a52),0,.4,0,crane);CY(.3,.3,2.6,M(0x6a6a74),0,1.8,0,crane,10);const arm=new THREE.Group();arm.position.y=3.1;crane.add(arm);BX(.22,.22,8.5,M(0xd8a020),0,0,-3.2,arm);BX(1.4,1.0,1.0,M(0x3a3a40),0,-.2,2.2,arm);BX(.8,.7,.9,M(0x15151a),0,-.5,-7.1,arm);
+  /* 촬영장 바닥: 테이프 표시 · 조명 웅덩이 · 케이블 · 옆벽 포스터와 의자 */
+  {const decal=(w,d,map,x,z,y)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({map,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,y||.045,z);scene.add(m)};
+    const pool=c=>canvasTex(128,128,(g)=>{const gr=g.createRadialGradient(64,64,4,64,64,62);gr.addColorStop(0,c);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)});
+    decal(8,8,pool('rgba(255,220,130,.4)'),-7.8,-1.3);decal(8,8,pool('rgba(130,190,255,.38)'),5,.6,.046);decal(7,7,pool('rgba(255,120,150,.32)'),11,2,.047);
+    const mark=canvasTex(64,64,(g)=>{g.strokeStyle='#fff';g.lineWidth=10;g.beginPath();g.moveTo(8,8);g.lineTo(56,56);g.moveTo(56,8);g.lineTo(8,56);g.stroke()});
+    [[-3,2.4],[3,-1.4],[7,2.6],[-10,2.2]].forEach(([x,z])=>decal(.7,.7,mark,x,z,.05));
+    const cable=canvasTex(1024,128,(g,w,h)=>{g.strokeStyle='#14141a';g.lineWidth=9;for(let k=0;k<3;k++){g.beginPath();g.moveTo(0,30+k*34);for(let x=0;x<=w;x+=64)g.quadraticCurveTo(x+32,30+k*34+((x/64+k)%2?-26:26),x+64,30+k*34);g.stroke()}g.fillStyle='#f2c81a';for(let x=120;x<w;x+=260)g.fillRect(x,8,46,112)});
+    decal(26,1.4,cable,0,-5.0,.13);decal(26,1.4,cable,0,9.4,.012);
+    const slate=canvasTex(256,256,(g)=>{g.fillStyle='rgba(20,20,28,.85)';g.fillRect(20,70,216,160);g.fillRect(20,30,216,34);g.fillStyle='#fff';for(let x=24;x<230;x+=52){g.beginPath();g.moveTo(x,30);g.lineTo(x+26,30);g.lineTo(x+10,64);g.lineTo(x-16,64);g.fill()}g.font='900 34px sans-serif';g.fillText('SCENE 7',58,130);g.fillText('TAKE 1',58,178);g.fillRect(36,196,184,4)});
+    decal(2.6,2.6,slate,9.6,7.6,.014);
+    const poster=(t,a,b)=>canvasTex(192,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,a);gr.addColorStop(1,b);g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle='rgba(255,230,180,.85)';g.beginPath();g.arc(96,90,46,0,7);g.fill();g.fillStyle=b;g.fillRect(70,100,52,70);g.beginPath();g.arc(96,92,18,0,7);g.fill();g.fillStyle='#fff';g.font='900 36px sans-serif';g.textAlign='center';g.fillText(t,96,214);g.font='16px sans-serif';g.fillText('LIFE VILLAGE PICTURES',96,238)});
+    [['추격자','#c8403a','#2a0a14'],['첫눈','#6aa8e0','#102248'],['대폭발','#f09a30','#4a1406'],['우주선','#7a5ad0','#0e0a2a']].forEach(([t,a,b],i)=>{const s=i<2?-1:1,z=i%2?3.4:-1.4,x=s*15.6;BX(.16,3.9,2.9,M(0x15151c),x,2.2,z);const m=new THREE.Mesh(new THREE.PlaneGeometry(2.6,3.6),new THREE.MeshBasicMaterial({map:poster(t,a,b)}));m.position.set(x-s*.09,2.2,z);m.rotation.y=-s*Math.PI/2;scene.add(m)});
+    for(const [x,c] of[[-6.6,0xc8382a],[-5.2,0x2a6ac8]]){for(const dx of[-.35,.35])for(const dz of[-.3,.3])BX(.08,.8,.08,M(0x8a6a44),x+dx,.4,7.6+dz);BX(.85,.1,.75,M(c),x,.82,7.6);BX(.85,.6,.1,M(c),x,1.3,7.95)}
+    for(const s of[-1,1])for(let i=0;i<4;i++){CY(.3,.22,.45,M(0x8a5a3a),s*16.8,.22,-8+i*4.6,scene,10);SPH(.7,M(i%2?0x3a8a4a:0x4a9a52),s*16.8,1.1,-8+i*4.6)}}
   /* 비디오 빌리지 */
   BX(3.4,.9,1.4,M(0x6a4a2a),-10.6,.45,7.0);[0,1,2].forEach(i=>{const m=BX(.95,.6,.08,MB(0x6aa0ff),-11.7+i*1.1,1.5,6.55);BX(1.05,.7,.06,M(0x15151a),-11.7+i*1.1,1.5,6.5)});
   BX(.7,.12,.7,M(0x1a1a22),-8.4,.55,7.2);BX(.7,.8,.12,M(0x1a1a22),-8.4,.95,7.5);

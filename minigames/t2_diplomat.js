@@ -204,6 +204,15 @@ function run(root,ctx){return new Promise(resolve=>{
   addFire(-27,-11,1.6);addFire(-2,-11.3,1.8,true);addFire(11,11.6,1.4);addFire(14,-12,1.5);
   /* 가로수 · 가로등 */
   for(let x=-26;x<22;x+=6.4){const z=(Math.round(x/6.4)%2?-1:1)*(BZ0+.2);CY(.1,.14,1.2,M(0x6a4a30),x,.6,z,scene,6);SPH(.65,M(0x4a6a3a),x,1.7,z);CY(.07,.07,3,M(0x50505a),x+3.2,1.5,-z,scene,6);BX(.5,.14,.14,M(0xffe0a0,{emissive:0xc89040}),x+3.2,3,-z)}
+  /* 바닥 얼룩 · 흩어진 서류 · 공항 전광판과 짐 · 구호 천막 */
+  {const scorch=canvasTex(128,128,(g)=>{const gr=g.createRadialGradient(64,64,4,64,64,62);gr.addColorStop(0,'rgba(20,12,10,.65)');gr.addColorStop(1,'rgba(20,12,10,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)});
+    for(const [x,z,s] of[[-11,-8,4],[-5,2,3],[2,7,3.5],[9,-9,4.5],[14,4,3],[-2,-3,2.5],[19,-6,3.5],[-16,9,3]])flat(new THREE.PlaneGeometry(s,s*.8),new THREE.MeshBasicMaterial({map:scorch,transparent:true,depthWrite:false}),x,.025,z);
+    for(let i=0;i<46;i++){const p=flat(new THREE.PlaneGeometry(.34,.46),MB([0xf0ece0,0xd8e4f0,0xf0e0b0][i%3]),-28+(i*7.37)%54,.035,-10+(i*3.91)%20);p.rotation.z=i*1.3}
+    const bd=canvasTex(512,192,(g,w,h)=>{g.fillStyle='#0a1220';g.fillRect(0,0,w,h);g.font='bold 30px monospace';g.fillStyle='#ffd447';g.fillText('DEPARTURES 출발',16,34);[['KE 081 서울','특별기','#5aff9a'],['OZ 512 도쿄','결항','#ff6a6a'],['TG 654 방콕','결항','#ff6a6a'],['SQ 017 싱가포르','지연','#ffb040']].forEach(([a,b,c],i)=>{g.fillStyle='#e8eefc';g.fillText(a,16,76+i*34);g.fillStyle=c;g.fillText(b,390,76+i*34)})});
+    {const z=-BZ0-2.1,m=new THREE.Mesh(new THREE.PlaneGeometry(7,2.6),new THREE.MeshBasicMaterial({map:bd}));m.position.set(-21,3,z);scene.add(m);BX(7.3,2.9,.2,M(0x2a2e3a),-21,3,z-.12);for(const dx of[-3,3])BX(.2,1.8,.2,M(0x50505a),-21+dx,.9,z-.1)}
+    for(let i=0;i<14;i++){const x=-28+(i%7)*.95+(i>6?8.6:0),z=-BZ0-1.7-(i%2)*.4,c=[0xd8483a,0x3a78c8,0x4a8a5a,0xe8a030,0x7a5ab8][i%5];BX(.6,.8,.35,M(c),x,.4,z);BX(.24,.12,.08,M(0x22222a),x,.86,z)}
+    for(const [x,c] of[[-9.5,0xe8e4d8],[-5,0x5a7a5a],[3,0xe8e4d8]]){const z=BZ0+4.6,r=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,2.8,3),M(c));r.rotation.z=Math.PI/2;r.position.set(x,.6,z);scene.add(r);BX(.22,.7,.05,M(0xd8302a),x,1.2,z+.9).rotation.x=-.5;BX(.7,.22,.05,M(0xd8302a),x,1.2,z+.9).rotation.x=-.5}
+    for(let i=0;i<22;i++){const x=10+(i%11)*.75,z=BZ0+1.9+((i/11)|0)*.1;BX(.72,.26,.46,M(i%2?0xb89a6a:0xa88a5c),x,.13+((i/11)|0)*.26,BZ0+1.9)}}
   /* 구조 헬기 */
   const heli=new THREE.Group();scene.add(heli);{const o=M(0xf4f4f8),r=M(0xd8302a);SPH(.7,o,0,0,0,heli).scale.set(1.2,.75,.7);BX(1.8,.22,.22,o,-1.3,.05,0,heli);BX(.1,.7,.1,r,-2.2,.25,0,heli);BX(.9,.16,.72,r,.1,0,0,heli)}
   const rotor=BX(3.6,.04,.16,M(0x22222a),0,.66,0,heli),trot=BX(.05,.8,.08,M(0x22222a),-2.2,.25,.12,heli);

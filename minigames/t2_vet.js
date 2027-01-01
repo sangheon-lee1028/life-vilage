@@ -176,6 +176,28 @@ function run(root,ctx){return new Promise(resolve=>{
     BX(2.6,1.0,.8,M(0xc8a878),-4,.5,-3.5,room);BX(2.6,.1,.9,M(0xa88858),-4,1.05,-3.5,room);
     CY(.32,.24,.5,M(0xffffff),-5,.25,1.6,room,12);for(let k=0;k<5;k++)SPH(rnd(.25,.38),M(pick([0x3a9a5a,0x4aa84a])),-5+rnd(-.2,.2),.7+k*.13,1.6+rnd(-.2,.2),room)}
 
+  /* 방 꾸미기: 길을 막지 않게 벽에 붙이거나 바닥에 납작하게 */
+  {const P=(w,h,map,x,y,z,ry,o)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial(Object.assign({map},o||{})));m.position.set(x,y,z);m.rotation.y=ry||0;room.add(m);return m};
+    const flat=(w,d,map,x,y,z,o)=>{const m=P(w,d,map,x,y,z,0,o);m.rotation.x=-Math.PI/2;return m};
+    const walls=map=>{P(12,6,map,0,3,-4.89);P(9.9,6,map,-5.89,3,.05,Math.PI/2);P(9.9,6,map,5.89,3,.05,-Math.PI/2)};
+    const win=(x,y,z,ry,sky)=>P(2.2,1.7,canvasTex(220,170,(g,w,h)=>{g.fillStyle='#f4ecd8';g.fillRect(0,0,w,h);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,sky[0]);gr.addColorStop(1,sky[1]);g.fillStyle=gr;g.fillRect(10,10,w-20,h-20);
+      g.fillStyle=sky[2];for(let i=0;i<7;i++){g.fillRect(12+i*29,h-60-(i*37%50),24,48+(i*37%50))}g.fillStyle='#f4ecd8';g.fillRect(w/2-4,8,8,h-16);g.fillRect(8,h/2-4,w-16,8)}),x,y,z,ry,{emissive:0x333333});
+    const clock=(x,y)=>P(.8,.8,canvasTex(96,96,(g)=>{g.fillStyle='#4a3a34';g.beginPath();g.arc(48,48,47,0,7);g.fill();g.fillStyle='#fffaf0';g.beginPath();g.arc(48,48,40,0,7);g.fill();g.fillStyle='#4a3a34';for(let i=0;i<12;i++){const a=i*Math.PI/6;g.fillRect(48+Math.sin(a)*33-2,48-Math.cos(a)*33-2,4,4)}g.lineWidth=5;g.strokeStyle='#4a3a34';g.beginPath();g.moveTo(48,48);g.lineTo(48,22);g.moveTo(48,48);g.lineTo(68,56);g.stroke()}),x,y,-4.84,0,{transparent:true});
+    walls(canvasTex(512,256,(g,w,h)=>{g.fillStyle='#cfe3c4';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=32){g.fillStyle='rgba(255,255,255,.22)';g.fillRect(x,0,14,h)}g.fillStyle='rgba(120,160,110,.35)';for(let i=0;i<22;i++){const x=(i*97)%w,y=18+(i*53)%150;g.beginPath();g.arc(x,y+7,6,0,7);g.fill();[[-7,-2],[-2,-7],[4,-7],[9,-2]].forEach(([a,b])=>{g.beginPath();g.arc(x+a,y+b,2.6,0,7);g.fill()})}
+      g.fillStyle='#8a6a44';g.fillRect(0,h-52,w,52);g.fillStyle='#f4ecd8';g.fillRect(0,h-56,w,6);for(let x=0;x<w;x+=26){g.fillStyle='rgba(0,0,0,.18)';g.fillRect(x,h-50,2,50)}}));
+    flat(11.8,9.9,canvasTex(472,396,(g,w,h)=>{for(let y=0;y*44<h;y++)for(let x=0;x*44<w;x++){g.fillStyle=(x+y)%2?'#8fb3a6':'#bdb08e';g.fillRect(x*44,y*44,44,44);g.fillStyle='rgba(255,255,255,.18)';g.fillRect(x*44+2,y*44+2,40,3)}
+      g.fillStyle='rgba(120,90,60,.35)';for(let i=0;i<6;i++){const x=70+i*24,y=360-i*26+(i%2)*14;g.beginPath();g.arc(x,y,6,0,7);g.fill();[[-6,-7],[0,-10],[6,-7]].forEach(([a,b])=>{g.beginPath();g.arc(x+a,y+b,2.4,0,7);g.fill()})}}),0,.012,.05);
+    flat(3.6,2.2,canvasTex(180,110,(g,w,h)=>{g.fillStyle='#e8a85a';g.fillRect(0,0,w,h);g.fillStyle='#f6ddb0';g.fillRect(10,10,w-20,h-20);g.fillStyle='#e8a85a';g.fillRect(18,18,w-36,h-36)}),.8,.022,-.4);
+    win(1.6,3.3,-4.84,0,['#8accf0','#eaf8ff','#7ab868']);clock(-.2,4.2);
+    /* 케이지 위 약품 선반 */
+    for(const y of [2.35,3.25]){BX(2.9,.08,.4,M(0xa87a4a),4.4,y,-4.68,room);for(let k=0;k<7;k++){const x=3.2+k*.4;CY(.13,.13,.34+(k%3)*.08,M([0xf4f0e8,0xe87a7a,0x6ab0d8,0xf0c860][(k+(y>3?1:0))%4]),x,y+.22+(k%3)*.04,-4.66,room,10);CY(.1,.1,.06,M(0x4a5a6a),x,y+.43+(k%3)*.08,-4.66,room,10)}}
+    /* 사료 포대 */
+    [[-1.3,0xd8884a],[-.65,0x5a8ac8],[0,0xc85a6a]].forEach(([x,c])=>{BX(.55,.85,.36,M(c),x,.43,-4.52,room);BX(.36,.3,.02,M(0xfff4dc),x,.5,-4.33,room);BX(.5,.12,.3,M(c),x,.9,-4.52,room)});
+    /* 옆벽: 강아지·고양이 그림, 대기 의자 */
+    const poster=(t,c)=>canvasTex(140,180,(g,w,h)=>{g.fillStyle='#7a5a3a';g.fillRect(0,0,w,h);g.fillStyle='#fff8ea';g.fillRect(7,7,w-14,h-14);g.fillStyle=c;g.beginPath();g.arc(70,92,34,0,7);g.fill();for(const s of [-1,1]){g.beginPath();g.moveTo(70+s*12,62);g.lineTo(70+s*34,44);g.lineTo(70+s*33,80);g.fill()}g.fillStyle='#2a1a14';g.fillRect(56,86,7,7);g.fillRect(78,86,7,7);g.beginPath();g.arc(70,103,5,0,7);g.fill();g.font='bold 18px sans-serif';g.textAlign='center';g.fillText(t,70,158)});
+    P(1.3,1.7,poster('예방접종','#d89a5a'),-5.86,3.2,-2.4,Math.PI/2);P(1.3,1.7,poster('중성화 상담','#8a8f9a'),-5.86,3.2,-.4,Math.PI/2);
+    win(5.86,3.2,-1.2,-Math.PI/2,['#8accf0','#eaf8ff','#7ab868']);
+    BX(.6,.12,2.4,M(0x5a9ab8),-5.55,.6,-1.4,room);BX(.14,.7,2.4,M(0x5a9ab8),-5.8,1.0,-1.4,room);for(const z of [-2.4,-.4])BX(.5,.55,.1,M(0x6a6a72),-5.55,.3,z,room)}
   /* ================= 동물 케어 정원 ================= */
   const gdn=new THREE.Group();scene.add(gdn);
   const grassT=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#ffffff';g.fillRect(0,0,w,h);for(let i=0;i<5200;i++){const c=rnd(-40,10)|0;g.fillStyle=`rgba(${200+c},${235+c},${190+c},.55)`;g.fillRect(rnd(0,w),rnd(0,h),rnd(1,3),rnd(3,7))}});grassT.wrapS=grassT.wrapT=THREE.RepeatWrapping;grassT.repeat.set(5,5);

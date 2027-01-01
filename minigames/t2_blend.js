@@ -72,6 +72,23 @@ function run(root,ctx){return new Promise(resolve=>{
   BX(1.5,2.8,.12,ML(0x6a4a30),5,1.4,-4.25);
   function label(lines,color,w){const c=document.createElement('canvas');c.width=384;c.height=128;const g=c.getContext('2d');g.fillStyle='rgba(8,14,10,.9)';g.fillRect(0,0,384,128);g.fillStyle='#'+('00000'+color.toString(16)).slice(-6);g.fillRect(0,0,384,10);g.textAlign='center';g.fillStyle='#fff';g.font='bold 48px sans-serif';g.fillText(lines[0],192,62);g.font='bold 33px sans-serif';g.fillStyle='#ffe9a8';g.fillText(lines[1],192,108);
     const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));s.scale.set(w||2.1,(w||2.1)/3,1);s.renderOrder=5;return s}
+  /* 지하 작업장 꾸밈: 콘크리트 바닥 · 벽돌 · 배관 · 선반 · 상자 */
+  {const cv=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);return new THREE.CanvasTexture(c)};
+    const fl=mesh(new THREE.PlaneGeometry(16,14),ML(0xffffff,{map:cv(640,560,(g,w,h)=>{g.fillStyle='#55605a';g.fillRect(0,0,w,h);for(let i=0;i<3000;i++){g.fillStyle=i%2?'rgba(20,26,22,.22)':'rgba(190,200,185,.12)';g.fillRect(Math.random()*w,Math.random()*h,2+i%5,2+i%3)}
+      g.strokeStyle='rgba(16,22,18,.55)';g.lineWidth=3;for(let x=0;x<=w;x+=128){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let y=0;y<=h;y+=112){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+      for(let i=0;i<14;i++){g.fillStyle=['rgba(140,90,200,.2)','rgba(220,80,80,.18)','rgba(230,190,60,.18)','rgba(20,20,16,.28)'][i%4];g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,14+Math.random()*30,8+Math.random()*18,Math.random()*3,0,7);g.fill()}})}),0,.035,0);fl.rotation.x=-Math.PI/2;
+    mesh(new THREE.PlaneGeometry(16,6),ML(0xffffff,{map:cv(640,240,(g,w,h)=>{g.fillStyle='#1e241e';g.fillRect(0,0,w,h);for(let r=0;r<12;r++)for(let k=-1;k<14;k++){g.fillStyle=['#5a4438','#64493a','#503c34'][(r+k+3)%3];g.fillRect(k*50+(r%2)*25+2,r*20+2,46,16)}for(let i=0;i<20;i++){g.fillStyle='rgba(10,20,10,.25)';g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,10+Math.random()*30,10+Math.random()*40,0,0,7);g.fill()}})}),0,3,-4.28);
+    const pipe=ML(0x7a8a84),joint=ML(0x4a5a54);
+    CY(.14,.14,15,pipe,0,4.6,-4.05,scene,10).rotation.z=Math.PI/2;for(let x=-6;x<=6;x+=3)CY(.19,.19,.2,joint,x,4.6,-4.05,scene,10).rotation.z=Math.PI/2;
+    for(const x of[-3.2,3.2]){CY(.11,.11,4.6,pipe,x,2.3,-4.08,scene,10);CY(.22,.22,.08,ML(0xc83a3a),x,1.9,-3.9,scene,12).rotation.x=Math.PI/2}
+    for(const y of[1.5,2.8]){BX(3.2,.1,.5,ML(0x6a5a40),-5.4,y,-4.0);for(let i=0;i<6;i++){const x=-6.7+i*.52;CY(.18,.18,.5,ML([0x8a4ac8,0xd84a5a,0xe8c040,0x4ab0a0][(i+(y>2?1:0))%4],{transparent:true,opacity:.85}),x,y+.3,-4.0,scene,12);CY(.12,.12,.1,joint,x,y+.6,-4.0,scene,10)}}
+    const poster=cv(192,240,(g,w,h)=>{g.fillStyle='#e8dcb8';g.fillRect(0,0,w,h);g.fillStyle='#8a1a1a';g.font='bold 34px sans-serif';g.textAlign='center';g.fillText('100% 국산',w/2,56);g.font='bold 26px sans-serif';g.fillStyle='#3a2a1a';g.fillText('천연 원료',w/2,100);g.beginPath();g.arc(w/2,166,44,0,7);g.strokeStyle='#8a1a1a';g.lineWidth=6;g.stroke();g.fillStyle='#8a1a1a';g.fillText('정품',w/2,176)});
+    mesh(new THREE.PlaneGeometry(1.4,1.75),ML(0xffffff,{map:poster}),2.2,2.9,-4.26);
+    const wood=ML(0x8a6a40),band=ML(0x5a4020),crate=(x,y,z,k)=>{BX(k,k,k,wood,x,y,z);BX(k+.04,k*.12,k+.04,band,x,y+k*.3,z);BX(k+.04,k*.12,k+.04,band,x,y-k*.3,z)};
+    for(const s of[-1,1]){crate(s*6.9,.55,-3.4,1.1);crate(s*6.9,1.55,-3.5,.9);crate(s*6.8,.45,-2.1,.9);for(const z of[.2,1.7]){CY(.55,.55,1.25,ML(s<0?0x3a6a8a:0x8a5a3a),s*7,.63,z,scene,16);for(const y of[.3,.95])CY(.58,.58,.08,joint,s*7,y,z,scene,16)}
+      for(let i=0;i<3;i++)BX(.8,.3,.55,ML(0xd8ccaa),s*6.6,.17+i*.3,3.6+(i%2)*.1)}
+    for(let x=-7.6;x<7.8;x+=.8)BX(.4,.02,.22,ML((Math.round(x/.8))%2?0xe8c040:0x222222,{emissive:0x181000}),x,.05,-3.75);
+    for(const x of[-2.6,2.6]){BX(.04,1.3,.04,joint,x,5.4,-1.4);CY(.12,.5,.35,ML(0x2a6a4a),x,4.7,-1.4,scene,14);mesh(new THREE.SphereGeometry(.16,10,8),MB(0xfff0b0),x,4.5,-1.4)}}
   /* 원료통 */
   const tanks=ING.map(g=>{const t=new THREE.Group();t.position.set(g.x,0,g.z);scene.add(t);
     CY(.62,.62,1.05,ML(g.c,{emissive:new THREE.Color(g.c).multiplyScalar(.18)}),0,.53,0,t);CY(.66,.66,.1,ML(0x2a3238),0,.25,0,t);CY(.66,.66,.1,ML(0x2a3238),0,.85,0,t);CY(.52,.52,.04,MB(g.c),0,1.08,0,t);

@@ -59,6 +59,18 @@ function run(root,ctx){return new Promise(resolve=>{
     label(ERAS[i],x,.55,SZ+.75,null,'#f0d890','#4a2a14',2.5);if(i<4){const a=new THREE.Mesh(new THREE.ConeGeometry(.18,.4,3),MB(0xf0d890));a.rotation.z=-Math.PI/2;a.position.set(x+1.6,.06,SZ+.2);scene.add(a)}});
   PILLARS.forEach(([x,z])=>{BX(1.1,.2,1.1,0xd8cbb0,x,.1,z);CY(.34,.4,1.3,0xe8dcc0,x,.85,z);BX(.9,.2,.9,0xd8cbb0,x,1.6,z)});
 
+  /* 족자 · 걸개 천 · 벽등 · 융단 테두리 · 옆벽 장식장 · 단청 띠 */
+  {const pl=(w,h,map,x,y,z,ry)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial({map}));p.position.set(x,y,z);p.rotation.y=ry||0;scene.add(p)};
+    const scroll=k=>tex(128,256,g=>{g.fillStyle='#6a3a2a';g.fillRect(0,0,128,256);g.fillStyle='#f0e4c8';g.fillRect(12,24,104,208);if(k===0){g.fillStyle='#3a4a4a';for(const [x,y,s] of[[40,150,34],[84,130,46]]){g.beginPath();g.moveTo(x-s,y+50);g.lineTo(x,y-s);g.lineTo(x+s,y+50);g.fill()}g.fillStyle='#c83a2a';g.beginPath();g.arc(90,64,16,0,7);g.fill()}else if(k===1){g.strokeStyle='#2a1a10';g.lineWidth=7;g.beginPath();g.moveTo(34,220);g.quadraticCurveTo(70,150,56,80);g.stroke();for(let i=0;i<14;i++){g.fillStyle=i%3?'#e0708a':'#c83a4a';g.beginPath();g.arc(36+(i*23)%60,60+(i*37)%90,8,0,7);g.fill()}}else{g.fillStyle='#1a140c';g.font='900 44px serif';g.textAlign='center';['溫','故','知','新'].forEach((t,i)=>g.fillText(t,64,72+i*46))}g.fillStyle='#3a2418';g.fillRect(4,10,120,12);g.fillRect(4,234,120,12)});
+    for(const s of[-1,1])[-4,0,4].forEach((z,i)=>pl(1.4,2.8,scroll((i+(s>0?1:0))%3),s*9.83,2.5,z,-s*Math.PI/2));
+    const ban=tex(96,240,g=>{g.fillStyle='#1a4a4a';g.beginPath();g.moveTo(0,0);g.lineTo(96,0);g.lineTo(96,210);g.lineTo(48,240);g.lineTo(0,210);g.fill();g.strokeStyle='#e8c060';g.lineWidth=6;g.strokeRect(8,8,80,190);g.fillStyle='#f0d890';g.font="900 40px 'Noto Sans KR','Malgun Gothic',sans-serif";g.textAlign='center';['역','사','관'].forEach((t,i)=>g.fillText(t,48,62+i*54))});
+    for(const x of[-4.2,4.2]){const p=new THREE.Mesh(new THREE.PlaneGeometry(1,2.5),new THREE.MeshLambertMaterial({map:ban,transparent:true}));p.position.set(x,3.1,-6.12);scene.add(p)}
+    for(const x of[-8.7,-2.9,2.9,8.7]){BX(.22,.34,.2,0xd8a840,x,3.2,-6.08);SP(.17,MB(0xffe8a8),x,3.48,-6.02)}
+    for(let x=-9.6,i=0;x<=9.6;x+=.6,i++)BX(.5,.22,.06,[0x2a7a6a,0xc8402a,0xe8b030,0x2a5a9a][i%4],x,4.75,-6.12);
+    for(const s of[-1,1])for(let z=-5.8,i=0;z<=6.4;z+=.6,i++)BX(.06,.22,.5,[0x2a7a6a,0xc8402a,0xe8b030,0x2a5a9a][i%4],s*9.82,4.75,z);
+    for(const z of[-3.72,-2.08])BX(16.4,.026,.12,0xd8a840,0,.016,z);
+    for(const s of[-1,1]){BX(.8,.8,2.2,0x5a3a2a,s*9.35,.4,6);BX(.86,.08,2.26,0xf0e4c8,s*9.35,.84,6);for(const dz of[-.6,.5]){CY(.16,.28,.4,0x7ab0a0,s*9.35,1.08,6+dz);CY(.24,.14,.22,0x7ab0a0,s*9.35,1.38,6+dz);CY(.18,.18,.05,0x5a8a7a,s*9.35,1.5,6+dz)}}}
+
   /* ---- 유물 모양 (바닥이 y=0) ---- */
   const lathe=(pts,col,par)=>{const m=new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),24),M(col,{side:THREE.DoubleSide}));m.castShadow=true;par.add(m);return m};
   const SHAPE={

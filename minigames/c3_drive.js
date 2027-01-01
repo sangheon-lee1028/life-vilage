@@ -83,6 +83,20 @@ function run(root,ctx){return new Promise(resolve=>{
     if(n%3){CY(.18,.24,1.1,0x8a5a36,jx,.55,jz);SP(.9,[0x4a9a4a,0x5aaa4a,0x3a8a5a][n%3],jx,1.7,jz)}
     else{const h=1.6+(n%4)*.5;BX(2.6,h,2.4,[0xf0d8b0,0xe8b0a0,0xbfd8e8,0xf4f0e0][n%4],jx,h/2,jz);const r=CY(0,2.2,1.1,0xb85a4a,jx,h+.55,jz);r.rotation.y=Math.PI/4}}}
 
+  /* 길 가장자리선 · 연석 · 가로등 · 표지판 · 덤불과 꽃 · 먼 산과 구름 */
+  {const other=(s,x,z,m)=>SEG.some(o=>{if(o===s)return false;const t=clamp((x-o.a[0])*o.ux+(z-o.a[1])*o.uz,0,o.len);return Math.hypot(x-o.a[0]-o.ux*t,z-o.a[1]-o.uz*t)<m})||(x>LOT.x0-1&&x<LOT.x1+1&&z>LOT.z0-1&&z<LOT.z1+1);
+    SEG.forEach((s,si)=>{const nx=s.uz,nz=-s.ux,hor=Math.abs(s.ux)>.5;
+      for(const side of[-1,1]){for(let d=0,i=0;d<=s.len;d+=1.2,i++){const x=s.a[0]+s.ux*d,z=s.a[1]+s.uz*d;
+          const ex=x+nx*side*(W-.35),ez=z+nz*side*(W-.35);if(!other(s,ex,ez,W))flat(hor?1.2:.14,hor?.14:1.2,0xf4f4f0,ex,.012,ez);
+          const cx=x+nx*side*(W+.16),cz=z+nz*side*(W+.16);if(!other(s,cx,cz,W+.1))BX(hor?1.16:.28,.18,hor?.28:1.16,i%2?0xf4f0e8:0x9a968c,cx,.08,cz)}
+        for(let d=5;d<s.len-3;d+=11){const x=s.a[0]+s.ux*d+nx*side*(W+1.1),z=s.a[1]+s.uz*d+nz*side*(W+1.1);if(other(s,x,z,W+.8)||(si===0&&Math.abs(z+16)<2))continue;
+          if(side>0){CY(.09,.12,3.4,0x5a6270,x,1.7,z);BX(hor?.14:.9,.12,hor?.9:.14,0x5a6270,x-nx*side*.4,3.42,z-nz*side*.4);SP(.2,MB(0xfff2b0),x-nx*side*.8,3.3,z-nz*side*.8)}
+          else{for(let k=0;k<3;k++){const bx=x+s.ux*(k-1)*.6,bz=z+s.uz*(k-1)*.6;SP(.4,0x4a9a4a,bx,.28,bz);SP(.1,[0xffd84a,0xff8ab0,0xffffff][k],bx,.68,bz)}}}}});
+    const sign=(x,z,col,t)=>{CY(.08,.08,2.4,0x8a8a92,x,1.2,z);label(t,x,2.7,z,null,2,col,'#fff')};
+    sign(-W-1,-6,'#2a6ac8','천천히');sign(W+1.2,-25,'#c83a2a','횡단보도');sign(20,-28-W-1.2,'#2a8a5a','도로주행');sign(56+W+1.2,-34,'#2a6ac8','주차장 →');
+    for(const [x,z,r,h,c] of[[-50,-105,26,20,0x6a9a6a],[-5,-118,34,28,0x7aa880],[45,-110,28,22,0x6a9a6a],[100,-115,34,26,0x86b08a],[125,-55,26,20,0x7aa880],[-62,-40,24,18,0x86b08a]]){const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,14),M(c));m.position.set(x,h/2-1,z);scene.add(m)}
+    for(const [x,y,z] of[[-22,17,-80],[24,21,-95],[66,16,-85],[95,19,-45]])for(let k=0;k<4;k++)SP(2.4+(k%2),MB(0xffffff),x+k*2.6,y+(k%2),z,null,[1,.6,.8])}
+
   /* ---- 차 ---- */
   const car=(col,mine)=>{const g=G(null,0,0,0);BX(1.9,.62,3.6,col,0,.72,0,g);BX(1.7,.62,1.8,col,0,1.3,-.25,g);BX(1.72,.42,1.6,0x3a4a5a,0,1.34,-.25,g);BX(1.5,.44,1.84,0x3a4a5a,0,1.33,-.25,g);
     for(const x of[-.95,.95])for(const z of[-1.15,1.15]){const w=CY(.42,.42,.32,0x1a1a20,x,.42,z,g);w.rotation.z=Math.PI/2;const c=CY(.18,.18,.34,0xc8ccd4,x,.42,z,g);c.rotation.z=Math.PI/2}

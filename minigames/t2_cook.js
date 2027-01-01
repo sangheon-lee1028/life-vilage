@@ -86,6 +86,13 @@ function run(root,ctx){return new Promise(resolve=>{
   BX(14,4.4,.2,M(0xffffff,{map:tileT}),0,.6,-2.9);
   const woodT=tex(512,256,g=>{g.fillStyle='#a8744a';g.fillRect(0,0,512,256);for(let i=0;i<160;i++){g.strokeStyle=`rgba(${80+rnd(-20,40)|0},${45},${20},${rnd(.15,.45)})`;g.lineWidth=rnd(1,4);const y=rnd(0,256);g.beginPath();g.moveTo(0,y);g.bezierCurveTo(170,y+rnd(-8,8),340,y+rnd(-8,8),512,y+rnd(-6,6));g.stroke()}});
   BX(9,.3,3.5,M(0xffffff,{map:woodT}),0,-.16,0);BX(9,.08,.1,M(0xd8dce2),0,0,1.76);BX(9,1.4,3.3,M(0x5a5a64),0,-1.0,-.1);
+  /* 벽 선반 · 말린 고추와 마늘 · 조리대 살림 */
+  {for(const s of[-1,1]){BX(2.6,.09,.45,M(0x8a5a34),s*3.1,.42,-2.6);for(const dx of[-1.1,1.1])BX(.08,.3,.35,M(0x5a3a22),s*3.1+dx,.24,-2.62);
+      for(let i=0;i<5;i++){const x=s*3.1-1+i*.5;if(s<0){CY(.17,.17,.4,M([0xd8a83a,0x8a4a2a,0x6a8a3a,0xc86a3a,0xe8dcc0][i]),x,.66,-2.6,null,12);CY(.18,.18,.08,M(0x4a3424),x,.9,-2.6,null,12)}else for(let k=0;k<4;k++)CY(.22,.22,.045,M(k%2?0x5a9ac8:0xf4f0e8),x,.49+k*.055,-2.6,null,16)}}
+    for(const [x,c,n] of[[-1.75,0xc8301a,8],[1.75,0xf0e4c8,6],[-1.25,0x4a8a3a,7]]){CY(.012,.012,1.0,M(0x8a7050),x,.85,-2.5,null,5);for(let i=0;i<n;i++)SP(.09,c===0xc8301a?.17:.11,.09,M(c),x+(i%2?.09:-.09),1.25-i*.11,-2.46)}
+    {CY(.42,.26,.24,M(0xdfe6ee),-3.85,.13,.35,null,20);for(let i=0;i<5;i++)SP(.13,.17,.13,M(0xf4e4cc),-3.85+Math.cos(i*1.26)*.2,.3,.35+Math.sin(i*1.26)*.2)}
+    for(let i=0;i<4;i++)SP(.2,.18,.2,M(0xd8382a),-3.7+(i%2)*.36,.18,-.62+(i>>1)*.34);
+    BX(1.0,.06,.75,M(0xc84a4a),3.75,.04,.75).rotation.y=-.25;for(let i=0;i<3;i++)BX(.08,.065,.76,M(0xf4ece0),3.5+i*.25,.042,.75+i*.065).rotation.y=-.25}
   BX(3.4,.45,1.0,M(0x9a9aa2),0,2.45,-2.35);BX(1.2,1,.6,M(0x8a8a92),0,3.1,-2.55);
   [-3.4,-2.8,2.8,3.4].forEach((x,i)=>{CY(.02,.02,.5,M(0x333338),x,1.95,-2.7);const p=CY(.28,.24,.2,M(i%2?0xc87a3a:0x6a6a72),x,1.55,-2.7);p.rotation.x=Math.PI/2;BX(.06,.34,.05,M(0x2a2a2a),x,1.9,-2.68)});
   [[-3.3,0xe0e0d8],[-2.85,0xc83a2a],[2.9,0xf0c040],[3.35,0x4a8a3a]].forEach(([x,c])=>{CY(.14,.14,.46,M(c),x,.24,-1.55);CY(.07,.07,.12,M(0xf0f0f0),x,.52,-1.55)});

@@ -173,6 +173,27 @@ function run(root,ctx){return new Promise(resolve=>{
     const lamp=new THREE.PointLight(0xffc878,1.2,10);lamp.position.set(0,3.2,-.8);room.add(lamp);SPH(.18,MB(0xffe0a0),0,3.2,-.8,room);
     for(let k=0;k<4;k++)BX(.7,.5,.5,M(0x4a5a2a),-4.6+k*.8,.25,-4.2,room);BX(1.4,1.6,.6,M(0x3a3a2a),4.4,.8,-4.3,room);BX(.4,.3,.2,M(0x1a1a1a),4.4,1.3,-3.95,room)}
 
+  /* 방 꾸미기: 길을 막지 않게 벽에 붙이거나 바닥에 납작하게 */
+  {const P=(w,h,map,x,y,z,ry,o)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial(Object.assign({map},o||{})));m.position.set(x,y,z);m.rotation.y=ry||0;room.add(m);return m};
+    const flat=(w,d,map,x,y,z,o)=>{const m=P(w,d,map,x,y,z,0,o);m.rotation.x=-Math.PI/2;return m};
+    const walls=map=>{P(12,6,map,0,3,-4.89);P(9.9,6,map,-5.89,3,.05,Math.PI/2);P(9.9,6,map,5.89,3,.05,-Math.PI/2)};
+    const win=(x,y,z,ry,sky)=>P(2.2,1.7,canvasTex(220,170,(g,w,h)=>{g.fillStyle='#f4ecd8';g.fillRect(0,0,w,h);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,sky[0]);gr.addColorStop(1,sky[1]);g.fillStyle=gr;g.fillRect(10,10,w-20,h-20);
+      g.fillStyle=sky[2];for(let i=0;i<7;i++){g.fillRect(12+i*29,h-60-(i*37%50),24,48+(i*37%50))}g.fillStyle='#f4ecd8';g.fillRect(w/2-4,8,8,h-16);g.fillRect(8,h/2-4,w-16,8)}),x,y,z,ry,{emissive:0x333333});
+    const clock=(x,y)=>P(.8,.8,canvasTex(96,96,(g)=>{g.fillStyle='#4a3a34';g.beginPath();g.arc(48,48,47,0,7);g.fill();g.fillStyle='#fffaf0';g.beginPath();g.arc(48,48,40,0,7);g.fill();g.fillStyle='#4a3a34';for(let i=0;i<12;i++){const a=i*Math.PI/6;g.fillRect(48+Math.sin(a)*33-2,48-Math.cos(a)*33-2,4,4)}g.lineWidth=5;g.strokeStyle='#4a3a34';g.beginPath();g.moveTo(48,48);g.lineTo(48,22);g.moveTo(48,48);g.lineTo(68,56);g.stroke()}),x,y,-4.84,0,{transparent:true});
+    const cloth=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#77724c';g.fillRect(0,0,w,h);for(let i=0;i<2400;i++){g.fillStyle=i%2?'rgba(255,240,190,.07)':'rgba(0,0,0,.09)';g.fillRect((i*137.5)%w,(i*71.3)%h,8,2)}for(let x=0;x<=w;x+=85){g.fillStyle='rgba(0,0,0,.28)';g.fillRect(x,0,5,h);g.fillStyle='rgba(255,240,190,.2)';for(let y=4;y<h;y+=14)g.fillRect(x+8,y,2,7)}});
+    P(8.4,4.8,cloth,0,2.3,-4.38).rotation.x=.32;/* 천막 뒷면 기울기를 따라 */
+    flat(9.6,9.6,canvasTex(384,384,(g,w,h)=>{for(let i=0;i<12;i++){g.fillStyle=['#7a5a3a','#6c4e32','#83633f'][i%3];g.fillRect(i*32,0,32,h);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(i*32,0,2,h);g.fillRect(i*32,(i*113)%h,32,2);for(let y=(i*113)%h+6;y<h;y+=120){g.fillRect(i*32+6,y,3,3);g.fillRect(i*32+23,y,3,3)}}}),0,.012,.05);
+    flat(5.2,3.8,canvasTex(260,190,(g,w,h)=>{g.fillStyle='#5c3a30';g.fillRect(0,0,w,h);g.strokeStyle='#a08a62';g.lineWidth=5;g.strokeRect(10,10,w-20,h-20);g.lineWidth=2;g.strokeRect(20,20,w-40,h-40)}),0,.022,-.7);
+    /* 뒷벽 대형 지도와 사진 */
+    P(3.6,1.9,canvasTex(360,190,(g,w,h)=>{g.fillStyle='#5a3a22';g.fillRect(0,0,w,h);g.fillStyle='#d8c898';g.fillRect(8,8,w-16,h-16);g.fillStyle='#a8b878';[[70,70,46],[180,120,58],[290,60,40]].forEach(([x,y,r])=>{g.beginPath();g.ellipse(x,y,r*1.3,r*.8,.4,0,7);g.fill()});g.strokeStyle='#4a7aa8';g.lineWidth=7;g.beginPath();g.moveTo(8,150);g.bezierCurveTo(110,90,200,180,352,100);g.stroke();g.strokeStyle='rgba(80,60,30,.35)';g.lineWidth=1;for(let x=36;x<w;x+=36){g.beginPath();g.moveTo(x,8);g.lineTo(x,h-8);g.stroke()}g.fillStyle='#c83a2a';[[70,60],[170,104],[212,132],[292,56],[120,150]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,7,0,7);g.fill()});g.strokeStyle='#c83a2a';g.lineWidth=2;g.beginPath();g.moveTo(70,60);g.lineTo(170,104);g.lineTo(292,56);g.stroke()}),0,2.7,-4.2,0,{emissive:0x222018}).rotation.x=.32;
+    for(const s of [-1,1]){CY(.05,.05,3.2,M(0x8a6a3a),s*2.9,1.6,-3.95,room,8);P(.9,1.3,canvasTex(90,130,(g,w,h)=>{g.fillStyle=s<0?'#3a6a3a':'#8a2a2a';g.beginPath();g.moveTo(0,0);g.lineTo(w,0);g.lineTo(w,h);g.lineTo(w/2,h-26);g.lineTo(0,h);g.fill();g.fillStyle='#ffd447';g.beginPath();g.moveTo(45,30);g.lineTo(58,54);g.lineTo(45,78);g.lineTo(32,54);g.fill()}),s*2.9,2.5,-3.86,0,{transparent:true})}
+    /* 모래주머니 · 철모 · 무전 책상 */
+    for(let k=0;k<12;k++){const c=BX(.62,.3,.36,M(k%2?0x9a8a5c:0x8a7a50),-2.0+(k%6)*.66+(k>5?.33:0),k>5?.46:.16,-4.55,room);c.rotation.y=(k%3-1)*.06}
+    for(let k=0;k<3;k++){const m=SPH(.24,M(0x4a5a30),-4.4+k*.8,.6,-4.2,room);m.scale.y=.6}
+    BX(.5,.36,.3,M(0x3a4a2a),4.0,1.78,-4.3,room);BX(.3,.22,.02,MB(0x8ae8a0),4.0,1.8,-4.14,room);CY(.015,.015,.9,M(0x1a1a1a),4.2,2.4,-4.3,room,5);
+    BX(.04,1.8,.04,M(0x1a1a14),0,4.1,-.8,room);CY(.14,.42,.26,M(0x3a4a2a),0,3.36,-.8,room,12);
+    [[-1.2,-.1,0xf4ecd0],[1.3,-1.5,0xd8e0c8]].forEach(([x,z,c])=>BX(.55,.02,.42,M(c),x,1.13,z,room));CY(.09,.08,.18,M(0x6a7a8a),1.4,1.21,0,room,10);
+    const fill=new THREE.PointLight(0xffd8a0,.7,11);fill.position.set(0,3,2);room.add(fill)}
   /* ================= 전장 ================= */
   const fld=new THREE.Group();scene.add(fld);
   const U=[[0,-1],[1,0],[0,1],[-1,0]],DN=['북','동','남','서'];

@@ -105,6 +105,22 @@ function run(root,ctx){return new Promise(resolve=>{
   BX(2,1.5,.08,ML(0x6a4a2a),-1.9,2.6,-2.85);const papers=[[-2.4,2.95],[-1.6,2.85],[-2.1,2.3],[-1.35,2.35]].map(([x,y],i)=>{const p=BX(.55,.42,.02,MB([0xf4f0e0,0xffe08a,0xf4f0e0,0xffb0b0][i]),x,y,-2.79);p.rotation.z=(i-1.5)*.09;return p});
   for(const [x,c] of[[1.35,0xd8d8e0],[2.1,0xe8c050]]){BX(.62,.82,.06,ML(0x14101c),x,2.8,-2.86);BX(.34,.34,.03,MB(c),x,2.85,-2.8)}
   BX(1.8,.1,.5,ML(0x3a2a4a),1.8,1.9,-2.6);for(let i=0;i<5;i++)BX(.18,.45-i%3*.06,.3,ML([0xc04a6a,0x4a8ac0,0xc0a04a][i%3]),1.2+i*.24,2.17-i%3*.03,-2.6);
+  /* 방음벽 · 네온 띠 · 방송 살림 */
+  {
+    const cv=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);return new THREE.CanvasTexture(c)};
+    const pl=(par,w,h,map,x,y,z,o)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial(Object.assign({map},o||{})));m.position.set(x,y,z);par.add(m);return m};
+    const flat=(par,w,d,map,x,y,z,o)=>{const m=pl(par,w,d,map,x,y,z,o);m.rotation.x=-Math.PI/2;return m};
+    const wood=(cols)=>cv(1024,704,(g,w,h)=>{for(let y=0,r=0;y<h;y+=44,r++){for(let x=-(r*131%240);x<w;x+=240){g.fillStyle=cols[(r+(x/240|0)+3)%3];g.fillRect(x,y,238,42);g.fillStyle='rgba(255,230,200,.1)';g.fillRect(x,y,238,3)}g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,y+42,w,2)}});
+    const rug=(c1,c2)=>cv(256,176,(g,w,h)=>{g.fillStyle=c1;g.fillRect(0,0,w,h);g.strokeStyle=c2;g.lineWidth=7;g.strokeRect(10,10,w-20,h-20);g.lineWidth=3;g.strokeRect(24,24,w-48,h-48);g.beginPath();g.ellipse(w/2,h/2,52,34,0,0,7);g.stroke()});
+    const foam=cv(1024,512,(g,w,h)=>{for(let y=0;y*64<h;y++)for(let x=0;x*64<w;x++){const X=x*64,Y=y*64,hor=(x+y)%2;g.fillStyle='#2a2038';g.fillRect(X,Y,64,64);for(let k=0;k<4;k++){g.fillStyle='#3d3054';hor?g.fillRect(X+2,Y+3+k*16,60,6):g.fillRect(X+3+k*16,Y+2,6,60);g.fillStyle='#181222';hor?g.fillRect(X+2,Y+9+k*16,60,6):g.fillRect(X+9+k*16,Y+2,6,60)}}});
+    pl(scene,16,8,foam,0,4,-2.89);
+    flat(scene,16,11,wood(['#3a2838','#322232','#422e40']),0,.012,0);flat(scene,6,3.6,rug('#2a1a4a','#c04aff'),0,.024,.6);
+    BX(8.4,.07,.06,MB(0xc04aff),0,4.28,-2.82);BX(8.4,.07,.06,MB(0x3ad8ff),0,.9,-2.82);for(const x of[-4.2,4.2])BX(.07,3.4,.06,MB(0xff3a8a),x,2.6,-2.82);
+    const thumb=(t,c)=>cv(256,160,(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h);g.strokeStyle='#fff';g.lineWidth=8;g.strokeRect(4,4,w-8,h-8);g.fillStyle='#ffe23a';g.font='900 54px sans-serif';g.textAlign='center';g.lineWidth=9;g.strokeStyle='#14101c';g.strokeText(t,w/2,104);g.fillText(t,w/2,104);g.fillStyle='#fff';g.beginPath();g.moveTo(20,18);g.lineTo(54,36);g.lineTo(20,54);g.fill()});
+    pl(scene,1.45,.9,thumb('충격!','#c83a4a'),-3.4,3.2,-2.8).rotation.z=.07;pl(scene,1.45,.9,thumb('단독','#3a5ac8'),-3.5,2.0,-2.8).rotation.z=-.06;pl(scene,1.45,.9,thumb('실화?','#8a3ac8'),3.4,3.1,-2.8).rotation.z=-.07;
+    for(const s of[-1,1]){BX(.07,2.6,.07,ML(0x4a4654),s*3.3,1.3,-.5);BX(.9,.9,.28,ML(0x14121a),s*3.3,2.85,-.5).rotation.y=-s*.5;BX(.74,.74,.04,MB(s<0?0xffe8c8:0xd8c8ff),s*3.24,2.85,-.34).rotation.y=-s*.5;BX(.8,.06,.8,ML(0x2a2830),s*3.3,.06,-.5)}
+    for(let i=0;i<4;i++)BX(.8,.1,.8,ML(i%2?0xc8a870:0xb89860),-2.9+i*.03,.08+i*.11,1.1).rotation.y=i*.2;for(let i=0;i<6;i++)BX(.15,.3,.15,ML([0x3ae89a,0xe84a5a,0x3a9ae8][i%3]),2.7+(i%3)*.22,.16,.9+Math.floor(i/3)*.25);
+    BX(1.4,1.1,.7,ML(0x3a2a4a),-4.6,.55,-2.4);BX(1.5,.08,.8,ML(0x5a4470),-4.6,1.14,-2.4);BX(.5,.5,.5,ML(0xc87a50),4.6,.25,-2.3);for(let i=0;i<6;i++)BX(.38-i*.03,.18,.38-i*.03,ML(i%2?0x3a7a50:0x4a9060),4.6+((i%3)-1)*.14,.6+i*.16,-2.3)}
   /* 책상과 장비 */
   BX(4.2,.14,1.5,ML(0x2a1e38),0,1.15,.75);for(const x of[-1.95,1.95])BX(.12,1.15,1.3,ML(0x1a1226),x,.57,.75);
   BX(1.1,.7,.07,ML(0x0c0a12),-1.35,1.75,.35).rotation.y=.45;const scr=BX(1,.6,.02,MB(0x4a2a7a),-1.33,1.75,.39);scr.rotation.y=.45;

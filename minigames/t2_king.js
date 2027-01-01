@@ -129,6 +129,20 @@ function run(root,ctx){return new Promise(resolve=>{
     else if(kind<.55)BX(1.1,.9,1.1,M(0x7a5a3a),sx*(AX+.7),.55,z+R(-2,2));
     else if(kind<.7){const car=new THREE.Group();BX(1.7,.8,3.2,M([0x4a4f63,0x7a3a3a,0x3a5a7a][b%3]),0,.6,0,car);BX(1.5,.7,1.7,M(0x30344a),0,1.25,-.1,car);car.position.set(sx*(AX+1.5),0,z);scene.add(car)}
   }
+  // 바닥 살림: 네온 비친 웅덩이 · 맨홀 · 전단지 · 횡단보도 · 벽 낙서
+  {const flatD=(w,d,map,x,y,z,ry,op)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({map,transparent:true,depthWrite:false,opacity:op||1}));m.rotation.x=-Math.PI/2;m.rotation.z=ry||0;m.position.set(x,y,z);scene.add(m);return m};
+    const pud=c=>canvasTex(128,128,(g)=>{const gr=g.createRadialGradient(64,64,4,64,64,60);gr.addColorStop(0,c);gr.addColorStop(.7,c.replace(/[\d.]+\)$/,'.14)'));gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.ellipse(64,64,60,44,.4,0,7);g.fill();g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=2;g.beginPath();g.ellipse(58,58,26,15,.4,0,7);g.stroke()});
+    const PUD=[pud('rgba(255,80,170,.5)'),pud('rgba(80,220,255,.45)'),pud('rgba(255,200,80,.4)')];
+    const man=canvasTex(128,128,(g)=>{g.fillStyle='#24232c';g.beginPath();g.arc(64,64,60,0,7);g.fill();g.strokeStyle='#6a6878';g.lineWidth=6;g.stroke();g.lineWidth=3;for(let y=28;y<=100;y+=18){g.beginPath();g.moveTo(26,y);g.lineTo(102,y);g.stroke()}});
+    const paper=['#ff6aa8','#ffd447','#e8e4d8'].map(c=>canvasTex(64,90,(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h);g.fillStyle='#2a1a24';g.fillRect(8,10,48,10);for(let y=28;y<h-8;y+=9)g.fillRect(8,y,48-(y%3)*7,3)}));
+    for(let z=START_Z+6,i=0;z>ENDZ+3;z-=3.1,i++){const x=((i*5.3)%(AX*1.6))-AX*.8;
+      if(i%2===0)flatD(2.6,2.2,PUD[(i>>1)%3],x,.026,z,i,.9);
+      if(i%5===1)flatD(1.2,1.2,man,-x*.6,.028,z+1.2);
+      for(let k=0;k<2;k++)flatD(.38,.52,paper[(i+k)%3],((i*3.7+k*4.1)%(AX*2))-AX,.03+k*.001,z+k*1.4,i*1.7+k,.75)}
+    for(const z of[3.9,...GATEZ.map(g=>g+2.4)])for(let x=-AX+.5;x<AX;x+=1.1)BX(.55,.015,2,M(0x9a97a8),x,.012,z,null,false);
+    const graf=(t,c)=>canvasTex(256,128,(g,w,h)=>{g.font='900 64px sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=12;g.strokeStyle='#14101c';g.translate(w/2,h/2);g.rotate(-.12);g.strokeText(t,0,0);g.fillStyle=c;g.fillText(t,0,0);g.strokeStyle=c;g.lineWidth=5;g.beginPath();g.moveTo(-96,38);g.quadraticCurveTo(0,56,100,30);g.stroke()});
+    const GF=[graf('황소파','#ff5a6a'),graf('BULL','#ffd447'),graf('접수!','#5ae0ff'),graf('★KING★','#8aff9a')];
+    for(let z=START_Z+4,i=0;z>ENDZ;z-=9.5,i++){const sx=i%2?1:-1,m=new THREE.Mesh(new THREE.PlaneGeometry(2.8,1.4),new THREE.MeshBasicMaterial({map:GF[i%4],transparent:true,depthWrite:false}));m.position.set(sx*(AX+2.54),1.35,z);m.rotation.y=-sx*Math.PI/2;scene.add(m)}}
   // 입구 간판 아치 + 시작 안내
   BX(.4,6,.4,M(0x2a2a34),-AX-.4,3,3,null,false);BX(.4,6,.4,M(0x2a2a34),AX+.4,3,3,null,false);BX(AX*2+1.2,.4,.4,M(0x2a2a34),0,6,3,null,false);
   const arch=new THREE.Mesh(new THREE.PlaneGeometry(AX*2,2),new THREE.MeshBasicMaterial({map:signTex('황소파 구역 · 출입금지','#ff4fa8','#14081a',512,102,50)}));arch.position.set(0,5,3.05);scene.add(arch);lights.push({x:0,y:4,z:2.5,col:0xff4fa8,i:1.3});

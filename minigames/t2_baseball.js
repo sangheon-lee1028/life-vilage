@@ -139,19 +139,23 @@ function run(root,ctx){return new Promise(resolve=>{
     g.fillStyle='#1f5a2a';g.fillRect(0,0,w,h);
     /* 페어 구역 잔디 (가로 줄무늬) */
     g.save();g.beginPath();g.moveTo(X(0),cz(0));for(let a=-45;a<=45;a+=3){const r=FR+.5,th=a*Math.PI/180;g.lineTo(X(r*Math.sin(th)),cz(r*Math.cos(th)))}g.closePath();g.clip();
-    for(let i=0;i<14;i++){g.fillStyle=i%2?'#2f8a3c':'#38993f';g.fillRect(0,cz(i*8-8),w,8*PPX+1)}
+    for(let i=0;i<14;i++){g.fillStyle=i%2?'#226a30':'#2d7c37';g.fillRect(0,cz(i*8-8),w,8*PPX+1)}
     g.restore();
     /* 경고 트랙 */
     g.fillStyle='#8a5e3a';g.beginPath();for(let a=-45;a<=45;a+=2){const th=a*Math.PI/180;const r=FR-.2;g.lineTo(X(r*Math.sin(th)),cz(r*Math.cos(th)))}for(let a=45;a>=-45;a-=2){const th=a*Math.PI/180;const r=FR-7;g.lineTo(X(r*Math.sin(th)),cz(r*Math.cos(th)))}g.closePath();g.fill();
     /* 내야 흙 */
     g.fillStyle='#b88a5a';g.beginPath();g.arc(X(0),cz(18.4),29,0,7);g.fill();g.beginPath();g.arc(X(0),cz(3),10,0,7);g.fill();
-    g.fillStyle='#38993f';g.beginPath();g.moveTo(X(0),cz(5));g.lineTo(X(15.6),cz(19.4));g.lineTo(X(0),cz(33.8));g.lineTo(X(-15.6),cz(19.4));g.closePath();g.fill();
+    g.fillStyle='#2d7c37';g.beginPath();g.moveTo(X(0),cz(5));g.lineTo(X(15.6),cz(19.4));g.lineTo(X(0),cz(33.8));g.lineTo(X(-15.6),cz(19.4));g.closePath();g.fill();
     g.fillStyle='#b88a5a';g.beginPath();g.arc(X(0),cz(18.4),2.6,0,7);g.fill();
     /* 파울 라인 */
     g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=.35*PPX;g.beginPath();for(const s of[-1,1]){g.moveTo(X(0),cz(0));g.lineTo(X(s*FR*.7071),cz(FR*.7071))}g.stroke();
     /* 루 */
     g.fillStyle='#fff';for(const [x,z] of[[19.4,19.4],[0,38.8],[-19.4,19.4]]){g.save();g.translate(X(x),cz(z));g.rotate(Math.PI/4);g.fillRect(-.45*PPX,-.45*PPX,.9*PPX,.9*PPX);g.restore()}
     g.beginPath();g.moveTo(X(-.4),cz(-.2));g.lineTo(X(.4),cz(-.2));g.lineTo(X(.4),cz(.3));g.lineTo(X(0),cz(.7));g.lineTo(X(-.4),cz(.3));g.closePath();g.fill();
+    /* 잔디 격자 깎기 · 타석 · 대기 타석 · 외야 로고 */
+    g.save();g.beginPath();g.moveTo(X(0),cz(34));for(let a=45;a>=-45;a-=3){const th=a*Math.PI/180;g.lineTo(X((FR-7)*Math.sin(th)),cz((FR-7)*Math.cos(th)))}g.closePath();g.clip();for(let i=0;i<26;i+=2){g.fillStyle='rgba(0,40,10,.2)';g.fillRect(i*8*PPX,0,8*PPX,h)}g.fillStyle='rgba(255,255,255,.2)';g.font='bold '+(9*PPX)+'px sans-serif';g.textAlign='center';g.save();g.translate(X(0),cz(62));g.scale(-1,1);g.rotate(Math.PI);g.fillText('LIFE VILLAGE',0,0);g.restore();g.restore();
+    g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=.18*PPX;for(const s of[-1,1])g.strokeRect(X(s*2-1),cz(-1.6),2*PPX,3.4*PPX);
+    for(const s of[-1,1]){g.fillStyle='#b88a5a';g.beginPath();g.arc(X(s*17),cz(4),3*PPX,0,7);g.fill();g.stroke()}
     g.globalAlpha=.06;for(let i=0;i<1500;i++){g.fillStyle=Math.random()<.5?'#000':'#fff';g.fillRect(Math.random()*w,Math.random()*h,2,4)}g.globalAlpha=1;
   });
   const field=new THREE.Mesh(new THREE.PlaneGeometry(PW,PD),new THREE.MeshLambertMaterial({map:fieldTex}));field.rotation.x=-Math.PI/2;field.position.set(0,0,PZC);scene.add(field);
@@ -170,6 +174,14 @@ function run(root,ctx){return new Promise(resolve=>{
   scene.add(crowdMesh);const dummy=new THREE.Object3D();let cheer=0;
   function crowdUpdate(t){crowd.forEach((p,i)=>{dummy.position.set(p.x,p.y+(cheer>.02?Math.max(0,Math.sin(t*9+p.ph+p.z*.25))*.55*cheer:0),p.z);dummy.updateMatrix();crowdMesh.setMatrixAt(i,dummy.matrix)});crowdMesh.instanceMatrix.needsUpdate=true}
   crowdUpdate(0);
+  /* 파울 지역 관중석 · 더그아웃 · 밤하늘 */
+  {const pal=[0xd8282e,0xffffff,0x1a3a8a,0x2a5cd6,0xf0c030,0x2aa860],seat=[];
+    for(const s of[-1,1]){const ry=s*Math.PI/4,at=(r,o)=>[s*.7071*(r+o),.7071*(r-o)];
+      for(let t=0;t<4;t++){const o=17+t*2.6,h=1.4+t*1.5,len=FR-18,[x,z]=at(18+len/2,o);BX(2.6,h,len,M(0x252b3c),x,h/2,z).rotation.y=ry;for(let r=18.5;r<18+len;r+=1.25){const [px,pz]=at(r,o);seat.push([px,h+.4,pz])}}
+      {const [x,z]=at(24,11);const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);BX(3,.4,14,M(0x6a5038),0,.2,0,g);BX(.3,2.2,14,M(0x1c5a34),s*1.5,1.1,0,g);BX(3.4,.25,14.4,M(0x1a3a8a),0,2.5,0,g);for(const dz of[-6.8,0,6.8])BX(.18,2.4,.18,M(0xd8dce2),-s*1.4,1.2,dz,g);for(let i=0;i<7;i++){BX(.6,.9,.5,M(0xf4f4f8),s*.7,.95,-5.4+i*1.8,g);BX(.5,.4,.5,M(0x1a3a8a),s*.7,1.62,-5.4+i*1.8,g)}}}
+    const fc=new THREE.InstancedMesh(new THREE.BoxGeometry(.6,.85,.5),new THREE.MeshLambertMaterial({color:0xffffff}),seat.length),d=new THREE.Object3D(),c=new THREE.Color();seat.forEach((p,i)=>{d.position.set(p[0],p[1],p[2]);d.updateMatrix();fc.setMatrixAt(i,d.matrix);c.setHex(pal[(i*7+(i>>3))%pal.length]);fc.setColorAt(i,c)});fc.frustumCulled=false;scene.add(fc);
+    for(let i=0;i<120;i++){const a=-1.3+i*.022,r=FR+60;BX(.5,.5,.2,MB(i%5?0xdfe8ff:0xffe8a0),r*Math.sin(a),42+(i*37%41),r*Math.cos(a))}
+    for(let i=0;i<24;i++){const a=-1.2+i*.105,r=FR+48,h=14+(i*13%17),x=r*Math.sin(a),z=r*Math.cos(a),g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=a+Math.PI;scene.add(g);BX(7,h,3,M(0x1a2444),0,h/2,0,g);for(let k=0;k<9;k++)BX(.7,.9,.1,MB(0xffd890),-2.2+(k%3)*2.2,h-2-((k/3)|0)*2.6,1.55,g)}}
   /* 전광판 · 조명탑 */
   {const sb=canvasTex(512,160,(g,w,h)=>{g.fillStyle='#0a0e18';g.fillRect(0,0,w,h);g.strokeStyle='#ffd447';g.lineWidth=6;g.strokeRect(4,4,w-8,h-8);g.fillStyle='#ffd447';g.font='bold 54px sans-serif';g.textAlign='center';g.fillText('LIFE VILLAGE',w/2,76);g.fillStyle='#ff5a48';g.font='bold 40px sans-serif';g.fillText('⚾  NIGHT GAME',w/2,128)});
    const m=BX(34,11,.8,MB(0xffffff,{map:sb}),0,26,FR+22);m.rotation.y=Math.PI}

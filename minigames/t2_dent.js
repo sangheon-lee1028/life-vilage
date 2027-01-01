@@ -181,6 +181,27 @@ function run(root,ctx){return new Promise(resolve=>{
     BX(3,1.1,.7,M(0xffffff),3.6,.55,-4.4,room);BX(3,.08,.74,M(0x9ad8d0),3.6,1.12,-4.4,room);[3.0,3.9].forEach(x=>CY(.12,.12,.3,M(0xc8e8ff),x,1.3,-4.4,room,10));
     CY(.32,.24,.5,M(0xffffff),-5,.25,-3.6,room,12);for(let k=0;k<5;k++)SPH(rnd(.25,.38),M(pick([0x3a9a5a,0x4aa84a])),-5+rnd(-.2,.2),.7+k*.13,-3.6+rnd(-.2,.2),room)}
 
+  /* 방 꾸미기: 길을 막지 않게 벽에 붙이거나 바닥에 납작하게 */
+  {const P=(w,h,map,x,y,z,ry,o)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial(Object.assign({map},o||{})));m.position.set(x,y,z);m.rotation.y=ry||0;room.add(m);return m};
+    const flat=(w,d,map,x,y,z,o)=>{const m=P(w,d,map,x,y,z,0,o);m.rotation.x=-Math.PI/2;return m};
+    const walls=map=>{P(12,6,map,0,3,-4.89);P(9.9,6,map,-5.89,3,.05,Math.PI/2);P(9.9,6,map,5.89,3,.05,-Math.PI/2)};
+    const win=(x,y,z,ry,sky)=>P(2.2,1.7,canvasTex(220,170,(g,w,h)=>{g.fillStyle='#f4ecd8';g.fillRect(0,0,w,h);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,sky[0]);gr.addColorStop(1,sky[1]);g.fillStyle=gr;g.fillRect(10,10,w-20,h-20);
+      g.fillStyle=sky[2];for(let i=0;i<7;i++){g.fillRect(12+i*29,h-60-(i*37%50),24,48+(i*37%50))}g.fillStyle='#f4ecd8';g.fillRect(w/2-4,8,8,h-16);g.fillRect(8,h/2-4,w-16,8)}),x,y,z,ry,{emissive:0x333333});
+    const clock=(x,y)=>P(.8,.8,canvasTex(96,96,(g)=>{g.fillStyle='#4a3a34';g.beginPath();g.arc(48,48,47,0,7);g.fill();g.fillStyle='#fffaf0';g.beginPath();g.arc(48,48,40,0,7);g.fill();g.fillStyle='#4a3a34';for(let i=0;i<12;i++){const a=i*Math.PI/6;g.fillRect(48+Math.sin(a)*33-2,48-Math.cos(a)*33-2,4,4)}g.lineWidth=5;g.strokeStyle='#4a3a34';g.beginPath();g.moveTo(48,48);g.lineTo(48,22);g.moveTo(48,48);g.lineTo(68,56);g.stroke()}),x,y,-4.84,0,{transparent:true});
+    walls(canvasTex(512,256,(g,w,h)=>{g.fillStyle='#dcecf0';g.fillRect(0,0,w,h);g.fillStyle='rgba(80,160,180,.13)';for(let i=0;i<30;i++){const x=(i*89)%w,y=(i*47)%160;g.beginPath();g.arc(x,y,3,0,7);g.fill()}
+      g.fillStyle='#7fc4c4';g.fillRect(0,h-64,w,64);g.strokeStyle='#e8fbfb';g.lineWidth=2;for(let y=h-64;y<h;y+=21)for(let x=(Math.round(y/21)%2?16:0)-32;x<w;x+=32)g.strokeRect(x,y,32,21);g.fillStyle='#4a9aa0';g.fillRect(0,h-70,w,7)}));
+    flat(11.8,9.9,canvasTex(472,396,(g,w,h)=>{g.fillStyle='#738f9c';g.fillRect(0,0,w,h);for(let y=0;y*66<h;y++)for(let x=0;x*66<w;x++){g.fillStyle=(x+y)%2?'#93aeb8':'#a6bcc2';g.fillRect(x*66+2,y*66+2,62,62)}for(let y=0;y*66<=h;y++)for(let x=0;x*66<=w;x++){g.fillStyle='#4f8f9a';g.save();g.translate(x*66,y*66);g.rotate(.785);g.fillRect(-7,-7,14,14);g.restore()}}),0,.012,.05);
+    flat(3.0,3.6,canvasTex(150,180,(g,w,h)=>{g.fillStyle='rgba(60,130,140,.5)';g.beginPath();g.ellipse(75,90,74,89,0,0,7);g.fill();g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=4;g.beginPath();g.ellipse(75,90,64,79,0,0,7);g.stroke()}),.6,.022,.5,{transparent:true});
+    /* 상부장 · 치아 모형 */
+    for(let k=0;k<3;k++){const x=2.9+k*.95;BX(.9,1.0,.45,M(0x9ad8d0),x,2.75,-4.64,room);BX(.78,.86,.02,M(0xeefaf8),x,2.75,-4.4,room);BX(.06,.26,.04,M(0x4a7a80),x+.28,2.6,-4.37,room)}
+    BX(.5,.14,.3,M(0xe87a8a),4.7,1.24,-4.4,room);for(let k=0;k<5;k++)BX(.08,.16,.08,M(0xffffff),4.52+k*.09,1.38,-4.34,room);
+    /* 옆벽: 엑스레이 판 · 세면대 · 진료 안내 */
+    P(2.6,1.5,canvasTex(260,150,(g,w,h)=>{g.fillStyle='#e8f4f8';g.fillRect(0,0,w,h);g.fillStyle='#14243a';g.fillRect(10,10,w-20,h-20);g.strokeStyle='#9ac8e8';g.fillStyle='rgba(170,215,240,.75)';for(let i=0;i<10;i++){const x=24+i*22,dy=Math.pow(i-4.5,2)*1.4;g.fillRect(x,36+dy,17,30);g.fillRect(x+3,66+dy,4,14);g.fillRect(x+10,66+dy,4,14);g.fillRect(x,102-dy*.6,17,24)}}),5.86,3.1,-1.6,-Math.PI/2,{emissive:0x556677});
+    win(5.86,3.2,1.6,-Math.PI/2,['#8accf0','#eaf8ff','#8ab8a8']);
+    BX(.6,.14,1.2,M(0xffffff),-5.55,1.05,-1.2,room);BX(.35,.95,.6,M(0xdce8ec),-5.66,.5,-1.2,room);BX(.12,.34,.08,M(0x8a9aa8),-5.72,1.3,-1.2,room);BX(.26,.07,.08,M(0x8a9aa8),-5.6,1.45,-1.2,room);
+    P(1.2,1.5,canvasTex(120,150,(g,w,h)=>{g.fillStyle='#9ad8e8';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.fillRect(6,6,w-12,h-12);g.fillStyle='#2a8aa0';g.font='bold 17px sans-serif';g.textAlign='center';g.fillText('손 씻기',60,30);g.beginPath();g.moveTo(60,48);g.quadraticCurveTo(96,100,60,114);g.quadraticCurveTo(24,100,60,48);g.fill();g.fillStyle='#2a4a5a';g.font='14px sans-serif';g.fillText('30초 이상',60,136)}),-5.86,2.7,-1.2,Math.PI/2);
+    win(-5.86,3.2,1.4,Math.PI/2,['#8accf0','#eaf8ff','#8ab8a8']);
+    clock(-1.0,4.2)}
   /* ================= 구강 무대 ================= */
   const mouth=new THREE.Group();scene.add(mouth);
   const archPt=(th,k)=>({x:AX*(k||1)*Math.sin(th),z:Z0-BZ*(k||1)*Math.cos(th)});

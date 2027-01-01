@@ -122,6 +122,18 @@ function run(root,ctx){return new Promise(resolve=>{
     aud.push({g,p,ph:Math.random()*6,by:y})};
   let ak=0;for(let row=0;row<2;row++)for(let i=0;i<13;i++){mkAud(-27+i*4.5+(row%2)*2.2,.2+row*1.7,-5.5-row*3.2,ak++)}
   for(const [y,z] of[[.9,-5],[2.6,-8.4]])BX(64,.5,1.4,M(0x4a0a18),0,y,z);
+  /* 전구 줄 · 서커스 포스터 · 풍선 · 옆 휘장 · 바닥 별 */
+  {const B=c=>new THREE.MeshBasicMaterial({color:c}),bulb=new THREE.SphereGeometry(.34,8,6),bm=[B(0xfff4c0),B(0xffb040)];
+    for(const [y,sag] of[[10.6,.9],[22,1.4],[34,1.4]])for(let i=0;i<=44;i++){const m=new THREE.Mesh(bulb,bm[i%2]);m.position.set(-40+i*1.82,y-Math.abs(Math.sin(i/44*Math.PI*4))*sag,-13.2);scene.add(m)}
+    const poster=(t,c)=>canvasTex(256,320,(g,w,h)=>{g.fillStyle='#e8c050';g.fillRect(0,0,w,h);g.fillStyle=c;g.fillRect(12,12,w-24,h-24);g.fillStyle='#fff2c8';for(let i=0;i<16;i++){const a=i*Math.PI/8;g.beginPath();g.moveTo(128,168);g.arc(128,168,96,a,a+.18);g.fill()}g.beginPath();g.arc(128,168,62,0,7);g.fill();g.fillStyle=c;g.font='84px serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,128,172);g.fillStyle='#fff';g.font="900 40px 'Do Hyeon','Noto Sans KR',sans-serif";g.fillText('서 커 스',128,50);g.font='28px sans-serif';g.fillText('★ ★ ★',128,284)});
+    const PS=[poster('★','#8a1a2a'),poster('♥','#1a4a7a'),poster('♛','#4a2a6a')];
+    for(const [x,y,k] of[[-19,16,0],[19,15,1],[-30,28,2],[29,30,0],[-12,40,1],[14,44,2]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(6,7.5),new THREE.MeshBasicMaterial({map:PS[k],color:0xcccccc}));m.position.set(x,y,-13.5);scene.add(m)}
+    const bc=[0xff4a6a,0xffd23f,0x4ac8ff,0x7aff9a,0xc07aff];
+    for(const [x,y] of[[-31,9],[31,8],[-24,23],[25,25],[-34,40],[33,41]])for(let i=0;i<5;i++){const bx=x+((i*1.7)%3.6)-1.8,by=y+((i*2.3)%3);const b=new THREE.Mesh(new THREE.SphereGeometry(1,12,10),M(bc[(i+Math.round(y))%5],{emissive:bc[(i+Math.round(y))%5],emissiveIntensity:.25}));b.scale.y=1.2;b.position.set(bx,by,-11.5+i*.2);scene.add(b);BX(.06,3,.06,M(0xf4ecdc),bx,by-2.6,-11.5+i*.2)}
+    for(const s of[-1,1]){for(let i=0;i<4;i++){const c=new THREE.Mesh(new THREE.CylinderGeometry(1.5,2.1,72,10),M(i%2?0x8a1428:0x6a0c1e));c.position.set(s*(37+i*2),34,-11+i*1.2);scene.add(c)}BX(9,1,2,M(0xe8c050),s*39,13,-7.6)}
+    const star=new THREE.Shape();for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,r=i%2?3.4:8;i?star.lineTo(Math.cos(a)*r,Math.sin(a)*r):star.moveTo(Math.cos(a)*r,Math.sin(a)*r)}
+    const sm=new THREE.Mesh(new THREE.ShapeGeometry(star),B(0xe8c050));sm.rotation.x=-Math.PI/2;sm.position.set(0,.04,-2);scene.add(sm)}
+
   /* 스포트라이트 빛줄기 */
   const beams=[];for(const [x,col] of[[-22,0xffe0a0],[0,0xffd0ff],[20,0xa0e0ff]]){const b=new THREE.Mesh(new THREE.ConeGeometry(7,52,24,1,true),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.08,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));b.position.set(x,24,-2);scene.add(b);beams.push(b)}
   const ropeTex=(()=>{const t=canvasTex(32,64,(g,w,h)=>{g.fillStyle='#fff2c8';g.fillRect(0,0,w,h);g.fillStyle='#d8383a';for(let y=-32;y<h+32;y+=16){g.beginPath();g.moveTo(0,y);g.lineTo(w,y+10);g.lineTo(w,y+18);g.lineTo(0,y+8);g.closePath();g.fill()}});return t})();
