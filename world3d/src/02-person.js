@@ -649,7 +649,9 @@ function blobShadow(p){
     const g=new THREE.PlaneGeometry(.95,.95);g.rotateX(-Math.PI/2);
     window.__BLOB={g,m:new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2})}}
   const b=new THREE.Mesh(window.__BLOB.g,window.__BLOB.m);b.position.y=.025;b.userData.extra=1;p.g.add(b);p.blob=b;return p}
-function disposePerson(p){if(p&&p.g.parent)p.g.parent.remove(p.g)}
+/* 🧹 그래픽 카드에 올려 둔 모양·그림을 내려놓는다. 다시 그릴 때는 three.js 가 알아서 다시 올리므로 함께 쓰는 것을 내려놓아도 괜찮다 */
+function gpuFree(root){root.traverse(m=>{if(!m.geometry)return;m.geometry.dispose();for(const x of [].concat(m.material))if(x&&x.map)x.map.dispose()})}
+function disposePerson(p){if(p&&p.g.parent){p.g.parent.remove(p.g);gpuFree(p.g)}}
 function poseTick(p,pose,t){
   if(p.lazy)p.build();   // 장면 인물은 처음 움직일 때 몸을 만든다(05-0020-helpers.js lazyPerson)
   if(p.blob)p.blob.visible=!p.g.rotation.x&&!['sit','study','game','cheers','read','nap','sleep','swim'].includes(pose);
