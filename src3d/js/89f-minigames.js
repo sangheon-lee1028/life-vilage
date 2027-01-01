@@ -69,6 +69,8 @@ window.mgTag=function(THREE,s,o){o=o||{};
 #mgRoot{position:fixed;inset:0;z-index:300;background:rgba(8,8,18,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));animation:mgIn .35s ease}
 @keyframes mgIn{from{opacity:0}to{opacity:1}}
 #mgRoot .mgload{color:#fff;font:600 16px/1.4 system-ui,sans-serif;opacity:.85}
+/* 안내·결과 화면이 떠 있는 동안은 큰 알림 글씨를 감춘다(뒤에 비쳐 글자가 겹쳤다) */
+#mgRoot:has(.ov) .bigmsg,#mgRoot:has(.ov) .msg{display:none!important}
 #mgRoot .ov:has(>.howh){display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:16px;padding:20px;box-sizing:border-box;overflow:auto;background:rgba(20,12,6,.66);text-align:center;word-break:keep-all;color:#fff}
 #mgRoot .ov:has(>.howh)>*{margin:0;flex:0 0 auto}
 #mgRoot .ov:has(>.howh) h2{margin:0;font:400 44px/1.25 'Do Hyeon','Noto Sans KR',sans-serif;color:#ffd447;text-shadow:0 3px 0 rgba(0,0,0,.5)}
