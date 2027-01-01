@@ -382,7 +382,7 @@ function tick(){
   if(['middle','high'].includes(st))S.money+=fam().allow[0];
   else if(st==='univ')S.money+=fam().allow[1];
   else if(['gap','hunt','dropM','dropH'].includes(st)&&S.family==='rich')S.money+=40;
-  else if(st==='job'&&S.job){S.money+=S.job.pay+(S.job.title==='여행 가이드'?(S.trips||0)*10:0);}
+  else if(st==='job'&&S.job){S.money+=Math.round(S.job.pay*(S.job.coMul||1))+(S.job.title==='여행 가이드'?(S.trips||0)*10:0);}
   if(S.money<=0){applyFx({mental:-3});}
   /* 연도 이벤트 */
   for(const e of YEAR_EVENTS)if(e.y===S.year&&e.s===S.season&&e.ok(S)){L(e.t(S),'ev');applyFx(e.f)}
@@ -444,16 +444,12 @@ function advance(L){
   else if(S.stage==='univ'){
     S.univT=(S.univT||0)+1;if(S.univT===Math.floor((S.univLen||16)*3/8))S.pending='univ2';
     if(S.univT>=(S.univLen||16)){S.stage='hunt';S.stageT=0;S.pending='career';
-      /* 마을 판의 4년제: 학교 생활은 3년, 4학년부터는 일할 수 있고 졸업장은 1년 뒤에 받는다 */
-      if(UNIV_LEN<16&&(S.univLen||16)>8){S.year4=5;L(`${eun(n)} 4학년이 됐다. 이제부터는 직장에 다닐 수 있다.`,'big');S.hist.push(`${S.year+(S.season===3?1:0)} 대학교 4학년`)}
-      else{L(`${eun(n)} 대학을 졸업했다. 이제 진로를 정해야 한다.`,'big');S.hist.push(`${S.year+(S.season===3?1:0)} 대학 졸업`)}}
+      L(`${eun(n)} 대학을 졸업했다. 이제 일을 시작한다.`,'big');S.hist.push(`${S.year+(S.season===3?1:0)} 대학 졸업`)}
   }
   else if(S.stage==='army'){
     S.armyLeft--;
     if(S.armyLeft<=0){S.stage=S.prev||'univ';S.prev=null;L(`${eun(n)} 전역했다! 군대 밖 공기가 달다. 🎖️`,'big');S.hist.push(`${S.year} 전역`);applyFx({mental:6,spec:2,health:4})}
   }
-  if(S.year4>0&&!['univ','army','prison'].includes(S.stage)&&--S.year4===0){L(`${eun(n)} 4학년을 마치고 대학을 졸업했다. 🎓`,'big');S.hist.push(`${S.year} 대학 졸업`);S.gradDue=1}
-  if(S.gradDue&&!S.pending&&!['army','prison'].includes(S.stage)){S.gradDue=0;S.pending='sl_gradUniv'}
   /* 시간 */
   S.season++;
   if(S.season>3){S.season=0;S.year++}

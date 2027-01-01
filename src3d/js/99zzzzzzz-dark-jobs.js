@@ -168,7 +168,7 @@
   tickStep('dark-jobs',function(){
     try{
       /* 졸업 진로: 꿈을 정했으면 묻지 않고 바로 시작 */
-      if(S&&S.pending==='career'&&S.slPlan&&!S.slAura){S.pending=null;const m=startDream();if(m)addLog(m,'big')}
+      if(S&&(S.pending==='career'||S.heldEv==='career')&&S.slPlan&&!S.slAura){if(S.pending==='career')S.pending=null;if(S.heldEv==='career'){S.heldEv=null;S.heldAt=0}const m=startDream();if(m)addLog(m,'big')}
       settle();jailStep();
     }catch(e){console.warn('dark-jobs',e)}
     });
