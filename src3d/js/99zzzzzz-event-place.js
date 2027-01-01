@@ -13,7 +13,11 @@
   put('ne_4pomg9','moon_surface');put('ne_7b9gfx','sf_northraid');   // NASA 달 착륙 · 특수부대 북부 급습(사건은 뒤에서 등록돼 번호로 적는다)
   /* 운동선수는 달리기 선수라 트랙에서, 극지·바다 사건은 글에 나온 바깥 현장에서.
    * 직업 길을 나중에 불러오면 장면을 다시 잇기 때문에 97b 가 그 뒤에 한 번 더 부른다 */
-  (window.__placeLate=function(){for(const [id,scene] of[['rt1_first_pxd9t0','academy_track'],['ne_1fm469a','academy_track'],['ne_oi1gzm','academy_track'],
+  (window.__placeLate=function(){
+  /* 일터 번호에 장면이 없는 직업은 마을이 나왔다: 일터 표의 장소를 이어 준다 */
+  const ALT={'미용·뷰티':'beauty_salon','요리':'work_kitchen'};
+  for(const j of Object.keys(JOB_PLACE)){const a=actOfJob(j),sc=ALT[j]||JOB_PLACE[j][0];if(!W3_MAP[a])W3_MAP[a]={scene:sc,pose:slPoseOf(sc)}}
+  for(const [id,scene] of[['rt1_first_pxd9t0','academy_track'],['ne_1fm469a','academy_track'],['ne_oi1gzm','academy_track'],
     ['ne_5275gs','polar_chief_party'],['ne_g5u948','polar_blizzard'],['ne_16h8it1','polar_ice_core'],['ne_1n04ndq','ocean_deck'],
     /* 장교·부사관 */
     ['rt1_platoon_z1xu','armyfield'],['rt2_company_z1xu','nco_gop'],['rt3_colonel_z1xu','mil_general'],['rt4_minister_z1xu','mil_minister'],
