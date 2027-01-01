@@ -123,10 +123,10 @@ function run(root,ctx){return new Promise(resolve=>{
   /* ---- 주인공 ---- */
   let me=null;try{me=W3.person({noProp:true,male:ctx.male!==false,age:16,look:ctx.look,outfit:Object.assign({},SS.outfit||{})})}catch(e){}
   if(!me){const g=new THREE.Group();BX(.5,.9,.34,0x2a3a6a,0,.65,0,g);BX(.42,.42,.42,0xffdcc0,0,1.35,0,g);me={g}}
-  else{const hb=new THREE.Box3().setFromObject(me.g),H=Math.max(1,hb.max.y-hb.min.y);me.g.scale.multiplyScalar(2.1/H)}
-  scene.add(me.g);
+  else{const hb=new THREE.Box3().setFromObject(me.g),H=Math.max(1,hb.max.y-hb.min.y);me.g.scale.multiplyScalar(2.75/H)}
+  window.mgBright(me.g);scene.add(me.g);
   const P={x:0,z:1.4,yaw:Math.PI,stun:0,safe:0};
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(.6,.06,8,28),MB(0x2ac8ff));ring.rotation.x=-Math.PI/2;scene.add(ring);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.72,.09,8,32),MB(0x2ac8ff));ring.rotation.x=-Math.PI/2;scene.add(ring);
   const aim=new THREE.Mesh(new THREE.ConeGeometry(.22,.44,4),MB(0xffd447));aim.rotation.x=Math.PI;aim.renderOrder=6;aim.material.depthTest=false;aim.visible=false;scene.add(aim);
 
   /* ---- 개구리 ---- */
@@ -265,7 +265,7 @@ function run(root,ctx){return new Promise(resolve=>{
     if(W3.pose&&me.g.children.length)try{W3.pose(me,carry?'carry':moving?'walk':'idle',t)}catch(e){}
     ring.position.set(P.x,.04,P.z);
     bottles.forEach(b=>{
-      if(b===carry){b.g.position.set(P.x,2.35+(moving?Math.abs(Math.sin(t*9))*.08:0),P.z);b.lb.position.set(P.x,3.75,P.z)}
+      if(b===carry){b.g.position.set(P.x,2.95+(moving?Math.abs(Math.sin(t*9))*.08:0),P.z);b.lb.position.set(P.x,4.35,P.z)}
       else{if(b.fly){b.fly=Math.min(1,b.fly+dt*2);const k=b.fly,f=b.from;b.g.position.set(f.x+(b.home.x-f.x)*k,f.y+(.8-f.y)*k+Math.sin(k*Math.PI)*2.2,f.z+(b.home.z-f.z)*k);if(k>=1)b.fly=0}
         b.lb.position.set(b.home.x,2.25,b.home.z)}});
     if(mop){mopG.position.set(P.x+Math.sin(P.yaw)*.7,.1,P.z+Math.cos(P.yaw)*.7);mopG.rotation.z=Math.sin(t*(moving?10:2))*.2}
