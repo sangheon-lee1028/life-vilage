@@ -4,8 +4,44 @@
  * 각 게임 파일은 MINIGAMES[id] = { title, run(root, ctx) → Promise<{score, grade, stats}> } 를 등록한다.
  * 등급(S/A/B/C)은 그 슬롯의 성취율이 되어 다음 단계에서 쭉쭉 올라가게 한다(S.mgBoost). */
 window.MINIGAMES=window.MINIGAMES||{};
+/* 미니게임 대화 말풍선(HTML): 이름표·3D 장면 말풍선과 같은 쪽지 팻말 모양 */
+{const st=document.createElement('style');st.textContent=`
+body [id^="mg"] .bub,body [id^="mg"] .bubble{background:linear-gradient(#c8784a 0 7px,#fff6df 7px)!important;color:#3a2214!important;border:3px solid #8a5a34!important;border-radius:18px!important;box-shadow:4px 6px 0 rgba(0,0,0,.26)!important}
+body [id^="mg"] .bub::after,body [id^="mg"] .bubble::after{content:'';position:absolute;left:50%;bottom:-10px;width:15px;height:15px;background:#fff6df;border-right:3px solid #8a5a34;border-bottom:3px solid #8a5a34;transform:translateX(-50%) rotate(45deg)}
+body #mgAg .bub.calm{border-color:#4ac87a!important}`;document.head.appendChild(st)}
+/* 크기가 정해진 캔버스에 같은 쪽지 팻말을 그린다(글자 길이에 맞춰 가운데). accent 는 테두리·윗줄 색 */
+window.mgPill=function(g,w,h,t,o){o=o||{};t=String(t||'');let fs=Math.round(h*.52);const font=()=>`900 ${fs}px 'Noto Sans KR','Malgun Gothic',sans-serif`;
+  g.clearRect(0,0,w,h);g.font=font();while(fs>10&&g.measureText(t).width>w-34){fs-=2;g.font=font()}
+  const bw=Math.min(w-8,Math.ceil(g.measureText(t).width)+34),bh=h-13,x=(w-bw)/2,y=2,r=Math.min(16,bh/2),lw=Math.max(3,Math.round(h*.065)),line=o.accent||'#8a5a34',fill=o.fill||'#fff6df';
+  const box=(dx,dy)=>{g.beginPath();g.moveTo(x+dx+r,y+dy);g.arcTo(x+dx+bw,y+dy,x+dx+bw,y+dy+bh,r);g.arcTo(x+dx+bw,y+dy+bh,x+dx,y+dy+bh,r);g.arcTo(x+dx,y+dy+bh,x+dx,y+dy,r);g.arcTo(x+dx,y+dy,x+dx+bw,y+dy,r);g.closePath()};
+  const tip=()=>{g.beginPath();g.moveTo(w/2-9,y+bh-2);g.lineTo(w/2,h-2);g.lineTo(w/2+9,y+bh-2)};
+  g.lineJoin='round';g.fillStyle='rgba(0,0,0,.3)';box(3,4);g.fill();
+  g.fillStyle=fill;tip();g.fill();g.strokeStyle=line;g.lineWidth=lw;tip();g.stroke();
+  box(0,0);g.fillStyle=fill;g.fill();g.save();g.clip();if(!o.fill){g.fillStyle=o.accent||'#c8784a';g.fillRect(x,y,bw,Math.round(h*.15))}g.restore();box(0,0);g.stroke();
+  g.fillStyle=o.fg||'#3a2214';g.textAlign='center';g.textBaseline='middle';g.fillText(t,w/2,y+bh/2+Math.round(h*.06))};
+/* 미니게임 이름표: 글자 길이에 맞는 둥근 팻말 + 아래 꼬리. theme: note(쪽지)·wood(나무)·lab(실험실 라벨)
+   글에 ': ' 가 있으면 이름(작게)과 내용(크게) 두 줄로 나눠 옆으로 덜 퍼지게 한다 */
+window.mgTag=function(THREE,s,o){o=o||{};
+  const TH={note:{fill:'#fff6df',fg:'#4a2a18',line:'#8a5a34',top:'#c8784a'},wood:{fill:'#6a3a20',fg:'#fff0d0',line:'#2e180c',top:'#e8b060'},lab:{fill:'#ffffff',fg:'#12404a',line:'#1c6a70',top:'#3ac0b0'}}[o.theme||'note'];
+  const c=document.createElement('canvas'),g=c.getContext('2d');
+  const tx=new THREE.CanvasTexture(c);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true}));sp.renderOrder=5;
+  const font=px=>`900 ${px}px 'Noto Sans KR','Malgun Gothic',sans-serif`;
+  const paint=(t,bg,fg)=>{t=String(t||' ');const i=t.indexOf(': '),head=i>0?t.slice(0,i):null,body=i>0?t.slice(i+2):t;
+    g.font=font(48);let w=g.measureText(body).width;if(head){g.font=font(32);w=Math.max(w,g.measureText(head).width)}
+    const W=Math.ceil(w)+56,H=head?132:92;c.width=W;c.height=H+22;
+    const box=(x,y,bw,bh,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+bw,y,x+bw,y+bh,r);g.arcTo(x+bw,y+bh,x,y+bh,r);g.arcTo(x,y+bh,x,y,r);g.arcTo(x,y,x+bw,y,r);g.closePath()};
+    const fill=bg||TH.fill;
+    g.fillStyle='rgba(0,0,0,.28)';box(7,10,W-10,H-6,22);g.fill();
+    g.fillStyle=fill;g.beginPath();g.moveTo(W/2-16,H-8);g.lineTo(W/2,H+18);g.lineTo(W/2+16,H-8);g.fill();g.strokeStyle=TH.line;g.lineWidth=6;g.beginPath();g.moveTo(W/2-15,H-4);g.lineTo(W/2,H+18);g.lineTo(W/2+15,H-4);g.stroke();
+    box(4,4,W-8,H-8,22);g.fillStyle=fill;g.fill();
+    g.save();g.clip();g.fillStyle=TH.top;g.fillRect(0,0,W,bg?0:14);g.restore();
+    box(4,4,W-8,H-8,22);g.strokeStyle=TH.line;g.lineWidth=6;g.stroke();
+    g.textAlign='center';g.textBaseline='middle';g.fillStyle=fg||TH.fg;
+    if(head){g.globalAlpha=.75;g.font=font(32);g.fillText(head,W/2,42);g.globalAlpha=1;g.font=font(48);g.fillText(body,W/2,90)}else{g.font=font(48);g.fillText(body,W/2,H/2+5)}
+    const u=(o.h||.62)/114;sp.scale.set(c.width*u,c.height*u,1);sp.center.set(.5,.3*114/c.height);tx.dispose();tx.needsUpdate=true};
+  paint(s,o.bg,o.fg);sp.set=paint;return sp};
 (function(){
-  const MG_VER='123';   // 미니게임 파일을 고치면 올린다(브라우저가 옛 파일을 쓰지 않게)
+  const MG_VER='124';   // 미니게임 파일을 고치면 올린다(브라우저가 옛 파일을 쓰지 않게)
   /* 슬롯마다 고를 수 있는 게임(만들어진 것만). 공통은 무작위 하나, 재능별은 그 재능 것 */
   const MG_LIST={c1:['c1_paper','c1_lab','c1_library','c1_museum','c1_proverb'],c2:['c2_dress','c2_late','c2_coffee','c2_copier','c2_dinner'],c3:['c3_drive','c3_airport','c3_market','c3_idcard','c3_movein'],t1:{},t2:{'고고학자':['t2_arch'],'지역의 왕':['t2_king'],'교주':['t2_cult'],'소믈리에':['t2_wine'],'요리':['t2_cook'],'요리사':['t2_cook'],'바리스타':['t2_barista'],'마술사':['t2_magic'],'곡예사':['t2_acrobat'],'래퍼':['t2_rapper'],'가수':['t2_singer'],'목사':['t2_pastor'],'스님':['t2_monk'],'특수부대':['t2_sf'],'전투기 조종사':['t2_pilot'],'장교':['t2_officer'],'부사관':['t2_nco'],'소방관':['t2_fire'],'경찰관':['t2_police'],'피아니스트':['t2_piano'],'축구선수':['t2_soccer'],'농구선수':['t2_basketball'],'수영선수':['t2_swim'],'미스코리아':['t2_missk'],'프로게이머':['t2_progamer'],'기자':['t2_reporter'],'크리에이터':['t2_creator'],'화가·사진작가':['t2_painter'],'디자이너':['t2_designer'],'극지 연구원':['t2_polar'],'NASA 연구원':['t2_nasa'],'해양 탐사원':['t2_ocean'],'교사':['t2_teacher'],'미용사':['t2_hair'],'승무원':['t2_cabin'],'영화감독':['t2_film'],'배우':['t2_actor'],'농부':['t2_farm'],'상담원':['t2_agent'],'어린이집 교사':['t2_daycare'],'아이돌':['t2_idol'],'법조인 (변호사부터)':['t2_lawyer'],'법조인':['t2_lawyer'],'외교관':['t2_diplomat'],'정보요원':['t2_spy'],'정치인':['t2_politician'],'회계·세무사':['t2_tax'],'금융인':['t2_fin'],'건축·정비':['t2_heavy'],'개발자':['t2_dev'],'엔지니어':['t2_eng'],'정신과 의사':['t2_psy'],'치과의사':['t2_dent'],'한의사':['t2_hanmed'],'수의사':['t2_vet'],'약사':['t2_pharm'],'여행 가이드':['t2_guide'],'야구선수':['t2_baseball'],'장기매매 브로커':['t2_organ'],'로맨스 스캠 사기꾼':['t2_scam'],'승부조작 브로커':['t2_odds'],'불법 용병':['t2_merc'],'보이스피싱 총책':['t2_voice'],'사이버 렉카':['t2_wreck'],'도굴·밀렵꾼':['t2_tomb'],'가짜 식품업자':['t2_blend']}};   // t2 = 직업 3→4단계(직업 이름으로 고른다)
   const GRADE_FX={   // 슬롯별 등급 보상 (성취율 = 다음 단계에서 쓰는 배율)

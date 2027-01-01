@@ -222,7 +222,7 @@ function run(root,ctx){return new Promise(resolve=>{
     const zone=new THREE.Mesh(new THREE.CircleGeometry(2.3,36),MA(k.c,.2));zone.rotation.x=-Math.PI/2;g.add(zone);
     const inner=new THREE.Mesh(ringGeo,MA(0xffe27a,.95));inner.rotation.x=-Math.PI/2;inner.scale.setScalar(.9);g.add(inner);
     const outer=new THREE.Mesh(ringGeo,MA(0xffffff,.9));outer.rotation.x=-Math.PI/2;g.add(outer);
-    const lab=canvasTex(256,64,(c,w,h)=>{c.fillStyle='rgba(10,14,26,.85)';c.fillRect(0,0,w,h);c.fillStyle='#'+('000000'+k.c.toString(16)).slice(-6);c.font='bold 28px sans-serif';c.textAlign='center';c.fillText(k.n,w/2,42)});const lm=new THREE.Mesh(new THREE.PlaneGeometry(2.8,.7),new THREE.MeshBasicMaterial({map:lab,transparent:true}));lm.position.y=3.4;g.add(lm);
+    const lab=canvasTex(256,64,(c,w,h)=>window.mgPill(c,w,h,k.n,{accent:'#'+('000000'+k.c.toString(16)).slice(-6)}));const lm=new THREE.Mesh(new THREE.PlaneGeometry(2.8,.7),new THREE.MeshBasicMaterial({map:lab,transparent:true}));lm.position.y=3.4;g.add(lm);
     /* 현장 인물 */
     const pp=new THREE.Group();BX(.5,.9,.34,M(0x3a3a50),0,1.0,0,pp);SP(.22,M(0xe0b090),0,1.7,0,pp);BX(.4,.3,.04,MB(0xffffff),.35,1.2,.2,pp);pp.position.set(0,0,0);g.add(pp);
     const beam=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,6,14,1,true),MA(k.c,.12));beam.position.y=3;g.add(beam);

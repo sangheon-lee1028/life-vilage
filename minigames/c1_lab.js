@@ -53,7 +53,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const CY=(rt,rb,h,mt,x,y,z,par,seg)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||22),typeof mt==='number'?M(mt):mt);m.position.set(x,y,z);m.castShadow=true;(par||scene).add(m);return m};
   const SP=(r,mt,x,y,z,par)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),typeof mt==='number'?M(mt):mt);m.position.set(x,y,z);m.castShadow=true;(par||scene).add(m);return m};
   const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t};
-  const label=(s,x,y,z,par)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex(256,72,g=>{g.fillStyle='rgba(255,255,255,.94)';g.fillRect(6,8,244,56);g.fillStyle='#1c2a3a';g.font="900 34px 'Noto Sans KR','Malgun Gothic',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(s,128,38)}),depthTest:false}));sp.scale.set(1.5,.42,1);sp.position.set(x,y,z);sp.renderOrder=5;(par||scene).add(sp);return sp};
+  const label=(s,x,y,z,par)=>{const sp=window.mgTag(THREE,s,{theme:'lab',h:.6});sp.position.set(x,y,z);(par||scene).add(sp);return sp};
 
   /* ---- 과학실 ---- */
   BX(20,.2,14,0xc8d0d4,0,-.1,0);

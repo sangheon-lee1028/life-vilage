@@ -194,7 +194,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const STG=[{n:'금·은 귀금속 페어',goal:30,rate:.085,angV:.12,pairs:[{a:'금',ca:0xffc83a,ka:'gold',pa:2412,b:'은',cb:0xd8dce8,kb:'silver',pb:31.8}]},
     {n:'글로벌 테크 선도주·후발주',goal:65,rate:.11,angV:.28,lag:true,pairs:[{a:'선도주',ca:0x4aa8ff,ka:'stock',sa:'NVX',pa:912,b:'후발주',cb:0xb07aff,kb:'stock',sb:'AMX',pb:184}]},
     {n:'환율·국채 매크로 2페어',goal:100,rate:.1,angV:.22,pairs:[{a:'원/달러',ca:0x4ae08a,ka:'fx',sa:'₩',pa:1382,b:'국채 금리',cb:0xff9a4a,kb:'bond',sb:'국채',pb:3.12},{a:'엔/달러',ca:0xff6a9a,ka:'fx',sa:'¥',pa:149.2,b:'미 국채',cb:0x6ae0e0,kb:'bond',sb:'US T',pb:4.21}]}];
-  const label=(txt,col,sc)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:canvasTex(256,64,(g,w,h)=>{g.font='400 38px "Do Hyeon","Noto Sans KR",sans-serif';g.textAlign='center';g.lineWidth=6;g.strokeStyle='#000';g.strokeText(txt,w/2,44);g.fillStyle=col;g.fillText(txt,w/2,44)}),transparent:true,depthTest:false}));s.scale.set(2.8*(sc||1),.7*(sc||1),1);s.renderOrder=9;return s};
+  const label=(txt,col,sc)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:canvasTex(256,64,(g,w,h)=>window.mgPill(g,w,h,txt,{accent:col})),transparent:true,depthTest:false}));s.scale.set(2.8*(sc||1),.7*(sc||1),1);s.renderOrder=9;return s};
   const multC={};const multTex=k=>{if(multC[k])return multC[k];const t=canvasTex(256,80,(g,w,h)=>{const red=k==='R',cyan=k==='N';g.font='400 54px "Do Hyeon","Noto Sans KR",sans-serif';g.textAlign='center';g.lineWidth=8;g.strokeStyle='#000';const s=red?'과열!':cyan?'정상':'x'+k;g.strokeText(s,w/2,58);g.fillStyle=red?'#ff5a4a':cyan?'#8ae8ff':'#ffd447';g.fillText(s,w/2,58)});multC[k]=t;return t};
   let stg=0,pairs=[],cores=[];const pG=new THREE.Group();scene.add(pG);
   const ZN=.35,ZR=.75;

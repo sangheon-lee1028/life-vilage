@@ -153,7 +153,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const softT=canvasTex(64,64,(g,w,h)=>{const gr=g.createRadialGradient(32,32,1,32,32,31);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.4,'rgba(255,255,255,.45)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
   const glow=(col,sc,op)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:softT,color:col,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:op==null?1:op}));s.scale.set(sc,sc,1);return s};
   const puffs=[];function puff(x,y,z,col,sz,life,vy,gr,op,add){if(puffs.length>180)return;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:softT,color:col,transparent:true,depthWrite:false,opacity:op||.6,blending:add?THREE.AdditiveBlending:THREE.NormalBlending}));s.position.set(x,y,z);s.scale.setScalar(sz);scene.add(s);puffs.push({s,life,L:life,vy,gr,sz,op:op||.6})}
-  const labTex=(txt,col,fs)=>canvasTex(512,72,(g,w,h)=>{g.font=`400 ${fs||36}px "Do Hyeon","Noto Sans KR",sans-serif`;g.textAlign='center';g.lineWidth=7;g.strokeStyle='#1a0a20';g.strokeText(txt,w/2,48);g.fillStyle=col;g.fillText(txt,w/2,48)});
+  const labTex=(txt,col,fs)=>canvasTex(512,72,(g,w,h)=>window.mgPill(g,w,h,txt,{accent:col}));
   const lab=(txt,col,sc)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:labTex(txt,col),transparent:true,depthTest:false}));s.scale.set(4.6*(sc||1),.65*(sc||1),1);s.renderOrder=9;s.userData.k=txt+col;return s};
   const setLab=(s,txt,col)=>{if(s.userData.k===txt+col)return;s.userData.k=txt+col;const o=s.material.map;s.material.map=labTex(txt,col);o&&o.dispose()};
 
@@ -263,8 +263,8 @@ function run(root,ctx){return new Promise(resolve=>{
   const THOUGHTS=[[['난 완전히 실패했어','이번엔 아쉬웠을 뿐이야'],['다들 날 싫어해','몇몇은 날 정말 아껴 줘'],['완벽 못 하면 의미 없어','80점도 충분히 의미 있어'],['좋거나 나쁘거나 둘 중 하나야','그 사이에도 많은 색이 있어']],
     [['시험 망치면 인생 끝이야','다시 도전할 기회는 있어'],['분명 큰 병일 거야','검사로 차분히 확인하자'],['모두가 날 비웃을 거야','대부분은 금방 잊어'],['절대 회복 못 할 거야','천천히 회복할 수 있어']],
     [['다 내 탓이야','내 책임은 일부일 뿐이야'],['난 쓸모없는 사람이야','오늘도 버틴 내가 대견해'],['또 실수했어, 한심해','실수는 배우는 과정이야'],['난 사랑받을 자격이 없어','나도 소중한 사람이야']]];
-  const thTex=(txt,good)=>canvasTex(512,128,(g,w,h)=>{g.font='400 38px "Do Hyeon","Noto Sans KR",sans-serif';const tw=Math.min(w-30,g.measureText(txt).width+60);const x0=(w-tw)/2;g.fillStyle=good?'#fffaf0':'#2a1a38';g.strokeStyle=good?'#7affd8':'#9a6acc';g.lineWidth=6;g.beginPath();g.moveTo(x0+30,10);g.arcTo(x0+tw,10,x0+tw,90,30);g.arcTo(x0+tw,90,x0,90,30);g.arcTo(x0,90,x0,10,30);g.arcTo(x0,10,x0+tw,10,30);g.closePath();g.fill();g.stroke();
-    g.beginPath();g.arc(w/2-20,104,9,0,7);g.fill();g.stroke();g.beginPath();g.arc(w/2-34,120,5,0,7);g.fill();g.stroke();g.fillStyle=good?'#1a4a3a':'#e8d0ff';g.textAlign='center';g.fillText(txt,w/2,63)});
+  const thTex=(txt,good)=>canvasTex(512,128,(g,w,h)=>{g.font='400 38px "Do Hyeon","Noto Sans KR",sans-serif';const tw=Math.min(w-30,g.measureText(txt).width+60);const x0=(w-tw)/2;g.fillStyle=good?'#fff6df':'#2a1a38';g.strokeStyle=good?'#8a5a34':'#9a6acc';g.lineWidth=6;g.beginPath();g.moveTo(x0+30,10);g.arcTo(x0+tw,10,x0+tw,90,30);g.arcTo(x0+tw,90,x0,90,30);g.arcTo(x0,90,x0,10,30);g.arcTo(x0,10,x0+tw,10,30);g.closePath();g.fill();g.stroke();
+    g.beginPath();g.arc(w/2-20,104,9,0,7);g.fill();g.stroke();g.beginPath();g.arc(w/2-34,120,5,0,7);g.fill();g.stroke();g.fillStyle=good?'#3a2214':'#e8d0ff';g.textAlign='center';g.fillText(txt,w/2,63)});
   const thoughts=[],bflies=[];
   function buildThoughts(si){thoughts.splice(0).forEach(o=>{mind.remove(o.s);mind.remove(o.c)});THOUGHTS[si].forEach(([bad,good],i)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:thTex(bad,false),transparent:true,depthWrite:false}));sp.scale.set(4.4,1.1,1);sp.renderOrder=7;mind.add(sp);
       const c=new THREE.Sprite(new THREE.SpriteMaterial({map:softT,color:0x3a2050,transparent:true,depthWrite:false,opacity:.7}));c.scale.set(1.8,1.0,1);mind.add(c);

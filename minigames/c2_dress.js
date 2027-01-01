@@ -73,7 +73,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const SP=(r,c,x,y,z,par,s)=>{const m=put(new THREE.Mesh(new THREE.SphereGeometry(r,14,10),typeof c==='number'?M(c):c),x,y,z,par);if(s)m.scale.set(s[0],s[1],s[2]);return m};
   const G=(par,x,y,z)=>{const g=new THREE.Group();g.position.set(x||0,y||0,z||0);(par||scene).add(g);return g};
   const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t};
-  const label=(s,x,y,z,par,wd)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex(384,72,g=>{g.fillStyle='rgba(255,250,236,.95)';g.fillRect(6,8,372,56);g.fillStyle='#2a1a24';g.font="900 36px 'Noto Sans KR','Malgun Gothic',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(s,192,38)}),depthTest:false}));const w=wd||2;sp.scale.set(w,w*.1875,1);sp.position.set(x,y,z);sp.renderOrder=5;(par||scene).add(sp);return sp};
+  const label=(s,x,y,z,par,wd)=>{const sp=window.mgTag(THREE,s,{theme:'note',h:Math.max(.62,Math.min(1.3,(wd||2)*.27))});sp.position.set(x,y,z);(par||scene).add(sp);return sp};
 
   /* ---- 방 ---- */
   BX(20,.2,14,0xc8a478,0,-.1,0);for(let z=-6;z<6.5;z+=1.1)BX(20,.012,.04,0xa88458,0,.006,z);

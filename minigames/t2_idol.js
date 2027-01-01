@@ -203,7 +203,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const aud=(()=>{const n=260,pos=new Float32Array(n*3),col=new Float32Array(n*3),cs=[[1,.3,.7],[.3,.9,1],[1,.85,.3],[.7,.5,1]];for(let i=0;i<n;i++){pos[i*3]=rnd(-13,13);pos[i*3+1]=.35;pos[i*3+2]=rnd(8.6,15);const c=cs[i%4];col[i*3]=c[0];col[i*3+1]=c[1];col[i*3+2]=c[2]}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));const pt=new THREE.Points(geo,new THREE.PointsMaterial({size:.26,vertexColors:true,transparent:true,opacity:.9,depthWrite:false}));scene.add(pt);return pt})();
   const shTex=canvasTex(64,64,(g,w,h)=>{const gr=g.createRadialGradient(32,32,2,32,32,30);gr.addColorStop(0,'rgba(0,0,0,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
   const mkShadow=r=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(r*2,r*2),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.06;scene.add(m);return m};
-  const tagTex=(txt,col,bg)=>canvasTex(192,56,(g,w,h)=>{g.fillStyle=bg||'rgba(10,6,24,.88)';g.fillRect(4,6,w-8,h-12);g.strokeStyle=col;g.lineWidth=4;g.strokeRect(4,6,w-8,h-12);g.fillStyle=col;g.font='bold 26px "Noto Sans KR",sans-serif';g.textAlign='center';g.fillText(txt,w/2,38)});
+  const tagTex=(txt,col,bg)=>canvasTex(192,56,(g,w,h)=>window.mgPill(g,w,h,txt,{accent:col,fill:bg,fg:bg?'#fff':undefined}));
 
   /* ---- 사람 ---- */
   function person(o){if(!W3.person)return null;try{return W3.person(o)}catch(e){return null}}
