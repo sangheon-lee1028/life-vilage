@@ -78,7 +78,7 @@ function balloon(text,parent,x,y,z,o){
   const lines=[t];if(t.length>11){const mid=t.length/2;let cut=-1;for(let i=0;i<t.length;i++)if(t[i]===' '&&(cut<0||Math.abs(i-mid)<Math.abs(cut-mid)))cut=i;if(cut>0)lines.splice(0,1,t.slice(0,cut),t.slice(cut+1))}
   const FONT="28px Jua,'Malgun Gothic',sans-serif",mc=document.createElement('canvas').getContext('2d');mc.font=FONT;
   const tw=Math.max(...lines.map(l=>mc.measureText(l).width||l.length*28));
-  const bw=Math.ceil(Math.max(48,tw+(shout?54:30))),bh=lines.length*31+(shout?28:14),tail=o.tail===null?0:13+Math.round((o.up||0)/.008),pad=8,cw=bw+pad*2,ch=bh+tail+pad*2;
+  const bw=Math.ceil(Math.max(48,tw+(shout?54:30))),bh=lines.length*31+(shout?28:18),tail=o.tail===null?0:13+Math.round((o.up||0)/.008),pad=8,cw=bw+pad*2,ch=bh+tail+pad*2;
   const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const tex=new THREE.CanvasTexture(cv);tex.minFilter=THREE.LinearFilter;tex.generateMipmaps=false;
   const draw=()=>{const c=cv.getContext('2d');c.clearRect(0,0,cw,ch);
     const mx=cw/2,my=pad+bh/2,side=o.tail||0;
@@ -87,11 +87,16 @@ function balloon(text,parent,x,y,z,o){
       else{const x0=pad,y0=pad,x1=pad+bw,y1=pad+bh,r=Math.min(20,bh/2);c.moveTo(x0+r,y0);c.arcTo(x1,y0,x1,y1,r);c.arcTo(x1,y1,x0,y1,r);c.arcTo(x0,y1,x0,y0,r);c.arcTo(x0,y0,x1,y0,r)}
       c.closePath()};
     const tip=()=>{c.beginPath();const bx=mx+side*bw*.18,by=pad+bh-(shout?bh*.14:3);c.moveTo(bx-8,by);c.lineTo(bx+side*10,ch-pad);c.lineTo(bx+8,by);c.closePath()};
-    c.lineJoin='round';c.lineWidth=7;c.strokeStyle='#1c1c26';if(think)c.setLineDash([12,9]);
+    /* 쪽지 팻말: 크림색 바탕 · 갈색 테두리 · 윗줄 띠 · 옅은 그림자. 외침은 뾰족하게, 속말은 점선으로 */
+    const fill=shout?'#fff0c4':think?'#f4f1ea':'#fff6df',line=think?'#8a7a6a':'#8a5a34';
+    c.lineJoin='round';
+    c.save();c.translate(3,5);c.fillStyle='rgba(0,0,0,.26)';body();c.fill();c.restore();
+    c.lineWidth=7;c.strokeStyle=line;if(think)c.setLineDash([12,9]);
     body();c.stroke();c.setLineDash([]);if(tail){tip();c.stroke()}
-    c.fillStyle='#fff';body();c.fill();if(tail){tip();c.fill()}
-    c.fillStyle=o.color||(think?'#5a5a6a':'#1c1c26');c.font=FONT;c.textAlign='center';c.textBaseline='middle';
-    lines.forEach((l,i)=>c.fillText(l,mx,my+(i-(lines.length-1)/2)*31+2));tex.needsUpdate=true};
+    c.fillStyle=fill;body();c.fill();if(tail){tip();c.fill()}
+    if(!shout){c.save();body();c.clip();c.fillStyle=think?'#c8bcae':'#c8784a';c.fillRect(0,0,cw,pad+7);c.restore()}
+    c.fillStyle=o.color||(think?'#6a5e5a':'#3a2214');c.font=FONT;c.textAlign='center';c.textBaseline='middle';
+    lines.forEach((l,i)=>c.fillText(l,mx,my+(i-(lines.length-1)/2)*31+(shout?2:4)));tex.needsUpdate=true};
   draw();BALLOONS.push(draw);
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false,depthWrite:false,fog:false}));
   const K=.0072;sp.scale.set(cw*K,ch*K,1);sp.renderOrder=1100;   /* 글자·풍선 크기는 K 하나로 */

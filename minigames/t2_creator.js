@@ -318,7 +318,7 @@ function run(root,ctx){return new Promise(resolve=>{
     const zone=new THREE.Mesh(new THREE.CircleGeometry(2.2,32),MA(G.col,.2));zone.rotation.x=-Math.PI/2;g.add(zone);
     const rg=new THREE.Mesh(ringGeo,MA(0xffe27a,.95));rg.rotation.x=-Math.PI/2;rg.scale.setScalar(2.1);g.add(rg);
     const beam=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,6,14,1,true),MA(0xffd23f,.13));beam.position.y=3;g.add(beam);
-    const lab=canvasTex(256,64,(c,w,h)=>{c.fillStyle='rgba(10,14,26,.85)';c.fillRect(0,0,w,h);c.fillStyle='#ffd23f';c.font='bold 28px sans-serif';c.textAlign='center';c.fillText(G.nm+' · K',w/2,42)});const lm=new THREE.Mesh(new THREE.PlaneGeometry(3,.75),new THREE.MeshBasicMaterial({map:lab,transparent:true}));lm.position.y=3.5;g.add(lm);
+    const lab=canvasTex(256,64,(c,w,h)=>window.mgPill(c,w,h,G.nm+' · K',{accent:'#d8a020'}));const lm=new THREE.Mesh(new THREE.PlaneGeometry(3,.75),new THREE.MeshBasicMaterial({map:lab,transparent:true}));lm.position.y=3.5;g.add(lm);
     const p={x,z,g,zone,rg,beam,lm,kind,acts};SPOTS.push(p);sndOpen();return p}
   function spawnDull(){const z=RZ+rnd(-.6,.6);const g=new THREE.Group();g.position.set(RX0,1.2,z);scene.add(g);const f=makeFrame(TX_DULLS[Math.floor(Math.random()*3)],2.2);g.add(f);
     const zz=new THREE.Group();zz.position.set(1.5,1.5,.1);g.add(zz);zz.zs=[];for(let k=0;k<3;k++){const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:ZTX,transparent:true,depthWrite:false}));m.userData.k=k;zz.add(m);zz.zs.push(m)}

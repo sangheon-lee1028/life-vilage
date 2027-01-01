@@ -204,7 +204,7 @@ function run(root,ctx){return new Promise(resolve=>{
     BX(.32,.34,.32,M(skin),0,1.78,0,g);BX(.34,.12,.34,M(hair),0,1.97,-.01,g);BX(.36,.07,.36,MB(0xffd23f),0,1.9,0,g);
     g.scale.setScalar((sc||1)*SC);return{g,legs,arms,body}}
   const oppM=kitMan(0x15161e,0x15161e,0x8a5a3a,0x0a0a0a,1.1);scene.add(oppM.g);const oppSh=shadow(.75);
-  const aceTag=(()=>{const c=document.createElement('canvas');c.width=128;c.height=40;const x=c.getContext('2d');x.fillStyle='rgba(20,20,30,.85)';x.fillRect(0,0,128,40);x.fillStyle='#ffd23f';x.font='bold 26px sans-serif';x.textAlign='center';x.fillText('ACE',64,29);const m=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.34),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));scene.add(m);return m})();
+  const aceTag=(()=>{const c=document.createElement('canvas');c.width=128;c.height=40;const x=c.getContext('2d');window.mgPill(x,128,40,'ACE',{accent:'#d8a020'});const m=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.34),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));scene.add(m);return m})();
 
   /* ---- 공 ---- */
   const ballTex=canvasTex(128,64,(g,w,h)=>{g.fillStyle='#e8762a';g.fillRect(0,0,w,h);g.strokeStyle='#2a1204';g.lineWidth=3;g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.moveTo(w/2,0);g.lineTo(w/2,h);g.moveTo(w/4,0);g.bezierCurveTo(w/4+14,h/3,w/4+14,h*2/3,w/4,h);g.moveTo(w*3/4,0);g.bezierCurveTo(w*3/4-14,h/3,w*3/4-14,h*2/3,w*3/4,h);g.stroke()});

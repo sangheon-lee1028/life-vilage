@@ -300,3 +300,6 @@ body.chmode #auto{min-width:110px}
 .statpop{position:fixed;left:0;top:0;z-index:9;pointer-events:none;white-space:nowrap;font-family:'PopJua','Malgun Gothic',sans-serif;font-size:18px;line-height:1;color:#fff8c9;
   text-shadow:-1.5px -1.5px 0 #23471a,1.5px -1.5px 0 #23471a,-1.5px 1.5px 0 #23471a,1.5px 1.5px 0 #23471a,0 3px 4px #0007}
 .statpop.minus{color:#ffe1dc;text-shadow:-1.5px -1.5px 0 #7c1f16,1.5px -1.5px 0 #7c1f16,-1.5px 1.5px 0 #7c1f16,1.5px 1.5px 0 #7c1f16,0 3px 4px #0007}
+/* 주인공 한마디도 말풍선 팻말 모양 */
+.mid .bubble:not(:empty){background:linear-gradient(#c8784a 0 5px,#fff6df 5px);color:#3a2214;border:2px solid #8a5a34;border-radius:14px;box-shadow:3px 4px 0 rgba(0,0,0,.26);padding-top:9px}
+.mid .bubble:not(:empty) b{color:#a8481e}

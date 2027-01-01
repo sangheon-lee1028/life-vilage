@@ -218,7 +218,7 @@ function run(root,ctx){return new Promise(resolve=>{
 
   /* ---- 구역(포토존) ---- */
   const zoneG=[...LM,GATE].map((z,i)=>{const g=new THREE.Group();g.position.set(z.x,0,z.z);scene.add(g);const ring=new THREE.Mesh(new THREE.RingGeometry(z.r-.28,z.r,64),MA(0xffd447,.85));ring.rotation.x=-Math.PI/2;ring.position.y=.09;g.add(ring);const fill=new THREE.Mesh(new THREE.CircleGeometry(z.r,48),MA(0xffd447,.14));fill.rotation.x=-Math.PI/2;fill.position.y=.08;g.add(fill);const pil=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,16,8),MA(0xffe27a,.22));pil.position.y=8;g.add(pil);
-    const lab=new THREE.Mesh(new THREE.PlaneGeometry(5,1),new THREE.MeshBasicMaterial({map:canvasTex(320,64,(c,w,h)=>{c.fillStyle='rgba(60,36,6,.88)';c.fillRect(0,0,w,h);c.strokeStyle='#ffd447';c.lineWidth=4;c.strokeRect(2,2,w-4,h-4);c.fillStyle='#ffe27a';c.font='bold 28px sans-serif';c.textAlign='center';c.fillText((i<4?'📸 ':'🚌 ')+z.n,w/2,43)}),transparent:true}));lab.position.y=3.3;g.add(lab);g.userData={ring,fill,pil,lab};g.visible=false;return g});
+    const lab=new THREE.Mesh(new THREE.PlaneGeometry(5,1),new THREE.MeshBasicMaterial({map:canvasTex(320,64,(c,w,h)=>window.mgPill(c,w,h,(i<4?'📸 ':'🚌 ')+z.n,{accent:'#d8a020'})),transparent:true}));lab.position.y=3.3;g.add(lab);g.userData={ring,fill,pil,lab};g.visible=false;return g});
 
   /* ---- 사람 ---- */
   function person(o){if(!W3.person)return null;try{return W3.person(o)}catch(e){return null}}

@@ -184,7 +184,7 @@ function run(root,ctx){return new Promise(resolve=>{
   function floatT(txt,col,x,y,z,sz){sz=sz||2.4;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:canvasTex(256,64,(g,w,h)=>{g.font='900 40px "Do Hyeon","Noto Sans KR",sans-serif';g.textAlign='center';g.lineWidth=7;g.strokeStyle='#000';g.strokeText(txt,w/2,46);g.fillStyle=col;g.fillText(txt,w/2,46)}),transparent:true,depthTest:false}));s.scale.set(sz,.25*sz,1);s.position.set(x,y,z);s.renderOrder=11;scene.add(s);fl.push({s,life:1.1})}
 
   /* ---- 라벨 ---- */
-  const labTex=(txt,col)=>canvasTex(320,64,(g,w,h)=>{g.font='400 36px "Do Hyeon","Noto Sans KR",sans-serif';g.textAlign='center';g.lineWidth=7;g.strokeStyle='#000';g.strokeText(txt,w/2,44);g.fillStyle=col;g.fillText(txt,w/2,44)});
+  const labTex=(txt,col)=>canvasTex(320,64,(g,w,h)=>window.mgPill(g,w,h,txt,{accent:col}));
   const lab=(txt,col,sc)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:labTex(txt,col),transparent:true,depthTest:false}));s.scale.set(3.2*(sc||1),.64*(sc||1),1);s.renderOrder=9;s.userData.k=txt+col;return s};
   const setLab=(s,txt,col)=>{if(s.userData.k===txt+col)return;s.userData.k=txt+col;const o=s.material.map;s.material.map=labTex(txt,col);o&&o.dispose()};
   const chipTex=(txt,col,sub)=>canvasTex(192,128,(g,w,h)=>{g.fillStyle='#16181c';g.fillRect(0,0,w,h);g.fillStyle='#3a3e44';g.beginPath();g.arc(18,18,7,0,7);g.fill();g.fillStyle=col;g.font='bold 56px monospace';g.textAlign='center';g.fillText(txt,w/2,78);if(sub){g.font='bold 20px monospace';g.fillStyle='#8a9aa8';g.fillText(sub,w/2,110)}});

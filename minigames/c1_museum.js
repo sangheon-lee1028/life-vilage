@@ -45,7 +45,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const CY=(rt,rb,h,mt,x,y,z,par,seg)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||20),typeof mt==='number'?M(mt):mt);m.position.set(x,y,z);m.castShadow=true;(par||scene).add(m);return m};
   const SP=(r,mt,x,y,z,par)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),typeof mt==='number'?M(mt):mt);m.position.set(x,y,z);m.castShadow=true;(par||scene).add(m);return m};
   const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t};
-  const label=(s,x,y,z,par,bg,fg,wd)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex(320,72,g=>{g.fillStyle=bg||'rgba(255,255,255,.94)';g.fillRect(6,8,308,56);g.fillStyle=fg||'#2a1a2a';g.font="900 34px 'Noto Sans KR','Malgun Gothic',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(s,160,38)}),depthTest:false}));const w=wd||1.8;sp.scale.set(w,w*.225,1);sp.position.set(x,y,z);sp.renderOrder=5;(par||scene).add(sp);return sp};
+  const label=(s,x,y,z,par,bg,fg,wd)=>{const sp=window.mgTag(THREE,s,{theme:'note',h:Math.max(.62,Math.min(1.3,(wd||2)*.27)),bg,fg});sp.position.set(x,y,z);(par||scene).add(sp);return sp};
 
   /* ---- 전시실 ---- */
   BX(20,.2,14,0xb89a78,0,-.1,0);

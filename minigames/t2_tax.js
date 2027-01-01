@@ -195,7 +195,7 @@ function run(root,ctx){return new Promise(resolve=>{
     {em:5,core:5,gate:[2,7],slots:[[5,1],[9,1],[9,5],[2,5]],pil:[[1,2],[7,3],[3,3],[5,4]],mir:[[4,3],[6,2],[8,4],[2,2]]},
     {em:9,core:9,gate:[-1,5],slots:[[9,3],[6,3],[6,0],[3,0],[3,5]],pil:[[8,5],[5,2],[1,3],[7,1],[4,4],[10,5]],mir:[[2,2],[5,5],[7,4],[10,2],[1,1]]}];
   let L=null,lvI=0,mirrors=[],pillars=[],slots=[],fix=[],emitter=null,coreO=null,gateO=null;
-  const label=(txt,col,sc)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:canvasTex(256,64,(g,w,h)=>{g.font='400 36px "Do Hyeon","Noto Sans KR",sans-serif';g.textAlign='center';g.lineWidth=6;g.strokeStyle='#000';g.strokeText(txt,w/2,44);g.fillStyle=col;g.fillText(txt,w/2,44)}),transparent:true,depthTest:false}));s.scale.set(3.2*(sc||1),.8*(sc||1),1);s.renderOrder=9;return s};
+  const label=(txt,col,sc)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:canvasTex(256,64,(g,w,h)=>window.mgPill(g,w,h,txt,{accent:col})),transparent:true,depthTest:false}));s.scale.set(3.2*(sc||1),.8*(sc||1),1);s.renderOrder=9;return s};
   const ROTY=o=>o===0?Math.PI/4:-Math.PI/4;
   function loadLevel(i){lvI=i;L=LV[i];while(lvG.children.length)lvG.remove(lvG.children[0]);
     pillars=L.pil.map(([c,r])=>{const g=new THREE.Group();g.position.set(CX(c),0,CZ(r));lvG.add(g);BX(1.4,1.6,1.4,M(0x4a5272),0,.8,0,g);BX(1.5,.12,1.5,M(0xffc83a,{emissive:0x5a3a00}),0,1.62,0,g);const s=label('세법 기둥','#c8d4ff',.75);s.position.y=2.1;g.add(s);return{c,r}});

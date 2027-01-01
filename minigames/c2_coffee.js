@@ -51,10 +51,7 @@ function run(root,ctx){return new Promise(resolve=>{
   const CY=(rt,rb,h,c,x,y,z,par)=>put(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,18),typeof c==='number'?M(c):c),x,y,z,par);
   const SP=(r,c,x,y,z,par,s)=>{const m=put(new THREE.Mesh(new THREE.SphereGeometry(r,12,9),typeof c==='number'?M(c):c),x,y,z,par);if(s)m.scale.set(s[0],s[1],s[2]);return m};
   const G=(par,x,y,z)=>{const g=new THREE.Group();g.position.set(x||0,y||0,z||0);(par||scene).add(g);return g};
-  const label=(s,x,y,z,par,wd,bg,fg)=>{const c=document.createElement('canvas');c.width=384;c.height=72;const g=c.getContext('2d');
-    const paint=(t,b,f)=>{g.clearRect(0,0,384,72);g.fillStyle=b||'rgba(255,250,236,.96)';g.fillRect(6,8,372,56);g.fillStyle=f||'#2a1a24';g.font="900 36px 'Noto Sans KR','Malgun Gothic',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(t,192,38,356)};
-    paint(s,bg,fg);const tx=new THREE.CanvasTexture(c);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));const w=wd||2;sp.scale.set(w,w*.1875,1);sp.position.set(x,y,z);sp.renderOrder=5;(par||scene).add(sp);
-    sp.set=(t,b,f)=>{paint(t,b,f);tx.needsUpdate=true};return sp};
+  const label=(s,x,y,z,par,wd,bg,fg)=>{const sp=window.mgTag(THREE,s,{theme:'note',h:Math.max(.62,Math.min(1.3,(wd||2)*.27)),bg,fg});sp.position.set(x,y,z);(par||scene).add(sp);return sp};
   const person=(o,h)=>{let p=null;try{p=W3.person(Object.assign({noProp:true,age:28},o))}catch(e){}
     if(!p){const g=new THREE.Group();BX(.5,.9,.34,(o.outfit||{}).top||0x5a6a8a,0,.65,0,g);BX(.4,.4,.4,0xffdcc0,0,1.35,0,g);scene.add(g);return{g}}
     const b=new THREE.Box3().setFromObject(p.g);p.g.scale.multiplyScalar((h||2.05)/Math.max(1,b.max.y-b.min.y));scene.add(p.g);return p};
@@ -108,9 +105,9 @@ function run(root,ctx){return new Promise(resolve=>{
     const p=person({male:!!m,age:30+i*4,outfit:{top,jacket:null,tie:null,bottom:bot,skirt:false}},2.0);p.g.position.set(x,.2,DZ);
     return{nm,p,x,z:DZ,order:orders[i],done:false,cupAt:[x+.6,.85,DZ+.95],tag:label(nm,x,2.75,DZ,null,2.6)}});
   const boss={nm:'부장님',order:orders[4],done:false,x:5,z:3.6,dx:-1,dz:0,t:2,stop:0,cupAt:null};
-  boss.p=person({male:true,age:52,outfit:{top:0xf2f2f2,jacket:0x5a4a3a,tie:0x8a2a2a,bottom:0x3a322a,skirt:false}},2.15);boss.tag=label('부장님',0,2.75,0,null,2.6);
+  boss.p=person({male:true,age:52,outfit:{top:0xf2f2f2,jacket:0x5a4a3a,tie:0x8a2a2a,bottom:0x3a322a,skirt:false}},2.15);boss.tag=label('부장님',0,3.7,0,null,2.6);
   const all=mates.concat([boss]);
-  const tagSet=a=>a.tag.set(a.done?`${a.nm} ✔`:`${a.nm}: ${a.order}`,a.done?'#3a9a6a':'rgba(255,250,236,.96)',a.done?'#fff':'#2a1a24');
+  const tagSet=a=>a.tag.set(a.done?`${a.nm} ✔`:`${a.nm}: ${a.order}`,a.done?'#3a9a6a':undefined,a.done?'#fff':undefined);
   all.forEach(tagSet);
 
   /* ---- 방해물 ---- */
@@ -198,7 +195,7 @@ function run(root,ctx){return new Promise(resolve=>{
       if(boss.t<=0||nx<-8.4||nx>8.4||nz<2.6||nz>4.9){const a=rnd(0,6.3);boss.dx=Math.cos(a);boss.dz=Math.sin(a)*.5;boss.t=rnd(1.5,3.5);if(Math.random()<.35)boss.stop=rnd(.8,1.6);
         if(nx<-8.4)boss.dx=1;if(nx>8.4)boss.dx=-1;if(nz<2.6)boss.dz=.6;if(nz>4.9)boss.dz=-.6}
       else{boss.x=nx;boss.z=nz}}
-    const bm=boss.stop<=0;boss.p.g.position.set(boss.x,0,boss.z);boss.p.g.rotation.y=bm?Math.atan2(boss.dx,boss.dz):Math.atan2(P.x-boss.x,P.z-boss.z);pose(boss.p,bm?'walk':'idle',t);boss.tag.position.set(boss.x,2.75,boss.z);
+    const bm=boss.stop<=0;boss.p.g.position.set(boss.x,0,boss.z);boss.p.g.rotation.y=bm?Math.atan2(boss.dx,boss.dz):Math.atan2(P.x-boss.x,P.z-boss.z);pose(boss.p,bm?'walk':'idle',t);boss.tag.position.set(boss.x,3.7,boss.z);
     if(P.safe<=0&&Math.hypot(P.x-boss.x,P.z-boss.z)<.8)bump('부장님: "어이쿠, 앞 좀 보게!"',boss.x,boss.z);
     /* 청소 로봇 */
     R.x+=R.dir*2.6*dt;if(R.x>8.4){R.x=8.4;R.dir=-1}if(R.x<-8.4){R.x=-8.4;R.dir=1}robot.position.set(R.x,0,R.z);robot.rotation.y+=dt*3;rl.material.color.set(Math.sin(t*8)>0?0x4ac8ff:0x1a4a6a);
