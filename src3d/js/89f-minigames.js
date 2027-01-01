@@ -43,7 +43,7 @@ window.mgTag=function(THREE,s,o){o=o||{};
     const u=(o.h||.62)/114;sp.scale.set(c.width*u,c.height*u,1);sp.center.set(.5,.3*114/c.height);tx.dispose();tx.needsUpdate=true};
   paint(s,o.bg,o.fg);sp.set=paint;return sp};
 (function(){
-  const MG_VER='126';   // 미니게임 파일을 고치면 올린다(브라우저가 옛 파일을 쓰지 않게)
+  const MG_VER='127';   // 미니게임 파일을 고치면 올린다(브라우저가 옛 파일을 쓰지 않게)
   /* 슬롯마다 고를 수 있는 게임(만들어진 것만). 공통은 무작위 하나, 재능별은 그 재능 것 */
   const MG_LIST={c1:['c1_paper','c1_lab','c1_library','c1_museum','c1_proverb'],c2:['c2_dress','c2_late','c2_coffee','c2_copier','c2_dinner'],c3:['c3_drive','c3_airport','c3_market','c3_idcard','c3_movein'],t1:{},t2:{'고고학자':['t2_arch'],'지역의 왕':['t2_king'],'교주':['t2_cult'],'소믈리에':['t2_wine'],'요리':['t2_cook'],'요리사':['t2_cook'],'바리스타':['t2_barista'],'마술사':['t2_magic'],'곡예사':['t2_acrobat'],'래퍼':['t2_rapper'],'가수':['t2_singer'],'목사':['t2_pastor'],'스님':['t2_monk'],'특수부대':['t2_sf'],'전투기 조종사':['t2_pilot'],'장교':['t2_officer'],'부사관':['t2_nco'],'소방관':['t2_fire'],'경찰관':['t2_police'],'피아니스트':['t2_piano'],'축구선수':['t2_soccer'],'농구선수':['t2_basketball'],'수영선수':['t2_swim'],'미스코리아':['t2_missk'],'프로게이머':['t2_progamer'],'기자':['t2_reporter'],'크리에이터':['t2_creator'],'화가·사진작가':['t2_painter'],'디자이너':['t2_designer'],'극지 연구원':['t2_polar'],'NASA 연구원':['t2_nasa'],'해양 탐사원':['t2_ocean'],'교사':['t2_teacher'],'미용사':['t2_hair'],'승무원':['t2_cabin'],'영화감독':['t2_film'],'배우':['t2_actor'],'농부':['t2_farm'],'상담원':['t2_agent'],'어린이집 교사':['t2_daycare'],'아이돌':['t2_idol'],'법조인 (변호사부터)':['t2_lawyer'],'법조인':['t2_lawyer'],'외교관':['t2_diplomat'],'정보요원':['t2_spy'],'정치인':['t2_politician'],'회계·세무사':['t2_tax'],'금융인':['t2_fin'],'건축·정비':['t2_heavy'],'개발자':['t2_dev'],'엔지니어':['t2_eng'],'정신과 의사':['t2_psy'],'치과의사':['t2_dent'],'한의사':['t2_hanmed'],'수의사':['t2_vet'],'약사':['t2_pharm'],'여행 가이드':['t2_guide'],'야구선수':['t2_baseball'],'장기매매 브로커':['t2_organ'],'로맨스 스캠 사기꾼':['t2_scam'],'승부조작 브로커':['t2_odds'],'불법 용병':['t2_merc'],'보이스피싱 총책':['t2_voice'],'사이버 렉카':['t2_wreck'],'도굴·밀렵꾼':['t2_tomb'],'가짜 식품업자':['t2_blend']}};   // t2 = 직업 3→4단계(직업 이름으로 고른다)
   const GRADE_FX={   // 슬롯별 등급 보상 (성취율 = 다음 단계에서 쓰는 배율)
@@ -83,6 +83,15 @@ window.mgTag=function(THREE,s,o){o=o||{};
   document.head.appendChild(st);
   /* 설명 화면은 어느 직업 게임이든 K 로 시작 (게임마다 다른 키 처리보다 먼저 받는다) */
   addEventListener('keydown',e=>{if(e.code!=='KeyK')return;const b=document.querySelector('#mgRoot .ov:has(>.howh) button');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)b.click()},true);
+  /* 넓은 판에서 주인공이 작게 보이는 게임: 몸만 이 배수로 키우고 밝게 한다(1440x810 화면 키 120px 안팎 기준) */
+  const HERO_K={t2_baseball:1.7,t2_guide:1.7,t2_ocean:1.7,t2_teacher:1.7,t2_politician:1.6,t2_tax:1.6,t2_heavy:1.6,t2_farm:1.6,t2_lawyer:1.6,t2_piano:1.35,
+    t2_daycare:1.5,t2_designer:1.5,t2_idol:1.5,t2_spy:1.45,t2_nasa:1.45,t2_diplomat:1.4,t2_cabin:1.4,t2_fin:1.35,t2_sf:1.35,t2_actor:1.35,t2_painter:1.35,t2_dev:1.35,t2_reporter:1.3,t2_eng:1.25,t2_progamer:1.2};
+  /* 게임이 키를 맞춘 뒤에(다음 박자에) 키워야 배수가 지워지지 않는다. 몸 조각을 안쪽 묶음으로 옮겨 그 묶음만 키운다 */
+  function heroGrow(id){const k=HERO_K[id],W=window.W3D;if(!k||!W||!W.person)return()=>{};const orig=W.person;
+    W.person=function(a){const p=orig.apply(this,arguments);
+      if(p&&p.g&&a&&a.noProp&&'look' in a)setTimeout(()=>{const inner=new THREE.Group();[...p.g.children].forEach(c=>inner.add(c));inner.scale.setScalar(k);p.g.add(inner);window.mgBright(inner)},0);
+      return p};
+    return()=>{W.person=orig}}
   /* 미니게임 하나를 실행한다. test=true 면 결과를 인생에 반영하지 않는다(개발용 ?mg=id) */
   window.__runMinigame=async function(slot,opt){
     opt=opt||{};
@@ -94,7 +103,8 @@ window.mgTag=function(THREE,s,o){o=o||{};
     try{const g=await load(id);root.innerHTML='';
       try{const tk=await load('_talk');if(tk&&tk.play)await tk.play(root,id,{male:S&&S.male});}catch(e){console.warn('대화 장면 오류',e)}   // 게임 전 대화 장면(minigames/_talk.js)
       root.innerHTML='';
-      res=await g.run(root,{name:(S&&S.name)||'주인공',male:S&&S.male,talent:S&&S.talent});
+      const done=heroGrow(id);
+      try{res=await g.run(root,{name:(S&&S.name)||'주인공',male:S&&S.male,talent:S&&S.talent})}finally{done()}
     }catch(e){console.warn('미니게임 오류',id,e);res=null}
     root.style.transition='opacity .3s';root.style.opacity='0';setTimeout(()=>root.remove(),320);
     if(opt.test||!S)return res;
