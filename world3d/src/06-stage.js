@@ -607,6 +607,8 @@ function aimCamera(snap){
   {const L=CAMP.last;if(L&&L.ms&&viewHome.dist<2){const d=camGoal.pos.clone().sub(L.chest),len=d.length();d.normalize();const R=CAMP.ray;R.set(L.chest,d);R.near=.05;R.far=len;
     for(const x of R.intersectObjects(L.ms,false)){let zs=x.object.userData.__sz;if(zs==null){const b=new THREE.Box3().setFromObject(x.object).getSize(new THREE.Vector3());zs=x.object.userData.__sz=Math.min(b.x,b.y,b.z)>.12?Math.max(b.x,b.y,b.z):0}
       if(zs>.35){camGoal.pos.copy(L.chest).addScaledVector(d,Math.max(x.distance-.45,2.5));break}}}}
+  /* 💇 미용실 선택창: 아래 절반을 창이 가리므로 주인공 얼굴을 앞에서 가까이, 화면 위쪽에 잡는다 */
+  if(window.__headCam&&me&&S.scene==='beauty_salon'){const q=me.g.position,a=me.g.rotation.y-1.35;camGoal.look.set(q.x,q.y+1.75,q.z);camGoal.pos.set(q.x+Math.sin(a)*4.3,q.y+3.35,q.z+Math.cos(a)*4.3)}
   if(snap){camNow.pos.copy(camGoal.pos);camNow.look.copy(camGoal.look)}
 }
 const PLACE_N=new Proxy({village:'마을',home:'집',school:'학교',pcbang:'PC방',office:'회사',campus:'대학교',barracks:'생활관',armyfield:'연병장',sport_gym:'헬스장',sport_soccer:'축구장',sport_baseball:'야구장',sport_basketball:'농구장',sport_swim:'수영장',sport_run:'강변 트랙',travel_kr:'한옥마을',travel_jp:'일본',travel_cn:'중국',travel_eu:'유럽',travel_eg:'이집트',travel_us:'미국',travel_ru:'러시아',travel_br:'브라질',travel_au:'호주'},{get:(t,k)=>t[k]||k});
@@ -678,7 +680,7 @@ const QSTEPS=[Math.min(window.devicePixelRatio||1,1.75),1.25,1,.8];let qStep=0,q
 function qualityWatch(gap,now){
   if(now-qT0<12000||gap>250)return;   // 처음 12초(로딩)와 탭 전환 같은 긴 멈춤은 빼고 잰다
   qN++;qSum+=gap;if(qN<90)return;const avg=qSum/qN;qN=0;qSum=0;
-  if(avg>45&&qStep<QSTEPS.length-1){qStep++;const r=Math.min(QSTEPS[qStep],QSTEPS[0]);renderer.setPixelRatio(r);const v=new THREE.Vector2();renderer.getSize(v);renderer.setSize(v.x,v.y,false);console.info('[w3d] 화질 한 단계 낮춤 → 해상도 배율',r,'(평균',Math.round(avg),'ms)')}
+  if(avg>45&&qStep<QSTEPS.length-1){qStep++;const r=Math.min(QSTEPS[qStep],QSTEPS[0]);renderer.setPixelRatio(r);const v=new THREE.Vector2();renderer.getSize(v);renderer.setSize(v.x,v.y,false);console.info('[w3d] 화질 한 단계 낮춤 → 해상도 배율',r,'(평균',Math.round(avg),'ms)')}
   else if(avg>45&&GRADE_ON){GRADE_ON=0;console.info('[w3d] 느려서 색보정을 끔 (평균',Math.round(avg),'ms)')}   // 해상도를 끝까지 낮춰도 느릴 때만 색보정을 끈다
 }
 /* 🌱 떠다니는 먼지·빛 알갱이: 방 안이든 밖이든 공기가 살아 있는 느낌 (카메라가 보는 곳 주변에만, 아주 옅게) */

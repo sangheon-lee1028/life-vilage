@@ -8,13 +8,8 @@ const salonStyles=()=>S.male?LOOK_STYLE_M:LOOK_STYLE_F;
 /* 미용실 화면: 스타일·염색 색을 눌러 보면 3D 캐릭터에 바로 미리 보기로 반영된다. "이대로 확정"을 눌러야 비용이 나간다. */
 CH.salon_ui={title:'',text:()=>'',opts:[]};APPLY.salon_ui={};
 let SAL=null;
-/* 창이 떠 있는 동안에는 머리가 선택창 위로 보이게 카메라를 물린다 */
-let salonCamWas=null;
-function salonCam(on){
-  if(!window.W3D||on===!!salonCamWas)return;
-  if(on){salonCamWas={...W3D.home};Object.assign(W3D.home,{dist:1.75,pitch:.2,yaw:.5})}else{Object.assign(W3D.home,salonCamWas);salonCamWas=null}
-  W3D.resetView();
-}
+/* 창이 떠 있는 동안에는 카메라가 주인공 머리를 가까이 비춘다(06-stage.js) */
+function salonCam(on){window.__headCam=on}
 function salonRender(){
   const el=$('choice');if(!el)return;
   S.salonLater=0;

@@ -219,6 +219,7 @@ function world3dTarget(sc){
 function world3dSync(sc){
   window.__maskOn=(typeof covid==='function'&&covid());   // 2020년: 모두 마스크를 쓴다
   if(!window.W3D)return;
+  if(S&&S.pending==='salon_ui'&&!S.over)sc='salon';   // 미용실 선택창이 떠 있는 동안에는 미용실에 머문다(머리를 눌러 보는 곳)
   const t=world3dTarget(sc);
   if(!t){W3D.sync(null);return}
   if(!S.look)S.look=randomLook(S.male);

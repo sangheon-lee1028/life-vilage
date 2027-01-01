@@ -79,7 +79,8 @@
     /* 뒤편 장애물 코스: 타이어 · 벽 · 그물 · 밧줄 탑, 그 위를 달리는 병사들 */
     for(let i=0;i<10;i++){const t=k.M(new THREE.TorusGeometry(.38,.14,6,14),0x1a1a1a,-20+i*.9,.15,20+(i%2)*.9);t.rotation.x=PI/2}
     B(4,2.2,.4,0x8a6a42,-8,1.1,21);for(let i=0;i<5;i++)B(.04,.04,3.6,0xd8c8a0,-2+i*.5,.6,21,{ns:true});B(2.4,.04,3.6,0x6a6a5a,-1,.62,21,{ns:true});
-    B(.4,7,.4,0x6a5a3a,6,3.5,21);B(3,.3,.3,0x6a5a3a,7.3,7,21);const rope=B(.06,6.4,.06,0xd8c8a0,8.4,3.8,21,{ns:true});
+    B(.4,7,.4,0x6a5a3a,6,3.5,21);B(.4,7,.4,0x6a5a3a,9,3.5,21);B(3.4,.3,.3,0x6a5a3a,7.5,7,21);   // 두 기둥 사이에 매듭 밧줄 두 줄(기둥 하나에 한 줄이면 교수대처럼 보인다)
+    for(const x of [7,8]){B(.1,6.4,.1,0xd8c8a0,x,3.8,21,{ns:true});for(let y=1.4;y<6.5;y+=.9)B(.24,.18,.24,0xb89a6a,x,y,21,{ns:true})}
     const P=[[-20,19],[-9,19.4],[-2,19.4],[5,19.4],[12,19.6],[18,19],[18,23],[-20,23]];
     for(let i=0;i<8;i++)addNpc(k.o,0,0,0,{path:P,sp:2.4,d:i*5.6,age:20+i,male:i%4!==3,outfit:SOLD(i%2?0x4a5a3a:0x55653f)});
     k.npc(8.4,21.6,PI,'jack',true,22,SOLD());
@@ -87,5 +88,5 @@
     k.flag(-22,-14,'#fff','#c83a3a',9);k.flag(22,-14,'#2a5a2a','#ffd23f',9);
     const smoke=[];for(let i=0;i<10;i++)smoke.push({m:SPH(k,.6,[0x8ad88a,0xc8f0c8][i%2],19,1,24,0x204020,.5),ph:i/10});
     const tick=CAP(k,['하나! 둘! 셋! 넷!','팔 쭉!','구호 생략!','최고 기록!'],-1.5,3.4,-5.4,1.2,-1);
-    k.ticks.push(T=>{tick(T);rope.rotation.z=Math.sin(T*1.6)*.05;smoke.forEach(s=>{const q=(T*.2+s.ph)%1;s.m.position.set(19-q*3,1+q*5,24+Math.sin(q*6+s.ph*9));s.m.scale.setScalar(1+q*3);s.m.material.opacity=.5*(1-q)})});GFIN(k)});
+    k.ticks.push(T=>{tick(T);smoke.forEach(s=>{const q=(T*.2+s.ph)%1;s.m.position.set(19-q*3,1+q*5,24+Math.sin(q*6+s.ph*9));s.m.scale.setScalar(1+q*3);s.m.material.opacity=.5*(1-q)})});GFIN(k)});
 })();
