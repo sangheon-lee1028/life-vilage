@@ -14,5 +14,5 @@ buildEndAlbum=async function(root){
   if(box.querySelector('.endlp'))return;
   const al=document.createElement('div');al.className='endalbum endlp';
   al.innerHTML=`<b>📷 살아온 특별한 순간들</b><div class="eagrid">${list.map((p,i)=>`<figure>${urls[i]?`<img src="${bustUrl(urls[i])}" alt="" loading="lazy">`:`<div class="eaico">${p.ico}</div>`}<figcaption>${p.y}년 · ${p.t}</figcaption></figure>`).join('')}</div>`;
-  box.insertBefore(al,h);
+  (root.querySelector('.endhisth')||h).before(al);
 };

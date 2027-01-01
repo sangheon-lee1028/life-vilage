@@ -17,6 +17,6 @@ async function buildEndAlbum(root){
   const box=root.querySelector('.box'),h=root.querySelector('ul');if(!box||!h)return;
   const al=document.createElement('div');al.className='endalbum';
   al.innerHTML=`<b>📷 살아온 장면들</b><div class="eagrid">${picks.map(p=>`<figure><img src="${bustUrl(p.u)}" alt="" loading="lazy"><figcaption>${p.y}년</figcaption></figure>`).join('')}</div>`;
-  box.insertBefore(al,h);
+  (root.querySelector('.endhisth')||h).before(al);
 }
 (function(){hookPost('showEndingImage','end-album',function(root,ids){buildEndAlbum(root)})})();

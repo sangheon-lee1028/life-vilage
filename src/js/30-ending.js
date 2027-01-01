@@ -1,4 +1,6 @@
 /* ===== 엔딩 ===== */
+/* 연표 한 줄: 앞의 해는 따로 세워 둔다 */
+const endLine=list=>`<ul class="endline">${list.map(x=>{const m=/^(\d{4})년?\s*(.*)$/s.exec(String(x));return m?`<li><b>${m[1]}</b><span>${m[2]}</span></li>`:`<li><b></b><span>${x}</span></li>`}).join('')}</ul>`;
 function finish(){
   S.over=true;save();
   const n=S.name,h=S.happy;
@@ -18,27 +20,27 @@ function finish(){
   else title='🌱 방황 중이지만 — 길은 아직 많다';
   sub=h<70&&h>=40&&(S.felony||S.prison)?`순탄치만은 않았던 ${LIFE_YEARS}년. 그래도 다시 일어섰어요.`:h>=70?`그래도 얼굴엔 웃음이 가득합니다. 행복한 ${AGE_CAP}살이에요.`:h>=40?`평범하게 흘러간 ${LIFE_YEARS}년. 그런대로 잘 컸어요.`:'마음 한구석이 공허합니다. 조금 더 따뜻하게 지켜봤더라면…';
   const e=$('end');e.hidden=false;
-  e.innerHTML=`<div class="box"><div class="endimgwrap"></div><div style="font-size:42px">${S.male?'👨':'👩'}</div><h1>${S.full}, ${AGE_CAP}세</h1>
-   <p><b>${title}</b></p><p>${sub}</p>
-   <p class="hint">${S.married?`💍 ${S.mate&&S.mate.name?S.mate.name+(batch(S.mate.name)?'과':'와')+' ':''}${(()=>{const m=(S.hist||[]).map(x=>/결혼 \((\d+)세/.exec(String(x))).find(Boolean);return m?m[1]:ag(S)})()}세에 가정을 꾸렸습니다.${S.kidsList&&S.kidsList.length?' 👶 '+S.kidsList.map(k=>k.name+'('+(S.year-k.born)+'세)').join(', ')+'.':(S.kids?' 👶 아이 '+S.kids+'명.':'')}`:S.partner?(S.mate&&S.mate.name?`💕 곁에 소중한 연인 ${S.mate.name}${batch(S.mate.name)?'이':'가'} 있습니다.`:'💕 곁에 소중한 연인이 있습니다.'):'연애 중은 아니에요.'} ${S.dream?`꿈: ${S.dream}`:''}${S.trips?`<br>🌏 해외여행 ${S.trips}회: ${Object.keys(S.visited||{}).map(k=>DEST[k].n).join(', ')}`:''}${(S.delinq||0)>=40||(S.record||0)>0?`<br>😈 한때 일탈의 길을 걸었습니다 (생활기록부 ${S.record||0}회)`:''}${S.felony?'<br>⛓️ 전과가 남았습니다.':''}<br>
-   학업 ${S.grade} · 체력 ${S.health} · 멘탈 ${S.mental} · 인맥 ${S.social} · 행복 ${S.happy} · 스펙 ${S.spec} · 자금 ${S.money}만원 · 신뢰 ${S.trust}</p>
-   <ul>${S.hist.map(x=>`<li>${x}</li>`).join('')}</ul>
-   <button class="primary" style="width:100%" onclick="location.reload()" id="again">새 인생 뽑기</button></div>`;
+  e.innerHTML=`<div class="box endbox"><aside class="endside"><div class="endimgwrap"></div><h1>${S.full}<small>${AGE_CAP}세</small></h1>
+   <button class="primary" onclick="location.reload()" id="again">새 인생 뽑기</button></aside>
+   <section class="endmain"><header><h2>${title}</h2><p>${sub}</p>
+   <p class="hint">${S.married?`💍 ${S.mate&&S.mate.name?S.mate.name+(batch(S.mate.name)?'과':'와')+' ':''}${(()=>{const m=(S.hist||[]).map(x=>/결혼 \((\d+)세/.exec(String(x))).find(Boolean);return m?m[1]:ag(S)})()}세에 가정을 꾸렸습니다.${S.kidsList&&S.kidsList.length?' 👶 '+S.kidsList.map(k=>k.name+'('+(S.year-k.born)+'세)').join(', ')+'.':(S.kids?' 👶 아이 '+S.kids+'명.':'')}`:S.partner?(S.mate&&S.mate.name?`💕 곁에 소중한 연인 ${S.mate.name}${batch(S.mate.name)?'이':'가'} 있습니다.`:'💕 곁에 소중한 연인이 있습니다.'):'연애 중은 아니에요.'} ${S.dream?`꿈: ${S.dream}`:''}${S.trips?`<br>🌏 해외여행 ${S.trips}회: ${Object.keys(S.visited||{}).map(k=>DEST[k].n).join(', ')}`:''}${(S.delinq||0)>=40||(S.record||0)>0?`<br>😈 한때 일탈의 길을 걸었습니다 (생활기록부 ${S.record||0}회)`:''}${S.felony?'<br>⛓️ 전과가 남았습니다.':''}</p></header>
+   <h3>마지막 모습</h3><div class="endstats">${[['학업',S.grade],['체력',S.health],['멘탈',S.mental],['인맥',S.social],['행복',S.happy],['스펙',S.spec],['신뢰',S.trust]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b><i><u style="width:${Math.max(0,Math.min(100,v))}%"></u></i></div>`).join('')}<div><span>자금</span><b>${Number(S.money).toLocaleString()}<small>만원</small></b></div></div>
+   <h3 class="endhisth">살아온 길</h3>${endLine(S.hist)}</section></div>`;
   $('again').onclick=()=>{try{localStorage.removeItem('god_life_v1')}catch(e){}newLife();e.hidden=true};
   showEndingImage(e,endingImageIds());
 }
 
 function endLife(kind){
   window._L=null;S.over=true;S.dead=kind;save();
-  const hist=S.hist.slice(-4).map(x=>`<li>${x}</li>`).join('');
+  const hist=endLine(S.hist.slice(-4));
   const e=$('end');e.hidden=false;
-  e.innerHTML=`<div class="box"><div class="endimgwrap"></div><div style="font-size:42px">🕯️</div><h1>${S.full}, ${S.year-2000}세</h1>
+  e.innerHTML=`<div class="box enddead"><div class="endimgwrap"></div><h1>${S.full}, ${S.year-2000}세</h1>
    <p><b>${kind==='order'?'신의 뜻에 따라 이야기가 끝났습니다.':kind==='self'?'스스로 내린 선택으로 이야기가 멈췄습니다.':'너무 힘든 시간 끝에 이야기가 멈췄습니다.'}</b></p>
    <p class="hint">${kind==='order'?'당신의 한마디가 한 사람의 인생을 멈췄습니다. 마음이 바뀌었다면 되돌릴 수 있어요.':kind==='self'?'이야기 속 선택이었지만, 이 무게를 가볍게 보지 말아 주세요. 마음이 바뀌었다면 되돌릴 수 있어요. 주인공은 힘들 때 누군가에게 털어놓고 도움을 받을 수 있었어요.':'힘든 시기에는 곁에서 손을 내밀어 주는 일이 가장 중요합니다.'}</p>
-   <ul>${hist}</ul>
+   ${hist}
    <p class="hint">현실에서 힘든 마음이 든다면 혼자 견디지 말고 <b>자살예방 상담전화 109</b>(24시간)로 연락해 주세요.</p>
-   <button class="primary" style="width:100%;margin-bottom:8px" id="undo">⏪ 직전 달로 되돌리기</button>
-   <button style="width:100%" id="again">🔄 새 인생 뽑기</button></div>`;
+   <button class="primary" style="width:100%;margin-bottom:8px" id="undo">직전 달로 되돌리기</button>
+   <button style="width:100%" id="again">새 인생 뽑기</button></div>`;
   if(!LAST)$('undo').style.display='none';
   $('undo').onclick=()=>{S=JSON.parse(LAST);S.queued=null;S.over=false;S.dead=null;e.hidden=true;save();render()};
   $('again').onclick=()=>{try{localStorage.removeItem('god_life_v1')}catch(x){}e.hidden=true;newLife()};

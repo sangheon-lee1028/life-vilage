@@ -31,6 +31,8 @@ window.__afterChoiceMs=4000;
   try{for(const [k,sc] of Object.entries(SHOW)){const key='ev:'+sc;if(!W3_MAP[key])W3_MAP[key]={scene:sc,pose:typeof slPoseOf==='function'?slPoseOf(sc):'idle'};EV_ACT[k]=key}}catch(e){console.warn('ev-show',e)}
   /* 조직 일로 마음 아파하는 사람: 연인이 있으면 밖에서 만난 연인, 없으면 식탁에 앉은 부모님 */
   try{if(!W3_MAP['ev:park'])W3_MAP['ev:park']={scene:'park',pose:'idle'};const fam=EV_ACT.gg_family;Object.defineProperty(EV_ACT,'gg_family',{get:()=>S&&S.partner?'ev:park':fam,enumerable:true,configurable:true})}catch(e){}
+  /* 동아리 선배의 졸업식: 중·고등학생은 운동장, 대학생은 캠퍼스 */
+  try{const yard=EV_ACT.cbg_senior;if(!W3_MAP['ev:campus'])W3_MAP['ev:campus']={scene:'campus',pose:'idle'};Object.defineProperty(EV_ACT,'cbg_senior',{get:()=>S&&S.stage==='univ'?'ev:campus':yard,enumerable:true,configurable:true})}catch(e){}
   /* 게임·쇼핑·반려동물 갈림길은 그 일을 하던 곳에서(집은 지금 사는 집이 나온다) */
   Object.assign(EV_ACT,{dm_rank:'game',dm_friend:'game',dm_pay:'game',dm_impulse:'shopmall',dm_walkmeet:'parkwalk',dm_sick:'rest',lt_pet_l:'rest',lt_pet_end:'rest'});
   /* 일하는 도중에 온 전화는 지금 있는 일터·학교에서 */

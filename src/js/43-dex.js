@@ -136,7 +136,7 @@ function dexDraw(){
   const nw=(S.dexNew||[]).map(id=>DEX.find(e=>e.id===id)).filter(Boolean),box=root.querySelector('.box'),h=root.querySelector('ul');if(!box||!h)return;
   const rec=dexLoad(),have=DEX.filter(e=>rec[e.id]).length,el=document.createElement('div');el.className='endalbum';
   el.innerHTML=`<b>📖 도감 ${have} / ${DEX.length}</b>${nw.length?`<div class="dexnew">${nw.map(e=>`<span style="--rc:${DEX_COLOR[e.rar]}">${e.ico} ${e.name}</span>`).join('')}</div><p class="hint">이번 인생에서 새로 채운 칸이에요.</p>`:'<p class="hint">이번 인생에서는 새로 채운 칸이 없어요. 다른 길도 걸어 보세요!</p>'}<button type="button" id="dexopen2" class="tb">📖 도감 열기</button>`;
-  box.insertBefore(el,h);const b=el.querySelector('#dexopen2');if(b)b.onclick=dexOpen;
+  (root.querySelector('.endhisth')||h).before(el);const b=el.querySelector('#dexopen2');if(b)b.onclick=dexOpen;
   /* 직업 묶음을 다 불러온 뒤의 개수로 고쳐 쓴다(도감을 열었을 때와 같게) */
   if(window.routeLoadAll)routeLoadAll().then(()=>{try{dexScan();const r=dexLoad();el.querySelector('b').textContent=`📖 도감 ${DEX.filter(e=>r[e.id]).length} / ${DEX.length}`}catch(e){}});}catch(e){}})})();
 setTimeout(()=>{const b=document.getElementById('bDex');if(b)b.onclick=dexOpen},0);

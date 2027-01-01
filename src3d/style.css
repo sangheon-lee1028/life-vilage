@@ -67,6 +67,41 @@ body.hl .left,body.hr .right{display:none}
 #ask .box,#end .box{background:var(--card);border:1px solid var(--line);border-radius:16px}
 #end h1,#end h2,#end h3,#ask h2{font-family:'Do Hyeon','Noto Sans KR',sans-serif;font-weight:400}
 #end h1{color:var(--gold)}
+/* 끝 화면: 도감처럼 왼쪽은 이름과 점수, 오른쪽은 살아온 내용 */
+#end:has(.endbox){place-items:center;padding:12px}
+#end .box.endbox{max-width:min(1040px,100%);width:100%;height:min(760px,calc(100dvh - 24px));padding:0;display:grid;grid-template-columns:320px minmax(0,1fr);overflow:hidden;background:#201c18;color:#f7f3ea}
+.endside{display:flex;flex-direction:column;gap:12px;padding:16px;border-right:1px solid rgba(247,243,234,.12);overflow:auto;min-height:0}
+.endside .endimgwrap{margin:0;flex:none;border-radius:12px}
+#end .endside h1{margin:0;font-size:30px;line-height:1.15}
+.endside h1 small{font:400 13px 'Noto Sans KR',sans-serif;color:#cfc8b8;margin-left:8px}
+.endside .primary{margin-top:auto;flex:none;width:100%}
+.endside .lsbox{flex:none;margin:0;padding:12px;border-radius:12px;font-size:12px}
+.endside .lsbox .big{font:400 44px/1 'Do Hyeon',sans-serif}
+.endside .lsbox .hint{display:none}
+.endside .lsbox table{width:100%;border-collapse:collapse;margin-top:10px}
+.endside .lsbox td{padding:4px 0;border-top:1px solid rgba(247,243,234,.1);vertical-align:top}
+.endside .lsbox td:first-child{color:#a9a293;white-space:nowrap;padding-right:8px}
+.endside .lsbox td.n{text-align:right;white-space:nowrap;padding-left:8px;font-variant-numeric:tabular-nums}
+.endmain{overflow:auto;overflow-anchor:none;min-height:0;padding:24px 28px;scrollbar-width:thin;scrollbar-color:rgba(247,243,234,.28) transparent}
+.endmain header{display:block;position:static;padding:0;margin:0;background:none;border:0}
+.endmain header h2{margin:0 0 8px;font-size:24px;line-height:1.35;word-break:keep-all}
+.endmain header p{margin:4px 0;font-size:13.5px;line-height:1.6;color:#f7f3ea}
+.endmain header p.hint{color:#cfc8b8;font-size:12.5px}
+.endmain h3,.endmain .endalbum>b{display:block;margin:24px 0 8px;padding-top:16px;border-top:1px solid rgba(247,243,234,.12);font:400 17px 'Do Hyeon','Noto Sans KR',sans-serif}
+.endmain .endalbum{margin:0}
+.endmain .dexnew span{border:1px solid rgba(247,243,234,.14);border-radius:8px;font-size:12px;padding:5px 10px}
+.endmain .dexnew span::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--rc);margin-right:6px}
+.endmain .eagrid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.endstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 20px}
+.endstats div{display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:4px;font-size:12px;color:#a9a293}
+.endstats b{color:#f7f3ea;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}.endstats b small{font-size:11px;color:#a9a293;margin-left:2px}
+.endstats i{grid-column:1/-1;height:4px;border-radius:99px;background:rgba(247,243,234,.14);overflow:hidden}
+.endstats u{display:block;height:100%;background:#ffd447}
+#end ul.endline{list-style:none;padding:0;margin:0}
+.endline li{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:7px 0;border-top:1px solid rgba(247,243,234,.08);font-size:13px;color:#f7f3ea;text-align:left}
+.endline li:first-child{border-top:0}
+.endline b{font-weight:500;color:#a9a293;font-variant-numeric:tabular-nums}
+@media (max-width:720px){#end .box.endbox{display:block;height:auto;overflow:visible}.endside{border-right:0}.endstats{grid-template-columns:repeat(2,1fr)}}
 
 /* ===== 선택칸: 글은 자르지 않고 다 보여 준다. 길면 칸 안에서 굴린다 ===== */
 #choice{margin:0;min-height:0;max-height:56vh;overflow:auto;scrollbar-width:thin}
