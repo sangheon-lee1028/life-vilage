@@ -20,11 +20,14 @@ window.__afterChoiceMs=4000;
     tough:'rooftop',cultInvite:'park',lt_exam_help_l:'teacher_office',
     lt_cafe:'study_cafe',police:'police',trial:'court',
     /* 교실만 되풀이되던 학교 선택창은 내용에 맞는 다른 곳에서 */
+    gg_invite:'rooftop',gg_family:'familymeal',
     lt_club:'campus_fair',lt_newkid:'school_hall',lt_newkid_w:'school_cafeteria',lt_newkid_l:'rooftop',lt_newkid_end:'playground',cbg_senior:'playground',lt_pet_w:'vet_consult'};
   /* 집에서 겪는 일은 활동 이름으로 잡아야 지금 사는 집이 나온다 */
   Object.assign(EV_ACT,{cheat:'cheat',dm_lonely:'rest',parenting:'familytalk@cradle',army:'cheat'});
   try{Object.defineProperty(W3_MAP,'familytalk@cradle',{get:()=>W3_MAP.familytalk,enumerable:true,configurable:true})}catch(e){}   // 아기를 곁에 둔 집 장면
   try{for(const [k,sc] of Object.entries(SHOW)){const key='ev:'+sc;if(!W3_MAP[key])W3_MAP[key]={scene:sc,pose:typeof slPoseOf==='function'?slPoseOf(sc):'idle'};EV_ACT[k]=key}}catch(e){console.warn('ev-show',e)}
+  /* 조직 일로 마음 아파하는 사람: 연인이 있으면 밖에서 만난 연인, 없으면 식탁에 앉은 부모님 */
+  try{if(!W3_MAP['ev:park'])W3_MAP['ev:park']={scene:'park',pose:'idle'};const fam=EV_ACT.gg_family;Object.defineProperty(EV_ACT,'gg_family',{get:()=>S&&S.partner?'ev:park':fam,enumerable:true,configurable:true})}catch(e){}
   const PARSED={};
   const fromApply=k=>{if(k in PARSED)return PARSED[k];let r=null;try{const a=APPLY[k];const fs=typeof a==='function'?[a]:a?Object.values(a):[];for(const f of fs){if(typeof f!=='function')continue;const m=/playD\('([^']+)'\)/.exec(f.toString());if(m){r=m[1];break}}}catch(e){}return PARSED[k]=r};
   /* 사건 전용 장면이 없으면 지금 다니는 일터·학교를 보여 준다(그냥 두면 직전에 하던 데이트·운동 화면 위에 선택창이 뜬다) */
