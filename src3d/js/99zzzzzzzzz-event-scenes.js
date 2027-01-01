@@ -119,3 +119,21 @@ if(!W3_MAP.library)W3_MAP.library={scene:'library',pose:'read'};
   window.__dayMiss=T.map(p=>p[0]).filter(x=>!seen.has(x));
 })();
 setTimeout(window.__dayPlace,0);   // 뒤 파일에서 붙는 직업 사건까지
+
+/* 📍 행동 결과 글: 글에 장소가 나오는데 그달 행동의 장면(마을 등)이 나오던 것을 그 장소로 바꾼다.
+ * 그달에 장면을 가진 사건이나 선택창이 있으면 손대지 않는다 */
+(function(){
+  const T=[['연애 고민에 빠져 잠을','home'],['거울 앞에 서서 오랫동안','home'],['앞으로의 가족에 대해','home'],['가족을 늘려 보기로','home'],
+    ['헌팅포차에서','pocha'],['카페 알바로 통장','date_cafe'],['주말마다 알바를','shop_conv'],['편의점에서 밤샘 알바','shop_conv'],
+    ['영화관에서 손을 잡고','cinema'],['돗자리를 펴고','date_picnic'],['노을 진 강변을','date_river'],['미술관에서 그림','date_gallery'],
+    ['북카페에서','date_cafe'],['카페에서 시간 가는 줄','date_cafe'],['소개팅 카페에','date_cafe'],['성형외과 상담실','beauty_clinic'],
+    ['미용실 의자에','beauty_salon'],['동물병원에 데려','vet'],['장바구니를 채우고','home'],['이불 속에서 간식','home'],['거실 한쪽에서 홈트','home'],
+    ['집에 오니 불이 꺼져','home'],['밤늦게까지 문제집','study_room'],['도서관 구석에','library'],['공원을 한 바퀴','park']];
+  const n=s=>s.replace(/[^가-힣0-9A-Za-z]/g,''),K=T.map(p=>[n(p[0]),p[1]]);
+  let seen=null;
+  tickStep('text-place',()=>{
+    const turn=S.log&&S.log[0];if(!turn||turn===seen||!turn.l||S.pending||S.heldEv||turn.l.some(x=>x.sc))return;seen=turn;
+    for(const x of turn.l){const s=n(String(x.t)),h=K.find(p=>s.includes(p[0]));if(!h)continue;
+      const key='pl_'+h[1];if(!W3_MAP[key])W3_MAP[key]={scene:h[1],pose:slPoseOf(h[1])};
+      V.act=key;V.start=performance.now();V.until=V.start+SCENE_MS;break}});
+})();

@@ -36,7 +36,9 @@
     ['nv_1087p8r','school'],['rt1_open_uoir','school'],['rt2_class_uoir','school'],['ne_q8no9t','school_gate'],['jlc_slump','seminar_hall'],['nv_1rto8zh','seminar_hall'],
     ['rt4_dk3_1iaer5z','tr_market'],['rt3_dk2_1iaer5z','tr_market'],['ne_1l31eky','museum_gala'],['rt3_dk2_160gkfq','vp_floor'],['rt4_dk3_160gkfq','vp_vault'],
     ['hd_rehab','hospital_ward'],['jbk_batch','work_bakery'],['jtt_regret','work_tattoo'],
-    ['rt1_first_abi88d','conservatory_piano'],['ne_1ocgytw','ocean_deck'],['ne_m4d6ih','embassy_hall']])put(id,scene)})();
+    ['rt1_first_abi88d','conservatory_piano'],['ne_1ocgytw','ocean_deck'],['ne_m4d6ih','embassy_hall'],['ne_1q9mnac','interview_room'],['nv_1rto8zh','cram_school']])put(id,scene);
+  if(!EVK.ne_1aba9mc)EVK.ne_1aba9mc=['rest','rest','rest','rest'];   // 텔레비전을 보는 장면
+  for(const k in CH)if(/첫 잠수 훈련/.test(String(CH[k].title)))put(k,'ocean_floor')})();
   /* 학생·생활 이야기: 선택 뒤에도 글에 나온 곳에 머문다(선택지 순서대로) */
   for(const [id,list] of[['lt_rain',['school_gate','school_gate','school_gate']],['lt_secret',['playground','teacher_office','counsel_school']],
     ['lt_secret_w',['playground','library']],['lt_secret_l',['library','school']],['lt_secret_end',['school_gate','home']],

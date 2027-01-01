@@ -56,9 +56,9 @@ CH.hd_rehab={title:'🩹 재활',text:s=>'병상에서 긴 회복이 시작됐�
  {id:'family',label:'👨‍👩‍👧 가족의 도움을 받으며 천천히 낫는다',desc:'마음이 안정돼요 · 유대 ↑'},
  {id:'rush',label:'🏃 일상으로 서둘러 복귀한다',desc:'회복이 더뎌져요 · 학업·돈은 지켜요'}]};
 APPLY.hd_rehab={
- hard:()=>{S.hurtT=Math.max(1,(S.hurtT||2)-1);applyFx({health:4,mental:-3});playD('hospital');return '💪 매일 아침 보조기구를 잡고 한 걸음씩 걸었다. 땀범벅이 되는 날이 이어졌지만 의사 선생님이 "회복이 빨라요."라고 말해 주었다. (체력 +4, 멘탈 -3)'},
+ hard:()=>{S.hurtT=Math.max(1,(S.hurtT||2)-1);applyFx({health:4,mental:-3});playD('exercise');return '💪 매일 아침 보조기구를 잡고 한 걸음씩 걸었다. 땀범벅이 되는 날이 이어졌지만 의사 선생님이 "회복이 빨라요."라고 말해 주었다. (체력 +4, 멘탈 -3)'},
  family:()=>{applyFx({mental:5,happy:3});(S.kidsList||[]).forEach(k=>k.bond=cl((k.bond||40)+3));playD('hospital_ward');return '👨‍👩‍👧 가족이 번갈아 병실을 찾아와 이야기를 나눴다. 뜻밖에 서로의 안부가 오가는 시간이 되었다. (멘탈 +5, 행복 +3)'},
- rush:()=>{S.hurtT=(S.hurtT||2)+1;applyFx({grade:2,money:25,health:-3});playD('hospital');return '🏃 목발을 짚고 서둘러 일상으로 돌아왔다. 학업과 일은 이어 갔지만 다리가 계속 욱신거렸다. (학업 +2, +25만원, 체력 -3)'}
+ rush:()=>{S.hurtT=(S.hurtT||2)+1;applyFx({grade:2,money:25,health:-3});playD(S.stage==='job'?'work':'study');return '🏃 목발을 짚고 서둘러 일상으로 돌아왔다. 학업과 일은 이어 갔지만 다리가 계속 욱신거렸다. (학업 +2, +25만원, 체력 -3)'}
 };
 /* ---------- 큰 사고(참사) 소식 ---------- */
 function disasterStart(){
