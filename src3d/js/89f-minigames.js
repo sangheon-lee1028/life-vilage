@@ -85,7 +85,7 @@ window.mgTag=function(THREE,s,o){o=o||{};
   addEventListener('keydown',e=>{if(e.code!=='KeyK')return;const b=document.querySelector('#mgRoot .ov:has(>.howh) button');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)b.click()},true);
   /* 넓은 판에서 주인공이 작게 보이는 게임: 몸만 이 배수로 키우고 밝게 한다(1440x810 화면 키 120px 안팎 기준) */
   const HERO_K={t2_baseball:1.7,t2_guide:1.7,t2_ocean:1.7,t2_teacher:1.7,t2_politician:1.6,t2_tax:1.6,t2_heavy:1.6,t2_farm:1.6,t2_lawyer:1.6,t2_piano:1.35,
-    t2_daycare:1.5,t2_designer:1.5,t2_idol:1.5,t2_spy:1.45,t2_nasa:1.45,t2_diplomat:1.4,t2_cabin:1.4,t2_fin:1.35,t2_sf:1.35,t2_actor:1.35,t2_painter:1.35,t2_dev:1.35,t2_reporter:1.3,t2_eng:1.25,t2_progamer:1.2};
+    t2_daycare:1.5,t2_designer:1.5,t2_idol:1.15,t2_spy:1.45,t2_nasa:1.45,t2_diplomat:1.4,t2_cabin:1.4,t2_fin:1.35,t2_sf:1.35,t2_actor:1.35,t2_painter:1.35,t2_dev:1.35,t2_reporter:1.3,t2_eng:1.25,t2_progamer:1.2};
   /* 게임이 키를 맞춘 뒤에(다음 박자에) 키워야 배수가 지워지지 않는다. 몸 조각을 안쪽 묶음으로 옮겨 그 묶음만 키운다 */
   function heroGrow(id){const k=HERO_K[id],W=window.W3D;if(!k||!W||!W.person)return()=>{};const orig=W.person;
     W.person=function(a){const p=orig.apply(this,arguments);
