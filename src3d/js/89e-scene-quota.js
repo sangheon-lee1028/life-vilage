@@ -42,7 +42,7 @@
   const ESS=[   // 꼭 필요한 이벤트 → [모양, 종류]
     [/^era_covid$/,null],                                                                     // 2020년 1월에 무조건
     [/_(w|l|end)$/,null],                                                                     // 이어지는 이야기(종류는 아래에서)
-    [/^(hs|sl_plan|after|admit|major|career|univ2|army|sl_army|sl_faith|sl_aura|job_life)$/,'career'],
+    [/^(hs|sl_plan|after|career|univ2|army|sl_army|sl_faith|sl_aura|job_life)$/,'career'],
     [/^cl_grad/,'school'],
     [/^(rt|jd_|jgd_|j3_|jfn_|jt_|js_|md_|fm\d|sl_mu|sl_film|tm_job)/,'work'],
     [/^(ath_|tm_scout|cb\d*_band)/,'school'],

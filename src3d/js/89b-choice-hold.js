@@ -12,7 +12,7 @@ window.__afterChoiceMs=4000;
   /* 모든 갈림길: 고르기 전에 보여 줄 장면을 찾는다 — 정해 둔 장면 → 이벤트 장면표(EVK·LSCENE·EVSC) → 첫 선택지가 여는 장면 */
   /* 전용 장면이 없어 직전 화면 위에 뜨던 선택창: 내용에 맞는 3D 장면을 붙인다 [선택창 → 장면] */
   const SHOW={tm_job_0:'model_studio',tm_job_1:'model_studio',tm_scout:'model_street',
-    hs:'teacher_office',sl_plan:'teacher_office',after:'school_hall',major:'campus',univ2:'campus',career:'graduation',
+    hs:'teacher_office',sl_plan:'teacher_office',after:'school_hall',univ2:'campus',career:'graduation',
     lt_club_univ:'campus_fair',job_life:'office',
     era_covid:'covid_news',cl_stock_kind:'stock_up',
     dm_group:'studygroup',dm_allnight:'study_room',dm_slump:'library',dm_show:'work_studio',
@@ -22,7 +22,7 @@ window.__afterChoiceMs=4000;
     /* 교실만 되풀이되던 학교 선택창은 내용에 맞는 다른 곳에서 */
     lt_club:'campus_fair',lt_newkid:'school_hall',lt_newkid_w:'school_cafeteria',lt_newkid_l:'rooftop',lt_newkid_end:'playground',cbg_senior:'playground',lt_pet_w:'vet_consult'};
   /* 집에서 겪는 일은 활동 이름으로 잡아야 지금 사는 집이 나온다 */
-  Object.assign(EV_ACT,{cheat:'cheat',dm_lonely:'rest',parenting:'familytalk@cradle',army:'cheat',admit:'cheat'});
+  Object.assign(EV_ACT,{cheat:'cheat',dm_lonely:'rest',parenting:'familytalk@cradle',army:'cheat'});
   try{Object.defineProperty(W3_MAP,'familytalk@cradle',{get:()=>W3_MAP.familytalk,enumerable:true,configurable:true})}catch(e){}   // 아기를 곁에 둔 집 장면
   try{for(const [k,sc] of Object.entries(SHOW)){const key='ev:'+sc;if(!W3_MAP[key])W3_MAP[key]={scene:sc,pose:typeof slPoseOf==='function'?slPoseOf(sc):'idle'};EV_ACT[k]=key}}catch(e){console.warn('ev-show',e)}
   const PARSED={};
@@ -58,7 +58,7 @@ window.__afterChoiceMs=4000;
    *    졸업·진학·취업·승진 같은 필수 갈림길은 막지 않는다 */
   const OPTIONAL=/^(lt_|dm_|tm_)/;
   window.__EV_QUIET=window.__EV_QUIET||6;   // 개월
-  const ESSENTIAL=/^(era_covid$|hs$|sl_|after$|admit$|major$|cl_grad|ath_|gg_|lt_newkid_|cult)/;
+  const ESSENTIAL=/^(era_covid$|hs$|sl_|after$|cl_grad|ath_|gg_|lt_newkid_|cult)/;
   const SCHOOL_EV={middle:{opt:5,gap:3},high:{opt:5,gap:5}};   // opt=필수 말고 나올 수 있는 횟수, gap=그 사이 최소 개월
   const JOB_EV={opt:2,gap:4};
   const JOB_ESSENTIAL=/^(era_covid$|rt|jd_|jgd_|j3_|jc_|fm\d|gg_|police|trial|army|cheat|tempt|hd_|parenting)/;   // 승진·이직·사업·사건 줄거리는 막지 않는다
@@ -105,7 +105,7 @@ window.__afterChoiceMs=4000;
     const sv={a:V.act,s:V.start,u:V.until},last=S.lastAct;
     S.qSilent=1;
     try{while(n-->0){
-      if(!S.queued)S.queued=(S.mental<30||S.health<30)?'rest':(S.stage==='job'&&!invalid('work')?'work':'rest');
+      if(!S.queued)S.queued=window.__quietAct();
       tick();V.act=sv.a;V.start=sv.s;V.until=sv.u;V.queue=[];
       if(S.over||S.pending||S.heldEv)break}}
     finally{S.qSilent=0;S.lastAct=last}};
