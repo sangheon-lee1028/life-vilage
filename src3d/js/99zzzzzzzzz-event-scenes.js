@@ -100,3 +100,22 @@ if(!W3_MAP.library)W3_MAP.library={scene:'library',pose:'read'};
   for(const p of M)W3_MAP['sm_'+p[1]]={scene:'sm_'+p[1],pose:p[2]};
   window.__smMiss=M.filter(p=>!seen.has(p[1])).map(p=>p[1]);
 })();
+
+/* 📍 일상 글과 장소 맞추기: 행동에 딸린 장면이 글과 다른 사건은 글에 나온 곳을 따로 준다.
+ * 직업 길을 나중에 불러오면 사건이 더 생기므로 97b 가 한 번 더 부른다 */
+(window.__dayPlace=function(){
+  const T=[['야근이 사흘 연속이다','home'],['씻을 힘도 없이','home'],['가족과 근사한 식사','restaurant'],['부장님 노래가','karaoke'],
+    ['부모님께 용돈과 작은 선물','familymeal'],['무대에 불려 나갔다','karaoke'],['첫 휴가를 나왔더니','road'],['3박 4일 외박','home'],
+    ['분식집에서 떡볶이를 먹었다. 평범한','bunsik_shop'],['한여름 제초 작업','armyfield'],['새벽부터 제설 작업','snow_march'],['새벽 어시장','harbor'],
+    ['평일 낮에 영화관','cinema'],['면접장 대기실','interview_room'],['부동산에 들러','shop_shop'],['연인의 부모님께 처음','familymeal'],
+    ['전통시장에서 흥정','night_market'],['동창회에 다녀왔다','pocha'],['폭우가 쏟아졌다. 쫄딱','road'],['편의점 아이스크림을 먹으러','shop_conv'],
+    ['잔디밭에 누워 낮잠','campus'],['잔디밭에서 낮잠','campus'],['별똥별을 봤다. 소원을','caravan_camp'],
+    ['독립 영화 촬영장','work_set'],['송년회 장기자랑','karaoke'],['복도에서 마주칠 때마다','school'],['쉬는 시간에 눈이 마주쳤다','school'],
+    ['사물함에 누군가','school'],['하교길에 여자친구와','school_gate'],['하교길에 남자친구와','school_gate'],['학부모 상담으로 진땀','school'],
+    ['도면과 현장을 오가다','field_camp'],['내 지시에 병사들이','armyfield'],['혹독한 훈련 끝에','army_run'],['새벽 주방에서 반죽','work_kitchen'],['첫 싹을 보았다','farm_field']];
+  const n=s=>s.replace(/[^가-힣0-9A-Za-z]/g,''),seen=new Set();
+  for(const e of EVENTS){let t='';try{t=String(typeof e.t==='function'?e.t(S):e.t)}catch(x){}const src=n(t);const h=T.find(p=>src.includes(n(p[0])));
+    if(!h)continue;const key='pl_'+h[1];if(!W3_MAP[key])W3_MAP[key]={scene:h[1],pose:slPoseOf(h[1])};e.sc=key;seen.add(h[0])}
+  window.__dayMiss=T.map(p=>p[0]).filter(x=>!seen.has(x));
+})();
+setTimeout(window.__dayPlace,0);   // 뒤 파일에서 붙는 직업 사건까지
