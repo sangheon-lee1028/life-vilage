@@ -38,7 +38,9 @@ window.__afterChoiceMs=4000;
   const PARSED={};
   const fromApply=k=>{if(k in PARSED)return PARSED[k];let r=null;try{const a=APPLY[k];const fs=typeof a==='function'?[a]:a?Object.values(a):[];for(const f of fs){if(typeof f!=='function')continue;const m=/playD\('([^']+)'\)/.exec(f.toString());if(m){r=m[1];break}}}catch(e){}return PARSED[k]=r};
   /* 사건 전용 장면이 없으면 지금 다니는 일터·학교를 보여 준다(그냥 두면 직전에 하던 데이트·운동 화면 위에 선택창이 뜬다) */
-  const hereScene=()=>{const a=!S?null:S.stage==='job'?(S.title&&actOfJob(S.title)):S.stage==='middle'||S.stage==='high'?'ev:school_hall':S.stage==='univ'?'ev:campus':null;return a&&W3_MAP[a]?a:null};
+  const hereScene=()=>{const a=!S?null:S.stage==='job'?(S.title&&actOfJob(S.title)):S.stage==='middle'||S.stage==='high'?'ev:school_hall':S.stage==='univ'?'ev:campus':null;if(a&&W3_MAP[a])return a;
+    const p=S&&S.stage==='job'&&typeof JOB_PLACE!=='undefined'&&JOB_PLACE[S.title];if(!p)return null;   // 일터 번호가 없는 직업은 일터 표에서
+    const key='ev:'+p[0];if(!W3_MAP[key])W3_MAP[key]={scene:p[0],pose:p[1]};return key};
   /* 화면으로 훑어서 글과 안 맞던 곳: 전용 장면·어두운 길 장면보다 먼저 고른다 */
   const FIX={rt4_dk3_1iaer5z:'tr_market',rt3_dk2_1iaer5z:'tr_market',ne_1l31eky:'museum_gala',rt2_dk1_oz695f:'fd_door',rt3_dk2_oz695f:'fd_angel',
     rt3_dk2_160gkfq:'vp_floor',rt4_dk3_160gkfq:'vp_vault',
