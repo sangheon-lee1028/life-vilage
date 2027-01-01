@@ -179,7 +179,13 @@ skyDome.onBeforeRender=function(r,s,cam){this.matrixWorld.setPosition(cam.positi
   const bg=s.background;this.material.colorWrite=!!(bg&&bg.isColor&&bg.getHex()===skyKey)};
 /* 반대쪽에서 살짝 비추는 보조광: 그림자 진 면도 모양이 드러난다(어두운 장면에서는 같이 약해진다) */
 const rimLight=new THREE.DirectionalLight(0xbcd4ff,.16);scene.add(rimLight);scene.add(rimLight.target);
-function showScene(){showSceneBase();hevLights();const o=sceneObj(),x=o?o.cx:0;rimLight.position.set(x-14,9,-4);rimLight.target.position.set(x,0,4);rimLight.intensity=S.scene==='village'?.1:.22*Math.min(1,hemi.intensity)}
+/* 한 번 본 장면을 계속 올려 두면 인생을 사는 동안 메모리가 쌓여 페이지가 죽는다: 최근 장면 몇 곳만 남긴다 */
+const GPU_SEEN=[],GPU_KEEP=6;
+function gpuTrim(){const o=S.scene==='village'?null:sceneObj();if(!o)return;
+  const i=GPU_SEEN.indexOf(o);if(i>=0)GPU_SEEN.splice(i,1);GPU_SEEN.push(o);
+  while(GPU_SEEN.length>GPU_KEEP){const old=GPU_SEEN.shift();
+    for(const s of [old,old.vx&&old.base]){if(!s||GPU_SEEN.some(k=>k===s||k.base===s))continue;gpuFree(s.root);(s.npcs||[]).forEach(n=>gpuFree(n.p.g))}}}
+function showScene(){gpuTrim();showSceneBase();hevLights();const o=sceneObj(),x=o?o.cx:0;rimLight.position.set(x-14,9,-4);rimLight.target.position.set(x,0,4);rimLight.intensity=S.scene==='village'?.1:.22*Math.min(1,hemi.intensity)}
 function showSceneBase(){
   village.visible=S.scene==='village'&&!S.city;city.visible=S.scene==='village'&&!!S.city;if(S.city)setCityLevel(S.city);if(typeof emgGroup!=='undefined')emgGroup.visible=S.scene==='village';showHouse(S.wealth);
   for(const t in WORLD.home)WORLD.home[t].root.visible=(S.scene==='home'&&t===S.wealth);
