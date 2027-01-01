@@ -3,7 +3,7 @@
 const dating=s=>s.partner&&!s.married&&civ(s)&&ag(s)>=14;
 const wed=s=>s.married&&civ(s);
 const kidAny=s=>(s.kidsList||[]).length>0&&civ(s);
-const kn=(s,a,b)=>{const k=kidIn(s,a,b);return k?k.name:'아이'};
+const kn=(s,a,b)=>{const k=kidIn(s,a,b);return k?nim(k.name):'아이'};
 EVENTS.push(
 /* --- 연애 --- */
 ES('datecinema',3,s=>dating(s)&&ag(s)>=15,s=>`${lv(s)}와 영화관에 갔다. 팝콘을 나눠 먹다 손이 스쳤다. (행복 +6, -10만원)`,{happy:6,money:-10}),
@@ -34,7 +34,7 @@ ES('hospital',2,s=>kidIn(s,0,4)&&civ(s),s=>`${kn(s,0,4)}의 열이 안 떨어져
 ES('daycare',2,s=>kidIn(s,2,4)&&civ(s),s=>`어린이집 앞에서 ${kn(s,2,4)}가 손을 놓지 않았다. 돌아서는 발걸음이 무겁다. (멘탈 -3, 행복 +1)`,{mental:-3,happy:1}),
 ES('playground',3,s=>kidIn(s,2,6)&&civ(s),s=>`놀이터에서 ${kn(s,2,6)}와 미끄럼틀을 스무 번쯤 탔다. (행복 +6, 체력 -3)`,{happy:6,health:-3},s=>{(s.kidsList||[]).forEach(k=>k.bond=cl((k.bond||40)+3))}),
 ES('bedtime',3,s=>kidIn(s,2,8)&&civ(s),s=>`잠자리에서 동화책을 읽어 주다 ${kn(s,2,8)}보다 먼저 잠들 뻔했다. (행복 +5, 체력 -1)`,{happy:5,health:-1},s=>{(s.kidsList||[]).forEach(k=>k.bond=cl((k.bond||40)+3))}),
-ES('birthday',3,s=>kidAny(s)&&(s.kidsList||[]).some(k=>s.year-k.born>=1&&s.year-k.born<=12),s=>`${(s.kidsList||[]).find(k=>s.year-k.born>=1)?.name||'아이'}의 생일. 서툰 솜씨로 만든 케이크에 촛불을 불었다. (행복 +8, -10만원)`,{happy:8,money:-10}),
+ES('birthday',3,s=>kidAny(s)&&(s.kidsList||[]).some(k=>s.year-k.born>=1&&s.year-k.born<=12),s=>`${nim((s.kidsList||[]).find(k=>s.year-k.born>=1)?.name||'아이')}의 생일. 서툰 솜씨로 만든 케이크에 촛불을 불었다. (행복 +8, -10만원)`,{happy:8,money:-10}),
 ES('recital',2,s=>kidIn(s,4,7)&&civ(s),s=>`${kn(s,4,7)}의 발표회. 객석에서 연신 손을 흔들었다. (행복 +8)`,{happy:8}),
 ES('hangul',2,s=>kidIn(s,5,8)&&civ(s),s=>`${kn(s,5,8)}가 삐뚤빼뚤한 글씨로 "사랑해"라고 써 주었다. (행복 +9)`,{happy:9}),
 ES('schoolbag',2,s=>kidIn(s,5,8)&&civ(s),s=>`입학 준비로 ${kn(s,5,8)}와 책가방을 골랐다. 시간이 참 빠르다. (행복 +4, -20만원)`,{happy:4,money:-20}),

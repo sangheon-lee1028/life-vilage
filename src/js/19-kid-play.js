@@ -3,7 +3,7 @@
 const kidAge=k=>S.year-k.born;
 const kidsFor=(a,b)=>(S.kidsList||[]).filter(k=>kidAge(k)>=a&&kidAge(k)<=b);
 const wa=n=>n+(batch(n)?'과':'와');
-const kidName=(a,b)=>{const ks=kidsFor(a,b);return ks.length?pick(ks).name:'아이'};
+const kidName=(a,b)=>{const ks=kidsFor(a,b);return ks.length?nim(pick(ks).name):'아이'};
 const kidLock=(a,b)=>()=>kidsFor(a,b).length?null:`${a===b?a+'살':a+'~'+b+'살'} 아이가 있어야 해요`;
 const bondUp=(a,b,d)=>s=>{kidsFor(a,b).forEach(k=>k.bond=cl((k.bond||40)+d))};
 DETAIL.family={title:'👨‍👩‍👧 아이와 무엇을 하며 놀까요?',opts:()=>[

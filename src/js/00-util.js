@@ -16,5 +16,7 @@ function bagPick(key,arr){
   const i=b.q.pop();b.last=i;return arr[i<arr.length?i:0];
 }
 const batch=n=>{const c=n.charCodeAt(n.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0};
+/* 받침 있는 이름은 '이'를 붙여 부른다: 지안 → 지안이(가·와·의) */
+const nim=n=>batch(n)?n+'이':n;
 const eun=n=>n+(batch(n)?'은':'는'),ga=n=>n+(batch(n)?'이':'가'),eul=n=>n+(batch(n)?'을':'를');
 
