@@ -1,5 +1,5 @@
-/* ===== 🌑 반대 직업 8개 + 고등학교 졸업 뒤 길은 '대학 아니면 나쁜 길' (인생 마을 전용) =====
- *  · 고등학교 졸업 때 재능별 직업을 고르거나 나쁜 길을 고른다. 직업을 고르면 대학에 도전하고, 떨어지면 나쁜 길이다.
+/* ===== 🌑 반대 직업 8개 + 고등학교 졸업 뒤 길은 '대학 아니면 나쁜 길(직접 고를 때만)' (인생 마을 전용) =====
+ *  · 고등학교 졸업 때 재능별 직업을 고르거나 나쁜 길을 고른다. 직업을 고르면 관련 학과에 바로 입학한다.
  *  · 대학을 졸업하면 시험·회사 고르기 없이 고른 직업의 승진 길로 바로 들어간다.
  *  · 운동선수·아이돌·배우·가수·래퍼·프로게이머·크리에이터는 대학 없이 바로 시작한다.
  *  · 나쁜 길은 되돌아올 수 없다. 가끔 붙잡혀 수감되고, 나와도 같은 길이 이어진다. 방법은 그리지 않고 결과와 대가만 보여 준다. */
@@ -110,15 +110,14 @@
   /* ---------- 고등학교 졸업: 직업 아니면 나쁜 길 ---------- */
   CH.sl_plan.opts=(function(base){return s=>{const a=typeof base==='function'?base(s):base;return [...a.filter(o=>o.id!=='dark'),darkOpt()]}})(CH.sl_plan.opts);
   const planText=CH.sl_plan.text;
-  CH.sl_plan.text=s=>(typeof planText==='function'?planText(s):planText)+' 운동·무대·방송 쪽은 바로 시작하고, 나머지는 대학에 합격해야 한다. 떨어지면 나쁜 길로 흘러간다.';
+  CH.sl_plan.text=s=>(typeof planText==='function'?planText(s):planText)+' 운동·무대·방송 쪽은 바로 시작하고, 나머지는 관련 학과에 입학해 3년을 다닌다.';
   APPLY.sl_plan=new Proxy({},{get:(t,k)=>()=>{
     if(k==='dark')return enterDark('');
     const o=cpOptions().find(x=>x.id===k);if(!o)return '꿈을 정하지 못한 채 졸업했다.';
     const j=o._j;S.slPlan={name:j[0],ico:j[1],path:j[2],tier:j[3]};
     S.hist.push(`${S.year} 🎯 진로 결정: ${j[0]}`);applyFx({happy:3,mental:2});
     if(DIRECT.includes(j[2]))return `${j[1]} ${bare(j[0])}의 꿈을 향해 졸업하자마자 뛰어들었다. `+startDream();
-    if(tierOf()||S.hsType==='tech'){startAdmission(addLog,'normal');return null}
-    return `${bare(j[0])}의 꿈을 품고 입시를 치렀지만 합격한 곳이 없었다… `+enterDark('');
+    startAdmission(addLog,'normal');return null;
   }});
   /* 군 재능도 나쁜 길을 고를 수 있다 */
   const armyOpts=CH.sl_army.opts,armyApply=APPLY.sl_army;
@@ -177,9 +176,9 @@
     try{if(S.pending==='after'&&S.stage==='high'&&CP_JOBS[S.talent])S.pending='sl_plan'}catch(e){}
   });
   /* 그 밖의 재능도 졸업 뒤에는 대학 아니면 나쁜 길 */
-  CH.after.opts=s=>[{id:'univ',label:'🎓 대학 입시',desc:'합격하면 대학 생활, 떨어지면 나쁜 길'},darkOpt()];
+  CH.after.opts=s=>[{id:'univ',label:'🎓 대학 입시',desc:'대학에 입학해 3년을 다녀요'},darkOpt()];
   APPLY.after.dark=()=>enterDark('');
-  APPLY.after.univ=()=>{if(tierOf()||S.hsType==='tech'){startAdmission(addLog,'normal');return null}return '합격한 곳이 없었다… '+enterDark('')};
+  APPLY.after.univ=()=>{startAdmission(addLog,'normal');return null};
   window.__darkScene=scKey;
   window.__darkJobs={J,OPP,DIRECT,enterDark,startDream};
 })();

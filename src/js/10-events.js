@@ -421,9 +421,17 @@ function tierOf(){
 const TIERS=[{n:'서울대',lv:0,b:35},{n:'고려대',lv:1,b:30},{n:'연세대',lv:1,b:30},{n:'서울권 대학',lv:2,b:18},{n:'경기권 대학',lv:3,b:9},{n:'지방권 대학',lv:4,b:3},{n:'2년제 대학',lv:5,b:-2}];
 const TDESC={'서울대':'최고의 명문. 스펙·취업 최상, 경쟁도 최상이에요','고려대':'명문 사학. 강한 인맥과 높은 취업률','연세대':'명문 사학. 폭넓은 인맥과 높은 취업률','서울권 대학':'서울의 대학. 인프라와 취업에 유리해요','경기권 대학':'수도권 대학. 균형 잡힌 무난한 선택','지방권 대학':'지방 대학. 생활비 부담이 적고 학업에 집중하기 좋아요','2년제 대학':'전문대. 2년 만에 졸업하고 빠르게 취업해요'};
 const lvOf=n=>(TIERS.find(t=>t.n===n)||{lv:5}).lv;
+/* 대학·학과는 고르지 않는다: 졸업 때 고른 직업의 관련 학과로 바로 들어간다(직업마다의 능력치 조건은 직업 고르기에서 이미 건다) */
+const JOB_MAJOR={'의학·약학':['정신과 의사','치과의사','한의사','수의사','약사','의사'],'간호·보건':['간호사'],
+  '법·행정':['법조인','변호사','외교관','정보요원','경찰관','소방관','정치인'],'경영·경제':['금융인','회계·세무사','여행 가이드','농부'],
+  '컴퓨터공학':['개발자'],'기계·전자공학':['엔지니어','건축·정비','전투기 조종사','NASA 연구원','극지 연구원','해양 탐사원'],
+  '교육':['교사','상담원','어린이집 교사'],'인문·어문':['기자','고고학자','승무원'],
+  '예체능':['미스코리아','마술사','곡예사','피아니스트','영화감독','디자이너','화가·사진작가','화가','사진작가','소믈리에','바리스타','요리','미용사']};
+function majorOfPlan(){const n=String((S.slPlan&&S.slPlan.name)||'').replace(/\s*\(.*\)$/,'');return Object.keys(JOB_MAJOR).find(k=>JOB_MAJOR[k].includes(n))||'경영·경제'}
 function startAdmission(L,mode){
-  const t=tierOf()||'2년제 대학';S.admit=t;S.admitMode=mode;S.pending='admit';
-  L(`${eun(S.name)} 입시 결과를 받아들었다. ${t}까지 합격선이다!`,'big');
+  const t=tierOf(),tier=t&&t!=='2년제 대학'?t:'지방권 대학',k=majorOfPlan();
+  S.admit=tier;S.admitMode=mode;
+  enterUniv(L,mode,k,tier);APPLY.major[k]();
 }
 function enterUniv(L,mode,major,forceTier){
   const tier=forceTier||tierOf()||'2년제 대학';
