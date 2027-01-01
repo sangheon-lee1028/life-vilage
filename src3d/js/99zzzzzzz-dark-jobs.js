@@ -91,7 +91,10 @@
   };
   window.__enterDark=enterDark;
   const darkName=()=>S.talent==='law'?'지역의 왕의 길':S.talent==='edu'?'교주의 길':OPP[S.talent]?`${OPP[S.talent]}의 길`:'지역의 왕의 길';
-  const darkOpt=()=>({id:'dark',label:`🌑 ${darkName()}`,desc:'나쁜 길 · 한번 들어서면 돌아올 수 없고 붙잡힐 수 있어요'});
+  /* 나쁜 길은 학창 시절에 일탈을 해 본 사람에게만 열린다(일탈 지수) */
+  const NEED=15;
+  const darkOpt=(open)=>({id:'dark',label:`🌑 ${darkName()}`,desc:`나쁜 길 · 일탈 ${NEED} 이상 · 한번 들어서면 돌아올 수 없어요`,
+    lock:s=>open||(s.delinq||0)>=NEED?null:`😈 일탈 ${NEED} 이상 필요해요 (지금 ${Math.round(s.delinq||0)})`});
 
   /* ---------- 꿈 직업 시작 ---------- */
   const DIRECT=['n_soccer','n_baseball','n_basket','n_swim','idol','actor','singer','rapper','n_gamer','creator'];
@@ -108,7 +111,13 @@
   };
 
   /* ---------- 고등학교 졸업: 직업 아니면 나쁜 길 ---------- */
-  CH.sl_plan.opts=(function(base){return s=>{const a=typeof base==='function'?base(s):base;return [...a.filter(o=>o.id!=='dark'),darkOpt()]}})(CH.sl_plan.opts);
+  CH.sl_plan.opts=(function(base){return s=>{const a=typeof base==='function'?base(s):base;const dark=darkOpt(),rest=a.filter(o=>o.id!=='dark');
+    /* 조건에 맞는 직업도 없고 나쁜 길도 잠겼으면 갇히지 않게 가장 문턱 낮은 길 하나를 연다 */
+    if(rest.length&&dark.lock(s)&&!rest.some(o=>!(o.lock&&o.lock(s)))){
+      const need=o=>Math.max(0,...(String(o.lock(s)).match(/\d+(?= 이상)/g)||[]).map(Number));
+      const easy=rest.reduce((m,o)=>need(o)<need(m)?o:m);
+      rest[rest.indexOf(easy)]={...easy,lock:null,desc:'조건에는 모자라지만 가장 문턱이 낮아요 · 힘들게 시작해요'}}
+    return [...rest,dark]}})(CH.sl_plan.opts);
   const planText=CH.sl_plan.text;
   CH.sl_plan.text=s=>(typeof planText==='function'?planText(s):planText)+' 운동·무대·방송 쪽은 바로 시작하고, 나머지는 관련 학과에 입학해 3년을 다닌다.';
   APPLY.sl_plan=new Proxy({},{get:(t,k)=>()=>{
@@ -129,7 +138,7 @@
     const list=(CP_JOBS[s.talent]?cpOptions():[]).filter(o=>!(o.lock&&o.lock(s)));
     if(list.length)return [...list,darkOpt()];
     const ps=(PATHS[s.major]||[]).filter(p=>DEX_JOB_KEEP.has(p.title));
-    return [...ps.map(p=>({id:'p_'+p.id,label:p.title,desc:'바로 일을 시작해요'})),darkOpt()];
+    return [...ps.map(p=>({id:'p_'+p.id,label:p.title,desc:'바로 일을 시작해요'})),darkOpt(!ps.length)];   // 다른 길이 하나도 없으면 막지 않는다
   };
   APPLY.career=new Proxy({},{get:(t,k)=>()=>{
     const id=String(k);

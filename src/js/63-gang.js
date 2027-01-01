@@ -75,17 +75,22 @@ function gangStep(a,L){
   if(!g){
     // 자연스러운 접근: 일탈 지수가 높은 학생·성인에게 제안이 온다
     return}
+  // 성인이 되면 조직 이야기는 끝난다. 지역의 왕 길을 고른 사람만 이어 간다
+  if(S.slAura!=='gang'&&!['middle','high','dropM','dropH'].includes(S.stage)&&!/^gg_/.test(String(S.heldEv||''))){S.gang=null;S.hist.push(`${S.year} 🚪 학창 시절의 무리와 멀어졌다`);L('🚪 학교를 벗어나면서 예전 무리와는 자연스럽게 멀어졌다.','big');return}
   // 소속 중: 달마다 이름이 조금 쌓이고, 해결되지 않은 주목도는 사고로 이어진다
   gRep(1);
   if(g.tier>=3){const inc=[0,0,0,20,40,70,120][g.tier]+(g.biz?40:0)+(g.turf||0)*15;applyFx({money:inc});g.n=(g.n||0)+1;g.acc=(g.acc||0)+inc;if(g.n%3===0){L(`💰 조직 정산금이 들어왔다. 최근 석 달 약 ${g.acc}만원. 깨끗한 돈이 아니라는 걸 알고 있다.`,'');g.acc=0}if(g.biz)gHeat(-2)}
   if(S._gb){const k=S._gb;S._gb=0;if(k===1||k===2)gangBust(L,k===2?'칼을 꺼냈다는 신고가 접수됐다.':'싸움이 신고됐다.');return}
   // 학생 일진은 어른이 되면 길이 갈린다
   if(g.tier<=2&&!gStudent()){S.gang={tier:3,rep:Math.max(30,g.rep-10),heat:g.heat,crew:'야간 조직'};S.hist.push(`${S.year} 졸업 후 조직과 이어졌다`);L('🕶️ 학교를 벗어나자 선배들이 조직 이야기를 꺼냈다. 어느새 나는 행동대원이 되어 있었다.','big');return}
-  if(!gangSide()&&g.tier<6&&g.rep>=[0,40,0,60,75,90][g.tier]&&Math.random()<.4){S.pending='gg_ladder';L(`${GANG_ICO[g.tier]} 이름이 퍼지자 윗선이 부른다.`,'ev');return}
+  /* 학생 때 조직 선택은 8달 넘게 띄운다(중학교 2번·고등학교 4번쯤). 지역의 왕 길을 직접 고른 사람은 그대로 */
+  if(g.cd>0)g.cd--;
+  const call=id=>{g.cd=S.slAura==='gang'?0:8;S.pending=id};
+  if(!g.cd&&!gangSide()&&g.tier<6&&g.rep>=[0,40,0,60,75,90][g.tier]&&Math.random()<.4){call('gg_ladder');L(`${GANG_ICO[g.tier]} 이름이 퍼지자 윗선이 부른다.`,'ev');return}
   if(g.tier===2&&g.rep>=55&&gAge()>=19)return;
 
   if(g.heat>=85&&Math.random()<.5){gangBust(L,'오랜 주목도가 쌓여 결국 단속에 걸렸다.');return}
-  if(Math.random()<.5){const tt=g.tier,pool=['gg_rival','gg_police','gg_family',tt>=5?'gg_boss':'gg_do'];if(tt<=5)pool.push('gg_order');if(tt>=5)pool.push('gg_boss');if(tt===6)pool.push('gg_subject','gg_challenge');S.pending=pick(pool);L('🥊 어둠의 세계에서 일이 생겼다.','ev')}
+  if(!g.cd&&Math.random()<.5){const tt=g.tier,pool=['gg_rival','gg_police','gg_family',tt>=5?'gg_boss':'gg_do'];if(tt<=5)pool.push('gg_order');if(tt>=5)pool.push('gg_boss');if(tt===6)pool.push('gg_subject','gg_challenge');call(pick(pool));L('🥊 어둠의 세계에서 일이 생겼다.','ev')}
 }
 /* 도감 */
 DEX.push(
