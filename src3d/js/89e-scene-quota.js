@@ -125,7 +125,7 @@
   const dropNote=()=>{const l=S.log&&S.log[0]&&S.log[0].l;if(!l)return;for(let i=l.length-1;i>=0;i--)if(l[i].c==='ev'&&!/[+-]\s*\d/.test(l[i].t)){l.splice(i,1);return}};
   window.__qFilter=function(chain){
     if(!S.pending)return;const k=String(S.pending);
-    if(k==='job_life'||k==='salon_ui'||/^(cl_grad|sl_gradUniv)/.test(k))return;
+    if(k==='job_life'||k==='salon_ui'||/^cl_grad/.test(k))return;
     /* 고등학교 고르기는 중학교 장면으로 센다(중학교 졸업 무렵 나온다) */
     if(k==='hs'&&S.qb&&S.qb.middle){const m=S.qb.middle;m.used.career=(m.used.career||0)+1;m.n++;m.seen.hs=1;S.qEvStep=true;return}
     const b=book();if(!b)return;const q=quota(key());const c=evCat(k);

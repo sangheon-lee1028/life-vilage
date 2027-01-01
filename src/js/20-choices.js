@@ -97,7 +97,7 @@ function lockPath(s,p){
   if(p.kind==='exam'&&p.need&&s.grade<p.need)return `학업 ${p.need} 이상 필요`;
   return null;
 }
-CH.career={title:'🧭 이제 어떤 길로 갈까?',text:s=>s.year4>0?`${eun(s.name)} ${s.tier||'대학'} ${s.major||''} 4학년이 됐다. 학교를 마무리하면서 일을 시작할 수 있다.`:`${eun(s.name)} ${s.tier||'대학'} ${s.major||''}을(를) 졸업했다. 앞으로의 진로를 정해야 한다.`,opts:[]};
+CH.career={title:'🧭 이제 어떤 길로 갈까?',text:s=>`${eun(s.name)} ${s.tier||'대학'} ${s.major||''}을(를) 졸업했다. 앞으로의 진로를 정해야 한다.`,opts:[]};
 APPLY.career={};
 /* ---- 해외여행(일본·중국·유럽·이집트·미국)과 여행 가이드·승무원 루트 ---- */
 const DEST={

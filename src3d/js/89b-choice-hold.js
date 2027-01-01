@@ -7,7 +7,7 @@
 window.__afterChoiceMs=4000;
 (function(){
   /* 학교 행사·명절은 고르기 전부터 그 행사 장면을 보여 주고, 고른 뒤에도 장면은 그대로 두고 주인공 동작만 바꾼다 */
-  const EV_ACT={cl_sports:'sportsday',cl_sports_u:'sportsday',cl_trip:'ev:trip',cl_festival:'festival',cl_chuseok:'chuseok',cl_gradMid:'gradalone',cl_gradHigh:'gradalone',sl_gradUniv:'gradalone'};
+  const EV_ACT={cl_sports:'sportsday',cl_sports_u:'sportsday',cl_trip:'ev:trip',cl_festival:'festival',cl_chuseok:'chuseok',cl_gradMid:'gradalone',cl_gradHigh:'gradalone'};
   try{W3_MAP['ev:trip']={scene:'trip_stage',pose:'idle'}}catch(e){}
   /* 모든 갈림길: 고르기 전에 보여 줄 장면을 찾는다 — 정해 둔 장면 → 이벤트 장면표(EVK·LSCENE·EVSC) → 첫 선택지가 여는 장면 */
   /* 전용 장면이 없어 직전 화면 위에 뜨던 선택창: 내용에 맞는 3D 장면을 붙인다 [선택창 → 장면] */
@@ -29,8 +29,7 @@ window.__afterChoiceMs=4000;
   const fromApply=k=>{if(k in PARSED)return PARSED[k];let r=null;try{const a=APPLY[k];const fs=typeof a==='function'?[a]:a?Object.values(a):[];for(const f of fs){if(typeof f!=='function')continue;const m=/playD\('([^']+)'\)/.exec(f.toString());if(m){r=m[1];break}}}catch(e){}return PARSED[k]=r};
   /* 사건 전용 장면이 없으면 지금 다니는 일터·학교를 보여 준다(그냥 두면 직전에 하던 데이트·운동 화면 위에 선택창이 뜬다) */
   const hereScene=()=>{const a=!S?null:S.stage==='job'?(S.title&&actOfJob(S.title)):S.stage==='middle'||S.stage==='high'?'ev:school_hall':S.stage==='univ'?'ev:campus':null;return a&&W3_MAP[a]?a:null};
-  const evScene=k=>{try{if(window.__darkScene&&__darkScene[k])return __darkScene[k];if(k==='career'&&S&&S.year4>0&&W3_MAP['ev:campus'])return 'ev:campus';   // 4학년은 아직 졸업 전이다
-    return EV_ACT[k]||(typeof EVK!=='undefined'&&EVK[k]&&EVK[k][3])||(typeof LSCENE!=='undefined'&&LSCENE[k])||(window.EVSC&&EVSC[k]&&EVSC[k][0])||fromApply(k)||hereScene()}catch(e){return null}};
+  const evScene=k=>{try{if(window.__darkScene&&__darkScene[k])return __darkScene[k];return EV_ACT[k]||(typeof EVK!=='undefined'&&EVK[k]&&EVK[k][3])||(typeof LSCENE!=='undefined'&&LSCENE[k])||(window.EVSC&&EVSC[k]&&EVSC[k][0])||fromApply(k)||hereScene()}catch(e){return null}};
   window.__evScene=evScene;
   /* 저장해 둔 판을 이어서 할 때: 고르던 선택창이 남아 있으면 그 사건 장면부터 보여 준다(그냥 두면 평소 장면 위에 선택창이 뜬다) */
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#opCont'))setTimeout(()=>{if(S&&!S.over&&S.pending)showEvScene()},0)},true);
