@@ -59,16 +59,16 @@
   CH.sl_plan.opts=s=>{
     const a=typeof baseOpts==='function'?baseOpts(s):baseOpts;
     if(hasList(s))return a;
-    return [{id:'univ',label:'🎓 대학 입시',desc:'합격하면 대학 생활, 떨어지면 나쁜 길'},...a.filter(o=>o.id==='dark')];
+    return [{id:'univ',label:'🎓 대학 입시',desc:'대학에 입학해 3년을 다녀요'},...a.filter(o=>o.id==='dark')];
   };
   CH.sl_plan.text=s=>{
     if(hasList(s))return '고등학교를 졸업한다. 어떤 직업을 꿈꿀까? '+(typeof baseText==='function'?baseText(s):baseText);
     const back=s.slArmyDone?'전역했다. 이제 사회로 돌아갈 시간이다.':'고등학교를 졸업했다.';
-    return `${eun(s.name)} ${back} 대학에 도전할지, 다른 길로 갈지 정해야 한다. 대학에 합격하면 대학 생활이 이어지고, 떨어지면 나쁜 길로 흘러간다.`;
+    return `${eun(s.name)} ${back} 대학에 도전할지, 다른 길로 갈지 정해야 한다. 대학에 가면 3년 뒤에 일을 시작한다.`;
   };
   const basePlan=APPLY.sl_plan;
   APPLY.sl_plan=new Proxy({},{get:(t,k)=>k==='univ'
-    ?()=>{if(tierOf()||S.hsType==='tech'){startAdmission(addLog,'normal');return null}return '합격한 곳이 없었다… '+dk.enterDark('')}
+    ?()=>{startAdmission(addLog,'normal');return null}
     :basePlan[k]});
 
   /* 새로 생기는 '졸업 후 길'(after)은 모두 sl_plan 으로 바꾼다. 군 재능의 첫 입대(sl_army)와 믿음의 길 바로 시작은 앞 파일들이 먼저 처리한다 */
