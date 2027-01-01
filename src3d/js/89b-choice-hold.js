@@ -21,6 +21,9 @@ window.__afterChoiceMs=4000;
     lt_cafe:'study_cafe',police:'police',trial:'court',
     /* 교실만 되풀이되던 학교 선택창은 내용에 맞는 다른 곳에서 */
     gg_invite:'rooftop',gg_family:'familymeal',
+    jm_class:'school',cultCross:'cult',cultOffer:'cult_boardroom',lt_secret:'playground',lt_secret_w:'playground',lt_secret_l:'school',lt_secret_end:'school_gate',
+    hd_debt:'familymeal',lt_pet:'alley_cat',lt_trip_w:'travel_kr',lt_trip_end:'harbor_pier',lt_rain:'school_gate',
+    lt_blind_end:'bridge_dusk',lt_exam_help_w:'library',cbg_mt:'caravan_camp',
     lt_club:'campus_fair',lt_newkid:'school_hall',lt_newkid_w:'school_cafeteria',lt_newkid_l:'rooftop',lt_newkid_end:'playground',cbg_senior:'playground',lt_pet_w:'vet_consult'};
   /* 집에서 겪는 일은 활동 이름으로 잡아야 지금 사는 집이 나온다 */
   Object.assign(EV_ACT,{cheat:'cheat',dm_lonely:'rest',parenting:'familytalk@cradle',army:'cheat'});
@@ -28,11 +31,23 @@ window.__afterChoiceMs=4000;
   try{for(const [k,sc] of Object.entries(SHOW)){const key='ev:'+sc;if(!W3_MAP[key])W3_MAP[key]={scene:sc,pose:typeof slPoseOf==='function'?slPoseOf(sc):'idle'};EV_ACT[k]=key}}catch(e){console.warn('ev-show',e)}
   /* 조직 일로 마음 아파하는 사람: 연인이 있으면 밖에서 만난 연인, 없으면 식탁에 앉은 부모님 */
   try{if(!W3_MAP['ev:park'])W3_MAP['ev:park']={scene:'park',pose:'idle'};const fam=EV_ACT.gg_family;Object.defineProperty(EV_ACT,'gg_family',{get:()=>S&&S.partner?'ev:park':fam,enumerable:true,configurable:true})}catch(e){}
+  /* 게임·쇼핑·반려동물 갈림길은 그 일을 하던 곳에서(집은 지금 사는 집이 나온다) */
+  Object.assign(EV_ACT,{dm_rank:'game',dm_friend:'game',dm_pay:'game',dm_impulse:'shopmall',dm_walkmeet:'parkwalk',dm_sick:'rest',lt_pet_l:'rest',lt_pet_end:'rest'});
+  /* 일하는 도중에 온 전화는 지금 있는 일터·학교에서 */
+  Object.defineProperty(EV_ACT,'lt_parent',{get:()=>hereScene(),enumerable:true,configurable:true});
   const PARSED={};
   const fromApply=k=>{if(k in PARSED)return PARSED[k];let r=null;try{const a=APPLY[k];const fs=typeof a==='function'?[a]:a?Object.values(a):[];for(const f of fs){if(typeof f!=='function')continue;const m=/playD\('([^']+)'\)/.exec(f.toString());if(m){r=m[1];break}}}catch(e){}return PARSED[k]=r};
   /* 사건 전용 장면이 없으면 지금 다니는 일터·학교를 보여 준다(그냥 두면 직전에 하던 데이트·운동 화면 위에 선택창이 뜬다) */
   const hereScene=()=>{const a=!S?null:S.stage==='job'?(S.title&&actOfJob(S.title)):S.stage==='middle'||S.stage==='high'?'ev:school_hall':S.stage==='univ'?'ev:campus':null;return a&&W3_MAP[a]?a:null};
-  const evScene=k=>{try{if(window.__darkScene&&__darkScene[k])return __darkScene[k];return EV_ACT[k]||(typeof EVK!=='undefined'&&EVK[k]&&EVK[k][3])||(typeof LSCENE!=='undefined'&&LSCENE[k])||(window.EVSC&&EVSC[k]&&EVSC[k][0])||fromApply(k)||hereScene()}catch(e){return null}};
+  /* 화면으로 훑어서 글과 안 맞던 곳: 전용 장면·어두운 길 장면보다 먼저 고른다 */
+  const FIX={rt4_dk3_1iaer5z:'tr_market',rt3_dk2_1iaer5z:'tr_market',ne_1l31eky:'museum_gala',rt2_dk1_oz695f:'fd_door',rt3_dk2_oz695f:'fd_angel',
+    rt3_dk2_160gkfq:'vp_floor',rt4_dk3_160gkfq:'vp_vault',
+    hd_rehab:'hospital_ward'};
+  const fixed=sc=>{const key='ev:'+sc;if(!W3_MAP[key])W3_MAP[key]={scene:sc,pose:typeof slPoseOf==='function'?slPoseOf(sc):'idle'};return key};
+  /* 담배·술을 끊을지는 집에서, 방송·언론에 나가는 기회는 방송국에서 */
+  const fixPick=k=>FIX[k]?fixed(FIX[k]):k==='quit'?'rest':/^fm2_/.test(k)?fixed('tv_studio'):null;
+  const evPick=k=>{try{const f=fixPick(k);if(f)return f;if(window.__darkScene&&__darkScene[k])return __darkScene[k];return EV_ACT[k]||(typeof EVK!=='undefined'&&EVK[k]&&EVK[k][3])||(typeof LSCENE!=='undefined'&&LSCENE[k])||(window.EVSC&&EVSC[k]&&EVSC[k][0])||fromApply(k)||hereScene()}catch(e){return null}};
+  const evScene=k=>actOf(evPick(k));
   window.__evScene=evScene;
   /* 저장해 둔 판을 이어서 할 때: 고르던 선택창이 남아 있으면 그 사건 장면부터 보여 준다(그냥 두면 평소 장면 위에 선택창이 뜬다) */
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#opCont'))setTimeout(()=>{if(S&&!S.over&&S.pending)showEvScene()},0)},true);

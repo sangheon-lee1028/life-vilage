@@ -31,7 +31,7 @@
   }
   /* 불러온 뒤 (처음 시작할 때 한 번만 하던 일을 새로 생긴 것에 다시 한다):
    새 직업의 명성 이야기(64b fameMore) → 새 직업 이벤트 장면 자동 생성(74y evAutoMore) → 미뤄 둔 장면 고치기(74 evoRetry) → 이벤트와 장면 잇기(74z) → 마을에서 뺀 도감 칸 지우기(94 dexPrune) → 직업 그림 id(85) → 다시 그리기 */
-  function afterLoad(){try{if(typeof nxRetry==='function')nxRetry();if(typeof nx3Retry==='function')nx3Retry()}catch(e){console.warn('[routes] 후속 이야기',e)}try{if(typeof fameMore==='function')fameMore()}catch(e){console.warn('[routes] 명성 이야기',e)}try{if(typeof evAutoMore==='function')evAutoMore();if(typeof evoRetry==='function')evoRetry();if(window.evResolveMore)window.evResolveMore()}catch(e){console.warn('[routes] 장면 잇기',e)}try{if(typeof dexPrune==='function')dexPrune()}catch(e){}try{if(typeof bindJobImages==='function')bindJobImages()}catch(e){}try{render()}catch(e){}}
+  function afterLoad(){try{if(typeof nxRetry==='function')nxRetry();if(typeof nx3Retry==='function')nx3Retry()}catch(e){console.warn('[routes] 후속 이야기',e)}try{if(typeof fameMore==='function')fameMore()}catch(e){console.warn('[routes] 명성 이야기',e)}try{if(typeof evAutoMore==='function')evAutoMore();if(typeof evoRetry==='function')evoRetry();if(window.evResolveMore)window.evResolveMore();if(window.__placeLate)window.__placeLate()}catch(e){console.warn('[routes] 장면 잇기',e)}try{if(typeof dexPrune==='function')dexPrune()}catch(e){}try{if(typeof bindJobImages==='function')bindJobImages()}catch(e){}try{render()}catch(e){}}
   let busy=0;
   window.routeEnsure=function(ids){
     const todo=(ids||need()).filter(id=>MODS[id]&&!done()[id]&&!failed[id]);
