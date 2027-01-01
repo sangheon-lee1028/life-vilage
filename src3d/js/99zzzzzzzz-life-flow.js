@@ -195,7 +195,7 @@ LCBK('jobfair_card','🏢 박람회에서 받은 명함의 담당자에게 문�
 {const SEQ=UCQ.slice();
  for(const id of SEQ)for(const o of ['o0','o1','o2','o3']){const f=APPLY[id][o];if(!f)continue;APPLY[id][o]=function(){(S.uqSeen=S.uqSeen||{})[id]=1;return f.apply(this,arguments)}}
  tickStep('대학문화-장면',function(){
-  try{if(S&&S.stage==='univ'&&!S.pending&&!S.heldEv&&!S.over&&!S.dead&&(S.uqAsk=S.uqAsk||{})){
+  try{if(S&&S.stage==='univ'&&!S.pending&&!S.heldEv&&!S.qSilent&&!S.over&&!S.dead&&(S.uqAsk=S.uqAsk||{})){
     const un=SEQ.filter(id=>!S.uqAsk[id]);
     const len=S.univLen||16,at=S.stageT||0,left=Math.max(1,len-at);
     const ready=un.filter(id=>id!=='uq_jobfair'||at>=Math.floor(len*.5));   // 취업박람회는 대학 후반에만
