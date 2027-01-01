@@ -382,7 +382,7 @@ function tick(){
   if(['middle','high'].includes(st))S.money+=fam().allow[0];
   else if(st==='univ')S.money+=fam().allow[1];
   else if(['gap','hunt','dropM','dropH'].includes(st)&&S.family==='rich')S.money+=40;
-  else if(st==='job'&&S.job){S.money+=Math.round(S.job.pay*(S.job.coMul||1))+(S.job.title==='여행 가이드'?(S.trips||0)*10:0);}
+  else if(st==='job'&&S.job){S.money+=S.job.pay+(S.job.title==='여행 가이드'?(S.trips||0)*10:0);}
   if(S.money<=0){applyFx({mental:-3});}
   /* 연도 이벤트 */
   for(const e of YEAR_EVENTS)if(e.y===S.year&&e.s===S.season&&e.ok(S)){L(e.t(S),'ev');applyFx(e.f)}
