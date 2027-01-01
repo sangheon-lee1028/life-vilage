@@ -225,7 +225,7 @@ function run(root,ctx){return new Promise(resolve=>{
       const wv=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.36),MB(0xffffff,{transparent:true,map:canvasTex(128,40,(gg,w,h)=>{gg.strokeStyle='#7ad8ff';gg.lineWidth=5;gg.beginPath();gg.moveTo(0,34);for(let i=0;i<4;i++){gg.lineTo(i*32,34);gg.lineTo(i*32,6);gg.lineTo(i*32+16,6);gg.lineTo(i*32+16,34)}gg.stroke()})}));wv.rotation.x=-Math.PI/2;wv.position.set(0,.31,-.25);g.add(wv)}
     else if(n.t==='core'){BX(2.6,.35,2.6,M(0x1a1e24),0,.18,0,g);for(let i=0;i<7;i++)BX(2.0,.5,.12,M(0x8a929c),0,.6,-.9+i*.3,g);for(let i=0;i<8;i++)[-1,1].forEach(s=>BX(.1,.05,.32,M(0xd8c070),-1.1+i*.31,.03,s*1.45,g));
       n.ring=flat(new THREE.RingGeometry(1.7,1.95,4,1),MA(0xff3a2a,.5),0,.05,0,g);n.ring.rotation.z=Math.PI/4;n.gl=glow(0xff3a2a,3.4);n.gl.position.y=.9;g.add(n.gl);n.gl.material.opacity=0;
-      n.lb=lab('',"#fff",1);n.lb.position.set(0,2.2,0);g.add(n.lb);const tp=lab(n.nm,'#cfe',1.05);tp.position.set(0,1.35,0);g.add(tp)}
+      n.lb=lab('',"#fff",1);n.lb.position.set(0,2.2,0);g.add(n.lb);const tp=lab(n.nm,'#cfe',1.05);tp.position.set(0,.9,1.35);g.add(tp)}
     else if(n.t==='fuse'){BX(1.3,.12,.6,M(0x22252a),0,.06,0,g);const gl_=CY(.22,.22,1.0,MA(0xdfffff,.35),0,.36,0,g,12);gl_.rotation.z=Math.PI/2;[-1,1].forEach(s=>{const c=CY(.24,.24,.2,M(0xc8c8d0),s*.55,.36,0,g,12);c.rotation.z=Math.PI/2});n.fil=BX(.9,.04,.04,MB(0x6a5a40),0,.36,0,g);
       n.lb=lab('퓨즈','#ffb08a',.6);n.lb.position.set(0,1.1,0);g.add(n.lb);n.gl=glow(0xff4a1a,2.4);n.gl.position.y=.4;n.gl.material.opacity=0;g.add(n.gl)}
     else{/* 게이트 칩 */const nm=n.t==='inv'?n.mode:n.t;BX(1.7,.34,1.3,M(0x16181c),0,.17,0,g);for(let i=0;i<5;i++)[-1,1].forEach(s=>BX(.12,.05,.3,M(0xd8c070),-.6+i*.3,.03,s*.75,g));
