@@ -79,6 +79,7 @@ window.__afterChoiceMs=4000;
         if(S.chainQs&&S.chainQs.length){for(const q of S.chainQs)q.m--;
           if(!S.pending){const i=S.chainQs.findIndex(q=>q.m<=0);if(i>=0){const q=S.chainQs.splice(i,1)[0];if(CH[q.id]){S.pending=q.id;try{addLog('📖 '+(CH[q.id].title||'그 뒤 이야기'),'big')}catch(e){}}}}}
         /* ⑥ 장면 개수를 정해 둔 단계(중·고·대학·군대·직장)는 89e-scene-quota.js 가 이벤트를 거른다 */
+        if(S.qSilent&&S.pending&&!pre&&!(window.__qEss&&__qEss(String(S.pending))))S.pending=null;   // 조용히 넘기는 달에는 필수 갈림길만 남긴다
         const qOn=window.__qOn&&__qOn();
         if(qOn){if(S.stage==='job')jobLvKey(true);if(S.pending&&!pre)__qFilter(cmd)}   // 승진 길이 없는 직업은 1년 반마다 한 단계로 센다
         else{
@@ -100,6 +101,25 @@ window.__afterChoiceMs=4000;
       }
     }catch(e){}
     return r});
+  /* 계절마다 장면 하나: 갈림길이 나온 만큼, 그리고 계절 중간에 끊긴 달은 장면 없이 넘긴다(90-init.js autoPlay) */
+  const quiet=n=>{
+    const sv={a:V.act,s:V.start,u:V.until},last=S.lastAct;
+    S.qSilent=1;
+    try{while(n-->0){
+      if(!S.queued)S.queued=(S.mental<30||S.health<30)?'rest':(S.stage==='job'&&!invalid('work')?'work':'rest');
+      tick();V.act=sv.a;V.start=sv.s;V.until=sv.u;V.queue=[];
+      if(S.over||S.pending||S.heldEv)break}}
+    finally{S.qSilent=0;S.lastAct=last}};
+  window.__silentStep=function(){
+    if(!S||S.over||S.pending||S.heldEv)return false;
+    const n=(S.mo?3-S.mo:0)+(S.evOwes?3:0);S.evOwes=0;if(!n)return false;
+    quiet(n);return true};
+  /* 계절 중간에 갈림길이 생기면 남은 달을 먼저 넘기고, 갈림길은 다음 계절의 장면으로 보여 준다 */
+  window.__finishSeason=function(){
+    if(!S||S.over||!S.heldEv||!S.mo)return;
+    const held=S.heldEv;S.heldEv=null;quiet(3-S.mo);
+    if(S.heldEv||S.pending)(S.chainQs=S.chainQs||[]).push({id:held,m:1});   // 그 사이 필수 갈림길이 생기면 그것 먼저
+    else{S.heldEv=held;S.heldAt=0}};
   /* 선택창은 어디서 생겼든 장면이 바뀌고(또는 방금 무언가를 누르고) 5초 뒤에만 보인다. 보인 뒤에 누르면 바로 처리된다 */
   {const st=document.createElement('style');st.textContent='body.choicewait #choice{visibility:hidden;pointer-events:none}body:has(#monthPick) #choice{display:none}';document.head.appendChild(st);
   let act=null,since=0,pend=null,showAt=0;
@@ -123,6 +143,7 @@ window.__afterChoiceMs=4000;
     window.__afterChoiceMs=5000;V.queue=[];
     try{window.__choiceDoneAt=performance.now();
       if(S.pending&&String(S.pending)!==ev&&window.__auto&&!S.heldEv){S.heldEv=String(S.pending);S.heldSame=S.heldEv;S.heldAt=0;S.pending=null}
-      S.evQuiet=window.__EV_QUIET}catch(e){}
+      S.evQuiet=window.__EV_QUIET;
+      if(window.__auto&&!S.pending&&!S.heldEv)S.evOwes=1}catch(e){}   // 이 갈림길이 한 계절의 장면이었다
     return r});
 })();

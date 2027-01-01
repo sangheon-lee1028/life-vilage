@@ -3,15 +3,15 @@
  *  · 이번 달 카드는 아직 칸이 남은 종류만 나온다.
  *  · 선택 이벤트도 그 종류 칸이 다 찼으면 나오지 않는다(진학·입시·졸업·승진·사건 줄거리처럼 꼭 필요한 건 예외).
  *  · 남은 걸음이 남은 칸 수와 같아지면, 비어 있는 종류(학교 행사·추석·연애 등)를 그 걸음에 채워 넣는다.
- *  · 한 걸음이 몇 달인지는 '남은 개월 ÷ 남은 칸'으로 정해서, 단계가 끝날 때 칸 수가 딱 맞게 한다.
+ *  · 한 걸음은 늘 한 계절이고 계절마다 장면 하나다(89-choice-mode.js). 선택 이벤트가 나오면 그 계절 장면은 이벤트가 맡는다(89b silentStep).
  *  · 직장: 승진 단계마다 일 5 + (연애·가족 3 또는 친구·놀기 3). 처음 취업할 때 어느 쪽으로 살지 고른다. */
 (function(){
   /* ---- 정해 둔 개수 ---- */
   const QUOTA={
-    middle:{study:1,fstudy:1,school:3,pw:1,play:1,love:1,career:1},                        // 9 (15세 중2 시작: 중학교 2년)
-    high:  {study:4,fstudy:2,school:4,pw:2,play:1,love:1,family:1,career:3,health:1},   // 19
-    univ:  {fstudy:2,school:2,pw:5,drink:2,love:3,family:1,career:1},                   // 16
-    army:  {work:2,school:1,play:1,health:1}                                             // 5
+    middle:{study:1,fstudy:1,school:2,pw:1,play:1,love:1,career:1},                        // 8 (2년 × 4계절)
+    high:  {study:1,fstudy:1,school:2,pw:2,play:1,love:1,family:1,career:2,health:1},   // 12 (3년 × 4계절)
+    univ:  {fstudy:2,school:2,pw:3,drink:1,love:2,family:1,career:1},                   // 12 (3년 × 4계절)
+    army:  {work:2,school:1,health:1}                                                    // 4 (1년)
   };
   /* pw = 친구와 놀기 + 알바를 합친 칸. 집안에 따라 나눈다(95-school-life.js 와 같은 비율):
    * 잘사는 집 알바 10% · 적당한 집 50% · 못사는 집 90% */
@@ -93,6 +93,7 @@
     for(const c of want.concat(['play','family','love','school']))if((q[c]||0)>0)return c;
     return want[0]}
   const isEss=k=>ESS.some(([re])=>re.test(k));
+  window.__qEss=isEss;
   const ACTCAT={mil_train:'health',mil_pt:'health',mil_rest:'health',mil_guard:'work',mil_gun:'work',mil_study:'work',study:'study',jobprep:'study',groupstudy:'fstudy',exercise:'health',rest:'health',hangout:'play',game:'play',travel:'play',amuse:'play',pool:'play',shop:'play',hobby:'play',concert:'play',pet:'play',looks:'play',salon:'play',
     date:'love',confess:'love',blind:'love',gwating:'love',marry:'love',familyplan:'love',family:'love',drink:'drink',club:'drink',hunting:'drink',parttime:'work',work:'work',sidejob:'work'};
   const actCat=a=>{let c=ACTCAT[a]||'life';const st=S.stage;
@@ -138,20 +139,6 @@
       return}
     b.seen[k]=1;use(b,c,ess)};
 
-  /* ---- 한 걸음 길이: 남은 개월 ÷ 남은 칸 ---- */
-  const monthsLeft=()=>{const st=S.stage,T=S.stageT||0;try{
-    if(st==='middle')return (MIDDLE_LEN-T)*3;
-    if(st==='high')return (12-T)*3;
-    if(st==='univ')return ((S.univLen||UNIV_LEN||16)-(S.univT||0))*3;
-    if(st==='army')return (S.armyLeft||0)*3}catch(e){}return null};
-  window.__qTps=function(){
-    const k=key();if(!k)return null;const b=book(),q=quota(k);
-    if(k.startsWith('job'))return null;
-    const m=monthsLeft();if(m==null)return null;const sl=total(q)-shownN(b)-saved(b,q,k);
-    if(sl<=1)return Math.max(1,m);
-    /* 한 걸음에 이벤트까지 장면이 1.5개쯤 나오므로, 지금까지의 '걸음당 장면 수'를 곱해 걸음 길이를 정한다 */
-    const r=b.steps>=3?Math.max(1,Math.min(2.5,b.n/b.steps)):1.5;
-    return Math.max(1,Math.min(12,Math.round(m*r/sl)))};
   /* 칸을 다 채웠으면 남은 기간은 조용히 빨리 넘긴다(중요한 이벤트가 오면 멈춘다) — 90-init.js autoPlay */
   /* 단계 끝에 저절로 오는 필수 장면(진학·입시 선택, 졸업식) 자리는 미리 남겨 둔다 */
   function saved(b,q,k){return k.startsWith('job')?0:Math.max(0,left(b,q,'career'))+reserve(b,k,'school')}

@@ -97,8 +97,7 @@
     /* 클릭 한 번에 장면 하나: 꼭 채울 행동·이벤트가 있어도 카드를 먼저 눌러야 넘어간다 */
     let dateStep=false,forced=null;
     {const f=window.__qStep?window.__qStep():null;if(f){
-      if(f.ev){if(window.__noMonthPick)return Promise.resolve(null);
-        if(S.heldEv){S.nextForced=S.heldEv;S.heldEv=null;S.heldAt=0;S.qEvOnly=false}}   // 고른 행동 장면을 먼저 보고, 그 뒤에 이 이벤트(90-init.js)
+      if(f.ev)return Promise.resolve(null);   // 이번 계절 장면은 이 이벤트가 맡는다(카드는 띄우지 않는다)
       else if(f.act){window.__stepAct=f.act;dateStep=f.act==='date'&&canMarry()&&!window.__noMonthPick;forced=dateStep?null:f.act}}}
     if(!S||S.over||S.pending||window.__noMonthPick)return null;
     const mil=S.stage==='army';if(mil){dateStep=false;forced=null;window.__stepAct=null}
