@@ -295,6 +295,7 @@ const GATE=(function(){
     ['직장말',/^(?!.*부모님).*(출근|퇴근|야근|사수|상사|회식|연봉)/,s=>['middle','high'].includes(s.stage)&&!s.delinqRoute],
   ];
   const textBlock=(txt,s)=>{for(const [n,re,f] of TEXT){if(re.test(txt)&&f(s))return n}return null};
+  window.__textOk=t=>!textBlock(String(t||''),S);   // 이야기를 고를 때 글도 나이·상황에 맞는지 본다(54-life-stories.js)
   const pendRule=id=>PEND[id]||(()=>{for(const k in PEND)if(k.endsWith('_')&&id.startsWith(k))return PEND[k];return null})();
   return {log,ACT,PEND,TEXT,hit,textBlock,
     pend(id){            // 선택창 id 가 지금 말이 되는가 → 막는 이유나 null

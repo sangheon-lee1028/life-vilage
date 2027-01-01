@@ -7,7 +7,7 @@ const LFLAG={lt_newkid:'newkid',lt_secret:'secret',lt_pet:'catfam',lt_wallet:'wa
 const lAge=()=>Math.max(13,Math.min(AGE_CAP,S.year-2000));
 function LQ(id,qtitle,setup,age,need,arr,scene){
   LSCENE[id]=scene;
-  LSTORY.push({id,age,need,intro:setup.split(/(?<=[.?!])\s/)[0]});
+  LSTORY.push({id,age,need,setup,intro:setup.split(/(?<=[.?!])\s/)[0]});
   CH[id]={title:qtitle,text:()=>setup,opts:arr.map((o,i)=>({id:'o'+i,label:o[0],desc:o[1]+(o[2]?` · ${STAT_N[o[2]]} ↑ 유리`:'')}))};
   APPLY[id]={};
   arr.forEach((o,i)=>{APPLY[id]['o'+i]=()=>{
@@ -36,7 +36,7 @@ function lifeStoryStep(a,L){
   if(cb){delete lf[cb.flag];L(cb.text,'big');applyFx(cb.fx);S.lfCool=2;return}
   if(Math.random()>.16)return;
   const age=lAge(),done=S.ldone||[];
-  const list=LSTORY.filter(q=>age>=q.age[0]&&age<=q.age[1]&&!done.includes(q.id)&&(!q.need||q.need()));
+  const list=LSTORY.filter(q=>age>=q.age[0]&&age<=q.age[1]&&!done.includes(q.id)&&(!q.need||q.need())&&(!window.__textOk||window.__textOk(q.setup)));
   if(!list.length)return;
   const q=pick(list);(S.ldone=S.ldone||[]).push(q.id);
   S.pending=q.id;S.lfCool=3;L('✨ '+q.intro,'big');
