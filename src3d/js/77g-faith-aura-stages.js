@@ -74,7 +74,7 @@ function faPose(key,sc,st){
       const plan=SL_STAGE_PLAN[ro.key];if(!plan)return;
       const sc=slSceneOf(V.act);if(!SL_BLAND.includes(sc))return;
       const okAt=s=>Object.keys(plan).filter(x=>plan[x].includes(s));
-      const scenes=W3D.scenes?W3D.scenes():null;
+      const scenes=W3D&&W3D.scenes?W3D.scenes():null;
       const ok=okAt(ro.st).filter(x=>!scenes||scenes[x]);if(!ok.length)return;
       const cand=ok.filter(x=>x!==S.slLastWork),arr=cand.length?cand:ok;
       const pick=arr[Math.floor(Math.random()*arr.length)];S.slLastWork=pick;

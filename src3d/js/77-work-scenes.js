@@ -83,7 +83,7 @@ const slPoseOf=(pick)=>SL_SEAT.test(pick)?'sit':SL_MERC[pick]?SL_MERC[pick]:/^(j
       const t=S.job.title;let pool=SL_WORK[t];
       if(!pool&&typeof JOB_PLACE!=='undefined'&&JOB_PLACE[t])pool=[JOB_PLACE[t][0]];
       if(!pool)return;
-      const scenes=W3D.scenes?W3D.scenes():null;
+      const scenes=W3D&&W3D.scenes?W3D.scenes():null;
       const sc=slSceneOf(V.act);
       if(!SL_BLAND.includes(sc))return;
       if(Math.random()>.95)return;

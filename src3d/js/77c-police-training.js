@@ -11,7 +11,7 @@
       if(!SL_BLAND.includes(sc)&&!TRAIN.includes(sc)&&!(SL_WORK[t]||[]).includes(sc))return;
       if(TRAIN.includes(sc))return;
       if(Math.random()>.7)return;
-      const scenes=W3D.scenes?W3D.scenes():null;const ok=TRAIN.filter(x=>!scenes||scenes[x]).filter(x=>x!==S.slLastWork);if(!ok.length)return;
+      const scenes=W3D&&W3D.scenes?W3D.scenes():null;const ok=TRAIN.filter(x=>!scenes||scenes[x]).filter(x=>x!==S.slLastWork);if(!ok.length)return;
       const pick=ok[Math.floor(Math.random()*ok.length)];S.slLastWork=pick;
       const key='wk:'+pick;if(!W3_MAP[key])W3_MAP[key]={scene:pick,pose:pick==='academy_track'?'run':'idle'};
       V.act=key;V.start=performance.now();V.until=V.start+SCENE_MS;

@@ -216,6 +216,12 @@ function world3dTarget(sc){
   if(t||typeof VILLAGE_MODE==='undefined'||!VILLAGE_MODE)return t;
   return {scene:'village',pose:'walk',outfitKey:['hunt','dropM','dropH','univ','job'].includes(S.stage)&&sc!=='interview'?'casual':'',mood:W3_MOOD[sc]||''};
 }
+/* 🌅 하루 중 언제인지(0 낮 · 1 아침 · 2 저녁 · 3 밤). 같은 달·같은 장면에서는 바뀌지 않는다. 자면 밤, 공부는 낮·저녁·밤 */
+function todOf(scene,pose){
+  if(pose==='sleep')return 3;
+  let h=(S.year*12+(S.mo||0))>>>0;for(const c of String(scene))h=(h*33+c.charCodeAt(0))>>>0;
+  const r=h%20;return pose==='study'?(r<8?0:r<15?2:3):(r<5?1:r<13?0:r<18?2:3);
+}
 function world3dSync(sc){
   window.__maskOn=(typeof covid==='function'&&covid());   // 2020년: 모두 마스크를 쓴다
   if(!window.W3D)return;
@@ -223,5 +229,5 @@ function world3dSync(sc){
   const t=world3dTarget(sc);
   if(!t){W3D.sync(null);return}
   if(!S.look)S.look=randomLook(S.male);
-  W3D.sync({look:S.look,pet:S.pet?{type:S.pet.type,color:S.pet.color||0,sick:!!S.pet.sick}:null,act:sc,scene:t.scene,pose:t.pose,label:'',outfitKey:t.outfitKey,mood:t.mood||'',male:!!S.male,age:Math.max(13,Math.min(AGE_CAP,S.year-2000)),wealth:S.family||'mid',city:(['서울','경기','인천'].includes(S.region)?2:['부산','대구','대전','광주','울산'].includes(S.region)?1:0),season:S.season||0,buddy:(S.married?'spouse':S.partner?'lover':''),kids:(S.kidsList||[]).length,mate:(typeof ensureFamilyLooks==='function'?(ensureFamilyLooks(),S.mate||null):null),kidsInfo:(S.kidsList||[]).map(k=>({male:!!k.male,look:k.look||null,age:Math.max(0,S.year-(k.born||S.year))}))});
+  W3D.sync({look:S.look,pet:S.pet?{type:S.pet.type,color:S.pet.color||0,sick:!!S.pet.sick}:null,act:sc,scene:t.scene,pose:t.pose,label:'',outfitKey:t.outfitKey,mood:t.mood||'',tod:todOf(t.scene,t.pose),male:!!S.male,age:Math.max(13,Math.min(AGE_CAP,S.year-2000)),wealth:S.family||'mid',city:(['서울','경기','인천'].includes(S.region)?2:['부산','대구','대전','광주','울산'].includes(S.region)?1:0),season:S.season||0,buddy:(S.married?'spouse':S.partner?'lover':''),kids:(S.kidsList||[]).length,mate:(typeof ensureFamilyLooks==='function'?(ensureFamilyLooks(),S.mate||null):null),kidsInfo:(S.kidsList||[]).map(k=>({male:!!k.male,look:k.look||null,age:Math.max(0,S.year-(k.born||S.year))}))});
 }

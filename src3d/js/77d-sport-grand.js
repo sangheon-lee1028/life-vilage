@@ -8,7 +8,7 @@ const SL_GRAND={'축구선수':['worldcup_final','worldcup_trophy'],'야구선�
       if(!S||S.over||S.pending||S.stage!=='job'||!S.job||!V.act)return;
       const t=S.job.title,g=SL_GRAND[t];if(!g)return;
       const lv=rtOf(t).lv,sc=slSceneOf(V.act);
-      const scenes=W3D.scenes?W3D.scenes():null;
+      const scenes=W3D&&W3D.scenes?W3D.scenes():null;
       const isGrand=g.includes(sc);
       const p=[0,0,.22,.5,.75][Math.min(4,lv)];
       if(isGrand&&lv<2){   /* 아직 큰 무대에 서기 전이면 평소 경기장으로 */
