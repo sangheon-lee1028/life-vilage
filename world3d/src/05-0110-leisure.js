@@ -96,8 +96,8 @@ const CASUAL=(top,bottom)=>({top,bottom,jacket:null,tie:null,skirt:false,ribbon:
   const {root,cx}=newRoot(),B=Bx(root),W=14,D=12,H=6;
   roomShell(root,W,D,H,0x3a1a22,0x1e1218,0x2a1a22,'carpet');
   B(10,5,.3,0xf4f4f0,0,3.4,-D/2+.2);glow(9.6,4.6,.05,0x6a8ab8,0,3.4,-D/2+.38,root);
-  const seats=[];for(let r=0;r<5;r++)for(let c=-3;c<=3;c++){if(c===0)continue;const x=c*1.6,z=-.5+r*1.9,y=r*.35;B(1.2,.2+y*.0,1,0x9a2a3a,x,.5+y,z);B(1.2,.9,.2,0x9a2a3a,x,1.1+y,z+.4);seats.push({x,z:z+.05,y:y+.1,r,c})}
-  for(let r=0;r<5;r++)B(14,.35*(r+1)-.0,.01,0x1a0f14,0,0,0,{ns:true});
+  const seats=[];for(let r=0;r<5;r++)for(let c=-3;c<=3;c++){if(c===0)continue;const x=c*1.6,z=-.5+r*1.9,y=r*.35;B(.9,.2+y*.0,.54,0x9a2a3a,x,.5+y,z+.19);B(.9,.9,.16,0x9a2a3a,x,1.1+y,z+.44);B(.4,.42,.3,0x1a0f14,x,.21+y,z+.25,{ns:true});seats.push({x,z:z+.05,y:y+.1,r,c})}
+  for(let r=1;r<5;r++)for(const s of[-1,1])B(5.4,r*.35-.05,1.9,0x2a1a22,s*3.5,(r*.35-.05)/2,-.5+r*1.9);   // 뒷줄일수록 한 단씩 높은 바닥
   const me=seats.find(s=>s.r===2&&s.c===-1);
   const o=regScene('cinema',{root,cx,spots:{sit:{x:me.x,y:0,z:me.z,yaw:Math.PI,h:.55+me.y},stand:{x:0,y:0,z:D/2-1.5,yaw:Math.PI}},cam:{pos:[1.2,7.8,9.2],look:[-2.4,1,3.2]},env:{hemi:.3,sun:.1},bg:0x120a0e});
   const l=new THREE.PointLight(0x8ab8ff,.9,24);l.position.set(0,4.4,-3);root.add(l);

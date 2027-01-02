@@ -85,7 +85,7 @@
   try{(function(){
     const k=OUT('acro_water_circus',0x14101a,null,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#05030a');g.addColorStop(1,'#1a0a2a');c.fillStyle=g;c.fillRect(0,0,w,h);for(let i=0;i<40;i++){c.fillStyle=['#ff4a9a','#6ac8ff','#f4d83a'][i%3];c.globalAlpha=.5;c.beginPath();c.arc((i*97)%w,(i*53)%(h*.6),3,0,6.3);c.fill()}c.globalAlpha=1},{pos:[0,11,24],look:[0,6,-2]},{x:0,y:1.2,z:-1,yaw:0},{hemi:.32,sun:.06},0x05030a);const{B,M}=k;
     /* 원형 객석 */
-    for(let r=0;r<5;r++){const R=13+r*2.2;for(let i=0;i<22;i++){const a=PI*.15+i/21*PI*.7+PI;const x=Math.cos(a)*-R,z=Math.sin(a)*-R*.8+4;B(1.6,.6+r*.8,1.4,0x3a1a2a,x,(.6+r*.8)/2,z,{ns:true});if((i+r)%2===0)k.npc(x,z,Math.atan2(x,z-0)+PI,(i+r)%5===0?'film':'sit',(i+r)%3===0,20+((i*3+r*9)%40),CAS(PAL[(i+r)%8]),.6+r*.8-.5)}}
+    for(let r=0;r<5;r++){const R=13+r*2.2;for(let i=0;i<22;i++){const a=PI*.15+i/21*PI*.7+PI;const x=Math.cos(a)*-R,z=Math.sin(a)*-R*.8+4;const fy=.1+r*.8,ya=Math.atan2(x,z)+PI;B(1.6,fy,1.4,0x3a1a2a,x,fy/2,z,{ns:true});B(.8,.5,.46,0x5a2a3a,x-Math.sin(ya)*.12,fy+.25,z-Math.cos(ya)*.12,{ns:true}).rotation.y=ya;/* 계단 바닥 + 다리 뒤에 걸상 */if((i+r)%2===0)k.npc(x,z,Math.atan2(x,z-0)+PI,(i+r)%5===0?'film':'sit',(i+r)%3===0,20+((i*3+r*9)%40),CAS(PAL[(i+r)%8]),.6+r*.8-.5)}}
     /* 원형 수조 + 물결 */
     const pool=k.M(new THREE.CylinderGeometry(10,10,1,40),0x1a6ab8,0,.5,-1,0x0a3a6a,.85);const rim=k.M(new THREE.TorusGeometry(10,.25,8,48),0xd8c8a8,0,1,-1);rim.rotation.x=PI/2;
     const rings=[];for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.TorusGeometry(2,.05,6,40),new THREE.MeshBasicMaterial({color:0x9ae0ff,transparent:true,opacity:.6}));m.rotation.x=PI/2;m.position.set(0,1.02,-1);k.root.add(m);rings.push(m)}

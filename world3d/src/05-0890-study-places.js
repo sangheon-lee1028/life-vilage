@@ -9,7 +9,7 @@
   const kit=(root,B)=>{
     const M=(geo,c,x,y,z,em,op)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:c,emissive:em||0x000000,transparent:op!=null,opacity:op!=null?op:1,side:op!=null?THREE.DoubleSide:THREE.FrontSide}));m.position.set(x,y,z);root.add(m);return m};
     const cyl=(r,h,n)=>new THREE.CylinderGeometry(r,r,h,n||16),sph=r=>new THREE.SphereGeometry(r,14,10);
-    const chair=(x,z,c,back)=>{B(.54,.08,.54,c,x,.5,z);B(.54,.5,.07,back||c,x,.82,z+.27,{ns:true});for(const dx of[-.22,.22])for(const dz of[-.22,.22])B(.05,.48,.05,0x2a2a30,x+dx,.24,z+dz,{ns:true})};
+    const chair=(x,z,c,back)=>{B(.54,.08,.48,c,x,.5,z+.12);B(.54,.5,.07,back||c,x,.82,z+.37,{ns:true});for(const dx of[-.22,.22])for(const dz of[-.09,.33])B(.05,.48,.05,0x2a2a30,x+dx,.24,z+dz,{ns:true})};
     const plant=(x,z,s,y0)=>{s=s||1;y0=y0||0;M(cyl(.2*s,.34*s,12),0xb8683a,x,y0+.17*s,z);M(sph(.34*s),0x3a8a4a,x,y0+.62*s,z);M(sph(.24*s),0x4aa05a,x+.14*s,y0+.88*s,z+.04*s);M(sph(.2*s),0x2f7a40,x-.14*s,y0+.8*s,z)};
     const clock=(x,y,z,ry)=>canvasPlane(.7,.7,140,140,(c,w,h)=>{c.fillStyle='#fff';c.beginPath();c.arc(w/2,h/2,w/2-4,0,PI*2);c.fill();c.strokeStyle='#333';c.lineWidth=6;c.stroke();c.lineWidth=5;c.beginPath();c.moveTo(w/2,h/2);c.lineTo(w/2,h*.22);c.stroke();c.beginPath();c.moveTo(w/2,h/2);c.lineTo(w*.7,h*.6);c.stroke()},root,x,y,z,ry);
     const cup=(x,y,z,col)=>{M(cyl(.06,.1,12),col||0xf4ecdc,x,y+.05,z);M(cyl(.055,.01,12),0x4a2a14,x,y+.1,z);M(cyl(.025,.16,8),0xffffff,x,y+.2,z,0x555555,.25)};
@@ -48,7 +48,7 @@
       B(.34,.04,.46,[0xe8e0f0,0xf0e8e0,0xdfe8f0][i%3],x-.25,1.06,z+.05,{ns:true});B(.28,.03,.4,0xfafaf8,x-.25,1.085,z+.05,{ns:true});
       B(.22,.12,.07,[0x2a6ab0,0xb02a4a,0x2ab07a][(i+r)%3],x+.15,1.1,z+.2,{ns:true});
       if(i%2===0)M(cyl(.045,.2,10),0x9fd8ff,x+.55,1.16,z+.25,0x2a4a6a,.8);
-      B(.54,.08,.54,0x4a4e5a,x,.5,z+.9);B(.54,.5,.07,0x4a4e5a,x,.82,z+1.16,{ns:true});for(const dx of[-.22,.22])for(const dz of[-.22,.22])B(.05,.48,.05,0x2a2a30,x+dx,.24,z+.9+dz,{ns:true});
+      B(.54,.08,.48,0x4a4e5a,x,.5,z+1.02);B(.54,.5,.07,0x4a4e5a,x,.82,z+1.27,{ns:true});for(const dx of[-.22,.22])for(const dz of[-.09,.33])B(.05,.48,.05,0x2a2a30,x+dx,.24,z+.9+dz,{ns:true});
       if(!(r===0&&i===2))addNpc(o,x,z+.9,PI,{pose:'study',age:17+(i*3+r)%9,male:(i+r)%2===0,outfit:OUT([0xcc8a8a,0x8aa8cc,0xb8b8b8,0x9ac89a,0xe0c070][(i+r)%5])});
     }
     for(const z of[-2.6,-.7,1.2])for(const x of[-3,3])glow(2.2,.1,.5,0xf0f4ff,x,3.45,z,root);

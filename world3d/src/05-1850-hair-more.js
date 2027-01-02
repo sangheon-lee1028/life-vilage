@@ -62,7 +62,7 @@
     for(let i=0;i<3;i++)k.win(-5+i*5,2.2,zb+.2,2.6,1.4,0xbfe4ff);
     canvasPlane(6,.8,600,80,(c,w,h)=>{c.fillStyle='#fff4c8';c.fillRect(0,0,w,h);c.fillStyle='#c84a2a';c.font="bold 36px 'Malgun Gothic',sans-serif";c.textAlign='center';c.fillText('♥ 햇살요양원 찾아가는 미용 봉사 ♥',w/2,54)},k.root,0,3.4,zb+.08);
     /* 휠체어 3대 + 가운 두른 어르신 */
-    const wc=(x,z,yaw,cape)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=yaw;k.root.add(g);const s=Bx(g);s(.6,.08,.6,0x3a3a42,0,.55,0);s(.6,.6,.08,0x3a3a42,0,.9,.3);for(const sx of[-.34,.34]){const w=new THREE.Mesh(new THREE.TorusGeometry(.3,.03,6,18),new THREE.MeshLambertMaterial({color:0x8a8a92}));w.rotation.y=PI/2;w.position.set(sx,.32,.05);g.add(w)}if(cape){const c=new THREE.Mesh(new THREE.ConeGeometry(.5,.8,16),new THREE.MeshLambertMaterial({color:cape}));c.position.set(0,1.1,0);g.add(c)}};
+    const wc=(x,z,yaw,cape)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=yaw;k.root.add(g);const s=Bx(g);s(.6,.08,.46,0x3a3a42,0,.5,-.12);s(.6,.6,.08,0x3a3a42,0,.86,-.37);for(const sx of[-.34,.34]){const w=new THREE.Mesh(new THREE.TorusGeometry(.3,.03,6,18),new THREE.MeshLambertMaterial({color:0x8a8a92}));w.rotation.y=PI/2;w.position.set(sx,.32,-.1);g.add(w)}if(cape){const c=new THREE.Mesh(new THREE.ConeGeometry(.5,.8,16),new THREE.MeshLambertMaterial({color:cape}));c.position.set(0,1.1,0);g.add(c)}};
     wc(-1.8,-1.6,PI,0x6ab0d8);k.npc(-1.8,-1.6,PI,'sit',true,82,GKOUT(0xd8d0c0,0x4a4a56));
     wc(1.6,-1.6,PI,0xe8a0b8);k.npc(1.6,-1.6,PI,'sit',false,86,GKOUT(0xc8a8c8,0x4a4a56));
     wc(4.8,-1.2,PI*.9,null);k.npc(4.8,-1.2,PI*.9,'sit',false,79,GKOUT(0xa8c8a8,0x4a4a56));
@@ -70,7 +70,7 @@
     k.npc(2.4,-.8,-PI*.6,'idle',false,32,APRON(0xc84a6a));B(.4,.5,.04,0xd8e8f0,2.1,1.3,-1,{ns:true});
     SPH(k,.06,0xff8ab8,1.75,1.9,-1.55,0x401020);
     /* 기다리는 어르신들 (소파) · 간식 쟁반 · 요양보호사 */
-    B(4,.5,.8,0x8a9a6a,-4.6,.25,2.6);for(let i=0;i<4;i++)k.npc(-6+i*1,2.6,PI,'sit',i%2===0,75+i*3,GKOUT([0xc8b8a0,0xb8a8c8,0xa8b8c8,0xd8c0b0][i],0x4a4a56));
+    B(4,.5,.5,0x8a9a6a,-4.6,.25,2.73);for(let i=0;i<4;i++)k.npc(-6+i*1,2.6,PI,'sit',i%2===0,75+i*3,GKOUT([0xc8b8a0,0xb8a8c8,0xa8b8c8,0xd8c0b0][i],0x4a4a56));
     B(.8,.04,.5,0xc8a060,4.6,.82,2);for(let i=0;i<5;i++)SPH(k,.07,[0xffe0a0,0xffb8c8,0xffffff][i%3],4.3+i*.15,.88,2);B(.8,.8,.5,0xe8e0d0,4.6,.4,2);
     k.npc(6.8,1.4,-PI*.7,'wave',false,45,GKOUT(0x8ad0b0,0x3a4a5a));
     /* 출장 가방 · 바닥 가운 깔개 · 떨어진 흰머리 */

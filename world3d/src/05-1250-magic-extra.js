@@ -44,7 +44,7 @@
     const lev=k.npc(1.2,-5.2,PI/2,'sleep',false,27,GKOUT(0xe8403a,0xe8403a,{skirt:true}));
     const hoop=M(new THREE.TorusGeometry(.9,.06,8,24),0xd8b84a,1.2,2,-5.2);hoop.rotation.y=PI/2;
     const doves=[];for(let i=0;i<8;i++){const d=grp(k,0,0,0),db=Bx(d);db(.36,.18,.2,0xf8f8f8,0,0,0,{ns:true});const w1=db(.1,.04,.5,0xf8f8f8,0,.06,0,{ns:true});doves.push([d,w1])}
-    for(let r=0;r<3;r++)for(let c=0;c<6;c++){const x=-6.25+c*2.5,z=-.4+r*2.6;B(1,.4,1.6,0xf4f4f6,x,.4,z+.3);B(1,.8,.12,0xf4f4f6,x,.8,z+1.1,{ns:true});k.npc(x,z+.4,PI,(r+c)%3===0?'cheers':'sit',(r+c)%2===0,24+((r*7+c*5)%40),GKOUT(PAL[(r*3+c)%8],0x3a3a4a))}
+    B(.8,.36,.54,0xf4f4f6,0,.36,2.74);B(.8,.8,.12,0xf4f4f6,0,.8,3.02,{ns:true});B(.12,.18,.4,0x8a5a2a,0,.09,2.76,{ns:true});Object.assign(k.o.spots.sit,{x:0,z:2.6,yaw:PI,h:.54});Object.assign(k.o.spots.stand,{x:0,z:1.3});/* 가운데 빈자리가 주인공 자리 */for(let r=0;r<3;r++)for(let c=0;c<6;c++){const x=-6.25+c*2.5,z=-.4+r*2.6;B(.8,.36,.54,0xf4f4f6,x,.36,z+.54);B(.8,.8,.12,0xf4f4f6,x,.8,z+.82,{ns:true});B(.12,.18,.4,0x8a5a2a,x,.09,z+.56,{ns:true});k.npc(x,z+.4,PI,(r+c)%3===0?'cheers':'sit',(r+c)%2===0,24+((r*7+c*5)%40),GKOUT(PAL[(r*3+c)%8],0x3a3a4a))}
     B(.3,9,.3,0xf4f4f6,-13,4.5,-4);B(.3,9,.3,0xf4f4f6,13,4.5,-4);for(let i=0;i<22;i++){const t=i/21,x=-13+t*26,sag=1.6*(1-Math.pow(2*t-1,2));G(.18,.18,.18,[0xffe0a0,0xffc86a,0xfff4c8][i%3],x,8.4-sag,-4,k.root)}
     B(1.4,6,1.4,0xe8403a,10,3,-8);B(1.6,.6,1.6,0x14141a,10,6.3,-8,{ns:true});
     k.walk([[-13,7.6],[13,7.6],[13,8.4],[-13,8.4]],.6,0,true,28,GKOUT(0xf4f4f6,0x14141a,{jacket:0xf4f4f6}));

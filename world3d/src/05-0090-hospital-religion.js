@@ -52,7 +52,7 @@ function churchRoom(key,cathedral){
   if(cathedral){for(const x of[-7.2,7.2])for(const z of[-2,2.4,6])B(.7,H,.7,0xd8d0c4,x,H/2,z);for(let i=0;i<6;i++)glow(.18,.5,.18,0xffd23f,-3+i*1.2,1.4,-D/2+1.6,root)}
   // 신도석 2열 x 5줄 (앞쪽을 향함)
   const seats=[];
-  for(let r=0;r<5;r++)for(const c of[-1,1]){const x=c*3.4,z=-1+r*2.2;B(4.2,.14,.9,0x7a5232,x,.55,z);B(4.2,.8,.14,0x7a5232,x,1,z+.45);for(const dx of[-1.9,1.9])B(.16,.5,.7,0x5a3a22,x+dx,.25,z,{ns:true});seats.push({x:x+(r%2?-.8:.8),z:z-.05,r,c})}
+  for(let r=0;r<5;r++)for(const c of[-1,1]){const x=c*3.4,z=-1+r*2.2;B(4.2,.14,.54,0x7a5232,x,.55,z+.09);B(4.2,.8,.12,0x7a5232,x,1,z+.37);for(const dx of[-1.9,1.9])B(.16,.5,.44,0x5a3a22,x+dx,.25,z+.12,{ns:true});seats.push({x:x+(r%2?-.8:.8),z:z-.05,r,c})}
   const me=seats.find(s=>s.r===2&&s.c===-1);
   const o=regScene(key,{root,cx,seats,spots:{sit:{x:me.x,y:.1,z:me.z,yaw:Math.PI},stand:{x:me.x,y:0,z:me.z+1.6,yaw:Math.PI},pulpit:{x:0,y:.5,z:-D/2+2.9,yaw:0}},cam:{pos:[13.5,9,12.5],look:[0,1.6,.2]},env:{hemi:cathedral?.7:.85,sun:cathedral?.4:.5},bg:cathedral?0xcfc8bc:0xe9e2d2});
   o.me=me;
@@ -100,7 +100,7 @@ churchRoom('church',false);churchRoom('cathedral',true);
   const {root,cx}=newRoot(),B=Bx(root),W=16,D=13,H=6;
   roomShell(root,W,D,H,0x2a2433,0x3a3248,0x4a4058,'carpet');
   B(10,.7,3.4,0x6a5a8a,0,.35,-D/2+2);B(5,3.6,.2,0xf2f2f2,0,2.8,-D/2+.2);meshIn(root,cylOf(1.6,1.6,.1,24),0xffe9a0,0,4.6,-D/2+.35,false).rotation.x=Math.PI/2;glow(2.8,2.8,.06,0xe8d8ff,0,4.6,-D/2+.3,root);
-  const seats=[];for(let r=0;r<4;r++)for(let c=-3;c<=3;c++){if(c===0)continue;const x=c*1.9,z=-1+r*2.2;B(1.4,.16,.9,0x4a4058,x,.5,z);seats.push({x,z:z+.1,r,c})}
+  const seats=[];for(let r=0;r<4;r++)for(let c=-3;c<=3;c++){if(c===0)continue;const x=c*1.9,z=-1+r*2.2;B(1.4,.16,.5,0x4a4058,x,.5,z+.2);seats.push({x,z:z+.1,r,c})}
   const me=seats.find(s=>s.r===2&&s.c===-1);
   const o=regScene('cult',{root,cx,seats,spots:{sit:{x:me.x,y:.02,z:me.z,yaw:Math.PI},stand:{x:me.x,y:0,z:me.z+3.4,yaw:Math.PI},pulpit:{x:0,y:.7,z:-D/2+2.2,yaw:0}},cam:{pos:[13,9,11.5],look:[0,1.6,0]},env:{hemi:.35,sun:.12},bg:0x1a1626});
   o.me=me;

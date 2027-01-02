@@ -12,7 +12,7 @@
 /* 🎞️ 시사실 */
 (function(){const {root,B}=rmR('screening_room',16,12,5,0x3a1c24,0x2a1a22,0x1a1016,'carpet',{hemi:.45,sun:.15},0x0e080c);
   canvasPlane(9,4,630,280,(c,w,h)=>{const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#2a3a6a');g.addColorStop(1,'#8a4a5a');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='rgba(255,255,255,.85)';c.font='bold 60px serif';c.textAlign='center';c.fillText('PREMIERE',w/2,h/2+16)},root,0,3,-5.8);
-  for(let r=0;r<4;r++)for(let i=0;i<8;i++){B(.9,.5,.8,0x7a1a2a,-6.2+i*1.7,.25,.2+r*1.7,{ns:true});B(.9,.6,.15,0x7a1a2a,-6.2+i*1.7,.8,.55+r*1.7,{ns:true})}
+  for(let r=0;r<4;r++)for(let i=0;i<8;i++){B(.7,.5,.54,0x7a1a2a,-6.2+i*1.7,.25,.26+r*1.7,{ns:true});B(.7,.6,.13,0x7a1a2a,-6.2+i*1.7,.8,.48+r*1.7,{ns:true})}
   const m=new THREE.Mesh(new THREE.BoxGeometry(.6,.05,9),new THREE.MeshBasicMaterial({color:0xcfe0ff,transparent:true,opacity:.12,depthWrite:false}));m.position.set(0,3.4,2);m.rotation.x=.18;root.add(m);const l=new THREE.PointLight(0x8aa8ff,.8,16);l.position.set(0,3,-2);root.add(l)})();
 /* 🎬 촬영 거리 */
 (function(){const {root,cx}=newRoot(),B=Bx(root);ground(root,40,30,0x5a5a62,0,'asphalt');for(let i=0;i<8;i++)B(2,.02,.5,0xf4f4f0,-14+i*4,.02,0,{ns:true});

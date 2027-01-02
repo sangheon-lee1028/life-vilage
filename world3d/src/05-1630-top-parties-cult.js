@@ -32,7 +32,7 @@
     TXT(k,'의심은 죄다',-8,5.4,zb+.2,4.4,1,'#5a0a14','#f4d8a0');TXT(k,'모든 것을 바쳐라',8,5.4,zb+.2,4.4,1,'#5a0a14','#f4d8a0');
     for(const s of[-1,1])TXT(k,s<0?'세상은 곧 끝난다':'우리만 구원받는다',s*11.8,3.6,-2,5,.9,'#2a0a10','#ff6a6a',null,s<0?PI/2:-PI/2);
     /* 신도석 (기존 장면과 같은 자리) */
-    const seats=[];for(let r=0;r<4;r++)for(let c=-3;c<=3;c++){if(c===0)continue;const x=c*1.9,z=-1+r*2.2;B(1.4,.16,.9,0x2a1a20,x,.5,z);seats.push({x,z:z+.1,r,c})}
+    const seats=[];for(let r=0;r<4;r++)for(let c=-3;c<=3;c++){if(c===0)continue;const x=c*1.9,z=-1+r*2.2;B(1.4,.16,.5,0x2a1a20,x,.5,z+.2);seats.push({x,z:z+.1,r,c})}
     const me=seats.find(s=>s.r===2&&s.c===-1);k.o.seats=seats;k.o.me=me;
     k.o.spots={sit:{x:me.x,y:.02,z:me.z,yaw:PI},stand:{x:me.x,y:0,z:me.z+3.4,yaw:PI},pulpit:{x:0,y:1,z:zb+2.2,yaw:0}};
     const hands=[];for(const s of seats){if(s===me)continue;if((s.r+s.c+7)%5===0)continue;const p=addNpc(k.o,s.x,s.z,PI,{pose:(s.r+s.c)%3===0?'wave':'sit',y:.02,outfit:WHITE(),age:20+((s.r*17+s.c*7+40)%45),male:(s.r+s.c)%2===0});hands.push(p)}

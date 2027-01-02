@@ -13,7 +13,7 @@ const riding=m=>{for(let a=m;a;a=a.parent)if(a.userData.ride)return true;return 
 window.__poses=k=>{const d=(typeof slPoseOf==='function'&&slPoseOf(k))||'idle',S1={sit:1,study:1,game:1,cheers:1,read:1};const m=typeof W3_MAP!=='undefined'?Object.values(W3_MAP).filter(v=>v&&v.scene===k&&S1[v.pose]).map(v=>v.pose):[];return m.length?(S1[d]?[d]:[...new Set([m[0],d])]):[d]};
 window.__audit=async keys=>{const out={};for(const k of keys)for(const hp of __poses(k)){const r=await __audit1([k],hp);if(r[k])out[k]=[...new Set([...(out[k]||[]),...r[k]])]}return out};
 /* 화면으로 보고 작은 단상 위가 맞다고 확인한 장면 */
-window.ON_TOP_OK=new Set(['pastor_island','tr_snakes']);   // 배 위·징검다리
+window.ON_TOP_OK=new Set(['pastor_island','tr_snakes','fin_forum']);   // 배 위·징검다리·연단
 /* 배·비행기 동체 안이라 '물체 속'이 정상인 장면 */
 window.INSIDE_OK=new Set(['bar_cruise','spec_halo']);
 window.__audit1=async(keys,pose)=>{
