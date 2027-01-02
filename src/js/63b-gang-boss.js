@@ -78,3 +78,12 @@ CH.gg_order.text=()=>{const t=S.gang?S.gang.tier:1;return t<=2?'선배가 말했
 DEX.push(
   {id:'gang5',cat:'어두운 길',ico:'💼',name:'조직의 간부',rar:3,hint:'정식 조직원에서 한 단계 더 올라서기',desc:'식구들이 박수로 간부 자리를 맡겼다. 책임이 훨씬 무거워졌다.',test:()=>(S.gang&&S.gang.tier>=5)||(S.hist||[]).some(h=>/간부/.test(h)&&/올라섰다/.test(h))},
   {id:'gangturf',cat:'어두운 길',ico:'🗺️',name:'다섯 개의 영역',rar:4,hint:'세력을 키워 영역 5곳 가지기',desc:'지도 위에 다섯 개의 영역이 생겼다. 그만큼 적도 많아졌다.',test:()=>!!S.gangTurf5});
+
+/* 조직을 떠난 뒤(졸업·손 씻기)에 남아 있던 조직 선택창은 걷는다. 맡아 둔 것·이어질 것까지 (합류 제안 두 개는 조직이 없을 때 뜨는 것이라 둔다) */
+(function(){
+  const stale=id=>!!S&&!S.gang&&/^gg_(?!invite|recruit)/.test(String(id||''));
+  hookAround('render','조직-선택-정리',next=>function(){
+    if(S){if(stale(S.pending))S.pending=null;if(stale(S.heldEv))S.heldEv=null;if(S.chainQs)S.chainQs=S.chainQs.filter(q=>!stale(q.id))}
+    return next.apply(this,arguments)});
+  hookAround('chooseOption','조직-선택-정리',next=>function(){if(S&&stale(S.pending)){S.pending=null;render();return}return next.apply(this,arguments)});
+})();
