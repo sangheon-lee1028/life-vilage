@@ -20,8 +20,9 @@ for(const p of HM_PLACES)APPLY.hm_pick[p[0]]=()=>{
   if(S.money>=c)S.money-=c;else{const short=c-S.money;S.money=0;S.debt=(S.debt||0)+short;note=` (여비가 모자라 ${short}만원을 빌렸다)`}
   S.dest=d;S.destCost=c;S.trips=(S.trips||0)+1;S.visited=S.visited||{};S.visited[d]=1;(S.flags=S.flags||{}).honey=1;S.hmDone=d;
   applyFx({happy:14,social:2,mental:3});S.hist.push(`${S.year} 신혼여행 ${p[1].replace(/^\S+\s/,'')}`);
-  try{playD('travel')}catch(e){}
-  return `${pick(p[3])}${note} (행복 +14, 멘탈 +3)`};
+  const story=pick(p[3]),ryo=story.includes('료칸');   // 료칸 이야기면 료칸 방
+  try{if(ryo&&!W3_MAP.hm_ryokan)W3_MAP.hm_ryokan={scene:'ryokan_room',pose:'idle'};playD(ryo?'hm_ryokan':'travel')}catch(e){}
+  return `${story}${note} (행복 +14, 멘탈 +3)`};
 APPLY.hm_pick.skip=()=>{(S.flags=S.flags||{}).honey=1;S.hmDone='skip';applyFx({mental:1});S.hist.push(`${S.year} 신혼여행은 가지 않음`);return '신혼여행은 다음으로 미루기로 했다. 신혼집에서 둘이 라면을 끓여 먹으며 새 시작을 했다.'};
 function honeymoonStep(a,L){
   if(!S.married||S.hmAsked||S.pending||S.over||S.dead)return;

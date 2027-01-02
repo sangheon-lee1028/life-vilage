@@ -68,7 +68,7 @@ const SL_WORK={
  '농구선수':['arena_basketball','nba_finals','jersey_retire','locker_room','physio_room','press_conf','sport_gym','sport_talk_basketball','sport_legend_basketball','bk_streetcourt','bk_freethrow','bk_timeout','bk_buzzer_beater','bk_allstar_dunk'],
  '수영선수':['pool_meet','olympic_aquatics','olympic_podium','locker_room','physio_room','press_conf','sport_swim','sport_talk_swim','sport_legend_swim','sw_dawn_lane','sw_altitude_camp','sw_start_block','sw_open_water','sw_world_record'],
  '장교':['command_post','war_room','briefing_room','armyfield','army_run','off_cadet_drill','off_sandtable','off_joint_landing','mil_range','mil_trench','mil_pt','mil_general','mil_minister','off_carrier','off_parade'],
- '부사관':['training_ground','barracks','armyfield','briefing_room','army_run','nco_rifle_clean','nco_night_guard','mil_range','mil_trench','mil_pt','mil_sgm_party','mil_csm','nco_gop','nco_flood'],
+ '부사관':['training_ground','barracks','armyfield','briefing_room','army_run','nco_rifle_clean','nco_night_guard','mil_range','mil_trench','mil_pt','mil_sgm_party','mil_csm','nco_gop','nco_flood','nco_retire'],
  '특수부대':['sf_firefight','sf_bazooka','sf_northraid','sf_range','sf_jump','sf_survive','sf_brief','sf_infiltrate','sf_battle','army_run','sf_rappel','spec_halo','spec_tanker','spec_mountain'],
  '전투기 조종사':['jet_hangar','jet_cockpit','briefing_room','airshow','jet_flight_training','army_run','jet_instructor','jet_dogfight_kill','jet_wing_cmd','jet_base_strike','jet_escape','jet_centrifuge','jet_night_land','jet_air_refuel']
 };

@@ -88,7 +88,7 @@ function rebuildNpcs(){
 /* ---- 연인·배우자·아이: 함께 걷거나 서 있는 장면에서 주인공 곁에 나타난다 ---- */
 let buddies=[],bkey='';
 const BUDDY_POSES=new Set(['walk','run','idle','peace','wave']);
-const buddyOK=()=>(S.scene==='village'||S.scene.startsWith('travel_')||['park','amuse','mall','airport','playground','photobooth','home_newly','hangang'].includes(S.scene))&&BUDDY_POSES.has(S.pose);
+const buddyOK=()=>(S.scene==='village'||S.scene.startsWith('travel_')||['park','amuse','mall','airport','playground','photobooth','home_newly','ryokan_room','hangang'].includes(S.scene))&&BUDDY_POSES.has(S.pose);
 function rebuildBuddies(t){
   buddies.forEach(b=>disposePerson(b.p));buddies=[];
   if(!t||!t.buddy)return;

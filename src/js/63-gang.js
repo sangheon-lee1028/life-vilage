@@ -6,8 +6,8 @@ const GANG_T=['','일진','교내 짱','조폭 행동대원','조직원','간부
 const GANG_ICO=['','🥊','👑','🕶️','🔱','💼','🏙️'];
 const gAge=()=>S.year-2000;
 const gStudent=()=>['middle','high'].includes(S.stage);
-for(const [sc,po,n] of [['fight_brawl','punch','gang_fight'],['fight_stab','stab','gang_blade'],['gang_hq','idle','gang_hq'],['gang_turf','idle','gang_turf']])W3_MAP[n]={scene:sc,pose:po};
-Object.assign(W3_MOOD,{gang_fight:'dim',gang_blade:'dim',gang_hq:'dim',gang_turf:'night'});
+for(const [sc,po,n] of [['fight_brawl','punch','gang_fight'],['fight_hit','punch','gang_punch'],['fight_stab','stab','gang_blade'],['gang_hq','idle','gang_hq'],['gang_turf','idle','gang_turf']])W3_MAP[n]={scene:sc,pose:po};
+Object.assign(W3_MOOD,{gang_fight:'dim',gang_punch:'dim',gang_blade:'dim',gang_hq:'dim',gang_turf:'night'});
 const gRep=(n)=>{if(S.gang)S.gang.rep=cl(S.gang.rep+n)};
 const gHeat=(n)=>{if(S.gang)S.gang.heat=cl(S.gang.heat+n)};
 const gangWarn=()=>{if(!S.warnedGang){S.warnedGang=1;addLog('※ 이 길은 폭력과 범죄로 이어져요. 맞은 사람에게는 오래 남는 상처가 되고, 처벌·전과·가족과의 단절이 따라와요. 학교폭력은 117, 도움이 필요하면 112·1388로 연락할 수 있어요. (이 이야기에서는 장면을 흉내로만 보여 줘요)','ev')}};
@@ -45,7 +45,7 @@ GGQ('gg_ladder','🏅 위로 올라갈 기회',()=>{const t=S.gang.tier;return t
  ['🤔 아직 이르다고 사양한다','한 걸음 물러서요','',()=>{applyFx({mental:2});gRep(-2);return '"아직 아닙니다."라고 했다. 형은 피식 웃었지만 눈은 웃지 않았다. (멘탈 +2)'}]]);
 /* 오늘 무엇을 할까 (직접 고른 행동) */
 GGQ('gg_do','🥊 오늘의 행동',()=>{const g=S.gang;return `${GANG_ICO[g.tier]} ${GANG_T[g.tier]} · 이름 ${g.rep} · 주목도 ${g.heat}. 오늘은 무엇을 할까?`},[
- ['👊 시비 붙은 상대와 몸싸움','주먹을 흉내 내요 · 이름 ↑ 주목도 ↑','',()=>{const win=fightRoll(.5);const t=gFight(win,'gang_fight');if(S.gang.heat>=70||Math.random()<.12)S._gb=1;return t}],
+ ['👊 시비 붙은 상대와 몸싸움','주먹을 흉내 내요 · 이름 ↑ 주목도 ↑','',()=>{const win=fightRoll(.5);const t=gFight(win,'gang_punch');if(S.gang.heat>=70||Math.random()<.12)S._gb=1;return t}],
  ['🔪 칼을 꺼내 겁을 준다','연극 소품처럼 흉내만 · 위험 ↑↑','',()=>{playD('gang_blade');S.delinq=cl((S.delinq||0)+14);gHeat(26);gRep(4);applyFx({mental:-8,happy:-4});S._gb=Math.random()<.65?2:0;return '짧은 칼을 내밀자 골목이 싸늘하게 굳었다. 상대는 비틀거리며 물러났고, 나는 손이 떨리는 걸 숨겼다. 이건 돌이킬 수 없는 선에 가까웠다. (멘탈 -8, 주목도 ↑↑)'}],
  ['🍻 아지트에서 쉰다','다친 몸을 돌봐요','',()=>{playD('gang_hq');applyFx({health:5,happy:3});gHeat(-8);return '아지트에서 당구를 치며 시간을 보냈다. 웃음소리가 크게 들렸지만 마음은 공허했다. (체력 +5, 주목도 ↓)'}],
  ['🌃 나와바리를 돈다','영역을 확인해요','',()=>{playD('gang_turf');gRep(3);gHeat(3);if(S.gang.tier>=3)applyFx({money:40});return '네온 불빛이 번지는 거리를 천천히 돌았다. 사람들이 길을 비켜 주었다. 그게 힘인지 두려움인지 알 수 없었다. (이름 +3)'}]]);

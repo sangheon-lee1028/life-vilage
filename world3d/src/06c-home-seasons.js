@@ -1,10 +1,6 @@
 /* ===== 🌸☀️🍁⛄ 집 계절 꾸미기: 창밖 풍경과 계절 소품이 S.season 을 따라 바뀐다 ===== */
-(function(){
-  const WIN={rich:{x:0,y:3.4,w:3.2,h:3,D:13},mid:{x:.8,y:3.2,w:2.4,h:2.2,D:11},poor:{x:1.8,y:3.2,w:1.7,h:1.5,D:8}};
-  /* 소품 자리: 침대·책상·주인공 자리를 비켜서 바닥 빈 곳 */
-  const SPOT={rich:{a:[-2.9,-.6],b:[-2.9,2.3],bed:[4.6,1.12,-2.5,4.25,2.4]},
-              mid:{a:[-1.3,-4.4],b:[-3.2,1.9],bed:[3.7,.96,-2.1,2.65,2.4]},
-              poor:{a:[-.2,-3.1],b:[-1.9,1.9],bed:[2.6,.34,-1.2,2.85,2]}};
+/* homeSeason(집, 창 {x,y,z,w,h}, 자리 {a,b,bed}) — 장면으로 만드는 집(신혼집·전셋집)은 나중에 지어지므로 함수로 둔다(05-0190 에서 부른다) */
+function homeSeason(h,W,P){
   const view=season=>(c,w,h)=>{
     const sky=[['#a9d8ff','#eaf6ff'],['#3f9be8','#bfe6ff'],['#ffb470','#ffe6bc'],['#1c2a52','#53679a']][season];
     const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,sky[0]);g.addColorStop(1,sky[1]);c.fillStyle=g;c.fillRect(0,0,w,h);
@@ -21,14 +17,14 @@
       for(let i=0;i<70;i++)dot((i*71)%w,(i*43)%h,2+i%3,'#fff')}
     c.fillStyle='#fff';c.fillRect(w/2-4,0,8,h);c.fillRect(0,h*.5-4,w,8)};
 
-  /* 집은 이미 만들어진 뒤라 바로 얹고 tick 을 이어 붙인다 */
-  for(const tier of['rich','mid','poor'])((fn)=>{const h=WORLD.home[tier],prev=h.tick,fns=[];fn(h.root,f=>fns.push(f));h.tick=(T,pose,me)=>{if(prev)prev(T,pose,me);for(const f of fns)f(T,pose,me)}})((root,onTick)=>{
-    const W=WIN[tier],P=SPOT[tier],G=[0,1,2,3].map(()=>{const g=new THREE.Group();g.visible=false;root.add(g);return g});
+  const root=h.root,prev=h.tick,fns=[],onTick=f=>fns.push(f);
+  h.tick=(T,pose,me)=>{if(prev)prev(T,pose,me);for(const f of fns)f(T,pose,me)};
+  const G=[0,1,2,3].map(()=>{const g=new THREE.Group();g.visible=false;root.add(g);return g});
     const add=(g,geo,col,x,y,z,em)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:col,emissive:em||0}));m.position.set(x,y,z);m.castShadow=true;g.add(m);return m};
     const box=(g,w,h,d,col,x,y,z,em)=>add(g,new THREE.BoxGeometry(w,h,d),col,x,y,z,em);
     const ball=(g,r,col,x,y,z,em)=>add(g,new THREE.SphereGeometry(r,12,10),col,x,y,z,em);
     const cyl=(g,r1,r2,h,col,x,y,z,em)=>add(g,new THREE.CylinderGeometry(r1,r2,h,16),col,x,y,z,em);
-    G.forEach((g,s)=>canvasPlane(W.w,W.h,Math.round(W.w*128),Math.round(W.h*128),view(s),g,W.x,W.y,-W.D/2+.2));
+    G.forEach((g,s)=>canvasPlane(W.w,W.h,Math.round(W.w*128),Math.round(W.h*128),view(s),g,W.x,W.y,W.z));
     const stool=(g,x,z)=>{cyl(g,.42,.42,.08,0xc89a6a,x,.62,z);cyl(g,.07,.1,.6,0x8a5a3a,x,.3,z)};
     const blanket=(g,col,trim)=>{const [x,y,z,w,d]=P.bed;box(g,w,.14,d,col,x,y+.07,z);box(g,w,.16,.24,trim,x,y+.09,z-d/2)};
     const [ax,az]=P.a,[bx,bz]=P.b;
@@ -53,5 +49,8 @@
       stool(g,ax,az);cyl(g,.34,.34,.06,0xe8e0d0,ax,.69,az);for(let i=0;i<5;i++){const a=i*1.26,r=i?.18:0;ball(g,.11,0xffa020,ax+Math.cos(a)*r,.82+(i?0:.12),az+Math.sin(a)*r)}
       blanket(g,0xb83a3a,0xf4f0e8);const [x,y,z,w,d]=P.bed;for(let i=-1;i<=1;i++)box(g,w+.02,.02,.14,0xf4d0a0,x,y+.15,z+i*d*.25)}
     onTick(T=>{const s=S.season|0;G.forEach((g,i)=>g.visible=i===s);fan.rotation.z=T*11;if(s===3)glowL.intensity=.85+.15*Math.sin(T*7)});
-  });
-})();
+}
+/* 기본 집 3곳 — 소품 자리(a 작은 받침, b 바닥)는 침대·책상·주인공 자리를 비켜서 */
+homeSeason(WORLD.home.rich,{x:0,y:3.4,z:-6.3,w:3.2,h:3},{a:[-2.9,-.6],b:[-2.9,2.3],bed:[4.6,1.12,-2.5,4.25,2.4]});
+homeSeason(WORLD.home.mid,{x:.8,y:3.2,z:-5.3,w:2.4,h:2.2},{a:[-1.3,-4.4],b:[-3.2,1.9],bed:[3.7,.96,-2.1,2.65,2.4]});
+homeSeason(WORLD.home.poor,{x:1.8,y:3.2,z:-3.8,w:1.7,h:1.5},{a:[-.2,-3.1],b:[-1.9,1.9],bed:[2.6,.34,-1.2,2.85,2]});
