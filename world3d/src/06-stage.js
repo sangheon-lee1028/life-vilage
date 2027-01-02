@@ -186,6 +186,7 @@ function gpuTrim(){const o=S.scene==='village'?null:sceneObj();if(!o)return;
   while(GPU_SEEN.length>GPU_KEEP){const old=GPU_SEEN.shift();
     for(const s of [old,old.vx&&old.base]){if(!s||GPU_SEEN.some(k=>k===s||k.base===s))continue;gpuFree(s.root);(s.npcs||[]).forEach(n=>gpuFree(n.p.g))}}}
 function showScene(){gpuTrim();showSceneBase();hevLights();const o=sceneObj(),x=o?o.cx:0;rimLight.position.set(x-14,9,-4);rimLight.target.position.set(x,0,4);rimLight.intensity=S.scene==='village'?.1:.22*Math.min(1,hemi.intensity)}
+const darkBg=c=>.299*(c>>16&255)+.587*(c>>8&255)+.114*(c&255)<50;
 function showSceneBase(){
   village.visible=S.scene==='village'&&!S.city;city.visible=S.scene==='village'&&!!S.city;if(S.city)setCityLevel(S.city);if(typeof emgGroup!=='undefined')emgGroup.visible=S.scene==='village';showHouse(S.wealth);
   for(const t in WORLD.home)WORLD.home[t].root.visible=(S.scene==='home'&&t===S.wealth);
@@ -214,7 +215,8 @@ function showSceneBase(){
   else if(S.mood==='space'){scene.background.setHex(0x000003);scene.fog.color.setHex(0x000003);scene.fog.near=60;scene.fog.far=170;hemi.intensity*=.28;hemi.color.setHex(0x8899cc);sun.intensity*=1.25;sun.color.setHex(0xfff4e0)}   // 우주: 칠흑 같은 하늘, 강한 직사광
   else if(S.mood==='dim'){hemi.intensity*=.55;sun.intensity*=.45;sun.color.setHex(0xe8c8a0)}
   /* 🌅 실내의 아침·저녁·밤: 분위기(mood)가 없는 장면만 빛 색을 바꾼다. 밤에도 등은 그대로라 불빛이 따뜻하게 남는다 */
-  else if(S.tod&&o&&(o.bg!=null||S.scene==='home')){const T=[null,[0xcfe2ff,.35,0xe8f0ff,1,0xfff0d0,.95],[0xf0a878,.5,0xffd0b0,.86,0xffa860,.9],[0x1a2244,.75,0xaab4ff,.64,0xb8c4ff,.5]][S.tod];
+  /* 원래 어두운 장면(밤·동굴·뒷골목)은 더 어둡게 하지 않는다 */
+  else if(S.tod&&o&&(o.bg!=null?!darkBg(o.bg):S.scene==='home')){const T=[null,[0xcfe2ff,.35,0xe8f0ff,1,0xfff0d0,.95],[0xf0a878,.5,0xffd0b0,.86,0xffa860,.9],[0x1a2244,.72,0xb4beff,.76,0xc2ccff,.66]][S.tod];
     scene.background.lerp(new THREE.Color(T[0]),T[1]);scene.fog.color.copy(scene.background);hemi.color.setHex(T[2]);hemi.intensity*=T[3];sun.color.setHex(T[4]);sun.intensity*=T[5]}
 }
 /* 🪑 겹침 정리: 장면을 처음 열 때 한 번. 가구에 파묻히거나 서로 겹친 사람은 옆 빈자리로 옮기고,

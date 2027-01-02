@@ -2,8 +2,10 @@
  * 4~5단계에서만 나오던 일터 장면을 초반에도 볼 수 있게 한다. 직업마다 한 단계에 한 번, 통틀어 두 번까지. */
 (function(){
   /* 지금 직업에서 견학 갈 만한 곳: 4단계부터 나오는 장면, 없으면 3단계 장면 */
-  const spots=t=>{const plan=SL_STAGE_PLAN[t],pool=SL_WORK[t];if(!plan||!pool)return [];
-    const from=n=>pool.filter(x=>plan[x]&&Math.min(...plan[x])>=n&&!/retire|spaceship|space_/.test(x));
+  /* 변호사는 자기 단계가 2까지라, 법조 사다리 윗자리(검사·판사)의 일터를 구경한다 */
+  const UP={'변호사':['검사','판사']};
+  const spots=t=>{const from=n=>(UP[t]||[t]).flatMap(j=>{const plan=SL_STAGE_PLAN[j]||{};
+      return (SL_WORK[j]||[]).filter(x=>plan[x]&&Math.min(...plan[x])>=n&&!/retire|spaceship|space_/.test(x)).map(scene=>({scene,job:j,min:Math.min(...plan[scene])}))});
     const hi=from(4);return hi.length?hi:from(3)};
   CH.job_tour={title:'👀 선배가 구경 가자고 한다',grid:1,
     text:s=>`${s.name}의 일솜씨를 눈여겨본 선배가 말했다. "${(s.tourAt||{}).who||'윗자리'} 일하는 데, 한번 따라와 볼래? 미리 봐 두면 다를 거야."`,
@@ -26,8 +28,8 @@
       const t=S.job.title,lv=rtOf(t).lv,key=t+':'+lv;S.tour=S.tour||{};
       if(lv>1||S.tour[key]||Object.keys(S.tour).length>=2||Math.random()>.08)return;
       const list=spots(t);if(!list.length)return;
-      const scene=list[Math.floor(Math.random()*list.length)],min=Math.min(...SL_STAGE_PLAN[t][scene]),st=ROUTES[t].stages;
-      S.tourAt={key,scene,who:st[Math.min(st.length,min)-1]};S.pending='job_tour';
+      const at=list[Math.floor(Math.random()*list.length)],st=ROUTES[at.job].stages;
+      S.tourAt={key,scene:at.scene,who:st[Math.min(st.length,at.min)-1]};S.pending='job_tour';
     }catch(e){console.warn('job-tour',e)}
   });
 })();
