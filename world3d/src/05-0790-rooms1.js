@@ -21,7 +21,7 @@ const rmSP=(D)=>({stand:{x:0,y:0,z:D*.1,yaw:.6},sit:{x:0,y:0,z:D*.1,yaw:.6}});
     const l=new THREE.PointLight(0x4a9aff,1.1,18);l.position.set(0,3,0);root.add(l);const o=SCENES.server_room;o.tick=T=>ms.forEach((m,i)=>m.visible=Math.sin(T*4+i*1.7)>-.4)})();
   /* 🏢 회의실 */
   (function(){const {root,B}=rmR('meeting_room',15,11,4,0xb8a888,0xe8e4dc,0xcfc6aa,'carpet');rmTable(B,0,-1.2,8,2.6,0x5a3e28);
-    for(let i=0;i<5;i++){chair(root,-3.2+i*1.6,-3,0x3a3e48,0x3a3e48);}for(let i=0;i<5;i++){const c=new THREE.Group();chair(root,-3.2+i*1.6,.6,0x3a3e48,0x3a3e48)}
+    for(let i=0;i<5;i++){chair(root,-3.2+i*1.6,-3,0x3a3e48,0x3a3e48).rotation.y=Math.PI;/* 탁자 뒤쪽 의자는 탁자를 보게 */}for(let i=0;i<5;i++){const c=new THREE.Group();chair(root,-3.2+i*1.6,.6,0x3a3e48,0x3a3e48)}
     canvasPlane(5,2.6,500,260,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#2a5aaa';for(let i=0;i<6;i++)c.fillRect(40+i*72,h-30-(40+i*24),46,40+i*24);c.fillStyle='#333';c.font='bold 26px sans-serif';c.fillText('Q3 REVIEW',30,40)},root,0,2.5,-5.3);
     rmWin(B,-7.45,2.4,-2,.2,2.2,0x9fd3f2);B(.1,.1,1,0x333,-7,.9,3);B(1.4,.8,.2,0xdddddd,5.5,1.4,-5.3,{ns:true})})();
   /* 📚 서재 */
