@@ -54,6 +54,7 @@ function chair(root,x,z,seat,back){   // 앉는 사람이 -z 를 보고 앉는 �
     propRod(g,.038,.046,.62,fr,dx,.76,.37);propRod(g,.048,.048,.04,propShade(b,1.15),dx,1.08,.37);
     box(.035,.035,.44,0x4a3830,dx,.15,.13,g,{ns:true})}
   box(.66,.16,.07,b,0,.99,.38,g);box(.46,.17,.055,b,0,.8,.38,g);
+  return g;
 }
 function schoolChair(root,x,z,col){   // 어른 몸 크기에 맞춘 학교 의자(앉는 사람이 -z 를 본다). (x,z)는 앉은 사람 자리, 앉는 면 높이 .54 = 기본 앉은 자세의 엉덩이 높이. 방석 앞끝은 다리 뒤(z-.13)
   const g=new THREE.Group();g.position.set(x,0,z);g.userData.chair=1;root.add(g);

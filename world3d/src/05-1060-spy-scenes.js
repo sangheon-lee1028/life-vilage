@@ -11,7 +11,7 @@
     B(3.4,2,.1,0x8a6a42,-1.4,1.9,zb+.1,{ns:true});canvasPlane(3.2,1.8,320,180,(c,cw,ch)=>{c.fillStyle='#b8905a';c.fillRect(0,0,cw,ch);c.strokeStyle='#c83a3a';c.lineWidth=3;const pts=[[40,40],[140,100],[230,50],[110,150],[280,140]];c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();for(const p of pts){c.fillStyle='#f4f4f4';c.fillRect(p[0]-16,p[1]-20,32,40);c.fillStyle='#555';c.fillRect(p[0]-12,p[1]-16,24,22)}},k.root,-1.4,1.9,zb+.2);
     B(2,2,.1,0x1a1a22,4.2,1.9,zb+.1,{ns:true});for(let i=0;i<9;i++)glow(1.7,.1,.05,0x4a5a8a,4.2,1.15+i*.2,zb+.18,k.root);
     B(1,.8,.6,0x3a3a3a,-2.2,.4,1.8);B(.9,.1,.5,0x8a8a92,-2.2,.85,1.8,{ns:true});B(.4,.3,.3,0xe8e0c8,2.4,.15,1.4,{ns:true});B(.4,.3,.3,0xe8e0c8,2.9,.15,1.6,{ns:true});
-    k.npc(1.6,-1.8,PI,'sit',true,34,Object.assign(GKSPY(),{}));k.npc(5,-.8,-PI*.5,'idle',false,29,GKSPY());
+    k.npc(1.6,-1.2,PI,'sit',true,34,Object.assign(GKSPY(),{}));k.npc(5,-.8,-PI*.5,'idle',false,29,GKSPY());
   })();
   (function(){   // 잠복 차량
     const k=GK('stakeout',11,6,3,0x2a2a32,0x3a3a44,0x1a1a22,'concrete',{pos:[5.4,3.6,6.4],look:[0,1,-.4]},{hemi:.85,sun:.28},0x161622);const {B,M,zb}=k;
@@ -42,7 +42,7 @@
     for(const x of[-3.4,.4]){B(.2,.14,.2,0x2a2a2a,x+.8,.9,-.6,{ns:true});B(.04,.4,.04,0x2a2a2a,x+.8,1.1,-.6,{ns:true});k.lamp(x+.8,1.4,-.5,0xffd890,.5,4)}
     for(let i=0;i<4;i++)B(1,1.2,.8,0xe8e0c8,-5.2+(i%2)*1.1,.6+Math.floor(i/2)*1.2,-3.1,{ns:true});
     k.sign('암호 해독실',5,3.1,zb+.1,2.6,.5,'#fff','#2a2a3a',26);
-    k.npc(-3.4,.5,PI,'sit',true,40,GKOUT(0x6a6a72,0x2a2a32,{jacket:0xe8e8f0}));k.npc(.4,.5,PI,'sit',false,31,GKSPY());k.npc(3.2,-.8,PI,'idle',true,52,GKSPY());
+    k.npc(-3.4,.7,PI,'sit',true,40,GKOUT(0x6a6a72,0x2a2a32,{jacket:0xe8e8f0}));k.npc(.4,.7,PI,'sit',false,31,GKSPY());k.npc(3.2,-.8,PI,'idle',true,52,GKSPY());
   })();
   (function(){   // 국경 검문소
     const k=GK('border_check',18,10,5.4,0x4a4a52,0x2a3a5a,0x3a3a46,'concrete',{pos:[10.8,5,8.6],look:[0,1.2,-.4]},{hemi:.6,sun:.2},0x141c2c);const {B,M,zb}=k;

@@ -73,7 +73,7 @@
     /* 작은 무대 */
     B(8,1,3,0x2a2a3a,0,.5,-7.6);B(8.2,.06,3.2,0x8a1a2a,0,1.03,-7.6,{ns:true});
     /* 빈백에 앉은 관객 + 응원봉 */
-    const pts=[];for(let r=0;r<4;r++)for(let i=0;i<9;i++){const x=-12+i*3+(r%2)*1.2,z=-2+r*2.8;SPH(k,.7,PAL[(i+r)%8],x,.35,z+.1);if((i+r)%3!==2){k.npc(x,z,PI,'sit',(i+r)%2===0,18+((i*7+r*5)%40),CAS(PAL[(i+r+3)%8]));pts.push([x,1.4,z])}}
+    const pts=[];for(let r=0;r<4;r++)for(let i=0;i<9;i++){const x=-12+i*3+(r%2)*1.2,z=-2+r*2.8;{const c=PAL[(i+r)%8];SPH(k,.55,c,x,.26,z+.16).scale.set(1,.56,.66);/* 앉는 방석 */SPH(k,.38,c,x,.5,z+.54)}/* 등받이 쿠션 */if((i+r)%3!==2){k.npc(x,z,PI,'sit',(i+r)%2===0,18+((i*7+r*5)%40),CAS(PAL[(i+r+3)%8]));pts.push([x,1.4,z])}}
     LIGHTSTICKS(k,pts,0xff6aa8);
     /* 전구 줄 */
     for(let i=0;i<30;i++)glow(.2,.2,.2,0xfff0b0,-15+i,5.4-Math.sin(i/29*PI)*1.2,6,k.root);
