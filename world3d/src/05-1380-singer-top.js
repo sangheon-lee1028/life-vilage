@@ -14,7 +14,7 @@
 
   /* ===== 🎤 1~2단계: 오디션 예선 — 번호표를 단 참가자, 심사위원 셋 ===== */
   (function(){
-    const k=init(GK('singer_audition',20,14,5,0x8a8a94,0xe8e8ec,0x3a3a46,'concrete',{pos:[10,6,9],look:[0,1.2,-2]},{hemi:.95,sun:.45},0xe8e8ec));const{B,M,zb}=k;
+    const k=init(GK('singer_audition',20,14,5,0x8a8a94,0xe8e8ec,0x3a3a46,'concrete',{pos:[10,6,9],look:[0,1.2,-2]},{hemi:.95,sun:.45},0xe8e8ec));const{B,M,zb}=k;Object.assign(k.o.spots.stand,{x:3,z:2.4});Object.assign(k.o.spots.sit,{x:3,z:2.4});
     k.sign('○○ 오디션 · 1차 예선',0,4,zb+.2,7,.8,'#fff','#8a3ac8',32);
     B(5,.9,1.2,0x2a2a32,0,.45,1.4);for(let i=0;i<3;i++){const x=-1.6+i*1.6;k.chair(x,2.4,0x14141a);k.npc(x,2.4,PI,'sit',i!==1,38+i*6,i===1?DRESS(0x14141a):SUIT(0x2a2a3a));B(.4,.3,.04,0xf4f4f6,x,1.05,1,{ns:true})}
     B(1.4,.04,1.4,0xf4d83a,0,.02,-2.4,{ns:true});mic(k,0,-2);const me=k.npc(0,-2.6,0,'idle',true,19,STAR(0x3a6ae8));k.sign('No.247',0,1.15,-2.42,.5,.3,'#14141a','#fff',16);

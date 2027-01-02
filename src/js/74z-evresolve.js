@@ -32,6 +32,7 @@
    *    이미 이은 줄은 다시 하지 않는다. 처음 한 번만 못 찾은 줄을 EVMISS 에 적는다. */
   let n=0,first=true;const linked=new Set();
   function resolve(){
+  evSpread();
   EVD.forEach((row,ri)=>{if(linked.has(ri))return;const [job,qt,spec]=row;
     const ids=job===null?[qt]:[...(JSTORY[job]||[]).map(q=>q.id),...((RTID[job]||[]).filter(Boolean))];
     const id=job===null?(CH[qt]?qt:null):ids.find(i=>CH[i]&&CH[i].title.includes(qt));

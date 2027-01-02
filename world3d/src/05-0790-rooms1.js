@@ -43,7 +43,7 @@ const rmSP=(D)=>({stand:{x:0,y:0,z:D*.1,yaw:.6},sit:{x:0,y:0,z:D*.1,yaw:.6}});
     const l=new THREE.PointLight(0xffe8c0,1.6,10);l.position.set(0,2.6,-.4);root.add(l);glow(1.1,.12,.5,0xfff8e0,0,3.1,-.4,root)})();
   /* 🎓 세미나홀 */
   (function(){const {root,B}=rmR('seminar_hall',18,13,5,0x5a4a38,0x8a7a68,0x4a3a28,'carpet');B(8,.5,3,0x3a2e22,0,.25,-4.4);B(1.4,1.3,.8,0x5a3a22,-1.6,1.1,-4.2);canvasPlane(7,3.4,490,238,(c,w,h)=>{c.fillStyle='#10223c';c.fillRect(0,0,w,h);c.fillStyle='#ffd23f';c.font='bold 44px sans-serif';c.textAlign='center';c.fillText('SEMINAR 2026',w/2,80);c.fillStyle='#7bdcff';c.fillRect(70,120,350,8);c.fillRect(70,150,250,8)},root,0,3.4,-6.2);
-    for(let r=0;r<4;r++)for(let i=0;i<7;i++){B(.9,.5,.8,0x3a4a6a,-5.4+i*1.8,.25,.8+r*1.7,{ns:true});B(.9,.5,.15,0x3a4a6a,-5.4+i*1.8,.75,1.15+r*1.7,{ns:true})}
+    for(let r=0;r<4;r++)for(let i=0;i<7;i++){B(.7,.5,.52,0x3a4a6a,-5.4+i*1.8,.25,.89+r*1.7,{ns:true});B(.7,.5,.13,0x3a4a6a,-5.4+i*1.8,.75,1.12+r*1.7,{ns:true})}
     Object.assign(SCENES.seminar_hall.spots.sit,{z:.85,yaw:Math.PI,h:.5})})();   // 주인공도 가운데 의자에 앉는다
   /* 📰 기자실 */
   (function(){const {root,B}=rmR('press_room',15,11,3.8,0x8a8e98,0xc8ccd4,0x6a6e78,'carpet');for(let r=0;r<2;r++)for(let i=0;i<4;i++){rmDesk(B,-5+i*3,-3.4+r*3.4,0x9a9aa8);chair(root,-5+i*3,-2.6+r*3.4,0x3a3e48,0x3a3e48)}

@@ -293,7 +293,51 @@ function tSunk(o){const mode=SUNK[o.key];if(!mode)return;const cx=o.cx||0,bodies
         tRay.set(new THREE.Vector3(nx,y+.5,nz),DOWN);tRay.far=1;const g=tRay.intersectObjects(ms,false)[0];if(!g||Math.abs(g.point.y-y)>.3)continue;
         if(others.some(t=>Math.hypot(t.x-nx,t.z-nz)<.55&&Math.abs(t.y-g.point.y)<.9)||hit(nx,g.point.y,nz,w.s)||tStandBad(ms,nx,g.point.y,nz,w.s))continue;
         w.pos.x=nx-w.ox;w.pos.z=nz;w.pos.y=g.point.y;done=true}if(done)break}}}
+/* 🪑 의자(chair · schoolChair)는 앉은 사람과 같은 쪽을 보게 돌린다: 등받이가 앞에 오면 다리가 의자에 박힌다 */
+function faceChairs(o){
+  if(o.chairsFaced)return;const cs=[];o.root.traverse(m=>{if(m.userData.chair)cs.push(m)});if(!cs.length)return;
+  const sit=(o.npcs||[]).filter(n=>SITP[n.pose]).map(n=>[n.p.g.position.x,n.p.g.position.z,n.p.g.rotation.y]),st=o.spots&&o.spots.sit;if(st)sit.push([(o.cx||0)+st.x,st.z,st.yaw||0]);
+  const v=new THREE.Vector3(),q=new THREE.Quaternion(),e=new THREE.Euler(0,0,0,'YXZ');o.root.updateWorldMatrix(true,true);
+  for(const c of cs){c.getWorldPosition(v);const s=sit.find(p=>Math.hypot(p[0]-v.x,p[1]-v.z)<.35);if(!s)continue;e.setFromQuaternion(c.parent.getWorldQuaternion(q));c.rotation.y=s[2]-Math.PI-e.y}
+  o.chairsFaced=1}
+/* 🪑 장면마다 따로 그린 의자·긴 의자: 앉은 사람 앞으로 튀어나온 방석은 다리 뒤(.13)까지만 남기고, 가는 앞다리는 뒤로 민다. 사람 자리는 건드리지 않는다 */
+const NOFIT=new Set('press_room celeb_date negotiation_room vet_group magic_cruise counsel_athlete counsel_astronaut cook_world_contest piano_lounge_gig barista_medal acro_water_circus hair_volunteer bk_timeout'.split(' '));   // 자동으로 줄이면 배치 검사에 걸리는 장면
+function fitSeats(o){
+  if(o.seatsFit||NOFIT.has(o.key))return;o.seatsFit=1;
+  const st=o.spots&&o.spots.sit,sit=(o.npcs||[]).filter(n=>SITP[n.pose]).map(n=>{const g=n.p.g;return{x:g.position.x,y:g.position.y,z:g.position.z,yaw:g.rotation.y,s:g.scale.x}});
+  if(!sit.length)return;
+  if(st)sit.push({x:(o.cx||0)+st.x,y:(st.h||.54)-.54,z:st.z,yaw:st.yaw||0,s:1});
+  o.root.updateWorldMatrix(true,true);
+  const ms=[];o.root.traverse(m=>{if(m.isMesh&&m.geometry&&!m.isInstancedMesh&&!m.userData.fx){const b=new THREE.Box3().setFromObject(m);if(b.max.y-b.min.y<=.56&&b.max.y<6)ms.push({m,b})}});
+  const dir=p=>{const sx=Math.sin(p.yaw),cz=Math.cos(p.yaw);return Math.abs(sx)>.97?['x',Math.sign(sx),'z']:Math.abs(cz)>.97?['z',Math.sign(cz),'x']:null};
+  const wp=new THREE.Vector3(),q=new THREE.Quaternion(),ax=new THREE.Vector3();
+  const slide=(m,a,d)=>{m.getWorldPosition(wp);wp[a]+=d;m.position.copy(m.parent.worldToLocal(wp));m.updateMatrix();m.updateMatrixWorld(true)};
+  const done=new Set();
+  /* 비스듬히 앉는 자리(둥글게 놓은 의자): 네모 걸상을 앉은 방향으로 돌리고 다리 뒤로 줄인다 */
+  for(const p of sit){if(dir(p))continue;const hip=p.y+.7*p.s;
+    for(const{m,b}of ms){const sx=b.max.x-b.min.x,sz=b.max.z-b.min.z,g=m.geometry.parameters;
+      if(done.has(m)||!g||!g.depth||b.max.y<hip-.24||b.max.y>hip+.08||sx<.3||sz<.3||sx>1.7||sz>1.7||Math.hypot((b.min.x+b.max.x)/2-p.x,(b.min.z+b.max.z)/2-p.z)>.15)continue;
+      m.parent.getWorldQuaternion(q);m.quaternion.copy(q.invert()).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),p.yaw));
+      m.scale.set(m.scale.x*Math.min(1,.7*p.s/(g.width*m.scale.x)),m.scale.y,m.scale.z*Math.min(1,.5*p.s/(g.depth*m.scale.z)));
+      m.getWorldPosition(wp);wp.x=p.x-Math.sin(p.yaw)*.12*p.s;wp.z=p.z-Math.cos(p.yaw)*.12*p.s;m.position.copy(m.parent.worldToLocal(wp));m.updateMatrix();m.updateMatrixWorld(true);done.add(m)}}
+  for(const p of sit){const D=dir(p);if(!D)continue;const[a,sg,w]=D,hip=p.y+.7*p.s,keep=.13*p.s;
+    for(const e of ms){const{m,b}=e;if(done.has(m))continue;
+      const top=b.max.y,len=b.max[a]-b.min[a],wid=b.max[w]-b.min[w];
+      if(top<hip-.24||top>hip+.08||len<.3||len>1.65||wid<.4||wid>24)continue;
+      if(p[w]<b.min[w]-.05||p[w]>b.max[w]+.05||p[a]<b.min[a]-.05||p[a]>b.max[a]+.05)continue;
+      const front=sg>0?b.max[a]-p[a]:p[a]-b.min[a],cut=front-keep;if(cut<.03)continue;if(len-cut<.25){if(len<=1){slide(m,a,-sg*cut);done.add(m)}continue}   // 긴 의자 뒤 끝에 걸터앉은 자리는 통째로 뒤로 민다
+      m.getWorldQuaternion(q);ax.set(a==='x'?1:0,0,a==='z'?1:0).applyQuaternion(q.invert());
+      const i=Math.abs(ax.x)>.9?'x':Math.abs(ax.z)>.9?'z':Math.abs(ax.y)>.9?'y':null;if(!i)continue;
+      m.scale[i]*=(len-cut)/len;slide(m,a,-sg*cut/2);done.add(m);
+      for(const l of ms){const c=l.b;if(done.has(l.m)||c.max.x-c.min.x>.17||c.max.z-c.min.z>.17||c.max.y>top+.02)continue;
+        const lx=(c.min[a]+c.max[a])/2,lw=(c.min[w]+c.max[w])/2;if(lw<b.min[w]-.05||lw>b.max[w]+.05||lx<b.min[a]-.05||lx>b.max[a]+.05)continue;
+        const f=(lx-p[a])*sg;if(f>.1*p.s){slide(l.m,a,-sg*(f-.09*p.s));done.add(l.m)}}
+    }
+  }
+}
+window.__seatFix=o=>{faceChairs(o);fitSeats(o)};
 function tidyScene(o){
+  if(o&&o.root&&!o.vx)faceChairs(o);
   if(!o||!o.root||o.vx||o.noTidy||!o.npcs&&!o.spots)return;
   if(!window.__TIDY_LIVE){if(o.baked)return;const d=tBakeGet(o);if(d){tBakeApply(o,d);return}}   // 게임: 저장된 결과를 놓고 끝. 저장본이 없거나 장면이 달라졌으면 예전처럼 직접 계산한다
   const nm=tMeshes(o).length;if(o.tidied&&o.tidyN===nm)return;   // 소품이 나중에 더 붙으면(메시 수가 달라지면) 다시 정리한다
@@ -614,7 +658,7 @@ function aimCamera(snap){
 const PLACE_N=new Proxy({village:'마을',home:'집',school:'학교',pcbang:'PC방',office:'회사',campus:'대학교',barracks:'생활관',armyfield:'연병장',sport_gym:'헬스장',sport_soccer:'축구장',sport_baseball:'야구장',sport_basketball:'농구장',sport_swim:'수영장',sport_run:'강변 트랙',travel_kr:'한옥마을',travel_jp:'일본',travel_cn:'중국',travel_eu:'유럽',travel_eg:'이집트',travel_us:'미국',travel_ru:'러시아',travel_br:'브라질',travel_au:'호주'},{get:(t,k)=>t[k]||k});
 function caption(){if(hooks.onChange)hooks.onChange(S)}
 function refresh(snap){
-  showScene();applySeason();{const o=S.scene==='village'?null:sceneObj();if(o){dressScene(o.root,o);if(o.vx&&o.base)dressScene(o.base.root,o.base)}else if(S.scene==='village')dressScene(S.city?city:village);if(o&&!o.follow){tidyScene(o.vx?o.base:o);fitGround(o.vx?o.base:o)}tidyKit(o);place();meSeat(o);hideIdleStools(o)}applyExpr();aimCamera(snap);caption();
+  showScene();applySeason();{const o=S.scene==='village'?null:sceneObj();if(o){dressScene(o.root,o);if(o.vx&&o.base)dressScene(o.base.root,o.base)}else if(S.scene==='village')dressScene(S.city?city:village);if(o&&!o.follow){tidyScene(o.vx?o.base:o);fitSeats(o.vx?o.base:o);fitGround(o.vx?o.base:o)}tidyKit(o);place();meSeat(o);hideIdleStools(o)}applyExpr();aimCamera(snap);caption();
 }
 
 

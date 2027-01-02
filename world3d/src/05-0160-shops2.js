@@ -19,7 +19,7 @@ const stool=(B,x,z,c)=>{B(.5,.1,.5,c,x,.71,z);B(.42,.04,.42,0x4a4a52,x,.64,z,{ns
   for(let i=0;i<5;i++)B(.5,.7,.5,0x3f7a4a,-6.6+i*.55,.4,-4,{ns:true});B(3,2.6,.2,0x2a2a30,-5.6,1.3,-4.7);
   // 숯불 테이블 6개: 환풍 후드
   for(const [x,z] of[[-5,1.8],[-1.5,1.4],[2,1.8],[-4.6,-1.4],[-1,-1.6],[2.6,-1.4]]){B(1.8,.14,1.4,0x8a6a4a,x,.98,z);B(.2,.95,.2,0x4a3a2a,x,.5,z,{ns:true});B(.7,.12,.7,0x2a2a30,x,1.08,z);glow(.55,.05,.55,0xff4a1a,x,1.15,z,root);B(.14,1.5,.14,0x888,x,2.8,z,{ns:true});B(1.4,.45,1.2,0x888,x,2.2,z,{ns:true});
-    for(const dz of[-1.1,1.1])B(1.6,.4,.5,0x8a3a2a,x,.4,z+dz,{ns:true})}
+    for(const dz of[-1.1,1.1])B(1.6,.4,.4,0x8a3a2a,x,.4,z+dz*1.14,{ns:true})}
   addNpc(sc,-5,2.8,Math.PI,{pose:'sit',age:34});addNpc(sc,-1.5,.2,0,{pose:'sit',age:29,male:false});addNpc(sc,2.6,-2.5,Math.PI,{pose:'sit',age:40});addNpc(sc,2,2.9,Math.PI,{pose:'sit',age:31,male:false});addNpc(sc,-4.6,-.3,0,{pose:'sit',age:33});
 })();
 /* ---- 감성 카페: 식물 · 쇼케이스 · 소파 · 책장 · 큰 창 ---- */

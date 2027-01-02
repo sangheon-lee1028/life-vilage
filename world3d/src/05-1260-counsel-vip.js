@@ -40,7 +40,7 @@
     B(5.6,3.4,.15,0x14141a,6,2.6,-4.2,{ns:true});canvasPlane(5.4,3.2,540,320,(c,w,h)=>{c.fillStyle='#0a1a2e';c.fillRect(0,0,w,h);c.fillStyle='#cfe8ff';c.font='bold 34px sans-serif';c.textAlign='center';c.fillText('들숨 4초 · 멈춤 4초 · 날숨 6초',w/2,40)},k.root,6,2.6,-4.1);
     const ring=M(new THREE.TorusGeometry(.8,.08,10,30),0x6af0ff,6,2.4,-4);const dot=G(.5,.5,.05,0x6af0ff,6,2.4,-4,k.root);
     k.sign('결승 D-DAY',-8,5.5,zb+.95,3,.7,'#ff4a4a','#14141a',30);
-    for(let r=0;r<2;r++){B(9,.5,.8,0x8a6a4a,-1.5,.25,-1.2+r*2.4);for(let i=0;i<5;i++){const x=-5+i*1.8,z=-1.2+r*2.4;k.npc(x,z,face(x,z,6,-4),r===0&&i===2?'idle':'sit',(i+r)%2===0,19+i*2+r,GKOUT(0xf4f4f6,0xc83a3a,{jacket:(i+r)%2?0xc83a3a:0xf4f4f6}))}}
+    for(let r=0;r<2;r++){for(let i=0;i<5;i++){const x=-5+i*1.8,z=-1.2+r*2.4;const ya=face(x,z,6,-4);if(!(r===0&&i===2))B(.66,.5,.46,0x8a6a4a,x-Math.sin(ya)*.12,.25,z-Math.cos(ya)*.12).rotation.y=ya;/* 화면 쪽으로 돌린 걸상 */k.npc(x,z,ya,r===0&&i===2?'idle':'sit',(i+r)%2===0,19+i*2+r,GKOUT(0xf4f4f6,0xc83a3a,{jacket:(i+r)%2?0xc83a3a:0xf4f4f6}))}}
     k.npc(4,-3,face(4,-3,-1,0),'wave',false,46,COUN());
     k.npc(-10,4,PI*.8,'idle',true,52,GKOUT(0x2a4a9a,0x2a2a3a,{jacket:0x2a4a9a}));
     for(let i=0;i<5;i++)B(.3,.5,.3,0x3aa8e8,9+i*.4,.25,3.5,{ns:true});

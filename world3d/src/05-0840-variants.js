@@ -10,7 +10,10 @@ const vxSuit=(c,t)=>({top:0xf4f0e8,bottom:c||0x2a2a32,jacket:c||0x2a2a32,tie:t||
 const VX_COL=[0xe8a0b8,0x6a8aa8,0xc8b080,0x8a6aaa,0x3a4a6a,0xcc3a3a,0x6aa07a,0xd8c060];
 /* 카메라 변형: 주인공(서 있는 자리)을 중심으로 돌리거나 다가가거나 물러난다 */
 const VZOOM={fire_scene:.5,airshow:.25,road:.2,patrol:.2,hangang:.2,airport:.3,stadium_soccer:.3,stadium_baseball:.3,arena_basketball:.25,polar_base:.2,everest_base:.2,everest_summit:.2,vineyard:.25,coffee_farm:.25,dig_site:.25,ocean_deck:.15,park:.2,sport_run:.2,olympic_arena:.2,work_farm:.2,circus_tent:.1};
+/* 좁은 방은 카메라를 옮기면 옆벽 뒤로 나가 주인공이 가린다: 원래 장면의 카메라를 그대로 쓴다 */
+const VXPLAIN=new Set(['meeting_room','counsel_room','pharmacy']);
 function vxCam(cam,sp,nm,base){
+  if(VXPLAIN.has(base))return cam;
   const zk=VZOOM[base];if(zk){const st0=(sp&&(sp.stand||sp.sit));if(st0){cam={pos:[cam.pos[0]+(st0.x-cam.pos[0])*zk,cam.pos[1]-(cam.pos[1]-2.6)*zk*.8,cam.pos[2]+(st0.z-cam.pos[2])*zk],look:cam.look,near:cam.near,follow:cam.follow}}}
   const st=(sp&&(sp.stand||sp.sit))||{x:cam.look[0],z:cam.look[2]},sx=st.x,sz=st.z;
   let [px,py,pz]=cam.pos,[lx,ly,lz]=cam.look;
