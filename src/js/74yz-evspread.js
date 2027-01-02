@@ -14,7 +14,6 @@ const EVSPREAD_LEFT=`
 어린이집 교사|학부모 상담|counsel_room
 어린이집 교사|생일 잔치|birthdayparty
 어린이집 교사|번아웃|night_bench_hall
-어린이집 교사|현장 학습|park
 어린이집 교사|졸업식|school_hall
 회계·세무사|회계법인 대표 취임|skyline_boardroom
 회계·세무사|결산철 야근|work_corp
@@ -132,6 +131,9 @@ const EVSPREAD_LEFT=`
 해양 탐사원|새 탐사 구역|yacht_deck
 개발자|사이드 프로젝트 대박|coworking_loft
 전투기 조종사|비행단장의 마지막 비행|tarmac
+금융인|보이스피싱 의심|gold_vault
+검사|첫 사건 기록|archive_stacks
+어린이집 교사|현장 학습|field_trip_hill
 `.trim().split('\n');
 function evSpread(){for(let i=0;i<EVSPREAD_LEFT.length;i++){
   const line=EVSPREAD_LEFT[i];
