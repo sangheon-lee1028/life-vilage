@@ -5,6 +5,7 @@
  * 결과: 이벤트마다 도입 장면 1개 + 선택지별 장면 3개(능력치에 따라 카메라·소품·분위기가 달라진다) */
 const EVD=[],EVV=[],EVMISS=[];
 function EVS(job,qt,spec){EVD.push([job,qt,spec])}
+function EVGAP(job,sib){EVD.push(['-',job,sib])}   // 지운 사건의 빈자리: 같은 묶음의 다른 사건(sib)이 생길 때 번호를 써서 뒤 장면 번호(표정 표)가 밀리지 않게
 function EVC(key,spec){EVD.push([null,'case_'+key,spec])}   // 사건(case) 이벤트: id 로 연결
 /* 이미 적은 장면을 새 방으로 바꾼다: 제목 조각이 들어간 첫 줄의 설정을 통째로 바꿈 */
 function EVO(job,frag,spec){const r=EVD.find(x=>x[0]===job&&x[1].includes(frag));if(r)r[2]=spec;else{EVMISS.push('EVO '+job+'|'+frag);EVO_WAIT.push([job,frag,spec])}}

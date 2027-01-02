@@ -104,6 +104,12 @@
     k.npc(-7.4,-1,PI,'sit',false,28,out(0xc8a0d8,0x2a2a38));k.npc(8.7,-2.2,PI,'sit',true,33,out(0x6a8ab0,0x2a2a38));k.npc(7.4,-3.4,PI,'sit',true,19,out(0xe8a05a,0x2a2a38));
     /* 바닥 둘레 조명 */
     const fl=[];for(let i=0;i<26;i++){const a=i/26*PI*2;fl.push(glow(.3,.04,.3,0x6a8aff,Math.cos(a)*10,.05,Math.sin(a)*6.5-3,root))}sparkle(k,fl,.7);
+    /* 극지 포럼: 가운데 빙하 그래프 화면 + 빙산과 펭귄 */
+    B(6.4,3.4,.16,0x14161e,0,2.6,-7.2);canvasPlane(6,3,600,300,(c,w,h)=>{c.fillStyle='#08203a';c.fillRect(0,0,w,h);c.fillStyle='#e8f6ff';c.font="bold 30px 'Malgun Gothic'";c.fillText('북극 바다 얼음 40년',28,46);const v=[200,186,190,160,152,120,108,70];v.forEach((n,i)=>{c.fillStyle=i>5?'#ff8a6a':'#8ad8ff';c.fillRect(36+i*68,270-n,44,n)})},root,0,2.6,-7.1);
+    label(root,6,.6,'극지 기후 국제 포럼','#ffffff','#2a5a8a',0,4.8,-7.1,34);
+    for(const sx of[-1,1]){const x=sx*4.6,z=-6.2;mesh(root,new THREE.ConeGeometry(1.3,2.2,5),0xdff2ff,x,1.1,z);mesh(root,new THREE.ConeGeometry(.8,1.4,5),0xbfe4ff,x+sx*1.1,.7,z+.5);
+      for(let i=0;i<2;i++){const px=x-sx*(.4+i*.7),pz=z+1.6+i*.3;const b=mesh(root,new THREE.SphereGeometry(.24,10,8),0x1a1e2a,px,.36,pz);b.scale.y=1.5;const t=mesh(root,new THREE.SphereGeometry(.17,10,8),0xf4f8ff,px,.32,pz+.12);t.scale.y=1.5;mesh(root,new THREE.SphereGeometry(.16,10,8),0x1a1e2a,px,.8,pz);mesh(root,new THREE.ConeGeometry(.06,.16,6),0xffa03a,px,.78,pz+.18,Math.PI/2,0,0)}}
+    for(const y of[3.22,-3.22])mesh(root,new THREE.SphereGeometry(.75,14,10),0xf4fbff,-9.6,3.2+y*.31,-5).scale.y=.6;
     k.o.snapSit=1;k.o.tick=T=>{for(const g of k.ticks)g(T)};
   });
 

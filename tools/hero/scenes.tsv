@@ -1063,7 +1063,6 @@ act_rest			(집·마을·행동별 대사)
 act_scam			(집·마을·행동별 대사)
 act_work			(집·마을·행동별 대사)
 rooftop_summit			
-atrium_lift			
 last_train			
 conv_night			
 greenhouse_hall			
@@ -1071,7 +1070,6 @@ radio_booth
 court_corridor			
 coworking_loft			
 hospital_garden			
-lecture_courtyard			
 yacht_deck			
 festival_field			
 tv_dressing			
@@ -1087,7 +1085,6 @@ gold_vault
 museum_gala			
 planetarium_hall			
 archive_stacks			
-toy_dental			
 harbor_pier			
 attic_studio			
 night_market			
@@ -1148,7 +1145,6 @@ courthouse_steps
 ocean_kids_clinic			
 laundromat_night			
 grading_bay			
-audition_blackbox			
 training_tower_yard			
 data_center_aisle			
 cabin_study_fireplace			
@@ -1165,5 +1161,4 @@ overseas_clinic_tent
 stray_dog_shelter			
 pilot_briefing_class			
 relief_airlift_apron			
-interview_hall			
 mediation_room			

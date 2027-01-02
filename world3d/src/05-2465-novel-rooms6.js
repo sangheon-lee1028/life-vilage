@@ -1,5 +1,5 @@
 /* ===== 🌟 새 바탕 장면 5곳 (6차) — 치과·공항·연습실·공원·휴게실 자리에 변화 =====
- * toy_dental 소아 치과 놀이방 · harbor_pier 야간 항구 부두 · attic_studio 빗소리 다락방 작업실 · night_market 등불 야시장 · dining_car 열차 식당칸
+ * harbor_pier 야간 항구 부두 · attic_studio 빗소리 다락방 작업실 · night_market 등불 야시장 · dining_car 열차 식당칸
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
   const {IN,OUT,grp,CYL,wrap,rnd,run,out,mesh}=window.VILKIT;
@@ -9,31 +9,6 @@
   const stars=(c,w,h,n)=>{c.fillStyle='#fff';for(let i=0;i<n;i++){c.globalAlpha=.4+rnd(i+3)*.6;c.fillRect(rnd(i)*w,rnd(i+50)*h*.6,1+rnd(i+9)*1.5,1+rnd(i+9)*1.5)}c.globalAlpha=1};
 
   /* ============ 🦷 소아 치과 놀이방 ============ */
-  W('toy_dental',()=>{
-    const k=IN('toy_dental',20,12,4.6,0xf4e4b8,0xcfe8f4,0xf4a8c0,'wood',{pos:[11,5.8,14],look:[0,1.5,-2.6]},{hemi:1.05,sun:.4},0xcfe8f4,{x:0,y:0,z:2.4,yaw:PI});const {B,M,root,D:D0}=k;
-    const zb=-D0/2+.3;
-    /* 뒷벽: 무지개 줄무늬와 구름 */
-    ['#ff6a6a','#ffb04a','#ffe04a','#6ad86a','#4aaaff','#9a6aff'].forEach((c,i)=>B(19.6,.4,.06,parseInt(c.slice(1),16),0,1+i*.4,zb+.05,{ns:true}));
-    for(const [x,y] of[[-6,3.8],[1,4],[7,3.7]]){for(let i=0;i<3;i++)M(new THREE.SphereGeometry(.5+(i%2)*.2,8,6),0xffffff,x+i*.7,y+(i%2)*.15,zb+.15)}
-    /* 큰 이빨 마스코트 */
-    {const g=grp(root,-5.4,0,-4.2);const mt=new THREE.MeshLambertMaterial({color:0xffffff});const bd=new THREE.Mesh(new THREE.SphereGeometry(1.25,14,10),mt);bd.position.y=2.2;bd.scale.set(1,1.1,.9);g.add(bd);for(const dx of[-.5,.5]){const lg=new THREE.Mesh(new THREE.CylinderGeometry(.34,.3,1.1,8),mt);lg.position.set(dx,.55,0);g.add(lg)}
-      for(const dx of[-.4,.4])glow(.16,.2,.05,0x1a1a22,dx,2.5,1.05,g);glow(.6,.1,.05,0xff6a8a,0,2,1.1,g);for(const s of[-1,1])glow(.14,.1,.05,0xffb0b8,s*.7,2.15,1,g);
-      k.ticks.push(T=>{g.rotation.z=Math.sin(T*1.6)*.05;g.position.y=Math.abs(Math.sin(T*1.6))*.06})}
-    /* 공 놀이 풀장 + 미끄럼틀 */
-    B(4.4,.5,3,0x4aaaff,-8,.25,2.4);const balls=[];for(let i=0;i<34;i++)balls.push(mesh(root,new THREE.SphereGeometry(.2,6,5),[0xff6a6a,0xffe04a,0x6ad86a,0xffffff,0x9a6aff][i%5],-9.8+rnd(i)*3.6,.62+rnd(i+3)*.08,1.2+rnd(i+7)*2.4));
-    mesh(root,new THREE.BoxGeometry(.9,.12,3.6),0xff9a3a,-6.2,1.6,-1.4,.6,0,0);for(const dz of[-3,-.8])B(.1,1.8,.1,0xffffff,-6.2-.5,.9,dz,{ns:true});B(1.2,.12,1.2,0xffffff,-6.2,2.3,-3.1);
-    /* 소아용 치과 의자(분홍) */
-    B(1.2,.3,1.8,0xff8aaa,7,.55,-4.2);B(1.2,1.4,.3,0xff8aaa,7,1.3,-5.2);B(.3,.9,.3,0x8a8a96,7,.4,-4.2);B(.3,.1,.5,0xcfd0d8,7,2.4,-3.4,{ns:true});B(.08,1.8,.08,0x8a8a96,7.9,1.6,-4.5,{ns:true});glow(.9,.18,.5,0xfff8d0,7.9,2.5,-4.4,root);
-    /* 장난감 블록 */
-    for(let i=0;i<10;i++)B(.5,.5,.5,[0xff6a6a,0xffe04a,0x6ad86a,0x4aaaff][i%4],1+i*.6%4+3,.25+(i>6?.5:0),2.4+(i%3)*.3,{ns:true});
-    /* 풍선 */
-    const bl=[];for(let i=0;i<8;i++){const b=mesh(root,new THREE.SphereGeometry(.34,8,6),[0xff6a6a,0xffe04a,0x6ad86a,0x4aaaff][i%4],-2+i*1.3,3.4+(i%3)*.3,-2-(i%3));B(.01,1.2,.01,0xffffff,-2+i*1.3,2.7+(i%3)*.3,-2-(i%3),{ns:true});bl.push([b,i])}k.ticks.push(T=>bl.forEach(([b,i])=>{b.position.y=3.4+(i%3)*.3+Math.sin(T*1.2+i)*.12}));
-    /* 그림책 선반과 어린이 의자 */
-    k.shelf(8.4,zb+.4,2.4,1.6,3);for(const x of[2.6,3.6])B(.5,.4,.5,0xff9a6a,x,.2,-1.2,{ns:true});
-    k.plant(9,3.6,1.2);k.lamp(0,3.8,-1,0xfff4d0,.9,14);
-    k.npc(3,-3.4,PI*.8,'idle',false,34,out(0xf4a0b8,0xf4f0e8,{jacket:0xf8f8f8}));
-    k.o.snapSit=0;k.o.tick=T=>{for(const g of k.ticks)g(T)};
-  });
 
   /* ============ ⚓ 야간 항구 부두 ============ */
   W('harbor_pier',()=>{

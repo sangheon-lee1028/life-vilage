@@ -34,6 +34,7 @@
   function resolve(){
   evSpread();
   EVD.forEach((row,ri)=>{if(linked.has(ri))return;const [job,qt,spec]=row;
+    if(job==='-'){if((JSTORY[qt]||[]).some(q=>CH[q.id]&&CH[q.id].title.includes(spec))){n++;linked.add(ri)}return}
     const ids=job===null?[qt]:[...(JSTORY[job]||[]).map(q=>q.id),...((RTID[job]||[]).filter(Boolean))];
     const id=job===null?(CH[qt]?qt:null):ids.find(i=>CH[i]&&CH[i].title.includes(qt));
     if(!id){if(first)EVMISS.push(job+'|'+qt);return}
