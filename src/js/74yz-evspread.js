@@ -70,8 +70,6 @@ const EVSPREAD_LEFT=`
 곡예사|해외 투어 계약|meeting_room
 래퍼|가사를 잊었다|work_record
 래퍼|힙합 레전드|concert_hall
-전투기 조종사|비행단장의 마지막 비행|jet_hangar
-전투기 조종사|신형 훈련기 시험|jet_cockpit
 전투기 조종사|야간 비행 훈련|jet_cockpit
 전투기 조종사|편대 리더의 결정|briefing_room
 운동선수|개막식 기수|opening_ceremony_site
@@ -121,6 +119,19 @@ const EVSPREAD_LEFT=`
 -|case_fire_gas|alley
 -|case_pol_stalk_f|night_precinct
 -|case_pol_colleague_f|patrol
+극지 연구원|첫 현장 실습|ice_core_camp
+고고학자|첫 발굴|cave_dig
+판사|세간의 이목|court_corridor
+전투기 조종사|첫 단독 비행|flight_gear_room
+전투기 조종사|신형 훈련기 시험|carrier_deck
+전투기 조종사|재난 지원 비행|relief_airlift_apron
+전투기 조종사|후배 교육|pilot_briefing_class
+한의사|한의원 개원|hanok_yard
+수의사|유기견 보호소|stray_dog_shelter
+크리에이터|첫 영상 업로드|creator_first_room
+해양 탐사원|새 탐사 구역|yacht_deck
+개발자|사이드 프로젝트 대박|coworking_loft
+전투기 조종사|비행단장의 마지막 비행|tarmac
 `.trim().split('\n');
 function evSpread(){for(let i=0;i<EVSPREAD_LEFT.length;i++){
   const line=EVSPREAD_LEFT[i];

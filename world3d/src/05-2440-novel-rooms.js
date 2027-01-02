@@ -1,5 +1,5 @@
 /* ===== 🌟 새 바탕 장면 5곳 — 사건 변형 장면이 늘 회의실·로비·휴게실만 쓰던 것에 변화를 주려고 만든다 =====
- * rooftop_summit 옥상 야간 회의 · atrium_lift 유리 엘리베이터 아트리움 · last_train 심야 지하철 승강장
+ * rooftop_summit 옥상 야간 회의 · last_train 심야 지하철 승강장
  * conv_night 심야 편의점 앞 · greenhouse_hall 온실 라운지
  * 사건 쪽 연결: src/js/74g-ev-newrooms.js 등의 EVO('직업','사건 이름','바탕|분위기|소품|팻말') 에서 바탕 이름만 바꾼다.
  * 사람은 앞(+z)쪽 가운데 자리에 서고, 소품(kits)은 그 주위에 생기므로 가운데는 비워 둔다. */
@@ -50,35 +50,6 @@
   });
 
   /* ============ 🛗 유리 엘리베이터 아트리움 ============ */
-  W('atrium_lift',()=>{
-    const k=IN('atrium_lift',18,14,9,0xc8c2b4,0xe8eef0,0xdde6e8,'tile',{pos:[9.8,6.4,14.5],look:[1.4,2.5,-3.4]},{hemi:1,sun:.55},0xcfe4f0,{x:0,y:0,z:2.2,yaw:PI});const {B,M,root,W:W0,D:D0}=k;
-    const zb=-D0/2+.3;
-    /* 뒷벽: 통유리 커튼월 */
-    B(17.6,7.4,.1,0xbfe0f2,0,4.1,zb+.1,{ns:true});for(let i=-8;i<=8;i+=2)B(.12,7.4,.16,0x8a98a4,i,4.1,zb+.12,{ns:true});for(const y of[1.2,2.8,4.4,6,7.6])B(17.6,.1,.16,0x8a98a4,0,y,zb+.12,{ns:true});
-    canvasPlane(17,7,340,140,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#8ec8f0');g.addColorStop(1,'#e8f4fa');c.fillStyle=g;c.fillRect(0,0,w,h);for(let i=0;i<20;i++){c.fillStyle=i%2?'#b8cada':'#a8bccc';const bh=30+rnd(i)*70;c.fillRect(i*18,h-bh,16,bh)}c.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<4;i++){c.beginPath();c.ellipse(40+i*90,24+i%2*14,34,8,0,0,PI*2);c.fill()}},root,0,4.1,zb-.15);
-    /* 바닥 무늬와 안내 간판 */
-    k.sign('ATRIUM  ·  본관 1F',0,6.9,zb+.3,5.2,.7,'#f4f4f6','#2a3a4a');
-    /* 유리 엘리베이터 통로 (오른쪽 뒤) */
-    const sx=5.4,sz=-4.4;
-    for(const [dx,dz] of[[-1.2,-1.2],[1.2,-1.2],[-1.2,1.2],[1.2,1.2]])B(.14,8.4,.14,0x7a8590,sx+dx,4.2,sz+dz,{ns:true});
-    M(new THREE.BoxGeometry(2.4,8.2,2.4),0xcfe8f4,sx,4.1,sz,0,.16);for(const y of[2.1,4.2,6.3,8.3])B(2.5,.1,2.5,0x7a8590,sx,y,sz,{ns:true});
-    const cab=new THREE.Group();cab.position.set(sx,0,sz);root.add(cab);{const b=Bx(cab);b(2,.12,2,0x4a4e58,0,.1,0);b(2,.1,2,0xf4f4f6,0,2.5,0);for(const dx of[-1,1])b(.06,2.4,2,0xb8dcec,dx,1.3,0,{ns:true});b(2,2.4,.06,0xb8dcec,0,1.3,-1,{ns:true});glow(1.4,.04,1.4,0xffffff,0,2.44,0,cab);b(1.2,.06,.4,0x2a2e36,0,.06,0,{ns:true})}
-    k.ticks.push(T=>{const q=(Math.sin(T*.55)+1)/2;cab.position.y=q*5.6});
-    for(let i=0;i<3;i++)B(.04,8,.04,0x2a2a32,sx-.7+i*.7,4,sz-1.25,{ns:true});
-    /* 왼쪽 계단과 2층 발코니 */
-    B(5.4,.3,4.4,0x7a6a58,-6.4,3.05,-4.4);B(5.4,.9,.08,0xbfe0f2,-6.4,3.8,-2.2,{ns:true});B(.08,.9,4.4,0xbfe0f2,-3.7,3.8,-4.4,{ns:true});B(5.4,.07,.1,0x7a8590,-6.4,4.28,-2.2,{ns:true});
-    for(let i=0;i<8;i++)B(2.2,.4*(i+1),.45,i%2?0x8a7a66:0x9a8a74,-6.8,.2*(i+1),-.3-i*.5);for(const dx of[-1.2,1.2])B(.06,.08,4.2,0x7a8590,-6.8+dx,1.9,-2.1,{ns:true}).rotation.x=.0;
-    B(.06,.9,.06,0x7a8590,-5.6,.5,-.2,{ns:true});B(.06,1.0,.06,0x7a8590,-5.6,3.6,-3.6,{ns:true});
-    k.npc(-6.4,-4.6,PI*.8,'idle',true,41,GKSUIT(0x3a4a6a));
-    /* 식물과 화분 (가장자리) */
-    for(const [x,z,s] of[[-8,3.4,1.6],[8,3.6,1.7],[-8,-1,1.4],[8.2,-1.2,1.4]]){B(.9*s*.5,.5*s,.9*s*.5,0x8a5a3a,x,.25*s,z,{ns:true});for(let i=0;i<5;i++){const l=M(new THREE.SphereGeometry(.34*s,8,6),[0x3a8a4a,0x4a9a52,0x2e7a3e][i%3],x+Math.cos(i*1.3)*.22*s,.8*s+i*.2*s,z+Math.sin(i*1.3)*.22*s);l.scale.y=1.2}}
-    /* 천장에서 내려오는 햇살 */
-    for(const x of[-3,2.4])beam(k,x,8.4,-1.6,0xfff4d0,.07,1.9);
-    /* 로비를 오가는 사람 */
-    k.walk([[-4,-0.8],[4,-0.8],[4,-1.4],[-4,-1.4]],.6,2,true,29,GKSUIT(0x5a5a64));
-    k.o.snapSit=0;
-    k.o.tick=T=>{for(const g of k.ticks)g(T)};
-  });
 
   /* ============ 🚇 심야 지하철 승강장 ============ */
   W('last_train',()=>{

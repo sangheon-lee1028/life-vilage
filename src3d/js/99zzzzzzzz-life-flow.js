@@ -214,7 +214,8 @@ LCBK('jobfair_card','🏢 박람회에서 받은 명함의 담당자에게 문�
  * 48b 에서 '뺀' 이야기라도 그 장면을 쓰는 것이 이것뿐이면 이 장면을 보이기 위해 한 번은 꺼낸다(안 뺀 이야기가 있으면 그쪽을 먼저 고른다).
  * 우주·특수부대 장면(moon_surface · sf_northraid)은 승진 단계와 상관없이 볼 수 있게 전용 이야기를 새로 넣었다. */
 (function(){
-  const TARGET=new Set(['flight_simulator','tarmac','sky_terrace','home_study','orchestra_rehearsal','wine_auction','op_room','ocean_floor','everest_base','everest_summit','chef_contest','film_set','photo_wedding','moon_surface','sf_northraid']);
+  const TARGET=new Set(['flight_simulator','tarmac','sky_terrace','home_study','orchestra_rehearsal','wine_auction','op_room','ocean_floor','everest_base','everest_summit','chef_contest','film_set','photo_wedding','moon_surface','sf_northraid',
+    'planetarium_hall','handson_lab','carrier_deck','relief_airlift_apron','pilot_briefing_class','stray_dog_shelter','yacht_deck','coworking_loft']);
   /* --- 우주·특수부대 전용 이야기 --- */
   W3_MAP.jg_moon={scene:'moon_surface',pose:'idle'};W3_MOOD.jg_moon='space';
   W3_MAP.jg_sfnorth={scene:'sf_northraid',pose:'idle'};

@@ -221,10 +221,6 @@
   aug('grading_bay',(root,B)=>{const k=kit(root,B);k.rug(9,5.4,0,-.4,'#2a2234','#8a5ac8');
     B(3.4,.6,1.2,0x4a2a5a,-7.6,.3,1.2);B(3.4,.9,.35,0x5a3a6a,-7.6,.85,1.75);for(const u of[-1.55,1.55])B(.3,.8,1.2,0x3a1a4a,-7.6+u,.5,1.2);
     for(let i=0;i<4;i++){k.M(k.cyl(.34,.34,.12,18),i%2?0x9aa0aa:0x6a7078,-9.4,.08+i*.13,-2.4)}crates(B,-9.4,-4,0x3a3a46,0x6a5ac8);crates(B,6.8,2,0x3a3a46,0x8a5ac8)});
-  aug('audition_blackbox',(root,B)=>{const k=kit(root,B);
-    for(let i=0;i<5;i++){const x=-9+i*.02,z=-3.4+i*1.5;B(.8,.1,.8,0x8a2a3a,x,.55,z);B(.12,.9,.8,0x6a1a2a,x-.4,1,z);for(const u of[-.3,.3])B(.08,.5,.08,0x222,x+u,.25,z,{ns:true})}
-    for(const [x,z,c] of[[-1.2,.8,'#f4d020'],[1.6,1.6,'#4ad8ff'],[-2.6,-1.8,'#ff6a9a']])k.floor(.7,.7,x,z,(cv,w,h)=>{cv.strokeStyle=c;cv.lineWidth=8;cv.beginPath();cv.moveTo(6,6);cv.lineTo(w-6,h-6);cv.moveTo(w-6,6);cv.lineTo(6,h-6);cv.stroke()},.03);
-    crates(B,7,1.6,0x2a2a32,0x4a4a56)});
   aug('dream_clinic',(root,B)=>{const k=kit(root,B);k.rug(8,5,0,-.2,'#33386a','#9aa8e8');k.plant(-8,3.6,1.1);bench(B,-6,2.6,0x5a62a0);
     k.pic('L',-9,1.4,2.2,1.8,1.3,(c,w,h)=>{c.fillStyle='#1a2050';c.fillRect(0,0,w,h);c.fillStyle='#ffe8a0';c.beginPath();c.arc(w*.68,h*.36,h*.2,0,7);c.fill();c.fillStyle='#1a2050';c.beginPath();c.arc(w*.76,h*.3,h*.18,0,7);c.fill();c.fillStyle='#fff';for(let i=0;i<30;i++)c.fillRect((i*47)%w,(i*29)%h,3,3)},0x8a94c8)});
   aug('safehouse_cipher',(root,B)=>{const k=kit(root,B);k.rug(6,4,0,0,'#5a2a22','#c8a060');crates(B,-6.6,2,0x8a6a40,0x6a4a28);
@@ -253,7 +249,6 @@
     for(const x of[-8.4,8.4]){k.M(k.cyl(.07,.1,2.8,8),0x3a3a44,x,1.4,-3.6);glow(.34,.3,.34,0xffd890,x,2.9,-3.6,root)}});
   aug('expedition_hold',(root,B)=>{const k=kit(root,B);tiles(k,21.6,11.6,0,'#5a646e','#636d77','#48525c');
     crates(B,-9.4,-1.4,0x8a7a5a,0x5a4a32);crates(B,-9,2,0x4a6a8a,0x2a4a6a);for(let i=0;i<4;i++){const r=k.M(new THREE.TorusGeometry(.34,.11,10,20),0xc8a060,-6.6,.12+i*.2,3);r.rotation.x=PI/2}crates(B,7.4,1.6,0x8a7a5a,0x5a4a32)});
-  aug('interview_hall',(root,B)=>{const k=kit(root,B);k.rug(7,4.6,.2,-.6,'#3a4a6a','#c8b070');k.plant(-8,-4.4,1.3);k.plant(-8,3.8,1.1);bench(B,-6.6,1.4,0x3a4a6a);k.clock('L',-9,-2,2.9)});
   aug('mediation_room',(root,B)=>{const k=kit(root,B);k.rug(6.4,4.4,0,-1.4,'#6a3a32','#d8c090');k.plant(-7.4,-4.4,1.3);k.cabinet('L',-8.5,.6,2.6,0x5a3a22,0x7a5a3a);bench(B,-5.8,3,0x6a5a4a)});
   aug('trapeze_loft',(root,B)=>{const k=kit(root,B);k.floor(9,9,0,-.8,(c,w,h)=>{c.fillStyle='#c83a3a';c.beginPath();c.arc(w/2,h/2,w/2-4,0,7);c.fill();c.fillStyle='#e8d8a8';c.beginPath();c.arc(w/2,h/2,w*.36,0,7);c.fill();c.fillStyle='#c83a3a';for(let i=0;i<5;i++){const a=-PI/2+i*PI*.8;c[i?'lineTo':'moveTo'](w/2+Math.cos(a)*w*.3,h/2+Math.sin(a)*h*.3)}c.fill()},.03);
     for(const [x,z,col] of[[-9,1.6,0x3a6ac8],[-8,3.6,0xf4c020],[8.4,2.4,0x3aa86a]]){k.M(k.cyl(.55,.7,.7,20),col,x,.35,z);k.M(k.cyl(.57,.57,.08,20),0xf4f0e8,x,.72,z)}});

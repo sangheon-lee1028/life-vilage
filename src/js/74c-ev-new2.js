@@ -93,7 +93,7 @@ EVS('래퍼','믹스테이프','work_rap|night|lamp+mic+stack|믹스테이프');
 EVS('래퍼','서바이벌 방송','work_rap||camera+spot+crowd|서바이벌');
 EVS('래퍼','내 레이블','work_record||docs+boss+money+flag|레이블');
 /* 💫 아이돌 */
-EVS('아이돌','레전드 그룹','audition_blackbox||boss+star+clap|레전드 그룹');
+EVS('아이돌','레전드 그룹','dance_studio||boss+star+clap|레전드 그룹');
 EVS('아이돌','팬 사인회','mall||heart+crowd+camera|사인회');
 EVS('아이돌','예능 고정','music_show||camera+star+confetti|예능 고정');
 EVS('아이돌','화보와 광고','work_photo||camera+flash+spot|화보');

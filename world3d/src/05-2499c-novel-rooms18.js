@@ -1,5 +1,5 @@
 /* ===== 🌟 새 바탕 장면 6곳 (16차 ①) — 색보정실·오디션 블랙박스·마술 소품 공방·소방 훈련탑·데이터센터·벽난로 서재 =====
- * grading_bay · audition_blackbox · illusion_prop_shop · training_tower_yard · data_center_aisle · cabin_study_fireplace
+ * grading_bay · illusion_prop_shop · training_tower_yard · data_center_aisle · cabin_study_fireplace
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름만 바꾼다. */
 (function(){
   const {IN,OUT,grp,CYL,wrap,rnd,run,out,mesh,cyl,label,fin}=window.VILKIT;
@@ -24,24 +24,6 @@
   });
 
   /* ============ 🔦 오디션 블랙박스 ============ */
-  W('audition_blackbox',()=>{
-    const k=IN('audition_blackbox',22,13,5.4,0x101014,0x0a0a0e,0x1a1a22,'wood',{pos:[11,5.6,13.6],look:[0,1.8,-3.4]},{hemi:.6,sun:.1},0x040406,{x:0,y:0,z:2.4,yaw:PI});const {B,M,root,D:D0}=k;
-    const zb=-D0/2+.3;
-    /* 스포트라이트 원 + X 표시 */
-    const sp=mesh(root,new THREE.CylinderGeometry(2.6,2.6,.03,32),0xfff4d8,-.2,.04,-4);sp.material=new THREE.MeshBasicMaterial({color:0xfff4d8,transparent:true,opacity:.28,depthWrite:false});
-    B(.9,.02,.12,0xf4f4f0,-.2,.07,-4,{ns:true});B(.12,.02,.9,0xf4f4f0,-.2,.07,-4,{ns:true});
-    /* 조명 스탠드 + 검은 커튼 */
-    for(const x of[-5,5]){B(.1,3.4,.1,0x2a2a32,x,1.7,-6,{ns:true});B(.7,.4,.5,0x14141a,x,3.5,-5.8);glow(.5,.3,.05,0xfff8e0,x,3.5,-5.55,root)}
-    for(let i=0;i<9;i++)B(1.2,4.6,.12,0x08080c,-9.6+i*2.4,2.5,zb+.15,{ns:true});
-    /* 심사위원 테이블 (오른쪽 앞 모서리를 피해 뒤쪽 오른쪽) */
-    B(4.6,.8,1.1,0x2a2a32,5.2,.4,-5.2);B(4.8,.06,1.3,0x4a4a54,5.2,.83,-5.2,{ns:true});for(let i=0;i<3;i++){B(.5,.04,.4,0xf4f0e0,4+i*1.2,.89,-5.2,{ns:true});B(.25,.25,.25,0xff4a4a,4.2+i*1.2,.96,-5.4,{ns:true})}
-    for(const x of[4,5.2,6.4])k.npc(x,-6.2,0,'idle',x===5.2,36+(x|0)%7,out(0x2a2a3a,0x14141a,{jacket:0x2a2a3a}));
-    /* 번호표 의자 줄 */
-    for(let i=0;i<4;i++){B(.5,.08,.5,0x6a6a74,-7.4+i*.9,.45,-1.8);B(.5,.5,.08,0x6a6a74,-7.4+i*.9,.76,-2.05,{ns:true});B(.4,.5,.04,0xf4f4f0,-7.4+i*.9,1.4,-1.4,{ns:true})}
-    k.npc(-6.2,-1.4,PI*.15,'idle',false,22,out(0xe8d0f0,0x2a2a3a,{skirt:true}));
-    k.lamp(0,4.8,-4,0xfff4d8,1.1,12);
-    fin(k);
-  });
 
   /* ============ 🎩 마술 소품 공방 ============ */
   W('illusion_prop_shop',()=>{

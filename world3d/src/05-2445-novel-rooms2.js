@@ -1,6 +1,6 @@
 /* ===== 🌟 새 바탕 장면 5곳 (2차) — 많이 겹치던 방송국·법정·사무실·병원·강의실 자리에 변화 =====
  * radio_booth 심야 라디오 부스 · court_corridor 법원 복도 · coworking_loft 공유 오피스 라운지
- * hospital_garden 병원 옥상 정원 · lecture_courtyard 캠퍼스 야외 강의장
+ * hospital_garden 병원 옥상 정원
  * 사건 쪽 연결: src/js/74*.js 의 EVO/EVS('직업','사건 이름','바탕|분위기|소품|팻말') 에서 바탕 이름만 바꾼다.
  * 사람(주인공)은 앞쪽 가운데에 서고 소품(kits)이 그 주위에 생기므로, 가운데 앞쪽은 비워 둔다. */
 (function(){
@@ -125,30 +125,4 @@
   });
 
   /* ============ 🍂 캠퍼스 야외 강의장 ============ */
-  W('lecture_courtyard',()=>{
-    const sky=(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#6aaae8');g.addColorStop(.75,'#cde8f8');g.addColorStop(1,'#e8f4e0');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<6;i++){c.beginPath();c.ellipse(60+i*110,56+(i%3)*30,56,13,0,0,PI*2);c.fill()};c.fillStyle='#7aa890';c.beginPath();c.moveTo(0,h*.76);for(let x=0;x<=w;x+=24)c.lineTo(x,h*.64+Math.sin(x*.035)*18);c.lineTo(w,h*.76);c.fill()};
-    const k=OUT('lecture_courtyard',0x6aa860,sky,{pos:[10,5.6,12.4],look:[-.4,1.4,-3]},{x:0,y:0,z:2.4,yaw:PI},{hemi:1,sun:.9},0xbfe0f4);const {B,M,root}=k;
-    /* 뒤: 벽돌 본관과 시계탑 */
-    B(26,8,2.4,0xa6583c,0,4,-16);for(let i=0;i<8;i++)for(let j=0;j<2;j++){const x=-10.5+i*3;B(1.3,1.9,.14,0x2a3a4a,x,2.2+j*3,-14.7,{ns:true});B(1.1,1.7,.06,0xbfe0f4,x,2.2+j*3,-14.64,{ns:true})}
-    B(1.2,.14,.3,0xe8e0d0,0,.8,-14.5,{ns:true});B(4,3,2.4,0xe0d4bc,0,1.5,-14.7);B(1.8,2.4,.14,0x4a2a16,0,1.2,-13.4);B(5,12,3,0xa6583c,10,6,-16);
-    canvasPlane(2.2,2.2,160,160,(c,w,h)=>{c.fillStyle='#f6f0e0';c.beginPath();c.arc(w/2,h/2,w*.46,0,PI*2);c.fill();c.strokeStyle='#2a2a2a';c.lineWidth=5;c.beginPath();c.arc(w/2,h/2,w*.46,0,PI*2);c.stroke();c.lineWidth=7;c.beginPath();c.moveTo(w/2,h/2);c.lineTo(w/2+18,h/2-22);c.stroke();c.lineWidth=5;c.beginPath();c.moveTo(w/2,h/2);c.lineTo(w/2-6,h/2-46);c.stroke()},root,10,9.6,-14.45);
-    /* 잔디 위 돌길과 반원 계단식 강의석 */
-    for(let i=0;i<5;i++)B(3.4,.35*(i+1),1,[0xcfc8b8,0xc4bcac][i%2],0,.18*(i+1),-5.2-i*1.0);for(const s of[-1,1])for(let i=0;i<4;i++)B(4.6,.35*(i+1),1,[0xcfc8b8,0xc4bcac][i%2],s*5.2,.18*(i+1),-5.2-i*1.0);
-    B(1.6,.04,14,0xd8d0be,0,.02,1,{ns:true});
-    /* 큰 나무(왼쪽)와 벚꽃나무(오른쪽) */
-    const tree=(x,z,s,cols)=>{CYL(k,.3*s,.42*s,3.4*s,0x6a4a2a,x,1.7*s,z);for(let i=0;i<7;i++){const m=M(new THREE.SphereGeometry((1.3+(i%3)*.3)*s,9,7),cols[i%cols.length],x+Math.cos(i*1.1)*1.3*s,3.6*s+(i%3)*.5*s,z+Math.sin(i*1.1)*1.2*s)}};
-    tree(-9.4,-3.2,1.2,[0x3a8a4a,0x4a9a52,0x2e7a3e]);tree(9.8,-4.4,1.1,[0xf4b8c8,0xf8d0dc,0xe89ab0]);
-    /* 영사막과 교탁 */
-    {const g=grp(root,7.2,0,-1.2);g.rotation.y=-.55;const b=Bx(g);b(.08,2.4,.08,0x7a7e88,-1.8,1.2,0,{ns:true});b(.08,2.4,.08,0x7a7e88,1.8,1.2,0,{ns:true});b(3.8,.1,.1,0x5a5e68,0,2.45,0,{ns:true});
-      canvasPlane(3.6,2.1,330,190,(c,w,h)=>{const gr=c.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#fff8e8');gr.addColorStop(1,'#e8f0ff');c.fillStyle=gr;c.fillRect(0,0,w,h);c.fillStyle='#2a3a6a';c.font='bold 34px sans-serif';c.fillText('오늘의 특강',24,56);c.fillStyle='#6a7aa8';for(let i=0;i<4;i++)c.fillRect(24,76+i*14,150+i*20,5);c.fillStyle='#d8503a';c.fillRect(230,36,64,70)},g,0,1.4,.03)}
-    {const g=grp(root,-3.6,0,-1.8),b=Bx(g);g.rotation.y=.3;b(.9,1.1,.6,0x7a5232,0,.55,0);b(1,.06,.7,0x8a6242,0,1.13,0,{ns:true});b(.3,.02,.2,0xf4f0e0,0,1.17,0,{ns:true})}
-    /* 모여 선 학생들 (계단식 앞) */
-    for(const [x,z,y,p,m,a] of[[-4.4,-3.1,PI,'idle',true,21],[-3.5,-3,PI,'wave',false,20],[-6.8,-3.2,PI,'idle',false,22],[5.4,-3.2,PI,'idle',true,23],[6.5,-3.1,PI,'idle',false,21]])k.npc(x,z,y,p,m,a,out([0xe8a0b8,0x6a8aa8,0xc8b080,0x8a6aaa,0x6aa07a][Math.abs(Math.round(x))%5],0x3a3a4a));
-    /* 가로등·자전거 거치대·화단 */
-    for(const x of[-7.2,7.2]){B(.12,3.4,.12,0x3a3a42,x,1.7,-1);B(.7,.1,.3,0x3a3a42,x,3.4,-1,{ns:true});glow(.5,.1,.24,0xfff4d0,x,3.32,-1,root)}
-    B(2.4,.1,.5,0x5a5e68,-11,.5,-6);for(let i=0;i<6;i++)B(.04,.7,.04,0x5a5e68,-12+i*.4,.4,-6,{ns:true});
-    /* 흩날리는 꽃잎 */
-    const pt=[];for(let i=0;i<30;i++)pt.push(glow(.1,.02,.1,i%2?0xf8c8d8:0xfff0f4,(rnd(i)-.5)*22,rnd(i+7)*6,(rnd(i+17)-.5)*12-2,root));k.ticks.push(T=>pt.forEach((m,i)=>{m.position.y-=.012+(i%4)*.004;m.position.x+=Math.sin(T+i)*.01+.01;if(m.position.y<.1)m.position.y=6;if(m.position.x>12)m.position.x=-12;m.rotation.y=T+i}));
-    run(k,0xbfe0f4);
-  });
 })();

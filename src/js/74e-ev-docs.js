@@ -8,9 +8,9 @@ EVS('치과의사','고급 임플란트 상담','dental_clinic||docs+boss+money|
 EVS('치과의사','방송 건강 코너','radio_booth||camera+spot+board|건강 코너');
 EVS('치과의사','응급 외상 환자','er_ward|dim|alarm+bed+team|응급 외상');
 EVS('치과의사','치과 연수','handson_lab||crowd+screen+board|치과 연수');
-EVS('치과의사','치과 공포증','toy_dental|dim|lamp+chatbub+alarm|공포증');
+EVGAP('치과의사','🦷 사랑니 발치');
 EVS('치과의사','사랑니 발치','curtain_bay_room||lamp+bed+clock|발치');
-EVS('치과의사','틀니 어르신','toy_dental||chat+heart+lamp|틀니 어르신');
+EVS('치과의사','틀니 어르신','night_bench_hall||chat+heart+lamp|틀니 어르신');
 EVS('치과의사','SNS 영상 제안','work_creator||camera+screen+phone|SNS 영상');
 EVS('치과의사','과잉 진료 유혹','dental_clinic|dim|boss+money+docs+chatbub|과잉 진료 유혹');
 EVS('치과의사','파노라마에서 발견한 것','dental_clinic|dim|screen+lamp+chatbub|파노라마');
@@ -114,7 +114,7 @@ EVS('외교관','펜이 안 나온다','treaty_signing||flag+press+chatbub|서�
 EVS('외교관','외교부 장관 취임','work_gov||flag+clap+carpet|장관 취임');
 EVS('외교관','한식 만찬','restaurant||food+flag+lantern|한식 만찬');
 EVS('외교관','통역의 한마디','treaty_signing||mic+chatbub+flag|통역');
-EVS('외교관','비자 인터뷰','embassy_hall||desk+chat+docs|비자 인터뷰');
+EVGAP('외교관','⚖️ 인권 문제의 선택');
 EVS('외교관','인권 문제의 선택','negotiation|dim|flag+docs+chatbub|인권 문제');
 EVS('외교관','환경 협약 협상','treaty_signing||plant+flag+board|환경 협약');
 EVS('외교관','유엔 총회 연설','press_conf||flag+spot+crowd|유엔 총회');
@@ -156,7 +156,7 @@ EVS('개발자','코드 리뷰 갈등','hackathon_hall||screen+boss+chatbub|코�
 EVS('개발자','오픈소스 기여','data_center_aisle||screen+team+star|오픈소스');
 EVS('개발자','해커톤 우승','garage_startup|night|trophy+confetti+clock|해커톤');
 EVS('개발자','개인정보 유출 사고','work_dev|dim|server+alarm+screen|유출 사고');
-EVS('개발자','면접관이 된 날','work_dev||board+boss+clock|면접');
+EVGAP('개발자','🎮 사이드 프로젝트 대박');
 EVS('개발자','사이드 프로젝트 대박','work_dev||phone+confetti+screen|다운로드 5만');
 EVS('개발자','AI와 일자리','work_dev||server+screen+chatbub|AI 시대');
 EVS('개발자','해외 컨퍼런스 발표','concert_hall||screen+crowd+spot|컨퍼런스');

@@ -1,6 +1,6 @@
 /* ===== 🌟 새 바탕 장면 8곳 — 사건이 몰리던 방 나누기 (개인 방송·봉사·비행·회의) =====
  * creator_first_room · creator_unbox_party · overseas_clinic_tent · stray_dog_shelter
- * pilot_briefing_class · relief_airlift_apron · interview_hall · mediation_room
+ * pilot_briefing_class · relief_airlift_apron · mediation_room
  * 사건 쪽 연결: src/js/74*.js 의 EVS/EVO('직업','사건 이름','바탕|분위기|소품|팻말') 의 바탕 이름. */
 (function(){
   const {IN,OUT,grp,wrap,rnd,run,out,cyl,label,fin}=window.VILKIT;
@@ -113,20 +113,6 @@
   });
 
   /* ============ 🪪 면접장 ============ */
-  W('interview_hall',()=>{
-    const k=IN('interview_hall',18,11,4,0xb89a72,0xe4e8ec,0x3a4a6a,'wood',{pos:[9,4.8,10.4],look:[0,1.2,-1.8]},{hemi:.95,sun:.3},0x101420,{x:3.4,y:0,z:-1.2,yaw:-PI*.3});const {B,M,root,D:D0}=k;
-    const zb=-D0/2+.3;
-    for(let i=0;i<3;i++){B(2.6,2,.08,0xbcdcf0,-4.4+i*4.4,2.3,zb+.36,{ns:true});B(.08,2,.1,0x8a8e96,-4.4+i*4.4,2.3,zb+.42,{ns:true})}
-    /* 면접관 긴 탁자 + 명패 */
-    B(4.6,.1,1.1,0x6a4a32,-.4,.82,-2.8);B(4.6,.72,.08,0x5a3a22,-.4,.42,-2.28);
-    for(let i=0;i<3;i++){const x=-1.9+i*1.5;seat(root,x,-3.8,PI,0x2a2a32);B(.4,.04,.3,0xf4f4f0,x,.9,-2.9,{ns:true});B(.34,.14,.08,0xd8b84a,x,.95,-2.42,{ns:true});
-      if(i<2)k.npc(x,-3.8,0,'sit',i===0,44+i*5,out(0x2a3a5a,0x2a2a32,{jacket:0x2a3a5a,tie:0x8a2a2a}))}
-    /* 지원자 의자 */
-    seat(root,-.4,-.4,0,0x8a8e96);k.npc(-.4,-.4,PI,'sit',false,24,out(0x2a2a32,0x2a2a32,{jacket:0x2a2a32}));
-    B(.6,.6,.6,0x8a5a3a,-6.6,.3,-4);M(new THREE.SphereGeometry(.55,9,7),0x3a8a4a,-6.6,1.05,-4);
-    k.lamp(0,3.6,-2,0xfff4e0,.85,15);
-    fin(k);
-  });
 
   /* ============ 🤝 조정실 ============ */
   W('mediation_room',()=>{

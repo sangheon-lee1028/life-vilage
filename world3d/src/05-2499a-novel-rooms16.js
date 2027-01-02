@@ -98,8 +98,11 @@
     B(1.6,.9,.9,0xc8ccd4,3.4,.45,-4.6);B(1.7,.06,1,0x8a8e96,3.4,.93,-4.6,{ns:true});for(let i=0;i<4;i++)B(.3,.12,.2,[0xe8e0d0,0x6a8a9a][i%2],2.9+i*.34,1.02,-4.6,{ns:true});
     /* 해외 학회 배너 */
     for(const x of[-11.6,11.6]){B(.1,3,1.4,0x2a5a8a,x,2.2,-2.2,{ns:true});}
-    label(root,3.4,.5,'INTERNATIONAL  HANDS-ON','#ffffff','#2a5a8a',-8.4,3.9,zb+.3,28);
+    label(root,3.4,.5,'치과 임플란트 연수','#ffffff','#2a5a8a',-8.4,3.9,zb+.3,28);
     for(let i=0;i<5;i++)glow(2.4,.1,.4,0xf4fcff,-10+i*5,4.7,-3,root);k.lamp(0,4.3,-3,0xeaf4ff,.9,18);
+    /* 가운데 시연용 치과 의자 + 큰 임플란트 모형 */
+    {const x=1.4,z=-3.6;B(.7,.5,.7,0x8a8e96,x,.25,z);B(2,.22,.9,0x4ab0b8,x,.62,z);const back=mesh(root,new THREE.BoxGeometry(.22,1.1,.9),0x4ab0b8,x+1.1,1.04,z,0,0,-.5);B(.6,.16,.8,0x3a9098,x-1.2,.52,z);B(.08,2,.08,0x8a8e96,x+1.6,1,z-.7);B(1,.06,.06,0x8a8e96,x+1.1,2,z-.7,{ns:true});glow(.5,.12,.4,0xfffff0,x+.6,1.94,z-.7,root)}
+    {const x=-5,z=-3.4;B(1.2,.7,1,0x2a5a8a,x,.35,z);mesh(root,new THREE.CylinderGeometry(.18,.1,.8,10),0xb8bcc4,x,1.1,z);for(let i=0;i<4;i++)mesh(root,new THREE.TorusGeometry(.19-i*.02,.035,6,14),0x8a8e96,x,1.4-i*.18,z,Math.PI/2,0,0);const t=mesh(root,new THREE.SphereGeometry(.44,14,10),0xfffdf2,x,1.86,z);t.scale.y=.85;for(const dx of[-.2,.2])mesh(root,new THREE.SphereGeometry(.18,8,6),0xfffdf2,x+dx,2.18,z)}
     k.o.snapSit=1;k.o.tick=T=>{for(const g of k.ticks)g(T)};
   });
 })();
