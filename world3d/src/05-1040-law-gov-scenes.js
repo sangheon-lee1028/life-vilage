@@ -45,18 +45,18 @@
     k.sign('대한민국 대사관',4.8,3.4,zb+.1,3.6,.7,'#f4e8c8','#1a2a5a');
     sofaPair(B,3.2,.6,1,0x2a4a6a,-4.6,.3,1.6,.9,.3,.9,2.0);B(1.4,.5,.8,0x2a4a6a,-6.4,.25,.2);B(1.6,.1,1,0x5a3a22,-4.6,.45,.2,{ns:true});
     k.plant(6.4,-3.4,1.4);k.plant(-7,3.8,1.2);M(new THREE.SphereGeometry(.5,14,10),0x3a6aa8,4.8,1.1,1.4,0x0a1a3a);B(.1,.7,.1,0xd8b84a,4.8,.4,1.4,{ns:true});
-    k.npc(0,-3.3,0,'sit',true,52,GKSUIT());k.npc(-4,.6,PI*.5,'idle',false,45,GKSUIT(0x3a3a4a));k.npc(2.4,1.6,PI,'idle',true,35,GKSUIT(0x4a3a3a));
+    k.npc(0,-3.9,0,'sit',true,52,GKSUIT());k.npc(-4,.6,PI*.5,'idle',false,45,GKSUIT(0x3a3a4a));k.npc(2.4,1.6,PI,'idle',true,35,GKSUIT(0x4a3a3a));
   })();
   (function(){   // 정상회담장
     const k=GK('summit_hall',18,12,5.5,0x3a4a6a,0xe8ecf4,0x8a9ab8,'carpet');const {B,M,zb}=k;
     k.sign('SUMMIT 2030',0,3.4,zb+.1,9,1.8,'#f4f8ff','#1a3a7a',84);B(9.6,2.2,.1,0xd8b84a,0,3.4,zb+.04,{ns:true});
     M(new THREE.CylinderGeometry(3.6,3.6,.14,28),0x7a5a3a,0,.8,-.4).scale.set(1.3,1,.6);
-    for(let i=0;i<8;i++){const a=i/8*PI*2,x=Math.cos(a)*4.4,z=-.4+Math.sin(a)*2.4;k.chair(x,z+(z>-.4?.5:-.5),0x2a3a5a)}
+    for(let i=0;i<8;i++){const a=i/8*PI*2,x=Math.cos(a)*4.4,z=-.4+Math.sin(a)*2.4;const c=k.chair(x,z+(z>-.4?.5:-.5),0x2a3a5a);if(c&&z<-.5)c.rotation.y=Math.PI/* 뒤쪽 의자는 탁자를 보게 */}
     for(let i=0;i<6;i++)B(.3,.12,.5,0xf4f0e0,-3+i*1.2,.9,-.4+((i%2)?.6:-.6),{ns:true});
     for(let i=0;i<8;i++)k.flag(-7+i*2,zb+.6,['#fff','#2a4a9a','#c83a3a','#f4d83a','#3a8a4a','#fff','#2a2a2a','#c83a8a'][i],['#c83a3a','#f4e8a8','#fff','#2a4a9a','#f4f4f4','#2a4a9a','#d8b84a','#fff'][i],2.4);
     B(2,1,1,0x1a1a22,-7.4,.5,3.4);B(1.6,.5,.6,0x1a1a1a,-7.4,1.3,3.4);B(.3,.3,.7,0x2a2a2a,-7.4,1.7,3.7,{ns:true});B(2,1,1,0x1a1a22,7.4,.5,3.4);B(1.6,.5,.6,0x1a1a1a,7.4,1.3,3.4);
     const L=[k.lamp(-4,4.6,2,0xfff4e0,.9,16),k.lamp(4,4.6,2,0xfff4e0,.9,16)];
-    k.npc(-1.8,-1.4,0,'sit',true,60,GKSUIT());k.npc(1.8,-1.4,0,'sit',false,57,GKSUIT(0x3a2a4a));k.npc(0,-2.6,0,'sit',true,50,GKSUIT(0x4a3a2a));k.npc(0,1.4,PI,'sit',true,45,GKSUIT(0x2a3a4a));
+    k.npc(-3.11,-2.6,0,'sit',true,60,GKSUIT());k.npc(3.11,-2.6,0,'sit',false,57,GKSUIT(0x3a2a4a));k.npc(0,-3.3,0,'sit',true,50,GKSUIT(0x4a3a2a));k.npc(0,2.5,PI,'sit',true,45,GKSUIT(0x2a3a4a));
     k.npc(-6,2.4,PI*.4,'idle',true,35,GKSUIT());k.npc(6.4,2.8,-PI*.4,'idle',false,31,GKSUIT());
   })();
   (function(){   // 영사 민원실

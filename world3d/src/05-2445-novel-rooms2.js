@@ -114,7 +114,7 @@
     /* 물탱크와 옥상 시설 */
     B(2.4,2.2,2.4,0xb8bcc8,-11.4,1.1,-5);CYL(k,.15,.15,2.4,0x9a9ea8,-12.3,1.2,-6.2);
     /* 벤치 (의자 두 개를 나란히) */
-    for(const x of[7.6,8.5])chair(root,x,-3.2,0xb0845a,0xb0845a);k.npc(8.05,-3.2,PI,'sit',true,71,out(0xa8c8d8,0xd8d4c8,{jacket:0xe8f0f4}));
+    for(const x of[7.6,8.5])chair(root,x,-3.2,0xb0845a,0xb0845a);k.npc(7.6,-3.2,PI,'sit',true,71,out(0xa8c8d8,0xd8d4c8,{jacket:0xe8f0f4}));
     for(const x of[-2.9,-2])chair(root,x,-2.6,0xb0845a,0xb0845a);
     /* 링거대를 끄는 환자와 휠체어 */
     k.npc(-9.5,-1.6,-PI*.65,'idle',false,64,out(0xc8dcec,0xc8dcec,{jacket:null}));B(.05,1.6,.05,0xb8bcc8,-8.85,.8,-1.2,{ns:true});B(.36,.05,.05,0xb8bcc8,-8.85,1.6,-1.2,{ns:true});B(.12,.2,.08,0xe8f4ff,-8.85,1.45,-1.2,{ns:true});

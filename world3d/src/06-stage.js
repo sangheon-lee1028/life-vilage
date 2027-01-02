@@ -301,7 +301,7 @@ function faceChairs(o){
   for(const c of cs){c.getWorldPosition(v);const s=sit.find(p=>Math.hypot(p[0]-v.x,p[1]-v.z)<.35);if(!s)continue;e.setFromQuaternion(c.parent.getWorldQuaternion(q));c.rotation.y=s[2]-Math.PI-e.y}
   o.chairsFaced=1}
 /* 🪑 장면마다 따로 그린 의자·긴 의자: 앉은 사람 앞으로 튀어나온 방석은 다리 뒤(.13)까지만 남기고, 가는 앞다리는 뒤로 민다. 사람 자리는 건드리지 않는다 */
-const NOFIT=new Set('press_room celeb_date negotiation_room vet_group magic_cruise counsel_athlete counsel_astronaut cook_world_contest piano_lounge_gig barista_medal acro_water_circus hair_volunteer bk_timeout'.split(' '));   // 자동으로 줄이면 배치 검사에 걸리는 장면
+const NOFIT=new Set('press_room celeb_date negotiation_room vet_group magic_cruise counsel_athlete counsel_astronaut cook_world_contest piano_lounge_gig barista_medal acro_water_circus hair_volunteer bk_timeout decode_room'.split(' '));   // 자동으로 줄이면 배치 검사에 걸리는 장면
 function fitSeats(o){
   if(o.seatsFit||NOFIT.has(o.key))return;o.seatsFit=1;
   const st=o.spots&&o.spots.sit,sit=(o.npcs||[]).filter(n=>SITP[n.pose]).map(n=>{const g=n.p.g;return{x:g.position.x,y:g.position.y,z:g.position.z,yaw:g.rotation.y,s:g.scale.x}});
