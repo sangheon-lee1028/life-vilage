@@ -144,7 +144,7 @@ DEX.push({id:'sl_mu_var',cat:'직업',ico:'📺',name:'예능에 나간 날',rar
       const k=S.job.title;
       if(S.muJob&&S.muJob!==k){S.muJob=k;S.muFame=0;S.muN=0;S.muLast=null;S.muBeef=0}
       if(!S.pending&&(S.muShoot>0||S.muPrem)&&V.act){
-        const sc=S.muShoot>0?S.muScene:S.muPrem;const scenes=W3D.scenes?W3D.scenes():null;
+        const sc=S.muShoot>0?S.muScene:S.muPrem;const scenes=W3D&&W3D.scenes?W3D.scenes():null;
         if(!scenes||scenes[sc]){const key='wk:'+sc;if(!W3_MAP[key])W3_MAP[key]={scene:sc,pose:'sing'};V.act=key;V.start=performance.now();V.until=V.start+SCENE_MS}
         if(S.muShoot>0)S.muShoot--;else S.muPrem=null;return}
       if(S.pending)return;

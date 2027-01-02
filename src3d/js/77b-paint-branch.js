@@ -12,7 +12,7 @@ const SL_PAINT_BR={
       const sc=slSceneOf(V.act);
       if(pool.includes(sc)&&sc!==S.slLastWork&&!(sc==='location_street'))return;
       if(!SL_BLAND.includes(sc)&&!GEN.includes(sc)&&!['art_gallery','darkroom'].includes(sc))return;
-      const scenes=W3D.scenes?W3D.scenes():null;
+      const scenes=W3D&&W3D.scenes?W3D.scenes():null;
       const ok=pool.filter(x=>!scenes||scenes[x]);if(!ok.length)return;
       const cand=ok.filter(x=>x!==S.slLastWork);const pick=(cand.length?cand:ok)[Math.floor(Math.random()*(cand.length?cand.length:ok.length))];
       S.slLastWork=pick;const key='wk:'+pick;

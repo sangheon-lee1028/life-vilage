@@ -24,7 +24,7 @@ function homeSeason(h,W,P){
     const box=(g,w,h,d,col,x,y,z,em)=>add(g,new THREE.BoxGeometry(w,h,d),col,x,y,z,em);
     const ball=(g,r,col,x,y,z,em)=>add(g,new THREE.SphereGeometry(r,12,10),col,x,y,z,em);
     const cyl=(g,r1,r2,h,col,x,y,z,em)=>add(g,new THREE.CylinderGeometry(r1,r2,h,16),col,x,y,z,em);
-    G.forEach((g,s)=>canvasPlane(W.w,W.h,Math.round(W.w*128),Math.round(W.h*128),view(s),g,W.x,W.y,W.z));
+    const panes=G.map((g,s)=>canvasPlane(W.w,W.h,Math.round(W.w*128),Math.round(W.h*128),view(s),g,W.x,W.y,W.z));
     const stool=(g,x,z)=>{cyl(g,.42,.42,.08,0xc89a6a,x,.62,z);cyl(g,.07,.1,.6,0x8a5a3a,x,.3,z)};
     const blanket=(g,col,trim)=>{const [x,y,z,w,d]=P.bed;box(g,w,.14,d,col,x,y+.07,z);box(g,w,.16,.24,trim,x,y+.09,z-d/2)};
     const [ax,az]=P.a,[bx,bz]=P.b;
@@ -48,7 +48,8 @@ function homeSeason(h,W,P){
     {const g=G[3];box(g,.9,1,.6,0x3a3a42,bx,.6,bz);box(g,.7,.5,.05,0xff9a30,bx,.62,bz+.31,0xcc5a10);for(let i=0;i<4;i++)box(g,.04,.52,.04,0x2a2a32,bx-.27+i*.18,.62,bz+.35);for(const dx of[-.35,.35])box(g,.12,.1,.5,0x2a2a32,bx+dx,.05,bz);cyl(g,.16,.16,.14,0xc8c8d0,bx,1.17,bz);glowL.position.set(bx,.8,bz+.8);g.add(glowL);
       stool(g,ax,az);cyl(g,.34,.34,.06,0xe8e0d0,ax,.69,az);for(let i=0;i<5;i++){const a=i*1.26,r=i?.18:0;ball(g,.11,0xffa020,ax+Math.cos(a)*r,.82+(i?0:.12),az+Math.sin(a)*r)}
       blanket(g,0xb83a3a,0xf4f0e8);const [x,y,z,w,d]=P.bed;for(let i=-1;i<=1;i++)box(g,w+.02,.02,.14,0xf4d0a0,x,y+.15,z+i*d*.25)}
-    onTick(T=>{const s=S.season|0;G.forEach((g,i)=>g.visible=i===s);fan.rotation.z=T*11;if(s===3)glowL.intensity=.85+.15*Math.sin(T*7)});
+    onTick(T=>{const s=S.season|0;G.forEach((g,i)=>g.visible=i===s);fan.rotation.z=T*11;panes[s].material.color.setHex([0xffffff,0xfff2dc,0xffb488,0x4e609c][S.tod||0]);   // 창밖도 시간대를 따라간다
+    if(s===3)glowL.intensity=.85+.15*Math.sin(T*7)});
 }
 /* 기본 집 3곳 — 소품 자리(a 작은 받침, b 바닥)는 침대·책상·주인공 자리를 비켜서 */
 homeSeason(WORLD.home.rich,{x:0,y:3.4,z:-6.3,w:3.2,h:3},{a:[-2.9,-.6],b:[-2.9,2.3],bed:[4.6,1.12,-2.5,4.25,2.4]});

@@ -15,7 +15,7 @@ const SL_LADDER=(t)=>{const lv=rtOf(t).lv;if(t==='변호사')return lv<=0?1:2;if
       let allowed=okAt(st);
       for(let d=1;d<5&&!allowed.length;d++)allowed=okAt(st-d).concat(okAt(st+d));
       if(!allowed.length||allowed.includes(sc))return;
-      const scenes=W3D.scenes?W3D.scenes():null;
+      const scenes=W3D&&W3D.scenes?W3D.scenes():null;
       const ok=allowed.filter(x=>!scenes||scenes[x]);const cand=ok.filter(x=>x!==S.slLastWork),arr=cand.length?cand:ok;if(!arr.length)return;
       const pick=arr[Math.floor(Math.random()*arr.length)];S.slLastWork=pick;
       const key='wk:'+pick;if(!W3_MAP[key])W3_MAP[key]={scene:pick,pose:(typeof slPoseOf==='function'?slPoseOf(pick):'idle')};if(/^moon_/.test(pick))W3_MOOD[key]='space';

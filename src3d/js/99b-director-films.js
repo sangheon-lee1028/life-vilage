@@ -58,7 +58,7 @@ DEX.push({id:'sl_film_world',cat:'직업',ico:'👑',name:'세계적인 거장 �
       if(!S||S.over||S.stage!=='job'||!S.job||S.job.title!=='영화감독')return;
       if(!S.pending&&(S.dfShoot>0||S.dfPrem)&&V.act){
         const sc=S.dfShoot>0?S.dfScene:S.dfPrem;
-        const scenes=W3D.scenes?W3D.scenes():null;
+        const scenes=W3D&&W3D.scenes?W3D.scenes():null;
         if(!scenes||scenes[sc]){const key='wk:'+sc;if(!W3_MAP[key])W3_MAP[key]={scene:sc,pose:'idle'};V.act=key;V.start=performance.now();V.until=V.start+SCENE_MS}
         if(S.dfShoot>0)S.dfShoot--;else S.dfPrem=null;
         return;

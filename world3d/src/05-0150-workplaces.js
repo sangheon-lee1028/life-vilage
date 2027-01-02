@@ -117,7 +117,7 @@ function shellAdd(root,W,D,H,a,b,c,k,wk){roomShell(root,W,D,H,a,b,c,k,wk)}
   shellAdd(root,W,D,H,0x2a2f3c,0x1c2130,0x14182a,'carpet');
   const tick=[];canvasPlane(10,2.4,1000,240,(c,w,h)=>{c.fillStyle='#0a0f1c';c.fillRect(0,0,w,h);c.strokeStyle='#4ad08a';c.lineWidth=4;c.beginPath();let y=150;c.moveTo(0,y);for(let x=0;x<w;x+=20){y+= (RND()-.45)*26;y=Math.max(30,Math.min(210,y));c.lineTo(x,y)}c.stroke();c.fillStyle='#fff';c.font="bold 28px 'Malgun Gothic',sans-serif";c.fillText('KOSPI 2,741.3  ▲ 1.2%',24,36)},root,0,3.4,-D/2+.1);
   for(let i=0;i<8;i++)tick.push(glow(.5,.2,.04,0x4ad08a,-3.5+i*1,2.1,-D/2+.2,root));
-  const seats=[wdesk(root,.6,-.4,{two:true,scr:0x4ad08a,top:0x3a3f4a,chair:0x2a2f3c}),wdesk(root,-3.6,1.2,{two:true,scr:0xff6a6a,top:0x3a3f4a,chair:0x2a2f3c}),wdesk(root,4.8,1.2,{two:true,scr:0x4ad08a,top:0x3a3f4a,chair:0x2a2f3c})];
+  const seats=[wdesk(root,.6,-.4,{two:true,scr:0x4ad08a,top:0x3a3f4a,chair:0x2a2f3c}),wdesk(root,-3.6,1.2,{two:true,scr:0xff6a6a,top:0x3a3f4a,chair:0x2a2f3c}),wdesk(root,4.8,-2.6,{two:true,scr:0x4ad08a,top:0x3a3f4a,chair:0x2a2f3c})];
   const o=regScene('work_fin',{root,cx,spots:{sit:{x:seats[0].x,y:0,z:seats[0].z,yaw:Math.PI},stand:{x:0,y:0,z:4.5,yaw:Math.PI}},cam:{near:[10.5,6.6,7.4],pos:[12,7.4,10.5],look:[0,1.6,-.4]},env:{hemi:.45,sun:.15},bg:0x161a2a});
   const l=new THREE.PointLight(0xb8d0ff,.7,28);l.position.set(0,4.4,1);root.add(l);
   for(const s of seats.slice(1))addNpc(o,s.x,s.z,Math.PI,{job:'금융인',pose:'game',age:33,outfit:{top:0xffffff,jacket:0x1f2433,bottom:0x1f2433,tie:0x2a5fa8,skirt:false,ribbon:null,shoe:0x222}});
