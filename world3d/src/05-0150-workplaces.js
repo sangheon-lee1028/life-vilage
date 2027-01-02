@@ -16,7 +16,7 @@ function shellAdd(root,W,D,H,a,b,c,k,wk){roomShell(root,W,D,H,a,b,c,k,wk)}
   canvasPlane(W-1,4.2,900,190,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#7ec0ff');g.addColorStop(1,'#d8ecff');c.fillStyle=g;c.fillRect(0,0,w,h);for(let i=0;i<26;i++){const bw=24+RND()*30,bh=40+RND()*120;c.fillStyle=`rgba(${70+i%5*20},${90+i%4*18},${120+i%3*20},.9)`;c.fillRect(i*36,h-bh,bw,bh)}},root,0,3.2,-D/2+.1);
   B(W-1,.15,.2,0x555a66,0,5.4,-D/2+.15,{ns:true});for(let i=0;i<7;i++)B(.12,4.2,.2,0x555a66,-8.4+i*2.8,3.2,-D/2+.15,{ns:true});
   // 회의 테이블
-  B(7,.16,2.2,0x3a2a22,-5.4,1.0,-1.4);for(let i=0;i<6;i++){chair(root,-8+i*1.1,-2.9,0x2a2f3c,0x2a2f3c);chair(root,-8+i*1.1,.1,0x2a2f3c,0x2a2f3c)}
+  B(7,.16,2.2,0x3a2a22,-5.4,1.0,-1.4);for(let i=0;i<6;i++){chair(root,-8+i*1.1,-2.9,0x2a2f3c,0x2a2f3c).rotation.y=Math.PI;/* 탁자 뒤쪽 의자는 탁자를 보게 */chair(root,-8+i*1.1,.1,0x2a2f3c,0x2a2f3c)}
   const seats=[];for(let r=0;r<2;r++)for(let c=0;c<2;c++)seats.push(wdesk(root,3.6+c*3.6,.2+r*3.6,{two:true}));
   const o=regScene('work_corp',{root,cx,spots:{sit:{x:seats[0].x,y:0,z:seats[0].z,yaw:Math.PI},stand:{x:0,y:0,z:4.5,yaw:Math.PI}},cam:{near:[10.5,6.6,7.4],pos:[14,8.6,11],look:[1,1.6,-.6]},env:{hemi:.85,sun:.7},bg:0xcfe4f8});
   const l=new THREE.PointLight(0xfff4e0,.6,40);l.position.set(0,5,1);root.add(l);
